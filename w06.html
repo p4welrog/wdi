@@ -428,6 +428,17 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 
 .think .ax-mini { float: right; width: 46px; margin: -6px -4px 4px 12px; }
 @media (max-width: 480px) { .think .ax-mini { width: 38px; } }
+
+/* ───────── Ramka „Pułapka!” z Aksonem (treść z ramek „Uwaga” na slajdach) ───────── */
+.pulapka { display: flex; gap: 12px; align-items: flex-start; background: var(--bad-soft); border-left: 4px solid var(--bad); border-radius: 0 var(--radius) var(--radius) 0; padding: 10px 14px; margin: 12px 0; }
+.pulapka .ax-postac { width: 54px; flex: none; margin-top: -2px; }
+.pulapka > div:last-child { min-width: 0; }
+.pulapka p { margin: 0; font-size: .95rem; }
+.pulapka .pul-tyt { color: var(--bad); font-weight: 700; font-size: .82rem; letter-spacing: .04em; text-transform: uppercase; margin-bottom: 2px; }
+.pulapka .pul-tyt span { text-transform: none; letter-spacing: 0; font-weight: 600; }
+.pulapka .pul-zr { color: var(--muted); font-size: .8rem; margin-top: 4px; }
+.pulapka code { font-family: var(--mono); font-size: .88em; background: var(--surface); border-radius: 4px; padding: 0 4px; white-space: nowrap; }
+@media (max-width: 480px) { .pulapka .ax-postac { width: 42px; } }
 </style>
 </head>
 <body>
@@ -512,6 +523,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 <section id="v-schemat" hidden>
   <h2>1. Schemat i kod</h2>
   <p class="lead">Ten sam algorytm w dwóch zapisach naraz. Każdy krok podświetla blok schematu i odpowiadającą mu linię Pythona. Obserwuj, jak zmieniają się zmienne.</p>
+  <aside class="pulapka" aria-label="Pułapka"><div><p class="pul-tyt">Pułapka! <span>kolejność przypisań</span></p><p>Zapis <code>a = b</code>, a potem <code>b = a % b</code> psuje NWD: w drugim wierszu <code>a</code> jest już zmienione, więc reszta wychodzi 0. Dla (252, 105) wersja błędna zwraca 105 zamiast 21. Poprawnie: <code>a, b = b, a % b</code>.</p><p class="pul-zr">Wykład 6, slajd 8</p></div></aside>
 
   <div class="card">
     <div class="row"><span class="small muted" id="skWarLab">Wersja</span>
@@ -614,6 +626,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 <section id="v-wzrost" hidden>
   <h2>3. Wyścig wzrostu</h2>
   <p class="lead">Notacja O mówi, jak koszt rośnie z rozmiarem danych. Zobacz, co to znaczy w operacjach i sekundach, przy założeniu 10<sup>9</sup> operacji na sekundę.</p>
+  <aside class="pulapka" aria-label="Pułapka"><div><p class="pul-tyt">Pułapka! <span>O to nie czas</span></p><p>Algorytm O(n) nie zawsze jest szybszy od O(n²). Jeśli pierwszy wykonuje 100n operacji, a drugi n², to dla n &lt; 100 szybszy jest drugi. O opisuje wzrost dla dużych n.</p><p class="pul-zr">Wykład 6, slajd 21</p></div></aside>
   <details class="przyp">
     <summary>Przypomnienie: notacja O i jednostki czasu</summary>
     <ul>
@@ -680,6 +693,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 <section id="v-binarne" hidden>
   <h2>4. Binarne krok po kroku</h2>
   <p class="lead">Kandydaci to przedział A[lewy..prawy]. Każdy obieg porównuje x ze środkiem i odrzuca połowę. Poprawności pilnuje <em>niezmiennik pętli</em>: jeśli x jest na liście, to leży w A[lewy..prawy]. Obok wersji poprawnej są dwie z typowym błędem „o jeden”.</p>
+  <aside class="pulapka" aria-label="Pułapka"><div><p class="pul-tyt">Pułapka! <span>błąd „o jeden”</span></p><p><code>while lewy &lt; prawy</code> albo <code>lewy = srodek</code> zamiast <code>srodek + 1</code>: pominięty element albo pętla bez końca.</p><p class="pul-zr">Wykład 6, slajd 27</p></div></aside>
 
   <div class="card">
     <div class="row"><span class="small muted" id="bsWarLab">Wersja</span>
@@ -892,6 +906,21 @@ function aksonStan(svg, stan) {
   svg.getBoundingClientRect();
   svg.classList.add('gra');
 }
+// Ramki „Pułapka!”: Akson (stan „uwaga”) kiwa i grozi palcem, gdy ramka pojawi się na ekranie.
+document.addEventListener('DOMContentLoaded', () => {
+  const wzor = document.querySelector('.ax-powitanie svg');
+  const ramki = document.querySelectorAll('.pulapka');
+  if (!wzor || !ramki.length) return;
+  const obs = 'IntersectionObserver' in window ? new IntersectionObserver((wpisy) => {
+    for (const w of wpisy) if (w.isIntersecting) aksonStan(w.target.querySelector('svg'), 'uwaga');
+  }, { threshold: 0.6 }) : null;
+  for (const r of ramki) {
+    const post = document.createElement('div'); post.className = 'ax-postac';
+    const svg = wzor.cloneNode(true); svg.setAttribute('data-stan', 'uwaga'); svg.classList.remove('gra');
+    post.append(svg); r.prepend(post);
+    if (obs) obs.observe(r);
+  }
+});
 // Akson w ramkach „Do przemyślenia”: zdziwiony, gdy otwarta jest choć jedna odpowiedź.
 document.addEventListener('DOMContentLoaded', () => {
   const wzor = document.querySelector('.ax-powitanie svg');

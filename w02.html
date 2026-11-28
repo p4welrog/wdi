@@ -566,6 +566,17 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 
 .think .ax-mini { float: right; width: 46px; margin: -6px -4px 4px 12px; }
 @media (max-width: 480px) { .think .ax-mini { width: 38px; } }
+
+/* ───────── Ramka „Pułapka!” z Aksonem (treść z ramek „Uwaga” na slajdach) ───────── */
+.pulapka { display: flex; gap: 12px; align-items: flex-start; background: var(--bad-soft); border-left: 4px solid var(--bad); border-radius: 0 var(--radius) var(--radius) 0; padding: 10px 14px; margin: 12px 0; }
+.pulapka .ax-postac { width: 54px; flex: none; margin-top: -2px; }
+.pulapka > div:last-child { min-width: 0; }
+.pulapka p { margin: 0; font-size: .95rem; }
+.pulapka .pul-tyt { color: var(--bad); font-weight: 700; font-size: .82rem; letter-spacing: .04em; text-transform: uppercase; margin-bottom: 2px; }
+.pulapka .pul-tyt span { text-transform: none; letter-spacing: 0; font-weight: 600; }
+.pulapka .pul-zr { color: var(--muted); font-size: .8rem; margin-top: 4px; }
+.pulapka code { font-family: var(--mono); font-size: .88em; background: var(--surface); border-radius: 4px; padding: 0 4px; white-space: nowrap; }
+@media (max-width: 480px) { .pulapka .ax-postac { width: 42px; } }
 </style>
 </head>
 <body>
@@ -653,6 +664,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 <section id="v-entropia" hidden>
   <h2>1. Piaskownica entropii</h2>
   <p class="lead">Źródło nadaje komunikaty A, B, C… z różnymi prawdopodobieństwami. Przesuwaj suwaki (strona sama dba, żeby prawdopodobieństwa sumowały się do 1) i obserwuj informację własną <span class="mono">I(p) = log₂ 1/p</span> każdego komunikatu oraz entropię <span class="mono">H = Σ p·I(p)</span>.</p>
+  <aside class="pulapka" aria-label="Pułapka"><div><p class="pul-tyt">Pułapka! <span>czego entropia nie mierzy</span></p><p>Większa entropia nie oznacza bardziej wiarygodnego źródła. Entropia mierzy nieprzewidywalność, a nie prawdziwość.</p><p class="pul-zr">Wykład 2, slajd 12</p></div></aside>
   <details class="przyp">
     <summary>Przypomnienie: logarytm i znak Σ</summary>
     <ul>
@@ -722,6 +734,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 <section id="v-kody" hidden>
   <h2>7. Huffman i Shannon–Fano krok po kroku</h2>
   <p class="lead">Zbuduj kod prefiksowy dwiema metodami. Huffman łączy od dołu dwa najlżejsze drzewa. Shannon–Fano dzieli od góry posortowaną listę na dwie części o możliwie równych sumach.</p>
+  <aside class="pulapka" aria-label="Pułapka"><div><p class="pul-tyt">Pułapka! <span>Huffman to „najlepsza kompresja”</span></p><p>Huffman jest optymalny tylko w swojej klasie: kod prefiksowy, każdy symbol osobno, znane prawdopodobieństwa.</p><p class="pul-zr">Wykład 2, slajd 28</p></div></aside>
   <div class="todo">
     <h3>Co zrobić</h3>
     <ol>
@@ -792,6 +805,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 <section id="v-pracownia" hidden>
   <h2>3. Pracownia kodów</h2>
   <p class="lead">Wpisz słowa kodowe (z zer i jedynek) dla każdego symbolu. Strona na bieżąco sprawdza, czy kod jest prefiksowy (warunek Fano) i czy da się go jednoznacznie odczytać, liczy sumę Krafta, średnią długość L i redundancję R.</p>
+  <aside class="pulapka" aria-label="Pułapka"><div><p class="pul-tyt">Pułapka! <span>długość „odwrotnie proporcjonalna” do p</span></p><p>Długości słów kodowych nie są odwrotnie proporcjonalne do prawdopodobieństw.</p><p class="pul-zr">Wykład 2, slajd 20</p></div></aside>
   <details class="przyp">
     <summary>Przypomnienie: suma Krafta, średnia długość, redundancja</summary>
     <ul>
@@ -1168,6 +1182,21 @@ function aksonStan(svg, stan) {
   svg.getBoundingClientRect();
   svg.classList.add('gra');
 }
+// Ramki „Pułapka!”: Akson (stan „uwaga”) kiwa i grozi palcem, gdy ramka pojawi się na ekranie.
+document.addEventListener('DOMContentLoaded', () => {
+  const wzor = document.querySelector('.ax-powitanie svg');
+  const ramki = document.querySelectorAll('.pulapka');
+  if (!wzor || !ramki.length) return;
+  const obs = 'IntersectionObserver' in window ? new IntersectionObserver((wpisy) => {
+    for (const w of wpisy) if (w.isIntersecting) aksonStan(w.target.querySelector('svg'), 'uwaga');
+  }, { threshold: 0.6 }) : null;
+  for (const r of ramki) {
+    const post = document.createElement('div'); post.className = 'ax-postac';
+    const svg = wzor.cloneNode(true); svg.setAttribute('data-stan', 'uwaga'); svg.classList.remove('gra');
+    post.append(svg); r.prepend(post);
+    if (obs) obs.observe(r);
+  }
+});
 // Akson w ramkach „Do przemyślenia”: zdziwiony, gdy otwarta jest choć jedna odpowiedź.
 document.addEventListener('DOMContentLoaded', () => {
   const wzor = document.querySelector('.ax-powitanie svg');
