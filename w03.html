@@ -393,6 +393,104 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 .mppola .pod { font-size: .82rem; color: var(--muted); min-height: 1.2em; }
 .mpzdania { columns: 2 320px; column-gap: 28px; padding-left: 1.2em; margin: 6px 0 0; }
 .mpzdania li { break-inside: avoid; margin: .15em 0; }
+
+/* ───────── Maskotka Akson (rysunek z WdI/maskotka.typ) ───────── */
+.ax-powitanie { display: flex; gap: 16px; align-items: center; }
+.ax-powitanie .ax-postac { width: 92px; flex: none; }
+.ax-powitanie .lead { margin: 0; min-width: 0; }
+.ax-wynik { display: flex; gap: 12px; align-items: center; }
+.ax-wynik .ax-postac { width: 60px; flex: none; }
+.ax-wynik .fbline { min-width: 0; }
+@media (max-width: 480px) { .ax-powitanie .ax-postac { width: 68px; } }
+/* Akson — maskotka WdI. Stany: data-stan = spoczynek | mysli | sukces | zdziwienie | uwaga */
+.akson { --ax-g: #1f4e79; --ax-t: #1a1a1a; --ax-soma: #dde5ec; --ax-mielina: #9aafc3; --ax-c: #1f4e79; --ax-cien: rgba(31,78,121,.12);
+  display: block; width: 100%; height: auto; overflow: visible; }
+.akson .g { fill: none; stroke: var(--ax-g); stroke-linecap: round; stroke-linejoin: round; }
+.akson .t { fill: none; stroke: var(--ax-t); stroke-linecap: round; }
+.akson .c { fill: none; stroke: var(--ax-c); stroke-linecap: round; }
+.akson .tf { fill: var(--ax-t); } .akson .bf { fill: #fff; } .akson .gf { fill: var(--ax-g); }
+.akson .bialko { fill: #fff; stroke: var(--ax-t); }
+.akson .soma { fill: var(--ax-soma); stroke: var(--ax-g); }
+.akson .mielina { fill: var(--ax-mielina); stroke: var(--ax-g); }
+.akson .kolbka { fill: var(--ax-c); stroke: var(--ax-g); }
+.akson .cien { fill: var(--ax-cien); }
+.akson .impuls { fill: none; stroke: #f2b632; stroke-linecap: round; opacity: 0; stroke-dasharray: .16 1.2; }
+.akson .m, .akson .promienie { display: none; }
+.akson[data-stan="spoczynek"] .m-neutralna, .akson[data-stan="mysli"] .m-neutralna,
+.akson[data-stan="sukces"] .m-zadowolona, .akson[data-stan="zdziwienie"] .m-zdziwiona,
+.akson[data-stan="uwaga"] .m-ostrzegajaca { display: inline; }
+.akson[data-stan="sukces"], .akson[data-stan="zdziwienie"], .akson[data-stan="uwaga"] { }
+.akson[data-stan="sukces"] { --ax-c: #2e7d5b; } .akson[data-stan="zdziwienie"] { --ax-c: #b7791f; } .akson[data-stan="uwaga"] { --ax-c: #c0504d; }
+.akson[data-stan="sukces"] .promienie, .akson[data-stan="zdziwienie"] .promienie, .akson[data-stan="uwaga"] .promienie { display: inline; }
+/* ciemny motyw strony: kontury jaśniejsze, twarz i soma bez zmian */
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .akson { --ax-g: #7fb0e0; --ax-cien: rgba(127,176,224,.14); } }
+:root[data-theme="dark"] .akson { --ax-g: #7fb0e0; --ax-cien: rgba(127,176,224,.14); }
+:root[data-theme="dark"] .akson .soma, :root[data-theme="dark"] .akson .mielina { stroke: #1f4e79; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .akson .soma, :root:not([data-theme="light"]) .akson .mielina { stroke: #1f4e79; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .akson .oczy, .akson .kolbka, .akson .promienie, .akson .brew, .akson .zr { transform-box: fill-box; transform-origin: center; }
+  .akson .cialo { transform-box: view-box; transform-origin: 0 0; }
+  .akson .ra-l, .akson .ra-p, .akson .antena, .akson .ogon, .akson .cien, .akson .palec { transform-box: view-box; }
+  .akson .ra-l { transform-origin: -72px 5px; } .akson .ra-p { transform-origin: 72px 5px; } .akson .palec { transform-origin: 100px -95px; }
+  .akson .antena { transform-origin: 0 -76px; } .akson .ogon { transform-origin: 50px 60px; } .akson .cien { transform-origin: 20px 140px; }
+  /* ruch „życia” we wszystkich stanach: unoszenie, ręce, antena, ogonek, mruganie (różne okresy, by się nie zgrywały) */
+  .akson .cialo { animation: ax-unos 4.2s ease-in-out infinite; }
+  .akson .cien { animation: ax-cien 4.2s ease-in-out infinite; }
+  .akson .ra-l { animation: ax-reka-l 3.1s ease-in-out infinite; }
+  .akson .ra-p { animation: ax-reka-p 3.7s ease-in-out infinite; }
+  .akson .antena { animation: ax-antena 2.9s ease-in-out infinite; }
+  .akson .ogon { animation: ax-ogon 5.3s ease-in-out infinite; }
+  .akson .m-neutralna .oczy, .akson .m-zdziwiona .oczy, .akson .m-ostrzegajaca .oczy { animation: ax-mrug 6s infinite; }
+  /* myśli: impuls biegnie aksonem, kolbka pulsuje, oczy wędrują */
+  .akson[data-stan="mysli"] .impuls { opacity: 1; animation: ax-impuls 1.3s linear infinite; }
+  .akson[data-stan="mysli"] .kolbka { animation: ax-puls 1.3s ease-in-out infinite; }
+  .akson[data-stan="mysli"] .zr { animation: ax-zerk 2.6s ease-in-out infinite; }
+  /* sukces: radosne podrygiwanie, machanie rękami, promienie świecą */
+  .akson[data-stan="sukces"] .cialo { animation: ax-radosc 1.6s ease-in-out infinite; }
+  .akson[data-stan="sukces"] .ra-l { animation: ax-mach-l 1.3s ease-in-out infinite; }
+  .akson[data-stan="sukces"] .ra-p { animation: ax-mach-p 1.5s ease-in-out infinite; }
+  .akson[data-stan="sukces"] .promienie { animation: ax-swiec 2s ease-in-out infinite; }
+  /* zdziwienie: rozgląda się, promienie migają co jakiś czas */
+  .akson[data-stan="zdziwienie"] .zr { animation: ax-rozgl 3.4s ease-in-out infinite; }
+  .akson[data-stan="zdziwienie"] .promienie { animation: ax-iskry 2.4s linear infinite; }
+  /* uwaga: wolniejsze kołysanie, co kilka sekund pogrozi palcem */
+  .akson[data-stan="uwaga"] .cialo { animation: ax-unos 5s ease-in-out infinite; }
+  .akson[data-stan="uwaga"] .palec { animation: ax-grozi-cicho 3.2s ease-in-out infinite; }
+  .akson[data-stan="uwaga"] .promienie { animation: ax-swiec 1.6s ease-in-out infinite; }
+  /* reakcje jednorazowe (klasa .gra dokładana przez skrypt), potem płynnie stan ciągły */
+  .akson.gra[data-stan="sukces"] .cialo { animation: ax-skok .8s cubic-bezier(.3,.7,.4,1) 1, ax-radosc 1.6s ease-in-out .8s infinite; }
+  .akson.gra[data-stan="sukces"] .promienie { animation: ax-blysk .8s ease-out 1, ax-swiec 2s ease-in-out .8s infinite; }
+  .akson.gra[data-stan="zdziwienie"] .cialo { animation: ax-drgniecie .5s ease-out 1, ax-unos 4.2s ease-in-out .5s infinite; }
+  .akson.gra[data-stan="zdziwienie"] .brew { animation: ax-brwi .6s ease-out 1; }
+  .akson.gra[data-stan="zdziwienie"] .promienie { animation: ax-migot .9s steps(2, end) 1, ax-iskry 2.4s linear .9s infinite; }
+  .akson.gra[data-stan="uwaga"] .cialo { animation: ax-kiw 1s ease-in-out 1, ax-unos 5s ease-in-out 1s infinite; }
+  .akson.gra[data-stan="uwaga"] .palec { animation: ax-grozi .9s ease-in-out 1, ax-grozi-cicho 3.2s ease-in-out .9s infinite; }
+}
+@keyframes ax-mrug { 0%, 93%, 100% { transform: scaleY(1); } 96% { transform: scaleY(.1); } }
+@keyframes ax-unos { 0%, 100% { transform: translateY(0) rotate(0); } 25% { transform: translateY(-3px) rotate(-1.5deg); } 50% { transform: translateY(-5px) rotate(0); } 75% { transform: translateY(-3px) rotate(1.5deg); } }
+@keyframes ax-cien { 0%, 100% { transform: scaleX(1); opacity: 1; } 50% { transform: scaleX(.9); opacity: .75; } }
+@keyframes ax-reka-l { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(7deg); } }
+@keyframes ax-reka-p { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-7deg); } }
+@keyframes ax-antena { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(5deg); } }
+@keyframes ax-ogon { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-5deg); } }
+@keyframes ax-impuls { from { stroke-dashoffset: .16; } to { stroke-dashoffset: -1.05; } }
+@keyframes ax-puls { 0%, 60%, 100% { transform: scale(1); } 80% { transform: scale(1.3); } }
+@keyframes ax-zerk { 0%, 100% { transform: translateX(0); } 30% { transform: translateX(-4px); } 70% { transform: translateX(4px); } }
+@keyframes ax-skok { 0% { transform: translateY(0); } 35% { transform: translateY(-22px); } 60% { transform: translateY(0); } 78% { transform: translateY(-7px); } 100% { transform: translateY(0); } }
+@keyframes ax-blysk { 0% { opacity: 0; transform: scale(.6); } 40% { opacity: 1; transform: scale(1.25); } 100% { opacity: 1; transform: scale(1); } }
+@keyframes ax-drgniecie { 0% { transform: translateY(0) scale(1); } 30% { transform: translateY(-10px) scale(1.03, .98); } 100% { transform: translateY(0) scale(1); } }
+@keyframes ax-brwi { 0% { transform: translateY(0); } 40% { transform: translateY(-5px); } 100% { transform: translateY(0); } }
+@keyframes ax-migot { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+@keyframes ax-kiw { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-4deg); } 60% { transform: rotate(3deg); } }
+@keyframes ax-grozi { 0%, 100% { transform: rotate(0); } 20%, 60% { transform: rotate(-14deg); } 40%, 80% { transform: rotate(12deg); } }
+@keyframes ax-radosc { 0%, 100% { transform: translateY(0) rotate(0); } 30% { transform: translateY(-7px) rotate(-2deg); } 50% { transform: translateY(0) rotate(0); } 80% { transform: translateY(-4px) rotate(2deg); } }
+@keyframes ax-mach-l { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(14deg); } }
+@keyframes ax-mach-p { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-14deg); } }
+@keyframes ax-swiec { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .55; transform: scale(1.12); } }
+@keyframes ax-rozgl { 0%, 15%, 85%, 100% { transform: translate(0, 0); } 25%, 45% { transform: translate(-4px, -2px); } 55%, 75% { transform: translate(4px, -1px); } }
+@keyframes ax-iskry { 0%, 40%, 50%, 60%, 100% { opacity: 1; } 45%, 55% { opacity: .15; } }
+@keyframes ax-grozi-cicho { 0%, 55%, 100% { transform: rotate(0); } 65% { transform: rotate(-10deg); } 75% { transform: rotate(9deg); } 85% { transform: rotate(-6deg); } 92% { transform: rotate(0); } }
 </style>
 </head>
 <body>
@@ -418,7 +516,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 <!-- ═══════════════════ START ═══════════════════ -->
 <section id="v-start">
   <h1>Systemy liczbowe i reprezentacja liczb: ćwiczenia</h1>
-  <p class="lead">Ćwiczenia do wykładu 3, w kolejności slajdów. Działają w przeglądarce, także bez internetu, i niczego nie wysyłają.</p>
+  <div class="ax-powitanie"><div class="ax-postac"><svg class="akson" viewBox="-150 -185 300 340" data-stan="spoczynek" aria-hidden="true" focusable="false"><ellipse class="cien" cx="20" cy="140" rx="70" ry="7"/><g class="cialo"><g class="ogon"><path class="g" d="M50.0 60.0 C95.0 70.0 75.0 115.0 105.0 120.0" stroke-width="9.38"/><path class="impuls" pathLength="1" d="M50.0 60.0 C95.0 70.0 75.0 115.0 105.0 120.0" stroke-width="13.64"/><rect class="mielina" x="70.0" y="72.0" width="26" height="12" rx="5" transform="rotate(60 83.0 78.0)" stroke-width="4.26"/><rect class="mielina" x="79.0" y="100.0" width="26" height="12" rx="5" transform="rotate(85 92.0 106.0)" stroke-width="4.26"/><path class="g" d="M105.0 120.0 L93.0 132.0" stroke-width="6.82"/><circle class="gf" cx="93.0" cy="132.0" r="4.5"/><path class="g" d="M105.0 120.0 L110.0 132.0" stroke-width="6.82"/><circle class="gf" cx="110.0" cy="132.0" r="4.5"/><path class="g" d="M105.0 120.0 L125.0 132.0" stroke-width="6.82"/><circle class="gf" cx="125.0" cy="132.0" r="4.5"/></g><g class="m m-neutralna"><path class="g" d="M-52.0 -60.0 Q-74.0 -80.0 -62.0 -102.0" stroke-width="6.82"/><path class="g" d="M-62.0 -102.0 L-48.6 -108.7" stroke-width="5.12"/><path class="g" d="M-62.0 -102.0 L-63.7 -116.9" stroke-width="5.12"/><path class="g" d="M50.0 -62.0 Q66.0 -78.0 50.0 -94.0" stroke-width="6.82"/><path class="g" d="M50.0 -94.0 L47.4 -108.8" stroke-width="5.12"/><path class="g" d="M50.0 -94.0 L35.2 -96.6" stroke-width="5.12"/><path class="g" d="M-62.0 50.0 Q-76.0 66.0 -90.0 82.0" stroke-width="6.82"/><path class="g" d="M-90.0 82.0 L-104.6 85.6" stroke-width="5.12"/><path class="g" d="M-90.0 82.0 L-91.6 96.9" stroke-width="5.12"/></g><g class="m m-zadowolona"><path class="g" d="M-50.0 -62.0 Q-62.0 -86.0 -44.0 -106.0" stroke-width="6.82"/><path class="g" d="M-44.0 -106.0 L-29.4 -109.4" stroke-width="5.12"/><path class="g" d="M-44.0 -106.0 L-42.2 -120.9" stroke-width="5.12"/><path class="g" d="M48.0 -64.0 Q60.0 -90.0 52.0 -112.0" stroke-width="6.82"/><path class="g" d="M52.0 -112.0 L55.9 -126.5" stroke-width="5.12"/><path class="g" d="M52.0 -112.0 L39.7 -120.6" stroke-width="5.12"/><path class="g" d="M-66.0 45.0 Q-86.0 50.0 -98.0 66.0" stroke-width="6.82"/><path class="g" d="M-98.0 66.0 L-112.3 70.7" stroke-width="5.12"/><path class="g" d="M-98.0 66.0 L-98.5 81.0" stroke-width="5.12"/></g><g class="m m-zdziwiona"><path class="g" d="M-42.0 -68.0 Q-46.0 -92.0 -40.0 -116.0" stroke-width="6.82"/><path class="g" d="M-40.0 -116.0 L-28.7 -125.8" stroke-width="5.12"/><path class="g" d="M-40.0 -116.0 L-45.4 -130.0" stroke-width="5.12"/><path class="g" d="M44.0 -66.0 Q50.0 -88.0 48.0 -112.0" stroke-width="6.82"/><path class="g" d="M48.0 -112.0 L55.6 -125.0" stroke-width="5.12"/><path class="g" d="M48.0 -112.0 L38.4 -123.5" stroke-width="5.12"/><path class="g" d="M-68.0 42.0 Q-90.0 44.0 -102.0 50.0" stroke-width="6.82"/><path class="g" d="M-102.0 50.0 L-116.8 47.8" stroke-width="5.12"/><path class="g" d="M-102.0 50.0 L-109.1 63.2" stroke-width="5.12"/></g><g class="m m-ostrzegajaca"><path class="g" d="M-54.0 -58.0 Q-78.0 -70.0 -86.0 -90.0" stroke-width="6.82"/><path class="g" d="M-86.0 -90.0 L-82.6 -104.6" stroke-width="5.12"/><path class="g" d="M-86.0 -90.0 L-98.6 -98.2" stroke-width="5.12"/><path class="g" d="M46.0 -64.0 Q56.0 -80.0 42.0 -92.0" stroke-width="6.82"/><path class="g" d="M42.0 -92.0 L38.3 -106.5" stroke-width="5.12"/><path class="g" d="M42.0 -92.0 L27.1 -93.5" stroke-width="5.12"/><path class="g" d="M-60.0 52.0 Q-70.0 72.0 -76.0 92.0" stroke-width="6.82"/><path class="g" d="M-76.0 92.0 L-87.8 101.3" stroke-width="5.12"/><path class="g" d="M-76.0 92.0 L-71.3 106.2" stroke-width="5.12"/></g><g class="antena"><path class="g" d="M0.0 -76.0 C-8.0 -105.0 25.0 -112.0 18.0 -132.0" stroke-width="8.53"/><path class="g" d="M5.0 -100.0 L-16.0 -118.0" stroke-width="6.39"/><circle class="kolbka" cx="18.0" cy="-136.0" r="12.0" stroke-width="4.26"/><g class="promienie"><path class="c" d="M34.5 -145.5 L43.1 -150.5" stroke-width="5.12"/><path class="c" d="M18.0 -155.0 L18.0 -165.0" stroke-width="5.12"/><path class="c" d="M1.5 -145.5 L-7.1 -150.5" stroke-width="5.12"/></g></g><g class="m m-neutralna"><g class="ra-l"><path class="g" d="M-72.0 10.0 C-100.0 25.0 -100.0 25.0 -110.0 50.0" stroke-width="8.53"/><path class="g" d="M-110.0 50.0 L-122.6 58.2" stroke-width="5.97"/><path class="g" d="M-110.0 50.0 L-106.6 64.6" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 10.0 C100.0 20.0 100.0 20.0 112.0 45.0" stroke-width="8.53"/><path class="g" d="M112.0 45.0 L109.6 59.8" stroke-width="5.97"/><path class="g" d="M112.0 45.0 L125.1 52.4" stroke-width="5.97"/></g></g><g class="m m-zadowolona"><g class="ra-l"><path class="g" d="M-72.0 5.0 C-100.0 -10.0 -100.0 -10.0 -105.0 -45.0" stroke-width="8.53"/><path class="g" d="M-105.0 -45.0 L-98.2 -58.4" stroke-width="5.97"/><path class="g" d="M-105.0 -45.0 L-115.3 -55.9" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 5.0 C100.0 -5.0 100.0 -5.0 110.0 -35.0" stroke-width="8.53"/><path class="g" d="M110.0 -35.0 L122.0 -43.9" stroke-width="5.97"/><path class="g" d="M110.0 -35.0 L105.7 -49.4" stroke-width="5.97"/></g></g><g class="m m-zdziwiona"><g class="ra-l"><path class="g" d="M-72.0 -5.0 C-100.0 -50.0 -100.0 -50.0 -95.0 -85.0" stroke-width="8.53"/><path class="g" d="M-95.0 -85.0 L-84.7 -95.9" stroke-width="5.97"/><path class="g" d="M-95.0 -85.0 L-101.8 -98.4" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 -5.0 C100.0 -50.0 100.0 -50.0 95.0 -85.0" stroke-width="8.53"/><path class="g" d="M95.0 -85.0 L101.8 -98.4" stroke-width="5.97"/><path class="g" d="M95.0 -85.0 L84.7 -95.9" stroke-width="5.97"/></g></g><g class="m m-ostrzegajaca"><g class="ra-l"><path class="g" d="M-72.0 10.0 C-100.0 30.0 -100.0 30.0 -110.0 55.0" stroke-width="8.53"/><path class="g" d="M-110.0 55.0 L-122.6 63.2" stroke-width="5.97"/><path class="g" d="M-110.0 55.0 L-106.6 69.6" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 -5.0 C105.0 -20.0 100.0 -60.0 100.0 -95.0" stroke-width="8.53"/><g class="palec"><path class="g" d="M100.0 -95.0 L100.0 -122.0" stroke-width="7.67"/><path class="g" d="M100.0 -95.0 L114.0 -107.0" stroke-width="6.39"/></g></g></g><ellipse class="soma" cx="0" cy="0" rx="80" ry="78" stroke-width="6.39"/><g class="m m-neutralna twarz"><g class="oczy"><g class="zr"><circle class="tf" cx="-32.0" cy="-10.0" r="10.0"/><circle class="bf" cx="-28.5" cy="-14.0" r="3.0"/><circle class="tf" cx="32.0" cy="-10.0" r="10.0"/><circle class="bf" cx="35.5" cy="-14.0" r="3.0"/></g></g><path class="t" d="M-20.0 22.0 C-8.0 32.0 8.0 32.0 20.0 22.0" stroke-width="6.82"/></g><g class="m m-zadowolona twarz"><path class="t" d="M-45.0 -10.0 A13.0 13.0 0 0 1 -19.0 -10.0" stroke-width="7.67"/><path class="t" d="M19.0 -10.0 A13.0 13.0 0 0 1 45.0 -10.0" stroke-width="7.67"/><path class="t" d="M-28.0 20.0 C-12.0 45.0 12.0 45.0 28.0 20.0" stroke-width="7.67"/></g><g class="m m-zdziwiona twarz"><g class="oczy"><circle class="bialko" cx="-32.0" cy="-10.0" r="15.0" stroke-width="5.12"/><g class="zr"><circle class="tf" cx="-32.0" cy="-10.0" r="7.0"/></g><circle class="bialko" cx="32.0" cy="-10.0" r="15.0" stroke-width="5.12"/><g class="zr"><circle class="tf" cx="32.0" cy="-10.0" r="7.0"/></g></g><g class="brew"><path class="t" d="M-47.0 -37.0 A16.0 16.0 0 0 1 -16.9 -37.0" stroke-width="5.97"/></g><g class="brew"><path class="t" d="M17.0 -37.0 A16.0 16.0 0 0 1 47.1 -37.0" stroke-width="5.97"/></g><ellipse class="tf usta-o" cx="0" cy="28" rx="9" ry="12"/></g><g class="m m-ostrzegajaca twarz"><g class="oczy"><circle class="tf" cx="-32.0" cy="-10.0" r="9.0"/><circle class="tf" cx="32.0" cy="-10.0" r="9.0"/></g><path class="t" d="M-49.0 -35.0 L-18.0 -25.0" stroke-width="7.67"/><path class="t" d="M49.0 -35.0 L18.0 -25.0" stroke-width="7.67"/><path class="t" d="M-20.0 28.0 L20.0 28.0" stroke-width="7.67"/></g></g></svg></div><p class="lead">Ćwiczenia do wykładu 3, w kolejności slajdów. Działają w przeglądarce, także bez internetu, i niczego nie wysyłają.</p></div>
   <a class="tile mapa-tile" href="#mapa"><span class="num">★</span><h3>Mapa pojęć wykładu</h3><p>Wszystkie pojęcia wykładu na jednej mapie: co z czym się łączy, na którym slajdzie było i które ćwiczenie to trenuje. Na powtórkę: tryb „Uzupełnij” z pustymi polami.</p><div class="meta">ok. 5–10 min · cały wykład: na początek powtórki i na koniec</div></a>
   <div class="grid2">
     <a class="tile" href="#pozycyjny"><span class="num">1</span><h3>Jedna liczba, cztery zapisy</h3><p>Ta sama liczba w systemach 2, 8, 10 i 16. Klikaj bity, patrz na wagi pozycji, przejdź krok po kroku dzielenie przez podstawę i schemat Hornera, a potem sprawdź się w zadaniach.</p><div class="meta">ok. 8 min · slajdy od „Ta sama liczba, różne zapisy” do „Ósemkowy i szesnastkowy”</div></a>
@@ -449,7 +547,8 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
         <button type="button" class="btn ghost" id="mpPokaz">Pokaż odpowiedzi</button>
         <button type="button" class="btn ghost" id="mpLosuj">Inne puste pola</button>
       </div>
-      <p class="fbline" id="mpWynik" aria-live="polite"></p>
+      <div class="ax-wynik"><div class="ax-postac" id="mpAkson"><svg class="akson" viewBox="-150 -185 300 340" data-stan="spoczynek" aria-hidden="true" focusable="false"><ellipse class="cien" cx="20" cy="140" rx="70" ry="7"/><g class="cialo"><g class="ogon"><path class="g" d="M50.0 60.0 C95.0 70.0 75.0 115.0 105.0 120.0" stroke-width="9.38"/><path class="impuls" pathLength="1" d="M50.0 60.0 C95.0 70.0 75.0 115.0 105.0 120.0" stroke-width="13.64"/><rect class="mielina" x="70.0" y="72.0" width="26" height="12" rx="5" transform="rotate(60 83.0 78.0)" stroke-width="4.26"/><rect class="mielina" x="79.0" y="100.0" width="26" height="12" rx="5" transform="rotate(85 92.0 106.0)" stroke-width="4.26"/><path class="g" d="M105.0 120.0 L93.0 132.0" stroke-width="6.82"/><circle class="gf" cx="93.0" cy="132.0" r="4.5"/><path class="g" d="M105.0 120.0 L110.0 132.0" stroke-width="6.82"/><circle class="gf" cx="110.0" cy="132.0" r="4.5"/><path class="g" d="M105.0 120.0 L125.0 132.0" stroke-width="6.82"/><circle class="gf" cx="125.0" cy="132.0" r="4.5"/></g><g class="m m-neutralna"><path class="g" d="M-52.0 -60.0 Q-74.0 -80.0 -62.0 -102.0" stroke-width="6.82"/><path class="g" d="M-62.0 -102.0 L-48.6 -108.7" stroke-width="5.12"/><path class="g" d="M-62.0 -102.0 L-63.7 -116.9" stroke-width="5.12"/><path class="g" d="M50.0 -62.0 Q66.0 -78.0 50.0 -94.0" stroke-width="6.82"/><path class="g" d="M50.0 -94.0 L47.4 -108.8" stroke-width="5.12"/><path class="g" d="M50.0 -94.0 L35.2 -96.6" stroke-width="5.12"/><path class="g" d="M-62.0 50.0 Q-76.0 66.0 -90.0 82.0" stroke-width="6.82"/><path class="g" d="M-90.0 82.0 L-104.6 85.6" stroke-width="5.12"/><path class="g" d="M-90.0 82.0 L-91.6 96.9" stroke-width="5.12"/></g><g class="m m-zadowolona"><path class="g" d="M-50.0 -62.0 Q-62.0 -86.0 -44.0 -106.0" stroke-width="6.82"/><path class="g" d="M-44.0 -106.0 L-29.4 -109.4" stroke-width="5.12"/><path class="g" d="M-44.0 -106.0 L-42.2 -120.9" stroke-width="5.12"/><path class="g" d="M48.0 -64.0 Q60.0 -90.0 52.0 -112.0" stroke-width="6.82"/><path class="g" d="M52.0 -112.0 L55.9 -126.5" stroke-width="5.12"/><path class="g" d="M52.0 -112.0 L39.7 -120.6" stroke-width="5.12"/><path class="g" d="M-66.0 45.0 Q-86.0 50.0 -98.0 66.0" stroke-width="6.82"/><path class="g" d="M-98.0 66.0 L-112.3 70.7" stroke-width="5.12"/><path class="g" d="M-98.0 66.0 L-98.5 81.0" stroke-width="5.12"/></g><g class="m m-zdziwiona"><path class="g" d="M-42.0 -68.0 Q-46.0 -92.0 -40.0 -116.0" stroke-width="6.82"/><path class="g" d="M-40.0 -116.0 L-28.7 -125.8" stroke-width="5.12"/><path class="g" d="M-40.0 -116.0 L-45.4 -130.0" stroke-width="5.12"/><path class="g" d="M44.0 -66.0 Q50.0 -88.0 48.0 -112.0" stroke-width="6.82"/><path class="g" d="M48.0 -112.0 L55.6 -125.0" stroke-width="5.12"/><path class="g" d="M48.0 -112.0 L38.4 -123.5" stroke-width="5.12"/><path class="g" d="M-68.0 42.0 Q-90.0 44.0 -102.0 50.0" stroke-width="6.82"/><path class="g" d="M-102.0 50.0 L-116.8 47.8" stroke-width="5.12"/><path class="g" d="M-102.0 50.0 L-109.1 63.2" stroke-width="5.12"/></g><g class="m m-ostrzegajaca"><path class="g" d="M-54.0 -58.0 Q-78.0 -70.0 -86.0 -90.0" stroke-width="6.82"/><path class="g" d="M-86.0 -90.0 L-82.6 -104.6" stroke-width="5.12"/><path class="g" d="M-86.0 -90.0 L-98.6 -98.2" stroke-width="5.12"/><path class="g" d="M46.0 -64.0 Q56.0 -80.0 42.0 -92.0" stroke-width="6.82"/><path class="g" d="M42.0 -92.0 L38.3 -106.5" stroke-width="5.12"/><path class="g" d="M42.0 -92.0 L27.1 -93.5" stroke-width="5.12"/><path class="g" d="M-60.0 52.0 Q-70.0 72.0 -76.0 92.0" stroke-width="6.82"/><path class="g" d="M-76.0 92.0 L-87.8 101.3" stroke-width="5.12"/><path class="g" d="M-76.0 92.0 L-71.3 106.2" stroke-width="5.12"/></g><g class="antena"><path class="g" d="M0.0 -76.0 C-8.0 -105.0 25.0 -112.0 18.0 -132.0" stroke-width="8.53"/><path class="g" d="M5.0 -100.0 L-16.0 -118.0" stroke-width="6.39"/><circle class="kolbka" cx="18.0" cy="-136.0" r="12.0" stroke-width="4.26"/><g class="promienie"><path class="c" d="M34.5 -145.5 L43.1 -150.5" stroke-width="5.12"/><path class="c" d="M18.0 -155.0 L18.0 -165.0" stroke-width="5.12"/><path class="c" d="M1.5 -145.5 L-7.1 -150.5" stroke-width="5.12"/></g></g><g class="m m-neutralna"><g class="ra-l"><path class="g" d="M-72.0 10.0 C-100.0 25.0 -100.0 25.0 -110.0 50.0" stroke-width="8.53"/><path class="g" d="M-110.0 50.0 L-122.6 58.2" stroke-width="5.97"/><path class="g" d="M-110.0 50.0 L-106.6 64.6" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 10.0 C100.0 20.0 100.0 20.0 112.0 45.0" stroke-width="8.53"/><path class="g" d="M112.0 45.0 L109.6 59.8" stroke-width="5.97"/><path class="g" d="M112.0 45.0 L125.1 52.4" stroke-width="5.97"/></g></g><g class="m m-zadowolona"><g class="ra-l"><path class="g" d="M-72.0 5.0 C-100.0 -10.0 -100.0 -10.0 -105.0 -45.0" stroke-width="8.53"/><path class="g" d="M-105.0 -45.0 L-98.2 -58.4" stroke-width="5.97"/><path class="g" d="M-105.0 -45.0 L-115.3 -55.9" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 5.0 C100.0 -5.0 100.0 -5.0 110.0 -35.0" stroke-width="8.53"/><path class="g" d="M110.0 -35.0 L122.0 -43.9" stroke-width="5.97"/><path class="g" d="M110.0 -35.0 L105.7 -49.4" stroke-width="5.97"/></g></g><g class="m m-zdziwiona"><g class="ra-l"><path class="g" d="M-72.0 -5.0 C-100.0 -50.0 -100.0 -50.0 -95.0 -85.0" stroke-width="8.53"/><path class="g" d="M-95.0 -85.0 L-84.7 -95.9" stroke-width="5.97"/><path class="g" d="M-95.0 -85.0 L-101.8 -98.4" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 -5.0 C100.0 -50.0 100.0 -50.0 95.0 -85.0" stroke-width="8.53"/><path class="g" d="M95.0 -85.0 L101.8 -98.4" stroke-width="5.97"/><path class="g" d="M95.0 -85.0 L84.7 -95.9" stroke-width="5.97"/></g></g><g class="m m-ostrzegajaca"><g class="ra-l"><path class="g" d="M-72.0 10.0 C-100.0 30.0 -100.0 30.0 -110.0 55.0" stroke-width="8.53"/><path class="g" d="M-110.0 55.0 L-122.6 63.2" stroke-width="5.97"/><path class="g" d="M-110.0 55.0 L-106.6 69.6" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 -5.0 C105.0 -20.0 100.0 -60.0 100.0 -95.0" stroke-width="8.53"/><g class="palec"><path class="g" d="M100.0 -95.0 L100.0 -122.0" stroke-width="7.67"/><path class="g" d="M100.0 -95.0 L114.0 -107.0" stroke-width="6.39"/></g></g></g><ellipse class="soma" cx="0" cy="0" rx="80" ry="78" stroke-width="6.39"/><g class="m m-neutralna twarz"><g class="oczy"><g class="zr"><circle class="tf" cx="-32.0" cy="-10.0" r="10.0"/><circle class="bf" cx="-28.5" cy="-14.0" r="3.0"/><circle class="tf" cx="32.0" cy="-10.0" r="10.0"/><circle class="bf" cx="35.5" cy="-14.0" r="3.0"/></g></g><path class="t" d="M-20.0 22.0 C-8.0 32.0 8.0 32.0 20.0 22.0" stroke-width="6.82"/></g><g class="m m-zadowolona twarz"><path class="t" d="M-45.0 -10.0 A13.0 13.0 0 0 1 -19.0 -10.0" stroke-width="7.67"/><path class="t" d="M19.0 -10.0 A13.0 13.0 0 0 1 45.0 -10.0" stroke-width="7.67"/><path class="t" d="M-28.0 20.0 C-12.0 45.0 12.0 45.0 28.0 20.0" stroke-width="7.67"/></g><g class="m m-zdziwiona twarz"><g class="oczy"><circle class="bialko" cx="-32.0" cy="-10.0" r="15.0" stroke-width="5.12"/><g class="zr"><circle class="tf" cx="-32.0" cy="-10.0" r="7.0"/></g><circle class="bialko" cx="32.0" cy="-10.0" r="15.0" stroke-width="5.12"/><g class="zr"><circle class="tf" cx="32.0" cy="-10.0" r="7.0"/></g></g><g class="brew"><path class="t" d="M-47.0 -37.0 A16.0 16.0 0 0 1 -16.9 -37.0" stroke-width="5.97"/></g><g class="brew"><path class="t" d="M17.0 -37.0 A16.0 16.0 0 0 1 47.1 -37.0" stroke-width="5.97"/></g><ellipse class="tf usta-o" cx="0" cy="28" rx="9" ry="12"/></g><g class="m m-ostrzegajaca twarz"><g class="oczy"><circle class="tf" cx="-32.0" cy="-10.0" r="9.0"/><circle class="tf" cx="32.0" cy="-10.0" r="9.0"/></g><path class="t" d="M-49.0 -35.0 L-18.0 -25.0" stroke-width="7.67"/><path class="t" d="M49.0 -35.0 L18.0 -25.0" stroke-width="7.67"/><path class="t" d="M-20.0 28.0 L20.0 28.0" stroke-width="7.67"/></g></g></svg></div>
+  <p class="fbline" id="mpWynik" aria-live="polite"></p></div>
     </div>
   </div>
 
@@ -1036,6 +1135,16 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
   </div>
 </footer>
 
+<script>
+// Akson: zmiana stanu postaci; klasa .gra uruchamia jednorazową reakcję od nowa
+function aksonStan(svg, stan) {
+  if (!svg) return;
+  svg.classList.remove('gra');
+  svg.setAttribute('data-stan', stan);
+  svg.getBoundingClientRect();
+  svg.classList.add('gra');
+}
+</script>
 <script>
 'use strict';
 /* ═════════════════════ Narzędzia ═════════════════════ */
@@ -2509,6 +2618,7 @@ nawiguj();
   function pola() {
     sprawdzone = {};
     q('#mpWynik').textContent = '';
+    aksonStan(document.querySelector('#mpAkson svg'), 'spoczynek');
     q('#mpPola').replaceChildren(...puste.map((id, i) => {
       const inp = mk('input', { type: 'text', id: 'mpIn-' + id, autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false' });
       inp.addEventListener('focus', () => { if (wyb !== id) { wyb = id; odswiez(); } });
@@ -2535,6 +2645,7 @@ nawiguj();
     const w = q('#mpWynik');
     w.textContent = ok === puste.length ? `Wszystkie ${ok} pojęć na miejscu!` : `Dobrze: ${ok} z ${puste.length}.`;
     w.className = 'fbline ' + (ok === puste.length ? 'dobrze' : '');
+    aksonStan(document.querySelector('#mpAkson svg'), ok === puste.length ? 'sukces' : 'mysli');
     odswiez();
   }
   function pokaz() {
@@ -2545,6 +2656,7 @@ nawiguj();
     }
     q('#mpWynik').textContent = 'Odpowiedzi są na mapie. Spróbuj jeszcze raz z innymi pustymi polami.';
     q('#mpWynik').className = 'fbline';
+    aksonStan(document.querySelector('#mpAkson svg'), 'spoczynek');
     odswiez();
   }
   function losuj() {
