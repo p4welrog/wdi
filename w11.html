@@ -385,8 +385,10 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 /* ciemny motyw strony: kontury jaśniejsze, twarz i soma bez zmian */
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .akson { --ax-g: #7fb0e0; --ax-cien: rgba(127,176,224,.14); } }
 :root[data-theme="dark"] .akson { --ax-g: #7fb0e0; --ax-cien: rgba(127,176,224,.14); }
-:root[data-theme="dark"] .akson .soma, :root[data-theme="dark"] .akson .mielina { stroke: #1f4e79; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .akson .soma, :root:not([data-theme="light"]) .akson .mielina { stroke: #1f4e79; } }
+:root[data-theme="dark"] .akson .soma, :root[data-theme="dark"] .akson .mielina { stroke: #8fb7e0; }
+:root[data-theme="dark"] .akson:is([data-stan="spoczynek"], [data-stan="mysli"]) { --ax-c: #8fb7e0; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .akson .soma, :root:not([data-theme="light"]) .akson .mielina { stroke: #8fb7e0; }
+  :root:not([data-theme="light"]) .akson:is([data-stan="spoczynek"], [data-stan="mysli"]) { --ax-c: #8fb7e0; } }
 
 @media (prefers-reduced-motion: no-preference) {
   .akson .oczy, .akson .kolbka, .akson .promienie, .akson .brew, .akson .zr { transform-box: fill-box; transform-origin: center; }
