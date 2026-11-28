@@ -1155,7 +1155,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const odswiez = () => {
       const tekst = fb.textContent.trim();
       const k = fb.classList, dobrze = k.contains('dobrze') || k.contains('good'), zle = k.contains('zle') || k.contains('bad');
-      const stan = !tekst ? '' : dobrze ? 'sukces' : zle ? (k.contains('pul') ? 'uwaga' : 'mysli') : '';
+      const stan = !tekst ? '' : k.contains('pul') ? 'uwaga' : dobrze ? 'sukces' : zle ? 'mysli' : '';
       post.hidden = !stan;
       const klucz = stan + '|' + tekst;
       if (stan && klucz !== ostatni) aksonStan(svg, stan);
@@ -2078,6 +2078,13 @@ const PROGRAMY_STOP = [
     uwaga: 'suma_dzielnikow(n) to suma wszystkich dzielników n (łącznie z n), np. dla 6: 1 + 2 + 3 + 6 = 12.',
     wyj: 'Nikt nie wie. Program zatrzyma się wtedy i tylko wtedy, gdy istnieje nieparzysta liczba doskonała. Wiadomo tylko, że jeśli istnieje, jest większa od 10¹⁵⁰⁰. To jeden z najstarszych otwartych problemów matematyki.' },
 ];
+// typowe pułapki: [odpowiedź-pułapka, wyjaśnienie]
+const PUL_STOP = {
+  p4: ['T', 'i przyjmuje wartości 10, 7, 4, 1, −2… i przeskakuje zero.'],
+  p5: ['N', 'Pętla for bierze kolejne i z range, więc zmiana i w środku pętli nic nie psuje.'],
+  p6: ['T', '0.1 nie ma dokładnego zapisu dwójkowego (wykład 3), więc x mija 1.0 o włos.'],
+  p9: ['N', 'Bardzo długo to jeszcze nie nieskończenie.'],
+};
 const ODP_NAZWA = { T: 'zatrzyma się', N: 'nigdy się nie zatrzyma', '?': 'nie wiem', O: 'nikt nie wie' };
 
 const Stop = (() => {
@@ -2109,9 +2116,10 @@ const Stop = (() => {
     $('#hsTimer').textContent = (czas / 1000).toFixed(1) + ' s';
     const line = $('#hsFbLine');
     if (p.klucz === 'O') {
-      line.className = 'fbline otw';
-      line.textContent = o === '?' ? 'Nie wiesz — i nikt nie wie.' : `Odpowiedziałeś „${ODP_NAZWA[o]}”, ale tego nie wie nikt.`;
+      line.className = 'fbline otw' + (o === '?' ? '' : ' pul');
+      line.textContent = o === '?' ? 'Nie wiesz — i nikt nie wie.' : `Pułapka! Twoja odpowiedź: „${ODP_NAZWA[o]}”, ale tego dziś nikt nie wie. To otwarty problem matematyczny.`;
     } else if (o === p.klucz) { line.className = 'fbline dobrze'; line.textContent = `Dobrze — ${ODP_NAZWA[p.klucz]}.`; }
+    else if (PUL_STOP[p.id] && PUL_STOP[p.id][0] === o) { line.className = 'fbline zle pul'; line.textContent = `Pułapka! ${PUL_STOP[p.id][1]} Poprawna odpowiedź: ${ODP_NAZWA[p.klucz]}.`; }
     else { line.className = 'fbline zle'; line.textContent = `Poprawna odpowiedź: ${ODP_NAZWA[p.klucz]}.`; }
     $('#hsFbTxt').textContent = p.wyj;
     $('#hsFb').hidden = false;
@@ -2768,16 +2776,16 @@ const Jezyki = (() => {
   const PYT = [
     ['Identyfikatory w Pythonie (tylko ASCII): litera lub „_”, potem dowolnie wiele liter, cyfr i „_”.', 3, 'Wystarczą stany „początek”, „w środku identyfikatora” i „błąd”. Pamięć stała.'],
     ['Liczby w zapisie dwójkowym podzielne przez 3, np. 11, 110, 1001.', 3, 'Czytając bity od lewej, wystarczy pamiętać resztę z dzielenia przez 3: dopisanie bitu b zmienia resztę r na (2r + b) mod 3. Trzy stany.'],
-    ['Palindromy nad {a, b}, np. abba, aba.', 2, 'Trzeba zapamiętać pierwszą połowę i porównać ją z drugą w odwrotnej kolejności — to robi stos. Automat skończony nie zapamięta dowolnie długiej połowy.'],
-    ['Słowa nad {a, b}, w których jest tyle samo liter a co b, w dowolnej kolejności (np. abba, baab).', 2, 'Wystarczy licznik różnicy (a − b), ale może on rosnąć bez ograniczeń. Licznik to najprostszy stos; stała pamięć nie wystarczy.'],
+    ['Palindromy nad {a, b}, np. abba, aba.', 2, 'Trzeba zapamiętać pierwszą połowę i porównać ją z drugą w odwrotnej kolejności — to robi stos. Automat skończony nie zapamięta dowolnie długiej połowy.', [3], 'Automat skończony nie ma stosu ani licznika, a tu trzeba pamiętać dowolnie dużo.'],
+    ['Słowa nad {a, b}, w których jest tyle samo liter a co b, w dowolnej kolejności (np. abba, baab).', 2, 'Wystarczy licznik różnicy (a − b), ale może on rosnąć bez ograniczeń. Licznik to najprostszy stos; stała pamięć nie wystarczy.', [3], 'Automat skończony nie ma licznika, a różnica a − b może rosnąć bez końca.'],
     ['aⁿb²ⁿ: n liter a, potem dwa razy więcej liter b (n ≥ 1).', 2, 'Jak aⁿbⁿ: licznik (stos), tylko każde a „zamawia” dwa b. Gramatyka: S → a S b b | a b b.'],
     ['Słowa nad {a, b} kończące się na „ab”.', 3, 'Wystarczy pamiętać dwa ostatnie symbole: kilka stanów.'],
-    ['{aⁿbⁿ : 1 ≤ n ≤ 1000}', 3, 'Ten język jest skończony (1000 słów), a każdy język skończony jest regularny: automat może mieć osobny stan na każde n ≤ 1000. Ograniczenie n zmienia klasę.'],
-    ['aⁿbᵐ: najpierw co najmniej jedno a, potem co najmniej jedno b (n i m dowolne, niezależne).', 3, 'Nie trzeba porównywać n z m, więc nie trzeba liczyć. Wystarczą stany „czytam a” i „czytam b”. Porównaj z aⁿbⁿ.'],
+    ['{aⁿbⁿ : 1 ≤ n ≤ 1000}', 3, 'Ten język jest skończony (1000 słów), a każdy język skończony jest regularny: automat może mieć osobny stan na każde n ≤ 1000. Ograniczenie n zmienia klasę.', [2], 'Ograniczenie n ≤ 1000 robi z niego język skończony, a więc regularny.'],
+    ['aⁿbᵐ: najpierw co najmniej jedno a, potem co najmniej jedno b (n i m dowolne, niezależne).', 3, 'Nie trzeba porównywać n z m, więc nie trzeba liczyć. Wystarczą stany „czytam a” i „czytam b”. Porównaj z aⁿbⁿ.', [2], 'Wygląda jak aⁿbⁿ, ale nie trzeba porównywać n z m.'],
     ['aᵖ, gdzie p jest liczbą pierwszą (a, aa, aaa, aaaaa, …).', 1, 'Nie jest bezkontekstowy (bez dowodu; dla alfabetu jednoliterowego języki bezkontekstowe są regularne, a ten nie jest). Sprawdzenie pierwszości długości mieści się w pamięci proporcjonalnej do długości słowa.'],
     ['a^(n²): słowa, których długość jest kwadratem liczby naturalnej (a, aaaa, aaaaaaaaa, …).', 1, 'Jak przy liczbach pierwszych: to nie jest język bezkontekstowy (bez dowodu), ale da się go rozpoznać w pamięci liniowej względem długości słowa.'],
     ['Programy w Pythonie, które zatrzymują się po uruchomieniu bez danych wejściowych.', 0, 'To język stopu. Maszyna Turinga potwierdzi zatrzymanie, uruchamiając program, ale dla programów zapętlonych nie da odpowiedzi „nie”. Klasa 0 i nierozstrzygalny (W4).'],
-    ['Wszystkie słowa nad {a, b} (Σ*), łącznie ze słowem pustym.', 3, 'Automat z jednym stanem akceptującym wszystko. Większy język nie znaczy trudniejszy: Σ* zawiera każdy inny język nad {a, b}.'],
+    ['Wszystkie słowa nad {a, b} (Σ*), łącznie ze słowem pustym.', 3, 'Automat z jednym stanem akceptującym wszystko. Większy język nie znaczy trudniejszy: Σ* zawiera każdy inny język nad {a, b}.', [0, 1], 'Większy język nie znaczy trudniejszy.'],
   ];
   let kol = [], nr = 0, dobre = 0, odp = false;
   function kStart() { kol = [...PYT].sort(() => Math.random() - 0.5).slice(0, 10); nr = 0; dobre = 0; kPokaz(); }
@@ -2795,9 +2803,10 @@ const Jezyki = (() => {
   }
   function kOdp(k, btn) {
     if (odp || nr >= kol.length) return;
-    odp = true; const [, dob, wyj] = kol[nr];
+    odp = true; const [, dob, wyj, pulK, pulT] = kol[nr];
     for (const b of $$('#klOdp button')) { b.disabled = true; if (+b.dataset.k === dob) b.className = 'btn dobra'; }
     if (k === dob) { dobre++; $('#klFb').className = 'fbline dobrze'; $('#klFb').textContent = 'Dobrze.'; }
+    else if (pulK && pulK.includes(k)) { btn.className = 'btn ghost zla'; $('#klFb').className = 'fbline zle pul'; $('#klFb').textContent = `Pułapka! ${pulT} Najniższa klasa to ${dob}.`; }
     else { btn.className = 'btn ghost zla'; $('#klFb').className = 'fbline zle'; $('#klFb').textContent = `Nie — najniższa klasa to ${dob}.`; }
     $('#klWyj').textContent = wyj; $('#klWynik').textContent = `poprawne: ${dobre}`;
     $('#klDalej').hidden = false;

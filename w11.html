@@ -1022,7 +1022,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const odswiez = () => {
       const tekst = fb.textContent.trim();
       const k = fb.classList, dobrze = k.contains('dobrze') || k.contains('good'), zle = k.contains('zle') || k.contains('bad');
-      const stan = !tekst ? '' : dobrze ? 'sukces' : zle ? (k.contains('pul') ? 'uwaga' : 'mysli') : '';
+      const stan = !tekst ? '' : k.contains('pul') ? 'uwaga' : dobrze ? 'sukces' : zle ? 'mysli' : '';
       post.hidden = !stan;
       const klucz = stan + '|' + tekst;
       if (stan && klucz !== ostatni) aksonStan(svg, stan);
@@ -1216,6 +1216,7 @@ function quizWyboru(pre, pozycje, opcjeDom, ileWRundzie = pozycje.length) {
     for (const b of $$(`#${pre}Odp button`)) { b.disabled = true; if (b.textContent === p.ok) b.className = 'btn dobra'; }
     const fb = $(`#${pre}Fb`);
     if (o === p.ok) { dobre++; fb.className = 'fbline dobrze'; fb.textContent = 'Dobrze.'; }
+    else if (p.pul && p.pul[0].includes(o)) { btn.className = 'btn zla'; fb.className = 'fbline zle pul'; fb.textContent = `Pułapka! ${p.pul[1]} Poprawnie: ${p.ok}.`; }
     else { btn.className = 'btn zla'; fb.className = 'fbline zle'; fb.textContent = `Nie — ${p.ok}.`; }
     $(`#${pre}Wyj`).textContent = p.wyj; $(`#${pre}Wynik`).textContent = `poprawne: ${dobre}`;
     $(`#${pre}Dalej`).hidden = false; $(`#${pre}Dalej`).focus();
@@ -1699,12 +1700,12 @@ const Architektury = (() => {
   const W3 = ['prezentacja', 'logika', 'dane'], KS = ['klient–serwer', 'peer-to-peer'];
   const POZ = [
     { q: 'Przycisk „Zapisz się” i komunikat „Zapisano!” w przeglądarce.', ok: 'prezentacja', opcje: W3, wyj: 'To, co widzi i klika student, to warstwa prezentacji.' },
-    { q: 'Sprawdzenie, czy w grupie jest jeszcze miejsce (najwyżej 30 osób).', ok: 'logika', opcje: W3, wyj: 'Reguła biznesowa należy do logiki na serwerze. Przeglądarkę użytkownik może obejść, serwera — nie.' },
+    { q: 'Sprawdzenie, czy w grupie jest jeszcze miejsce (najwyżej 30 osób).', ok: 'logika', opcje: W3, wyj: 'Reguła biznesowa należy do logiki na serwerze. Przeglądarkę użytkownik może obejść, serwera — nie.', pul: [['prezentacja'], 'Sprawdzenie w przeglądarce da się obejść; regułę musi pilnować serwer.'] },
     { q: 'Tabela zapisów: kto, do której grupy i kiedy się zapisał.', ok: 'dane', opcje: W3, wyj: 'Trwałe przechowywanie to warstwa danych (baza danych).' },
     { q: 'Sprawdzenie, czy nowe zajęcia nie kolidują z planem studenta.', ok: 'logika', opcje: W3, wyj: 'Porównanie terminów to obliczenie według reguł — logika. Dane o planie leżą w bazie, ale decyzję podejmuje serwer aplikacji.' },
     { q: 'Ekran logowania w aplikacji mobilnej.', ok: 'prezentacja', opcje: W3, wyj: 'Aplikacja mobilna to druga prezentacja tej samej logiki — można ją dodać bez zmiany bazy danych.' },
     { q: 'Lista kursów z limitami miejsc, zapisana trwale.', ok: 'dane', opcje: W3, wyj: 'Dane o kursach przechowuje baza. Logika z nich korzysta, prezentacja je pokazuje.' },
-    { q: 'Wyszarzenie przycisku „Zapisz się”, gdy brak miejsc.', ok: 'prezentacja', opcje: W3, wyj: 'To wygoda dla użytkownika w prezentacji. Nie zastępuje sprawdzenia w logice: ktoś może wysłać żądanie z pominięciem przycisku.' },
+    { q: 'Wyszarzenie przycisku „Zapisz się”, gdy brak miejsc.', ok: 'prezentacja', opcje: W3, wyj: 'To wygoda dla użytkownika w prezentacji. Nie zastępuje sprawdzenia w logice: ktoś może wysłać żądanie z pominięciem przycisku.', pul: [['logika'], 'Wyszarzony przycisk to tylko wygoda w prezentacji, nie zabezpieczenie.'] },
     { q: 'Naliczenie opłaty za powtarzany przedmiot.', ok: 'logika', opcje: W3, wyj: 'Obliczenie według regulaminu — logika.' },
     { q: 'Przeglądarka pobiera stronę główną uczelni.', ok: 'klient–serwer', opcje: KS, wyj: 'Przeglądarka (klient) wysyła żądanie, serwer WWW odpowiada.' },
     { q: 'BitTorrent: pobierasz kawałki pliku od wielu osób i jednocześnie wysyłasz innym te, które już masz.', ok: 'peer-to-peer', opcje: KS, wyj: 'Każdy węzeł jest jednocześnie klientem i serwerem.' },
@@ -1775,14 +1776,14 @@ const Wirtualizacja = (() => {
   const VKE = ['maszyna wirtualna', 'kontener', 'emulacja (np. QEMU)'], CH = ['IaaS', 'PaaS', 'SaaS', 'to nie jest chmura'];
   const SCEN = [
     { q: 'Chcesz sprawdzić swój program pod trzema dystrybucjami Linuksa (różne biblioteki i narzędzia) na laptopie z Linuksem — szybko i bez instalowania trzech systemów.', ok: 'kontener', opcje: VKE, wyj: 'Dystrybucje różnią się narzędziami i bibliotekami, a jądro może być wspólne. Kontener z obrazem każdej dystrybucji startuje szybko.' },
-    { q: 'Testujesz własną, zmodyfikowaną wersję jądra Linuksa.', ok: 'maszyna wirtualna', opcje: VKE, wyj: 'Kontener korzysta z jądra gospodarza, więc nie da się w nim uruchomić innego jądra. Maszyna wirtualna ma własny system z własnym jądrem.' },
-    { q: 'Program skompilowany na procesor ARM chcesz uruchomić na komputerze z procesorem x86.', ok: 'emulacja (np. QEMU)', opcje: VKE, wyj: 'Wirtualizacja wykonuje rozkazy wprost na procesorze, więc wymaga tej samej architektury. Inny zestaw rozkazów trzeba emulować rozkaz po rozkazie — jak uniwersalna maszyna Turinga (W4). Działa, ale wolniej.' },
-    { q: 'Archiwalny program działa tylko w starym systemie Windows, a masz nowy komputer z Linuksem.', ok: 'maszyna wirtualna', opcje: VKE, wyj: 'Potrzebny jest inny system operacyjny (inne jądro), więc maszyna wirtualna. Kontener tu nie pomoże.' },
+    { q: 'Testujesz własną, zmodyfikowaną wersję jądra Linuksa.', ok: 'maszyna wirtualna', opcje: VKE, wyj: 'Kontener korzysta z jądra gospodarza, więc nie da się w nim uruchomić innego jądra. Maszyna wirtualna ma własny system z własnym jądrem.', pul: [['kontener'], 'Kontener używa jądra gospodarza, więc nie uruchomi innego jądra.'] },
+    { q: 'Program skompilowany na procesor ARM chcesz uruchomić na komputerze z procesorem x86.', ok: 'emulacja (np. QEMU)', opcje: VKE, wyj: 'Wirtualizacja wykonuje rozkazy wprost na procesorze, więc wymaga tej samej architektury. Inny zestaw rozkazów trzeba emulować rozkaz po rozkazie — jak uniwersalna maszyna Turinga (W4). Działa, ale wolniej.', pul: [['maszyna wirtualna'], 'Wirtualizacja wymaga tej samej architektury procesora; inny zestaw rozkazów trzeba emulować.'] },
+    { q: 'Archiwalny program działa tylko w starym systemie Windows, a masz nowy komputer z Linuksem.', ok: 'maszyna wirtualna', opcje: VKE, wyj: 'Potrzebny jest inny system operacyjny (inne jądro), więc maszyna wirtualna. Kontener tu nie pomoże.', pul: [['kontener'], 'Kontener używa jądra gospodarza, więc nie uruchomi innego systemu.'] },
     { q: 'Firma przenosi serwery do chmury, ale chce sama instalować system i całe oprogramowanie.', ok: 'IaaS', opcje: CH, wyj: 'Infrastruktura jako usługa: dostajesz maszyny wirtualne, dyski i sieć; systemem i aplikacjami zarządzasz sam.' },
     { q: 'Wgrywasz swoją aplikację webową, a platforma sama ją uruchamia, aktualizuje system i dokłada kopie przy dużym ruchu.', ok: 'PaaS', opcje: CH, wyj: 'Platforma jako usługa: zarządzasz tylko swoim kodem i danymi.' },
     { q: 'Dział kadr korzysta z poczty i dokumentów w przeglądarce.', ok: 'SaaS', opcje: CH, wyj: 'Oprogramowanie jako usługa: gotowa aplikacja; zarządzasz tylko swoimi danymi.' },
     { q: 'Uczelnia wynajmuje miejsce, prąd i łącze w cudzej serwerowni dla własnego serwera.', ok: 'to nie jest chmura', opcje: CH, wyj: 'To kolokacja: brak samoobsługi na żądanie, elastyczności i rozliczania za zużycie.' },
-    { q: 'Uruchamiasz kontenery Dockera na laptopie bez dostępu do internetu.', ok: 'to nie jest chmura', opcje: CH, wyj: 'Docker to narzędzie do kontenerów, nie usługa chmurowa. Działa także zupełnie lokalnie.' },
+    { q: 'Uruchamiasz kontenery Dockera na laptopie bez dostępu do internetu.', ok: 'to nie jest chmura', opcje: CH, wyj: 'Docker to narzędzie do kontenerów, nie usługa chmurowa. Działa także zupełnie lokalnie.', pul: [['IaaS', 'PaaS'], 'Kontener to nie chmura.'] },
   ];
   function init() {
     $('#wzN').addEventListener('input', warstwy); $('#wzWin').addEventListener('change', warstwy); warstwy();

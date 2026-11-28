@@ -1208,7 +1208,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const odswiez = () => {
       const tekst = fb.textContent.trim();
       const k = fb.classList, dobrze = k.contains('dobrze') || k.contains('good'), zle = k.contains('zle') || k.contains('bad');
-      const stan = !tekst ? '' : dobrze ? 'sukces' : zle ? (k.contains('pul') ? 'uwaga' : 'mysli') : '';
+      const stan = !tekst ? '' : k.contains('pul') ? 'uwaga' : dobrze ? 'sukces' : zle ? 'mysli' : '';
       post.hidden = !stan;
       const klucz = stan + '|' + tekst;
       if (stan && klucz !== ostatni) aksonStan(svg, stan);
@@ -2383,7 +2383,7 @@ const Tekst = (() => {
     const fb = $('#u8Fb'); fb.innerHTML = '';
     const cp0 = zn.codePointAt(0);
     if (r.t !== undefined && r.t.replace(/^0+/, '') === cp0.toString(16).toUpperCase() && cp0 >= 0x80) {
-      proby++; fb.className = 'qfb bad'; fb.append('Jeszcze nie.', h('span', { class: 'hint', text: diagnoza([], [0, 0], cp0, true) })); return;
+      proby++; fb.className = 'qfb bad pul'; fb.append('Pułapka!', h('span', { class: 'hint', text: diagnoza([], [0, 0], cp0, true) })); return;
     }
     if (r.err) { fb.className = 'qfb bad'; fb.textContent = r.err; return; }
     const dobre = utf8(zn); const cp = zn.codePointAt(0);
@@ -2392,8 +2392,10 @@ const Tekst = (() => {
       fb.className = 'qfb good'; fb.append(`Dobrze: ${zn} = ${uplus(cp)} → ${dobre.map(hex2).join(' ')}.`);
       return;
     }
-    proby++; fb.className = 'qfb bad';
-    fb.append('Jeszcze nie.', h('span', { class: 'hint', text: diagnoza(r.b, dobre, cp) || 'Porównaj z tabelą „Napis pod lupą” albo użyj „Krok po kroku”.' }));
+    proby++;
+    const dg = diagnoza(r.b, dobre, cp), pul = !!dg && (dg.startsWith('To jest numer') || dg.startsWith('Bajty są dobre'));
+    fb.className = 'qfb bad' + (pul ? ' pul' : '');
+    fb.append(pul ? 'Pułapka!' : 'Jeszcze nie.', h('span', { class: 'hint', text: dg || 'Porównaj z tabelą „Napis pod lupą” albo użyj „Krok po kroku”.' }));
     if (proby >= 2) fb.append(h('span', { class: 'hint', text: 'Możesz przejść zamianę krok po kroku.' }));
   }
   function kroki() {

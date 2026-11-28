@@ -1123,7 +1123,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const odswiez = () => {
       const tekst = fb.textContent.trim();
       const k = fb.classList, dobrze = k.contains('dobrze') || k.contains('good'), zle = k.contains('zle') || k.contains('bad');
-      const stan = !tekst ? '' : dobrze ? 'sukces' : zle ? (k.contains('pul') ? 'uwaga' : 'mysli') : '';
+      const stan = !tekst ? '' : k.contains('pul') ? 'uwaga' : dobrze ? 'sukces' : zle ? 'mysli' : '';
       post.hidden = !stan;
       const klucz = stan + '|' + tekst;
       if (stan && klucz !== ostatni) aksonStan(svg, stan);
@@ -1885,8 +1885,9 @@ const Operand = (() => {
       else if (Number(b.dataset.v) === v) b.classList.add('zla');
     }
     const line = $('#opFbLine');
-    line.className = 'fbline ' + (ok ? 'dobrze' : 'zle');
-    line.textContent = ok ? 'Dobrze!' : `Nie — poprawnie: ${q.ok}.`;
+    const pul = !ok && /to (byłby adres w )?tryb/.test(opisBledu || '');
+    line.className = 'fbline ' + (ok ? 'dobrze' : 'zle') + (pul ? ' pul' : '');
+    line.textContent = ok ? 'Dobrze!' : pul ? `Pułapka! Pomylone tryby adresowania — poprawnie: ${q.ok}.` : `Nie — poprawnie: ${q.ok}.`;
     $('#opDroga').textContent = q.droga + (q.rozkaz === 'STORE' ? `; STORE zapisze AC pod adres ${q.ok}` : q.rozkaz === 'JUMP' ? `; PC ← ${q.ok}` : '');
     $('#opBlad').textContent = ok ? '' : `Twoja odpowiedź: ${opisBledu}.`;
     rysujPamiec(q, q.czytane);
