@@ -428,6 +428,9 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 @keyframes ax-rozgl { 0%, 15%, 85%, 100% { transform: translate(0, 0); } 25%, 45% { transform: translate(-4px, -2px); } 55%, 75% { transform: translate(4px, -1px); } }
 @keyframes ax-iskry { 0%, 40%, 50%, 60%, 100% { opacity: 1; } 45%, 55% { opacity: .15; } }
 @keyframes ax-grozi-cicho { 0%, 55%, 100% { transform: rotate(0); } 65% { transform: rotate(-10deg); } 75% { transform: rotate(9deg); } 85% { transform: rotate(-6deg); } 92% { transform: rotate(0); } }
+
+.think .ax-mini { float: right; width: 46px; margin: -6px -4px 4px 12px; }
+@media (max-width: 480px) { .think .ax-mini { width: 38px; } }
 </style>
 </head>
 <body>
@@ -1093,6 +1096,21 @@ function aksonStan(svg, stan) {
   svg.getBoundingClientRect();
   svg.classList.add('gra');
 }
+// Akson w ramkach „Do przemyślenia”: zdziwiony, gdy otwarta jest choć jedna odpowiedź.
+document.addEventListener('DOMContentLoaded', () => {
+  const wzor = document.querySelector('.ax-powitanie svg');
+  if (!wzor) return;
+  for (const box of document.querySelectorAll('.think')) {
+    const post = document.createElement('div'); post.className = 'ax-mini';
+    const svg = wzor.cloneNode(true); svg.setAttribute('data-stan', 'spoczynek'); svg.classList.remove('gra');
+    post.append(svg); box.prepend(post);
+    box.addEventListener('toggle', () => {
+      const otwarta = !!box.querySelector('details.odp[open]');
+      const stan = otwarta ? 'zdziwienie' : 'spoczynek';
+      if (svg.getAttribute('data-stan') !== stan) aksonStan(svg, stan);
+    }, true);
+  }
+});
 // Akson przy wynikach ćwiczeń: kopia postaci z sekcji Start obok każdej linii wyniku.
 // Pojawia się po pierwszym wyniku: .dobrze → sukces, .zle → myśli; bez oceny znika.
 document.addEventListener('DOMContentLoaded', () => {
@@ -3099,7 +3117,7 @@ nawiguj();
     }
     q('#mpWynik').textContent = 'Odpowiedzi są na mapie. Spróbuj jeszcze raz z innymi pustymi polami.';
     q('#mpWynik').className = 'fbline';
-    aksonStan(document.querySelector('#mpAkson svg'), 'spoczynek');
+    aksonStan(document.querySelector('#mpAkson svg'), 'zdziwienie');
     odswiez();
   }
   function losuj() {
