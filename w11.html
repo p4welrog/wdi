@@ -360,7 +360,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 .ax-powitanie .lead { margin: 0; min-width: 0; }
 .ax-wynik { display: flex; gap: 12px; align-items: center; }
 .ax-wynik .ax-postac { width: 60px; flex: none; }
-.ax-wynik .fbline { min-width: 0; }
+.ax-wynik .fbline, .ax-wynik .qfb { min-width: 0; flex: 1; }
 @media (max-width: 480px) { .ax-powitanie .ax-postac { width: 68px; } }
 /* Akson — maskotka WdI. Stany: data-stan = spoczynek | mysli | sukces | zdziwienie | uwaga */
 .akson { --ax-g: #1f4e79; --ax-t: #1a1a1a; --ax-soma: #dde5ec; --ax-mielina: #9aafc3; --ax-c: #1f4e79; --ax-cien: rgba(31,78,121,.12);
@@ -1008,11 +1008,12 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 });
 // Akson przy wynikach ćwiczeń: kopia postaci z sekcji Start obok każdej linii wyniku.
-// Pojawia się po pierwszym wyniku: .dobrze → sukces, .zle → myśli; bez oceny znika.
+// Pojawia się po pierwszym wyniku: .dobrze/.good → sukces, .zle/.bad → myśli,
+// a rozpoznany typowy błąd (.pul) → uwaga; bez oceny znika.
 document.addEventListener('DOMContentLoaded', () => {
   const wzor = document.querySelector('.ax-powitanie svg');
   if (!wzor) return;
-  for (const fb of document.querySelectorAll('p.fbline:not(#mpWynik)')) {
+  for (const fb of document.querySelectorAll('p.fbline:not(#mpWynik), .qfb')) {
     const owin = document.createElement('div'); owin.className = 'ax-wynik';
     const post = document.createElement('div'); post.className = 'ax-postac'; post.hidden = true;
     const svg = wzor.cloneNode(true); svg.setAttribute('data-stan', 'spoczynek'); svg.classList.remove('gra');
@@ -1020,7 +1021,8 @@ document.addEventListener('DOMContentLoaded', () => {
     let ostatni = '';
     const odswiez = () => {
       const tekst = fb.textContent.trim();
-      const stan = !tekst ? '' : fb.classList.contains('dobrze') ? 'sukces' : fb.classList.contains('zle') ? 'mysli' : '';
+      const k = fb.classList, dobrze = k.contains('dobrze') || k.contains('good'), zle = k.contains('zle') || k.contains('bad');
+      const stan = !tekst ? '' : dobrze ? 'sukces' : zle ? (k.contains('pul') ? 'uwaga' : 'mysli') : '';
       post.hidden = !stan;
       const klucz = stan + '|' + tekst;
       if (stan && klucz !== ostatni) aksonStan(svg, stan);
@@ -1669,9 +1671,9 @@ const Pamiec = (() => {
     if (s === null || p === null) { fb.className = 'fbline zle'; fb.textContent = 'Wpisz obie liczby szesnastkowo.'; return; }
     if (s === Z.s && p === Z.p) { Z.zal = true; ok++; $('#pzIleOk').textContent = ok; fb.className = 'fbline dobrze'; fb.textContent = `Dobrze: strona ${hx(Z.s, 5)}, przesunięcie ${hx(Z.p, 3)}.`; hn.textContent = 'Wpisz ten adres w kalkulator powyżej, żeby zobaczyć adres fizyczny.'; return; }
     Z.proby++; fb.className = 'fbline zle'; fb.textContent = 'Jeszcze nie.';
-    if (p === Z.a % 256 || p === Z.a % 65536) hn.textContent = 'Strona ma 4 KiB = 2¹² B, więc przesunięcie to 12 bitów = dokładnie 3 ostatnie cyfry szesnastkowe.';
-    else if (s === Z.a) hn.textContent = 'To cały adres. Numer strony to adres bez 3 ostatnich cyfr szesnastkowych.';
-    else if (s === Math.floor(Z.a / 256) || s === Math.floor(Z.a / 65536)) hn.textContent = 'Odcinasz złą liczbę cyfr: 12 bitów przesunięcia to 3 cyfry szesnastkowe.';
+    if (p === Z.a % 256 || p === Z.a % 65536) { fb.classList.add('pul'); hn.textContent = 'Pułapka: strona ma 4 KiB = 2¹² B, więc przesunięcie to 12 bitów = dokładnie 3 ostatnie cyfry szesnastkowe.'; }
+    else if (s === Z.a) { fb.classList.add('pul'); hn.textContent = 'Pułapka: to cały adres. Numer strony to adres bez 3 ostatnich cyfr szesnastkowych.'; }
+    else if (s === Math.floor(Z.a / 256) || s === Math.floor(Z.a / 65536)) { fb.classList.add('pul'); hn.textContent = 'Pułapka: odcinasz złą liczbę cyfr: 12 bitów przesunięcia to 3 cyfry szesnastkowe.'; }
     else hn.textContent = Z.proby >= 2 ? `Odpowiedź: strona ${hx(Z.s, 5)}, przesunięcie ${hx(Z.p, 3)}.` : 'Podziel adres: wszystko poza 3 ostatnimi cyframi szesnastkowymi to numer strony.';
   }
   function init() {

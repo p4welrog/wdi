@@ -400,7 +400,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 .ax-powitanie .lead { margin: 0; min-width: 0; }
 .ax-wynik { display: flex; gap: 12px; align-items: center; }
 .ax-wynik .ax-postac { width: 60px; flex: none; }
-.ax-wynik .fbline { min-width: 0; }
+.ax-wynik .fbline, .ax-wynik .qfb { min-width: 0; flex: 1; }
 @media (max-width: 480px) { .ax-powitanie .ax-postac { width: 68px; } }
 /* Akson — maskotka WdI. Stany: data-stan = spoczynek | mysli | sukces | zdziwienie | uwaga */
 .akson { --ax-g: #1f4e79; --ax-t: #1a1a1a; --ax-soma: #dde5ec; --ax-mielina: #9aafc3; --ax-c: #1f4e79; --ax-cien: rgba(31,78,121,.12);
@@ -1194,11 +1194,12 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 });
 // Akson przy wynikach ćwiczeń: kopia postaci z sekcji Start obok każdej linii wyniku.
-// Pojawia się po pierwszym wyniku: .dobrze → sukces, .zle → myśli; bez oceny znika.
+// Pojawia się po pierwszym wyniku: .dobrze/.good → sukces, .zle/.bad → myśli,
+// a rozpoznany typowy błąd (.pul) → uwaga; bez oceny znika.
 document.addEventListener('DOMContentLoaded', () => {
   const wzor = document.querySelector('.ax-powitanie svg');
   if (!wzor) return;
-  for (const fb of document.querySelectorAll('p.fbline:not(#mpWynik)')) {
+  for (const fb of document.querySelectorAll('p.fbline:not(#mpWynik), .qfb')) {
     const owin = document.createElement('div'); owin.className = 'ax-wynik';
     const post = document.createElement('div'); post.className = 'ax-postac'; post.hidden = true;
     const svg = wzor.cloneNode(true); svg.setAttribute('data-stan', 'spoczynek'); svg.classList.remove('gra');
@@ -1206,7 +1207,8 @@ document.addEventListener('DOMContentLoaded', () => {
     let ostatni = '';
     const odswiez = () => {
       const tekst = fb.textContent.trim();
-      const stan = !tekst ? '' : fb.classList.contains('dobrze') ? 'sukces' : fb.classList.contains('zle') ? 'mysli' : '';
+      const k = fb.classList, dobrze = k.contains('dobrze') || k.contains('good'), zle = k.contains('zle') || k.contains('bad');
+      const stan = !tekst ? '' : dobrze ? 'sukces' : zle ? (k.contains('pul') ? 'uwaga' : 'mysli') : '';
       post.hidden = !stan;
       const klucz = stan + '|' + tekst;
       if (stan && klucz !== ostatni) aksonStan(svg, stan);
@@ -1433,7 +1435,7 @@ const Quiz = (() => {
     if (z1 === 2 && (z2 === 16 || z2 === 8)) {
       const k = z2 === 16 ? 4 : 3; const b = v.toString(2);
       const zLewej = (padP) => { let w = ''; for (let i = 0; i < b.length; i += k) { let g = b.slice(i, i + k); if (padP) g = g.padEnd(k, '0'); w += naP(parseInt(g, 2), z2); } return w.replace(/^0+(?=.)/, ''); };
-      if (odp === zLewej(true) || odp === zLewej(false)) return `Grupujesz od lewej. Grupy po ${k} bity tworzymy od prawej (od najmłodszego bitu), a niepełną grupę uzupełniamy zerami z lewej strony.`;
+      if (odp === zLewej(true) || odp === zLewej(false)) return `Pułapka: grupujesz od lewej. Grupy po ${k} bity tworzymy od prawej (od najmłodszego bitu), a niepełną grupę uzupełniamy zerami z lewej strony.`;
     }
     if (z1 === 16 && z2 === 2) {
       const bez = naP(v, 16).split('').map((c) => parseInt(c, 16).toString(2)).join('').replace(/^0+(?=.)/, '');
@@ -1459,8 +1461,8 @@ const Quiz = (() => {
       fb.className = 'qfb good'; fb.append('Dobrze: ', zp(naP(z.v, z.z1), z.z1), ' = ', zp(naP(z.v, z.z2), z.z2), '.');
       return;
     }
-    proby++; fb.className = 'qfb bad';
-    fb.append('Jeszcze nie.', h('span', { class: 'hint', text: diagnoza(odp) || 'Wpisz tę liczbę w kalkulator powyżej i porównaj zapisy albo przejdź zamianę krok po kroku.' }));
+    proby++; const diag = diagnoza(odp); fb.className = 'qfb bad' + (diag && diag.startsWith('Pułapka') ? ' pul' : '');
+    fb.append('Jeszcze nie.', h('span', { class: 'hint', text: diag || 'Wpisz tę liczbę w kalkulator powyżej i porównaj zapisy albo przejdź zamianę krok po kroku.' }));
     if (proby >= 2) $('#pzShow').hidden = false;
   }
   function init() {
@@ -1526,7 +1528,8 @@ const Grupy = (() => {
     if (cuts.size && rowne(cuts, zLewej())) {
       const g = grupyZ(cuts); const ost = g[g.length - 1];
       const zle = parseInt(g.map((x) => x.padEnd(k, '0')).join(''), 2);
-      fb.append('Tniesz od lewej.', h('span', { class: 'hint', text: `Ostatnia grupa (${ost}) ma ${ost.length} ${ost.length === 1 ? 'bit' : 'bity'}. Żeby była pełna, trzeba by dopisać zera z prawej, a to zmienia liczbę: ${fmtInt(v)} zamieniłoby się w ${fmtInt(zle)}. Tnij od prawej, od najmłodszego bitu.` }));
+      fb.className = 'qfb bad pul';
+      fb.append('Pułapka: tniesz od lewej.', h('span', { class: 'hint', text: `Ostatnia grupa (${ost}) ma ${ost.length} ${ost.length === 1 ? 'bit' : 'bity'}. Żeby była pełna, trzeba by dopisać zera z prawej, a to zmienia liczbę: ${fmtInt(v)} zamieniłoby się w ${fmtInt(zle)}. Tnij od prawej, od najmłodszego bitu.` }));
       return;
     }
     const g = grupyZ(cuts);
@@ -1839,7 +1842,7 @@ const U2 = (() => {
     fb.className = 'qfb bad'; fb.append('Jeszcze nie.');
     const hint = (t) => fb.append(h('span', { class: 'hint', text: t }));
     if (!okR) hint(`Wynik: dodaj kolumnami od prawej i zapisz tylko 4 najmłodsze bity. Bit, który wypada na piątą pozycję, to właśnie przeniesienie C.`);
-    if (!okC && !okV && C !== V) hint('Zamieniłeś przeniesienie z nadmiarem. C mówi, czy jakiś bit wypadł poza słowo. OF mówi, czy wynik ma zły znak w U2.');
+    if (!okC && !okV && C !== V) { fb.classList.add('pul'); hint('Pułapka: przeniesienie pomylone z nadmiarem. C mówi, czy jakiś bit wypadł poza słowo. OF mówi, czy wynik ma zły znak w U2.'); }
     else {
       if (!okC) hint(C ? 'Przeniesienie jest: suma bez znaku wynosi ' + sum + ', a to więcej niż 15.' : 'Przeniesienia nie ma: suma bez znaku wynosi ' + sum + ', mieści się w 4 bitach.');
       if (!okV) hint(V ? 'Nadmiar jest: oba składniki mają ten sam znak, a wynik ma przeciwny.' : ((a & 8) !== (b & 8) ? 'Nadmiaru nie ma: przy różnych znakach składników nadmiar jest niemożliwy.' : 'Nadmiaru nie ma: znak wyniku zgadza się ze znakiem składników.'));

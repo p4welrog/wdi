@@ -343,7 +343,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 .ax-powitanie .lead { margin: 0; min-width: 0; }
 .ax-wynik { display: flex; gap: 12px; align-items: center; }
 .ax-wynik .ax-postac { width: 60px; flex: none; }
-.ax-wynik .fbline { min-width: 0; }
+.ax-wynik .fbline, .ax-wynik .qfb { min-width: 0; flex: 1; }
 @media (max-width: 480px) { .ax-powitanie .ax-postac { width: 68px; } }
 /* Akson — maskotka WdI. Stany: data-stan = spoczynek | mysli | sukces | zdziwienie | uwaga */
 .akson { --ax-g: #1f4e79; --ax-t: #1a1a1a; --ax-soma: #dde5ec; --ax-mielina: #9aafc3; --ax-c: #1f4e79; --ax-cien: rgba(31,78,121,.12);
@@ -1126,11 +1126,12 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 });
 // Akson przy wynikach ćwiczeń: kopia postaci z sekcji Start obok każdej linii wyniku.
-// Pojawia się po pierwszym wyniku: .dobrze → sukces, .zle → myśli; bez oceny znika.
+// Pojawia się po pierwszym wyniku: .dobrze/.good → sukces, .zle/.bad → myśli,
+// a rozpoznany typowy błąd (.pul) → uwaga; bez oceny znika.
 document.addEventListener('DOMContentLoaded', () => {
   const wzor = document.querySelector('.ax-powitanie svg');
   if (!wzor) return;
-  for (const fb of document.querySelectorAll('p.fbline:not(#mpWynik)')) {
+  for (const fb of document.querySelectorAll('p.fbline:not(#mpWynik), .qfb')) {
     const owin = document.createElement('div'); owin.className = 'ax-wynik';
     const post = document.createElement('div'); post.className = 'ax-postac'; post.hidden = true;
     const svg = wzor.cloneNode(true); svg.setAttribute('data-stan', 'spoczynek'); svg.classList.remove('gra');
@@ -1138,7 +1139,8 @@ document.addEventListener('DOMContentLoaded', () => {
     let ostatni = '';
     const odswiez = () => {
       const tekst = fb.textContent.trim();
-      const stan = !tekst ? '' : fb.classList.contains('dobrze') ? 'sukces' : fb.classList.contains('zle') ? 'mysli' : '';
+      const k = fb.classList, dobrze = k.contains('dobrze') || k.contains('good'), zle = k.contains('zle') || k.contains('bad');
+      const stan = !tekst ? '' : dobrze ? 'sukces' : zle ? (k.contains('pul') ? 'uwaga' : 'mysli') : '';
       post.hidden = !stan;
       const klucz = stan + '|' + tekst;
       if (stan && klucz !== ostatni) aksonStan(svg, stan);
@@ -1255,10 +1257,10 @@ const Struktury = (() => {
       $('#zgOdpWpis').hidden = true; $('#zgOdpWybor').hidden = false;
     }
   }
-  function ocen(ok, txt) {
+  function ocen(ok, txt, pul = false) {
     zg.done = true; if (ok) punkty++;
-    $('#zgFb').className = 'fbline ' + (ok ? 'dobrze' : 'zle');
-    $('#zgFb').textContent = (ok ? 'Dobrze! ' : 'Nie. ') + txt;
+    $('#zgFb').className = 'fbline ' + (ok ? 'dobrze' : 'zle') + (pul ? ' pul' : '');
+    $('#zgFb').textContent = (ok ? 'Dobrze! ' : pul ? 'Pułapka! ' : 'Nie. ') + txt;
     $('#zgWynik').textContent = `punkty: ${punkty}`;
     $('#zgDalej').hidden = false;
     $('#zgDalej').textContent = nrZ === TYPY.length - 1 ? 'Jeszcze raz od początku' : 'Następna →';
@@ -1269,7 +1271,9 @@ const Struktury = (() => {
     if (!t.length) return;
     const ocz = zg.str === 'stos' ? zg.oS : zg.oQ;
     $('#zgOdp').disabled = true;
-    ocen(t.join() === ocz.join(), `${zg.str === 'stos' ? 'Ze stosu' : 'Z kolejki'} wychodzi: ${ocz.join(', ')}. (${zg.str === 'stos' ? 'Kolejka dałaby' : 'Stos dałby'}: ${(zg.str === 'stos' ? zg.oQ : zg.oS).join(', ')}.)`);
+    const inna = zg.str === 'stos' ? zg.oQ : zg.oS;
+    const pul = t.join() !== ocz.join() && t.join() === inna.join();
+    ocen(t.join() === ocz.join(), (pul ? `To kolejność ${zg.str === 'stos' ? 'kolejki' : 'stosu'}. Stos oddaje najpierw element włożony ostatni (LIFO), kolejka — włożony pierwszy (FIFO). ` : '') + `${zg.str === 'stos' ? 'Ze stosu' : 'Z kolejki'} wychodzi: ${ocz.join(', ')}. (${zg.str === 'stos' ? 'Kolejka dałaby' : 'Stos dałby'}: ${inna.join(', ')}.)`, pul);
   }
   function wybor(s, b) {
     if (!zg || zg.done) return;
