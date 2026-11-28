@@ -400,7 +400,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 .ax-powitanie .lead { margin: 0; min-width: 0; }
 .ax-wynik { display: flex; gap: 12px; align-items: center; }
 .ax-wynik .ax-postac { width: 60px; flex: none; }
-.ax-wynik .fbline { min-width: 0; }
+.ax-wynik .fbline, .ax-wynik .qfb { min-width: 0; flex: 1; }
 @media (max-width: 480px) { .ax-powitanie .ax-postac { width: 68px; } }
 /* Akson — maskotka WdI. Stany: data-stan = spoczynek | mysli | sukces | zdziwienie | uwaga */
 .akson { --ax-g: #1f4e79; --ax-t: #1a1a1a; --ax-soma: #dde5ec; --ax-mielina: #9aafc3; --ax-c: #1f4e79; --ax-cien: rgba(31,78,121,.12);
@@ -1271,11 +1271,12 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 });
 // Akson przy wynikach ćwiczeń: kopia postaci z sekcji Start obok każdej linii wyniku.
-// Pojawia się po pierwszym wyniku: .dobrze → sukces, .zle → myśli; bez oceny znika.
+// Pojawia się po pierwszym wyniku: .dobrze/.good → sukces, .zle/.bad → myśli,
+// a rozpoznany typowy błąd (.pul) → uwaga; bez oceny znika.
 document.addEventListener('DOMContentLoaded', () => {
   const wzor = document.querySelector('.ax-powitanie svg');
   if (!wzor) return;
-  for (const fb of document.querySelectorAll('p.fbline:not(#mpWynik)')) {
+  for (const fb of document.querySelectorAll('p.fbline:not(#mpWynik), .qfb')) {
     const owin = document.createElement('div'); owin.className = 'ax-wynik';
     const post = document.createElement('div'); post.className = 'ax-postac'; post.hidden = true;
     const svg = wzor.cloneNode(true); svg.setAttribute('data-stan', 'spoczynek'); svg.classList.remove('gra');
@@ -1283,7 +1284,8 @@ document.addEventListener('DOMContentLoaded', () => {
     let ostatni = '';
     const odswiez = () => {
       const tekst = fb.textContent.trim();
-      const stan = !tekst ? '' : fb.classList.contains('dobrze') ? 'sukces' : fb.classList.contains('zle') ? 'mysli' : '';
+      const k = fb.classList, dobrze = k.contains('dobrze') || k.contains('good'), zle = k.contains('zle') || k.contains('bad');
+      const stan = !tekst ? '' : k.contains('pul') ? 'uwaga' : dobrze ? 'sukces' : zle ? 'mysli' : '';
       post.hidden = !stan;
       const klucz = stan + '|' + tekst;
       if (stan && klucz !== ostatni) aksonStan(svg, stan);
@@ -1469,6 +1471,7 @@ function quizWyboru(pre, pozycje, opcjeDom, ileWRundzie = pozycje.length) {
     for (const b of $$(`#${pre}Odp button`)) { b.disabled = true; if (b.textContent === p.ok) b.className = 'btn dobra'; }
     const fb = $(`#${pre}Fb`);
     if (o === p.ok) { dobre++; fb.className = 'fbline dobrze'; fb.textContent = 'Dobrze.'; }
+    else if (p.pul && p.pul[0].includes(o)) { btn.className = 'btn zla'; fb.className = 'fbline zle pul'; fb.textContent = `Pułapka! ${p.pul[1]} Poprawnie: ${p.ok}.`; }
     else { btn.className = 'btn zla'; fb.className = 'fbline zle'; fb.textContent = `Nie — ${p.ok}.`; }
     $(`#${pre}Wyj`).textContent = p.wyj; $(`#${pre}Wynik`).textContent = `poprawne: ${dobre}`;
     $(`#${pre}Dalej`).hidden = false; $(`#${pre}Dalej`).focus();
@@ -1627,7 +1630,7 @@ const Warstwy = (() => {
   const WQ = WAR.slice(0, 5);
   const POZ = [
     { q: 'HTTP — przeglądarka prosi o stronę', ok: 'aplikacji', wyj: 'Usługa dla użytkownika: warstwa aplikacji.' },
-    { q: 'DNS — zamiana nazwy na adres IP', ok: 'aplikacji', wyj: 'DNS to też aplikacja sieciowa, choć służy innym aplikacjom.' },
+    { q: 'DNS — zamiana nazwy na adres IP', ok: 'aplikacji', wyj: 'DNS to też aplikacja sieciowa, choć służy innym aplikacjom.', pul: [['transportowa', 'sieciowa'], 'DNS obsługuje sieć, ale sam jest aplikacją.'] },
     { q: 'TCP', ok: 'transportowa', wyj: 'TCP dostarcza dane do właściwego programu, z gwarancją kolejności.' },
     { q: 'UDP', ok: 'transportowa', wyj: 'UDP też dostarcza do programu (porty), tylko bez gwarancji.' },
     { q: 'IP', ok: 'sieciowa', wyj: 'IP dostarcza datagram do właściwego komputera przez wiele sieci.' },
@@ -1635,7 +1638,7 @@ const Warstwy = (() => {
     { q: 'Ethernet', ok: 'łącza danych', wyj: 'Ethernet przekazuje ramki między sąsiednimi urządzeniami (i ma swoją część fizyczną).' },
     { q: 'Wi-Fi (IEEE 802.11)', ok: 'łącza danych', wyj: 'Wi-Fi jak Ethernet: ramki między sąsiadami w sieci lokalnej; pod spodem fale radiowe (warstwa fizyczna).' },
     { q: 'Impuls światła w światłowodzie', ok: 'fizyczna', wyj: 'Przesyłanie pojedynczych bitów to warstwa fizyczna.' },
-    { q: 'Numer portu (np. 443)', ok: 'transportowa', wyj: 'Port wskazuje program w komputerze — nagłówek warstwy transportowej.' },
+    { q: 'Numer portu (np. 443)', ok: 'transportowa', wyj: 'Port wskazuje program w komputerze — nagłówek warstwy transportowej.', pul: [['sieciowa'], 'Port wskazuje program, nie komputer.'] },
     { q: 'Licznik TTL zmniejszany przez każdy router', ok: 'sieciowa', wyj: 'TTL jest w nagłówku IP. Chroni przed pakietami krążącymi w pętli bez końca.' },
     { q: 'Nagłówek, który zmienia się na każdym odcinku trasy', ok: 'łącza danych', wyj: 'Każdy odcinek to inne łącze i inni sąsiedzi, więc każdy router pakuje datagram w nową ramkę.' },
     { q: 'Szyfrowanie TLS (w modelu OSI: warstwa prezentacji)', ok: 'aplikacji', wyj: 'W stosie TCP/IP nie ma warstwy prezentacji: szyfrowanie robią aplikacje i biblioteki (TLS) nad TCP.' },
@@ -1800,13 +1803,13 @@ const Dns = (() => {
   const POZ = [
     { q: 'Pobieranie pliku PDF z platformy e-learningowej.', ok: 'TCP', opcje: TU, wyj: 'Każdy bajt musi dotrzeć, i to we właściwej kolejności — inaczej plik jest uszkodzony.' },
     { q: 'Zapytanie DNS o adres serwera.', ok: 'UDP', opcje: TU, wyj: 'Krótkie pytanie i krótka odpowiedź (port 53). Gdy odpowiedź nie przyjdzie, łatwiej zapytać jeszcze raz niż nawiązywać połączenie.' },
-    { q: 'Rozmowa wideo na żywo.', ok: 'UDP', opcje: TU, wyj: 'Spóźniony fragment obrazu jest bezużyteczny — lepiej go pominąć niż czekać na ponowne wysłanie.' },
+    { q: 'Rozmowa wideo na żywo.', ok: 'UDP', opcje: TU, wyj: 'Spóźniony fragment obrazu jest bezużyteczny — lepiej go pominąć niż czekać na ponowne wysłanie.', pul: [['TCP'], 'Niezawodność kosztuje czekanie, a spóźniona klatka jest bezużyteczna.'] },
     { q: 'Wysłanie wiadomości e-mail do serwera poczty.', ok: 'TCP', opcje: TU, wyj: 'Treść wiadomości musi dotrzeć w całości i bez zmian.' },
-    { q: 'Gra wieloosobowa: pozycje graczy wysyłane 30 razy na sekundę.', ok: 'UDP', opcje: TU, wyj: 'Za chwilę przyjdzie nowsza pozycja; czekanie na starą tylko zwiększa opóźnienie.' },
+    { q: 'Gra wieloosobowa: pozycje graczy wysyłane 30 razy na sekundę.', ok: 'UDP', opcje: TU, wyj: 'Za chwilę przyjdzie nowsza pozycja; czekanie na starą tylko zwiększa opóźnienie.', pul: [['TCP'], 'Niezawodność kosztuje czekanie, a stara pozycja gracza jest już nieaktualna.'] },
     { q: 'Strona WWW przez HTTP/1.1 lub HTTP/2.', ok: 'TCP', opcje: TU, wyj: 'HTTP/1.1 i HTTP/2 działają na TCP. (HTTP/3 korzysta z QUIC, który działa na UDP i sam zapewnia niezawodność.)' },
     { q: 'Serwer odpowiedział kodem 404. Co to znaczy?', ok: 'nie znaleziono', opcje: ['OK', 'nie znaleziono', 'błąd serwera'], wyj: 'Kody 4xx oznaczają błąd po stronie żądania (np. zły adres), 5xx — błąd serwera.' },
     { q: 'Serwer odpowiedział kodem 500. Co to znaczy?', ok: 'błąd serwera', opcje: ['OK', 'nie znaleziono', 'błąd serwera'], wyj: 'Żądanie było poprawne, ale program na serwerze zawiódł.' },
-    { q: 'Kłódka przy adresie strony oznacza, że…', ok: 'połączenie jest szyfrowane z serwerem tej domeny', opcje: ['połączenie jest szyfrowane z serwerem tej domeny', 'właściciel strony jest uczciwy', 'strona nie zawiera wirusów'], wyj: 'Certyfikat można uzyskać dla każdej domeny, którą się kontroluje — także dla strony wyłudzającej dane.' },
+    { q: 'Kłódka przy adresie strony oznacza, że…', ok: 'połączenie jest szyfrowane z serwerem tej domeny', opcje: ['połączenie jest szyfrowane z serwerem tej domeny', 'właściciel strony jest uczciwy', 'strona nie zawiera wirusów'], wyj: 'Certyfikat można uzyskać dla każdej domeny, którą się kontroluje — także dla strony wyłudzającej dane.', pul: [['właściciel strony jest uczciwy', 'strona nie zawiera wirusów'], 'Kłódka mówi tylko o szyfrowaniu połączenia z serwerem tej domeny, nie o uczciwości ani bezpieczeństwie treści.'] },
   ];
   function init() {
     $('#dnNazwy').replaceChildren(el('span', { class: 'small muted', text: 'Zapytaj o:' }), ...Object.keys(ADR).map((n) => {
@@ -1866,7 +1869,8 @@ const Opoznienie = (() => {
     if (!Z || Z.zal) return; Z.zal = true;
     for (const b of $$('#ozOdp button')) { b.disabled = true; if (b.dataset.w === Z.ok) b.className = 'btn dobra'; }
     const fb = $('#ozFb');
-    if (w === Z.ok) { ok++; $('#ozOk').textContent = ok; fb.className = 'fbline dobrze'; fb.textContent = 'Dobrze.'; } else { btn.className = 'btn zla'; fb.className = 'fbline zle'; fb.textContent = 'Nie.'; }
+    if (w === Z.ok) { ok++; $('#ozOk').textContent = ok; fb.className = 'fbline dobrze'; fb.textContent = 'Dobrze.'; } else if (w === 'lacze') { btn.className = 'btn zla'; fb.className = 'fbline zle pul'; fb.textContent = 'Pułapka! Szybsze łącze nie skraca drogi sygnału: przy małych danych liczy się odległość.'; }
+    else { btn.className = 'btn zla'; fb.className = 'fbline zle'; fb.textContent = 'Nie.'; }
     $('#ozWyj').textContent = `Łącze 2× szybsze oszczędza połowę transmisji: ${czas(Z.zysk.lacze)}. Serwer 2× bliżej oszczędza połowę propagacji: ${czas(Z.zysk.blizej)}. ${Z.ok === 'lacze' ? 'Dla dużych danych wygrywa przepustowość.' : 'Dla małych danych wygrywa odległość.'}`;
   }
   function init() {
@@ -2014,7 +2018,7 @@ const Adres = (() => {
     $('#apNopis').textContent = OPISY[n] || (n < 32 ? 'Każdy dodatkowy bit podwaja liczbę możliwych numerów.' : 'Każdy dodatkowy bit podwaja liczbę możliwych numerów; 10 bitów to ok. 1000 razy więcej.');
   }
   const POZ = [
-    { q: 'W zapisie 192.0.2.10:443 co wskazuje liczba 443?', ok: 'program (usługę) w komputerze', opcje: ['komputer w sieci', 'program (usługę) w komputerze', 'sieć lokalną'], wyj: 'Adres IP wskazuje budynek (komputer), port — mieszkanie (program). 443 to port HTTPS.' },
+    { q: 'W zapisie 192.0.2.10:443 co wskazuje liczba 443?', ok: 'program (usługę) w komputerze', opcje: ['komputer w sieci', 'program (usługę) w komputerze', 'sieć lokalną'], wyj: 'Adres IP wskazuje budynek (komputer), port — mieszkanie (program). 443 to port HTTPS.', pul: [['komputer w sieci'], 'Komputer wskazuje adres IP, a port wskazuje program.'] },
     { q: 'Przeglądarka otwiera https://www.swps.edu.pl. Z którym portem serwera się łączy?', ok: '443', opcje: ['53', '80', '443'], wyj: 'HTTPS domyślnie korzysta z portu 443, zwykłe HTTP — z portu 80.' },
     { q: 'Przeglądarka otwiera http://example.com (bez „s”). Z którym portem serwera się łączy?', ok: '80', opcje: ['53', '80', '443'], wyj: 'Zwykłe, nieszyfrowane HTTP domyślnie korzysta z portu 80.' },
     { q: 'Komputer wysyła zapytanie DNS o adres serwera. Na który port?', ok: '53', opcje: ['53', '80', '443'], wyj: 'DNS działa na porcie 53, zwykle przez UDP: krótkie pytanie i krótka odpowiedź.' },
@@ -2235,7 +2239,7 @@ const Korek = (() => {
 const Diagnoza = (() => {
   const KROKI = [
     { q: '1. Gdzie jest wąskie gardło?', o: [
-      ['łącze internetowe uczelni', false, 'Łącze jest wykorzystane w 35% — ma zapas. Szybsze łącze nic nie da: to nie ono ogranicza całość.'],
+      ['łącze internetowe uczelni', false, '„Wolny internet” to pierwsze podejrzenie, ale się nie sprawdza. Łącze jest wykorzystane w 35% — ma zapas. Szybsze łącze nic nie da: to nie ono ogranicza całość.'],
       ['serwer DNS', false, 'DNS odpowiada z pamięci podręcznej w 2 ms i robi to raz na wizytę. To nie on.'],
       ['procesor serwera aplikacji', true, 'Tak: 98% zajętości o 9:00. Gdy element jest zajęty prawie cały czas, kolejka przed nim rośnie gwałtownie — stąd skok z 3,6 s do 12,8 s przy ostatnich 100 osobach.'],
       ['baza danych', false, 'Zapytania trwają kilka milisekund, a dysk jest zajęty w 20%. Baza ma zapas.'],
@@ -2267,12 +2271,12 @@ const Diagnoza = (() => {
       const box = el('div', { class: 'dgkrok' }, el('p', { class: 'zad', text: k.q }));
       if (k.kod) box.append(el('pre', { class: 'kod' }, ...k.kod.map((l) => el('span', { text: l || ' ' }))));
       const odp = el('div', { class: 'dgodp' }); const fb = el('p', { class: 'fbline', role: 'status' });
-      k.o.forEach(([t, ok, f], i) => {
+      k.o.forEach(([t, ok, f, pul = t === 'łącze internetowe uczelni'], i) => {
         const b = el('button', { type: 'button', class: 'btn ghost', text: t });
         b.addEventListener('click', () => {
           for (const x of odp.children) x.classList.remove('dobra', 'zla');
           b.classList.add(ok ? 'dobra' : 'zla');
-          fb.className = 'fbline ' + (ok ? 'dobrze' : 'zle'); fb.textContent = (ok ? '✓ ' : '✗ ') + f;
+          fb.className = 'fbline ' + (ok ? 'dobrze' : 'zle') + (pul ? ' pul' : ''); fb.textContent = (ok ? '✓ ' : pul ? '✗ Pułapka! ' : '✗ ') + f;
           if (ok && !stan[n]) { stan[n] = true; rysuj(); }
         });
         if (stan[n] && ok) b.classList.add('dobra');

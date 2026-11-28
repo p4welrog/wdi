@@ -360,7 +360,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 .ax-powitanie .lead { margin: 0; min-width: 0; }
 .ax-wynik { display: flex; gap: 12px; align-items: center; }
 .ax-wynik .ax-postac { width: 60px; flex: none; }
-.ax-wynik .fbline { min-width: 0; }
+.ax-wynik .fbline, .ax-wynik .qfb { min-width: 0; flex: 1; }
 @media (max-width: 480px) { .ax-powitanie .ax-postac { width: 68px; } }
 /* Akson — maskotka WdI. Stany: data-stan = spoczynek | mysli | sukces | zdziwienie | uwaga */
 .akson { --ax-g: #1f4e79; --ax-t: #1a1a1a; --ax-soma: #dde5ec; --ax-mielina: #9aafc3; --ax-c: #1f4e79; --ax-cien: rgba(31,78,121,.12);
@@ -1008,11 +1008,12 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 });
 // Akson przy wynikach ćwiczeń: kopia postaci z sekcji Start obok każdej linii wyniku.
-// Pojawia się po pierwszym wyniku: .dobrze → sukces, .zle → myśli; bez oceny znika.
+// Pojawia się po pierwszym wyniku: .dobrze/.good → sukces, .zle/.bad → myśli,
+// a rozpoznany typowy błąd (.pul) → uwaga; bez oceny znika.
 document.addEventListener('DOMContentLoaded', () => {
   const wzor = document.querySelector('.ax-powitanie svg');
   if (!wzor) return;
-  for (const fb of document.querySelectorAll('p.fbline:not(#mpWynik)')) {
+  for (const fb of document.querySelectorAll('p.fbline:not(#mpWynik), .qfb')) {
     const owin = document.createElement('div'); owin.className = 'ax-wynik';
     const post = document.createElement('div'); post.className = 'ax-postac'; post.hidden = true;
     const svg = wzor.cloneNode(true); svg.setAttribute('data-stan', 'spoczynek'); svg.classList.remove('gra');
@@ -1020,7 +1021,8 @@ document.addEventListener('DOMContentLoaded', () => {
     let ostatni = '';
     const odswiez = () => {
       const tekst = fb.textContent.trim();
-      const stan = !tekst ? '' : fb.classList.contains('dobrze') ? 'sukces' : fb.classList.contains('zle') ? 'mysli' : '';
+      const k = fb.classList, dobrze = k.contains('dobrze') || k.contains('good'), zle = k.contains('zle') || k.contains('bad');
+      const stan = !tekst ? '' : k.contains('pul') ? 'uwaga' : dobrze ? 'sukces' : zle ? 'mysli' : '';
       post.hidden = !stan;
       const klucz = stan + '|' + tekst;
       if (stan && klucz !== ostatni) aksonStan(svg, stan);
@@ -1214,6 +1216,7 @@ function quizWyboru(pre, pozycje, opcjeDom, ileWRundzie = pozycje.length) {
     for (const b of $$(`#${pre}Odp button`)) { b.disabled = true; if (b.textContent === p.ok) b.className = 'btn dobra'; }
     const fb = $(`#${pre}Fb`);
     if (o === p.ok) { dobre++; fb.className = 'fbline dobrze'; fb.textContent = 'Dobrze.'; }
+    else if (p.pul && p.pul[0].includes(o)) { btn.className = 'btn zla'; fb.className = 'fbline zle pul'; fb.textContent = `Pułapka! ${p.pul[1]} Poprawnie: ${p.ok}.`; }
     else { btn.className = 'btn zla'; fb.className = 'fbline zle'; fb.textContent = `Nie — ${p.ok}.`; }
     $(`#${pre}Wyj`).textContent = p.wyj; $(`#${pre}Wynik`).textContent = `poprawne: ${dobre}`;
     $(`#${pre}Dalej`).hidden = false; $(`#${pre}Dalej`).focus();
@@ -1669,9 +1672,9 @@ const Pamiec = (() => {
     if (s === null || p === null) { fb.className = 'fbline zle'; fb.textContent = 'Wpisz obie liczby szesnastkowo.'; return; }
     if (s === Z.s && p === Z.p) { Z.zal = true; ok++; $('#pzIleOk').textContent = ok; fb.className = 'fbline dobrze'; fb.textContent = `Dobrze: strona ${hx(Z.s, 5)}, przesunięcie ${hx(Z.p, 3)}.`; hn.textContent = 'Wpisz ten adres w kalkulator powyżej, żeby zobaczyć adres fizyczny.'; return; }
     Z.proby++; fb.className = 'fbline zle'; fb.textContent = 'Jeszcze nie.';
-    if (p === Z.a % 256 || p === Z.a % 65536) hn.textContent = 'Strona ma 4 KiB = 2¹² B, więc przesunięcie to 12 bitów = dokładnie 3 ostatnie cyfry szesnastkowe.';
-    else if (s === Z.a) hn.textContent = 'To cały adres. Numer strony to adres bez 3 ostatnich cyfr szesnastkowych.';
-    else if (s === Math.floor(Z.a / 256) || s === Math.floor(Z.a / 65536)) hn.textContent = 'Odcinasz złą liczbę cyfr: 12 bitów przesunięcia to 3 cyfry szesnastkowe.';
+    if (p === Z.a % 256 || p === Z.a % 65536) { fb.classList.add('pul'); hn.textContent = 'Pułapka: strona ma 4 KiB = 2¹² B, więc przesunięcie to 12 bitów = dokładnie 3 ostatnie cyfry szesnastkowe.'; }
+    else if (s === Z.a) { fb.classList.add('pul'); hn.textContent = 'Pułapka: to cały adres. Numer strony to adres bez 3 ostatnich cyfr szesnastkowych.'; }
+    else if (s === Math.floor(Z.a / 256) || s === Math.floor(Z.a / 65536)) { fb.classList.add('pul'); hn.textContent = 'Pułapka: odcinasz złą liczbę cyfr: 12 bitów przesunięcia to 3 cyfry szesnastkowe.'; }
     else hn.textContent = Z.proby >= 2 ? `Odpowiedź: strona ${hx(Z.s, 5)}, przesunięcie ${hx(Z.p, 3)}.` : 'Podziel adres: wszystko poza 3 ostatnimi cyframi szesnastkowymi to numer strony.';
   }
   function init() {
@@ -1697,12 +1700,12 @@ const Architektury = (() => {
   const W3 = ['prezentacja', 'logika', 'dane'], KS = ['klient–serwer', 'peer-to-peer'];
   const POZ = [
     { q: 'Przycisk „Zapisz się” i komunikat „Zapisano!” w przeglądarce.', ok: 'prezentacja', opcje: W3, wyj: 'To, co widzi i klika student, to warstwa prezentacji.' },
-    { q: 'Sprawdzenie, czy w grupie jest jeszcze miejsce (najwyżej 30 osób).', ok: 'logika', opcje: W3, wyj: 'Reguła biznesowa należy do logiki na serwerze. Przeglądarkę użytkownik może obejść, serwera — nie.' },
+    { q: 'Sprawdzenie, czy w grupie jest jeszcze miejsce (najwyżej 30 osób).', ok: 'logika', opcje: W3, wyj: 'Reguła biznesowa należy do logiki na serwerze. Przeglądarkę użytkownik może obejść, serwera — nie.', pul: [['prezentacja'], 'Sprawdzenie w przeglądarce da się obejść; regułę musi pilnować serwer.'] },
     { q: 'Tabela zapisów: kto, do której grupy i kiedy się zapisał.', ok: 'dane', opcje: W3, wyj: 'Trwałe przechowywanie to warstwa danych (baza danych).' },
     { q: 'Sprawdzenie, czy nowe zajęcia nie kolidują z planem studenta.', ok: 'logika', opcje: W3, wyj: 'Porównanie terminów to obliczenie według reguł — logika. Dane o planie leżą w bazie, ale decyzję podejmuje serwer aplikacji.' },
     { q: 'Ekran logowania w aplikacji mobilnej.', ok: 'prezentacja', opcje: W3, wyj: 'Aplikacja mobilna to druga prezentacja tej samej logiki — można ją dodać bez zmiany bazy danych.' },
     { q: 'Lista kursów z limitami miejsc, zapisana trwale.', ok: 'dane', opcje: W3, wyj: 'Dane o kursach przechowuje baza. Logika z nich korzysta, prezentacja je pokazuje.' },
-    { q: 'Wyszarzenie przycisku „Zapisz się”, gdy brak miejsc.', ok: 'prezentacja', opcje: W3, wyj: 'To wygoda dla użytkownika w prezentacji. Nie zastępuje sprawdzenia w logice: ktoś może wysłać żądanie z pominięciem przycisku.' },
+    { q: 'Wyszarzenie przycisku „Zapisz się”, gdy brak miejsc.', ok: 'prezentacja', opcje: W3, wyj: 'To wygoda dla użytkownika w prezentacji. Nie zastępuje sprawdzenia w logice: ktoś może wysłać żądanie z pominięciem przycisku.', pul: [['logika'], 'Wyszarzony przycisk to tylko wygoda w prezentacji, nie zabezpieczenie.'] },
     { q: 'Naliczenie opłaty za powtarzany przedmiot.', ok: 'logika', opcje: W3, wyj: 'Obliczenie według regulaminu — logika.' },
     { q: 'Przeglądarka pobiera stronę główną uczelni.', ok: 'klient–serwer', opcje: KS, wyj: 'Przeglądarka (klient) wysyła żądanie, serwer WWW odpowiada.' },
     { q: 'BitTorrent: pobierasz kawałki pliku od wielu osób i jednocześnie wysyłasz innym te, które już masz.', ok: 'peer-to-peer', opcje: KS, wyj: 'Każdy węzeł jest jednocześnie klientem i serwerem.' },
@@ -1773,14 +1776,14 @@ const Wirtualizacja = (() => {
   const VKE = ['maszyna wirtualna', 'kontener', 'emulacja (np. QEMU)'], CH = ['IaaS', 'PaaS', 'SaaS', 'to nie jest chmura'];
   const SCEN = [
     { q: 'Chcesz sprawdzić swój program pod trzema dystrybucjami Linuksa (różne biblioteki i narzędzia) na laptopie z Linuksem — szybko i bez instalowania trzech systemów.', ok: 'kontener', opcje: VKE, wyj: 'Dystrybucje różnią się narzędziami i bibliotekami, a jądro może być wspólne. Kontener z obrazem każdej dystrybucji startuje szybko.' },
-    { q: 'Testujesz własną, zmodyfikowaną wersję jądra Linuksa.', ok: 'maszyna wirtualna', opcje: VKE, wyj: 'Kontener korzysta z jądra gospodarza, więc nie da się w nim uruchomić innego jądra. Maszyna wirtualna ma własny system z własnym jądrem.' },
-    { q: 'Program skompilowany na procesor ARM chcesz uruchomić na komputerze z procesorem x86.', ok: 'emulacja (np. QEMU)', opcje: VKE, wyj: 'Wirtualizacja wykonuje rozkazy wprost na procesorze, więc wymaga tej samej architektury. Inny zestaw rozkazów trzeba emulować rozkaz po rozkazie — jak uniwersalna maszyna Turinga (W4). Działa, ale wolniej.' },
-    { q: 'Archiwalny program działa tylko w starym systemie Windows, a masz nowy komputer z Linuksem.', ok: 'maszyna wirtualna', opcje: VKE, wyj: 'Potrzebny jest inny system operacyjny (inne jądro), więc maszyna wirtualna. Kontener tu nie pomoże.' },
+    { q: 'Testujesz własną, zmodyfikowaną wersję jądra Linuksa.', ok: 'maszyna wirtualna', opcje: VKE, wyj: 'Kontener korzysta z jądra gospodarza, więc nie da się w nim uruchomić innego jądra. Maszyna wirtualna ma własny system z własnym jądrem.', pul: [['kontener'], 'Kontener używa jądra gospodarza, więc nie uruchomi innego jądra.'] },
+    { q: 'Program skompilowany na procesor ARM chcesz uruchomić na komputerze z procesorem x86.', ok: 'emulacja (np. QEMU)', opcje: VKE, wyj: 'Wirtualizacja wykonuje rozkazy wprost na procesorze, więc wymaga tej samej architektury. Inny zestaw rozkazów trzeba emulować rozkaz po rozkazie — jak uniwersalna maszyna Turinga (W4). Działa, ale wolniej.', pul: [['maszyna wirtualna'], 'Wirtualizacja wymaga tej samej architektury procesora; inny zestaw rozkazów trzeba emulować.'] },
+    { q: 'Archiwalny program działa tylko w starym systemie Windows, a masz nowy komputer z Linuksem.', ok: 'maszyna wirtualna', opcje: VKE, wyj: 'Potrzebny jest inny system operacyjny (inne jądro), więc maszyna wirtualna. Kontener tu nie pomoże.', pul: [['kontener'], 'Kontener używa jądra gospodarza, więc nie uruchomi innego systemu.'] },
     { q: 'Firma przenosi serwery do chmury, ale chce sama instalować system i całe oprogramowanie.', ok: 'IaaS', opcje: CH, wyj: 'Infrastruktura jako usługa: dostajesz maszyny wirtualne, dyski i sieć; systemem i aplikacjami zarządzasz sam.' },
     { q: 'Wgrywasz swoją aplikację webową, a platforma sama ją uruchamia, aktualizuje system i dokłada kopie przy dużym ruchu.', ok: 'PaaS', opcje: CH, wyj: 'Platforma jako usługa: zarządzasz tylko swoim kodem i danymi.' },
     { q: 'Dział kadr korzysta z poczty i dokumentów w przeglądarce.', ok: 'SaaS', opcje: CH, wyj: 'Oprogramowanie jako usługa: gotowa aplikacja; zarządzasz tylko swoimi danymi.' },
     { q: 'Uczelnia wynajmuje miejsce, prąd i łącze w cudzej serwerowni dla własnego serwera.', ok: 'to nie jest chmura', opcje: CH, wyj: 'To kolokacja: brak samoobsługi na żądanie, elastyczności i rozliczania za zużycie.' },
-    { q: 'Uruchamiasz kontenery Dockera na laptopie bez dostępu do internetu.', ok: 'to nie jest chmura', opcje: CH, wyj: 'Docker to narzędzie do kontenerów, nie usługa chmurowa. Działa także zupełnie lokalnie.' },
+    { q: 'Uruchamiasz kontenery Dockera na laptopie bez dostępu do internetu.', ok: 'to nie jest chmura', opcje: CH, wyj: 'Docker to narzędzie do kontenerów, nie usługa chmurowa. Działa także zupełnie lokalnie.', pul: [['IaaS', 'PaaS'], 'Kontener to nie chmura.'] },
   ];
   function init() {
     $('#wzN').addEventListener('input', warstwy); $('#wzWin').addEventListener('change', warstwy); warstwy();
