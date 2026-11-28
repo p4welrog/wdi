@@ -1076,6 +1076,29 @@ function aksonStan(svg, stan) {
   svg.getBoundingClientRect();
   svg.classList.add('gra');
 }
+// Akson przy wynikach ćwiczeń: kopia postaci z sekcji Start obok każdej linii wyniku.
+// Pojawia się po pierwszym wyniku: .dobrze → sukces, .zle → myśli; bez oceny znika.
+document.addEventListener('DOMContentLoaded', () => {
+  const wzor = document.querySelector('.ax-powitanie svg');
+  if (!wzor) return;
+  for (const fb of document.querySelectorAll('p.fbline:not(#mpWynik)')) {
+    const owin = document.createElement('div'); owin.className = 'ax-wynik';
+    const post = document.createElement('div'); post.className = 'ax-postac'; post.hidden = true;
+    const svg = wzor.cloneNode(true); svg.setAttribute('data-stan', 'spoczynek'); svg.classList.remove('gra');
+    post.append(svg); fb.before(owin); owin.append(post, fb);
+    let ostatni = '';
+    const odswiez = () => {
+      const tekst = fb.textContent.trim();
+      const stan = !tekst ? '' : fb.classList.contains('dobrze') ? 'sukces' : fb.classList.contains('zle') ? 'mysli' : '';
+      post.hidden = !stan;
+      const klucz = stan + '|' + tekst;
+      if (stan && klucz !== ostatni) aksonStan(svg, stan);
+      ostatni = klucz;
+    };
+    new MutationObserver(odswiez).observe(fb, { attributes: true, attributeFilter: ['class'], childList: true, characterData: true, subtree: true });
+    odswiez();
+  }
+});
 </script>
 <script>
 'use strict';
