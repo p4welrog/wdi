@@ -462,6 +462,17 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 
 .think .ax-mini { float: right; width: 46px; margin: -6px -4px 4px 12px; }
 @media (max-width: 480px) { .think .ax-mini { width: 38px; } }
+
+/* ───────── Ramka „Pułapka!” z Aksonem (treść z ramek „Uwaga” na slajdach) ───────── */
+.pulapka { display: flex; gap: 12px; align-items: flex-start; background: var(--bad-soft); border-left: 4px solid var(--bad); border-radius: 0 var(--radius) var(--radius) 0; padding: 10px 14px; margin: 12px 0; }
+.pulapka .ax-postac { width: 54px; flex: none; margin-top: -2px; }
+.pulapka > div:last-child { min-width: 0; }
+.pulapka p { margin: 0; font-size: .95rem; }
+.pulapka .pul-tyt { color: var(--bad); font-weight: 700; font-size: .82rem; letter-spacing: .04em; text-transform: uppercase; margin-bottom: 2px; }
+.pulapka .pul-tyt span { text-transform: none; letter-spacing: 0; font-weight: 600; }
+.pulapka .pul-zr { color: var(--muted); font-size: .8rem; margin-top: 4px; }
+.pulapka code { font-family: var(--mono); font-size: .88em; background: var(--surface); border-radius: 4px; padding: 0 4px; white-space: nowrap; }
+@media (max-width: 480px) { .pulapka .ax-postac { width: 42px; } }
 </style>
 </head>
 <body>
@@ -663,6 +674,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 <section id="v-rentgen" hidden>
   <h2>2. Rentgen słowa</h2>
   <p class="lead">Szesnaście bitów nie wie, czym są. To samo słowo w pamięci PMC jest jednocześnie liczbą bez znaku, liczbą w U2, znakiem, wartością logiczną i rozkazem — o tym, który odczyt się liczy, decyduje to, <em>jak procesor go użyje</em>. Klikaj bity i patrz, co się zmienia.</p>
+  <aside class="pulapka" aria-label="Pułapka"><div><p class="pul-tyt">Pułapka! <span>typ to własność bitów</span></p><p>Słowo <code>0000 0000 0100 0001</code> jest jednocześnie liczbą 65, znakiem „A” i wartością „prawda”. Typ to sposób odczytu, nie własność bitów.</p><p class="pul-zr">Wykład 5, slajd 9</p></div></aside>
 
   <div class="card">
     <div class="bits" id="rgBits" role="group" aria-label="Bity słowa, od 15 do 0"></div>
@@ -803,6 +815,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 <section id="v-procesor" hidden>
   <h2>4. Bądź procesorem</h2>
   <p class="lead">Procesor PMC trzyma bieżący wynik w jednym rejestrze, a resztę zapisuje w pamięci. Ty masz pamięć roboczą. Wykonaj w głowie osiem krótkich programów — bez kartki — i sprawdź, co się dzieje, gdy trzeba śledzić coraz więcej wartości naraz.</p>
+  <aside class="pulapka" aria-label="Pułapka"><div><p class="pul-tyt">Pułapka! <span>kiedy rośnie PC</span></p><p>PC rośnie przy pobraniu, przed wykonaniem. Dlatego po wykonaniu rozkazu z komórki 3 PC = 4 — chyba że rozkaz był skokiem i nadpisał PC.</p><p class="pul-zr">Wykład 5, slajd 13</p></div></aside>
 
   <div class="card" id="prIntro">
     <h3>Zasady</h3>
@@ -882,6 +895,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 <section id="v-bramki" hidden>
   <h2>5. Piętra abstrakcji: od przełącznika do rejestru</h2>
   <p class="lead">Rejestr procesora PMC przechowuje słowo. Z czego jest zbudowany? Zejdź piętro po piętrze: tranzystor to przełącznik, z dwóch przełączników powstaje bramka NAND, z bramek NAND — wszystkie inne bramki, przerzutnik pamiętający jeden bit i wreszcie rejestr. Na każdym piętrze można zapomnieć o szczegółach niższego.</p>
+  <aside class="pulapka" aria-label="Pułapka"><div><p class="pul-tyt">Pułapka! <span>CMOS nie pobiera prądu</span></p><p>CMOS w spoczynku pobiera mało mocy, ale nie zero — przy małych tranzystorach prąd upływu jest istotny.</p><p class="pul-zr">Wykład 5, slajd 19</p></div></aside>
 
   <div class="card">
     <h3>Piętro 1: tranzystor jako przełącznik → bramka NAND</h3>
@@ -1064,6 +1078,21 @@ function aksonStan(svg, stan) {
   svg.getBoundingClientRect();
   svg.classList.add('gra');
 }
+// Ramki „Pułapka!”: Akson (stan „uwaga”) kiwa i grozi palcem, gdy ramka pojawi się na ekranie.
+document.addEventListener('DOMContentLoaded', () => {
+  const wzor = document.querySelector('.ax-powitanie svg');
+  const ramki = document.querySelectorAll('.pulapka');
+  if (!wzor || !ramki.length) return;
+  const obs = 'IntersectionObserver' in window ? new IntersectionObserver((wpisy) => {
+    for (const w of wpisy) if (w.isIntersecting) aksonStan(w.target.querySelector('svg'), 'uwaga');
+  }, { threshold: 0.6 }) : null;
+  for (const r of ramki) {
+    const post = document.createElement('div'); post.className = 'ax-postac';
+    const svg = wzor.cloneNode(true); svg.setAttribute('data-stan', 'uwaga'); svg.classList.remove('gra');
+    post.append(svg); r.prepend(post);
+    if (obs) obs.observe(r);
+  }
+});
 // Akson w ramkach „Do przemyślenia”: zdziwiony, gdy otwarta jest choć jedna odpowiedź.
 document.addEventListener('DOMContentLoaded', () => {
   const wzor = document.querySelector('.ax-powitanie svg');

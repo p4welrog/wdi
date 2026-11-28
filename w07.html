@@ -439,6 +439,17 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 
 .think .ax-mini { float: right; width: 46px; margin: -6px -4px 4px 12px; }
 @media (max-width: 480px) { .think .ax-mini { width: 38px; } }
+
+/* ───────── Ramka „Pułapka!” z Aksonem (treść z ramek „Uwaga” na slajdach) ───────── */
+.pulapka { display: flex; gap: 12px; align-items: flex-start; background: var(--bad-soft); border-left: 4px solid var(--bad); border-radius: 0 var(--radius) var(--radius) 0; padding: 10px 14px; margin: 12px 0; }
+.pulapka .ax-postac { width: 54px; flex: none; margin-top: -2px; }
+.pulapka > div:last-child { min-width: 0; }
+.pulapka p { margin: 0; font-size: .95rem; }
+.pulapka .pul-tyt { color: var(--bad); font-weight: 700; font-size: .82rem; letter-spacing: .04em; text-transform: uppercase; margin-bottom: 2px; }
+.pulapka .pul-tyt span { text-transform: none; letter-spacing: 0; font-weight: 600; }
+.pulapka .pul-zr { color: var(--muted); font-size: .8rem; margin-top: 4px; }
+.pulapka code { font-family: var(--mono); font-size: .88em; background: var(--surface); border-radius: 4px; padding: 0 4px; white-space: nowrap; }
+@media (max-width: 480px) { .pulapka .ax-postac { width: 42px; } }
 </style>
 </head>
 <body>
@@ -526,6 +537,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 <section id="v-struktury" hidden>
   <h2>1. Stos czy kolejka?</h2>
   <p class="lead">Te same operacje trafiają naraz do stosu (LIFO) i do kolejki (FIFO). Porównaj, co z nich wychodzi.</p>
+  <aside class="pulapka" aria-label="Pułapka"><div><p class="pul-tyt">Pułapka! <span>pusty stos lub kolejka</span></p><p><code>pop()</code> na pustej strukturze to błąd wykonania (<code>IndexError</code>). Najpierw sprawdzaj: <code>if stos:</code>.</p><p class="pul-zr">Wykład 7, slajd 7</p></div></aside>
 
   <div class="card">
     <div class="row">
@@ -730,6 +742,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 <section id="v-rekurencja" hidden>
   <h2>4. Drzewo wywołań</h2>
   <p class="lead">Każde wywołanie fib(k) czeka na wyniki fib(k − 1) i fib(k − 2). Przejdź drzewo krok po kroku: obok widać stos wywołań — ścieżkę od korzenia do bieżącego wywołania.</p>
+  <aside class="pulapka" aria-label="Pułapka"><div><p class="pul-tyt">Pułapka! <span>brak przypadku bazowego</span></p><p>Bez <code>if n == 0</code> funkcja wywołuje się bez końca. Python przerywa po ok. 1000 poziomach: <code>RecursionError</code>.</p><p class="pul-zr">Wykład 7, slajd 15</p></div></aside>
   <details class="przyp">
     <summary>Przypomnienie: ciąg Fibonacciego i zaokrąglenie w dół</summary>
     <ul>
@@ -812,6 +825,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 <section id="v-reszta" hidden>
   <h2>5. Kasjer</h2>
   <p class="lead">Metoda zachłanna bierze zawsze największą monetę, która się mieści. Programowanie dynamiczne liczy najmniejszą liczbę monet M(s) dla każdej kwoty od 0 do s. Kiedy dają różne wyniki?</p>
+  <aside class="pulapka" aria-label="Pułapka"><div><p class="pul-tyt">Pułapka! <span>„zachłanna = zawsze optymalna” albo „zawsze heurystyka”</span></p><p>Oba zdania są fałszywe. Dla niektórych problemów da się udowodnić, że wynik jest optymalny (Huffman, Dijkstra, minimalne drzewo rozpinające — W10). Dla innych to tylko heurystyka.</p><p class="pul-zr">Wykład 7, slajd 17</p></div></aside>
 
   <div class="card">
     <div class="row">
@@ -1081,6 +1095,21 @@ function aksonStan(svg, stan) {
   svg.getBoundingClientRect();
   svg.classList.add('gra');
 }
+// Ramki „Pułapka!”: Akson (stan „uwaga”) kiwa i grozi palcem, gdy ramka pojawi się na ekranie.
+document.addEventListener('DOMContentLoaded', () => {
+  const wzor = document.querySelector('.ax-powitanie svg');
+  const ramki = document.querySelectorAll('.pulapka');
+  if (!wzor || !ramki.length) return;
+  const obs = 'IntersectionObserver' in window ? new IntersectionObserver((wpisy) => {
+    for (const w of wpisy) if (w.isIntersecting) aksonStan(w.target.querySelector('svg'), 'uwaga');
+  }, { threshold: 0.6 }) : null;
+  for (const r of ramki) {
+    const post = document.createElement('div'); post.className = 'ax-postac';
+    const svg = wzor.cloneNode(true); svg.setAttribute('data-stan', 'uwaga'); svg.classList.remove('gra');
+    post.append(svg); r.prepend(post);
+    if (obs) obs.observe(r);
+  }
+});
 // Akson w ramkach „Do przemyślenia”: zdziwiony, gdy otwarta jest choć jedna odpowiedź.
 document.addEventListener('DOMContentLoaded', () => {
   const wzor = document.querySelector('.ax-powitanie svg');
