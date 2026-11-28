@@ -38,7 +38,8 @@ header .ax-naglowek { display: flex; gap: 18px; align-items: center; }
 header .ax-naglowek > div:last-child { min-width: 0; }
 header .ax-postac { width: 84px; flex: none; }
 header .akson { --ax-g: #bcd4ec; --ax-cien: rgba(255,255,255,.12); }
-header .akson .soma, header .akson .mielina { stroke: #1f4e79; }
+header .akson .soma, header .akson .mielina { stroke: #8fb7e0 !important; }
+header .akson:is([data-stan="spoczynek"], [data-stan="mysli"]) { --ax-c: #8fb7e0; }
 @media (max-width: 480px) { header .ax-postac { width: 64px; } }
 /* Akson — maskotka WdI. Stany: data-stan = spoczynek | mysli | sukces | zdziwienie | uwaga */
 .akson { --ax-g: #1f4e79; --ax-t: #1a1a1a; --ax-soma: #dde5ec; --ax-mielina: #9aafc3; --ax-c: #1f4e79; --ax-cien: rgba(31,78,121,.12);
@@ -63,8 +64,10 @@ header .akson .soma, header .akson .mielina { stroke: #1f4e79; }
 /* ciemny motyw strony: kontury jaśniejsze, twarz i soma bez zmian */
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .akson { --ax-g: #7fb0e0; --ax-cien: rgba(127,176,224,.14); } }
 :root[data-theme="dark"] .akson { --ax-g: #7fb0e0; --ax-cien: rgba(127,176,224,.14); }
-:root[data-theme="dark"] .akson .soma, :root[data-theme="dark"] .akson .mielina { stroke: #1f4e79; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .akson .soma, :root:not([data-theme="light"]) .akson .mielina { stroke: #1f4e79; } }
+:root[data-theme="dark"] .akson .soma, :root[data-theme="dark"] .akson .mielina { stroke: #8fb7e0; }
+:root[data-theme="dark"] .akson:is([data-stan="spoczynek"], [data-stan="mysli"]) { --ax-c: #8fb7e0; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .akson .soma, :root:not([data-theme="light"]) .akson .mielina { stroke: #8fb7e0; }
+  :root:not([data-theme="light"]) .akson:is([data-stan="spoczynek"], [data-stan="mysli"]) { --ax-c: #8fb7e0; } }
 
 @media (prefers-reduced-motion: no-preference) {
   .akson .oczy, .akson .kolbka, .akson .promienie, .akson .brew, .akson .zr { transform-box: fill-box; transform-origin: center; }
