@@ -512,7 +512,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 <section id="v-przeszukiwanie" hidden>
   <h2>1. BFS i DFS krok po kroku</h2>
   <p class="lead">Graf z wykładu: A–B, A–C, B–D, C–E, D–F, E–F, G–H. Sąsiadów sprawdzamy w kolejności alfabetycznej, jak na listach sąsiedztwa ze slajdu.</p>
-  <aside class="pulapka" aria-label="Pułapka"><div><p class="pul-tyt">Pułapka! <span>„BFS znajduje najkrótszą drogę”</span></p><p>Tylko w liczbie krawędzi. Jeśli krawędzie mają różne długości, ścieżka z najmniejszą liczbą krawędzi nie musi być najkrótsza. Do tego służy algorytm Dijkstry.</p><p class="pul-zr">Wykład 10, slajd 9</p></div></aside>
+  <aside class="pulapka" aria-label="Pułapka"><div><p class="pul-tyt">Pułapka! <span>„BFS znajduje najkrótszą drogę”</span></p><p>Tylko w liczbie krawędzi. Jeśli krawędzie mają różne długości, ścieżka z najmniejszą liczbą krawędzi nie musi być najkrótsza. Do tego służy algorytm Dijkstry.</p><p class="pul-zr">Wykład 10, slajd 10</p></div></aside>
   <div class="card">
     <div class="row">
       <span class="small muted" id="bfAlgLab">Algorytm</span>
@@ -650,7 +650,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 <section id="v-dijkstra" hidden>
   <h2>4. Dijkstra krok po kroku</h2>
   <p class="lead">Krok = zdejmij z kopca wierzchołek o najmniejszej odległości i popraw odległości jego sąsiadów (relaksacja).</p>
-  <aside class="pulapka" aria-label="Pułapka"><div><p class="pul-tyt">Pułapka! <span>„Dijkstra działa dla każdych wag”</span></p><p>Dowód poprawności zakłada, że dokładanie krawędzi nie skraca drogi. Przy wagach ujemnych używa się algorytmu Bellmana–Forda — wolniejszego, O(V · E).</p><p class="pul-zr">Wykład 10, slajd 15</p></div></aside>
+  <aside class="pulapka" aria-label="Pułapka"><div><p class="pul-tyt">Pułapka! <span>„Dijkstra działa dla każdych wag”</span></p><p>Dowód poprawności zakłada, że dokładanie krawędzi nie skraca drogi. Przy wagach ujemnych używa się algorytmu Bellmana–Forda — wolniejszego, O(V · E).</p><p class="pul-zr">Wykład 10, slajd 16</p></div></aside>
   <div class="card">
     <div class="row">
       <span class="small muted" id="djGLab">Graf</span>
@@ -700,7 +700,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 <section id="v-mst" hidden>
   <h2>5. Połącz osiedla</h2>
   <p class="lead">Liczby to koszt położenia światłowodu między osiedlami. Wybierz krawędzie tak, żeby z każdego osiedla dało się dojść do każdego, a łączny koszt był jak najmniejszy.</p>
-  <aside class="pulapka" aria-label="Pułapka"><div><p class="pul-tyt">Pułapka! <span>MST to nie najkrótsze ścieżki</span></p><p>MST minimalizuje łączny koszt sieci, a nie odległość między konkretną parą wierzchołków. Do tras — Dijkstra; do budowy sieci — Kruskal lub Prim.</p><p class="pul-zr">Wykład 10, slajd 20</p></div></aside>
+  <aside class="pulapka" aria-label="Pułapka"><div><p class="pul-tyt">Pułapka! <span>MST to nie najkrótsze ścieżki</span></p><p>MST minimalizuje łączny koszt sieci, a nie odległość między konkretną parą wierzchołków. Do tras — Dijkstra; do budowy sieci — Kruskal lub Prim.</p><p class="pul-zr">Wykład 10, slajd 21</p></div></aside>
   <div class="card" id="msIntro">
     <h3>Zasady</h3>
     <ul>

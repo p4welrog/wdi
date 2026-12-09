@@ -566,7 +566,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 <section id="v-kolejnosc" hidden>
   <h2>2. Kolejność ma znaczenie</h2>
   <p class="lead">Wstawiamy klucze 1, 2, …, n do pustego BST w losowej kolejności i mierzymy wysokość drzewa. Powtarzamy wiele razy.</p>
-  <aside class="pulapka" aria-label="Pułapka"><div><p class="pul-tyt">Pułapka! <span>„BST = zawsze O(log n)”</span></p><p>Tylko gdy drzewo jest zrównoważone. Dla danych posortowanych zwykłe BST jest tak wolne jak wyszukiwanie liniowe.</p><p class="pul-zr">Wykład 9, slajd 8</p></div></aside>
+  <aside class="pulapka" aria-label="Pułapka"><div><p class="pul-tyt">Pułapka! <span>„BST = zawsze O(log n)”</span></p><p>Tylko gdy drzewo jest zrównoważone. Dla danych posortowanych zwykłe BST jest tak wolne jak wyszukiwanie liniowe.</p><p class="pul-zr">Wykład 9, slajd 9</p></div></aside>
   <details class="przyp">
     <summary>Przypomnienie: ile węzłów mieści się na poziomach</summary>
     <ul>
@@ -735,8 +735,8 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 <section id="v-hasz" hidden>
   <h2>5. Tablica z haszowaniem</h2>
   <p class="lead">h(k) = k mod m. Klucz trafia do komórki h(k); gdy jest zajęta — dopisujemy go do listy w tej komórce (łańcuchowo) albo próbujemy kolejnych komórek (adresowanie otwarte, próbkowanie liniowe).</p>
-  <aside class="pulapka" aria-label="Pułapka"><div><p class="pul-tyt">Pułapka! <span>„haszowanie jest zawsze O(1)”</span></p><p>Średnio — przy dobrej funkcji haszującej. Pesymistycznie wszystkie klucze trafiają w jedną komórkę: O(n).</p><p class="pul-zr">Wykład 9, slajd 16</p></div></aside>
-  <aside class="pulapka" aria-label="Pułapka"><div><p class="pul-tyt">Pułapka! <span>„kluczem może być wszystko”</span></p><p>Klucz nie może się zmieniać — inaczej zmieniłby się jego adres. W Pythonie <code>{[1, 2]: "a"}</code> daje <code>TypeError: unhashable type: 'list'</code>; krotka <code>(1, 2)</code> działa.</p><p class="pul-zr">Wykład 9, slajd 16</p></div></aside>
+  <aside class="pulapka" aria-label="Pułapka"><div><p class="pul-tyt">Pułapka! <span>„haszowanie jest zawsze O(1)”</span></p><p>Średnio — przy dobrej funkcji haszującej. Pesymistycznie wszystkie klucze trafiają w jedną komórkę: O(n).</p><p class="pul-zr">Wykład 9, slajd 17</p></div></aside>
+  <aside class="pulapka" aria-label="Pułapka"><div><p class="pul-tyt">Pułapka! <span>„kluczem może być wszystko”</span></p><p>Klucz nie może się zmieniać — inaczej zmieniłby się jego adres. W Pythonie <code>{[1, 2]: "a"}</code> daje <code>TypeError: unhashable type: 'list'</code>; krotka <code>(1, 2)</code> działa.</p><p class="pul-zr">Wykład 9, slajd 17</p></div></aside>
   <details class="przyp">
     <summary>Przypomnienie: reszta z dzielenia</summary>
     <ul>
