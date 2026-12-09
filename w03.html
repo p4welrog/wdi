@@ -704,7 +704,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 <section id="v-grupy" hidden>
   <h2>2. Grupuj od prawej</h2>
   <p class="lead">Jedna cyfra ósemkowa to dokładnie 3 bity, a szesnastkowa to 4 bity. Dlatego zamiana sprowadza się do pocięcia ciągu bitów na grupy. Trzeba tylko wiedzieć, <em>od której strony</em> zacząć ciąć.</p>
-  <aside class="pulapka" aria-label="Pułapka"><div><p class="pul-tyt">Pułapka! <span>grupowanie od lewej</span></p><p>Grupujemy od prawej (od najmniej znaczącego bitu). Grupowanie od lewej daje błędne <code>EA2AF55</code> — zgubione dwa bity.</p><p class="pul-zr">Wykład 3, slajd 7</p></div></aside>
+  <aside class="pulapka" aria-label="Pułapka"><div><p class="pul-tyt">Pułapka! <span>grupowanie od lewej</span></p><p>Grupujemy od prawej (od najmniej znaczącego bitu). Grupowanie od lewej daje błędne <code>EA2AF55</code> — zgubione dwa bity.</p><p class="pul-zr">Wykład 3, slajd 8</p></div></aside>
 
   <div class="card">
     <h3>Potnij ciąg bitów</h3>
@@ -799,7 +799,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 <section id="v-u2" hidden>
   <h2>3. Licznik U2</h2>
   <p class="lead">W kodzie U2 najstarszy bit ma wagę ujemną. Bity można sobie wyobrazić jako licznik kilometrów zwinięty w koło: cofając od 0000, trafiamy na 1111, czyli −1. Tu zobaczysz, gdzie na tym kole leży <em>przeniesienie</em>, a gdzie <em>nadmiar</em>, i dlaczego to nie to samo.</p>
-  <aside class="pulapka" aria-label="Pułapka"><div><p class="pul-tyt">Pułapka! <span>przeniesienie to nie nadmiar</span></p><p>Przeniesienie poza bit znaku to nie to samo co nadmiar: w (−3) + (−2) przeniesienie jest, nadmiaru nie ma. Zakres jest asymetryczny: w 4 bitach −(−8) daje znowu −8.</p><p class="pul-zr">Wykład 3, slajd 13</p></div></aside>
+  <aside class="pulapka" aria-label="Pułapka"><div><p class="pul-tyt">Pułapka! <span>przeniesienie to nie nadmiar</span></p><p>Przeniesienie poza bit znaku to nie to samo co nadmiar: w (−3) + (−2) przeniesienie jest, nadmiaru nie ma. Zakres jest asymetryczny: w 4 bitach −(−8) daje znowu −8.</p><p class="pul-zr">Wykład 3, slajd 14</p></div></aside>
 
   <div class="card">
     <h3>Koło liczb</h3>
@@ -976,7 +976,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 <section id="v-ieee" hidden>
   <h2>5. Rentgen IEEE 754</h2>
   <p class="lead">Tak naprawdę zapisany jest <span class="mono">float</span> i <span class="mono">double</span> (w Pythonie <span class="mono">float</span> to <span class="mono">double</span>). Klikaj bity albo wpisz liczbę i zobacz, co komputer przechowuje <em>dokładnie</em>.</p>
-  <aside class="pulapka" aria-label="Pułapka"><div><p class="pul-tyt">Pułapka! <span>porównywanie liczb zmiennoprzecinkowych</span></p><p>Porównując wyniki obliczeń, użyj tolerancji względnej (<code>math.isclose</code>). Stałe epsilon = 10<sup>−9</sup> zawodzi dla bardzo dużych i bardzo małych liczb.</p><p class="pul-zr">Wykład 3, slajd 26</p></div></aside>
+  <aside class="pulapka" aria-label="Pułapka"><div><p class="pul-tyt">Pułapka! <span>porównywanie liczb zmiennoprzecinkowych</span></p><p>Porównując wyniki obliczeń, użyj tolerancji względnej (<code>math.isclose</code>). Stałe epsilon = 10<sup>−9</sup> zawodzi dla bardzo dużych i bardzo małych liczb.</p><p class="pul-zr">Wykład 3, slajd 28</p></div></aside>
   <div class="todo">
     <h3>Co zrobić</h3>
     <ol>

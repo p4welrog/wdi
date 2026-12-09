@@ -75,7 +75,7 @@ bezczynności, a zjazdy NST odbywają się co dwa tygodnie.
 ## Na wykładzie
 
 1. Otwórz `prowadzacy.html`, zaloguj się i wybierz wykład.
-2. Slajd z pytaniem ma kod QR. W widoku prowadzącego kliknij pytanie → **Otwórz**.
+2. Przed slajdem z pytaniem jest slajd „Głosowanie na telefonach” z dużym kodem QR (czytelnym z końca sali); slajd z pytaniem ma też mały kod QR. W widoku prowadzącego kliknij pytanie → **Otwórz**.
 3. **Zamknij** zatrzymuje przyjmowanie głosów. **Odsłoń** pokazuje poprawną odpowiedź i wyniki
    na telefonach.
 4. Klawisze: `O` otwórz/zamknij, `S` odsłoń, `N` nowa runda, `→`/`←` następne/poprzednie,

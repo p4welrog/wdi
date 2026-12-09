@@ -523,7 +523,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 <section id="v-schemat" hidden>
   <h2>1. Schemat i kod</h2>
   <p class="lead">Ten sam algorytm w dwóch zapisach naraz. Każdy krok podświetla blok schematu i odpowiadającą mu linię Pythona. Obserwuj, jak zmieniają się zmienne.</p>
-  <aside class="pulapka" aria-label="Pułapka"><div><p class="pul-tyt">Pułapka! <span>kolejność przypisań</span></p><p>Zapis <code>a = b</code>, a potem <code>b = a % b</code> psuje NWD: w drugim wierszu <code>a</code> jest już zmienione, więc reszta wychodzi 0. Dla (252, 105) wersja błędna zwraca 105 zamiast 21. Poprawnie: <code>a, b = b, a % b</code>.</p><p class="pul-zr">Wykład 6, slajd 8</p></div></aside>
+  <aside class="pulapka" aria-label="Pułapka"><div><p class="pul-tyt">Pułapka! <span>kolejność przypisań</span></p><p>Zapis <code>a = b</code>, a potem <code>b = a % b</code> psuje NWD: w drugim wierszu <code>a</code> jest już zmienione, więc reszta wychodzi 0. Dla (252, 105) wersja błędna zwraca 105 zamiast 21. Poprawnie: <code>a, b = b, a % b</code>.</p><p class="pul-zr">Wykład 6, slajd 9</p></div></aside>
 
   <div class="card">
     <div class="row"><span class="small muted" id="skWarLab">Wersja</span>
@@ -626,7 +626,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 <section id="v-wzrost" hidden>
   <h2>3. Wyścig wzrostu</h2>
   <p class="lead">Notacja O mówi, jak koszt rośnie z rozmiarem danych. Zobacz, co to znaczy w operacjach i sekundach, przy założeniu 10<sup>9</sup> operacji na sekundę.</p>
-  <aside class="pulapka" aria-label="Pułapka"><div><p class="pul-tyt">Pułapka! <span>O to nie czas</span></p><p>Algorytm O(n) nie zawsze jest szybszy od O(n²). Jeśli pierwszy wykonuje 100n operacji, a drugi n², to dla n &lt; 100 szybszy jest drugi. O opisuje wzrost dla dużych n.</p><p class="pul-zr">Wykład 6, slajd 21</p></div></aside>
+  <aside class="pulapka" aria-label="Pułapka"><div><p class="pul-tyt">Pułapka! <span>O to nie czas</span></p><p>Algorytm O(n) nie zawsze jest szybszy od O(n²). Jeśli pierwszy wykonuje 100n operacji, a drugi n², to dla n &lt; 100 szybszy jest drugi. O opisuje wzrost dla dużych n.</p><p class="pul-zr">Wykład 6, slajd 22</p></div></aside>
   <details class="przyp">
     <summary>Przypomnienie: notacja O i jednostki czasu</summary>
     <ul>
@@ -693,7 +693,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 <section id="v-binarne" hidden>
   <h2>4. Binarne krok po kroku</h2>
   <p class="lead">Kandydaci to przedział A[lewy..prawy]. Każdy obieg porównuje x ze środkiem i odrzuca połowę. Poprawności pilnuje <em>niezmiennik pętli</em>: jeśli x jest na liście, to leży w A[lewy..prawy]. Obok wersji poprawnej są dwie z typowym błędem „o jeden”.</p>
-  <aside class="pulapka" aria-label="Pułapka"><div><p class="pul-tyt">Pułapka! <span>błąd „o jeden”</span></p><p><code>while lewy &lt; prawy</code> albo <code>lewy = srodek</code> zamiast <code>srodek + 1</code>: pominięty element albo pętla bez końca.</p><p class="pul-zr">Wykład 6, slajd 27</p></div></aside>
+  <aside class="pulapka" aria-label="Pułapka"><div><p class="pul-tyt">Pułapka! <span>błąd „o jeden”</span></p><p><code>while lewy &lt; prawy</code> albo <code>lewy = srodek</code> zamiast <code>srodek + 1</code>: pominięty element albo pętla bez końca.</p><p class="pul-zr">Wykład 6, slajd 28</p></div></aside>
 
   <div class="card">
     <div class="row"><span class="small muted" id="bsWarLab">Wersja</span>

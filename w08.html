@@ -529,8 +529,8 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 <section id="v-sortownia" hidden>
   <h2>1. Sortownia</h2>
   <p class="lead">Wybierz algorytm i dane. Każdy krok to jedno porównanie albo jeden zapis do tablicy, dokładnie jak w kodzie ze slajdów.</p>
-  <aside class="pulapka" aria-label="Pułapka"><div><p class="pul-tyt">Pułapka! <span>„O(n²) = bezużyteczny”</span></p><p>Dla małych lub prawie posortowanych danych wstawianie jest bardzo szybkie: koszt rośnie z liczbą inwersji. Dlatego algorytm sortujący Pythona (Timsort) krótkie fragmenty sortuje właśnie przez wstawianie.</p><p class="pul-zr">Wykład 8, slajd 7</p></div></aside>
-  <aside class="pulapka" aria-label="Pułapka"><div><p class="pul-tyt">Pułapka! <span>„quicksort zawsze n log n”</span></p><p>Z osią <code>A[0]</code> lista już posortowana to najgorszy przypadek: dla n = 1000 — 499 500 porównań, a prosta wersja rekurencyjna kończy się w Pythonie błędem <code>RecursionError</code>.</p><p class="pul-zr">Wykład 8, slajd 12</p></div></aside>
+  <aside class="pulapka" aria-label="Pułapka"><div><p class="pul-tyt">Pułapka! <span>„O(n²) = bezużyteczny”</span></p><p>Dla małych lub prawie posortowanych danych wstawianie jest bardzo szybkie: koszt rośnie z liczbą inwersji. Dlatego algorytm sortujący Pythona (Timsort) krótkie fragmenty sortuje właśnie przez wstawianie.</p><p class="pul-zr">Wykład 8, slajd 8</p></div></aside>
+  <aside class="pulapka" aria-label="Pułapka"><div><p class="pul-tyt">Pułapka! <span>„quicksort zawsze n log n”</span></p><p>Z osią <code>A[0]</code> lista już posortowana to najgorszy przypadek: dla n = 1000 — 499 500 porównań, a prosta wersja rekurencyjna kończy się w Pythonie błędem <code>RecursionError</code>.</p><p class="pul-zr">Wykład 8, slajd 13</p></div></aside>
 
   <div class="card">
     <div class="row">
@@ -795,7 +795,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 <section id="v-radix" hidden>
   <h2>5. Przegródki</h2>
   <p class="lead">Sortowanie pozycyjne (LSD): najpierw rozłóż wszystkie liczby według cyfry jedności, zbierz, potem według dziesiątek i tak dalej. Żadna liczba nie jest porównywana z inną.</p>
-  <aside class="pulapka" aria-label="Pułapka"><div><p class="pul-tyt">Pułapka! <span>„radix łamie granicę n log n”</span></p><p>Granica n log n dotyczy algorytmów, które o danych dowiadują się tylko przez porównania. Sortowanie pozycyjne korzysta z budowy klucza (cyfry, ograniczony zakres) — to inny model.</p><p class="pul-zr">Wykład 8, slajd 20</p></div></aside>
+  <aside class="pulapka" aria-label="Pułapka"><div><p class="pul-tyt">Pułapka! <span>„radix łamie granicę n log n”</span></p><p>Granica n log n dotyczy algorytmów, które o danych dowiadują się tylko przez porównania. Sortowanie pozycyjne korzysta z budowy klucza (cyfry, ograniczony zakres) — to inny model.</p><p class="pul-zr">Wykład 8, slajd 21</p></div></aside>
 
   <div class="card">
     <div class="row">
