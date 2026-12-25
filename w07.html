@@ -474,6 +474,23 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 .pulapka .pul-zr { color: var(--muted); font-size: .86rem; margin-top: 4px; }
 .pulapka code { font-family: var(--mono); font-size: .88em; background: var(--surface); border-radius: 4px; padding: 0 4px; white-space: nowrap; }
 @media (max-width: 480px) { .pulapka .ax-postac { width: 42px; } }
+/* ───────── 8. Echo i pogłos ───────── */
+#v-echo .zakres, #v-echo .row { margin: 8px 0; }
+#v-echo .zakres { display: flex; align-items: center; gap: 12px; } #v-echo .zakres label { min-width: 8.5em; } #v-echo .zakres input { flex: 1; min-width: 0; min-height: 40px; accent-color: var(--accent); } #v-echo .zakres output { min-width: 4.5em; text-align: right; font-variant-numeric: tabular-nums; }
+@media (max-width: 560px) { #v-echo .zakres { flex-wrap: wrap; gap: 0 10px; } #v-echo .zakres label { flex: 1 0 100%; } }
+#v-echo .wykres svg { display: block; width: 100%; height: auto; } #v-echo .wykres text { fill: var(--text-2); font: 13px var(--font); }
+#v-echo h4 { margin: 16px 0 4px; font-size: .98rem; }
+#v-echo .klucz { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: .9rem; color: var(--text-2); margin: 6px 0; } #v-echo .klucz i { display: inline-block; width: 14px; height: 14px; border-radius: 3px; margin-right: 6px; vertical-align: -2px; }
+#v-echo .kol { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 10px 0; } #v-echo .kol b { display: inline-grid; place-items: center; min-width: 48px; height: 44px; border: 2px solid var(--s1); border-radius: 8px; font-variant-numeric: tabular-nums; }
+#v-echo .miern { height: 10px; background: var(--grid); border-radius: 99px; overflow: hidden; margin: 8px 0; } #v-echo .miern i { display: block; height: 100%; width: 0; background: var(--s1); }
+#v-echo .btn[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+#v-echo tr.teraz { background: var(--accent-soft); }
+#v-echo #ecKrT td, #v-echo #ecKrT th { text-align: center; }
+.todo { background: var(--accent-soft); border-left: 4px solid var(--accent); border-radius: 0 var(--radius) var(--radius) 0; padding: 12px 16px; margin: 14px 0; }
+.todo h3 { color: var(--accent); font-size: .86rem; letter-spacing: .04em; text-transform: uppercase; margin: 0 0 .4em; }
+.todo ol { margin: 0; padding-left: 1.2em; }
+.todo li { margin: 5px 0; }
+.todo p { margin: .6em 0 0; color: var(--text-2); }
 </style>
 </head>
 <body>
@@ -493,6 +510,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
     <a href="#reszta">5. Kasjer</a>
     <a href="#plan">6. Plan sali</a>
     <a href="#onp">7. ONP</a>
+    <a href="#echo">8. Echo i pogłos</a>
   </nav>
 </header>
 
@@ -518,6 +536,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
     <a class="tile" href="#reszta"><span class="num">5</span><h3>Kasjer</h3><p>Wydawanie reszty dla dowolnych nominałów: metoda zachłanna kontra programowanie dynamiczne, tabela M(s) wypełniana komórka po komórce i poszukiwanie najmniejszego kontrprzykładu.</p><div class="meta">ok. 7 min · slajdy od „Bierz to, co teraz najlepsze” do „Mini-zadania: policz tabelę”</div></a>
     <a class="tile" href="#plan"><span class="num">6</span><h3>Plan sali</h3><p>Ułóż w jednej sali jak najwięcej zajęć. Trzy plany, czas i porównanie z trzema regułami zachłannymi. Czy szukasz optimum, czy zadowalasz się „wystarczająco dobrym”?</p><div class="meta">ok. 7 min · slajdy „Plan sali”, „Wynik: trzy reguły zachłanne” i „Ograniczona racjonalność”</div></a>
     <a class="tile" href="#onp"><span class="num">7</span><h3>Stacja rozrządowa i ONP</h3><p>Dla chętnych. Zapis szkolny przełożony na odwrotną notację polską krok po kroku, obliczanie ONP stosem i zadania z podpowiedziami przy typowych błędach (łączność, kolejność argumentów).</p><div class="meta">ok. 10 min · sekcja „Dla chętnych: odwrotna notacja polska”</div></a>
+    <a class="tile" href="#echo"><span class="num">8</span><h3>Echo i pogłos</h3><p>Dla chętnych. Ostatnie próbki dźwięku czekają w kolejce i wracają jako echo. Ustaw opóźnienie, sprawdź, kiedy echo nie wygasa, i zmierz, od jakiej przerwy słyszysz dwa dźwięki.</p><div class="meta">ok. 8 min · podręcznik: „Droga piosenki: echo, pogłos i cena algorytmu”</div></a>
   </div>
 </section>
 
@@ -1052,6 +1071,88 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
     </ol>
   </div>
   <p class="src">E. W. Dijkstra, raport o translatorze ALGOL 60, Mathematisch Centrum, Amsterdam 1961; J. Łukasiewicz, <em>Elementy logiki matematycznej</em>, Warszawa 1929; dokumentacja Pythona, moduł <span class="mono">dis</span>.</p>
+</section>
+
+<!-- ═══════════════════ 8. ECHO I POGŁOS ═══════════════════ -->
+<section id="v-echo" hidden>
+  <h2>8. Echo i pogłos: kolejka, którą słychać <span class="small muted">(dla chętnych)</span></h2>
+  <p class="lead">Żeby dodać echo, program musi pamiętać dźwięk sprzed chwili. Ostatnie próbki czekają w kolejce: najstarsza wychodzi i dodaje się do bieżącej. Ustaw opóźnienie, posłuchaj i sprawdź, kiedy Twoje ucho słyszy jeden dźwięk, a kiedy dwa.</p>
+  <div class="todo">
+    <h3>Co zrobić</h3>
+    <ol>
+      <li>Posłuchaj klaśnięcia z echem i przesuwaj opóźnienie. Jak daleko stoi ściana?</li>
+      <li>Przełącz na „echo echa”, a potem ustaw siłę 100% i 105%. Kiedy dźwięk przestaje cichnąć?</li>
+      <li>Przejdź krok po kroku przez małą kolejkę i znajdź różnicę między obiema wersjami.</li>
+      <li>Zmierz swój próg: jaka przerwa wystarcza, żeby usłyszeć dwa trzaski?</li>
+    </ol>
+    <p><b>Na co zwrócić uwagę:</b> opóźnienie decyduje o długości kolejki, a siła o tym, czy echo wygaśnie.</p>
+  </div>
+
+  <div class="card">
+    <h3>A. Echo</h3>
+    <div class="row"><div class="seg" id="ecZr" role="group" aria-label="Dźwięk"><button type="button" data-z="klask" aria-pressed="true">Klaśnięcie</button><button type="button" data-z="melodia" aria-pressed="false">Melodia</button><button type="button" data-z="glos" aria-pressed="false">Twój głos</button></div></div>
+    <div id="ecMik" hidden><div class="row"><button type="button" class="btn" id="ecNagraj">Nagraj 2 sekundy</button></div><div class="miern" id="ecMiernik" hidden><i></i></div><p class="small" id="ecMikStan" role="status"></p><p class="small muted">Nagranie zostaje w tej karcie przeglądarki. Strona nigdzie go nie wysyła i znika ono po jej zamknięciu.</p></div>
+    <div class="row"><div class="seg" id="ecTryb" role="group" aria-label="Rodzaj echa"><button type="button" data-t="raz" aria-pressed="true">Jedno odbicie</button><button type="button" data-t="petla" aria-pressed="false">Echo echa</button></div></div>
+    <div class="zakres"><label for="ecD">Opóźnienie</label><input id="ecD" type="range" min="10" max="600" step="10" value="300"><output id="ecDv" for="ecD"></output></div>
+    <div class="zakres"><label for="ecG">Siła odbicia</label><input id="ecG" type="range" min="0" max="105" step="5" value="50"><output id="ecGv" for="ecG"></output></div>
+    <div class="zakres"><label for="ecVol">Głośność</label><input id="ecVol" type="range" min="0" max="100" value="50"><output id="ecVolv" for="ecVol">50%</output></div>
+    <div class="row"><button type="button" class="btn ghost" data-graj="orig" aria-pressed="false">▶ Bez echa</button><button type="button" class="btn" data-graj="echo" aria-pressed="false">▶ Z echem</button></div>
+    <div class="klucz"><span><i style="background: var(--s1)"></i>oryginał</span><span><i style="background: var(--s2)"></i>to, co dodało echo</span></div>
+    <div class="wykres" id="ecWyk"></div>
+    <p class="note" id="ecOpis" role="status"></p>
+  </div>
+
+  <div class="card">
+    <h3>B. Mała kolejka krok po kroku</h3>
+    <p>Klaśnięcie to jedna próbka o wartości 8, potem cisza. Opóźnienie wynosi 2 próbki, a siła 50%. Kolejka ma więc zawsze dwa miejsca, na początku z zerami. Przełącznik „Jedno odbicie” i „Echo echa” z części A działa także tutaj.</p>
+    <div class="kol" id="ecKol" role="status"></div>
+    <div class="row"><button type="button" class="btn" id="ecKrok">Następna próbka</button><button type="button" class="btn ghost" id="ecOd">Od początku</button></div>
+    <div class="scroll-x"><table class="t" id="ecKrT"></table></div>
+    <p class="small" id="ecKrO"></p>
+  </div>
+
+  <div class="card">
+    <h3>C. Pogłos: tysiące ech naraz</h3>
+    <p>W pomieszczeniu dźwięk odbija się od wszystkich ścian, sufitu i mebli. Odbić jest tak dużo, że zlewają się w jeden wybrzmiewający ogon. Czas pogłosu to czas, w którym ogon cichnie o 60 dB, czyli tysiąc razy, jeśli liczyć amplitudę. Dźwięk wybierasz w części A.</p>
+    <div class="row"><div class="seg" id="poS" role="group" aria-label="Pomieszczenie"><button type="button" data-t="0.4" aria-pressed="true">Pokój 0,4 s</button><button type="button" data-t="1.8" aria-pressed="false">Sala koncertowa 1,8 s</button><button type="button" data-t="6" aria-pressed="false">Katedra 6 s</button></div></div>
+    <div class="row"><button type="button" class="btn" data-graj="poglos" aria-pressed="false">▶ Z pogłosem</button><button type="button" class="btn ghost" data-graj="orig" aria-pressed="false">▶ Bez pogłosu</button></div>
+    <div class="wykres" id="poWyk"></div>
+    <p class="note" id="poOpis" role="status"></p>
+    <p class="small muted">To uproszczony model: ogon jest cichnącym szumem, a nie pomiarem prawdziwego wnętrza. Czasy są przykładowe.</p>
+  </div>
+
+  <div class="card">
+    <h3>D. Jeden dźwięk czy dwa?</h3>
+    <p>Usłyszysz dźwięk i jego równie głośną kopię po krótkiej chwili. Odpowiedz, czy słychać jeden dźwięk, czy dwa. Program dobierze następną przerwę do Twojej odpowiedzi. Najlepiej w słuchawkach, 16 prób.</p>
+    <div class="row"><div class="seg" id="prZ" role="group" aria-label="Dźwięk w teście"><button type="button" data-z="trzask" aria-pressed="true">Trzask</button><button type="button" data-z="ton" aria-pressed="false">Miękki dźwięk</button></div><button type="button" class="btn" id="prStart">Zacznij</button></div>
+    <div class="row" id="prOdp" hidden><button type="button" class="btn ghost" id="prZnow">▶ Jeszcze raz</button><button type="button" class="btn" id="prJ">Jeden</button><button type="button" class="btn" id="prD">Dwa</button><span class="small muted" id="prNr"></span></div>
+    <p class="note" id="prWyn" role="status" hidden></p>
+    <div class="wykres" id="prWyk"></div>
+  </div>
+
+  <div class="card">
+    <h3>Psychologia ↔ informatyka: ucho też trzyma dźwięk w pamięci</h3>
+    <p>W zwykłym pokoju do uszu dociera mnóstwo odbić, a jednak nie słyszymy ich osobno i wiemy, skąd ktoś mówi. Słuch łączy wczesne odbicia z pierwszym dźwiękiem i to pierwszemu przypisuje kierunek. To <b>efekt pierwszeństwa</b>. Granica zależy od dźwięku: krótkie trzaski rozdzielają się już przy przerwie rzędu 5–10 ms, a mowa i muzyka dopiero przy kilkudziesięciu. Dlatego w części D wynik dla miękkiego dźwięku jest zwykle dłuższy.</p>
+  </div>
+
+  <div class="think">
+    <h3>Do przemyślenia</h3>
+    <ol>
+      <li>Ile próbek musi pamiętać program, żeby dodać echo po pół sekundy przy 48 000 próbek na sekundę? Co usłyszysz, jeśli zamiast kolejki weźmiesz stos?
+        <details class="odp"><summary>Wskazówka</summary><div>Którą próbkę oddaje stos: najstarszą czy tę, która przyszła ostatnia?</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>24 000 próbek, bo 0,5 · 48 000 = 24 000. Stos oddaje próbkę, która przyszła ostatnia, więc nie da opóźnienia: najstarsze leżałyby na dnie. Gdyby najpierw odłożyć na stos całe nagranie, a potem je zdjąć, dźwięk poszedłby od tyłu. Echo potrzebuje kolejki: pierwsza weszła, pierwsza wychodzi.</div></details>
+      </li>
+      <li>Mikrofon stoi za blisko głośnika i nagle rozlega się pisk. Które ustawienie z części A to pokazuje?
+        <details class="odp"><summary>Wskazówka</summary><div>Głośnik gra to, co zebrał mikrofon, a mikrofon zbiera to, co gra głośnik.</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>„Echo echa” z siłą co najmniej 100%. Dźwięk krąży w pętli i jeśli po każdym obiegu wraca nie słabszy, to nigdy nie wygaśnie. W prawdziwej sali rośnie, aż wzmacniacz osiągnie granicę. Pomaga wszystko, co zmniejsza wzmocnienie pętli poniżej 100%: ściszenie, odsunięcie mikrofonu, odwrócenie głośnika.</div></details>
+      </li>
+      <li>W rozmowie wideo słyszysz własny głos z opóźnieniem. Kto powinien założyć słuchawki: Ty czy druga osoba?
+        <details class="odp"><summary>Wskazówka</summary><div>Prześledź drogę swojego głosu: który mikrofon go zebrał za drugim razem?</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Druga osoba. Twój głos gra u niej z głośnika, wpada do jej mikrofonu i wraca do Ciebie. Słuchawki przerywają tę drogę. Programy do rozmów próbują też usuwać echo same: pamiętają, co przed chwilą zagrały, i odejmują to od sygnału z mikrofonu. Do tego również potrzebna jest kolejka ostatnich próbek.</div></details>
+      </li>
+    </ol>
+  </div>
+  <p class="src">R. Y. Litovsky, H. S. Colburn, W. A. Yost, S. J. Guzman, The precedence effect, J. Acoust. Soc. Am. 106(4), 1999, s. 1633–1654; H. Wallach, E. B. Newman, M. R. Rosenzweig, The Precedence Effect in Sound Localization, Amer. J. Psychology 62(3), 1949, s. 315–336. Kod echa w podręczniku: <a href="skrypt/w06.html#pb2">Droga piosenki: echo, pogłos i cena algorytmu</a>, a o kolejce: <a href="skrypt/w07.html#pb2">rozdział 7</a>.</p>
 </section>
 
 <!-- ═══════════════════ USTAWIENIA PROWADZĄCEGO ═══════════════════ -->
@@ -2350,19 +2451,171 @@ const Onp = (() => {
   return { init, _t: { tokeny, stacja, oblicz, skladnia, minimalny, drzewo } };
 })();
 
+/* ═════════════════════ 8. Echo i pogłos ═════════════════════ */
+const Echo = (() => {
+  const FS = 48000, nf = (v, d = 0) => v.toLocaleString('pl-PL', { maximumFractionDigits: d });
+  const S = (t, a = {}, ...k) => { const e = document.createElementNS('http://www.w3.org/2000/svg', t); for (const [q, v] of Object.entries(a)) e.setAttribute(q, v); e.append(...k); return e; };
+  let zrodlo = 'klask', petla = false, T = .4, nagranie = null, x = null, y = null, p = null, ctx = null, gra = null;
+
+  /* ── Dźwięki wytwarzane na miejscu ── */
+  const los = (z) => () => ((z = Math.imul(z ^ z >>> 15, 1 | z) + 0x6D2B79F5 | 0, (z ^ z >>> 14) >>> 0) / 4294967296);
+  function klask() { const r = los(7), w = new Float32Array(FS * .12); let a = 0; for (let i = 0; i < w.length; i++) { a += .45 * (2 * r() - 1 - a); w[i] = a * Math.min(1, i / 60) * Math.exp(-i / (FS * .012)); } return norm(w, .8); }
+  function melodia() { const w = new Float32Array(FS * 1.3); [392, 523.25, 659.25, 783.99].forEach((f, k) => { const o = Math.round(k * .28 * FS), n = Math.round((k === 3 ? .45 : .26) * FS); for (let i = 0; i < n; i++) { const t = i / FS, ob = Math.min(1, t / .006) * Math.exp(-t * 7) * Math.min(1, (n - i) / 400); w[o + i] += ob * (Math.sin(2 * Math.PI * f * t) + .4 * Math.sin(4 * Math.PI * f * t) + .15 * Math.sin(6 * Math.PI * f * t)); } }); return norm(w, .7); }
+  function szczyt(w) { let m = 0; for (const v of w) m = Math.max(m, Math.abs(v)); return m; }
+  function norm(w, do_) { const m = szczyt(w) || 1; return w.map((v) => v * do_ / m); }
+
+  /** Echo z kolejką w stałej tablicy (bufor cykliczny): d miejsc, jeden wskaźnik. */
+  function echo(we, d, g, zPetla, dl) {
+    const kol = new Float32Array(d), wy = new Float32Array(dl); let k = 0;
+    for (let i = 0; i < dl; i++) { const n = we[i] || 0, stara = kol[k]; wy[i] = n + g * stara; kol[k] = zPetla ? wy[i] : n; k = (k + 1) % d; }
+    return wy;
+  }
+  function fft(re, im) {
+    const n = re.length;
+    for (let i = 1, j = 0; i < n; i++) { let b = n >> 1; for (; j & b; b >>= 1) j ^= b; j ^= b; if (i < j) { let t = re[i]; re[i] = re[j]; re[j] = t; t = im[i]; im[i] = im[j]; im[j] = t; } }
+    for (let l = 2; l <= n; l <<= 1) { const h = l >> 1, a = -2 * Math.PI / l, co = new Float64Array(h), si = new Float64Array(h); for (let k = 0; k < h; k++) { co[k] = Math.cos(a * k); si[k] = Math.sin(a * k); }
+      for (let i = 0; i < n; i += l) for (let k = 0; k < h; k++) { const u = i + k, v = u + h, tr = re[v] * co[k] - im[v] * si[k], ti = re[v] * si[k] + im[v] * co[k]; re[v] = re[u] - tr; im[v] = im[u] - ti; re[u] += tr; im[u] += ti; } }
+  }
+  /** Splot przez FFT: obie rzeczywiste funkcje w jednym przekształceniu zespolonym. */
+  function splot(a, b) {
+    const dl = a.length + b.length - 1; let n = 1; while (n < dl) n *= 2;
+    const re = new Float64Array(n), im = new Float64Array(n); re.set(a); im.set(b); fft(re, im);
+    const wr = new Float64Array(n), wi = new Float64Array(n);          // (Z² − conj(Z(−k))²) / 4i
+    for (let k = 0; k < n; k++) { const m = (n - k) % n, zr = re[k] * re[k] - im[k] * im[k], zi = 2 * re[k] * im[k], cr = re[m] * re[m] - im[m] * im[m], ci = -2 * re[m] * im[m]; wr[k] = (zi - ci) / 4; wi[k] = -(-(zr - cr) / 4); }
+    fft(wr, wi); const w = new Float32Array(dl); for (let i = 0; i < dl; i++) w[i] = wr[i] / n; return w;   // drugie FFT zamiast odwrotnego: dane sprzężone powyżej
+  }
+  function ogon(t) { const r = los(3), n = Math.round(t * FS), w = new Float32Array(n); let a = 0, e = 0; for (let i = 0; i < n; i++) { a += .35 * (2 * r() - 1 - a); w[i] = i < 240 ? 0 : a * 10 ** (-3 * i / n); e += w[i] ** 2; } return w.map((v) => v * .9 / Math.sqrt(e)); }
+
+  /* ── Wykres: obwiednia (najmniejsza i największa próbka na każdy piksel) ── */
+  function fala(host, czesci, dl, opis, znaki = []) {
+    const W = Math.max(280, host.clientWidth || 860), H = 170, M = 74, svg = S('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': opis }), n = Math.floor(W / 2); let sk = .01; for (const [w] of czesci) sk = Math.max(sk, szczyt(w));
+    svg.append(S('line', { x1: 0, x2: W, y1: M, y2: M, stroke: 'var(--grid)' }));
+    for (const [w, kolor] of czesci) { let g = '', d = ''; for (let i = 0; i < n; i++) { let a = 0, b = 0; for (let j = Math.floor(i * dl / n), e = Math.floor((i + 1) * dl / n); j < e; j++) { const v = w[j] || 0; if (v < a) a = v; if (v > b) b = v; } g += `${i ? 'L' : 'M'}${i * 2} ${(M - b / sk * 66 - .4).toFixed(1)}`; d = `L${i * 2} ${(M - a / sk * 66 + .4).toFixed(1)}` + d; } svg.append(S('path', { d: g + d + 'Z', fill: kolor })); }
+    for (const [t, n2] of znaki) { const X = t * FS / dl * W; svg.append(S('line', { x1: X, x2: X, y1: 6, y2: 146, stroke: 'var(--text-2)', 'stroke-dasharray': '4 4' }), S('text', { x: Math.min(X + 5, W - 60), y: 16 }, n2)); }
+    const s = dl / FS, kr = s > 5 ? 2 : s > 2 ? 1 : .5; for (let t = 0; t < s - kr / 3; t += kr) svg.append(S('text', { x: t / s * W, y: H - 5 }, nf(t, 1) + ' s'));
+    host.replaceChildren(svg);
+  }
+
+  function przeliczEcho() {
+    const ms = +$('#ecD').value, g = $('#ecG').value / 100, d = Math.round(ms * FS / 1000), m = ms * .343 / 2;
+    $('#ecDv').textContent = ms + ' ms'; $('#ecGv').textContent = $('#ecG').value + '%';
+    if (!x) { y = null; $('#ecWyk').replaceChildren(); $('#ecOpis').textContent = 'Najpierw nagraj głos albo wybierz inny dźwięk.'; return; }
+    const dl = Math.max(FS * 3, x.length + d * 2); y = echo(x, d, g, petla, petla ? Math.max(dl, FS * 4) : dl);
+    const dod = y.map((v, i) => v - (x[i] || 0)); fala($('#ecWyk'), [[dod, 'var(--s2)'], [x, 'var(--s1)']], y.length, `Fala dźwięku z echem po ${ms} ms`, g ? [[ms / 1000, 'echo']] : []);
+    const ile = g > 0 && g < 1 ? Math.ceil(Math.log(.001) / Math.log(g) - 1e-9) : 0;
+    $('#ecOpis').textContent = `Dźwięk wraca po ${ms} ms, więc przebył ok. ${nf(ms * .343, 1)} m: ściana stoi ok. ${nf(m, 1)} m dalej. W kolejce czeka zawsze ${nf(d)} próbek. ` + (!g ? 'Siła 0% oznacza brak echa.' : !petla ? `Odbicie jest jedno i ma ${nf(g * 100)}% siły oryginału.${g > 1 ? ' Ściana go nie wzmocni, ale program może.' : ''}` : g < 1 ? `Każde kolejne odbicie ma ${nf(g * 100)}% poprzedniego. Po ${ile} ${ile === 1 ? 'odbiciu' : 'odbiciach'} zostaje najwyżej jedna tysięczna.` : g === 1 ? 'Każde odbicie jest tak samo silne jak poprzednie, więc echo nigdy nie wygaśnie. Tu ucinamy je po kilku sekundach.' : 'Każde odbicie jest silniejsze od poprzedniego. Dźwięk narasta bez końca, dlatego odtwarzamy tylko początek i ściszony tak, żeby najgłośniejsze miejsce było bezpieczne.');
+  }
+  function przeliczPoglos() {
+    if (!x) { p = null; $('#poWyk').replaceChildren(); $('#poOpis').textContent = 'Najpierw nagraj głos albo wybierz inny dźwięk w części A.'; return; }
+    const h = ogon(T), w = splot(x, h), dod = w; p = w.map((v, i) => v + (x[i] || 0)); fala($('#poWyk'), [[dod, 'var(--s2)'], [x, 'var(--s1)']], p.length, `Fala dźwięku z pogłosem ${nf(T, 1)} s`);
+    let n = 1; while (n < p.length) n *= 2; const pr = x.length * h.length, fa = 2 * n / 2 * Math.log2(n) * 4;
+    const mln = (v) => v >= 1e9 ? nf(v / 1e9, 1) + ' mld' : nf(v / 1e6) + ' mln';
+    $('#poOpis').textContent = `Ogon ma ${nf(h.length)} próbek, a każda próbka dźwięku uruchamia go od nowa. Liczone wprost daje to ok. ${mln(pr)} mnożeń. Sposób z szybką transformatą Fouriera (FFT), użyty na tej stronie, potrzebuje ich rzędu ${mln(fa)}, a wynik jest ten sam.`;
+  }
+  const licz = () => { cisza(); przeliczEcho(); przeliczPoglos(); };
+
+  /* ── Mała kolejka ── */
+  const WE = [8, 0, 0, 0, 0, 0, 0]; let kr = 0;
+  function mala() {
+    let k = [0, 0]; const w = []; for (let i = 0; i < kr; i++) { const st = k.shift(), wy = WE[i] + st / 2, na = petla ? wy : WE[i]; k.push(na); w.push([i, WE[i], st, wy, na]); }
+    $('#ecKol').replaceChildren(el('span', { text: 'wychodzi ←' }), ...k.map((v) => el('b', { text: nf(v, 2) })), el('span', { text: '← wchodzi' }));
+    $('#ecKrT').replaceChildren(el('thead', {}, el('tr', {}, ...['i', 'nowa próbka', 'z kolejki', 'wynik = nowa + z kolejki / 2', 'do kolejki'].map((t) => el('th', { text: t })))), el('tbody', {}, ...w.map((r, i) => el('tr', { class: i === kr - 1 ? 'teraz' : '' }, ...r.map((v) => el('td', { text: nf(v, 2) }))))));
+    $('#ecKrok').disabled = kr >= WE.length;
+    $('#ecKrO').textContent = (petla ? 'Echo echa: do kolejki wchodzi wynik, więc odbicie odbija się ponownie.' : 'Jedno odbicie: do kolejki wchodzi nowa próbka, bez dodanego echa.') + (kr >= WE.length ? ` Na wyjściu: ${w.map((r) => nf(r[3], 2)).join(', ')}.` : '');
+  }
+
+  /* ── Odtwarzanie ── */
+  const typ = (t) => { try { if (navigator.audioSession) navigator.audioSession.type = t; } catch { /* tylko Safari */ } };
+  function kontekst() { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null; ctx ||= new AC(); if (ctx.state !== 'running') ctx.resume(); return ctx; }
+  function odtworz(w, koniec) {
+    typ('playback'); if (!kontekst()) return null;
+    const b = ctx.createBuffer(1, w.length, FS), d = b.getChannelData(0), sk = Math.min(1, .7 / (szczyt(w) || 1)); for (let i = 0; i < w.length; i++) d[i] = w[i] * sk * Math.min(1, (w.length - 1 - i) / 2000);
+    const z = ctx.createBufferSource(), g = ctx.createGain(); z.buffer = b; g.gain.value = ($('#ecVol').value / 100) ** 2; z.connect(g).connect(ctx.destination); z.onended = koniec; z.start();
+    return { g, stop() { z.onended = null; try { g.gain.setTargetAtTime(0, ctx.currentTime, .01); z.stop(ctx.currentTime + .06); } catch { /* już stoi */ } } };
+  }
+  function cisza() { if (gra) { gra.stop(); gra = null; } for (const b of $$('#v-echo [data-graj]')) { b.setAttribute('aria-pressed', 'false'); b.textContent = b.textContent.replace('■', '▶'); } }
+  function graj(b) {
+    const bylo = gra && gra.b === b; cisza(); if (bylo || nagrywa || !x) return;
+    const o = odtworz({ orig: x, echo: y, poglos: p }[b.dataset.graj], () => { gra = null; cisza(); }); if (!o) { $('#ecOpis').textContent = 'Ta przeglądarka nie odtwarza dźwięku ze strony. Echo widać na wykresie.'; return; }
+    gra = { ...o, b }; b.setAttribute('aria-pressed', 'true'); b.textContent = b.textContent.replace('▶', '■');
+  }
+
+  /* ── Mikrofon: 2 sekundy, bez zapisu i bez wysyłania ── */
+  let nagrywa = null, zegar = 0, prosba = 0;
+  const mow = (t, zle) => { const e = $('#ecMikStan'); e.textContent = t; e.classList.toggle('err', !!zle); };
+  function koniecNagrania() { clearTimeout(zegar); const n = nagrywa; nagrywa = null; $('#ecMiernik').hidden = true; $('#ecNagraj').textContent = nagranie ? 'Nagraj jeszcze raz' : 'Nagraj 2 sekundy'; if (n) { if (n.proc) { n.proc.onaudioprocess = null; n.proc.disconnect(); n.wej.disconnect(); } n.str.getTracks().forEach((t) => t.stop()); typ('auto'); } return n; }
+  async function nagraj() {
+    if (nagrywa) { zakoncz(); return; } cisza();
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { mow('W tym miejscu przeglądarka nie udostępnia mikrofonu. Otwórz ćwiczenie na stronie przedmiotu albo wybierz klaśnięcie lub melodię.', true); return; }
+    const nr = ++prosba; let str; $('#ecNagraj').disabled = true; mow('Czekam na zgodę na mikrofon…'); typ('play-and-record'); const c = kontekst();
+    try { str = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } }); }
+    catch (e) { typ('auto'); mow(e && e.name === 'NotFoundError' ? 'Nie widzę mikrofonu. Klaśnięcie i melodia działają bez niego.' : 'Mikrofon jest niedostępny albo nie ma zgody na jego użycie. Klaśnięcie i melodia działają bez niego.', true); return; }
+    finally { $('#ecNagraj').disabled = false; }
+    if (nr !== prosba || $('#v-echo').hidden || zrodlo !== 'glos') { str.getTracks().forEach((t) => t.stop()); typ('auto'); mow(''); return; }
+    try {
+      const n = { str, kaw: [], ile: 0, rate: c.sampleRate }; nagrywa = n; n.wej = c.createMediaStreamSource(str); n.proc = c.createScriptProcessor(4096, 1, 1);
+      n.proc.onaudioprocess = (e) => { const d = e.inputBuffer.getChannelData(0); n.kaw.push(new Float32Array(d)); n.ile += d.length; $('#ecMiernik i').style.width = Math.min(100, 100 * Math.sqrt(szczyt(d))) + '%'; if (n.ile >= 2 * n.rate) zakoncz(); };
+      n.wej.connect(n.proc); n.proc.connect(c.destination); $('#ecMiernik').hidden = false; $('#ecNagraj').textContent = '■ Zakończ'; mow('Nagrywam. Powiedz krótkie słowo.'); zegar = setTimeout(zakoncz, 4000);
+    } catch { koniecNagrania(); mow('Nie udało się rozpocząć nagrania. Klaśnięcie i melodia działają bez mikrofonu.', true); }
+  }
+  function zakoncz() {
+    const n = koniecNagrania(); if (!n) return; if (n.ile < n.rate * .3) { mow('Nagranie jest za krótkie. Spróbuj jeszcze raz.', true); return; }
+    const w = new Float32Array(n.ile); let o = 0; for (const k of n.kaw) { w.set(k, o); o += k.length; }
+    const z = new Float32Array(Math.floor(w.length * FS / n.rate)); for (let i = 0; i < z.length; i++) { const u = i * n.rate / FS, j = Math.floor(u); z[i] = w[j] + (u - j) * ((w[j + 1] || 0) - w[j]); }
+    let sr = 0; for (const v of z) sr += v; sr /= z.length; const c = z.map((v) => v - sr);
+    if (szczyt(c) < .004) { mow('Prawie nic nie słychać. Podejdź bliżej mikrofonu i spróbuj jeszcze raz.', true); return; }
+    nagranie = norm(c, .8); $('#ecNagraj').textContent = 'Nagraj jeszcze raz'; mow('Nagranie gotowe.'); if (zrodlo === 'glos') { x = nagranie; licz(); }
+  }
+
+  /* ── Próg: dwie przeplatane serie, każda skraca lub wydłuża przerwę ── */
+  const ILE = 16; let test = null, prGra = null;
+  function probka(z, ms) { const n = z === 'trzask' ? 96 : FS * .2, w = new Float32Array(FS * .1 + n + ms * FS / 1000 + 2000), o = FS * .05; for (const s of [0, Math.round(ms * FS / 1000)]) for (let i = 0; i < n; i++) w[o + s + i] += z === 'trzask' ? .35 * Math.sin(Math.PI * i / n) * (i % 24 < 12 ? 1 : -1) : .3 * Math.sin(Math.PI * i / n) ** 2 * Math.sin(2 * Math.PI * 440 * i / FS); return w; }
+  function prGraj() { if (prGra) prGra.stop(); cisza(); prGra = odtworz(probka(test.z, test.ms), () => { prGra = null; }); if (!prGra) prStop('Ta przeglądarka nie odtwarza dźwięku ze strony, więc testu nie da się wykonać.'); }
+  function prNast() { const s = test.serie[test.log.length % 2]; test.s = s; test.ms = s.ms; $('#prNr').textContent = `próba ${test.log.length + 1} z ${ILE}`; prGraj(); }
+  function prStart() { const z = $('#prZ [aria-pressed="true"]').dataset.z, u = z === 'trzask' ? [1, 60] : [30, 500]; test = { z, min: u[0] / 2, max: u[1] * 1.5, log: [], serie: u.map((ms) => ({ ms, kr: 2.2, ost: null })) }; $('#prOdp').hidden = false; $('#prWyn').hidden = true; $('#prWyk').replaceChildren(); $('#prStart').textContent = 'Od nowa'; prNast(); }
+  function prStop(t) { test = null; if (prGra) { prGra.stop(); prGra = null; } $('#prOdp').hidden = true; $('#prStart').textContent = 'Zacznij'; if (t) { $('#prWyn').hidden = false; $('#prWyn').textContent = t; } }
+  function prOdp(dwa) {
+    const s = test.s; test.log.push([s.ms, dwa]); if (s.ost !== null && s.ost !== dwa) s.kr = Math.max(1.2, Math.sqrt(s.kr)); s.ost = dwa; s.ms = Math.min(test.max, Math.max(test.min, dwa ? s.ms / s.kr : s.ms * s.kr));
+    if (test.log.length < ILE) { prNast(); return; }
+    const o = test.log.slice(-6).map((v) => Math.log(v[0])), wy = Math.exp(o.reduce((a, b) => a + b) / 6), roz = Math.max(...o) - Math.min(...o), { log, z } = test;
+    prStop(roz > Math.log(4) ? 'Odpowiedzi jeszcze się nie ustaliły, więc progu nie podajemy. Spróbuj ponownie w ciszy albo w słuchawkach.' : `Twój próg dla tego dźwięku to ok. ${nf(wy, wy < 10 ? 1 : 0)} ms. Takie opóźnienie daje ściana odległa o ok. ${nf(wy * .343 / 2, 1)} m. ` + (z === 'trzask' ? 'Teraz sprawdź miękki dźwięk.' : 'Porównaj go z progiem dla trzasku.') + ' To krótka zabawa, a nie badanie słuchu.');
+    const h = $('#prWyk'), W = Math.max(280, h.clientWidth || 860), H = 190, a = Math.log(z === 'trzask' ? .5 : 15), b = Math.log(z === 'trzask' ? 100 : 1000), Y = (ms) => 150 - (Math.log(ms) - a) / (b - a) * 135, svg = S('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'Przerwy w kolejnych próbach i odpowiedzi' });
+    for (const ms of z === 'trzask' ? [1, 10, 100] : [30, 100, 300, 1000]) svg.append(S('line', { x1: 62, x2: W, y1: Y(ms), y2: Y(ms), stroke: 'var(--grid)' }), S('text', { x: 56, y: Y(ms) + 5, 'text-anchor': 'end' }, ms + ' ms'));
+    log.forEach(([ms, d], i) => svg.append(S('circle', { cx: 78 + i * (W - 92) / (ILE - 1), cy: Y(ms), r: 6, fill: d ? 'var(--s1)' : 'var(--surface)', stroke: 'var(--s1)', 'stroke-width': 2 }))); svg.append(S('text', { x: 62, y: H - 8 }, 'pełne kółko: „dwa”, puste: „jeden”')); h.replaceChildren(svg);
+  }
+
+  const wybor = (sel, b) => { for (const q of $$(sel + ' button')) q.setAttribute('aria-pressed', String(q === b)); };
+  function init() {
+    for (const b of $$('#ecZr button')) b.addEventListener('click', () => { wybor('#ecZr', b); zrodlo = b.dataset.z; if (zrodlo !== 'glos') { koniecNagrania(); prosba++; } $('#ecMik').hidden = zrodlo !== 'glos'; x = zrodlo === 'klask' ? klask() : zrodlo === 'melodia' ? melodia() : nagranie; licz(); });
+    for (const b of $$('#ecTryb button')) b.addEventListener('click', () => { wybor('#ecTryb', b); petla = b.dataset.t === 'petla'; kr = 0; cisza(); przeliczEcho(); mala(); });
+    for (const b of $$('#poS button')) b.addEventListener('click', () => { wybor('#poS', b); T = +b.dataset.t; cisza(); przeliczPoglos(); });
+    for (const b of $$('#prZ button')) b.addEventListener('click', () => { wybor('#prZ', b); prStop(); });
+    for (const s of ['#ecD', '#ecG']) $(s).addEventListener('input', () => { cisza(); przeliczEcho(); });
+    $('#ecVol').addEventListener('input', () => { $('#ecVolv').textContent = $('#ecVol').value + '%'; for (const o of [gra, prGra]) if (o) o.g.gain.setTargetAtTime(($('#ecVol').value / 100) ** 2, ctx.currentTime, .02); });
+    for (const b of $$('#v-echo [data-graj]')) b.addEventListener('click', () => graj(b));
+    $('#ecNagraj').addEventListener('click', nagraj); $('#ecKrok').addEventListener('click', () => { kr++; mala(); }); $('#ecOd').addEventListener('click', () => { kr = 0; mala(); });
+    $('#prStart').addEventListener('click', prStart); $('#prZnow').addEventListener('click', prGraj); $('#prJ').addEventListener('click', () => prOdp(false)); $('#prD').addEventListener('click', () => prOdp(true));
+    document.addEventListener('visibilitychange', () => { if (document.hidden) { cisza(); koniecNagrania(); prosba++; if (prGra) { prGra.stop(); prGra = null; } } });
+    let t; window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => { if (!$('#v-echo').hidden) { const g = gra; if (!g) { przeliczEcho(); przeliczPoglos(); } } }, 200); });
+  }
+  return { init, wejscie() { x ||= klask(); licz(); mala(); }, wyjscie() { cisza(); koniecNagrania(); prosba++; prStop(); }, _t: { echo, splot, ms: () => test && test.ms } };
+})();
+
 /* ═════════════════════ Nawigacja ═════════════════════ */
-const WIDOKI = ['start', 'mapa', 'struktury', 'nawiasy', 'pamiec', 'rekurencja', 'reszta', 'plan', 'onp', 'ustawienia'];
-const TYTULY = { mapa: 'Mapa pojęć · W7', start: 'Wykład 7 · ćwiczenia', struktury: 'Stos czy kolejka? · W7', nawiasy: 'Nawiasy i zdania · W7', pamiec: 'Pamięć pod lupą · W7', rekurencja: 'Drzewo wywołań · W7', reszta: 'Kasjer · W7', plan: 'Plan sali · W7', onp: 'Stacja rozrządowa i ONP · W7', ustawienia: 'Ustawienia prowadzącego · W7' };
+const WIDOKI = ['start', 'mapa', 'struktury', 'nawiasy', 'pamiec', 'rekurencja', 'reszta', 'plan', 'onp', 'echo', 'ustawienia'];
+const TYTULY = { echo: 'Echo i pogłos · W7', mapa: 'Mapa pojęć · W7', start: 'Wykład 7 · ćwiczenia', struktury: 'Stos czy kolejka? · W7', nawiasy: 'Nawiasy i zdania · W7', pamiec: 'Pamięć pod lupą · W7', rekurencja: 'Drzewo wywołań · W7', reszta: 'Kasjer · W7', plan: 'Plan sali · W7', onp: 'Stacja rozrządowa i ONP · W7', ustawienia: 'Ustawienia prowadzącego · W7' };
 let biezacy = null;
 function nawiguj() {
   const v = WIDOKI.includes(location.hash.slice(1).split(':')[0]) ? location.hash.slice(1).split(':')[0] : 'start';
   if (biezacy === 'rekurencja' && v !== 'rekurencja') Drzewo.wyjscie();
   if (biezacy === 'nawiasy' && v !== 'nawiasy') Zdania.wyjscie();
   if (v === 'nawiasy' && biezacy !== 'nawiasy') Zdania.wejscie();
+  if (biezacy === 'echo' && v !== 'echo') Echo.wyjscie();
   if (biezacy === 'plan' && v !== 'plan') Plan.wyjscie();
   if (v === 'plan' && biezacy !== 'plan') Plan.wejscie();
   for (const w of WIDOKI) $('#v-' + w).hidden = w !== v;
   for (const a of $$('.tabs a')) a.setAttribute('aria-current', a.getAttribute('href') === '#' + v ? 'page' : 'false');
+  if (v === 'echo' && biezacy !== 'echo') Echo.wejscie();
   if (biezacy !== null) window.scrollTo(0, 0);
   biezacy = v;
   document.title = TYTULY[v];
@@ -2377,6 +2630,7 @@ Kasjer.init();
 Plan.init();
 Potega.init();
 Onp.init();
+Echo.init();
 Ustawienia.init();
 window.addEventListener('hashchange', nawiguj);
 nawiguj();

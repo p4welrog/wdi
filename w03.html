@@ -364,6 +364,16 @@ table.t th.n { text-align: right; }
 #v-dzwiek #dzTab td { font-family: var(--mono); font-variant-ligatures: none; }
 #v-dzwiek canvas.spek { display: block; width: 100%; height: 190px; border-radius: 6px; cursor: crosshair; }
 #v-dzwiek #dzPor h4 { margin-top: 14px; }
+/* ───────── 10. Potencjometr ───────── */
+#v-potencjometr .galki { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 12px 0; }
+#v-potencjometr .galka { border: 1px solid var(--border); border-radius: var(--radius); padding: 12px; text-align: center; } #v-potencjometr .galka.gra { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+#v-potencjometr .galka svg { width: 110px; height: 110px; display: block; margin: 4px auto; } #v-potencjometr .galka input { width: 100%; min-height: 40px; accent-color: var(--accent); }
+#v-potencjometr .galka p { margin: 4px 0 0; font-size: .95rem; font-variant-numeric: tabular-nums; }
+#v-potencjometr .para { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; } @media (max-width: 620px) { #v-potencjometr .para { grid-template-columns: minmax(0, 1fr); } }
+#v-potencjometr .wykres svg { display: block; width: 100%; height: auto; } #v-potencjometr .wykres text { fill: var(--text-2); font: 13px var(--font); } #v-potencjometr h4 { margin: 14px 0 4px; font-size: .98rem; }
+#v-potencjometr .zakres { margin: 8px 0; } #v-potencjometr .zakres input { min-height: 40px; }
+#v-potencjometr .klucz { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: .9rem; color: var(--text-2); margin: 6px 0; } #v-potencjometr .klucz i { display: inline-block; width: 22px; height: 0; border-top: 4px solid; margin-right: 6px; vertical-align: 4px; }
+#v-potencjometr .btn[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
 /* ───────── 9. Mora ───────── */
 #v-mora .zakres { margin: 6px 0; } #v-mora .zakres input { min-height: 40px; } #v-mora .zakres label { min-width: 9.5em; } #v-mora .zakres output { min-width: 4em; text-align: right; font-variant-numeric: tabular-nums; }
 @media (max-width: 560px) { #v-mora .zakres { flex-wrap: wrap; gap: 0 10px; } #v-mora .zakres label { flex: 1 0 100%; } }
@@ -584,6 +594,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
     <a href="#dzwiek">7. Dźwięk w liczbach</a>
     <a href="#prog">8. Ile bitów słyszysz?</a>
     <a href="#mora">9. Mora</a>
+    <a href="#potencjometr">10. Potencjometr</a>
   </nav>
 </header>
 
@@ -611,6 +622,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
     <a class="tile" href="#dzwiek"><span class="num">7</span><h3>Dźwięk w liczbach</h3><p>Nagraj głos albo użyj gotowej melodii. Zmieniaj liczbę próbek i bitów, słuchaj, co ginie, i sprawdź, kiedy wysoki ton udaje niski.</p><div class="meta">ok. 10 min · przydadzą się słuchawki, mikrofon niekonieczny · slajd „Dlaczego komputer liczy dwójkowo?”, podręcznik: „Droga piosenki”</div></a>
     <a class="tile" href="#prog"><span class="num">8</span><h3>Ile bitów słyszysz?</h3><p>Ślepy test: który z dwóch dźwięków zapisano na mniejszej liczbie bitów? Strona sama dobiera trudność i szacuje Twój próg. Jest też wersja dla oka.</p><div class="meta">ok. 5 min · najlepiej w słuchawkach · slajd „Dlaczego komputer liczy dwójkowo?”, podręcznik: „Droga piosenki”</div></a>
     <a class="tile" href="#mora"><span class="num">9</span><h3>Mora w obrazie i dźwięku</h3><p>Prążki na koszuli zmieniają się na zdjęciu w szerokie pasy. To samo zjawisko w dźwięku daje fałszywy ton. Zobacz, posłuchaj i znajdź granicę.</p><div class="meta">ok. 6 min · dla chętnych · podręcznik: „Droga piosenki: od fali do próbek”</div></a>
+    <a class="tile" href="#potencjometr"><span class="num">10</span><h3>Potencjometr</h3><p>Gałka liniowa i logarytmiczna: pokręć obiema i posłuchaj, po co są decybele. Potem ustaw dźwięk, który wydaje się o połowę cichszy.</p><div class="meta">ok. 5 min · dla chętnych · podręcznik: decybele i prawo Webera</div></a>
   </div>
 </section>
 
@@ -1481,6 +1493,62 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
     </ol>
   </div>
   <p class="src">D. R. Williams, Aliasing in human foveal vision, Vision Research 25(2), 1985, s. 195–205; C. E. Shannon, <em>A Mathematical Theory of Communication</em>, 1948. Więcej w podręczniku: <a href="skrypt/w03.html#pb3">Droga piosenki: od fali do próbek</a>.</p>
+</section>
+
+<section id="v-potencjometr" hidden>
+  <h2>10. Potencjometr: dlaczego gałka głośności nie jest liniowa? <span class="small muted">(dla chętnych)</span></h2>
+  <p class="lead">Potencjometr to gałka, która przepuszcza część sygnału. Najprościej: ćwierć obrotu daje ćwierć amplitudy. Taka gałka źle się jednak sprawdza przy głośności. Pokręć dwiema i posłuchaj dlaczego.</p>
+  <div class="todo">
+    <h3>Co zrobić</h3>
+    <ol>
+      <li>Włącz dźwięk i przesuń gałkę liniową od 100 do 90, a potem od 15 do 5. Gdzie słychać większą zmianę?</li>
+      <li>Zrób to samo gałką logarytmiczną.</li>
+      <li>W części B ustaw dźwięk, który wydaje się o połowę cichszy. Ile to decybeli?</li>
+    </ol>
+    <p><b>Na co zwrócić uwagę:</b> gałka logarytmiczna przy równym ruchu zmienia amplitudę o tyle samo razy, a nie o tyle samo.</p>
+  </div>
+  <div class="card">
+    <h3>A. Dwie gałki</h3>
+    <div class="row"><button type="button" class="btn" id="ptGraj" aria-pressed="false">▶ Włącz dźwięk</button><span class="small muted">Słychać gałkę, którą poruszono ostatnio.</span></div>
+    <div class="galki">
+      <div class="galka gra" data-g="lin"><b>Liniowa</b><svg viewBox="-60 -60 120 120" aria-hidden="true"></svg><input type="range" min="0" max="100" value="60" aria-label="Gałka liniowa"><p></p></div>
+      <div class="galka" data-g="log"><b>Logarytmiczna</b><svg viewBox="-60 -60 120 120" aria-hidden="true"></svg><input type="range" min="0" max="100" value="60" aria-label="Gałka logarytmiczna"><p></p></div>
+    </div>
+    <div class="klucz"><span><i style="border-color: var(--s1)"></i>liniowa</span><span><i style="border-color: var(--s2); border-top-style: dashed"></i>logarytmiczna</span></div>
+    <div class="para"><div><h4>Amplituda</h4><div class="wykres" id="ptA"></div></div><div><h4>Poziom w decybelach</h4><div class="wykres" id="ptB"></div></div></div>
+    <p class="note" id="ptOpis" role="status"></p>
+    <details class="przyp"><summary>Przypomnienie: decybele</summary><ul><li>Decybele mówią, ile razy coś jest większe, a nie o ile. 20 dB to 10 razy większa amplituda, 40 dB to 100 razy, 60 dB to 1000 razy.</li><li>Ok. 6 dB to dwa razy większa amplituda.</li><li>0 dB oznacza tu najgłośniejsze ustawienie gałki, więc niższe poziomy są ujemne.</li></ul></details>
+  </div>
+  <div class="card">
+    <h3>B. Ustaw „o połowę ciszej”</h3>
+    <p>Posłuchaj wzorca, a potem ustaw suwak tak, żeby dźwięk wydawał się o połowę cichszy. Są trzy próby. Za każdym razem suwak działa trochę inaczej, więc kieruj się słuchem, a nie położeniem.</p>
+    <div class="row"><button type="button" class="btn ghost" id="ptWz">▶ Wzorzec</button><button type="button" class="btn ghost" id="ptMoj">▶ Mój dźwięk</button></div>
+    <div class="zakres"><label for="ptS">Mój dźwięk</label><input id="ptS" type="range" min="0" max="100" value="100"></div>
+    <div class="row"><button type="button" class="btn" id="ptOk" disabled>To jest połowa</button><span class="small muted" id="ptNr">próba 1 z 3</span></div>
+    <p class="note" id="ptWyn" role="status" hidden></p>
+  </div>
+  <div class="card">
+    <h3>Psychologia ↔ informatyka: jak rośnie wrażenie?</h3>
+    <p>Najmniejsza zauważalna zmiana jest w przybliżeniu stałą częścią bodźca: to prawo Webera. Gustav Fechner wyprowadził z niego, że wrażenie rośnie jak logarytm bodźca, i tak działa skala decybeli. Stanley Smith Stevens prosił badanych o bezpośrednie oceny i w 1957 r. zaproponował inny wzór, prawo potęgowe. Dla głośności daje ono prostą regułę: 10 dB więcej brzmi mniej więcej dwa razy głośniej. To średnia z wielu osób, a pojedyncze wyniki bardzo się różnią.</p>
+  </div>
+  <div class="think">
+    <h3>Do przemyślenia</h3>
+    <ol>
+      <li>Gałka liniowa stoi na 50. O ile decybeli niżej jest dźwięk niż przy 100? A przy 5 niż przy 10?
+        <details class="odp"><summary>Wskazówka</summary><div>W obu przypadkach amplituda zmienia się tyle samo razy.</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Tak samo: o ok. 6 dB, bo amplituda spada dwa razy. Tylko że w pierwszym przypadku gałka przebyła połowę skali, a w drugim pięć działek na sto. Cała regulacja cichych dźwięków ściska się więc na początku skali i trudno w nią trafić.</div></details>
+      </li>
+      <li>Gałka logarytmiczna z tego ćwiczenia ma zakres 60 dB. Czy w połowie skali dźwięk wydaje się o połowę cichszy?
+        <details class="odp"><summary>Wskazówka</summary><div>Połowa skali to −30 dB. Użyj reguły 10 dB.</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Nie, wydaje się dużo cichszy: trzy razy po 10 dB to trzy razy „o połowę”, czyli ok. 1/8. O połowę ciszej byłoby przy −10 dB, a więc mniej więcej na 83. Równy ruch daje równe zmiany w decybelach, ale to nie to samo co równe zmiany odczuwanej głośności. Dlatego suwaki w programach mają różne kształty. Suwaki głośności na tej stronie podnoszą położenie do kwadratu.</div></details>
+      </li>
+      <li>Program zapisuje głośność jako liczbę całkowitą od 0 do 15 i może z niej zrobić amplitudę liniowo albo co 3 dB. Którą wersję wybrać?
+        <details class="odp"><summary>Wskazówka</summary><div>Porównaj w obu wersjach skok z 1 na 2 i z 14 na 15.</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Lepiej co 3 dB. W wersji liniowej skok z 1 na 2 podwaja amplitudę (6 dB), a z 14 na 15 zmienia ją o 0,6 dB, czego prawie nie słychać. Przy tych samych czterech bitach kroki co 3 dB są równe w całym zakresie. Z tego samego pomysłu korzysta telefonia cyfrowa, gdy zapisuje ciche dźwięki gęstszymi stopniami niż głośne.</div></details>
+      </li>
+    </ol>
+  </div>
+  <p class="src">S. S. Stevens, On the psychophysical law, Psychological Review 64(3), 1957, s. 153–181. Decybele i prawo Webera w podręczniku: <a href="skrypt/w03.html#pb4">rozdział 3</a>.</p>
 </section>
 
 </main>
@@ -3352,9 +3420,68 @@ const Mora = (() => {
   return { init, wejscie: () => { obraz(); dudnienia(); }, wyjscie: cisza };
 })();
 
+/* ═════════════════════ 10. Potencjometr ═════════════════════ */
+const Potencjometr = (() => {
+  const FS = Dzwiek.FS, S = Dzwiek.S, ZAKRES = 60, nf = (v, d = 1) => v.toLocaleString('pl-PL', { maximumFractionDigits: d });
+  const KRZYWA = { lin: (p) => p / 100, log: (p) => p > 0 ? 10 ** (ZAKRES * (p / 100 - 1) / 20) : 0 }, dB = (a) => a > 0 ? 20 * Math.log10(a) : -Infinity;
+  const napis = (d) => d === -Infinity ? 'cisza' : d > -.05 ? '0 dB' : `−${nf(-d)} dB`;
+  let ost = 'lin', ctx = null, gra = null, petla = null, proba = 1, wyniki = [], kszt = null;
+  const poz = (g) => +$(`#v-potencjometr [data-g="${g}"] input`).value;
+  function buf() {      // dwie sekundy łagodnego akordu, które łączą się bez trzasku
+    if (petla) return petla; const n = 2 * FS; petla = ctx.createBuffer(1, n, FS); const d = petla.getChannelData(0); let m = 0;
+    for (let i = 0; i < n; i++) { const t = i / FS; for (const [f, a] of [[220, 1], [330, .7], [440, .6], [660, .35], [880, .25], [1320, .12]]) d[i] += a * Math.sin(2 * Math.PI * f * t + f); d[i] *= .8 + .2 * Math.cos(2 * Math.PI * t); m = Math.max(m, Math.abs(d[i])); }
+    for (let i = 0; i < n; i++) d[i] *= .35 / m; return petla;
+  }
+  function graj(a, co, ile) {
+    cisza(); const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return false; ctx ||= new AC(); if (ctx.state !== 'running') ctx.resume();
+    try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch { /* tylko Safari */ }
+    const z = ctx.createBufferSource(), g = ctx.createGain(); z.buffer = buf(); z.loop = true; g.gain.value = 0; g.gain.setTargetAtTime(a, ctx.currentTime, .02); z.connect(g).connect(ctx.destination); z.start();
+    gra = { co, g, z, t: ile ? setTimeout(cisza, ile) : 0 }; return true;
+  }
+  function cisza() { if (gra) { const { g, z, t } = gra; clearTimeout(t); gra = null; try { g.gain.cancelScheduledValues(ctx.currentTime); g.gain.setTargetAtTime(0, ctx.currentTime, .015); z.stop(ctx.currentTime + .1); } catch { /* już stoi */ } } $('#ptGraj').setAttribute('aria-pressed', 'false'); $('#ptGraj').textContent = '▶ Włącz dźwięk'; }
+  const nastaw = (a) => { if (gra) gra.g.gain.setTargetAtTime(a, ctx.currentTime, .02); };
+
+  function wykres(host, f, Y0, Y1, znaki, opis) {
+    const W = Math.max(260, host.clientWidth || 400), H = 220, L = 58, D = 26, X = (p) => L + p / 100 * (W - L - 12), Y = (v) => 12 + (Y1 - Math.max(Y0, Math.min(Y1, v))) / (Y1 - Y0) * (H - D - 12), svg = S('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': opis });
+    for (const [v, t] of znaki) svg.append(S('line', { x1: L, x2: W - 12, y1: Y(v), y2: Y(v), stroke: 'var(--grid)' }), S('text', { x: L - 6, y: Y(v) + 5, 'text-anchor': 'end' }, t));
+    for (const p of [0, 50, 100]) svg.append(S('text', { x: X(p), y: H - 6, 'text-anchor': p === 100 ? 'end' : 'middle' }, String(p)));
+    for (const [g, k] of [['lin', 'var(--s1)'], ['log', 'var(--s2)']]) { let d = ''; for (let p = 0; p <= 100; p += .5) { const v = f(KRZYWA[g](p)); if (v < Y0) continue; d += `${d ? 'L' : 'M'}${X(p).toFixed(1)} ${Y(v).toFixed(1)}`; } svg.append(S('path', { d, fill: 'none', stroke: k, 'stroke-width': 3, ...(g === 'log' ? { 'stroke-dasharray': '7 5' } : {}) })); const p = poz(g), v = f(KRZYWA[g](p)); svg.append(S('circle', { cx: X(p), cy: Y(v), r: 6, fill: k, stroke: 'var(--surface)', 'stroke-width': 2 })); }
+    host.replaceChildren(svg);
+  }
+  function rysuj() {
+    for (const k of $$('#v-potencjometr .galka')) {
+      const g = k.dataset.g, p = poz(g), a = KRZYWA[g](p), kat = (-135 + 2.7 * p) * Math.PI / 180, s = $('svg', k), kr = []; k.classList.toggle('gra', g === ost);
+      for (let i = 0; i <= 10; i++) { const u = (-135 + 27 * i) * Math.PI / 180; kr.push(S('line', { x1: 48 * Math.sin(u), y1: -48 * Math.cos(u), x2: 56 * Math.sin(u), y2: -56 * Math.cos(u), stroke: 'var(--muted)', 'stroke-width': 2 })); }
+      s.replaceChildren(...kr, S('circle', { r: 42, fill: 'var(--surface-2)', stroke: 'var(--border)', 'stroke-width': 2 }), S('line', { x1: 12 * Math.sin(kat), y1: -12 * Math.cos(kat), x2: 36 * Math.sin(kat), y2: -36 * Math.cos(kat), stroke: g === 'lin' ? 'var(--s1)' : 'var(--s2)', 'stroke-width': 6, 'stroke-linecap': 'round' }));
+      $('p', k).textContent = `${p}: ${a && a < .01 ? nf(100 * a, 2) : nf(100 * a)}% amplitudy, ${napis(dB(a))}`; $('input', k).setAttribute('aria-valuetext', `${p}, ${napis(dB(a))}`);
+    }
+    wykres($('#ptA'), (a) => 100 * a, 0, 100, [[0, '0%'], [50, '50%'], [100, '100%']], 'Amplituda w zależności od położenia obu gałek'); wykres($('#ptB'), dB, -60, 0, [[0, '0 dB'], [-20, '−20 dB'], [-40, '−40 dB'], [-60, '−60 dB']], 'Poziom w decybelach w zależności od położenia obu gałek');
+    const p = poz(ost), q = Math.max(0, p - 10), d = dB(KRZYWA[ost](p)) - dB(KRZYWA[ost](q));
+    $('#ptOpis').textContent = p === 0 ? 'Gałka stoi na zerze: cisza.' : `Gałka ${ost === 'lin' ? 'liniowa' : 'logarytmiczna'}: ruch z ${p} na ${q} ${q === 0 ? 'wycisza dźwięk całkowicie' : `obniża poziom o ${nf(d)} dB`}. ` + (ost === 'lin' ? 'Im niżej stoi gałka, tym więcej zmienia ten sam ruch.' : 'Poza samym zerem ruch o 10 działek to zawsze 6 dB.');
+  }
+  /* ── B: połowa głośności ── */
+  const nowy = () => { kszt = { zak: 26 + 20 * Math.random(), st: .7 + .7 * Math.random() }; };
+  const mojA = () => 10 ** (-kszt.zak * (1 - ($('#ptS').value / 100) ** kszt.st) / 20);
+  function ok() {
+    wyniki.push(dB(mojA())); cisza(); $('#ptOk').disabled = true;
+    if (wyniki.length < 3) { proba++; nowy(); $('#ptS').value = 100; $('#ptNr').textContent = `próba ${proba} z 3`; return; }
+    const s = wyniki.reduce((a, b) => a + b) / 3; $('#ptWyn').hidden = false;
+    $('#ptWyn').textContent = `Twoje „o połowę ciszej” to średnio ${napis(s)}, czyli ${nf(100 * 10 ** (s / 20), 0)}% amplitudy (próby: ${wyniki.map(napis).join('; ')}). ` + (s > -7.5 ? 'To blisko połowy amplitudy, czyli mniej niż typowe −10 dB.' : s > -13 ? 'To blisko typowego wyniku −10 dB, czyli ok. 32% amplitudy.' : 'To więcej niż typowe −10 dB. Oceny różnych osób bardzo się tu różnią.');
+    wyniki = []; proba = 1; nowy(); $('#ptS').value = 100; $('#ptNr').textContent = 'nowa seria: próba 1 z 3';
+  }
+  function init() {
+    for (const k of $$('#v-potencjometr .galka')) $('input', k).addEventListener('input', () => { ost = k.dataset.g; if (gra && gra.co !== 'A') cisza(); nastaw(KRZYWA[ost](poz(ost))); rysuj(); });
+    $('#ptGraj').addEventListener('click', () => { if (gra && gra.co === 'A') { cisza(); return; } if (graj(KRZYWA[ost](poz(ost)), 'A')) { $('#ptGraj').setAttribute('aria-pressed', 'true'); $('#ptGraj').textContent = '■ Wyłącz dźwięk'; } else $('#ptOpis').textContent = 'Ta przeglądarka nie odtwarza dźwięku ze strony. Różnicę widać na wykresach.'; });
+    nowy(); $('#ptWz').addEventListener('click', () => graj(1, 'W', 1800)); $('#ptMoj').addEventListener('click', () => graj(mojA(), 'M', 1800));
+    $('#ptS').addEventListener('input', () => { $('#ptOk').disabled = false; if (gra && gra.co === 'M') nastaw(mojA()); else graj(mojA(), 'M', 1800); }); $('#ptOk').addEventListener('click', ok);
+    let t; window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => { if (!$('#v-potencjometr').hidden) rysuj(); }, 150); }); document.addEventListener('visibilitychange', () => { if (document.hidden) cisza(); });
+  }
+  return { init, wejscie: rysuj, wyjscie: cisza };
+})();
+
 /* ═════════════════════ Nawigacja ═════════════════════ */
-const WIDOKI = ['start', 'mapa', 'pozycyjny', 'grupy', 'u2', 'os', 'ieee', 'tekst', 'dzwiek', 'prog', 'mora'];
-const MODULY = { u2: U2, os: Os, dzwiek: Dzwiek, prog: Prog, mora: Mora };
+const WIDOKI = ['start', 'mapa', 'pozycyjny', 'grupy', 'u2', 'os', 'ieee', 'tekst', 'dzwiek', 'prog', 'mora', 'potencjometr'];
+const MODULY = { u2: U2, os: Os, dzwiek: Dzwiek, prog: Prog, mora: Mora, potencjometr: Potencjometr };
 let biezacy = null;
 function nawiguj() {
   const v = WIDOKI.includes(location.hash.slice(1).split(':')[0]) ? location.hash.slice(1).split(':')[0] : 'start';
@@ -3364,9 +3491,9 @@ function nawiguj() {
   if (MODULY[v] && MODULY[v].wejscie) MODULY[v].wejscie();
   if (biezacy !== null) window.scrollTo(0, 0);
   biezacy = v;
-  document.title = { mapa: 'Mapa pojęć · W3', start: 'Wykład 3 · ćwiczenia', pozycyjny: 'Jedna liczba, cztery zapisy · W3', grupy: 'Grupuj od prawej · W3', u2: 'Licznik U2 · W3', os: 'Mikroskop na oś liczb · W3', ieee: 'Rentgen IEEE 754 · W3', tekst: 'Rentgen tekstu · W3', dzwiek: 'Dźwięk w liczbach · W3', prog: 'Ile bitów słyszysz? · W3', mora: 'Mora w obrazie i dźwięku · W3' }[v];
+  document.title = { mapa: 'Mapa pojęć · W3', start: 'Wykład 3 · ćwiczenia', pozycyjny: 'Jedna liczba, cztery zapisy · W3', grupy: 'Grupuj od prawej · W3', u2: 'Licznik U2 · W3', os: 'Mikroskop na oś liczb · W3', ieee: 'Rentgen IEEE 754 · W3', tekst: 'Rentgen tekstu · W3', dzwiek: 'Dźwięk w liczbach · W3', prog: 'Ile bitów słyszysz? · W3', mora: 'Mora w obrazie i dźwięku · W3', potencjometr: 'Potencjometr · W3' }[v];
 }
-Pozycyjny.init(); Grupy.init(); U2.init(); JednoSlowo.init(); Os.init(); IEEE.init(); Tekst.init(); Dzwiek.init(); Prog.init(); Mora.init();
+Pozycyjny.init(); Grupy.init(); U2.init(); JednoSlowo.init(); Os.init(); IEEE.init(); Tekst.init(); Dzwiek.init(); Prog.init(); Mora.init(); Potencjometr.init();
 let resizeT = null, szer = window.innerWidth;
 window.addEventListener('resize', () => { clearTimeout(resizeT); resizeT = setTimeout(() => { if (biezacy === 'os') Os.wejscie(); if (window.innerWidth !== szer) { szer = window.innerWidth; if (biezacy === 'dzwiek') Dzwiek.wejscie(); if (biezacy === 'prog') Prog.wejscie(); } }, 150); });
 window.addEventListener('hashchange', nawiguj);
