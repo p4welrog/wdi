@@ -52,11 +52,52 @@ body { margin: 0; background: var(--bg); color: var(--text); font: 17.5px/1.65 v
 a { color: var(--accent); }
 .wrap { max-width: 760px; margin: 0 auto; padding: 0 18px; }
 .top { background: var(--head-bg); color: var(--head-ink); position: sticky; top: 0; z-index: 20; }
-.top .bar { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; padding-top: 9px; padding-bottom: 9px; max-width: 1000px; }
-.top a { color: inherit; text-decoration: none; font-size: .88rem; opacity: .85; white-space: nowrap; }
-.top a:hover, .top a:focus-visible { opacity: 1; text-decoration: underline; }
-.top .brand { font-weight: 600; font-size: .95rem; opacity: 1; margin-right: auto; white-space: normal; }
-main { padding-top: 28px; padding-bottom: 48px; }
+.top .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0 14px; max-width: 1000px; }
+.top a, .top button { color: inherit; text-decoration: none; font: inherit; font-size: .88rem; line-height: 1.4; white-space: nowrap; padding: 11px 2px; }
+/* fokus w przyklejonym pasku nie może przewijać strony: znosi scroll-padding z html */
+.top .bar a, .top .wtr { scroll-margin-top: -100px; }
+.top a:hover, .top a:focus-visible { text-decoration: underline; }
+.top a:focus-visible, .top button:focus-visible { outline: 2px solid var(--head-ink); outline-offset: -3px; }
+.top .brand { font-weight: 600; font-size: .95rem; margin-right: auto; white-space: normal; }
+.top .ks { display: flex; gap: 14px; }
+.top .wtr { font-weight: 600; background: none; border: 0; cursor: pointer; }
+.top .wtr::after { content: "▾"; margin-left: .35em; }
+.top .wtr[aria-expanded="true"]::after { content: "▴"; }
+.top .mat { display: flex; gap: 14px; margin-left: auto; }
+/* spis rozdziału: rozwijany z paska (.panel) i stały z prawej na szerokim ekranie (.bok); oba wypełnia skrypt na końcu strony */
+.panel { position: absolute; left: 0; right: 0; top: 100%; background: var(--surface); color: var(--text); border-bottom: 1px solid var(--border); box-shadow: 0 8px 20px rgba(0, 0, 0, .18); max-height: calc(100vh - 100%); max-height: calc(100dvh - 60px); overflow-y: auto; overscroll-behavior: contain; }
+.panel[hidden], .bok { display: none; }
+.panel .wrap { padding-top: 8px; padding-bottom: 14px; }
+.panel ol, .bok ol { list-style: none; margin: 0; padding: 0; }
+.panel ol ol, .bok ol ol { padding-left: 1em; }
+.panel li, .bok li { margin: 0; }
+.panel a, .bok a { display: block; color: var(--text-2); text-decoration: none; white-space: normal; border-left: 3px solid transparent; opacity: 1; }
+.panel a { font-size: .95rem; padding: 9px 10px; }
+.bok a { font-size: .8rem; line-height: 1.35; padding: 4px 8px; }
+.panel > .wrap > ol > li > a, .bok > ol > li > a { font-weight: 600; color: var(--text); }
+.panel a:hover, .bok a:hover { color: var(--accent); text-decoration: underline; }
+.panel a:focus-visible, .bok a:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.panel a[aria-current], .bok a[aria-current] { color: var(--accent); border-left-color: var(--accent); background: var(--accent-soft); font-weight: 600; }
+.panel .mat2 { display: none; }
+.dalej { display: block; background: var(--accent-soft); border: 1px solid var(--accent); border-radius: 8px; padding: 9px 14px; margin: 0 0 1.2em; color: var(--accent); text-decoration: none; }
+.dalej:hover, .dalej:focus-visible { text-decoration: underline; }
+.dalej strong { margin-right: .35em; }
+@media (max-width: 640px) {
+  .js .top .brand, .js .top .mat, .top .dl { display: none; }
+  .js .top .bar { flex-wrap: nowrap; justify-content: space-between; }
+  .js .top .wtr { margin-left: auto; }
+  .top .ks a { padding-left: 5px; padding-right: 5px; }
+  .top .ks { gap: 8px; margin-left: -5px; }
+  .panel .mat2 { display: flex; flex-wrap: wrap; gap: 0 6px; position: sticky; top: 0; background: var(--surface); border-bottom: 1px solid var(--border); margin-bottom: 6px; }
+  .panel .wrap { padding-top: 0; }
+  .panel .mat2 a { color: var(--accent); }
+}
+@media (min-width: 1320px) {
+  .js .top .wtr { display: none; }
+  .bok { display: block; position: fixed; top: 72px; left: calc(50% + 404px); width: min(270px, calc(50vw - 424px)); max-height: calc(100vh - 96px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+  .bok .tyt { font-size: .76rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); margin: 0 0 .4em; padding-left: 11px; }
+}
+main.wrap { padding-top: 28px; padding-bottom: 48px; }
 .kicker { font-size: .85rem; color: var(--muted); letter-spacing: .04em; text-transform: uppercase; margin: 0; }
 h1 { font-size: 2rem; line-height: 1.2; margin: .15em 0 .2em; }
 h1 .nr { color: var(--accent); }
@@ -156,17 +197,21 @@ ol.przypisy { font-size: .88rem; color: var(--text-2); }
 ul.moduly li { margin: .35em 0; }
 .stopka { margin-top: 36px; font-size: .9rem; color: var(--muted); border-top: 1px solid var(--border); padding-top: 12px; }
 @media (max-width: 560px) { body { font-size: 16.5px; } h1 { font-size: 1.55rem; } h2 { font-size: 1.3rem; } }
-@media print { .top, .spis, .cwicz, .marg { display: none; } body { background: #fff; } details.odp { display: none; } }
+@media print { .top, .bok, .dalej, .spis, .cwicz, .marg { display: none; } body { background: #fff; } details.odp { display: none; } }
 </style>
 </head>
 <body>
+<script>document.documentElement.classList.add('js');</script>
 <header class="top">
   <div class="wrap bar">
-    <a class="brand" href="#top">Skrypt · rozdział 6</a>
-    <a href="../index.html">Wszystkie wykłady</a>
-    <a href="../w06.html">Ćwiczenia</a>
-    <a href="../w06.html#mapa">Mapa pojęć</a>
-    <a href="../slajdy/W06.pdf" target="_blank" rel="noopener">Slajdy (PDF)</a>
+    <a class="brand" href="#top">Rozdział 6</a>
+    <nav class="ks" aria-label="Rozdziały książki"><a href="w05.html" aria-label="Poprzedni: rozdział 5">← 5</a><a href="index.html">Spis<span class="dl"> książki</span></a><a href="w07.html" aria-label="Następny: rozdział 7">7 →</a></nav>
+    <a class="wtr" href="#spis">W tym rozdziale</a>
+    <nav class="mat" aria-label="Materiały do wykładu 6">
+      <a href="../w06.html">Ćwiczenia</a>
+      <a href="../w06.html#mapa">Mapa pojęć</a>
+      <a href="../slajdy/W06.pdf" target="_blank" rel="noopener">Slajdy (PDF)</a>
+    </nav>
   </div>
 </header>
 <main class="wrap" id="top">
@@ -177,10 +222,12 @@ ul.moduly li { margin: .35em 0; }
 <p>Rozdział obejmuje treść wykładu 6. Numery slajdów przy akapitach otwierają slajdy w PDF. Pogrubione pojęcia prowadzą do <a href="../w06.html#mapa">mapy pojęć</a>, a „W3”, „W7” itd. do innych wykładów.</p>
 <p>Odpowiedzi do zadań są zwinięte: spróbuj najpierw samodzielnie. Fragmenty oznaczone „NST: do samodzielnej pracy” są na zajęciach niestacjonarnych pomijane, ale obowiązują. Przedmowa i spis wszystkich rozdziałów: <a href="index.html">spis treści książki</a>.</p>
 </div>
+<nav id="spis" aria-label="Spis treści rozdziału">
 <details class="spis">
 <summary>Spis treści</summary>
 <ol><li><a href="#p4">Czego się nauczysz</a></li><li><a href="#r5"><span class="nr">6.1</span> Algorytm i jego zapis</a><ol><li><a href="#p6">Cechy algorytmu</a></li><li><a href="#p7">Największy wspólny dzielnik</a></li><li><a href="#p8">Trzy zapisy jednego algorytmu</a></li><li><a href="#p9">Schemat blokowy</a></li><li><a href="#p10">Reszta zamiast odejmowań</a></li><li><a href="#p11">Przypisanie</a></li></ol></li><li><a href="#r12"><span class="nr">6.2</span> Strukturalność</a><ol><li><a href="#p13">Trzy klocki</a></li><li><a href="#p14">Skoki</a></li><li><a href="#p15">Struktura a czytanie kodu</a></li></ol></li><li><a href="#r16"><span class="nr">6.3</span> Poprawność</a><ol><li><a href="#p17">Specyfikacja</a></li><li><a href="#p19">Częściowa i całkowita poprawność</a></li><li><a href="#p20">Dowód dla algorytmu Euklidesa</a></li><li><a href="#p21">Testowanie a dowód</a></li></ol></li><li><a href="#r22"><span class="nr">6.4</span> Złożoność</a><ol><li><a href="#p23">Koszt algorytmu</a></li><li><a href="#p24">Odejmowanie czy reszta?</a></li><li><a href="#p25">Notacja O</a></li><li><a href="#p26">Tempo wzrostu</a></li><li><a href="#p27">Częste błędy przy notacji O</a></li><li><a href="#pb1">O, Ω i Θ oraz test podwajania</a></li></ol></li><li><a href="#r29"><span class="nr">6.5</span> Wyszukiwanie</a><ol><li><a href="#p30">Wyszukiwanie liniowe</a></li><li><a href="#pb2">Wyszukiwanie w pamięci człowieka: eksperyment Sternberga</a></li><li><a href="#p31">Wyszukiwanie binarne</a></li><li><a href="#p32">Śledzenie wyszukiwania</a></li><li><a href="#p33">Ile obiegów pętli?</a></li><li><a href="#p34">Częste błędy w wyszukiwaniu binarnym</a></li><li><a href="#p35">Sortować czy nie?</a></li><li><a href="#pb3">Wyszukiwanie w Pythonie</a></li></ol></li><li><a href="#d36">Podsumowanie</a></li><li><a href="#db4">Zadania do rozdziału</a><ol><li><a href="#pb4">Sprawdź się</a></li></ol></li><li><a href="#cwiczenia">Ćwiczenia na stronie</a></li><li><a href="#literatura">Literatura</a></li><li><a href="#przypisy">Przypisy</a></li></ol>
 </details>
+</nav>
 <div class="fr" id="s3"><div class="marg"><a class="sl" href="../slajdy/W06.pdf#page=3" target="_blank" rel="noopener" title="Slajd 3 w PDF">slajd 3</a></div><div class="tx"><p>Rozdział 4 pytał, co w ogóle da się obliczyć. Ten rozdział pyta, jak to zrobić dobrze. Dobry algorytm ma trzy zalety: jest zapisany tak, że da się go zrozumieć, robi dokładnie to, czego od niego chcemy, i nie marnuje czasu. Każdej z nich odpowiada część rozdziału, a na końcu wszystkie trzy spotkają się przy wyszukiwaniu, najczęstszym zadaniu, jakie wykonują komputery.</p><p>To także rozdział o myśleniu. Dowód poprawności jest sposobem, by upewnić się, że rozumowanie nie ma luki, a szacowanie kosztu pozwala przewidzieć, czy program skończy się za sekundę, czy za tysiąc lat. Zobaczysz też, że psychologia od dawna bada, jak ludzie przeszukują własną pamięć, i że wyniki tych badań opisuje się językiem algorytmów.</p><p>Rozdział ma pięć części. W 6.1 poznasz cechy algorytmu i cztery sposoby jego zapisu na przykładzie algorytmu Euklidesa. W 6.2 zobaczysz, dlaczego algorytmy buduje się z trzech klocków. W 6.3 nauczysz się określać, co znaczy, że algorytm jest poprawny, i jak to udowodnić. W 6.4 zmierzysz koszt algorytmu i zapiszesz go w notacji <span class="m"><i>O</i></span>. W 6.5 porównasz wyszukiwanie liniowe i binarne.</p></div><div class="tx"><p>Weź dwie liczby naturalne <span class="m"><i>a</i> &gt; <i>b</i> &gt; 0</span> i poszukaj ich <strong>największego wspólnego dzielnika</strong>. Oto dwa przepisy. <strong>Przepis 1</strong>: dopóki liczby są różne, od większej odejmij mniejszą. <strong>Przepis 2</strong>: dopóki <span class="m"><i>b</i> ≠ 0</span>, zastąp parę <span class="m">(<i>a</i>, <i>b</i>)</span> parą <span class="m">(<i>b</i>, <i>a</i> <span class="mt">mod</span> <i>b</i>)</span>, czyli resztą z dzielenia.</p></div><div class="teza">Ile kroków potrzebuje <br>każdy przepis dla <span class="m">(10<sup>6</sup>, 1)</span>?</div><div class="ramka pyt" id="zad6-1"><div class="rl">Zadanie 6.1</div><p>Ile kroków wykona <strong>przepis 1</strong> dla pary (1 000 000, 1)?</p><ol><li>ok. 20,</li><li>ok. 1000,</li><li>ok. 1 000 000,</li><li>nigdy się nie skończy.</li></ol><details class="odp"><summary>Odpowiedź</summary><div><p>Poprawna jest odpowiedź 3: przepis 1 wykona 999 999 odejmowań. Przepis 2 kończy po jednym kroku, bo <span class="m">1 000 000 <span class="mt">mod</span> 1 = 0</span>. Odpowiedź 4 byłaby trafna dla pary z <span class="m"><i>b</i> = 0</span>: wtedy przepis 1 nigdy się nie kończy.</p></div></details></div><div class="tx"><p>Ta zagadka zapowiada trzy tematy rozdziału: jak zapisać algorytm, jak sprawdzić, że jest poprawny (czy zawsze się kończy?), i ile kosztuje jego wykonanie. Rozróżnienie problemu, algorytmu i programu znasz z <a class="wref" href="w01.html" title="Skrypt, wykład 1">W1</a>.</p></div></div>
 <h3 id="p4">Czego się nauczysz</h3>
 <div class="fr" id="s4"><div class="marg"><a class="sl" href="../slajdy/W06.pdf#page=4" target="_blank" rel="noopener" title="Slajd 4 w PDF">slajd 4</a></div><div class="tx"><p>Po przeczytaniu tego rozdziału potrafisz:</p></div><ol><li>zapisać algorytm listą kroków, pseudokodem, schematem blokowym i w Pythonie;</li><li>wyjaśnić, czym jest algorytm strukturalny i dlaczego unika się skoków;</li><li>podać specyfikację algorytmu i uzasadnić poprawność prostej pętli;</li><li>oszacować złożoność czasową i zapisać ją w notacji <span class="m"><i>O</i></span>, podając założenia;</li><li>zaimplementować wyszukiwanie liniowe i binarne i policzyć dla nich liczbę porównań.</li></ol></div>
@@ -333,7 +380,99 @@ print(x in S)                       # True: tablica haszująca</code></pre><ul><
 <section class="dzial" id="przypisy"><h2>Przypisy</h2>
 <ol class="przypisy"><li id="przyp1">D. E. Knuth, <em>The Art of Computer Programming</em>, t. 1, wyd. 3, §1.1. <a href="#odprzyp1" aria-label="Wróć do tekstu">↩</a></li><li id="przyp2">symbole wg normy ISO 5807:1985. <a href="#odprzyp2" aria-label="Wróć do tekstu">↩</a></li><li id="przyp3">C. Böhm, G. Jacopini, Comm. ACM 9(5), 1966, s. 366–371. <a href="#odprzyp3" aria-label="Wróć do tekstu">↩</a></li><li id="przyp4">E. W. Dijkstra, Comm. ACM 11(3), 1968, s. 147–148; D. E. Knuth, <em>Structured Programming with go to Statements</em>, Computing Surveys 6(4), 1974. <a href="#odprzyp4" aria-label="Wróć do tekstu">↩</a></li><li id="przyp5">Dijkstra 1968; N. Cowan, Behav. Brain Sci. 24 (2001), s. 87–114; G. A. Miller, Psychol. Rev. 63 (1956), s. 81–97. <a href="#odprzyp5" aria-label="Wróć do tekstu">↩</a></li><li id="przyp6">E. W. Dijkstra, <em>Notes on Structured Programming</em> (EWD249), 1970. <a href="#odprzyp6" aria-label="Wróć do tekstu">↩</a></li><li id="przyp7">S. Sternberg, <em>High-speed scanning in human memory</em>, Science 153 (1966), s. 652–654; J. T. Townsend, <em>Serial vs. parallel processing</em>, Psychological Science 1 (1990). <a href="#odprzyp7" aria-label="Wróć do tekstu">↩</a></li><li id="przyp8">Knuth, TAOCP t. 3, wyd. 2, §6.2.1, s. 422; J. Bloch, <em>Nearly All Binary Searches and Mergesorts are Broken</em>, Google Research Blog, 2006. <a href="#odprzyp8" aria-label="Wróć do tekstu">↩</a></li></ol>
 </section>
-<p class="stopka">Rozdział wygenerowany z pliku wykładu 6 (ten sam plik, z którego powstają slajdy). Błąd albo niejasność? Zgłoś je prowadzącemu.<br><a href="w05.html">← Rozdział 5</a> · <a href="index.html">Spis treści książki</a> · <a href="w07.html">Rozdział 7 →</a><br><a href="../w05.html">← Ćwiczenia do wykładu 5</a> · <a href="../w06.html">Ćwiczenia do wykładu 6</a> · <a href="../w07.html">Ćwiczenia do wykładu 7 →</a></p>
+<p class="stopka">Rozdział wygenerowany z pliku wykładu 6 (ten sam plik, z którego powstają slajdy). Błąd albo niejasność? Zgłoś je prowadzącemu.<br><a href="w05.html">← Rozdział 5</a> · <a href="index.html">Spis treści książki</a> · <a href="w07.html">Rozdział 7 →</a><br><a href="../w05.html">← Ćwiczenia do wykładu 5</a> · <a href="../w06.html">Ćwiczenia do wykładu 6</a> · <a href="../w07.html">Ćwiczenia do wykładu 7 →</a><br><a href="../index.html">Strona przedmiotu: wszystkie wykłady</a></p>
 </main>
+<script>
+(() => {
+  const zrodlo = document.querySelector('.spis > ol'), top = document.querySelector('.top');
+  const link = document.querySelector('.wtr');
+  if (!zrodlo || !top || !link) return;
+
+  // panel rozwijany z paska
+  const guzik = document.createElement('button');
+  guzik.type = 'button'; guzik.className = 'wtr'; guzik.textContent = link.textContent;
+  guzik.setAttribute('aria-expanded', 'false'); guzik.setAttribute('aria-controls', 'panel');
+  link.replaceWith(guzik);
+  const panel = document.createElement('nav');
+  panel.id = 'panel'; panel.className = 'panel'; panel.hidden = true;
+  panel.setAttribute('aria-label', 'W tym rozdziale');
+  const srodek = document.createElement('div'); srodek.className = 'wrap';
+  const mat = document.createElement('div'); mat.className = 'mat2';
+  document.querySelectorAll('.top .mat a').forEach(a => mat.append(a.cloneNode(true)));
+  srodek.append(mat, zrodlo.cloneNode(true)); panel.append(srodek); guzik.after(panel);
+
+  // spis z boku (widoczny od 1320 px)
+  const bok = document.createElement('nav');
+  bok.className = 'bok'; bok.setAttribute('aria-label', 'Spis rozdziału z boku');
+  const tyt = document.createElement('p'); tyt.className = 'tyt'; tyt.textContent = 'W tym rozdziale';
+  bok.append(tyt, zrodlo.cloneNode(true)); top.after(bok);
+
+  const pozycje = [...zrodlo.querySelectorAll('a')].map(a => {
+    const id = a.getAttribute('href').slice(1);
+    const linki = [panel, bok].map(m => m.querySelector('ol a[href="#' + id + '"]'));
+    return { el: document.getElementById(id), linki };
+  }).filter(p => p.el);
+  let teraz = null;
+
+  // „Czytaj dalej”: ostatni podrozdział, w którym czytelnik spędził chwilę; tylko w pamięci tej przeglądarki
+  const KLUCZ = 'wdi-ksiazka', NR = location.pathname.match(/w(\d\d)\.html$/)?.[1];
+  const wczytaj = () => { try { return JSON.parse(localStorage.getItem(KLUCZ)) || {}; } catch { return {}; } };
+  const zapisz = id => { try { const z = wczytaj(); localStorage.setItem(KLUCZ, JSON.stringify({ ostatni: NR, miejsca: { ...z.miejsca, [NR]: id } })); } catch { /* pamięć niedostępna */ } };
+  let zegar = 0;
+  const zapamietaj = () => {
+    clearTimeout(zegar);
+    if (!NR || !teraz || ['literatura', 'przypisy'].includes(teraz.el.id)) return;
+    const id = teraz.el.id;
+    zegar = setTimeout(() => zapisz(id), 3000);
+  };
+  const miejsce = pozycje.find((p, k) => k > 0 && p.el.id === wczytaj().miejsca?.[NR]);
+  if (miejsce && !location.hash) {
+    const a = document.createElement('a'), b = document.createElement('strong');
+    const dzial = miejsce.linki[1].parentElement.parentElement.closest('li')?.querySelector('.nr')?.textContent;
+    a.className = 'dalej'; a.href = '#' + miejsce.el.id; b.textContent = 'Czytaj dalej od: ';
+    a.append(b, (dzial ? dzial + ' · ' : '') + miejsce.linki[1].textContent);
+    document.querySelector('.pod').after(a);
+  }
+
+  // przewija tylko sam spis, nigdy stronę
+  const pokaz = (menu, a) => {
+    if (!a || !menu.clientHeight) return;
+    const m = menu.getBoundingClientRect(), r = a.getBoundingClientRect();
+    if (r.top < m.top + 30 || r.bottom > m.bottom - 30) menu.scrollTop += r.top - m.top - menu.clientHeight / 2;
+  };
+  const zaznacz = () => {
+    const prog = top.offsetHeight + 60;
+    let i = -1;
+    pozycje.forEach((p, k) => { if (p.el.getBoundingClientRect().top <= prog) i = k; });
+    // na samym dole krótkie działy nie dojadą pod pasek: wybrany w spisie ma pierwszeństwo, potem ostatni
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) {
+      const wybrany = pozycje.findIndex(p => '#' + p.el.id === location.hash);
+      i = wybrany > i ? wybrany : pozycje.length - 1;
+    }
+    const nowy = i < 0 ? null : pozycje[i];
+    if (nowy === teraz) return;
+    if (teraz) teraz.linki.forEach(a => a.removeAttribute('aria-current'));
+    teraz = nowy;
+    if (teraz) { teraz.linki.forEach(a => a.setAttribute('aria-current', 'location')); pokaz(bok, teraz.linki[1]); }
+    zapamietaj();
+  };
+  let czeka = false;
+  const zaplanuj = () => { if (!czeka) { czeka = true; requestAnimationFrame(() => { czeka = false; zaznacz(); }); } };
+  addEventListener('scroll', zaplanuj, { passive: true });
+  addEventListener('resize', zaplanuj);
+  addEventListener('hashchange', zaplanuj);
+
+  const ustaw = otwarty => {
+    panel.hidden = !otwarty; guzik.setAttribute('aria-expanded', String(otwarty));
+    if (otwarty) { zaznacz(); if (teraz) pokaz(panel, teraz.linki[0]); }
+  };
+  guzik.addEventListener('click', () => ustaw(panel.hidden));
+  panel.addEventListener('click', e => { if (e.target.closest('a')) ustaw(false); });
+  document.addEventListener('click', e => { if (!panel.hidden && !panel.contains(e.target) && !guzik.contains(e.target)) ustaw(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden) { ustaw(false); guzik.focus({ preventScroll: true }); } });
+  matchMedia('(min-width: 1320px)').addEventListener('change', () => ustaw(false));
+  zaznacz();
+})();
+</script>
 </body>
 </html>

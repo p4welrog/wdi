@@ -52,11 +52,52 @@ body { margin: 0; background: var(--bg); color: var(--text); font: 17.5px/1.65 v
 a { color: var(--accent); }
 .wrap { max-width: 760px; margin: 0 auto; padding: 0 18px; }
 .top { background: var(--head-bg); color: var(--head-ink); position: sticky; top: 0; z-index: 20; }
-.top .bar { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; padding-top: 9px; padding-bottom: 9px; max-width: 1000px; }
-.top a { color: inherit; text-decoration: none; font-size: .88rem; opacity: .85; white-space: nowrap; }
-.top a:hover, .top a:focus-visible { opacity: 1; text-decoration: underline; }
-.top .brand { font-weight: 600; font-size: .95rem; opacity: 1; margin-right: auto; white-space: normal; }
-main { padding-top: 28px; padding-bottom: 48px; }
+.top .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0 14px; max-width: 1000px; }
+.top a, .top button { color: inherit; text-decoration: none; font: inherit; font-size: .88rem; line-height: 1.4; white-space: nowrap; padding: 11px 2px; }
+/* fokus w przyklejonym pasku nie może przewijać strony: znosi scroll-padding z html */
+.top .bar a, .top .wtr { scroll-margin-top: -100px; }
+.top a:hover, .top a:focus-visible { text-decoration: underline; }
+.top a:focus-visible, .top button:focus-visible { outline: 2px solid var(--head-ink); outline-offset: -3px; }
+.top .brand { font-weight: 600; font-size: .95rem; margin-right: auto; white-space: normal; }
+.top .ks { display: flex; gap: 14px; }
+.top .wtr { font-weight: 600; background: none; border: 0; cursor: pointer; }
+.top .wtr::after { content: "▾"; margin-left: .35em; }
+.top .wtr[aria-expanded="true"]::after { content: "▴"; }
+.top .mat { display: flex; gap: 14px; margin-left: auto; }
+/* spis rozdziału: rozwijany z paska (.panel) i stały z prawej na szerokim ekranie (.bok); oba wypełnia skrypt na końcu strony */
+.panel { position: absolute; left: 0; right: 0; top: 100%; background: var(--surface); color: var(--text); border-bottom: 1px solid var(--border); box-shadow: 0 8px 20px rgba(0, 0, 0, .18); max-height: calc(100vh - 100%); max-height: calc(100dvh - 60px); overflow-y: auto; overscroll-behavior: contain; }
+.panel[hidden], .bok { display: none; }
+.panel .wrap { padding-top: 8px; padding-bottom: 14px; }
+.panel ol, .bok ol { list-style: none; margin: 0; padding: 0; }
+.panel ol ol, .bok ol ol { padding-left: 1em; }
+.panel li, .bok li { margin: 0; }
+.panel a, .bok a { display: block; color: var(--text-2); text-decoration: none; white-space: normal; border-left: 3px solid transparent; opacity: 1; }
+.panel a { font-size: .95rem; padding: 9px 10px; }
+.bok a { font-size: .8rem; line-height: 1.35; padding: 4px 8px; }
+.panel > .wrap > ol > li > a, .bok > ol > li > a { font-weight: 600; color: var(--text); }
+.panel a:hover, .bok a:hover { color: var(--accent); text-decoration: underline; }
+.panel a:focus-visible, .bok a:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.panel a[aria-current], .bok a[aria-current] { color: var(--accent); border-left-color: var(--accent); background: var(--accent-soft); font-weight: 600; }
+.panel .mat2 { display: none; }
+.dalej { display: block; background: var(--accent-soft); border: 1px solid var(--accent); border-radius: 8px; padding: 9px 14px; margin: 0 0 1.2em; color: var(--accent); text-decoration: none; }
+.dalej:hover, .dalej:focus-visible { text-decoration: underline; }
+.dalej strong { margin-right: .35em; }
+@media (max-width: 640px) {
+  .js .top .brand, .js .top .mat, .top .dl { display: none; }
+  .js .top .bar { flex-wrap: nowrap; justify-content: space-between; }
+  .js .top .wtr { margin-left: auto; }
+  .top .ks a { padding-left: 5px; padding-right: 5px; }
+  .top .ks { gap: 8px; margin-left: -5px; }
+  .panel .mat2 { display: flex; flex-wrap: wrap; gap: 0 6px; position: sticky; top: 0; background: var(--surface); border-bottom: 1px solid var(--border); margin-bottom: 6px; }
+  .panel .wrap { padding-top: 0; }
+  .panel .mat2 a { color: var(--accent); }
+}
+@media (min-width: 1320px) {
+  .js .top .wtr { display: none; }
+  .bok { display: block; position: fixed; top: 72px; left: calc(50% + 404px); width: min(270px, calc(50vw - 424px)); max-height: calc(100vh - 96px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+  .bok .tyt { font-size: .76rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); margin: 0 0 .4em; padding-left: 11px; }
+}
+main.wrap { padding-top: 28px; padding-bottom: 48px; }
 .kicker { font-size: .85rem; color: var(--muted); letter-spacing: .04em; text-transform: uppercase; margin: 0; }
 h1 { font-size: 2rem; line-height: 1.2; margin: .15em 0 .2em; }
 h1 .nr { color: var(--accent); }
@@ -156,17 +197,21 @@ ol.przypisy { font-size: .88rem; color: var(--text-2); }
 ul.moduly li { margin: .35em 0; }
 .stopka { margin-top: 36px; font-size: .9rem; color: var(--muted); border-top: 1px solid var(--border); padding-top: 12px; }
 @media (max-width: 560px) { body { font-size: 16.5px; } h1 { font-size: 1.55rem; } h2 { font-size: 1.3rem; } }
-@media print { .top, .spis, .cwicz, .marg { display: none; } body { background: #fff; } details.odp { display: none; } }
+@media print { .top, .bok, .dalej, .spis, .cwicz, .marg { display: none; } body { background: #fff; } details.odp { display: none; } }
 </style>
 </head>
 <body>
+<script>document.documentElement.classList.add('js');</script>
 <header class="top">
   <div class="wrap bar">
-    <a class="brand" href="#top">Skrypt · rozdział 7</a>
-    <a href="../index.html">Wszystkie wykłady</a>
-    <a href="../w07.html">Ćwiczenia</a>
-    <a href="../w07.html#mapa">Mapa pojęć</a>
-    <a href="../slajdy/W07.pdf" target="_blank" rel="noopener">Slajdy (PDF)</a>
+    <a class="brand" href="#top">Rozdział 7</a>
+    <nav class="ks" aria-label="Rozdziały książki"><a href="w06.html" aria-label="Poprzedni: rozdział 6">← 6</a><a href="index.html">Spis<span class="dl"> książki</span></a><a href="w08.html" aria-label="Następny: rozdział 8">8 →</a></nav>
+    <a class="wtr" href="#spis">W tym rozdziale</a>
+    <nav class="mat" aria-label="Materiały do wykładu 7">
+      <a href="../w07.html">Ćwiczenia</a>
+      <a href="../w07.html#mapa">Mapa pojęć</a>
+      <a href="../slajdy/W07.pdf" target="_blank" rel="noopener">Slajdy (PDF)</a>
+    </nav>
   </div>
 </header>
 <main class="wrap" id="top">
@@ -177,10 +222,12 @@ ul.moduly li { margin: .35em 0; }
 <p>Rozdział obejmuje treść wykładu 7. Numery slajdów przy akapitach otwierają slajdy w PDF. Pogrubione pojęcia prowadzą do <a href="../w07.html#mapa">mapy pojęć</a>, a „W3”, „W7” itd. do innych wykładów.</p>
 <p>Odpowiedzi do zadań są zwinięte: spróbuj najpierw samodzielnie. Fragmenty oznaczone „NST: do samodzielnej pracy” są na zajęciach niestacjonarnych pomijane, ale obowiązują. Przedmowa i spis wszystkich rozdziałów: <a href="index.html">spis treści książki</a>.</p>
 </div>
+<nav id="spis" aria-label="Spis treści rozdziału">
 <details class="spis">
 <summary>Spis treści</summary>
 <ol><li><a href="#p4">Czego się nauczysz</a></li><li><a href="#r5"><span class="nr">7.1</span> Struktury danych</a><ol><li><a href="#p6">Struktura danych</a></li><li><a href="#p7">Stos</a></li><li><a href="#p8">Czy nawiasy są poprawne?</a></li><li><a href="#p9">Kolejka</a></li><li><a href="#p10">Częste błędy przy stosie i kolejce</a></li><li><a href="#p12">Lista wiązana</a></li><li><a href="#p13">Tablica a lista wiązana</a></li><li><a href="#pb1">Tablica dynamiczna i koszt zamortyzowany</a></li><li><a href="#p14">Zdania jak nawiasy</a></li></ol></li><li><a href="#r15"><span class="nr">7.2</span> Dziel i zwyciężaj</a><ol><li><a href="#p16">Dziel i zwyciężaj</a></li><li><a href="#p17">Rekurencja i stos wywołań</a></li><li><a href="#p18">Szybkie potęgowanie</a></li><li><a href="#p19">Częste błędy w rekurencji</a></li><li><a href="#pb2">Ile kosztuje dziel i zwyciężaj: drzewo rekurencji</a></li></ol></li><li><a href="#r20"><span class="nr">7.3</span> Metoda zachłanna</a><ol><li><a href="#p21">Metoda zachłanna</a></li><li><a href="#p22">Kontrprzykład</a></li><li><a href="#p23">Plan sali</a></li><li><a href="#p24">Trzy reguły zachłanne</a></li><li><a href="#p25">Ograniczona racjonalność</a></li></ol></li><li><a href="#r26"><span class="nr">7.4</span> Programowanie dynamiczne</a><ol><li><a href="#p27">Zapamiętaj, zamiast liczyć ponownie</a></li><li><a href="#p28">Programowanie dynamiczne</a></li><li><a href="#p29">Reszta dla dowolnych nominałów</a></li><li><a href="#p30">Częste błędy przy programowaniu dynamicznym</a></li><li><a href="#pb3">Problem plecakowy</a></li><li><a href="#p32">Trzy techniki</a></li></ol></li><li><a href="#d33">Podsumowanie</a></li><li><a href="#db4">Zadania do rozdziału</a><ol><li><a href="#pb4">Sprawdź się</a></li></ol></li><li><a href="#cwiczenia">Ćwiczenia na stronie</a></li><li><a href="#literatura">Literatura</a></li><li><a href="#r36"><span class="nr">7.5</span> Dla chętnych: odwrotna notacja polska</a><ol><li><a href="#p37">Notacja polska</a></li><li><a href="#p38">Obliczanie ONP</a></li><li><a href="#p39">Algorytm stacji rozrządowej</a></li><li><a href="#p40">Stacja rozrządowa w Pythonie</a></li><li><a href="#p41">Łączność i minus</a></li></ol></li><li><a href="#przypisy">Przypisy</a></li></ol>
 </details>
+</nav>
 <div class="fr" id="s3"><div class="marg"><a class="sl" href="../slajdy/W07.pdf#page=3" target="_blank" rel="noopener" title="Slajd 3 w PDF">slajd 3</a></div><div class="tx"><p>W rozdziale 6 algorytm był przepisem, a dane prostą listą liczb. Teraz przyjrzysz się obu stronom dokładniej. Najpierw danym: ten sam zbiór elementów można ułożyć w pamięci na kilka sposobów, a od ułożenia zależy, które operacje są tanie, a które drogie. Potem algorytmom: zamiast wymyślać każdy od zera, projektanci korzystają z kilku sprawdzonych technik, które pasują do bardzo wielu problemów.</p><p>Rozdział ma cztery części i dodatek. W 7.1 poznasz stos, kolejkę i listę wiązaną oraz nauczysz się wybierać strukturę do zadania. W 7.2 zobaczysz technikę dziel i zwyciężaj i dowiesz się, jak komputer wykonuje funkcję, która wywołuje samą siebie. W 7.3 poznasz metodę zachłanną: najprostszą, często skuteczną i czasem zawodną. W 7.4 nauczysz się programowania dynamicznego, które ratuje sytuację, gdy te same podproblemy powtarzają się wiele razy. Dodatek 7.5 pokazuje, jak kalkulatory i języki programowania obliczają wyrażenia arytmetyczne za pomocą stosu.</p><p>Po drodze wrócisz do psychologii. Zobaczysz, dlaczego zdania z wieloma zagnieżdżonymi zdaniami podrzędnymi są trudne do zrozumienia i co łączy algorytm zachłanny z tym, jak ludzie podejmują decyzje, gdy brakuje im czasu.</p></div><div class="tx"><p>Zacznij od dwóch codziennych sytuacji. W edytorze wpisujesz kolejno słowa „Ala”, „ma”, „kota” i dwa razy naciskasz <strong>Ctrl+Z</strong>. Do drukarki wysyłasz kolejno dokumenty A, B i C.</p></div><div class="ramka pyt" id="zad7-1"><div class="rl">Zadanie 7.1</div><ol><li>Które słowo zostanie w edytorze?</li><li>Który dokument wydrukuje się pierwszy?</li><li>Czy edytor i drukarka porządkują zadania według tej samej zasady?</li></ol><details class="odp"><summary>Odpowiedź</summary><div><ol><li>„Ala”: cofamy najpierw ostatnią zmianę.</li><li>A: kto pierwszy przyszedł, ten pierwszy obsłużony.</li><li>Nie: edytor obsługuje najpierw to, co przyszło ostatnie, a drukarka to, co przyszło pierwsze. Te dwie zasady to stos i kolejka.</li></ol></div></details></div></div>
 <h3 id="p4">Czego się nauczysz</h3>
 <div class="fr" id="s4"><div class="marg"><a class="sl" href="../slajdy/W07.pdf#page=4" target="_blank" rel="noopener" title="Slajd 4 w PDF">slajd 4</a></div><div class="tx"><p>Po przeczytaniu tego rozdziału potrafisz:</p></div><ol><li>opisać stos, kolejkę i listę wiązaną oraz koszt ich operacji;</li><li>dobrać strukturę danych do problemu i użyć jej w Pythonie;</li><li>rozwiązać problem metodą dziel i zwyciężaj i wyjaśnić, jak działa rekurencja;</li><li>rozpoznać, kiedy metoda zachłanna daje rozwiązanie optymalne, a kiedy zawodzi;</li><li>zastosować programowanie dynamiczne, gdy podproblemy się powtarzają.</li></ol></div>
@@ -392,7 +439,99 @@ def na_onp(tokeny):
 <section class="dzial" id="przypisy"><h2>Przypisy</h2>
 <ol class="przypisy"><li id="przyp1">dokumentacja Pythona, moduł <code>collections</code>, klasa <code>deque</code>. <a href="#odprzyp1" aria-label="Wróć do tekstu">↩</a></li><li id="przyp2">Bhargava, rozdz. 2; Cormen i in., rozdz. 10. <a href="#odprzyp2" aria-label="Wróć do tekstu">↩</a></li><li id="przyp3">Cormen i in., <em>Wprowadzenie do algorytmów</em>, rozdz. 17 (analiza kosztu zamortyzowanego); kod źródłowy CPython 3.13, pliki <code>Objects/listobject.c</code> i <code>Modules/_collectionsmodule.c</code>. <a href="#odprzyp3" aria-label="Wróć do tekstu">↩</a></li><li id="przyp4">G. A. Miller, N. Chomsky, <em>Finitary Models of Language Users</em>, w: <em>Handbook of Mathematical Psychology</em> II, 1963; F. Karlsson, J. Linguistics 43(2), 2007, s. 365–392. <a href="#odprzyp4" aria-label="Wróć do tekstu">↩</a></li><li id="przyp5">Cormen i in., <em>Wprowadzenie do algorytmów</em>, rozdz. 4 (rekurencje, metoda drzewa rekursji). <a href="#odprzyp5" aria-label="Wróć do tekstu">↩</a></li><li id="przyp6">Cormen i in., <em>Wprowadzenie do algorytmów</em>, rozdz. 16.1 (problem wyboru zajęć). <a href="#odprzyp6" aria-label="Wróć do tekstu">↩</a></li><li id="przyp7">H. A. Simon, <em>A Behavioral Model of Rational Choice</em>, Q. J. Econ. 69(1), 1955, s. 99–118. <a href="#odprzyp7" aria-label="Wróć do tekstu">↩</a></li><li id="przyp8">Bhargava, <em>Algorytmy</em>, rozdz. 9 (problem plecakowy); dokumentacja Pythona, moduł <code>functools</code>. Wyniki sprawdzone w Pythonie 3.13 przeglądem wszystkich podzbiorów. <a href="#odprzyp8" aria-label="Wróć do tekstu">↩</a></li><li id="przyp9">J. Łukasiewicz, <em>Elementy logiki matematycznej</em>, Warszawa 1929; dokumentacja Pythona, moduł <code>dis</code>. <a href="#odprzyp9" aria-label="Wróć do tekstu">↩</a></li><li id="przyp10">E. W. Dijkstra, raport o translatorze ALGOL 60, Mathematisch Centrum, Amsterdam 1961; Cormen i in., rozdz. o stosach (ćwiczenia). <a href="#odprzyp10" aria-label="Wróć do tekstu">↩</a></li></ol>
 </section>
-<p class="stopka">Rozdział wygenerowany z pliku wykładu 7 (ten sam plik, z którego powstają slajdy). Błąd albo niejasność? Zgłoś je prowadzącemu.<br><a href="w06.html">← Rozdział 6</a> · <a href="index.html">Spis treści książki</a> · <a href="w08.html">Rozdział 8 →</a><br><a href="../w06.html">← Ćwiczenia do wykładu 6</a> · <a href="../w07.html">Ćwiczenia do wykładu 7</a> · <a href="../w08.html">Ćwiczenia do wykładu 8 →</a></p>
+<p class="stopka">Rozdział wygenerowany z pliku wykładu 7 (ten sam plik, z którego powstają slajdy). Błąd albo niejasność? Zgłoś je prowadzącemu.<br><a href="w06.html">← Rozdział 6</a> · <a href="index.html">Spis treści książki</a> · <a href="w08.html">Rozdział 8 →</a><br><a href="../w06.html">← Ćwiczenia do wykładu 6</a> · <a href="../w07.html">Ćwiczenia do wykładu 7</a> · <a href="../w08.html">Ćwiczenia do wykładu 8 →</a><br><a href="../index.html">Strona przedmiotu: wszystkie wykłady</a></p>
 </main>
+<script>
+(() => {
+  const zrodlo = document.querySelector('.spis > ol'), top = document.querySelector('.top');
+  const link = document.querySelector('.wtr');
+  if (!zrodlo || !top || !link) return;
+
+  // panel rozwijany z paska
+  const guzik = document.createElement('button');
+  guzik.type = 'button'; guzik.className = 'wtr'; guzik.textContent = link.textContent;
+  guzik.setAttribute('aria-expanded', 'false'); guzik.setAttribute('aria-controls', 'panel');
+  link.replaceWith(guzik);
+  const panel = document.createElement('nav');
+  panel.id = 'panel'; panel.className = 'panel'; panel.hidden = true;
+  panel.setAttribute('aria-label', 'W tym rozdziale');
+  const srodek = document.createElement('div'); srodek.className = 'wrap';
+  const mat = document.createElement('div'); mat.className = 'mat2';
+  document.querySelectorAll('.top .mat a').forEach(a => mat.append(a.cloneNode(true)));
+  srodek.append(mat, zrodlo.cloneNode(true)); panel.append(srodek); guzik.after(panel);
+
+  // spis z boku (widoczny od 1320 px)
+  const bok = document.createElement('nav');
+  bok.className = 'bok'; bok.setAttribute('aria-label', 'Spis rozdziału z boku');
+  const tyt = document.createElement('p'); tyt.className = 'tyt'; tyt.textContent = 'W tym rozdziale';
+  bok.append(tyt, zrodlo.cloneNode(true)); top.after(bok);
+
+  const pozycje = [...zrodlo.querySelectorAll('a')].map(a => {
+    const id = a.getAttribute('href').slice(1);
+    const linki = [panel, bok].map(m => m.querySelector('ol a[href="#' + id + '"]'));
+    return { el: document.getElementById(id), linki };
+  }).filter(p => p.el);
+  let teraz = null;
+
+  // „Czytaj dalej”: ostatni podrozdział, w którym czytelnik spędził chwilę; tylko w pamięci tej przeglądarki
+  const KLUCZ = 'wdi-ksiazka', NR = location.pathname.match(/w(\d\d)\.html$/)?.[1];
+  const wczytaj = () => { try { return JSON.parse(localStorage.getItem(KLUCZ)) || {}; } catch { return {}; } };
+  const zapisz = id => { try { const z = wczytaj(); localStorage.setItem(KLUCZ, JSON.stringify({ ostatni: NR, miejsca: { ...z.miejsca, [NR]: id } })); } catch { /* pamięć niedostępna */ } };
+  let zegar = 0;
+  const zapamietaj = () => {
+    clearTimeout(zegar);
+    if (!NR || !teraz || ['literatura', 'przypisy'].includes(teraz.el.id)) return;
+    const id = teraz.el.id;
+    zegar = setTimeout(() => zapisz(id), 3000);
+  };
+  const miejsce = pozycje.find((p, k) => k > 0 && p.el.id === wczytaj().miejsca?.[NR]);
+  if (miejsce && !location.hash) {
+    const a = document.createElement('a'), b = document.createElement('strong');
+    const dzial = miejsce.linki[1].parentElement.parentElement.closest('li')?.querySelector('.nr')?.textContent;
+    a.className = 'dalej'; a.href = '#' + miejsce.el.id; b.textContent = 'Czytaj dalej od: ';
+    a.append(b, (dzial ? dzial + ' · ' : '') + miejsce.linki[1].textContent);
+    document.querySelector('.pod').after(a);
+  }
+
+  // przewija tylko sam spis, nigdy stronę
+  const pokaz = (menu, a) => {
+    if (!a || !menu.clientHeight) return;
+    const m = menu.getBoundingClientRect(), r = a.getBoundingClientRect();
+    if (r.top < m.top + 30 || r.bottom > m.bottom - 30) menu.scrollTop += r.top - m.top - menu.clientHeight / 2;
+  };
+  const zaznacz = () => {
+    const prog = top.offsetHeight + 60;
+    let i = -1;
+    pozycje.forEach((p, k) => { if (p.el.getBoundingClientRect().top <= prog) i = k; });
+    // na samym dole krótkie działy nie dojadą pod pasek: wybrany w spisie ma pierwszeństwo, potem ostatni
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) {
+      const wybrany = pozycje.findIndex(p => '#' + p.el.id === location.hash);
+      i = wybrany > i ? wybrany : pozycje.length - 1;
+    }
+    const nowy = i < 0 ? null : pozycje[i];
+    if (nowy === teraz) return;
+    if (teraz) teraz.linki.forEach(a => a.removeAttribute('aria-current'));
+    teraz = nowy;
+    if (teraz) { teraz.linki.forEach(a => a.setAttribute('aria-current', 'location')); pokaz(bok, teraz.linki[1]); }
+    zapamietaj();
+  };
+  let czeka = false;
+  const zaplanuj = () => { if (!czeka) { czeka = true; requestAnimationFrame(() => { czeka = false; zaznacz(); }); } };
+  addEventListener('scroll', zaplanuj, { passive: true });
+  addEventListener('resize', zaplanuj);
+  addEventListener('hashchange', zaplanuj);
+
+  const ustaw = otwarty => {
+    panel.hidden = !otwarty; guzik.setAttribute('aria-expanded', String(otwarty));
+    if (otwarty) { zaznacz(); if (teraz) pokaz(panel, teraz.linki[0]); }
+  };
+  guzik.addEventListener('click', () => ustaw(panel.hidden));
+  panel.addEventListener('click', e => { if (e.target.closest('a')) ustaw(false); });
+  document.addEventListener('click', e => { if (!panel.hidden && !panel.contains(e.target) && !guzik.contains(e.target)) ustaw(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden) { ustaw(false); guzik.focus({ preventScroll: true }); } });
+  matchMedia('(min-width: 1320px)').addEventListener('change', () => ustaw(false));
+  zaznacz();
+})();
+</script>
 </body>
 </html>
