@@ -123,7 +123,8 @@ ul, ol { margin: 0 0 .85em; padding-left: 1.4em; }
 li { margin: .2em 0; }
 code { font-family: var(--mono); font-size: .88em; background: var(--surface-2); padding: 1px 4px; border-radius: 4px; overflow-wrap: anywhere; }
 pre.kod { background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; overflow-x: auto; margin: .6em 0 1em; }
-pre.kod code { background: none; padding: 0; font-size: .86rem; overflow-wrap: normal; font-variant-ligatures: none; }
+pre.kod code { background: none; padding: 0; font-size: .92rem; overflow-wrap: normal; font-variant-ligatures: none; }
+@media (max-width: 640px) { pre.kod code { font-size: .86rem; } }
 pre.kod:has(.ps) { background: none; border: 0; padding: 0; }
 .ps { display: block; width: max-content; font-size: 1rem; color: #1a1a1a; line-height: 1.45; }
 .ps .wc { font-size: 0; } .ps b { font-weight: 800; font-size: 1.06em; }
@@ -300,7 +301,7 @@ ul.moduly li { margin: .35em 0; }
                <span class="ks">for</span> p <span class="ks">in</span> ps <span class="ks">if</span> p &gt; <span class="kl">0</span>)
 
 entropia([<span class="kl">0.5</span>, <span class="kl">0.5</span>])   <span class="kk"># 1.0</span>
-entropia([<span class="kl">0.9</span>, <span class="kl">0.1</span>])   <span class="kk"># 0.4689...</span>
+entropia([<span class="kl">0.9</span>, <span class="kl">0.1</span>])   <span class="kk"># 0.4689…</span>
 entropia([<span class="kl">1</span>/<span class="kl">8</span>] * <span class="kl">8</span>)    <span class="kk"># 3.0</span></code></pre><div class="tx"><p>Warunek <code>p &gt; 0</code> w kodzie odpowiada umowie <span class="m">0 · <span class="mt">log</span> 0 = 0</span> (to granica funkcji). Źródło bardzo przewidywalne ma małą entropię, więc da się je mocno skompresować, jak 1000 cyfr z poprzedniego podrozdziału. Ten kod możesz uruchomić na ćwiczeniach w Jupyterze.</p><figure class="rys ilu"><img src="rys/w02-16eecfe16f.svg" alt="Trzy serie rzutów. Zawsze orzeł: średnio 0 bitów na rzut. Orzeł 9 razy na 10: średnio 0,47 bitu. Orzeł i reszka po równo: średnio 1 bit." width="700" height="292" decoding="async"><figcaption><span class="nr">Rysunek 2.2.</span> Entropia to średnie zaskoczenie. Moneta, która zawsze daje orła, niczego nie mówi.</figcaption></figure></div></div>
 <h3 id="p15">Czego entropia nie mierzy</h3>
 <div class="fr" id="s15"><div class="marg"><a class="sl" href="../slajdy/W02.pdf#page=15" target="_blank" rel="noopener" title="Slajd 15 w PDF">slajd 15</a></div><div class="tx"><p>Z poprzedniego przykładu łatwo wyciągnąć błędny wniosek.</p></div><div class="ramka uw"><div class="rl">Uwaga — częsty błąd</div><p>Większa entropia <strong>nie oznacza</strong> bardziej wiarygodnego źródła. Entropia mierzy <strong>nieprzewidywalność</strong>, a nie prawdziwość.</p></div><div class="teza">„Semantyczne aspekty komunikacji są nieistotne dla problemu inżynierskiego.”<sup class="przyp"><a href="#przyp3" id="odprzyp3">3</a></sup></div><div class="tx"><p>Uczciwa moneta ma <span class="m"><i>H</i> = 1</span> bit. Moneta „kłamiąca”, która losowo podaje fałszywy wynik, też ma <span class="m"><i>H</i> = 1</span> bit. Wyższa entropia A z poprzedniego przykładu bierze się stąd, że A jest trudniej przewidywalne, a nie dlatego, że jest rzetelniejsze. Generator liczb losowych ma maksymalną entropię i zero wiedzy o świecie. Rzetelność to relacja komunikatu do świata, a Shannon celowo ją pomija.</p></div></div>

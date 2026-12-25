@@ -123,7 +123,8 @@ ul, ol { margin: 0 0 .85em; padding-left: 1.4em; }
 li { margin: .2em 0; }
 code { font-family: var(--mono); font-size: .88em; background: var(--surface-2); padding: 1px 4px; border-radius: 4px; overflow-wrap: anywhere; }
 pre.kod { background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; overflow-x: auto; margin: .6em 0 1em; }
-pre.kod code { background: none; padding: 0; font-size: .86rem; overflow-wrap: normal; font-variant-ligatures: none; }
+pre.kod code { background: none; padding: 0; font-size: .92rem; overflow-wrap: normal; font-variant-ligatures: none; }
+@media (max-width: 640px) { pre.kod code { font-size: .86rem; } }
 pre.kod:has(.ps) { background: none; border: 0; padding: 0; }
 .ps { display: block; width: max-content; font-size: 1rem; color: #1a1a1a; line-height: 1.45; }
 .ps .wc { font-size: 0; } .ps b { font-weight: 800; font-size: 1.06em; }
