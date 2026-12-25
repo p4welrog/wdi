@@ -56,7 +56,7 @@ h1 { font-size: 1.7rem; }
 h2 { font-size: 1.45rem; }
 h3 { font-size: 1.08rem; }
 p { margin: 0 0 .8em; }
-code, .mono { font-family: var(--mono); }
+code, .mono { font-family: var(--mono); font-variant-ligatures: none; }
 .wrap { max-width: 980px; margin: 0 auto; padding: 0 16px; }
 .muted { color: var(--muted); }
 .small { font-size: .88rem; }
@@ -69,16 +69,18 @@ code, .mono { font-family: var(--mono); }
 .top .lft { display: flex; align-items: baseline; gap: 6px 14px; flex-wrap: wrap; min-width: 0; }
 html { scroll-padding-top: 96px; }
 @media (max-width: 560px) { html { scroll-padding-top: 124px; } }
-.home { color: inherit; opacity: .85; text-decoration: none; font-size: .85rem; white-space: nowrap; }
+.home { color: inherit; opacity: .85; text-decoration: none; font-size: .86rem; white-space: nowrap; }
 .home:hover, .home:focus-visible { opacity: 1; text-decoration: underline; }
-.badge { font-size: .78rem; padding: 3px 9px; border-radius: 99px; background: rgba(255,255,255,.18); color: inherit; text-decoration: none; white-space: nowrap; }
+.badge { font-size: .86rem; padding: 3px 9px; border-radius: 99px; background: rgba(255,255,255,.18); color: inherit; text-decoration: none; white-space: nowrap; }
 .tabs { display: flex; gap: 4px; overflow-x: auto; padding-bottom: 8px; scrollbar-width: none; }
 .tabs::-webkit-scrollbar { display: none; }
 .tabs a { color: inherit; text-decoration: none; padding: 6px 12px; border-radius: 99px; white-space: nowrap; font-size: .92rem; opacity: .85; }
 .tabs a[aria-current="page"] { background: var(--head-ink); color: var(--head-bg); opacity: 1; font-weight: 600; }
 .tabs a:focus-visible { outline: 2px solid var(--head-ink); outline-offset: 2px; }
 
-main { padding-top: 22px; padding-bottom: 40px; }
+main.wrap { padding-top: 28px; padding-bottom: 40px; }
+body > footer { border-top: 1px solid var(--border); color: var(--muted); font-size: .9rem; padding: 18px 0 28px; }
+body > footer p { margin: 0 0 .4em; }
 .lead { font-size: 1.05rem; color: var(--text-2); text-wrap: pretty; }
 
 /* ───────── Karty ───────── */
@@ -90,16 +92,17 @@ main { padding-top: 22px; padding-bottom: 40px; }
 .tile .num { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-weight: 700; margin-bottom: 8px; }
 .tile h3 { margin-bottom: .3em; }
 .tile p { color: var(--text-2); margin: 0; font-size: .94rem; }
-.tile .meta { margin-top: 8px; font-size: .82rem; color: var(--muted); }
+.tile .meta { margin-top: 8px; font-size: .86rem; color: var(--muted); }
 
 .think { background: var(--amber-soft); border-left: 4px solid var(--amber); border-radius: 0 var(--radius) var(--radius) 0; padding: 12px 16px; margin: 14px 0; }
-.think h3 { color: var(--amber); font-size: .82rem; letter-spacing: .04em; text-transform: uppercase; margin-bottom: .4em; }
+.think h3 { color: var(--amber); font-size: .86rem; letter-spacing: .04em; text-transform: uppercase; margin-bottom: .4em; }
 .think ol, .think ul { margin: 0; padding-left: 1.2em; }
+.think li + li { margin-top: .7em; }
 .think details.odp { margin: 4px 0 2px; }
-.think details.odp summary { cursor: pointer; color: var(--amber); font-weight: 600; font-size: .85rem; }
+.think details.odp summary { cursor: pointer; color: var(--amber); font-weight: 600; font-size: .86rem; }
 .think details.odp > div { color: var(--text-2); font-size: .93rem; margin: .3em 0 .5em; }
 .note { background: var(--accent-soft); border-radius: var(--radius); padding: 10px 14px; font-size: .92rem; color: var(--text-2); margin: 10px 0; }
-.src { font-size: .8rem; color: var(--muted); margin-top: 18px; }
+.src { font-size: .86rem; color: var(--muted); margin-top: 18px; }
 
 /* ───────── Formularze i przyciski ───────── */
 label { font-weight: 500; }
@@ -118,33 +121,33 @@ input:focus-visible, textarea:focus-visible, select:focus-visible, button:focus-
 .seg { display: inline-flex; border: 1px solid var(--border); border-radius: 99px; padding: 3px; background: var(--surface-2); flex-wrap: wrap; }
 .seg button { font: inherit; border: 0; background: transparent; color: var(--text-2); padding: 6px 14px; border-radius: 99px; cursor: pointer; min-height: 36px; }
 .seg button[aria-pressed="true"] { background: var(--surface); color: var(--accent); font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,.12); }
-.err { color: var(--bad); font-size: .9rem; }
+.err { color: var(--bad); font-size: .90rem; }
 .ok { color: var(--good); }
 
 .stats { display: flex; flex-wrap: wrap; gap: 10px 24px; margin: 6px 0 10px; }
-.stat .k { font-size: .78rem; color: var(--muted); }
+.stat .k { font-size: .86rem; color: var(--muted); }
 .stat .v { font-size: 1.35rem; font-weight: 600; font-variant-numeric: tabular-nums; }
 
 /* Słupki poziome (HTML) */
 .hbars { display: grid; gap: 8px; }
 .hbar { display: grid; grid-template-columns: minmax(150px, 34%) 1fr; gap: 10px; align-items: center; }
-.hbar .lab { font-size: .9rem; color: var(--text-2); }
+.hbar .lab { font-size: .90rem; color: var(--text-2); }
 .hbar .track { position: relative; height: 22px; }
 .hbar .fill { position: absolute; left: 0; top: 3px; height: 16px; background: var(--s1); border-radius: 0 4px 4px 0; min-width: 2px; }
-.hbar .val { position: absolute; top: 0; font-size: .85rem; font-variant-numeric: tabular-nums; color: var(--text); white-space: nowrap; line-height: 22px; }
+.hbar .val { position: absolute; top: 0; font-size: .86rem; font-variant-numeric: tabular-nums; color: var(--text); white-space: nowrap; line-height: 22px; }
 @media (max-width: 560px) { .hbar { grid-template-columns: 1fr; gap: 2px; } }
 
 /* Tabela */
-table.t { border-collapse: collapse; width: 100%; font-size: .9rem; }
+table.t { border-collapse: collapse; width: 100%; font-size: .90rem; }
 table.t th, table.t td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--border); vertical-align: middle; }
-table.t th { color: var(--muted); font-weight: 600; font-size: .8rem; }
+table.t th { color: var(--muted); font-weight: 600; font-size: .86rem; }
 table.t td.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .scroll-x { overflow-x: auto; }
 @media (max-width: 640px) {
   table.stack thead { display: none; }
   table.stack tr { display: block; border-bottom: 1px solid var(--border); padding: 8px 0; }
   table.stack td { display: grid; grid-template-columns: 9.5em 1fr; gap: 8px; border: 0; padding: 2px 0; text-align: left !important; }
-  table.stack td::before { content: attr(data-l); color: var(--muted); font-size: .8rem; }
+  table.stack td::before { content: attr(data-l); color: var(--muted); font-size: .86rem; }
   table.stack td:first-child { font-weight: 600; grid-template-columns: 1fr; }
   table.stack td:first-child::before { content: none; }
   table.stack td:empty { display: none; }
@@ -157,12 +160,12 @@ table.t td.n { text-align: right; font-variant-numeric: tabular-nums; white-spac
 .cell.out { opacity: .22; }
 .cell.bad { background: var(--bad); color: #fff; border-color: var(--bad); }
 .grp { display: flex; flex-wrap: wrap; gap: 5px; padding: 24px 7px 7px; border-radius: 12px; position: relative; flex: none; max-width: 100%; }
-.grp::before { content: attr(data-label); position: absolute; top: 4px; left: 9px; font-size: .74rem; font-weight: 600; white-space: nowrap; }
+.grp::before { content: attr(data-label); position: absolute; top: 4px; left: 9px; font-size: .82rem; font-weight: 600; white-space: nowrap; }
 .grp.tak { border: 3px solid var(--hl); background: color-mix(in srgb, var(--hl) 18%, transparent); }
 .grp.tak::before { color: var(--text); }
 .grp.nie { border: 2px dashed var(--muted); }
 .grp.nie::before { color: var(--muted); }
-.board-info { font-size: .85rem; color: var(--muted); margin: 10px 0 0; }
+.board-info { font-size: .86rem; color: var(--muted); margin: 10px 0 0; }
 .timer { height: 4px; background: var(--surface-2); border-radius: 2px; overflow: hidden; max-width: 640px; margin-top: 4px; }
 .timer > span { display: block; height: 100%; width: 100%; background: var(--accent); transform-origin: left; transform: scaleX(0); }
 @keyframes ubywa { from { transform: scaleX(1); } to { transform: scaleX(0); } }
@@ -174,7 +177,7 @@ table.t td.n { text-align: right; font-variant-numeric: tabular-nums; white-spac
 
 /* ───────── 2. Zgadnij ───────── */
 .ngrid { display: grid; gap: 2px; margin: 10px 0; max-width: 560px; }
-.nc { aspect-ratio: 1; display: grid; place-items: center; font-size: .72rem; border-radius: 3px; background: var(--accent-soft); color: var(--accent); cursor: pointer; font-variant-numeric: tabular-nums; border: 0; padding: 0; font-family: inherit; }
+.nc { aspect-ratio: 1; display: grid; place-items: center; font-size: .82rem; border-radius: 3px; background: var(--accent-soft); color: var(--accent); cursor: pointer; font-variant-numeric: tabular-nums; border: 0; padding: 0; font-family: inherit; }
 .nc.dead { background: var(--surface-2); color: var(--muted); opacity: .35; }
 .nc.win { background: var(--good); color: #fff; font-weight: 700; }
 .nc.pick { outline: 2px solid var(--s2); outline-offset: -2px; }
@@ -191,7 +194,7 @@ table.t td.n { text-align: right; font-variant-numeric: tabular-nums; white-spac
 .entry { font-family: var(--mono); font-size: 1.6rem; letter-spacing: .1em; min-height: 1.6em; word-break: break-all; }
 .pad { display: grid; grid-template-columns: repeat(4, minmax(56px, 1fr)); gap: 8px; max-width: 420px; margin: 12px auto 0; }
 .pad button { font: inherit; font-size: 1.3rem; font-weight: 600; min-height: 56px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; }
-.pad button small { display: block; font-family: var(--mono); font-size: .72rem; color: var(--muted); font-weight: 400; }
+.pad button small { display: block; font-family: var(--mono); font-size: .82rem; color: var(--muted); font-weight: 400; }
 .pad button.wide { grid-column: span 2; }
 .pad button.go { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 .codes { display: grid; grid-template-columns: repeat(4, auto); gap: 4px 18px; justify-content: center; font-family: var(--mono); font-size: 1.05rem; margin: 8px 0; }
@@ -210,13 +213,13 @@ table.t td.n { text-align: right; font-variant-numeric: tabular-nums; white-spac
 .chart .marker-lab { fill: var(--text-2); font-size: 12px; font-family: var(--font); }
 .legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: .88rem; color: var(--text-2); margin-top: 6px; }
 .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
-.tip { position: absolute; pointer-events: none; background: var(--text); color: var(--bg); font-size: .82rem; padding: 6px 9px; border-radius: 6px; white-space: nowrap; transform: translate(-50%, -110%); z-index: 3; }
+.tip { position: absolute; pointer-events: none; background: var(--text); color: var(--bg); font-size: .86rem; padding: 6px 9px; border-radius: 6px; white-space: nowrap; transform: translate(-50%, -110%); z-index: 3; }
 .group.big { position: fixed; inset: 0; z-index: 100; margin: 0; border-radius: 0; overflow: auto; padding: 24px 5vw; }
 .group:fullscreen { padding: 24px 5vw; overflow: auto; }
 .group.big .chart, .group:fullscreen .chart { max-width: 1200px; margin: 0 auto; }
 .group.big .chart .axis text, .group:fullscreen .chart .axis text { font-size: 14px; }
 
-footer { border-top: 1px solid var(--border); padding: 18px 0 28px; font-size: .85rem; color: var(--muted); }
+footer { border-top: 1px solid var(--border); padding: 18px 0 28px; font-size: .86rem; color: var(--muted); }
 footer a { color: var(--muted); }
 
 
@@ -230,9 +233,9 @@ footer a { color: var(--muted); }
 .chip.miss { border-style: dashed; }
 .chip.wrong { text-decoration: line-through; opacity: .7; }
 .chip:disabled { cursor: default; }
-.chip .tag { font-size: .75rem; margin-left: 6px; color: var(--text-2); font-weight: 600; }
+.chip .tag { font-size: .82rem; margin-left: 6px; color: var(--text-2); font-weight: 600; }
 .feedback { margin-top: 12px; padding: 12px 16px; border-radius: var(--radius); background: var(--surface-2); }
-.progress { font-size: .85rem; color: var(--muted); }
+.progress { font-size: .86rem; color: var(--muted); }
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 
@@ -251,11 +254,11 @@ footer a { color: var(--muted); }
 .material a { display: grid; grid-template-columns: 34px 1fr; column-gap: 12px; align-items: center; padding: 12px 14px; border: 1px solid transparent; border-radius: 12px; background: var(--accent-soft); color: var(--text); text-decoration: none; }
 .material svg { width: 34px; height: 34px; color: var(--accent); }
 .material b { display: block; color: var(--accent); }
-.material small { display: block; font-size: .875rem; line-height: 1.4; color: var(--text-2); }
+.material small { display: block; font-size: .88rem; line-height: 1.4; color: var(--text-2); }
 .material a:hover { border-color: var(--accent); }
 .material a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 @media (max-width: 600px) { .material { grid-template-columns: 1fr; gap: 10px; } }
-svg.mp { display: block; width: 100%; min-width: 760px; height: auto; margin: 4px 0; touch-action: manipulation; }
+svg.mp { display: block; width: 100%; min-width: 900px; height: auto; margin: 4px 0; touch-action: manipulation; }
 svg.mp .kr { stroke: var(--muted); stroke-width: 1.6; fill: none; transition: opacity .15s; }
 svg.mp .kr.petla { stroke-dasharray: 6 4; }
 svg.mp .et { fill: var(--text-2); font: italic 12.5px var(--font); text-anchor: middle; dominant-baseline: central; paint-order: stroke; stroke: var(--surface); stroke-width: 5px; stroke-linejoin: round; pointer-events: none; transition: opacity .15s; }
@@ -283,13 +286,13 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 .mpleg > span:not([hidden]) { display: inline-flex; align-items: center; gap: 7px; }
 .mpleg i { width: 28px; height: 15px; border: 1.6px solid var(--accent); border-radius: 4px; background: var(--surface); }
 .mpleg i.poza { border-color: var(--muted); border-radius: 99px; background: var(--surface-2); }
-.mppoza { margin-left: 8px; font-size: .72rem; padding: 2px 9px; border-radius: 99px; background: var(--surface-2); color: var(--muted); font-weight: 600; white-space: nowrap; vertical-align: middle; }
+.mppoza { margin-left: 8px; font-size: .82rem; padding: 2px 9px; border-radius: 99px; background: var(--surface-2); color: var(--muted); font-weight: 600; white-space: nowrap; vertical-align: middle; }
 .mpinfo { min-height: 120px; }
 .mpinfo h3 { margin-bottom: .35em; }
 .mpinfo ul { margin: .3em 0 .6em; padding-left: 1.2em; }
 .mpinfo li { margin: .15em 0; }
 .mplinki { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
-.mplinki a, .mplinki span { display: inline-block; font-size: .9rem; padding: 4px 10px; border-radius: 99px; border: 1px solid var(--border); text-decoration: none; }
+.mplinki a, .mplinki span { display: inline-block; font-size: .90rem; padding: 4px 10px; border-radius: 99px; border: 1px solid var(--border); text-decoration: none; }
 .mplinki a.mod { background: var(--accent-soft); border-color: var(--accent); font-weight: 600; }
 .mplinki span { color: var(--muted); }
 .mppola { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px 14px; margin: 8px 0; }
@@ -298,7 +301,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 .mppola input { width: 100%; }
 .mppola input.dobrze { border-color: var(--good); background: var(--good-soft); }
 .mppola input.zle { border-color: var(--bad); background: var(--bad-soft); }
-.mppola .pod { font-size: .82rem; color: var(--muted); min-height: 1.2em; }
+.mppola .pod { font-size: .86rem; color: var(--muted); min-height: 1.2em; }
 .mpzdania { columns: 2 320px; column-gap: 28px; padding-left: 1.2em; margin: 6px 0 0; }
 .mpzdania li { break-inside: avoid; margin: .15em 0; }
 
@@ -410,9 +413,9 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 .pulapka .ax-postac { width: 54px; flex: none; margin-top: -2px; }
 .pulapka > div:last-child { min-width: 0; }
 .pulapka p { margin: 0; font-size: .95rem; }
-.pulapka .pul-tyt { color: var(--bad); font-weight: 700; font-size: .82rem; letter-spacing: .04em; text-transform: uppercase; margin-bottom: 2px; }
+.pulapka .pul-tyt { color: var(--bad); font-weight: 700; font-size: .86rem; letter-spacing: .04em; text-transform: uppercase; margin-bottom: 2px; }
 .pulapka .pul-tyt span { text-transform: none; letter-spacing: 0; font-weight: 600; }
-.pulapka .pul-zr { color: var(--muted); font-size: .8rem; margin-top: 4px; }
+.pulapka .pul-zr { color: var(--muted); font-size: .86rem; margin-top: 4px; }
 .pulapka code { font-family: var(--mono); font-size: .88em; background: var(--surface); border-radius: 4px; padding: 0 4px; white-space: nowrap; }
 @media (max-width: 480px) { .pulapka .ax-postac { width: 42px; } }
 </style>
@@ -444,24 +447,24 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 <!-- ═══════════════════ START ═══════════════════ -->
 <section id="v-start">
   <h1>Czym jest informatyka? Ćwiczenia</h1>
-  <div class="ax-powitanie"><div class="ax-postac"><svg class="akson" viewBox="-150 -185 300 340" data-stan="spoczynek" aria-hidden="true" focusable="false"><ellipse class="cien" cx="20" cy="140" rx="70" ry="7"/><g class="cialo"><g class="ogon"><path class="g" d="M50.0 60.0 C95.0 70.0 75.0 115.0 105.0 120.0" stroke-width="9.38"/><path class="impuls" pathLength="1" d="M50.0 60.0 C95.0 70.0 75.0 115.0 105.0 120.0" stroke-width="13.64"/><rect class="mielina" x="70.0" y="72.0" width="26" height="12" rx="5" transform="rotate(60 83.0 78.0)" stroke-width="4.26"/><rect class="mielina" x="79.0" y="100.0" width="26" height="12" rx="5" transform="rotate(85 92.0 106.0)" stroke-width="4.26"/><path class="g" d="M105.0 120.0 L93.0 132.0" stroke-width="6.82"/><circle class="gf" cx="93.0" cy="132.0" r="4.5"/><path class="g" d="M105.0 120.0 L110.0 132.0" stroke-width="6.82"/><circle class="gf" cx="110.0" cy="132.0" r="4.5"/><path class="g" d="M105.0 120.0 L125.0 132.0" stroke-width="6.82"/><circle class="gf" cx="125.0" cy="132.0" r="4.5"/></g><g class="m m-neutralna"><path class="g" d="M-52.0 -60.0 Q-74.0 -80.0 -62.0 -102.0" stroke-width="6.82"/><path class="g" d="M-62.0 -102.0 L-48.6 -108.7" stroke-width="5.12"/><path class="g" d="M-62.0 -102.0 L-63.7 -116.9" stroke-width="5.12"/><path class="g" d="M50.0 -62.0 Q66.0 -78.0 50.0 -94.0" stroke-width="6.82"/><path class="g" d="M50.0 -94.0 L47.4 -108.8" stroke-width="5.12"/><path class="g" d="M50.0 -94.0 L35.2 -96.6" stroke-width="5.12"/><path class="g" d="M-62.0 50.0 Q-76.0 66.0 -90.0 82.0" stroke-width="6.82"/><path class="g" d="M-90.0 82.0 L-104.6 85.6" stroke-width="5.12"/><path class="g" d="M-90.0 82.0 L-91.6 96.9" stroke-width="5.12"/></g><g class="m m-zadowolona"><path class="g" d="M-50.0 -62.0 Q-62.0 -86.0 -44.0 -106.0" stroke-width="6.82"/><path class="g" d="M-44.0 -106.0 L-29.4 -109.4" stroke-width="5.12"/><path class="g" d="M-44.0 -106.0 L-42.2 -120.9" stroke-width="5.12"/><path class="g" d="M48.0 -64.0 Q60.0 -90.0 52.0 -112.0" stroke-width="6.82"/><path class="g" d="M52.0 -112.0 L55.9 -126.5" stroke-width="5.12"/><path class="g" d="M52.0 -112.0 L39.7 -120.6" stroke-width="5.12"/><path class="g" d="M-66.0 45.0 Q-86.0 50.0 -98.0 66.0" stroke-width="6.82"/><path class="g" d="M-98.0 66.0 L-112.3 70.7" stroke-width="5.12"/><path class="g" d="M-98.0 66.0 L-98.5 81.0" stroke-width="5.12"/></g><g class="m m-zdziwiona"><path class="g" d="M-42.0 -68.0 Q-46.0 -92.0 -40.0 -116.0" stroke-width="6.82"/><path class="g" d="M-40.0 -116.0 L-28.7 -125.8" stroke-width="5.12"/><path class="g" d="M-40.0 -116.0 L-45.4 -130.0" stroke-width="5.12"/><path class="g" d="M44.0 -66.0 Q50.0 -88.0 48.0 -112.0" stroke-width="6.82"/><path class="g" d="M48.0 -112.0 L55.6 -125.0" stroke-width="5.12"/><path class="g" d="M48.0 -112.0 L38.4 -123.5" stroke-width="5.12"/><path class="g" d="M-68.0 42.0 Q-90.0 44.0 -102.0 50.0" stroke-width="6.82"/><path class="g" d="M-102.0 50.0 L-116.8 47.8" stroke-width="5.12"/><path class="g" d="M-102.0 50.0 L-109.1 63.2" stroke-width="5.12"/></g><g class="m m-ostrzegajaca"><path class="g" d="M-54.0 -58.0 Q-78.0 -70.0 -86.0 -90.0" stroke-width="6.82"/><path class="g" d="M-86.0 -90.0 L-82.6 -104.6" stroke-width="5.12"/><path class="g" d="M-86.0 -90.0 L-98.6 -98.2" stroke-width="5.12"/><path class="g" d="M46.0 -64.0 Q56.0 -80.0 42.0 -92.0" stroke-width="6.82"/><path class="g" d="M42.0 -92.0 L38.3 -106.5" stroke-width="5.12"/><path class="g" d="M42.0 -92.0 L27.1 -93.5" stroke-width="5.12"/><path class="g" d="M-60.0 52.0 Q-70.0 72.0 -76.0 92.0" stroke-width="6.82"/><path class="g" d="M-76.0 92.0 L-87.8 101.3" stroke-width="5.12"/><path class="g" d="M-76.0 92.0 L-71.3 106.2" stroke-width="5.12"/></g><g class="antena"><path class="g" d="M0.0 -76.0 C-8.0 -105.0 25.0 -112.0 18.0 -132.0" stroke-width="8.53"/><path class="g" d="M5.0 -100.0 L-16.0 -118.0" stroke-width="6.39"/><circle class="kolbka" cx="18.0" cy="-136.0" r="12.0" stroke-width="4.26"/><g class="promienie"><path class="c" d="M34.5 -145.5 L43.1 -150.5" stroke-width="5.12"/><path class="c" d="M18.0 -155.0 L18.0 -165.0" stroke-width="5.12"/><path class="c" d="M1.5 -145.5 L-7.1 -150.5" stroke-width="5.12"/></g></g><g class="m m-neutralna"><g class="ra-l"><path class="g" d="M-72.0 10.0 C-100.0 25.0 -100.0 25.0 -110.0 50.0" stroke-width="8.53"/><path class="g" d="M-110.0 50.0 L-122.6 58.2" stroke-width="5.97"/><path class="g" d="M-110.0 50.0 L-106.6 64.6" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 10.0 C100.0 20.0 100.0 20.0 112.0 45.0" stroke-width="8.53"/><path class="g" d="M112.0 45.0 L109.6 59.8" stroke-width="5.97"/><path class="g" d="M112.0 45.0 L125.1 52.4" stroke-width="5.97"/></g></g><g class="m m-zadowolona"><g class="ra-l"><path class="g" d="M-72.0 5.0 C-100.0 -10.0 -100.0 -10.0 -105.0 -45.0" stroke-width="8.53"/><path class="g" d="M-105.0 -45.0 L-98.2 -58.4" stroke-width="5.97"/><path class="g" d="M-105.0 -45.0 L-115.3 -55.9" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 5.0 C100.0 -5.0 100.0 -5.0 110.0 -35.0" stroke-width="8.53"/><path class="g" d="M110.0 -35.0 L122.0 -43.9" stroke-width="5.97"/><path class="g" d="M110.0 -35.0 L105.7 -49.4" stroke-width="5.97"/></g></g><g class="m m-zdziwiona"><g class="ra-l"><path class="g" d="M-72.0 -5.0 C-100.0 -50.0 -100.0 -50.0 -95.0 -85.0" stroke-width="8.53"/><path class="g" d="M-95.0 -85.0 L-84.7 -95.9" stroke-width="5.97"/><path class="g" d="M-95.0 -85.0 L-101.8 -98.4" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 -5.0 C100.0 -50.0 100.0 -50.0 95.0 -85.0" stroke-width="8.53"/><path class="g" d="M95.0 -85.0 L101.8 -98.4" stroke-width="5.97"/><path class="g" d="M95.0 -85.0 L84.7 -95.9" stroke-width="5.97"/></g></g><g class="m m-ostrzegajaca"><g class="ra-l"><path class="g" d="M-72.0 10.0 C-100.0 30.0 -100.0 30.0 -110.0 55.0" stroke-width="8.53"/><path class="g" d="M-110.0 55.0 L-122.6 63.2" stroke-width="5.97"/><path class="g" d="M-110.0 55.0 L-106.6 69.6" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 -5.0 C105.0 -20.0 100.0 -60.0 100.0 -95.0" stroke-width="8.53"/><g class="palec"><path class="g" d="M100.0 -95.0 L100.0 -122.0" stroke-width="7.67"/><path class="g" d="M100.0 -95.0 L114.0 -107.0" stroke-width="6.39"/></g></g></g><ellipse class="soma" cx="0" cy="0" rx="80" ry="78" stroke-width="6.39"/><g class="m m-neutralna twarz"><g class="oczy"><g class="zr"><circle class="tf" cx="-32.0" cy="-10.0" r="10.0"/><circle class="bf" cx="-28.5" cy="-14.0" r="3.0"/><circle class="tf" cx="32.0" cy="-10.0" r="10.0"/><circle class="bf" cx="35.5" cy="-14.0" r="3.0"/></g></g><path class="t" d="M-20.0 22.0 C-8.0 32.0 8.0 32.0 20.0 22.0" stroke-width="6.82"/></g><g class="m m-zadowolona twarz"><path class="t" d="M-45.0 -10.0 A13.0 13.0 0 0 1 -19.0 -10.0" stroke-width="7.67"/><path class="t" d="M19.0 -10.0 A13.0 13.0 0 0 1 45.0 -10.0" stroke-width="7.67"/><path class="t" d="M-28.0 20.0 C-12.0 45.0 12.0 45.0 28.0 20.0" stroke-width="7.67"/></g><g class="m m-zdziwiona twarz"><g class="oczy"><circle class="bialko" cx="-32.0" cy="-10.0" r="15.0" stroke-width="5.12"/><g class="zr"><circle class="tf" cx="-32.0" cy="-10.0" r="7.0"/></g><circle class="bialko" cx="32.0" cy="-10.0" r="15.0" stroke-width="5.12"/><g class="zr"><circle class="tf" cx="32.0" cy="-10.0" r="7.0"/></g></g><g class="brew"><path class="t" d="M-47.0 -37.0 A16.0 16.0 0 0 1 -16.9 -37.0" stroke-width="5.97"/></g><g class="brew"><path class="t" d="M17.0 -37.0 A16.0 16.0 0 0 1 47.1 -37.0" stroke-width="5.97"/></g><ellipse class="tf usta-o" cx="0" cy="28" rx="9" ry="12"/></g><g class="m m-ostrzegajaca twarz"><g class="oczy"><circle class="tf" cx="-32.0" cy="-10.0" r="9.0"/><circle class="tf" cx="32.0" cy="-10.0" r="9.0"/></g><path class="t" d="M-49.0 -35.0 L-18.0 -25.0" stroke-width="7.67"/><path class="t" d="M49.0 -35.0 L18.0 -25.0" stroke-width="7.67"/><path class="t" d="M-20.0 28.0 L20.0 28.0" stroke-width="7.67"/></g></g></svg></div><p class="lead">Pięć krótkich ćwiczeń do wykładu 1. Działają w przeglądarce, także bez internetu. Strona niczego nie wysyła, chyba że prowadzący włączy tryb grupowy.</p></div>
+  <div class="ax-powitanie"><div class="ax-postac"><svg class="akson" viewBox="-150 -185 300 340" data-stan="spoczynek" aria-hidden="true" focusable="false"><ellipse class="cien" cx="20" cy="140" rx="70" ry="7"/><g class="cialo"><g class="ogon"><path class="g" d="M50.0 60.0 C95.0 70.0 75.0 115.0 105.0 120.0" stroke-width="9.38"/><path class="impuls" pathLength="1" d="M50.0 60.0 C95.0 70.0 75.0 115.0 105.0 120.0" stroke-width="13.64"/><rect class="mielina" x="70.0" y="72.0" width="26" height="12" rx="5" transform="rotate(60 83.0 78.0)" stroke-width="4.26"/><rect class="mielina" x="79.0" y="100.0" width="26" height="12" rx="5" transform="rotate(85 92.0 106.0)" stroke-width="4.26"/><path class="g" d="M105.0 120.0 L93.0 132.0" stroke-width="6.82"/><circle class="gf" cx="93.0" cy="132.0" r="4.5"/><path class="g" d="M105.0 120.0 L110.0 132.0" stroke-width="6.82"/><circle class="gf" cx="110.0" cy="132.0" r="4.5"/><path class="g" d="M105.0 120.0 L125.0 132.0" stroke-width="6.82"/><circle class="gf" cx="125.0" cy="132.0" r="4.5"/></g><g class="m m-neutralna"><path class="g" d="M-52.0 -60.0 Q-74.0 -80.0 -62.0 -102.0" stroke-width="6.82"/><path class="g" d="M-62.0 -102.0 L-48.6 -108.7" stroke-width="5.12"/><path class="g" d="M-62.0 -102.0 L-63.7 -116.9" stroke-width="5.12"/><path class="g" d="M50.0 -62.0 Q66.0 -78.0 50.0 -94.0" stroke-width="6.82"/><path class="g" d="M50.0 -94.0 L47.4 -108.8" stroke-width="5.12"/><path class="g" d="M50.0 -94.0 L35.2 -96.6" stroke-width="5.12"/><path class="g" d="M-62.0 50.0 Q-76.0 66.0 -90.0 82.0" stroke-width="6.82"/><path class="g" d="M-90.0 82.0 L-104.6 85.6" stroke-width="5.12"/><path class="g" d="M-90.0 82.0 L-91.6 96.9" stroke-width="5.12"/></g><g class="m m-zadowolona"><path class="g" d="M-50.0 -62.0 Q-62.0 -86.0 -44.0 -106.0" stroke-width="6.82"/><path class="g" d="M-44.0 -106.0 L-29.4 -109.4" stroke-width="5.12"/><path class="g" d="M-44.0 -106.0 L-42.2 -120.9" stroke-width="5.12"/><path class="g" d="M48.0 -64.0 Q60.0 -90.0 52.0 -112.0" stroke-width="6.82"/><path class="g" d="M52.0 -112.0 L55.9 -126.5" stroke-width="5.12"/><path class="g" d="M52.0 -112.0 L39.7 -120.6" stroke-width="5.12"/><path class="g" d="M-66.0 45.0 Q-86.0 50.0 -98.0 66.0" stroke-width="6.82"/><path class="g" d="M-98.0 66.0 L-112.3 70.7" stroke-width="5.12"/><path class="g" d="M-98.0 66.0 L-98.5 81.0" stroke-width="5.12"/></g><g class="m m-zdziwiona"><path class="g" d="M-42.0 -68.0 Q-46.0 -92.0 -40.0 -116.0" stroke-width="6.82"/><path class="g" d="M-40.0 -116.0 L-28.7 -125.8" stroke-width="5.12"/><path class="g" d="M-40.0 -116.0 L-45.4 -130.0" stroke-width="5.12"/><path class="g" d="M44.0 -66.0 Q50.0 -88.0 48.0 -112.0" stroke-width="6.82"/><path class="g" d="M48.0 -112.0 L55.6 -125.0" stroke-width="5.12"/><path class="g" d="M48.0 -112.0 L38.4 -123.5" stroke-width="5.12"/><path class="g" d="M-68.0 42.0 Q-90.0 44.0 -102.0 50.0" stroke-width="6.82"/><path class="g" d="M-102.0 50.0 L-116.8 47.8" stroke-width="5.12"/><path class="g" d="M-102.0 50.0 L-109.1 63.2" stroke-width="5.12"/></g><g class="m m-ostrzegajaca"><path class="g" d="M-54.0 -58.0 Q-78.0 -70.0 -86.0 -90.0" stroke-width="6.82"/><path class="g" d="M-86.0 -90.0 L-82.6 -104.6" stroke-width="5.12"/><path class="g" d="M-86.0 -90.0 L-98.6 -98.2" stroke-width="5.12"/><path class="g" d="M46.0 -64.0 Q56.0 -80.0 42.0 -92.0" stroke-width="6.82"/><path class="g" d="M42.0 -92.0 L38.3 -106.5" stroke-width="5.12"/><path class="g" d="M42.0 -92.0 L27.1 -93.5" stroke-width="5.12"/><path class="g" d="M-60.0 52.0 Q-70.0 72.0 -76.0 92.0" stroke-width="6.82"/><path class="g" d="M-76.0 92.0 L-87.8 101.3" stroke-width="5.12"/><path class="g" d="M-76.0 92.0 L-71.3 106.2" stroke-width="5.12"/></g><g class="antena"><path class="g" d="M0.0 -76.0 C-8.0 -105.0 25.0 -112.0 18.0 -132.0" stroke-width="8.53"/><path class="g" d="M5.0 -100.0 L-16.0 -118.0" stroke-width="6.39"/><circle class="kolbka" cx="18.0" cy="-136.0" r="12.0" stroke-width="4.26"/><g class="promienie"><path class="c" d="M34.5 -145.5 L43.1 -150.5" stroke-width="5.12"/><path class="c" d="M18.0 -155.0 L18.0 -165.0" stroke-width="5.12"/><path class="c" d="M1.5 -145.5 L-7.1 -150.5" stroke-width="5.12"/></g></g><g class="m m-neutralna"><g class="ra-l"><path class="g" d="M-72.0 10.0 C-100.0 25.0 -100.0 25.0 -110.0 50.0" stroke-width="8.53"/><path class="g" d="M-110.0 50.0 L-122.6 58.2" stroke-width="5.97"/><path class="g" d="M-110.0 50.0 L-106.6 64.6" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 10.0 C100.0 20.0 100.0 20.0 112.0 45.0" stroke-width="8.53"/><path class="g" d="M112.0 45.0 L109.6 59.8" stroke-width="5.97"/><path class="g" d="M112.0 45.0 L125.1 52.4" stroke-width="5.97"/></g></g><g class="m m-zadowolona"><g class="ra-l"><path class="g" d="M-72.0 5.0 C-100.0 -10.0 -100.0 -10.0 -105.0 -45.0" stroke-width="8.53"/><path class="g" d="M-105.0 -45.0 L-98.2 -58.4" stroke-width="5.97"/><path class="g" d="M-105.0 -45.0 L-115.3 -55.9" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 5.0 C100.0 -5.0 100.0 -5.0 110.0 -35.0" stroke-width="8.53"/><path class="g" d="M110.0 -35.0 L122.0 -43.9" stroke-width="5.97"/><path class="g" d="M110.0 -35.0 L105.7 -49.4" stroke-width="5.97"/></g></g><g class="m m-zdziwiona"><g class="ra-l"><path class="g" d="M-72.0 -5.0 C-100.0 -50.0 -100.0 -50.0 -95.0 -85.0" stroke-width="8.53"/><path class="g" d="M-95.0 -85.0 L-84.7 -95.9" stroke-width="5.97"/><path class="g" d="M-95.0 -85.0 L-101.8 -98.4" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 -5.0 C100.0 -50.0 100.0 -50.0 95.0 -85.0" stroke-width="8.53"/><path class="g" d="M95.0 -85.0 L101.8 -98.4" stroke-width="5.97"/><path class="g" d="M95.0 -85.0 L84.7 -95.9" stroke-width="5.97"/></g></g><g class="m m-ostrzegajaca"><g class="ra-l"><path class="g" d="M-72.0 10.0 C-100.0 30.0 -100.0 30.0 -110.0 55.0" stroke-width="8.53"/><path class="g" d="M-110.0 55.0 L-122.6 63.2" stroke-width="5.97"/><path class="g" d="M-110.0 55.0 L-106.6 69.6" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 -5.0 C105.0 -20.0 100.0 -60.0 100.0 -95.0" stroke-width="8.53"/><g class="palec"><path class="g" d="M100.0 -95.0 L100.0 -122.0" stroke-width="7.67"/><path class="g" d="M100.0 -95.0 L114.0 -107.0" stroke-width="6.39"/></g></g></g><ellipse class="soma" cx="0" cy="0" rx="80" ry="78" stroke-width="6.39"/><g class="m m-neutralna twarz"><g class="oczy"><g class="zr"><circle class="tf" cx="-32.0" cy="-10.0" r="10.0"/><circle class="bf" cx="-28.5" cy="-14.0" r="3.0"/><circle class="tf" cx="32.0" cy="-10.0" r="10.0"/><circle class="bf" cx="35.5" cy="-14.0" r="3.0"/></g></g><path class="t" d="M-20.0 22.0 C-8.0 32.0 8.0 32.0 20.0 22.0" stroke-width="6.82"/></g><g class="m m-zadowolona twarz"><path class="t" d="M-45.0 -10.0 A13.0 13.0 0 0 1 -19.0 -10.0" stroke-width="7.67"/><path class="t" d="M19.0 -10.0 A13.0 13.0 0 0 1 45.0 -10.0" stroke-width="7.67"/><path class="t" d="M-28.0 20.0 C-12.0 45.0 12.0 45.0 28.0 20.0" stroke-width="7.67"/></g><g class="m m-zdziwiona twarz"><g class="oczy"><circle class="bialko" cx="-32.0" cy="-10.0" r="15.0" stroke-width="5.12"/><g class="zr"><circle class="tf" cx="-32.0" cy="-10.0" r="7.0"/></g><circle class="bialko" cx="32.0" cy="-10.0" r="15.0" stroke-width="5.12"/><g class="zr"><circle class="tf" cx="32.0" cy="-10.0" r="7.0"/></g></g><g class="brew"><path class="t" d="M-47.0 -37.0 A16.0 16.0 0 0 1 -16.9 -37.0" stroke-width="5.97"/></g><g class="brew"><path class="t" d="M17.0 -37.0 A16.0 16.0 0 0 1 47.1 -37.0" stroke-width="5.97"/></g><ellipse class="tf usta-o" cx="0" cy="28" rx="9" ry="12"/></g><g class="m m-ostrzegajaca twarz"><g class="oczy"><circle class="tf" cx="-32.0" cy="-10.0" r="9.0"/><circle class="tf" cx="32.0" cy="-10.0" r="9.0"/></g><path class="t" d="M-49.0 -35.0 L-18.0 -25.0" stroke-width="7.67"/><path class="t" d="M49.0 -35.0 L18.0 -25.0" stroke-width="7.67"/><path class="t" d="M-20.0 28.0 L20.0 28.0" stroke-width="7.67"/></g></g></svg></div><p class="lead">Pięć krótkich ćwiczeń do wykładu 1. Działają w przeglądarce, także bez internetu. Strona niczego nie wysyła, chyba że prowadzący włączy tryb grupowy.</p></div>
   <div class="material">
     <a href="#mapa"><svg aria-hidden="true"><use href="#i-mapa"/></svg><span><b>Mapa pojęć</b> <small>Co z czym się łączy, z wersją do uzupełnienia</small></span></a>
     <a href="skrypt/w01.html"><svg aria-hidden="true"><use href="#i-ksiazka"/></svg><span><b>Podręcznik, rozdział 1</b> <small>Tekst do czytania, zadania z odpowiedziami</small></span></a>
   </div>
   <div class="grid2">
     <a class="tile" href="#bauby"><span class="num">1</span><h3>Jak napisać książkę, mrugając okiem?</h3><p>Porównaj strategie przekazywania liter jednym mrugnięciem.</p><div class="meta">ok. 5 min · slajd „Jak napisać książkę…”</div></a>
-    <a class="tile" href="#zgadnij"><span class="num">2</span><h3>Zgadnij liczbę</h3><p>Ile pytań tak/nie trzeba, by wskazać jedną ze 100 liczb? Zagraj z komputerem i z przeciwnikiem.</p><div class="meta">ok. 5 min · slajdy „Gra w 20 pytań”, „Mini-zadanie”</div></a>
-    <a class="tile" href="#kompresja"><span class="num">3</span><h3>Ile miejsca zajmuje informacja?</h3><p>Skompresuj milion zer, losowy szum i fragment poematu. Długość zapisu to nie to samo co informacja.</p><div class="meta">ok. 3 min · slajd „Informacja = liczba bajtów?”</div></a>
-    <a class="tile" href="#kawalki"><span class="num">4</span><h3>Bity i kawałki</h3><p>Zmierz, ile cyfr dwójkowych zapamiętasz, a potem spróbuj sztuczki z przekodowaniem.</p><div class="meta">ok. 6 min · slajd „Bity a kawałki” (Miller 1956)</div></a>
-    <a class="tile" href="#galezie"><span class="num">5</span><h3>Do której gałęzi to należy?</h3><p>Dziesięć prawdziwych problemów. Przypisz każdy do obszarów informatyki i porównaj się z salą.</p><div class="meta">ok. 6 min · slajdy „Dziewięć obszarów według ACM” i „Zadanie: przyporządkuj problem”</div></a>
+    <a class="tile" href="#zgadnij"><span class="num">2</span><h3>Zgadnij liczbę</h3><p>Ile pytań tak/nie trzeba, by wskazać jedną ze 100 liczb? Zagraj z komputerem i z przeciwnikiem.</p><div class="meta">ok. 5 min · slajdy „Gra w 20 pytań”, „Mini-zadanie”</div></a>
+    <a class="tile" href="#kompresja"><span class="num">3</span><h3>Ile miejsca zajmuje informacja?</h3><p>Skompresuj milion zer, losowy szum i fragment poematu. Długość zapisu to nie to samo co informacja.</p><div class="meta">ok. 3 min · slajd „Informacja = liczba bajtów?”</div></a>
+    <a class="tile" href="#kawalki"><span class="num">4</span><h3>Bity i kawałki</h3><p>Zmierz, ile cyfr dwójkowych zapamiętasz, a potem spróbuj sztuczki z przekodowaniem.</p><div class="meta">ok. 6 min · slajd „Bity a kawałki” (Miller 1956)</div></a>
+    <a class="tile" href="#galezie"><span class="num">5</span><h3>Do której gałęzi to należy?</h3><p>Dziesięć prawdziwych problemów. Przypisz każdy do obszarów informatyki i porównaj się z salą.</p><div class="meta">ok. 6 min · slajdy „Dziewięć obszarów według ACM” i „Zadanie: przyporządkuj problem”</div></a>
   </div>
 </section>
 
 <!-- ═══════════════════ MAPA POJĘĆ ═══════════════════ -->
 <section id="v-mapa" hidden>
-  <h2>Mapa pojęć: wykład i rozdział&nbsp;1</h2>
-  <p class="lead">Najważniejsze pojęcia wykładu i podręcznika oraz to, jak się ze sobą łączą. Strzałkę czytaj jak zdanie: „Informacja <em>usuwa</em> niepewność”. Kliknij pojęcie, żeby zobaczyć, co znaczy, z czym się łączy, na którym slajdzie i gdzie w podręczniku jest opisane oraz które ćwiczenie je trenuje.</p>
+  <h2>Mapa pojęć: wykład i rozdział&nbsp;1</h2>
+  <p class="lead">Najważniejsze pojęcia wykładu i podręcznika oraz to, jak się ze sobą łączą. Strzałkę czytaj jak zdanie: „Informacja <em>usuwa</em> niepewność”. Kliknij pojęcie, żeby zobaczyć, co znaczy, z czym się łączy, na którym slajdzie i gdzie w podręczniku jest opisane oraz które ćwiczenie je trenuje.</p>
 
   <div class="card">
     <div class="row" style="justify-content: space-between">
@@ -471,7 +474,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
     <div class="mpleg"><span><i></i>z wykładu (jest też w podręczniku)</span><span id="mpLegPoza"><i class="poza"></i>tylko w podręczniku, poza wykładem</span><span class="muted">Na telefonie przesuń mapę w bok.</span></div>
     <div class="scroll-x" data-srodek><svg class="mp" id="mpSvg" viewBox="0 -125 1000 740" role="group" aria-label="Mapa pojęć wykładu 1 i rozdziału 1 podręcznika. Pojęcia są przyciskami; ta sama treść jest też poniżej jako lista zdań."></svg></div>
     <div id="mpUzup" hidden>
-      <p class="small">W 6 pustych polach brakuje pojęć. Odczytaj je z podpisanych strzałek i wpisz poniżej. Pisownia i polskie znaki nie muszą być idealne.</p>
+      <p class="small">W 6 pustych polach brakuje pojęć. Odczytaj je z podpisanych strzałek i wpisz poniżej. Pisownia i polskie znaki nie muszą być idealne.</p>
       <div class="mppola" id="mpPola"></div>
       <div class="row">
         <button type="button" class="btn" id="mpSprawdz">Sprawdź</button>
@@ -493,19 +496,19 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
   <div class="think">
     <h3>Do przemyślenia</h3>
     <ol>
-      <li>Na mapie są dwie „połowy”: informacja i informatyka. Która strzałka je łączy? Dopisz w myślach jeszcze jedną strzałkę między nimi i ją podpisz.</li>
-      <li>Które pojęcie ma najwięcej połączeń? Co to mówi o jego roli w tym wykładzie?</li>
-      <li>Zrób własną mapę na kartce z pamięci, a dopiero potem porównaj ją z tą. Czego zabrakło, a co masz ponad nią?</li>
+      <li>Na mapie są dwie „połowy”: informacja i informatyka. Która strzałka je łączy? Dopisz w myślach jeszcze jedną strzałkę między nimi i ją podpisz.</li>
+      <li>Które pojęcie ma najwięcej połączeń? Co to mówi o jego roli w tym wykładzie?</li>
+      <li>Zrób własną mapę na kartce z pamięci, a dopiero potem porównaj ją z tą. Czego zabrakło, a co masz ponad nią?</li>
     </ol>
   </div>
-  <p class="src">Mapa pojęć (concept map) według J. D. Novaka: pojęcia połączone podpisanymi relacjami. Metaanaliza J. C. Nesbit, O. O. Adesope, <em>Learning With Concept and Knowledge Maps</em>, Review of Educational Research 76(3), 2006, s. 413–448: uczenie się z map pojęć, gotowych i budowanych samodzielnie, dawało średnio lepsze zapamiętywanie niż czytanie tekstu, list czy konspektów. Numery slajdów według pliku <a href="slajdy/W01.pdf">W01.pdf</a> (slajdy wykładu).</p>
+  <p class="src">Mapa pojęć (concept map) według J. D. Novaka: pojęcia połączone podpisanymi relacjami. Metaanaliza J. C. Nesbit, O. O. Adesope, <em>Learning With Concept and Knowledge Maps</em>, Review of Educational Research 76(3), 2006, s. 413–448: uczenie się z map pojęć, gotowych i budowanych samodzielnie, dawało średnio lepsze zapamiętywanie niż czytanie tekstu, list czy konspektów. Numery slajdów według pliku <a href="slajdy/W01.pdf">W01.pdf</a> (slajdy wykładu).</p>
 </section>
 
 
 <!-- ═══════════════════ 1. BAUBY ═══════════════════ -->
 <section id="v-bauby" hidden>
   <h2>1. Jak napisać książkę, mrugając okiem?</h2>
-  <p class="lead">Jean-Dominique Bauby po udarze mógł poruszać tylko jedną powieką. Pomocnik czytał mu litery, a on mrugał przy właściwej. Policz, ile <strong>kroków</strong> (odczytanych liter albo zadanych pytań) potrzeba przy różnych strategiach, a potem spróbuj samodzielnie.</p>
+  <p class="lead">Jean-Dominique Bauby po udarze mógł poruszać tylko jedną powieką. Pomocnik czytał mu litery, a on mrugał przy właściwej. Policz, ile <strong>kroków</strong> (odczytanych liter albo zadanych pytań) potrzeba przy różnych strategiach, a potem spróbuj samodzielnie.</p>
 
   <div class="card">
     <h3>Twoja wiadomość</h3>
@@ -514,7 +517,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
       <button class="btn" id="bSim">Policz kroki</button>
     </div>
     <p id="bMsgErr" class="err" hidden></p>
-    <p class="small muted">Dozwolone: 32 litery polskiego alfabetu i odstęp (␣). Bez Q, V, X.</p>
+    <p class="small muted">Dozwolone: 32 litery polskiego alfabetu i odstęp (␣). Bez Q, V, X.</p>
   </div>
 
   <div class="card" id="bSimCard" hidden>
@@ -551,12 +554,12 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
       <div class="stat"><div class="k">Pomyłki</div><div class="v" id="bErrs">0</div></div>
       <div class="stat"><div class="k">Czas</div><div class="v" id="bTime">0 s</div></div>
     </div>
-    <p class="small muted">W strategiach z pytaniami pomocnik otacza żółtą ramką grupę liter. Mrugnij, jeśli Twoja litera jest w tej ramce. Brak mrugnięcia oznacza „nie”: wtedy zostają litery z ramki przerywanej. Wykluczone litery bledną.</p>
+    <p class="small muted">W strategiach z pytaniami pomocnik otacza żółtą ramką grupę liter. Mrugnij, jeśli Twoja litera jest w tej ramce. Brak mrugnięcia oznacza „nie”: wtedy zostają litery z ramki przerywanej. Wykluczone litery bledną.</p>
   </div>
 
   <details class="card">
     <summary><strong>Skąd strona zna częstości liter?</strong></summary>
-    <p class="small">Liczy je z poniższego tekstu: domyślnie z początku <em>Pana Tadeusza</em> (A. Mickiewicz, 1834). Możesz wkleić dowolny dłuższy polski tekst; im dłuższy, tym pewniejsze częstości.</p>
+    <p class="small">Liczy je z poniższego tekstu: domyślnie z początku <em>Pana Tadeusza</em> (A. Mickiewicz, 1834). Możesz wkleić dowolny dłuższy polski tekst; im dłuższy, tym pewniejsze częstości.</p>
     <textarea id="bCorpus" aria-label="Tekst do policzenia częstości liter"></textarea>
     <p class="small muted" id="bCorpusInfo"></p>
     <div id="bFreqTop" class="small"></div>
@@ -565,27 +568,27 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
   <div class="think">
     <h3>Do przemyślenia</h3>
     <ol>
-      <li>Która strategia wygrała w symulacji, a która była najwygodniejsza w Twojej grze? Dlaczego to nie musi być to samo?
+      <li>Która strategia wygrała w symulacji, a która była najwygodniejsza w Twojej grze? Dlaczego to nie musi być to samo?
         <details class="odp"><summary>Wskazówka</summary><div>Policz nie tylko kroki, ale też wysiłek mrugającego przy każdym kroku.</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>W symulacji zwykle wygrywa strategia z grupami liter ułożonymi według częstości, bo potrzebuje najmniej kroków. Przy samodzielnej grze często wygodniejsze jest czytanie liter po kolei, bo każdy krok to jedno łatwe porównanie. Liczba kroków to tylko jedna miara kosztu: człowiek płaci też czasem i uwagą przy każdym kroku.</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>W symulacji zwykle wygrywa strategia z grupami liter ułożonymi według częstości, bo potrzebuje najmniej kroków. Przy samodzielnej grze często wygodniejsze jest czytanie liter po kolei, bo każdy krok to jedno łatwe porównanie. Liczba kroków to tylko jedna miara kosztu: człowiek płaci też czasem i uwagą przy każdym kroku.</div></details>
       </li>
-      <li>Pytanie „czy Twoja litera jest w tej grupie?” wymaga od mrugającego przejrzenia wielu liter naraz. Jaki koszt pomija liczenie samych kroków?
+      <li>Pytanie „czy Twoja litera jest w tej grupie?” wymaga od mrugającego przejrzenia wielu liter naraz. Jaki koszt pomija liczenie samych kroków?
         <details class="odp"><summary>Wskazówka</summary><div>Ile liter trzeba obejrzeć przed jednym mrugnięciem?</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Pomija koszt jednego kroku: przejrzenie wzrokiem całej grupy liter wymaga czasu i uwagi, męczy i sprzyja pomyłkom. Krok „czy Twoja litera jest w tej grupie?” jest dłuższy i trudniejszy niż krok „czy to ta litera?”.</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Pomija koszt jednego kroku: przejrzenie wzrokiem całej grupy liter wymaga czasu i uwagi, męczy i sprzyja pomyłkom. Krok „czy Twoja litera jest w tej grupie?” jest dłuższy i trudniejszy niż krok „czy to ta litera?”.</div></details>
       </li>
-      <li>Strategia „grupy według częstości” to zapowiedź wykładu 2. Spróbuj odgadnąć, dlaczego jest najkrótsza.
-        <details class="odp"><summary>Wskazówka</summary><div>Które litery są w polskim tekście najczęstsze i po ilu pytaniach do nich dochodzimy?</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Częste litery (np. A, I, E, O) są rozpoznawane po niewielu pytaniach, a rzadkie po większej liczbie. Częste litery pojawiają się w wiadomości wiele razy, więc średnia liczba pytań na literę spada. To idea kodów o zmiennej długości, takich jak kod Huffmana z wykładu 2.</div></details>
+      <li>Strategia „grupy według częstości” to zapowiedź wykładu 2. Spróbuj odgadnąć, dlaczego jest najkrótsza.
+        <details class="odp"><summary>Wskazówka</summary><div>Które litery są w polskim tekście najczęstsze i po ilu pytaniach do nich dochodzimy?</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Częste litery (np. A, I, E, O) są rozpoznawane po niewielu pytaniach, a rzadkie po większej liczbie. Częste litery pojawiają się w wiadomości wiele razy, więc średnia liczba pytań na literę spada. To idea kodów o zmiennej długości, takich jak kod Huffmana z wykładu 2.</div></details>
       </li>
     </ol>
   </div>
-  <p class="src">Źródło przykładu: P. Curzon, P. W. McOwan, <em>The Power of Computational Thinking</em>, World Scientific 2017, rozdz. 2. Tekst domyślny: A. Mickiewicz, <em>Pan Tadeusz</em>, Księga I (domena publiczna).</p>
+  <p class="src">Źródło przykładu: P. Curzon, P. W. McOwan, <em>The Power of Computational Thinking</em>, World Scientific 2017, rozdz. 2. Tekst domyślny: A. Mickiewicz, <em>Pan Tadeusz</em>, Księga I (domena publiczna).</p>
 </section>
 
 <!-- ═══════════════════ 2. ZGADNIJ ═══════════════════ -->
 <section id="v-zgadnij" hidden>
   <h2>2. Zgadnij liczbę</h2>
-  <p class="lead">Ukryta jest liczba od 1 do N. Pytasz „Czy x ≤ m?” albo „Czy x = m?”, a odpowiedź brzmi tak lub nie. Każde pytanie wyklucza część możliwości. Gra kończy się, gdy zostanie tylko jedna.</p>
+  <p class="lead">Ukryta jest liczba od 1 do N. Pytasz „Czy x ≤ m?” albo „Czy x = m?”, a odpowiedź brzmi tak lub nie. Każde pytanie wyklucza część możliwości. Gra kończy się, gdy zostanie tylko jedna.</p>
 
   <div class="card">
     <div class="row" style="justify-content: space-between">
@@ -644,17 +647,17 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
   <div class="think">
     <h3>Do przemyślenia</h3>
     <ol>
-      <li>Zagraj ze złośliwym przeciwnikiem, pytając po kolei „czy x = 1?”, „czy x = 2?”… Ile pytań musisz zadać? A ile przy dzieleniu na pół?
+      <li>Zagraj ze złośliwym przeciwnikiem, pytając po kolei „czy x = 1?”, „czy x = 2?”… Ile pytań musisz zadać? A ile przy dzieleniu na pół?
         <details class="odp"><summary>Wskazówka</summary><div>Złośliwy przeciwnik zawsze wybiera odpowiedź, która zostawia Ci więcej możliwości.</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Pytając po kolei, w najgorszym razie zadajesz 99 pytań: po 99 odpowiedziach „nie” zostaje tylko liczba 100. Dzieląc na pół, wystarczy 7 pytań, bo 2⁶ = 64 &lt; 100 ≤ 128 = 2⁷.</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Pytając po kolei, w najgorszym razie zadajesz 99 pytań: po 99 odpowiedziach „nie” zostaje tylko liczba 100. Dzieląc na pół, wystarczy 7 pytań, bo 2⁶ = 64 &lt; 100 ≤ 128 = 2⁷.</div></details>
       </li>
-      <li>Przy losowej liczbie zdarza się wygrać w mniej niż 7 pytaniach. Dlaczego nie przeczy to tezie, że 7 jest najlepszą gwarancją dla N = 100?
+      <li>Przy losowej liczbie zdarza się wygrać w mniej niż 7 pytaniach. Dlaczego nie przeczy to tezie, że 7 jest najlepszą gwarancją dla N = 100?
         <details class="odp"><summary>Wskazówka</summary><div>Czym różni się „czasem wystarczy” od „zawsze wystarczy”?</div></details>
         <details class="odp"><summary>Odpowiedź</summary><div>7 to gwarancja na najgorszy przypadek. 6 pytań tak/nie rozróżnia najwyżej 2⁶ = 64 możliwości, więc żadna strategia nie zagwarantuje mniej niż 7 pytań dla 100 liczb. Szczęśliwe trafienie przy jednej liczbie nie zmienia tego, że przy innej ta sama strategia potrzebowałaby więcej.</div></details>
       </li>
-      <li>Porównaj N = 128 i N = 1000 (prawie 8 razy więcej liczb). O ile pytań wzrosła gwarancja? Dlaczego tak mało?
+      <li>Porównaj N = 128 i N = 1000 (prawie 8 razy więcej liczb). O ile pytań wzrosła gwarancja? Dlaczego tak mało?
         <details class="odp"><summary>Wskazówka</summary><div>Każde pytanie podwaja liczbę możliwości, które da się rozróżnić. Ile razy trzeba podwoić 128, żeby przekroczyć 1000?</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Dla N = 128 gwarancja to 7 pytań (2⁷ = 128), a dla N = 1000 to 10 pytań (2⁹ = 512 &lt; 1000 ≤ 1024 = 2¹⁰). Prawie 8 razy więcej liczb to tylko 3 pytania więcej, bo 8 = 2³. Liczba pytań rośnie jak log₂ N, czyli bardzo wolno.</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Dla N = 128 gwarancja to 7 pytań (2⁷ = 128), a dla N = 1000 to 10 pytań (2⁹ = 512 &lt; 1000 ≤ 1024 = 2¹⁰). Prawie 8 razy więcej liczb to tylko 3 pytania więcej, bo 8 = 2³. Liczba pytań rośnie jak log₂ N, czyli bardzo wolno.</div></details>
       </li>
     </ol>
   </div>
@@ -663,8 +666,8 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 <!-- ═══════════════════ 3. KOMPRESJA ═══════════════════ -->
 <section id="v-kompresja" hidden>
   <h2>3. Ile miejsca zajmuje informacja?</h2>
-  <p class="lead">Kompresja zapisuje te same dane krócej, usuwając powtórzenia i przewidywalność. To, ile miejsca zostaje, mówi coś o tym, ile w danych było naprawdę nowego.</p>
-  <aside class="pulapka" aria-label="Pułapka"><div><p class="pul-tyt">Pułapka! <span>informacja = liczba bajtów</span></p><p>Długość zapisu nie jest miarą informacji.</p><p class="pul-zr">Wykład 1, slajd 9</p></div></aside>
+  <p class="lead">Kompresja zapisuje te same dane krócej, usuwając powtórzenia i przewidywalność. To, ile miejsca zostaje, mówi coś o tym, ile w danych było naprawdę nowego.</p>
+  <aside class="pulapka" aria-label="Pułapka"><div><p class="pul-tyt">Pułapka! <span>informacja = liczba bajtów</span></p><p>Długość zapisu nie jest miarą informacji.</p><p class="pul-zr">Wykład 1, slajd 9</p></div></aside>
 
   <div class="card">
     <h3>Przykłady</h3>
@@ -693,27 +696,27 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
   <div class="think">
     <h3>Do przemyślenia</h3>
     <ol>
-      <li>Milion losowych zer i jedynek kompresuje się do ok. 16% oryginału. Teoretyczne minimum to 1/8, czyli 12,5%; żaden kompresor nie zejdzie niżej. Dlaczego akurat 1/8? (Podpowiedź: ile bitów informacji niesie jeden losowy znak 0/1, a ile miejsca zajmuje w pliku?)
-        <details class="odp"><summary>Wskazówka</summary><div>Jeden losowy znak 0/1 to wybór z dwóch równie prawdopodobnych możliwości. Ile to bitów informacji? A ile bitów zajmuje znak w pliku?</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Losowy znak 0/1 niesie 1 bit informacji, a w pliku zajmuje 1 bajt, czyli 8 bitów. Kompresor może najwyżej usunąć 7 zbędnych bitów z każdych 8, więc zostaje co najmniej 1/8 = 12,5%. Deflate dochodzi do ok. 16%, bo nie jest idealny.</div></details>
+      <li>Milion losowych zer i jedynek kompresuje się do ok. 16% oryginału. Teoretyczne minimum to 1/8, czyli 12,5%; żaden kompresor nie zejdzie niżej. Dlaczego akurat 1/8? (Podpowiedź: ile bitów informacji niesie jeden losowy znak 0/1, a ile miejsca zajmuje w pliku?)
+        <details class="odp"><summary>Wskazówka</summary><div>Jeden losowy znak 0/1 to wybór z dwóch równie prawdopodobnych możliwości. Ile to bitów informacji? A ile bitów zajmuje znak w pliku?</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Losowy znak 0/1 niesie 1 bit informacji, a w pliku zajmuje 1 bajt, czyli 8 bitów. Kompresor może najwyżej usunąć 7 zbędnych bitów z każdych 8, więc zostaje co najmniej 1/8 = 12,5%. Deflate dochodzi do ok. 16%, bo nie jest idealny.</div></details>
       </li>
-      <li>Ten sam tekst powtórzony 20 razy zajmuje po kompresji niewiele więcej niż jedna kopia. Co to mówi o informacji w kopii?
+      <li>Ten sam tekst powtórzony 20 razy zajmuje po kompresji niewiele więcej niż jedna kopia. Co to mówi o informacji w kopii?
         <details class="odp"><summary>Wskazówka</summary><div>Jak najkrócej opisać komuś zawartość takiego pliku?</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Kopia nie wnosi prawie nic nowego: wystarczy zapisać „ten sam tekst jeszcze 19 razy”. Kompresor robi właśnie to: zastępuje powtórzenia krótkimi odwołaniami do wcześniejszego fragmentu. Informacji w 20 kopiach jest niewiele więcej niż w jednej.</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Kopia nie wnosi prawie nic nowego: wystarczy zapisać „ten sam tekst jeszcze 19 razy”. Kompresor robi właśnie to: zastępuje powtórzenia krótkimi odwołaniami do wcześniejszego fragmentu. Informacji w 20 kopiach jest niewiele więcej niż w jednej.</div></details>
       </li>
       <li>Dlaczego bardzo krótki tekst może się po kompresji wydłużyć?
         <details class="odp"><summary>Wskazówka</summary><div>Co oprócz samych danych musi zapisać kompresor, żeby dało się je odtworzyć?</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Plik po kompresji zawiera stały narzut: nagłówek i opis sposobu kodowania. Przy kilku znakach ten narzut jest większy niż to, co da się zaoszczędzić, więc wynik bywa dłuższy niż oryginał.</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Plik po kompresji zawiera stały narzut: nagłówek i opis sposobu kodowania. Przy kilku znakach ten narzut jest większy niż to, co da się zaoszczędzić, więc wynik bywa dłuższy niż oryginał.</div></details>
       </li>
     </ol>
   </div>
-  <p class="src">Kompresja: algorytm Deflate (ten sam co w ZIP, gzip i PNG), wbudowany w przeglądarkę. Rozmiar po kompresji to tylko górne oszacowanie informacji: inny algorytm mógłby zapisać dane krócej. Dokładną miarę, entropię, poznamy na wykładzie 2.</p>
+  <p class="src">Kompresja: algorytm Deflate (ten sam co w ZIP, gzip i PNG), wbudowany w przeglądarkę. Rozmiar po kompresji to tylko górne oszacowanie informacji: inny algorytm mógłby zapisać dane krócej. Dokładną miarę, entropię, poznamy na wykładzie 2.</p>
 </section>
 
 <!-- ═══════════════════ 4. KAWAŁKI ═══════════════════ -->
 <section id="v-kawalki" hidden>
-  <h2>4. Bity i kawałki</h2>
-  <p class="lead">Miller (1956): pamięć bezpośrednia mieści ok. 7 <em>kawałków</em>, a nie stałą liczbę bitów. Sprawdź, ile cyfr dwójkowych zapamiętasz, a potem spróbuj zamieniać trójki cyfr na jedną cyfrę ósemkową.</p>
+  <h2>4. Bity i kawałki</h2>
+  <p class="lead">Miller (1956): pamięć bezpośrednia mieści ok. 7 <em>kawałków</em>, a nie stałą liczbę bitów. Sprawdź, ile cyfr dwójkowych zapamiętasz, a potem spróbuj zamieniać trójki cyfr na jedną cyfrę ósemkową.</p>
 
   <div class="card">
     <div id="kwStage" class="stage" aria-live="polite"></div>
@@ -730,66 +733,66 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
   <div class="think">
     <h3>Do przemyślenia</h3>
     <ol>
-      <li>W eksperymencie S. Smitha 20 osób miało zasięg ok. 9 cyfr dwójkowych i ok. 7 ósemkowych. Po 5–10 minutach nauki przekodowania zasięg wzrósł u wszystkich, ale mniej, niż przewidywano. Jak wypadł Twój wynik i dlaczego krótka nauka może nie wystarczyć?
+      <li>W eksperymencie S. Smitha 20 osób miało zasięg ok. 9 cyfr dwójkowych i ok. 7 ósemkowych. Po 5–10 minutach nauki przekodowania zasięg wzrósł u wszystkich, ale mniej, niż przewidywano. Jak wypadł Twój wynik i dlaczego krótka nauka może nie wystarczyć?
         <details class="odp"><summary>Wskazówka</summary><div>Czy zaraz po krótkiej nauce zamieniasz trójki cyfr automatycznie, czy musisz to przeliczać?</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>To zależy od Twojego wyniku. Typowo po krótkiej nauce zamiana trójki cyfr dwójkowych na cyfrę ósemkową wymaga świadomego przeliczania, a ono zajmuje tę samą pamięć, którą chcemy odciążyć. Zysk przychodzi, gdy przekodowanie staje się automatyczne, a to wymaga długiego treningu, jak u Smitha.</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>To zależy od Twojego wyniku. Typowo po krótkiej nauce zamiana trójki cyfr dwójkowych na cyfrę ósemkową wymaga świadomego przeliczania, a ono zajmuje tę samą pamięć, którą chcemy odciążyć. Zysk przychodzi, gdy przekodowanie staje się automatyczne, a to wymaga długiego treningu, jak u Smitha.</div></details>
       </li>
-      <li>Smith po długim treningu zapamiętywał ok. 12 cyfr ósemkowych, czyli 36 dwójkowych. Ile to bitów informacji? Ile kawałków?
+      <li>Smith po długim treningu zapamiętywał ok. 12 cyfr ósemkowych, czyli 36 dwójkowych. Ile to bitów informacji? Ile kawałków?
         <details class="odp"><summary>Wskazówka</summary><div>Jedna cyfra ósemkowa to dokładnie 3 cyfry dwójkowe.</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>36 losowych cyfr dwójkowych to 36 bitów informacji. Kawałków jest ok. 12, bo każda cyfra ósemkowa to jeden kawałek. Liczba kawałków jest podobna jak bez treningu, ale każdy niesie 3 bity zamiast 1.</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>36 losowych cyfr dwójkowych to 36 bitów informacji. Kawałków jest ok. 12, bo każda cyfra ósemkowa to jeden kawałek. Liczba kawałków jest podobna jak bez treningu, ale każdy niesie 3 bity zamiast 1.</div></details>
       </li>
-      <li>Zamiana trójki cyfr dwójkowych na cyfrę ósemkową to system liczbowy z wykładu 3. Gdzie jeszcze w życiu codziennym grupujesz dane, żeby je zapamiętać?
-        <details class="odp"><summary>Wskazówka</summary><div>Pomyśl o numerach telefonów, numerach kont albo skrótach.</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Na przykład numer telefonu czytany jako 3 + 3 + 3 cyfry, numer konta w grupach po 4, skróty (SWPS, PKO) albo rok „1989” zapamiętany jako jedna liczba zamiast czterech cyfr. Za każdym razem kilka elementów łączymy w jeden znany kawałek.</div></details>
+      <li>Zamiana trójki cyfr dwójkowych na cyfrę ósemkową to system liczbowy z wykładu 3. Gdzie jeszcze w życiu codziennym grupujesz dane, żeby je zapamiętać?
+        <details class="odp"><summary>Wskazówka</summary><div>Pomyśl o numerach telefonów, numerach kont albo skrótach.</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Na przykład numer telefonu czytany jako 3 + 3 + 3 cyfry, numer konta w grupach po 4, skróty (SWPS, PKO) albo rok „1989” zapamiętany jako jedna liczba zamiast czterech cyfr. Za każdym razem kilka elementów łączymy w jeden znany kawałek.</div></details>
       </li>
     </ol>
   </div>
-  <p class="src">G. A. Miller, <em>The Magical Number Seven, Plus or Minus Two</em>, Psychological Review 63(2), 1956, s. 81–97; eksperyment S. Smitha: s. 93–95.</p>
+  <p class="src">G. A. Miller, <em>The Magical Number Seven, Plus or Minus Two</em>, Psychological Review 63(2), 1956, s. 81–97; eksperyment S. Smitha: s. 93–95.</p>
 </section>
 
 <!-- ═══════════════════ 5. GAŁĘZIE ═══════════════════ -->
 <section id="v-galezie" hidden>
   <h2>5. Do której gałęzi to należy?</h2>
-  <p class="lead">Dla każdego problemu zaznacz obszar lub obszary informatyki, bez których nie da się go rozwiązać. Używamy podziału ACM z 1989 r. (dziewięć obszarów ze slajdu). Często pasuje więcej niż jeden.</p>
-  <aside class="pulapka" aria-label="Pułapka"><div><p class="pul-tyt">Pułapka! <span>jeden „prawdziwy” podział informatyki</span></p><p>Każdy podział jest konwencją danej organizacji i epoki. Nie istnieje „jedyna” lista gałęzi.</p><p class="pul-zr">Wykład 1, slajd 23</p></div></aside>
+  <p class="lead">Dla każdego problemu zaznacz obszar lub obszary informatyki, bez których nie da się go rozwiązać. Używamy podziału ACM z 1989 r. (dziewięć obszarów ze slajdu). Często pasuje więcej niż jeden.</p>
+  <aside class="pulapka" aria-label="Pułapka"><div><p class="pul-tyt">Pułapka! <span>jeden „prawdziwy” podział informatyki</span></p><p>Każdy podział jest konwencją danej organizacji i epoki. Nie istnieje „jedyna” lista gałęzi.</p><p class="pul-zr">Wykład 1, slajd 23</p></div></aside>
   <div class="card" id="gCard"></div>
   <div id="grupa-galezie"></div>
   <div class="think">
     <h3>Do przemyślenia</h3>
     <ol>
-      <li>Przy których problemach najtrudniej było wybrać jeden obszar? Co to mówi o granicach między gałęziami?
-        <details class="odp"><summary>Wskazówka</summary><div>Czy problemy z życia zwykle mieszczą się w jednym obszarze?</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Najtrudniej jest zwykle przy problemach, które wymagają kilku obszarów naraz, np. przechowywania danych, ich analizy i wygodnego interfejsu. Granice między gałęziami są umowne: podział porządkuje dziedzinę, ale prawdziwe problemy go przekraczają.</div></details>
+      <li>Przy których problemach najtrudniej było wybrać jeden obszar? Co to mówi o granicach między gałęziami?
+        <details class="odp"><summary>Wskazówka</summary><div>Czy problemy z życia zwykle mieszczą się w jednym obszarze?</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Najtrudniej jest zwykle przy problemach, które wymagają kilku obszarów naraz, np. przechowywania danych, ich analizy i wygodnego interfejsu. Granice między gałęziami są umowne: podział porządkuje dziedzinę, ale prawdziwe problemy go przekraczają.</div></details>
       </li>
-      <li>Przy jednym z problemów żaden z dziewięciu obszarów z 1989 r. nie pasował w całości. Dlaczego CC2020 wydziela dziś dyscypliny, których w 1989 r. nie było?
-        <details class="odp"><summary>Wskazówka</summary><div>Którego problemu dotyczył ten przypadek? Jak wyglądały komputery i sieci w 1989 r., a jak wyglądają dziś?</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Chodzi o bezpieczeństwo. W 1989 r. jego elementy były rozproszone po kilku obszarach, np. systemach operacyjnych i sieciach, a masowego internetu jeszcze nie było. Gdy problem urósł, powstała osobna wiedza, zawody i programy studiów. Dlatego CC2020 wydziela cyberbezpieczeństwo (a także naukę o danych) jako osobne dyscypliny. Podział dziedziny zmienia się razem z nią.</div></details>
+      <li>Przy jednym z problemów żaden z dziewięciu obszarów z 1989 r. nie pasował w całości. Dlaczego CC2020 wydziela dziś dyscypliny, których w 1989 r. nie było?
+        <details class="odp"><summary>Wskazówka</summary><div>Którego problemu dotyczył ten przypadek? Jak wyglądały komputery i sieci w 1989 r., a jak wyglądają dziś?</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Chodzi o bezpieczeństwo. W 1989 r. jego elementy były rozproszone po kilku obszarach, np. systemach operacyjnych i sieciach, a masowego internetu jeszcze nie było. Gdy problem urósł, powstała osobna wiedza, zawody i programy studiów. Dlatego CC2020 wydziela cyberbezpieczeństwo (a także naukę o danych) jako osobne dyscypliny. Podział dziedziny zmienia się razem z nią.</div></details>
       </li>
-      <li>Wybierz problem z własnych zainteresowań psychologicznych i opisz go tak, żeby wymagał co najmniej trzech obszarów.
-        <details class="odp"><summary>Wskazówka</summary><div>Weź na przykład aplikację do badania nastroju albo eksperyment psychologiczny w przeglądarce.</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Przykład: aplikacja, która codziennie pyta badanych o nastrój i szuka w odpowiedziach wzorców. Wymaga komunikacji człowiek–komputer (pytania, które łatwo wypełnić na telefonie), baz danych i wyszukiwania informacji (bezpieczne przechowywanie i szybkie odnajdywanie odpowiedzi) oraz sztucznej inteligencji albo obliczeń numerycznych (wykrywanie wzorców). Odpowiedzi mogą być różne: ważne, żeby każdy obszar był naprawdę potrzebny.</div></details>
+      <li>Wybierz problem z własnych zainteresowań psychologicznych i opisz go tak, żeby wymagał co najmniej trzech obszarów.
+        <details class="odp"><summary>Wskazówka</summary><div>Weź na przykład aplikację do badania nastroju albo eksperyment psychologiczny w przeglądarce.</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Przykład: aplikacja, która codziennie pyta badanych o nastrój i szuka w odpowiedziach wzorców. Wymaga komunikacji człowiek–komputer (pytania, które łatwo wypełnić na telefonie), baz danych i wyszukiwania informacji (bezpieczne przechowywanie i szybkie odnajdywanie odpowiedzi) oraz sztucznej inteligencji albo obliczeń numerycznych (wykrywanie wzorców). Odpowiedzi mogą być różne: ważne, żeby każdy obszar był naprawdę potrzebny.</div></details>
       </li>
     </ol>
   </div>
-  <p class="src">Obszary: P. J. Denning i in., <em>Computing as a Discipline</em>, Communications of the ACM 32(1), 1989, s. 12; dyscypliny: ACM, IEEE-CS, <em>Computing Curricula 2020</em>, rozdz. 2. Przypisania „głównych” obszarów to propozycja prowadzącego do dyskusji, a nie jedyna poprawna odpowiedź.</p>
+  <p class="src">Obszary: P. J. Denning i in., <em>Computing as a Discipline</em>, Communications of the ACM 32(1), 1989, s. 12; dyscypliny: ACM, IEEE-CS, <em>Computing Curricula 2020</em>, rozdz. 2. Przypisania „głównych” obszarów to propozycja prowadzącego do dyskusji, a nie jedyna poprawna odpowiedź.</p>
 </section>
 
 <!-- ═══════════════════ USTAWIENIA PROWADZĄCEGO ═══════════════════ -->
 <section id="v-ustawienia" hidden>
   <h2>Dla prowadzącego: wspólne wyniki grupy</h2>
-  <p class="lead">Ćwiczenia 2, 4 i 5 mogą wysyłać anonimowe wyniki do Formularza Google i rysować wykres całej sali. Bez tej konfiguracji strona działa samodzielnie i nic nie wysyła.</p>
+  <p class="lead">Ćwiczenia 2, 4 i 5 mogą wysyłać anonimowe wyniki do Formularza Google i rysować wykres całej sali. Bez tej konfiguracji strona działa samodzielnie i nic nie wysyła.</p>
 
   <div class="card">
-    <h3>Jednorazowe przygotowanie (ok. 10 min)</h3>
+    <h3>Jednorazowe przygotowanie (ok. 10 min)</h3>
     <ol>
-      <li>Utwórz nowy Formularz Google z <strong>czterema pytaniami typu „Krótka odpowiedź”</strong> o nazwach dokładnie: <code>aplikacja</code>, <code>sesja</code>, <code>wariant</code>, <code>wynik</code>. Żadne nie powinno być wymagane.</li>
-      <li>W <strong>Ustawieniach → Odpowiedzi</strong> wyłącz zbieranie adresów e-mail i <strong>ograniczenie do użytkowników SWPS</strong>. Nie włączaj „Ogranicz do 1 odpowiedzi”. Inaczej wysyłka ze strony nie zadziała.</li>
-      <li>W zakładce <strong>Odpowiedzi</strong> kliknij „Połącz z Arkuszami” i utwórz nowy arkusz.</li>
-      <li>W arkuszu: <strong>Plik → Udostępnij → Opublikuj w internecie</strong>. Wybierz arkusz z odpowiedziami i format <strong>CSV</strong>, opublikuj i skopiuj link.</li>
-      <li>W formularzu: <strong>⋮ → Pobierz link wstępnie wypełniony</strong>. Wpisz w pola kolejno <code>APLIKACJA</code>, <code>SESJA</code>, <code>WARIANT</code>, <code>WYNIK</code>, kliknij „Pobierz link” i skopiuj go.</li>
-      <li>Wklej oba linki poniżej, nadaj nazwę sesji i kliknij „Sprawdź”.</li>
+      <li>Utwórz nowy Formularz Google z <strong>czterema pytaniami typu „Krótka odpowiedź”</strong> o nazwach dokładnie: <code>aplikacja</code>, <code>sesja</code>, <code>wariant</code>, <code>wynik</code>. Żadne nie powinno być wymagane.</li>
+      <li>W <strong>Ustawieniach → Odpowiedzi</strong> wyłącz zbieranie adresów e-mail i <strong>ograniczenie do użytkowników SWPS</strong>. Nie włączaj „Ogranicz do 1 odpowiedzi”. Inaczej wysyłka ze strony nie zadziała.</li>
+      <li>W zakładce <strong>Odpowiedzi</strong> kliknij „Połącz z Arkuszami” i utwórz nowy arkusz.</li>
+      <li>W arkuszu: <strong>Plik → Udostępnij → Opublikuj w internecie</strong>. Wybierz arkusz z odpowiedziami i format <strong>CSV</strong>, opublikuj i skopiuj link.</li>
+      <li>W formularzu: <strong>⋮ → Pobierz link wstępnie wypełniony</strong>. Wpisz w pola kolejno <code>APLIKACJA</code>, <code>SESJA</code>, <code>WARIANT</code>, <code>WYNIK</code>, kliknij „Pobierz link” i skopiuj go.</li>
+      <li>Wklej oba linki poniżej, nadaj nazwę sesji i kliknij „Sprawdź”.</li>
     </ol>
-    <p class="small muted">Wysyłane są tylko: nazwa ćwiczenia, nazwa sesji, wariant i liczba. Arkusz dodaje znacznik czasu. Opublikowany CSV jest publiczny, więc nie dodawaj do formularza pytań o dane osobowe.</p>
+    <p class="small muted">Wysyłane są tylko: nazwa ćwiczenia, nazwa sesji, wariant i liczba. Arkusz dodaje znacznik czasu. Opublikowany CSV jest publiczny, więc nie dodawaj do formularza pytań o dane osobowe.</p>
   </div>
 
   <div class="card">
@@ -823,7 +826,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 
   <div class="card" id="sLinksCard" hidden>
     <h3>Linki dla studentów (tryb grupowy)</h3>
-    <p class="small muted">Te linki włączają wysyłanie wyników i histogram. Pokaż je na slajdzie (najlepiej jako kod QR). Zwykły adres strony, bez parametru <code>cfg</code>, działa bez wysyłania.</p>
+    <p class="small muted">Te linki włączają wysyłanie wyników i histogram. Pokaż je na slajdzie (najlepiej jako kod QR). Zwykły adres strony, bez parametru <code>cfg</code>, działa bez wysyłania.</p>
     <div class="field"><label for="sLinkZ">Zgadnij liczbę</label><div class="row"><input id="sLinkZ" type="text" readonly style="flex:1"><button class="btn small" data-copy="sLinkZ">Kopiuj</button></div></div>
     <div class="field"><label for="sLinkK">Bity i kawałki</label><div class="row"><input id="sLinkK" type="text" readonly style="flex:1"><button class="btn small" data-copy="sLinkK">Kopiuj</button></div></div>
     <div class="field"><label for="sLinkG">Do której gałęzi to należy?</label><div class="row"><input id="sLinkG" type="text" readonly style="flex:1"><button class="btn small" data-copy="sLinkG">Kopiuj</button></div></div>
@@ -834,7 +837,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 
 <footer>
   <div class="wrap">
-    <p>Wprowadzenie do informatyki · dr Paweł Róg · Uniwersytet SWPS. Strona działa offline. Wysyła dane wyłącznie w trybie grupowym, i to tylko anonimowe wyniki liczbowe.</p>
+    <p>Wprowadzenie do informatyki · dr Paweł Róg · Uniwersytet SWPS. Strona działa offline. Wysyła dane wyłącznie w trybie grupowym, i to tylko anonimowe wyniki liczbowe.</p>
     <p><a href="#ustawienia">Dla prowadzącego: wspólne wyniki grupy</a></p>
   </div>
 </footer>

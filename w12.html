@@ -58,7 +58,7 @@ h1 { font-size: 1.7rem; }
 h2 { font-size: 1.45rem; }
 h3 { font-size: 1.08rem; }
 p { margin: 0 0 .8em; }
-code, .mono { font-family: var(--mono); }
+code, .mono { font-family: var(--mono); font-variant-ligatures: none; }
 .wrap { max-width: 980px; margin: 0 auto; padding: 0 16px; }
 .muted { color: var(--muted); }
 .small { font-size: .88rem; }
@@ -71,16 +71,18 @@ code, .mono { font-family: var(--mono); }
 .top .lft { display: flex; align-items: baseline; gap: 6px 14px; flex-wrap: wrap; min-width: 0; }
 html { scroll-padding-top: 96px; }
 @media (max-width: 560px) { html { scroll-padding-top: 124px; } }
-.home { color: inherit; opacity: .85; text-decoration: none; font-size: .85rem; white-space: nowrap; }
+.home { color: inherit; opacity: .85; text-decoration: none; font-size: .86rem; white-space: nowrap; }
 .home:hover, .home:focus-visible { opacity: 1; text-decoration: underline; }
-.badge { font-size: .78rem; padding: 3px 9px; border-radius: 99px; background: rgba(255,255,255,.18); color: inherit; text-decoration: none; white-space: nowrap; }
+.badge { font-size: .86rem; padding: 3px 9px; border-radius: 99px; background: rgba(255,255,255,.18); color: inherit; text-decoration: none; white-space: nowrap; }
 .tabs { display: flex; gap: 4px; overflow-x: auto; padding-bottom: 8px; scrollbar-width: none; }
 .tabs::-webkit-scrollbar { display: none; }
 .tabs a { color: inherit; text-decoration: none; padding: 6px 12px; border-radius: 99px; white-space: nowrap; font-size: .92rem; opacity: .85; }
 .tabs a[aria-current="page"] { background: var(--head-ink); color: var(--head-bg); opacity: 1; font-weight: 600; }
 .tabs a:focus-visible { outline: 2px solid var(--head-ink); outline-offset: 2px; }
 
-main { padding-top: 22px; padding-bottom: 40px; }
+main.wrap { padding-top: 28px; padding-bottom: 40px; }
+body > footer { border-top: 1px solid var(--border); color: var(--muted); font-size: .9rem; padding: 18px 0 28px; }
+body > footer p { margin: 0 0 .4em; }
 .lead { font-size: 1.05rem; color: var(--text-2); text-wrap: pretty; }
 
 /* ───────── Karty ───────── */
@@ -92,25 +94,26 @@ main { padding-top: 22px; padding-bottom: 40px; }
 .tile .num { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-weight: 700; margin-bottom: 8px; }
 .tile h3 { margin-bottom: .3em; }
 .tile p { color: var(--text-2); margin: 0; font-size: .94rem; }
-.tile .meta { margin-top: 8px; font-size: .82rem; color: var(--muted); }
+.tile .meta { margin-top: 8px; font-size: .86rem; color: var(--muted); }
 
 .think { background: var(--amber-soft); border-left: 4px solid var(--amber); border-radius: 0 var(--radius) var(--radius) 0; padding: 12px 16px; margin: 14px 0; }
-.think h3 { color: var(--amber); font-size: .82rem; letter-spacing: .04em; text-transform: uppercase; margin-bottom: .4em; }
+.think h3 { color: var(--amber); font-size: .86rem; letter-spacing: .04em; text-transform: uppercase; margin-bottom: .4em; }
 .think ol, .think ul { margin: 0; padding-left: 1.2em; }
+.think li + li { margin-top: .7em; }
 .think details.odp { margin: 4px 0 2px; }
-.think details.odp summary { cursor: pointer; color: var(--amber); font-weight: 600; font-size: .85rem; }
+.think details.odp summary { cursor: pointer; color: var(--amber); font-weight: 600; font-size: .86rem; }
 .think details.odp > div { color: var(--text-2); font-size: .93rem; margin: .3em 0 .5em; }
 .przyp { background: var(--surface); border: 1px dashed var(--border); border-radius: var(--radius); padding: 8px 14px; margin: 10px 0; }
 .przyp summary { cursor: pointer; color: var(--accent); font-weight: 600; font-size: .92rem; }
 .przyp ul { margin: .5em 0 0; padding-left: 1.2em; color: var(--text-2); font-size: .95rem; }
 .przyp li { margin: 3px 0; }
 .todo { background: var(--accent-soft); border-left: 4px solid var(--accent); border-radius: 0 var(--radius) var(--radius) 0; padding: 12px 16px; margin: 14px 0; }
-.todo h3 { color: var(--accent); font-size: .82rem; letter-spacing: .04em; text-transform: uppercase; margin: 0 0 .4em; }
+.todo h3 { color: var(--accent); font-size: .86rem; letter-spacing: .04em; text-transform: uppercase; margin: 0 0 .4em; }
 .todo ol { margin: 0; padding-left: 1.2em; }
-.todo li { margin: 3px 0; }
+.todo li { margin: 5px 0; }
 .todo p { margin: .6em 0 0; color: var(--text-2); }
 .note { background: var(--accent-soft); border-radius: var(--radius); padding: 10px 14px; font-size: .92rem; color: var(--text-2); margin: 10px 0; }
-.src { font-size: .8rem; color: var(--muted); margin-top: 18px; }
+.src { font-size: .86rem; color: var(--muted); margin-top: 18px; }
 
 /* ───────── Formularze i przyciski ───────── */
 label { font-weight: 500; }
@@ -129,33 +132,33 @@ input:focus-visible, textarea:focus-visible, select:focus-visible, button:focus-
 .seg { display: inline-flex; border: 1px solid var(--border); border-radius: 99px; padding: 3px; background: var(--surface-2); flex-wrap: wrap; }
 .seg button { font: inherit; border: 0; background: transparent; color: var(--text-2); padding: 6px 14px; border-radius: 99px; cursor: pointer; min-height: 36px; }
 .seg button[aria-pressed="true"] { background: var(--surface); color: var(--accent); font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,.12); }
-.err { color: var(--bad); font-size: .9rem; }
+.err { color: var(--bad); font-size: .90rem; }
 .ok { color: var(--good); }
 
 .stats { display: flex; flex-wrap: wrap; gap: 10px 24px; margin: 6px 0 10px; }
-.stat .k { font-size: .78rem; color: var(--muted); }
+.stat .k { font-size: .86rem; color: var(--muted); }
 .stat .v { font-size: 1.35rem; font-weight: 600; font-variant-numeric: tabular-nums; }
 
 /* Słupki poziome (HTML) */
 .hbars { display: grid; gap: 8px; }
 .hbar { display: grid; grid-template-columns: minmax(150px, 34%) 1fr; gap: 10px; align-items: center; }
-.hbar .lab { font-size: .9rem; color: var(--text-2); }
+.hbar .lab { font-size: .90rem; color: var(--text-2); }
 .hbar .track { position: relative; height: 22px; }
 .hbar .fill { position: absolute; left: 0; top: 3px; height: 16px; background: var(--s1); border-radius: 0 4px 4px 0; min-width: 2px; }
-.hbar .val { position: absolute; top: 0; font-size: .85rem; font-variant-numeric: tabular-nums; color: var(--text); white-space: nowrap; line-height: 22px; }
+.hbar .val { position: absolute; top: 0; font-size: .86rem; font-variant-numeric: tabular-nums; color: var(--text); white-space: nowrap; line-height: 22px; }
 @media (max-width: 560px) { .hbar { grid-template-columns: 1fr; gap: 2px; } }
 
 /* Tabela */
-table.t { border-collapse: collapse; width: 100%; font-size: .9rem; }
+table.t { border-collapse: collapse; width: 100%; font-size: .90rem; }
 table.t th, table.t td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--border); vertical-align: middle; }
-table.t th { color: var(--muted); font-weight: 600; font-size: .8rem; }
+table.t th { color: var(--muted); font-weight: 600; font-size: .86rem; }
 table.t td.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .scroll-x { overflow-x: auto; }
 @media (max-width: 640px) {
   table.stack thead { display: none; }
   table.stack tr { display: block; border-bottom: 1px solid var(--border); padding: 8px 0; }
   table.stack td { display: grid; grid-template-columns: 9.5em 1fr; gap: 8px; border: 0; padding: 2px 0; text-align: left !important; }
-  table.stack td::before { content: attr(data-l); color: var(--muted); font-size: .8rem; }
+  table.stack td::before { content: attr(data-l); color: var(--muted); font-size: .86rem; }
   table.stack td:first-child { font-weight: 600; grid-template-columns: 1fr; }
   table.stack td:first-child::before { content: none; }
   table.stack td:empty { display: none; }
@@ -164,7 +167,7 @@ table.t td.n { text-align: right; font-variant-numeric: tabular-nums; white-spac
 
 /* ───────── Wspólne elementy (jak w W05) ───────── */
 .dirty { color: var(--amber); font-size: .88rem; }
-.errlist { margin: 6px 0 0; padding-left: 1.2em; color: var(--bad); font-size: .9rem; }
+.errlist { margin: 6px 0 0; padding-left: 1.2em; color: var(--bad); font-size: .90rem; }
 .alert { border-radius: 8px; padding: 8px 12px; font-size: .92rem; margin: 6px 0; }
 .alert.bad { background: var(--bad-soft); color: var(--bad); }
 .alert.warn { background: var(--amber-soft); color: var(--amber); }
@@ -182,7 +185,7 @@ table.t td.n { text-align: right; font-variant-numeric: tabular-nums; white-spac
 .res td.okc { color: var(--good); font-weight: 700; }
 .res td.badc { color: var(--bad); font-weight: 700; }
 .res td.mono { font-family: var(--mono); }
-.pill { display: inline-block; font-size: .78rem; padding: 2px 9px; border-radius: 99px; background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.pill { display: inline-block; font-size: .86rem; padding: 2px 9px; border-radius: 99px; background: var(--accent-soft); color: var(--accent); font-weight: 600; }
 .pill.ok { background: var(--good-soft); color: var(--good); }
 details.ref { margin-top: 10px; }
 details.ref summary { cursor: pointer; font-weight: 600; color: var(--accent); }
@@ -229,7 +232,7 @@ input.liczba { width: 9em; font-family: var(--mono); }
 .el { font-family: var(--mono); font-weight: 700; padding: 6px 12px; border-radius: 8px; background: var(--accent-soft); color: var(--accent); text-align: center; border: 1.5px solid transparent; }
 .el.wierzch { border-color: var(--accent); }
 .el.nowy { background: var(--hl); color: var(--hl-ink); }
-.pusty { color: var(--muted); font-size: .85rem; font-style: italic; padding: 4px; }
+.pusty { color: var(--muted); font-size: .86rem; font-style: italic; padding: 4px; }
 .ops { font-size: 1rem; line-height: 1.7; background: var(--surface-2); padding: 8px 12px; border-radius: 8px; }
 
 
@@ -239,7 +242,7 @@ input.liczba { width: 9em; font-family: var(--mono); }
 .btn.dobra { background: var(--good); border-color: var(--good); color: #fff; opacity: 1; }
 .btn.zla { background: var(--bad); border-color: var(--bad); color: #fff; opacity: 1; }
 .btn.duzy { min-width: 12em; padding: 14px 16px; font-size: 1rem; }
-.legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: .85rem; color: var(--text-2); margin-top: 8px; }
+.legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: .86rem; color: var(--text-2); margin-top: 8px; }
 .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
 .dwie { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 16px; align-items: start; }
 @media (max-width: 760px) { .dwie { grid-template-columns: minmax(0, 1fr); } }
@@ -263,7 +266,7 @@ svg.graf .w.cel circle { fill: var(--good-soft); stroke: var(--good); stroke-wid
 svg.graf .w.nieos circle { stroke-dasharray: 4 3; stroke: var(--bad); }
 
 /* ───────── W12: pakiety ───────── */
-svg.rozklad { width: 100%; min-width: 480px; height: auto; display: block; margin: 8px 0 0; }
+svg.rozklad { width: 100%; min-width: 600px; height: auto; display: block; margin: 8px 0 0; }
 svg.rozklad .sl { fill: var(--s1); }
 svg.rozklad .sl.zle { fill: var(--bad); }
 svg.rozklad .os { stroke: var(--border); }
@@ -283,21 +286,21 @@ svg.rozklad text.l { text-anchor: start; }
 .trasa .lacze { align-self: center; flex: 0 0 34px; height: 3px; background: var(--border); }
 .urz { flex: 1; border: 1px solid var(--border); border-radius: 10px; padding: 6px; background: var(--surface-2); min-width: 0; }
 .urz.akt { border-color: var(--amber); box-shadow: 0 0 0 2px var(--amber-soft); }
-.urz .nz { font-weight: 700; font-size: .9rem; text-align: center; margin-bottom: 4px; }
-.urz .wr { font-size: .74rem; padding: 3px 6px; border-radius: 5px; margin: 2px 0; color: var(--text-2); background: var(--surface); border: 1px solid var(--border); }
+.urz .nz { font-weight: 700; font-size: .90rem; text-align: center; margin-bottom: 4px; }
+.urz .wr { font-size: .82rem; padding: 3px 6px; border-radius: 5px; margin: 2px 0; color: var(--text-2); background: var(--surface); border: 1px solid var(--border); }
 .urz .wr.brak { visibility: hidden; }
-@media (max-width: 520px) { .trasa { gap: 4px; } .trasa .lacze { flex-basis: 8px; } .urz { padding: 4px; } .urz .wr { font-size: .64rem; padding: 3px 3px; overflow-wrap: anywhere; } }
+@media (max-width: 520px) { .trasa { gap: 4px; } .trasa .lacze { flex-basis: 8px; } .urz { padding: 4px; } .urz .wr { font-size: .76rem; padding: 3px 3px; overflow-wrap: anywhere; } }
 .urz .wr.tu { background: var(--hl); color: var(--hl-ink); border-color: var(--amber); font-weight: 700; }
 .pakiet { display: flex; flex-wrap: wrap; gap: 3px; align-items: stretch; margin: 6px 0; min-height: 58px; }
-.pakiet .cz { border-radius: 6px; padding: 5px 8px; font-size: .78rem; line-height: 1.3; border: 1px solid transparent; }
-.pakiet .cz b { display: block; font-size: .82rem; }
+.pakiet .cz { border-radius: 6px; padding: 5px 8px; font-size: .86rem; line-height: 1.3; border: 1px solid transparent; }
+.pakiet .cz b { display: block; font-size: .86rem; }
 .pakiet .cz.hl { background: #f5d48f; color: #1a1a1a; }
 .pakiet .cz.hn { background: #9cc3f0; color: #1a1a1a; }
 .pakiet .cz.ht { background: #f5b48f; color: #1a1a1a; }
 .pakiet .cz.m { background: #a9dcbf; color: #1a1a1a; flex: 1; min-width: 120px; font-family: var(--mono); }
 .pakiet .cz.fcs { background: #f5d48f; color: #1a1a1a; }
 .pakiet .cz.nowy { outline: 3px solid var(--amber); }
-.pakiet .bity { font-family: var(--mono); font-size: .8rem; color: var(--text-2); overflow-wrap: anywhere; padding: 6px; border: 1px dashed var(--border); border-radius: 6px; flex: 1; }
+.pakiet .bity { font-family: var(--mono); font-size: .86rem; color: var(--text-2); overflow-wrap: anywhere; padding: 6px; border: 1px dashed var(--border); border-radius: 6px; flex: 1; }
 
 /* ───────── W12: DNS ───────── */
 ol.kroki-dns { padding-left: 1.5em; margin: 6px 0; font-size: .92rem; line-height: 1.55; }
@@ -316,10 +319,10 @@ table.t tr.naj td { font-weight: 700; }
 .ipbajty { display: flex; flex-wrap: wrap; gap: 10px 14px; margin: 10px 0 4px; }
 .ipbajt { border: 1px solid var(--border); border-radius: 8px; padding: 6px 8px 8px; background: var(--surface-2); }
 .ipbajt .dz { font-family: var(--mono); font-weight: 700; font-size: 1.15rem; text-align: center; margin-bottom: 4px; }
-.ipbajt .dz small { font-weight: 400; color: var(--muted); font-size: .78rem; }
+.ipbajt .dz small { font-weight: 400; color: var(--muted); font-size: .86rem; }
 .ipbity { display: flex; gap: 3px; }
 .ipbit { font: 700 1rem var(--mono); width: 30px; height: 40px; border: 1.5px solid var(--border); border-radius: 6px; background: var(--surface); color: var(--muted); cursor: pointer; padding: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.1; }
-.ipbit small { font: 400 .75rem var(--font); color: var(--muted); }
+.ipbit small { font: 400 .82rem var(--font); color: var(--muted); }
 .ipbit[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
 .ipbit:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .duza { font-family: var(--mono); font-size: 1.05rem; overflow-wrap: anywhere; word-break: break-all; }
@@ -337,8 +340,8 @@ ol.otkol li.zly { border-color: var(--bad); background: var(--bad-soft); }
 .otos .sg { height: 100%; min-width: 0; border-right: 2px solid var(--surface); }
 .otos .sg:last-child { border-right: 0; }
 .otos .prog { position: absolute; top: -6px; bottom: -6px; width: 0; border-left: 2px dashed var(--bad); }
-.otos .prog span { position: absolute; top: 100%; left: 0; transform: translateX(-50%); font-size: .8rem; color: var(--bad); white-space: nowrap; margin-top: 4px; font-weight: 600; }
-.otos .zero { position: absolute; top: 100%; left: 0; font-size: .8rem; color: var(--muted); margin-top: 10px; }
+.otos .prog span { position: absolute; top: 100%; left: 0; transform: translateX(-50%); font-size: .86rem; color: var(--bad); white-space: nowrap; margin-top: 4px; font-weight: 600; }
+.otos .zero { position: absolute; top: 100%; left: 0; font-size: .86rem; color: var(--muted); margin-top: 10px; }
 ol.otleg { list-style: none; padding: 0; margin: 4px 0 8px; display: grid; gap: 4px; font-size: .95rem; }
 ol.otleg li { display: flex; gap: 8px; align-items: baseline; }
 ol.otleg i { flex: none; width: 14px; height: 14px; border-radius: 3px; display: inline-block; transform: translateY(2px); }
@@ -364,11 +367,11 @@ ol.otleg .t { white-space: nowrap; margin-left: auto; font-family: var(--mono); 
 .material a { display: grid; grid-template-columns: 34px 1fr; column-gap: 12px; align-items: center; padding: 12px 14px; border: 1px solid transparent; border-radius: 12px; background: var(--accent-soft); color: var(--text); text-decoration: none; }
 .material svg { width: 34px; height: 34px; color: var(--accent); }
 .material b { display: block; color: var(--accent); }
-.material small { display: block; font-size: .875rem; line-height: 1.4; color: var(--text-2); }
+.material small { display: block; font-size: .88rem; line-height: 1.4; color: var(--text-2); }
 .material a:hover { border-color: var(--accent); }
 .material a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 @media (max-width: 600px) { .material { grid-template-columns: 1fr; gap: 10px; } }
-svg.mp { display: block; width: 100%; min-width: 760px; height: auto; margin: 4px 0; touch-action: manipulation; }
+svg.mp { display: block; width: 100%; min-width: 900px; height: auto; margin: 4px 0; touch-action: manipulation; }
 svg.mp .kr { stroke: var(--muted); stroke-width: 1.6; fill: none; transition: opacity .15s; }
 svg.mp .kr.petla { stroke-dasharray: 6 4; }
 svg.mp .et { fill: var(--text-2); font: italic 12.5px var(--font); text-anchor: middle; dominant-baseline: central; paint-order: stroke; stroke: var(--surface); stroke-width: 5px; stroke-linejoin: round; pointer-events: none; transition: opacity .15s; }
@@ -396,13 +399,13 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 .mpleg > span:not([hidden]) { display: inline-flex; align-items: center; gap: 7px; }
 .mpleg i { width: 28px; height: 15px; border: 1.6px solid var(--accent); border-radius: 4px; background: var(--surface); }
 .mpleg i.poza { border-color: var(--muted); border-radius: 99px; background: var(--surface-2); }
-.mppoza { margin-left: 8px; font-size: .72rem; padding: 2px 9px; border-radius: 99px; background: var(--surface-2); color: var(--muted); font-weight: 600; white-space: nowrap; vertical-align: middle; }
+.mppoza { margin-left: 8px; font-size: .82rem; padding: 2px 9px; border-radius: 99px; background: var(--surface-2); color: var(--muted); font-weight: 600; white-space: nowrap; vertical-align: middle; }
 .mpinfo { min-height: 120px; }
 .mpinfo h3 { margin-bottom: .35em; }
 .mpinfo ul { margin: .3em 0 .6em; padding-left: 1.2em; }
 .mpinfo li { margin: .15em 0; }
 .mplinki { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
-.mplinki a, .mplinki span { display: inline-block; font-size: .9rem; padding: 4px 10px; border-radius: 99px; border: 1px solid var(--border); text-decoration: none; }
+.mplinki a, .mplinki span { display: inline-block; font-size: .90rem; padding: 4px 10px; border-radius: 99px; border: 1px solid var(--border); text-decoration: none; }
 .mplinki a.mod { background: var(--accent-soft); border-color: var(--accent); font-weight: 600; }
 .mplinki span { color: var(--muted); }
 .mppola { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px 14px; margin: 8px 0; }
@@ -411,7 +414,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 .mppola input { width: 100%; }
 .mppola input.dobrze { border-color: var(--good); background: var(--good-soft); }
 .mppola input.zle { border-color: var(--bad); background: var(--bad-soft); }
-.mppola .pod { font-size: .82rem; color: var(--muted); min-height: 1.2em; }
+.mppola .pod { font-size: .86rem; color: var(--muted); min-height: 1.2em; }
 .mpzdania { columns: 2 320px; column-gap: 28px; padding-left: 1.2em; margin: 6px 0 0; }
 .mpzdania li { break-inside: avoid; margin: .15em 0; }
 
@@ -523,9 +526,9 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 .pulapka .ax-postac { width: 54px; flex: none; margin-top: -2px; }
 .pulapka > div:last-child { min-width: 0; }
 .pulapka p { margin: 0; font-size: .95rem; }
-.pulapka .pul-tyt { color: var(--bad); font-weight: 700; font-size: .82rem; letter-spacing: .04em; text-transform: uppercase; margin-bottom: 2px; }
+.pulapka .pul-tyt { color: var(--bad); font-weight: 700; font-size: .86rem; letter-spacing: .04em; text-transform: uppercase; margin-bottom: 2px; }
 .pulapka .pul-tyt span { text-transform: none; letter-spacing: 0; font-weight: 600; }
-.pulapka .pul-zr { color: var(--muted); font-size: .8rem; margin-top: 4px; }
+.pulapka .pul-zr { color: var(--muted); font-size: .86rem; margin-top: 4px; }
 .pulapka code { font-family: var(--mono); font-size: .88em; background: var(--surface); border-radius: 4px; padding: 0 4px; white-space: nowrap; }
 @media (max-width: 480px) { .pulapka .ax-postac { width: 42px; } }
 </style>
@@ -562,29 +565,29 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 <!-- ═══════════════════ START ═══════════════════ -->
 <section id="v-start">
   <h1>Sieci komputerowe: ćwiczenia</h1>
-  <div class="ax-powitanie"><div class="ax-postac"><svg class="akson" viewBox="-150 -185 300 340" data-stan="spoczynek" aria-hidden="true" focusable="false"><ellipse class="cien" cx="20" cy="140" rx="70" ry="7"/><g class="cialo"><g class="ogon"><path class="g" d="M50.0 60.0 C95.0 70.0 75.0 115.0 105.0 120.0" stroke-width="9.38"/><path class="impuls" pathLength="1" d="M50.0 60.0 C95.0 70.0 75.0 115.0 105.0 120.0" stroke-width="13.64"/><rect class="mielina" x="70.0" y="72.0" width="26" height="12" rx="5" transform="rotate(60 83.0 78.0)" stroke-width="4.26"/><rect class="mielina" x="79.0" y="100.0" width="26" height="12" rx="5" transform="rotate(85 92.0 106.0)" stroke-width="4.26"/><path class="g" d="M105.0 120.0 L93.0 132.0" stroke-width="6.82"/><circle class="gf" cx="93.0" cy="132.0" r="4.5"/><path class="g" d="M105.0 120.0 L110.0 132.0" stroke-width="6.82"/><circle class="gf" cx="110.0" cy="132.0" r="4.5"/><path class="g" d="M105.0 120.0 L125.0 132.0" stroke-width="6.82"/><circle class="gf" cx="125.0" cy="132.0" r="4.5"/></g><g class="m m-neutralna"><path class="g" d="M-52.0 -60.0 Q-74.0 -80.0 -62.0 -102.0" stroke-width="6.82"/><path class="g" d="M-62.0 -102.0 L-48.6 -108.7" stroke-width="5.12"/><path class="g" d="M-62.0 -102.0 L-63.7 -116.9" stroke-width="5.12"/><path class="g" d="M50.0 -62.0 Q66.0 -78.0 50.0 -94.0" stroke-width="6.82"/><path class="g" d="M50.0 -94.0 L47.4 -108.8" stroke-width="5.12"/><path class="g" d="M50.0 -94.0 L35.2 -96.6" stroke-width="5.12"/><path class="g" d="M-62.0 50.0 Q-76.0 66.0 -90.0 82.0" stroke-width="6.82"/><path class="g" d="M-90.0 82.0 L-104.6 85.6" stroke-width="5.12"/><path class="g" d="M-90.0 82.0 L-91.6 96.9" stroke-width="5.12"/></g><g class="m m-zadowolona"><path class="g" d="M-50.0 -62.0 Q-62.0 -86.0 -44.0 -106.0" stroke-width="6.82"/><path class="g" d="M-44.0 -106.0 L-29.4 -109.4" stroke-width="5.12"/><path class="g" d="M-44.0 -106.0 L-42.2 -120.9" stroke-width="5.12"/><path class="g" d="M48.0 -64.0 Q60.0 -90.0 52.0 -112.0" stroke-width="6.82"/><path class="g" d="M52.0 -112.0 L55.9 -126.5" stroke-width="5.12"/><path class="g" d="M52.0 -112.0 L39.7 -120.6" stroke-width="5.12"/><path class="g" d="M-66.0 45.0 Q-86.0 50.0 -98.0 66.0" stroke-width="6.82"/><path class="g" d="M-98.0 66.0 L-112.3 70.7" stroke-width="5.12"/><path class="g" d="M-98.0 66.0 L-98.5 81.0" stroke-width="5.12"/></g><g class="m m-zdziwiona"><path class="g" d="M-42.0 -68.0 Q-46.0 -92.0 -40.0 -116.0" stroke-width="6.82"/><path class="g" d="M-40.0 -116.0 L-28.7 -125.8" stroke-width="5.12"/><path class="g" d="M-40.0 -116.0 L-45.4 -130.0" stroke-width="5.12"/><path class="g" d="M44.0 -66.0 Q50.0 -88.0 48.0 -112.0" stroke-width="6.82"/><path class="g" d="M48.0 -112.0 L55.6 -125.0" stroke-width="5.12"/><path class="g" d="M48.0 -112.0 L38.4 -123.5" stroke-width="5.12"/><path class="g" d="M-68.0 42.0 Q-90.0 44.0 -102.0 50.0" stroke-width="6.82"/><path class="g" d="M-102.0 50.0 L-116.8 47.8" stroke-width="5.12"/><path class="g" d="M-102.0 50.0 L-109.1 63.2" stroke-width="5.12"/></g><g class="m m-ostrzegajaca"><path class="g" d="M-54.0 -58.0 Q-78.0 -70.0 -86.0 -90.0" stroke-width="6.82"/><path class="g" d="M-86.0 -90.0 L-82.6 -104.6" stroke-width="5.12"/><path class="g" d="M-86.0 -90.0 L-98.6 -98.2" stroke-width="5.12"/><path class="g" d="M46.0 -64.0 Q56.0 -80.0 42.0 -92.0" stroke-width="6.82"/><path class="g" d="M42.0 -92.0 L38.3 -106.5" stroke-width="5.12"/><path class="g" d="M42.0 -92.0 L27.1 -93.5" stroke-width="5.12"/><path class="g" d="M-60.0 52.0 Q-70.0 72.0 -76.0 92.0" stroke-width="6.82"/><path class="g" d="M-76.0 92.0 L-87.8 101.3" stroke-width="5.12"/><path class="g" d="M-76.0 92.0 L-71.3 106.2" stroke-width="5.12"/></g><g class="antena"><path class="g" d="M0.0 -76.0 C-8.0 -105.0 25.0 -112.0 18.0 -132.0" stroke-width="8.53"/><path class="g" d="M5.0 -100.0 L-16.0 -118.0" stroke-width="6.39"/><circle class="kolbka" cx="18.0" cy="-136.0" r="12.0" stroke-width="4.26"/><g class="promienie"><path class="c" d="M34.5 -145.5 L43.1 -150.5" stroke-width="5.12"/><path class="c" d="M18.0 -155.0 L18.0 -165.0" stroke-width="5.12"/><path class="c" d="M1.5 -145.5 L-7.1 -150.5" stroke-width="5.12"/></g></g><g class="m m-neutralna"><g class="ra-l"><path class="g" d="M-72.0 10.0 C-100.0 25.0 -100.0 25.0 -110.0 50.0" stroke-width="8.53"/><path class="g" d="M-110.0 50.0 L-122.6 58.2" stroke-width="5.97"/><path class="g" d="M-110.0 50.0 L-106.6 64.6" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 10.0 C100.0 20.0 100.0 20.0 112.0 45.0" stroke-width="8.53"/><path class="g" d="M112.0 45.0 L109.6 59.8" stroke-width="5.97"/><path class="g" d="M112.0 45.0 L125.1 52.4" stroke-width="5.97"/></g></g><g class="m m-zadowolona"><g class="ra-l"><path class="g" d="M-72.0 5.0 C-100.0 -10.0 -100.0 -10.0 -105.0 -45.0" stroke-width="8.53"/><path class="g" d="M-105.0 -45.0 L-98.2 -58.4" stroke-width="5.97"/><path class="g" d="M-105.0 -45.0 L-115.3 -55.9" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 5.0 C100.0 -5.0 100.0 -5.0 110.0 -35.0" stroke-width="8.53"/><path class="g" d="M110.0 -35.0 L122.0 -43.9" stroke-width="5.97"/><path class="g" d="M110.0 -35.0 L105.7 -49.4" stroke-width="5.97"/></g></g><g class="m m-zdziwiona"><g class="ra-l"><path class="g" d="M-72.0 -5.0 C-100.0 -50.0 -100.0 -50.0 -95.0 -85.0" stroke-width="8.53"/><path class="g" d="M-95.0 -85.0 L-84.7 -95.9" stroke-width="5.97"/><path class="g" d="M-95.0 -85.0 L-101.8 -98.4" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 -5.0 C100.0 -50.0 100.0 -50.0 95.0 -85.0" stroke-width="8.53"/><path class="g" d="M95.0 -85.0 L101.8 -98.4" stroke-width="5.97"/><path class="g" d="M95.0 -85.0 L84.7 -95.9" stroke-width="5.97"/></g></g><g class="m m-ostrzegajaca"><g class="ra-l"><path class="g" d="M-72.0 10.0 C-100.0 30.0 -100.0 30.0 -110.0 55.0" stroke-width="8.53"/><path class="g" d="M-110.0 55.0 L-122.6 63.2" stroke-width="5.97"/><path class="g" d="M-110.0 55.0 L-106.6 69.6" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 -5.0 C105.0 -20.0 100.0 -60.0 100.0 -95.0" stroke-width="8.53"/><g class="palec"><path class="g" d="M100.0 -95.0 L100.0 -122.0" stroke-width="7.67"/><path class="g" d="M100.0 -95.0 L114.0 -107.0" stroke-width="6.39"/></g></g></g><ellipse class="soma" cx="0" cy="0" rx="80" ry="78" stroke-width="6.39"/><g class="m m-neutralna twarz"><g class="oczy"><g class="zr"><circle class="tf" cx="-32.0" cy="-10.0" r="10.0"/><circle class="bf" cx="-28.5" cy="-14.0" r="3.0"/><circle class="tf" cx="32.0" cy="-10.0" r="10.0"/><circle class="bf" cx="35.5" cy="-14.0" r="3.0"/></g></g><path class="t" d="M-20.0 22.0 C-8.0 32.0 8.0 32.0 20.0 22.0" stroke-width="6.82"/></g><g class="m m-zadowolona twarz"><path class="t" d="M-45.0 -10.0 A13.0 13.0 0 0 1 -19.0 -10.0" stroke-width="7.67"/><path class="t" d="M19.0 -10.0 A13.0 13.0 0 0 1 45.0 -10.0" stroke-width="7.67"/><path class="t" d="M-28.0 20.0 C-12.0 45.0 12.0 45.0 28.0 20.0" stroke-width="7.67"/></g><g class="m m-zdziwiona twarz"><g class="oczy"><circle class="bialko" cx="-32.0" cy="-10.0" r="15.0" stroke-width="5.12"/><g class="zr"><circle class="tf" cx="-32.0" cy="-10.0" r="7.0"/></g><circle class="bialko" cx="32.0" cy="-10.0" r="15.0" stroke-width="5.12"/><g class="zr"><circle class="tf" cx="32.0" cy="-10.0" r="7.0"/></g></g><g class="brew"><path class="t" d="M-47.0 -37.0 A16.0 16.0 0 0 1 -16.9 -37.0" stroke-width="5.97"/></g><g class="brew"><path class="t" d="M17.0 -37.0 A16.0 16.0 0 0 1 47.1 -37.0" stroke-width="5.97"/></g><ellipse class="tf usta-o" cx="0" cy="28" rx="9" ry="12"/></g><g class="m m-ostrzegajaca twarz"><g class="oczy"><circle class="tf" cx="-32.0" cy="-10.0" r="9.0"/><circle class="tf" cx="32.0" cy="-10.0" r="9.0"/></g><path class="t" d="M-49.0 -35.0 L-18.0 -25.0" stroke-width="7.67"/><path class="t" d="M49.0 -35.0 L18.0 -25.0" stroke-width="7.67"/><path class="t" d="M-20.0 28.0 L20.0 28.0" stroke-width="7.67"/></g></g></svg></div><p class="lead">Ćwiczenia do wykładu 12, w kolejności slajdów. Działają w przeglądarce, także bez internetu, i niczego nie wysyłają, chyba że prowadzący włączy tryb grupowy.</p></div>
+  <div class="ax-powitanie"><div class="ax-postac"><svg class="akson" viewBox="-150 -185 300 340" data-stan="spoczynek" aria-hidden="true" focusable="false"><ellipse class="cien" cx="20" cy="140" rx="70" ry="7"/><g class="cialo"><g class="ogon"><path class="g" d="M50.0 60.0 C95.0 70.0 75.0 115.0 105.0 120.0" stroke-width="9.38"/><path class="impuls" pathLength="1" d="M50.0 60.0 C95.0 70.0 75.0 115.0 105.0 120.0" stroke-width="13.64"/><rect class="mielina" x="70.0" y="72.0" width="26" height="12" rx="5" transform="rotate(60 83.0 78.0)" stroke-width="4.26"/><rect class="mielina" x="79.0" y="100.0" width="26" height="12" rx="5" transform="rotate(85 92.0 106.0)" stroke-width="4.26"/><path class="g" d="M105.0 120.0 L93.0 132.0" stroke-width="6.82"/><circle class="gf" cx="93.0" cy="132.0" r="4.5"/><path class="g" d="M105.0 120.0 L110.0 132.0" stroke-width="6.82"/><circle class="gf" cx="110.0" cy="132.0" r="4.5"/><path class="g" d="M105.0 120.0 L125.0 132.0" stroke-width="6.82"/><circle class="gf" cx="125.0" cy="132.0" r="4.5"/></g><g class="m m-neutralna"><path class="g" d="M-52.0 -60.0 Q-74.0 -80.0 -62.0 -102.0" stroke-width="6.82"/><path class="g" d="M-62.0 -102.0 L-48.6 -108.7" stroke-width="5.12"/><path class="g" d="M-62.0 -102.0 L-63.7 -116.9" stroke-width="5.12"/><path class="g" d="M50.0 -62.0 Q66.0 -78.0 50.0 -94.0" stroke-width="6.82"/><path class="g" d="M50.0 -94.0 L47.4 -108.8" stroke-width="5.12"/><path class="g" d="M50.0 -94.0 L35.2 -96.6" stroke-width="5.12"/><path class="g" d="M-62.0 50.0 Q-76.0 66.0 -90.0 82.0" stroke-width="6.82"/><path class="g" d="M-90.0 82.0 L-104.6 85.6" stroke-width="5.12"/><path class="g" d="M-90.0 82.0 L-91.6 96.9" stroke-width="5.12"/></g><g class="m m-zadowolona"><path class="g" d="M-50.0 -62.0 Q-62.0 -86.0 -44.0 -106.0" stroke-width="6.82"/><path class="g" d="M-44.0 -106.0 L-29.4 -109.4" stroke-width="5.12"/><path class="g" d="M-44.0 -106.0 L-42.2 -120.9" stroke-width="5.12"/><path class="g" d="M48.0 -64.0 Q60.0 -90.0 52.0 -112.0" stroke-width="6.82"/><path class="g" d="M52.0 -112.0 L55.9 -126.5" stroke-width="5.12"/><path class="g" d="M52.0 -112.0 L39.7 -120.6" stroke-width="5.12"/><path class="g" d="M-66.0 45.0 Q-86.0 50.0 -98.0 66.0" stroke-width="6.82"/><path class="g" d="M-98.0 66.0 L-112.3 70.7" stroke-width="5.12"/><path class="g" d="M-98.0 66.0 L-98.5 81.0" stroke-width="5.12"/></g><g class="m m-zdziwiona"><path class="g" d="M-42.0 -68.0 Q-46.0 -92.0 -40.0 -116.0" stroke-width="6.82"/><path class="g" d="M-40.0 -116.0 L-28.7 -125.8" stroke-width="5.12"/><path class="g" d="M-40.0 -116.0 L-45.4 -130.0" stroke-width="5.12"/><path class="g" d="M44.0 -66.0 Q50.0 -88.0 48.0 -112.0" stroke-width="6.82"/><path class="g" d="M48.0 -112.0 L55.6 -125.0" stroke-width="5.12"/><path class="g" d="M48.0 -112.0 L38.4 -123.5" stroke-width="5.12"/><path class="g" d="M-68.0 42.0 Q-90.0 44.0 -102.0 50.0" stroke-width="6.82"/><path class="g" d="M-102.0 50.0 L-116.8 47.8" stroke-width="5.12"/><path class="g" d="M-102.0 50.0 L-109.1 63.2" stroke-width="5.12"/></g><g class="m m-ostrzegajaca"><path class="g" d="M-54.0 -58.0 Q-78.0 -70.0 -86.0 -90.0" stroke-width="6.82"/><path class="g" d="M-86.0 -90.0 L-82.6 -104.6" stroke-width="5.12"/><path class="g" d="M-86.0 -90.0 L-98.6 -98.2" stroke-width="5.12"/><path class="g" d="M46.0 -64.0 Q56.0 -80.0 42.0 -92.0" stroke-width="6.82"/><path class="g" d="M42.0 -92.0 L38.3 -106.5" stroke-width="5.12"/><path class="g" d="M42.0 -92.0 L27.1 -93.5" stroke-width="5.12"/><path class="g" d="M-60.0 52.0 Q-70.0 72.0 -76.0 92.0" stroke-width="6.82"/><path class="g" d="M-76.0 92.0 L-87.8 101.3" stroke-width="5.12"/><path class="g" d="M-76.0 92.0 L-71.3 106.2" stroke-width="5.12"/></g><g class="antena"><path class="g" d="M0.0 -76.0 C-8.0 -105.0 25.0 -112.0 18.0 -132.0" stroke-width="8.53"/><path class="g" d="M5.0 -100.0 L-16.0 -118.0" stroke-width="6.39"/><circle class="kolbka" cx="18.0" cy="-136.0" r="12.0" stroke-width="4.26"/><g class="promienie"><path class="c" d="M34.5 -145.5 L43.1 -150.5" stroke-width="5.12"/><path class="c" d="M18.0 -155.0 L18.0 -165.0" stroke-width="5.12"/><path class="c" d="M1.5 -145.5 L-7.1 -150.5" stroke-width="5.12"/></g></g><g class="m m-neutralna"><g class="ra-l"><path class="g" d="M-72.0 10.0 C-100.0 25.0 -100.0 25.0 -110.0 50.0" stroke-width="8.53"/><path class="g" d="M-110.0 50.0 L-122.6 58.2" stroke-width="5.97"/><path class="g" d="M-110.0 50.0 L-106.6 64.6" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 10.0 C100.0 20.0 100.0 20.0 112.0 45.0" stroke-width="8.53"/><path class="g" d="M112.0 45.0 L109.6 59.8" stroke-width="5.97"/><path class="g" d="M112.0 45.0 L125.1 52.4" stroke-width="5.97"/></g></g><g class="m m-zadowolona"><g class="ra-l"><path class="g" d="M-72.0 5.0 C-100.0 -10.0 -100.0 -10.0 -105.0 -45.0" stroke-width="8.53"/><path class="g" d="M-105.0 -45.0 L-98.2 -58.4" stroke-width="5.97"/><path class="g" d="M-105.0 -45.0 L-115.3 -55.9" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 5.0 C100.0 -5.0 100.0 -5.0 110.0 -35.0" stroke-width="8.53"/><path class="g" d="M110.0 -35.0 L122.0 -43.9" stroke-width="5.97"/><path class="g" d="M110.0 -35.0 L105.7 -49.4" stroke-width="5.97"/></g></g><g class="m m-zdziwiona"><g class="ra-l"><path class="g" d="M-72.0 -5.0 C-100.0 -50.0 -100.0 -50.0 -95.0 -85.0" stroke-width="8.53"/><path class="g" d="M-95.0 -85.0 L-84.7 -95.9" stroke-width="5.97"/><path class="g" d="M-95.0 -85.0 L-101.8 -98.4" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 -5.0 C100.0 -50.0 100.0 -50.0 95.0 -85.0" stroke-width="8.53"/><path class="g" d="M95.0 -85.0 L101.8 -98.4" stroke-width="5.97"/><path class="g" d="M95.0 -85.0 L84.7 -95.9" stroke-width="5.97"/></g></g><g class="m m-ostrzegajaca"><g class="ra-l"><path class="g" d="M-72.0 10.0 C-100.0 30.0 -100.0 30.0 -110.0 55.0" stroke-width="8.53"/><path class="g" d="M-110.0 55.0 L-122.6 63.2" stroke-width="5.97"/><path class="g" d="M-110.0 55.0 L-106.6 69.6" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 -5.0 C105.0 -20.0 100.0 -60.0 100.0 -95.0" stroke-width="8.53"/><g class="palec"><path class="g" d="M100.0 -95.0 L100.0 -122.0" stroke-width="7.67"/><path class="g" d="M100.0 -95.0 L114.0 -107.0" stroke-width="6.39"/></g></g></g><ellipse class="soma" cx="0" cy="0" rx="80" ry="78" stroke-width="6.39"/><g class="m m-neutralna twarz"><g class="oczy"><g class="zr"><circle class="tf" cx="-32.0" cy="-10.0" r="10.0"/><circle class="bf" cx="-28.5" cy="-14.0" r="3.0"/><circle class="tf" cx="32.0" cy="-10.0" r="10.0"/><circle class="bf" cx="35.5" cy="-14.0" r="3.0"/></g></g><path class="t" d="M-20.0 22.0 C-8.0 32.0 8.0 32.0 20.0 22.0" stroke-width="6.82"/></g><g class="m m-zadowolona twarz"><path class="t" d="M-45.0 -10.0 A13.0 13.0 0 0 1 -19.0 -10.0" stroke-width="7.67"/><path class="t" d="M19.0 -10.0 A13.0 13.0 0 0 1 45.0 -10.0" stroke-width="7.67"/><path class="t" d="M-28.0 20.0 C-12.0 45.0 12.0 45.0 28.0 20.0" stroke-width="7.67"/></g><g class="m m-zdziwiona twarz"><g class="oczy"><circle class="bialko" cx="-32.0" cy="-10.0" r="15.0" stroke-width="5.12"/><g class="zr"><circle class="tf" cx="-32.0" cy="-10.0" r="7.0"/></g><circle class="bialko" cx="32.0" cy="-10.0" r="15.0" stroke-width="5.12"/><g class="zr"><circle class="tf" cx="32.0" cy="-10.0" r="7.0"/></g></g><g class="brew"><path class="t" d="M-47.0 -37.0 A16.0 16.0 0 0 1 -16.9 -37.0" stroke-width="5.97"/></g><g class="brew"><path class="t" d="M17.0 -37.0 A16.0 16.0 0 0 1 47.1 -37.0" stroke-width="5.97"/></g><ellipse class="tf usta-o" cx="0" cy="28" rx="9" ry="12"/></g><g class="m m-ostrzegajaca twarz"><g class="oczy"><circle class="tf" cx="-32.0" cy="-10.0" r="9.0"/><circle class="tf" cx="32.0" cy="-10.0" r="9.0"/></g><path class="t" d="M-49.0 -35.0 L-18.0 -25.0" stroke-width="7.67"/><path class="t" d="M49.0 -35.0 L18.0 -25.0" stroke-width="7.67"/><path class="t" d="M-20.0 28.0 L20.0 28.0" stroke-width="7.67"/></g></g></svg></div><p class="lead">Ćwiczenia do wykładu 12, w kolejności slajdów. Działają w przeglądarce, także bez internetu, i niczego nie wysyłają, chyba że prowadzący włączy tryb grupowy.</p></div>
   <div class="material">
     <a href="#mapa"><svg aria-hidden="true"><use href="#i-mapa"/></svg><span><b>Mapa pojęć</b> <small>Co z czym się łączy, z wersją do uzupełnienia</small></span></a>
     <a href="skrypt/w12.html"><svg aria-hidden="true"><use href="#i-ksiazka"/></svg><span><b>Podręcznik, rozdział 12</b> <small>Tekst do czytania, zadania z odpowiedziami</small></span></a>
   </div>
   <div class="grid2">
-    <a class="tile" href="#pakiety"><span class="num">1</span><h3>Obwody czy pakiety?</h3><p>Ilu użytkowników obsłuży łącze, jeśli każdemu zarezerwujemy kanał, a ilu, jeśli będą się nim dzielić? Rozkład dwumianowy pokaże, jak rzadko wszyscy nadają naraz.</p><div class="meta">ok. 5 min · slajd „Przełączanie obwodów a przełączanie pakietów”</div></a>
-    <a class="tile" href="#warstwy"><span class="num">2</span><h3>Koperta w kopercie</h3><p>Wiadomość schodzi przez warstwy, dostaje nagłówki, przechodzi przez router i jest rozpakowywana u odbiorcy. Ile bajtów zajmują same koperty? Na koniec: która warstwa?</p><div class="meta">ok. 7 min · slajdy od „Po co warstwy?” do „Modelu OSI a TCP/IP”</div></a>
-    <a class="tile" href="#adres"><span class="num">3</span><h3>Adres IP i port</h3><p>Adres IPv4 jako 4 bajty i 32 bity do klikania. Ile adresów daje n bitów: port, IPv4, IPv6. Na koniec: adres czy port, i który numer portu?</p><div class="meta">ok. 6 min · slajd „Adres IP i port”</div></a>
-    <a class="tile" href="#trasowanie"><span class="num">4</span><h3>Trasowanie</h3><p>Sieć ze slajdu: zmieniaj koszty łączy, psuj je i patrz, jak router A przelicza tablicę przekazywania algorytmem Dijkstry. Najtańsza trasa a najmniej przeskoków. Na koniec: dokąd przenosi się ruch po awarii łącza.</p><div class="meta">ok. 5 min · slajd „Trasowanie: Dijkstra w każdym routerze”</div></a>
-    <a class="tile" href="#dns"><span class="num">5</span><h3>DNS i transport</h3><p>Zapytaj o nazwę i prześledź drogę przez drzewo serwerów DNS. Drugie zapytanie obsłuży pamięć podręczna — dopóki nie minie TTL. Potem TCP czy UDP i kody HTTP.</p><div class="meta">ok. 7 min · slajdy o DNS, TCP i UDP oraz „HTTP i HTTPS”</div></a>
-    <a class="tile" href="#opoznienie"><span class="num">6</span><h3>Kalkulator opóźnień</h3><p>Odległość, rozmiar danych i przepustowość. Który składnik dominuje: transmisja czy propagacja? Zadania: co bardziej pomoże — szybsze łącze czy bliższy serwer?</p><div class="meta">ok. 7 min · slajdy „Cztery składniki opóźnienia” i „Przykład: Warszawa – Nowy Jork”</div></a>
-    <a class="tile" href="#otwarcie"><span class="num">7</span><h3>Otwarcie strony</h3><p>Ułóż kroki od wpisania adresu do odpowiedzi 200 OK. Potem oś czasu: ile RTT kosztuje otwarcie strony z Frankfurtu, a ile z Nowego Jorku, i co zmienia pamięć DNS lub HTTP/3?</p><div class="meta">ok. 6 min · slajdy „Ułóż kroki w kolejności” i „Przykład: Warszawa – Nowy Jork”</div></a>
-    <a class="tile" href="#czekanie"><span class="num">8</span><h3>Ile czekania zniesiesz?</h3><p>Klikasz, a odpowiedź przychodzi po krótszej lub dłuższej chwili. Oceń, jak to odbierasz. Gdzie leżą Twoje progi — i progi sali?</p><div class="meta">ok. 4 min · slajd „Ile czekania zniesie człowiek?”</div></a>
-    <a class="tile" href="#korek"><span class="num">9</span><h3>Korek w sieci</h3><p>Obciążaj łącze i patrz, jak rośnie kolejka w routerze, gdy zbliżasz się do 100%. Potem dwóch nadawców TCP, którzy bez żadnej centrali dzielą się łączem dzięki sprzężeniu zwrotnemu.</p><div class="meta">ok. 10 min · slajdy „Gdy łącze jest prawie pełne” i „TCP: sprzężenie zwrotne zamiast korka”</div></a>
-    <a class="tile" href="#diagnoza"><span class="num">10</span><h3>Dlaczego zapisy zwalniają?</h3><p>Studium przypadku na koniec kursu. W poniedziałek o 9:00 system zapisów na zajęcia ledwo działa. Obejrzyj pomiary, znajdź wąskie gardło i zaproponuj poprawkę: przydadzą się W7–W12.</p><div class="meta">ok. 12 min · cały kurs, zwłaszcza W9, W11 i W12</div></a>
+    <a class="tile" href="#pakiety"><span class="num">1</span><h3>Obwody czy pakiety?</h3><p>Ilu użytkowników obsłuży łącze, jeśli każdemu zarezerwujemy kanał, a ilu, jeśli będą się nim dzielić? Rozkład dwumianowy pokaże, jak rzadko wszyscy nadają naraz.</p><div class="meta">ok. 5 min · slajd „Przełączanie obwodów a przełączanie pakietów”</div></a>
+    <a class="tile" href="#warstwy"><span class="num">2</span><h3>Koperta w kopercie</h3><p>Wiadomość schodzi przez warstwy, dostaje nagłówki, przechodzi przez router i jest rozpakowywana u odbiorcy. Ile bajtów zajmują same koperty? Na koniec: która warstwa?</p><div class="meta">ok. 7 min · slajdy od „Po co warstwy?” do „Modelu OSI a TCP/IP”</div></a>
+    <a class="tile" href="#adres"><span class="num">3</span><h3>Adres IP i port</h3><p>Adres IPv4 jako 4 bajty i 32 bity do klikania. Ile adresów daje n bitów: port, IPv4, IPv6. Na koniec: adres czy port, i który numer portu?</p><div class="meta">ok. 6 min · slajd „Adres IP i port”</div></a>
+    <a class="tile" href="#trasowanie"><span class="num">4</span><h3>Trasowanie</h3><p>Sieć ze slajdu: zmieniaj koszty łączy, psuj je i patrz, jak router A przelicza tablicę przekazywania algorytmem Dijkstry. Najtańsza trasa a najmniej przeskoków. Na koniec: dokąd przenosi się ruch po awarii łącza.</p><div class="meta">ok. 5 min · slajd „Trasowanie: Dijkstra w każdym routerze”</div></a>
+    <a class="tile" href="#dns"><span class="num">5</span><h3>DNS i transport</h3><p>Zapytaj o nazwę i prześledź drogę przez drzewo serwerów DNS. Drugie zapytanie obsłuży pamięć podręczna — dopóki nie minie TTL. Potem TCP czy UDP i kody HTTP.</p><div class="meta">ok. 7 min · slajdy o DNS, TCP i UDP oraz „HTTP i HTTPS”</div></a>
+    <a class="tile" href="#opoznienie"><span class="num">6</span><h3>Kalkulator opóźnień</h3><p>Odległość, rozmiar danych i przepustowość. Który składnik dominuje: transmisja czy propagacja? Zadania: co bardziej pomoże — szybsze łącze czy bliższy serwer?</p><div class="meta">ok. 7 min · slajdy „Cztery składniki opóźnienia” i „Przykład: Warszawa – Nowy Jork”</div></a>
+    <a class="tile" href="#otwarcie"><span class="num">7</span><h3>Otwarcie strony</h3><p>Ułóż kroki od wpisania adresu do odpowiedzi 200 OK. Potem oś czasu: ile RTT kosztuje otwarcie strony z Frankfurtu, a ile z Nowego Jorku, i co zmienia pamięć DNS lub HTTP/3?</p><div class="meta">ok. 6 min · slajdy „Ułóż kroki w kolejności” i „Przykład: Warszawa – Nowy Jork”</div></a>
+    <a class="tile" href="#czekanie"><span class="num">8</span><h3>Ile czekania zniesiesz?</h3><p>Klikasz, a odpowiedź przychodzi po krótszej lub dłuższej chwili. Oceń, jak to odbierasz. Gdzie leżą Twoje progi — i progi sali?</p><div class="meta">ok. 4 min · slajd „Ile czekania zniesie człowiek?”</div></a>
+    <a class="tile" href="#korek"><span class="num">9</span><h3>Korek w sieci</h3><p>Obciążaj łącze i patrz, jak rośnie kolejka w routerze, gdy zbliżasz się do 100%. Potem dwóch nadawców TCP, którzy bez żadnej centrali dzielą się łączem dzięki sprzężeniu zwrotnemu.</p><div class="meta">ok. 10 min · slajdy „Gdy łącze jest prawie pełne” i „TCP: sprzężenie zwrotne zamiast korka”</div></a>
+    <a class="tile" href="#diagnoza"><span class="num">10</span><h3>Dlaczego zapisy zwalniają?</h3><p>Studium przypadku na koniec kursu. W poniedziałek o 9:00 system zapisów na zajęcia ledwo działa. Obejrzyj pomiary, znajdź wąskie gardło i zaproponuj poprawkę: przydadzą się W7–W12.</p><div class="meta">ok. 12 min · cały kurs, zwłaszcza W9, W11 i W12</div></a>
   </div>
 </section>
 
 <!-- ═══════════════════ MAPA POJĘĆ ═══════════════════ -->
 <section id="v-mapa" hidden>
-  <h2>Mapa pojęć: wykład i rozdział&nbsp;12</h2>
-  <p class="lead">Najważniejsze pojęcia wykładu i podręcznika oraz to, jak się ze sobą łączą. Strzałkę czytaj jak zdanie: „DNS <em>zamienia nazwę na</em> adres IP”. Kliknij pojęcie, żeby zobaczyć, co znaczy, z czym się łączy, na którym slajdzie i gdzie w podręczniku jest opisane oraz które ćwiczenie je trenuje.</p>
+  <h2>Mapa pojęć: wykład i rozdział&nbsp;12</h2>
+  <p class="lead">Najważniejsze pojęcia wykładu i podręcznika oraz to, jak się ze sobą łączą. Strzałkę czytaj jak zdanie: „DNS <em>zamienia nazwę na</em> adres IP”. Kliknij pojęcie, żeby zobaczyć, co znaczy, z czym się łączy, na którym slajdzie i gdzie w podręczniku jest opisane oraz które ćwiczenie je trenuje.</p>
 
   <div class="card">
     <div class="row" style="justify-content: space-between">
@@ -594,7 +597,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
     <div class="mpleg"><span><i></i>z wykładu (jest też w podręczniku)</span><span id="mpLegPoza"><i class="poza"></i>tylko w podręczniku, poza wykładem</span><span class="muted">Na telefonie przesuń mapę w bok.</span></div>
     <div class="scroll-x" data-srodek><svg class="mp" id="mpSvg" viewBox="0 -135 1000 990" role="group" aria-label="Mapa pojęć wykładu 12 i rozdziału 12 podręcznika. Pojęcia są przyciskami; ta sama treść jest też poniżej jako lista zdań."></svg></div>
     <div id="mpUzup" hidden>
-      <p class="small">W sześciu pustych polach brakuje pojęć. Odczytaj je z podpisanych strzałek i wpisz poniżej. Pisownia i polskie znaki nie muszą być idealne.</p>
+      <p class="small">W sześciu pustych polach brakuje pojęć. Odczytaj je z podpisanych strzałek i wpisz poniżej. Pisownia i polskie znaki nie muszą być idealne.</p>
       <div class="mppola" id="mpPola"></div>
       <div class="row">
         <button type="button" class="btn" id="mpSprawdz">Sprawdź</button>
@@ -616,31 +619,31 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
   <div class="think">
     <h3>Do przemyślenia</h3>
     <ol>
-      <li>Znajdź na mapie pętlę, czyli drogę strzałkami, która wraca do punktu wyjścia. Co by się stało z siecią, gdyby jednej strzałki z tej pętli zabrakło? (Moduł „Korek w sieci”.)
-        <details class="odp"><summary>Wskazówka</summary><div>Szukaj dwóch pojęć połączonych strzałkami w obie strony.</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Pętla to Kolejka w routerze → (straty są sygnałem dla) → Sprzężenie zwrotne → (rozładowuje) → Kolejka w routerze. Gdyby zabrakło strzałki „rozładowuje”, czyli nadawcy nie zwalnialiby po stratach, kolejki rosłyby, pakiety ginęłyby coraz częściej, a ponowne wysyłanie jeszcze bardziej zatykałoby sieć.</div></details>
+      <li>Znajdź na mapie pętlę, czyli drogę strzałkami, która wraca do punktu wyjścia. Co by się stało z siecią, gdyby jednej strzałki z tej pętli zabrakło? (Moduł „Korek w sieci”.)
+        <details class="odp"><summary>Wskazówka</summary><div>Szukaj dwóch pojęć połączonych strzałkami w obie strony.</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Pętla to Kolejka w routerze → (straty są sygnałem dla) → Sprzężenie zwrotne → (rozładowuje) → Kolejka w routerze. Gdyby zabrakło strzałki „rozładowuje”, czyli nadawcy nie zwalnialiby po stratach, kolejki rosłyby, pakiety ginęłyby coraz częściej, a ponowne wysyłanie jeszcze bardziej zatykałoby sieć.</div></details>
       </li>
-      <li>Które pojęcie ma najwięcej połączeń? Co to mówi o jego roli w sieci?
-        <details class="odp"><summary>Wskazówka</summary><div>Policz strzałki wchodzące i wychodzące dla kilku pojęć ze środka mapy.</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Najwięcej połączeń, cztery, ma Kolejka w routerze: z Routerem, Sprzężeniem zwrotnym (w obie strony) i Opóźnieniem. Na mapie z podręcznikiem więcej, pięć, ma Sprzężenie zwrotne, bo dochodzą Okno TCP i Strumieniowanie. To węzeł, w którym spotykają się sprzęt, sterowanie ruchem i to, co odczuwa użytkownik. Kolejki w routerach są miejscem, gdzie problemy sieci stają się widoczne jako opóźnienie i straty.</div></details>
+      <li>Które pojęcie ma najwięcej połączeń? Co to mówi o jego roli w sieci?
+        <details class="odp"><summary>Wskazówka</summary><div>Policz strzałki wchodzące i wychodzące dla kilku pojęć ze środka mapy.</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Najwięcej połączeń, cztery, ma Kolejka w routerze: z Routerem, Sprzężeniem zwrotnym (w obie strony) i Opóźnieniem. Na mapie z podręcznikiem więcej, pięć, ma Sprzężenie zwrotne, bo dochodzą Okno TCP i Strumieniowanie. To węzeł, w którym spotykają się sprzęt, sterowanie ruchem i to, co odczuwa użytkownik. Kolejki w routerach są miejscem, gdzie problemy sieci stają się widoczne jako opóźnienie i straty.</div></details>
       </li>
-      <li>HTTPS = HTTP + TLS. Dorysuj w myślach brakującą strzałkę od TLS w dół stosu. Do którego pojęcia prowadzi i jak ją podpiszesz?
-        <details class="odp"><summary>Wskazówka</summary><div>Co dodaje „S” w HTTPS? Która warstwa szyfruje w stosie TCP/IP?</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>HTTPS = HTTP + TLS (szyfrowanie). Brakuje strzałki do TCP: „TLS → korzysta z → TCP”. TLS leży więc między aplikacją a transportem.</div></details>
+      <li>HTTPS = HTTP + TLS. Dorysuj w myślach brakującą strzałkę od TLS w dół stosu. Do którego pojęcia prowadzi i jak ją podpiszesz?
+        <details class="odp"><summary>Wskazówka</summary><div>Co dodaje „S” w HTTPS? Która warstwa szyfruje w stosie TCP/IP?</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>HTTPS = HTTP + TLS (szyfrowanie). Brakuje strzałki do TCP: „TLS → korzysta z → TCP”. TLS leży więc między aplikacją a transportem.</div></details>
       </li>
-      <li>Zrób własną mapę na kartce z pamięci, a dopiero potem porównaj ją z tą. Czego zabrakło?
-        <details class="odp"><summary>Wskazówka</summary><div>Najpierw zapisz pojęcia, które pamiętasz, potem dorysuj strzałki z podpisami.</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>To zależy od Twojej mapy. Zwykle najłatwiej pamięta się pojęcia, a najczęściej brakuje podpisanych strzałek, czyli tego, jak pojęcia się łączą: np. że straty są sygnałem dla TCP albo że łącze wyznacza czas transmisji. Odtwarzanie z pamięci i porównanie z wzorem uczy więcej niż samo oglądanie gotowej mapy.</div></details>
+      <li>Zrób własną mapę na kartce z pamięci, a dopiero potem porównaj ją z tą. Czego zabrakło?
+        <details class="odp"><summary>Wskazówka</summary><div>Najpierw zapisz pojęcia, które pamiętasz, potem dorysuj strzałki z podpisami.</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>To zależy od Twojej mapy. Zwykle najłatwiej pamięta się pojęcia, a najczęściej brakuje podpisanych strzałek, czyli tego, jak pojęcia się łączą: np. że straty są sygnałem dla TCP albo że łącze wyznacza czas transmisji. Odtwarzanie z pamięci i porównanie z wzorem uczy więcej niż samo oglądanie gotowej mapy.</div></details>
       </li>
     </ol>
   </div>
-  <p class="src">Mapa pojęć (concept map) według J. D. Novaka: pojęcia połączone podpisanymi relacjami. Metaanaliza J. C. Nesbit, O. O. Adesope, <em>Learning With Concept and Knowledge Maps</em>, Review of Educational Research 76(3), 2006, s. 413–448: uczenie się z map pojęć, gotowych i budowanych samodzielnie, dawało średnio lepsze zapamiętywanie niż czytanie tekstu, list czy konspektów. Numery slajdów według pliku <a href="slajdy/W12.pdf">W12.pdf</a> (slajdy wykładu).</p>
+  <p class="src">Mapa pojęć (concept map) według J. D. Novaka: pojęcia połączone podpisanymi relacjami. Metaanaliza J. C. Nesbit, O. O. Adesope, <em>Learning With Concept and Knowledge Maps</em>, Review of Educational Research 76(3), 2006, s. 413–448: uczenie się z map pojęć, gotowych i budowanych samodzielnie, dawało średnio lepsze zapamiętywanie niż czytanie tekstu, list czy konspektów. Numery slajdów według pliku <a href="slajdy/W12.pdf">W12.pdf</a> (slajdy wykładu).</p>
 </section>
 
 <!-- ═══════════════════ 1. PAKIETY ═══════════════════ -->
 <section id="v-pakiety" hidden>
   <h2>1. Obwody czy pakiety?</h2>
-  <p class="lead">Łącze o przepustowości R. Każdy użytkownik, gdy nadaje, potrzebuje r, ale nadaje tylko przez część czasu p. Przy przełączaniu obwodów każdy dostaje stały kanał; przy przełączaniu pakietów wszyscy dzielą łącze i liczymy na to, że rzadko nadają naraz.</p>
+  <p class="lead">Łącze o przepustowości R. Każdy użytkownik, gdy nadaje, potrzebuje r, ale nadaje tylko przez część czasu p. Przy przełączaniu obwodów każdy dostaje stały kanał; przy przełączaniu pakietów wszyscy dzielą łącze i liczymy na to, że rzadko nadają naraz.</p>
 
   <div class="card">
     <div class="row" style="gap: 18px">
@@ -656,36 +659,36 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
   </div>
 
   <div class="card">
-    <h3>Rozkład dwumianowy w trzech zdaniach</h3>
-    <p class="small">Każdy z N użytkowników niezależnie nadaje z prawdopodobieństwem p. Liczba nadających naraz X ma rozkład dwumianowy: P(X = k) = C(N, k) · pᵏ · (1 − p)ᴺ⁻ᵏ. Łącze jest przeciążone, gdy X przekracza ⌊R / r⌋.</p>
+    <h3>Rozkład dwumianowy w trzech zdaniach</h3>
+    <p class="small">Każdy z N użytkowników niezależnie nadaje z prawdopodobieństwem p. Liczba nadających naraz X ma rozkład dwumianowy: P(X = k) = C(N, k) · pᵏ · (1 − p)ᴺ⁻ᵏ. Łącze jest przeciążone, gdy X przekracza ⌊R / r⌋.</p>
     <pre class="kod"><span><span class="ks">from</span> math <span class="ks">import</span> comb</span><span>N, p, M = <span class="kl">35</span>, <span class="kl">0.1</span>, <span class="kl">10</span>      <span class="kk"># M = ⌊R / r⌋</span></span><span><span class="kn">sum</span>(comb(N, k) * p**k * (<span class="kl">1</span> - p)**(N - k) <span class="ks">for</span> k <span class="ks">in</span> <span class="kn">range</span>(M + <span class="kl">1</span>, N + <span class="kl">1</span>))</span></pre>
   </div>
 
   <div class="think">
     <h3>Do przemyślenia</h3>
     <ol>
-      <li>Zwiększaj N przy p = 10%. Przy ilu użytkownikach przeciążenie zdarza się częściej niż w 1% chwil? Ile to razy więcej niż przy obwodach?
-        <details class="odp"><summary>Wskazówka</summary><div>Przesuwaj N i patrz na prawdopodobieństwo przeciążenia. Ilu użytkowników obsłużą obwody przy R = 1000 i r = 100?</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Przy p = 10% przeciążenie przekracza 1% chwil od ok. 51 użytkowników. Obwody obsłużą tylko 10 (1000 / 100), więc pakiety mieszczą ok. 5 razy więcej osób. Przy 35 użytkownikach z przykładu przeciążenie zdarza się w ok. 0,04% chwil.</div></details>
+      <li>Zwiększaj N przy p = 10%. Przy ilu użytkownikach przeciążenie zdarza się częściej niż w 1% chwil? Ile to razy więcej niż przy obwodach?
+        <details class="odp"><summary>Wskazówka</summary><div>Przesuwaj N i patrz na prawdopodobieństwo przeciążenia. Ilu użytkowników obsłużą obwody przy R = 1000 i r = 100?</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Przy p = 10% przeciążenie przekracza 1% chwil od ok. 51 użytkowników. Obwody obsłużą tylko 10 (1000 / 100), więc pakiety mieszczą ok. 5 razy więcej osób. Przy 35 użytkownikach z przykładu przeciążenie zdarza się w ok. 0,04% chwil.</div></details>
       </li>
-      <li>Ustaw p = 100% (wszyscy nadają bez przerwy). Co zostaje z przewagi pakietów?
+      <li>Ustaw p = 100% (wszyscy nadają bez przerwy). Co zostaje z przewagi pakietów?
         <details class="odp"><summary>Wskazówka</summary><div>Gdy każdy nadaje stale, ilu użytkowników jednocześnie potrzebuje łącza?</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Nic nie zostaje. Gdy wszyscy nadają bez przerwy, naraz nadaje N osób i łącze uniesie tylko 10, jak przy obwodach. Ponad 10 użytkowników przeciążenie jest stałe. Przewaga pakietów bierze się wyłącznie z tego, że ludzie nadają tylko przez część czasu.</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Nic nie zostaje. Gdy wszyscy nadają bez przerwy, naraz nadaje N osób i łącze uniesie tylko 10, jak przy obwodach. Ponad 10 użytkowników przeciążenie jest stałe. Przewaga pakietów bierze się wyłącznie z tego, że ludzie nadają tylko przez część czasu.</div></details>
       </li>
-      <li>Założenie o niezależności: czy w przerwie między zajęciami studenci korzystają z sieci niezależnie? Co to zmienia?
-        <details class="odp"><summary>Wskazówka</summary><div>Czy po dzwonku studenci sięgają po telefony w losowych chwilach?</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Nie są niezależni: w przerwie wielu studentów naraz sprawdza wiadomości i otwiera strony. Wtedy naraz nadaje dużo więcej osób, niż przewiduje rozkład dwumianowy, i przeciążenie zdarza się znacznie częściej niż w modelu. Sieć projektuje się więc na szczyty, a nie na średnią.</div></details>
+      <li>Założenie o niezależności: czy w przerwie między zajęciami studenci korzystają z sieci niezależnie? Co to zmienia?
+        <details class="odp"><summary>Wskazówka</summary><div>Czy po dzwonku studenci sięgają po telefony w losowych chwilach?</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Nie są niezależni: w przerwie wielu studentów naraz sprawdza wiadomości i otwiera strony. Wtedy naraz nadaje dużo więcej osób, niż przewiduje rozkład dwumianowy, i przeciążenie zdarza się znacznie częściej niż w modelu. Sieć projektuje się więc na szczyty, a nie na średnią.</div></details>
       </li>
     </ol>
   </div>
-  <p class="src">J. F. Kurose, K. W. Ross, <em>Computer Networking: A Top-Down Approach</em>, 8th ed., Pearson 2021, rozdz. 1.3 (przykład 1 Mb/s, 35 użytkowników).</p>
+  <p class="src">J. F. Kurose, K. W. Ross, <em>Computer Networking: A Top-Down Approach</em>, 8th ed., Pearson 2021, rozdz. 1.3 (przykład 1 Mb/s, 35 użytkowników).</p>
 </section>
 
 <!-- ═══════════════════ 2. WARSTWY ═══════════════════ -->
 <section id="v-warstwy" hidden>
-  <h2>2. Koperta w kopercie</h2>
-  <p class="lead">Laptop wysyła wiadomość do serwera przez jeden router. Każda warstwa dokleja swój nagłówek, a odbiorca zdejmuje je w odwrotnej kolejności — jak ze stosu. Przechodź krok po kroku.</p>
-  <aside class="pulapka" aria-label="Pułapka"><div><p class="pul-tyt">Pułapka! <span>„Internet działa według 7 warstw OSI”</span></p><p>Internet działa według stosu TCP/IP. Szyfrowanie czy kodowanie znaków (W3), które OSI przypisuje warstwie prezentacji, w Internecie realizują aplikacje i biblioteki (np. TLS).</p><p class="pul-zr">Wykład 12, slajd 13</p></div></aside>
+  <h2>2. Koperta w kopercie</h2>
+  <p class="lead">Laptop wysyła wiadomość do serwera przez jeden router. Każda warstwa dokleja swój nagłówek, a odbiorca zdejmuje je w odwrotnej kolejności — jak ze stosu. Przechodź krok po kroku.</p>
+  <aside class="pulapka" aria-label="Pułapka"><div><p class="pul-tyt">Pułapka! <span>„Internet działa według 7 warstw OSI”</span></p><p>Internet działa według stosu TCP/IP. Szyfrowanie czy kodowanie znaków (W3), które OSI przypisuje warstwie prezentacji, w Internecie realizują aplikacje i biblioteki (np. TLS).</p><p class="pul-zr">Wykład 12, slajd 13</p></div></aside>
 
   <div class="card">
     <div class="row">
@@ -701,7 +704,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
     <div class="pakiet" id="enPakiet"></div>
     <p class="fbline" id="enFb" role="status"></p>
     <div class="stats" id="enStaty"></div>
-    <p class="small muted">Rozmiary to minimalne nagłówki bez opcji: TCP 20 B, IPv4 20 B, Ethernet 14 B nagłówka + 4 B sumy kontrolnej na końcu ramki. Adresy są przykładowe (pule do dokumentacji).</p>
+    <p class="small muted">Rozmiary to minimalne nagłówki bez opcji: TCP 20 B, IPv4 20 B, Ethernet 14 B nagłówka + 4 B sumy kontrolnej na końcu ramki. Adresy są przykładowe (pule do dokumentacji).</p>
   </div>
 
   <div class="card">
@@ -717,31 +720,31 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
   <div class="think">
     <h3>Do przemyślenia</h3>
     <ol>
-      <li>Który nagłówek router zmienia, a którego nie rusza (poza TTL)? Dlaczego router nie zagląda do nagłówka TCP?
-        <details class="odp"><summary>Wskazówka</summary><div>Porównaj nagłówki ramki przed routerem i za nim.</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Router zdejmuje ramkę Ethernet i pakuje datagram w nową, z adresami MAC następnego odcinka. Nagłówek IP zostaje (poza TTL i sumą kontrolną), bo adres celu się nie zmienia. Do TCP router nie zagląda, bo jest urządzeniem warstwy sieciowej: wystarcza mu adres IP. Porty i kolejność danych to sprawa obu końców połączenia.</div></details>
+      <li>Który nagłówek router zmienia, a którego nie rusza (poza TTL)? Dlaczego router nie zagląda do nagłówka TCP?
+        <details class="odp"><summary>Wskazówka</summary><div>Porównaj nagłówki ramki przed routerem i za nim.</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Router zdejmuje ramkę Ethernet i pakuje datagram w nową, z adresami MAC następnego odcinka. Nagłówek IP zostaje (poza TTL i sumą kontrolną), bo adres celu się nie zmienia. Do TCP router nie zagląda, bo jest urządzeniem warstwy sieciowej: wystarcza mu adres IP. Porty i kolejność danych to sprawa obu końców połączenia.</div></details>
       </li>
-      <li>Wyślij wiadomość „ok”. Ile procent ramki to treść, a ile koperty? Co by było przy pliku 1 MB podzielonym na pakiety?
-        <details class="odp"><summary>Wskazówka</summary><div>Odczytaj liczby pod schematem: treść, nagłówki w ramce, narzut.</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Przy „ok” treść to 2 B, a nagłówki 58 B (TCP 20, IP 20, Ethernet 14 + 4). Treść to tylko ok. 3% ramki, a narzut 97%. Plik 1 MB dzieli się na pakiety po ok. 1460 B treści i każdy dostaje te same 58 B nagłówków, więc narzut spada do ok. 4%.</div></details>
+      <li>Wyślij wiadomość „ok”. Ile procent ramki to treść, a ile koperty? Co by było przy pliku 1 MB podzielonym na pakiety?
+        <details class="odp"><summary>Wskazówka</summary><div>Odczytaj liczby pod schematem: treść, nagłówki w ramce, narzut.</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Przy „ok” treść to 2 B, a nagłówki 58 B (TCP 20, IP 20, Ethernet 14 + 4). Treść to tylko ok. 3% ramki, a narzut 97%. Plik 1 MB dzieli się na pakiety po ok. 1460 B treści i każdy dostaje te same 58 B nagłówków, więc narzut spada do ok. 4%.</div></details>
       </li>
-      <li>Ta sama strona działa przez Wi-Fi, Ethernet i 5G. Która warstwa się zmienia, a których przeglądarka „nie widzi”?
-        <details class="odp"><summary>Wskazówka</summary><div>Która warstwa opisuje kabel, radio i ramki? Z której warstwy korzysta przeglądarka?</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Zmieniają się warstwy łącza danych i fizyczna: inne ramki i inny sposób przesyłania bitów (radio, kabel). Przeglądarka działa w warstwie aplikacji i korzysta z TCP przez gniazdo, więc warstwy łącza i fizycznej w ogóle nie widzi. Dzięki temu ta sama aplikacja działa w każdej sieci.</div></details>
+      <li>Ta sama strona działa przez Wi-Fi, Ethernet i 5G. Która warstwa się zmienia, a których przeglądarka „nie widzi”?
+        <details class="odp"><summary>Wskazówka</summary><div>Która warstwa opisuje kabel, radio i ramki? Z której warstwy korzysta przeglądarka?</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Zmieniają się warstwy łącza danych i fizyczna: inne ramki i inny sposób przesyłania bitów (radio, kabel). Przeglądarka działa w warstwie aplikacji i korzysta z TCP przez gniazdo, więc warstwy łącza i fizycznej w ogóle nie widzi. Dzięki temu ta sama aplikacja działa w każdej sieci.</div></details>
       </li>
     </ol>
   </div>
-  <p class="src">Kurose, Ross, rozdz. 1.5 (warstwy, enkapsulacja); RFC 9293 (TCP), RFC 791 (IPv4), IEEE 802.3 (Ethernet); RFC 5737 (adresy IP do dokumentacji).</p>
+  <p class="src">Kurose, Ross, rozdz. 1.5 (warstwy, enkapsulacja); RFC 9293 (TCP), RFC 791 (IPv4), IEEE 802.3 (Ethernet); RFC 5737 (adresy IP do dokumentacji).</p>
 </section>
 
 <!-- ═══════════════════ 3. TRASOWANIE ═══════════════════ -->
 <!-- ═══════════════════ 3. ADRES IP I PORT ═══════════════════ -->
 <section id="v-adres" hidden>
-  <h2>3. Adres IP i port</h2>
-  <p class="lead">Adres IP to adres budynku: wskazuje komputer w sieci. Port to numer mieszkania: wskazuje program w tym komputerze. Adres IPv4 ma 32 bity, zapisywane jako 4 liczby 0–255, po jednej na każdy bajt. Port to liczba 16-bitowa.</p>
+  <h2>3. Adres IP i port</h2>
+  <p class="lead">Adres IP to adres budynku: wskazuje komputer w sieci. Port to numer mieszkania: wskazuje program w tym komputerze. Adres IPv4 ma 32 bity, zapisywane jako 4 liczby 0–255, po jednej na każdy bajt. Port to liczba 16-bitowa.</p>
 
   <div class="card">
-    <h3>Część A: adres IPv4 to 4 bajty, czyli 32 bity</h3>
+    <h3>Część A: adres IPv4 to 4 bajty, czyli 32 bity</h3>
     <div class="row">
       <div class="field"><label for="apIp">adres IPv4</label><input id="apIp" type="text" inputmode="decimal" value="192.0.2.10" autocomplete="off" spellcheck="false" style="width: 11em; font-family: var(--mono)"></div>
       <div class="field"><span class="small muted">przykłady</span><div class="row" id="apPrzyk"></div></div>
@@ -749,7 +752,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
     <p class="err" id="apErr" role="alert"></p>
     <div class="ipbajty" id="apBajty"></div>
     <div class="stats" id="apStaty"></div>
-    <p class="small muted">Kliknij bit, żeby go zmienić: zmieni się bajt i adres u góry. Adresy 192.0.2.x, 198.51.100.x i 203.0.113.x są zarezerwowane do dokumentacji (RFC 5737) i nie należą do nikogo.</p>
+    <p class="small muted">Kliknij bit, żeby go zmienić: zmieni się bajt i adres u góry. Adresy 192.0.2.x, 198.51.100.x i 203.0.113.x są zarezerwowane do dokumentacji (RFC 5737) i nie należą do nikogo.</p>
   </div>
 
   <div class="card">
@@ -774,26 +777,26 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
   <div class="think">
     <h3>Do przemyślenia</h3>
     <ol>
-      <li>Ustaw w części A wszystkie bity na 1. Jaki to adres i jaka liczba? Dlaczego w żadnym bajcie nie da się zapisać 256?
-        <details class="odp"><summary>Wskazówka</summary><div>Jaka jest największa liczba na 8 bitach?</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>To 255.255.255.255, czyli liczba 2³² − 1 = 4 294 967 295. W jednym bajcie największa liczba to 11111111₂ = 255. 256 = 100000000₂ wymaga 9 bitów, więc w bajcie się nie mieści.</div></details>
+      <li>Ustaw w części A wszystkie bity na 1. Jaki to adres i jaka liczba? Dlaczego w żadnym bajcie nie da się zapisać 256?
+        <details class="odp"><summary>Wskazówka</summary><div>Jaka jest największa liczba na 8 bitach?</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>To 255.255.255.255, czyli liczba 2³² − 1 = 4 294 967 295. W jednym bajcie największa liczba to 11111111₂ = 255. 256 = 100000000₂ wymaga 9 bitów, więc w bajcie się nie mieści.</div></details>
       </li>
-      <li>Ile urządzeń z adresem IP masz przy sobie i w domu? Czy wystarczyłoby dla wszystkich ludzi 2<sup>32</sup> adresów?
-        <details class="odp"><summary>Wskazówka</summary><div>Ile urządzeń przypada na jedną osobę i ilu jest ludzi na świecie?</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Zwykle kilka: telefon, laptop, telewizor, router, zegarek. Ludzi jest ok. 8 miliardów, a adresów IPv4 tylko ok. 4,3 miliarda, więc nie wystarczyłoby nawet po jednym na osobę. Dlatego używa się NAT (wiele urządzeń za jednym adresem) i IPv6 ze 128-bitowymi adresami.</div></details>
+      <li>Ile urządzeń z adresem IP masz przy sobie i w domu? Czy wystarczyłoby dla wszystkich ludzi 2<sup>32</sup> adresów?
+        <details class="odp"><summary>Wskazówka</summary><div>Ile urządzeń przypada na jedną osobę i ilu jest ludzi na świecie?</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Zwykle kilka: telefon, laptop, telewizor, router, zegarek. Ludzi jest ok. 8 miliardów, a adresów IPv4 tylko ok. 4,3 miliarda, więc nie wystarczyłoby nawet po jednym na osobę. Dlatego używa się NAT (wiele urządzeń za jednym adresem) i IPv6 ze 128-bitowymi adresami.</div></details>
       </li>
-      <li>Każde dołożenie jednego bitu podwaja liczbę adresów. O ile bitów trzeba wydłużyć adres, żeby było ich 1000 razy więcej? (Przypomnij sobie 2<sup>10</sup> z W3).
+      <li>Każde dołożenie jednego bitu podwaja liczbę adresów. O ile bitów trzeba wydłużyć adres, żeby było ich 1000 razy więcej? (Przypomnij sobie 2<sup>10</sup> z W3).
         <details class="odp"><summary>Wskazówka</summary><div>2¹⁰ = 1024 ≈ 1000.</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>O 10 bitów, bo 2¹⁰ = 1024 ≈ 1000. Każdy bit podwaja liczbę adresów, a 10 podwojeń daje ok. 1000 razy więcej. Tak samo jak 1 KiB = 2¹⁰ B ≈ 1000 B.</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>O 10 bitów, bo 2¹⁰ = 1024 ≈ 1000. Każdy bit podwaja liczbę adresów, a 10 podwojeń daje ok. 1000 razy więcej. Tak samo jak 1 KiB = 2¹⁰ B ≈ 1000 B.</div></details>
       </li>
     </ol>
   </div>
-  <p class="src">Slajd „Adres IP i port” (W12). Kurose, Ross, rozdz. 3 (porty) i 4 (IPv4, NAT, IPv6); RFC 791 (IPv4), RFC 8200 (IPv6), RFC 5737 (adresy do dokumentacji). Maski i podsieci: ćwiczenia.</p>
+  <p class="src">Slajd „Adres IP i port” (W12). Kurose, Ross, rozdz. 3 (porty) i 4 (IPv4, NAT, IPv6); RFC 791 (IPv4), RFC 8200 (IPv6), RFC 5737 (adresy do dokumentacji). Maski i podsieci: ćwiczenia.</p>
 </section>
 
 <section id="v-trasowanie" hidden>
-  <h2>4. Trasowanie: Dijkstra w routerze</h2>
-  <p class="lead">W protokole OSPF każdy router zna mapę sieci (koszty łączy) i sam liczy najkrótsze ścieżki algorytmem Dijkstry z W10. Z wyniku buduje tablicę przekazywania: dla każdego celu — przez którego sąsiada wysłać pakiet.</p>
+  <h2>4. Trasowanie: Dijkstra w routerze</h2>
+  <p class="lead">W protokole OSPF każdy router zna mapę sieci (koszty łączy) i sam liczy najkrótsze ścieżki algorytmem Dijkstry z W10. Z wyniku buduje tablicę przekazywania: dla każdego celu — przez którego sąsiada wysłać pakiet.</p>
 
   <div class="card">
     <div class="row">
@@ -818,7 +821,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 
   <div class="card">
     <h3>Obciążenie łączy</h3>
-    <p class="small muted">Każda z 15 par routerów wysyła ruch najtańszą trasą. Ile tras przechodzi przez każde łącze? W nawiasie: zmiana względem sieci ze slajdu. Zepsuj łącze i zobacz, dokąd przeniesie się ruch.</p>
+    <p class="small muted">Każda z 15 par routerów wysyła ruch najtańszą trasą. Ile tras przechodzi przez każde łącze? W nawiasie: zmiana względem sieci ze slajdu. Zepsuj łącze i zobacz, dokąd przeniesie się ruch.</p>
     <div class="hbars" id="trObc"></div>
     <p class="small muted" id="trObcOpis"></p>
   </div>
@@ -826,35 +829,35 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
   <div class="think">
     <h3>Do przemyślenia</h3>
     <ol>
-      <li>Najtańsza trasa A → F ma koszt 11 i pięć przeskoków. Dlaczego router nie wybiera trasy A–B–D–F z trzema przeskokami?
-        <details class="odp"><summary>Wskazówka</summary><div>Policz koszt trasy A–B–D–F z wag na łączach.</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Bo OSPF szuka najmniejszego kosztu, a nie najmniejszej liczby przeskoków. A–B–D–F kosztuje 2 + 7 + 3 = 12, a trasa przez C, E i D tylko 11. Koszt łącza może odzwierciedlać np. jego przepustowość albo opóźnienie, więc krótsza liczbą przeskoków trasa nie musi być najlepsza.</div></details>
+      <li>Najtańsza trasa A → F ma koszt 11 i pięć przeskoków. Dlaczego router nie wybiera trasy A–B–D–F z trzema przeskokami?
+        <details class="odp"><summary>Wskazówka</summary><div>Policz koszt trasy A–B–D–F z wag na łączach.</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Bo OSPF szuka najmniejszego kosztu, a nie najmniejszej liczby przeskoków. A–B–D–F kosztuje 2 + 7 + 3 = 12, a trasa przez C, E i D tylko 11. Koszt łącza może odzwierciedlać np. jego przepustowość albo opóźnienie, więc krótsza liczbą przeskoków trasa nie musi być najlepsza.</div></details>
       </li>
-      <li>Zepsuj łącze D–E. Które wpisy w tablicy routera A się zmieniły? A które zostały, choć zmienił się ich koszt?
-        <details class="odp"><summary>Wskazówka</summary><div>Porównaj tablicę A przed awarią i po niej: kolumnę „przez którego sąsiada” i kolumnę kosztu osobno.</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Kolumna „wyślij przez” się nie zmienia: do każdego celu A nadal wysyła przez B. Zmieniają się tylko koszty: D z 8 na 9 (teraz przez B–D) i F z 11 na 12. Router A nie musi nic zmieniać u siebie, choć dalsza część trasy biegnie inaczej. Decyduje o niej router B.</div></details>
+      <li>Zepsuj łącze D–E. Które wpisy w tablicy routera A się zmieniły? A które zostały, choć zmienił się ich koszt?
+        <details class="odp"><summary>Wskazówka</summary><div>Porównaj tablicę A przed awarią i po niej: kolumnę „przez którego sąsiada” i kolumnę kosztu osobno.</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Kolumna „wyślij przez” się nie zmienia: do każdego celu A nadal wysyła przez B. Zmieniają się tylko koszty: D z 8 na 9 (teraz przez B–D) i F z 11 na 12. Router A nie musi nic zmieniać u siebie, choć dalsza część trasy biegnie inaczej. Decyduje o niej router B.</div></details>
       </li>
-      <li>Zepsuj tyle łączy, żeby F stał się nieosiągalny. Co wtedy zrobi router z pakietem do F?
+      <li>Zepsuj tyle łączy, żeby F stał się nieosiągalny. Co wtedy zrobi router z pakietem do F?
         <details class="odp"><summary>Wskazówka</summary><div>Jaki wpis ma tablica przekazywania dla celu, do którego nie prowadzi żadna droga?</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Dla F nie ma wpisu w tablicy, więc router nie ma dokąd go wysłać. Odrzuca pakiet i zwykle odsyła nadawcy komunikat „cel nieosiągalny” (ICMP). Pakiet nie krąży w kółko, bo każdy router sprawdza tablicę, a TTL i tak ograniczyłby jego wędrówkę.</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Dla F nie ma wpisu w tablicy, więc router nie ma dokąd go wysłać. Odrzuca pakiet i zwykle odsyła nadawcy komunikat „cel nieosiągalny” (ICMP). Pakiet nie krąży w kółko, bo każdy router sprawdza tablicę, a TTL i tak ograniczyłby jego wędrówkę.</div></details>
       </li>
-      <li>Zepsuj łącze B–C. Które łącze przejmuje najwięcej tras? Co się z nim stanie, jeśli już wcześniej było prawie pełne (moduł „Korek w sieci”)? Żaden router o tym nie zdecydował — to skutek wielu niezależnych obliczeń.
-        <details class="odp"><summary>Wskazówka</summary><div>Patrz na tabelę obciążenia łączy i kolumnę zmian po zepsuciu B–C.</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Najwięcej tras przejmuje łącze B–D, przez które wcześniej nie szła żadna najtańsza trasa. Jeśli było już prawie pełne, czas w kolejce rośnie gwałtownie (1 / (1 − ρ)) i pakiety zaczynają ginąć. Żaden router nie postanowił go przeciążyć. Każdy policzył swoje najtańsze trasy osobno, a suma tych decyzji skupiła ruch na jednym łączu.</div></details>
+      <li>Zepsuj łącze B–C. Które łącze przejmuje najwięcej tras? Co się z nim stanie, jeśli już wcześniej było prawie pełne (moduł „Korek w sieci”)? Żaden router o tym nie zdecydował — to skutek wielu niezależnych obliczeń.
+        <details class="odp"><summary>Wskazówka</summary><div>Patrz na tabelę obciążenia łączy i kolumnę zmian po zepsuciu B–C.</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Najwięcej tras przejmuje łącze B–D, przez które wcześniej nie szła żadna najtańsza trasa. Jeśli było już prawie pełne, czas w kolejce rośnie gwałtownie (1 / (1 − ρ)) i pakiety zaczynają ginąć. Żaden router nie postanowił go przeciążyć. Każdy policzył swoje najtańsze trasy osobno, a suma tych decyzji skupiła ruch na jednym łączu.</div></details>
       </li>
     </ol>
   </div>
-  <p class="src">Kurose, Ross, rozdz. 4.1, 5.2.1 i 5.3 (przekazywanie, trasowanie stanu łączy, OSPF); E. W. Dijkstra, Numer. Math. 1, 1959. Sieć i koszty ze slajdu W12.</p>
+  <p class="src">Kurose, Ross, rozdz. 4.1, 5.2.1 i 5.3 (przekazywanie, trasowanie stanu łączy, OSPF); E. W. Dijkstra, Numer. Math. 1, 1959. Sieć i koszty ze slajdu W12.</p>
 </section>
 
 <!-- ═══════════════════ 4. DNS ═══════════════════ -->
 <section id="v-dns" hidden>
-  <h2>5. DNS i transport</h2>
+  <h2>5. DNS i transport</h2>
   <p class="lead">Twój komputer pyta lokalny serwer DNS. Ten, jeśli nie zna odpowiedzi, schodzi po drzewie nazw: serwer główny → serwery domeny najwyższego poziomu → … → serwer domeny. Odpowiedzi zapamiętuje na czas TTL.</p>
-  <aside class="pulapka" aria-label="Pułapka"><div><p class="pul-tyt">Pułapka! <span>„kłódka = strona godna zaufania”</span></p><p>Kłódka oznacza szyfrowane połączenie z serwerem tej domeny. Nie mówi, czy właściciel domeny jest uczciwy.</p><p class="pul-zr">Wykład 12, slajd 19</p></div></aside>
+  <aside class="pulapka" aria-label="Pułapka"><div><p class="pul-tyt">Pułapka! <span>„kłódka = strona godna zaufania”</span></p><p>Kłódka oznacza szyfrowane połączenie z serwerem tej domeny. Nie mówi, czy właściciel domeny jest uczciwy.</p><p class="pul-zr">Wykład 12, slajd 19</p></div></aside>
 
   <div class="card">
-    <h3>Część A: zapytaj o nazwę</h3>
+    <h3>Część A: zapytaj o nazwę</h3>
     <div class="row" id="dnNazwy"></div>
     <div class="row" style="margin-top: 8px">
       <span class="small muted">zegar: <b class="mono" id="dnZegar">0 s</b></span>
@@ -868,7 +871,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
       <div><div class="small muted">pamięć podręczna lokalnego serwera DNS</div><div class="scroll-x"><table class="t" id="dnCache"></table></div></div>
     </div>
     <div class="stats" id="dnStaty"></div>
-    <p class="small muted">Nazwy są prawdziwe, ale adresy IP i czasy TTL są przykładowe (pule do dokumentacji z RFC 5737). Prawdziwy adres sprawdzisz w Pythonie: <span class="mono">socket.gethostbyname("swps.edu.pl")</span>.</p>
+    <p class="small muted">Nazwy są prawdziwe, ale adresy IP i czasy TTL są przykładowe (pule do dokumentacji z RFC 5737). Prawdziwy adres sprawdzisz w Pythonie: <span class="mono">socket.gethostbyname("swps.edu.pl")</span>.</p>
   </div>
 
   <div class="card">
@@ -884,35 +887,35 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
   <div class="think">
     <h3>Do przemyślenia</h3>
     <ol>
-      <li>Zapytaj o <span class="mono">swps.edu.pl</span>, a potem o <span class="mono">uw.edu.pl</span>. Dlaczego drugie zapytanie potrzebuje mniej kroków, choć tej nazwy jeszcze nie było?
-        <details class="odp"><summary>Wskazówka</summary><div>Zajrzyj do pamięci podręcznej lokalnego serwera po pierwszym zapytaniu. Co już w niej jest oprócz swps.edu.pl?</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Po pierwszym zapytaniu lokalny serwer zapamiętał nie tylko adres swps.edu.pl, ale też to, które serwery obsługują pl i edu.pl. Pytając o uw.edu.pl, idzie od razu do serwera edu.pl i pomija serwer główny oraz serwer pl. Wspólna część nazwy oszczędza kroki.</div></details>
+      <li>Zapytaj o <span class="mono">swps.edu.pl</span>, a potem o <span class="mono">uw.edu.pl</span>. Dlaczego drugie zapytanie potrzebuje mniej kroków, choć tej nazwy jeszcze nie było?
+        <details class="odp"><summary>Wskazówka</summary><div>Zajrzyj do pamięci podręcznej lokalnego serwera po pierwszym zapytaniu. Co już w niej jest oprócz swps.edu.pl?</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Po pierwszym zapytaniu lokalny serwer zapamiętał nie tylko adres swps.edu.pl, ale też to, które serwery obsługują pl i edu.pl. Pytając o uw.edu.pl, idzie od razu do serwera edu.pl i pomija serwer główny oraz serwer pl. Wspólna część nazwy oszczędza kroki.</div></details>
       </li>
-      <li>Krótki TTL czy długi? Co zyskuje, a co traci właściciel domeny, który często zmienia adres serwera?
-        <details class="odp"><summary>Wskazówka</summary><div>Co się dzieje z adresem zapamiętanym przed zmianą, dopóki nie minie TTL?</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Krótki TTL: nowy adres szybko dociera do wszystkich, ale serwery DNS pytają częściej, więc jest więcej ruchu i dłuższe pierwsze otwarcie strony. Długi TTL: mniej zapytań i szybsze odpowiedzi z pamięci, ale po zmianie adresu część osób przez długi czas trafia pod stary. Kto często zmienia adres, wybiera krótki TTL i płaci za to liczbą zapytań.</div></details>
+      <li>Krótki TTL czy długi? Co zyskuje, a co traci właściciel domeny, który często zmienia adres serwera?
+        <details class="odp"><summary>Wskazówka</summary><div>Co się dzieje z adresem zapamiętanym przed zmianą, dopóki nie minie TTL?</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Krótki TTL: nowy adres szybko dociera do wszystkich, ale serwery DNS pytają częściej, więc jest więcej ruchu i dłuższe pierwsze otwarcie strony. Długi TTL: mniej zapytań i szybsze odpowiedzi z pamięci, ale po zmianie adresu część osób przez długi czas trafia pod stary. Kto często zmienia adres, wybiera krótki TTL i płaci za to liczbą zapytań.</div></details>
       </li>
-      <li>Nazwy tworzą drzewo. Czym schodzenie po drzewie DNS przypomina szukanie w drzewie BST z W9, a czym się różni?
-        <details class="odp"><summary>Wskazówka</summary><div>Ile dzieci ma węzeł w BST, a ile w drzewie nazw? Jak wybiera się, w którą stronę zejść?</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Podobieństwo: w obu schodzi się od korzenia, a każdy krok zawęża poszukiwanie do jednego poddrzewa, więc kroków jest tyle, ile poziomów. Różnice: w DNS węzeł może mieć tysiące dzieci, a kierunek wybiera się po etykiecie nazwy (pl, edu, swps), a nie przez porównanie „mniejsze/większe”. Do tego każdą część drzewa obsługuje inny serwer i odpowiedzi są zapamiętywane.</div></details>
+      <li>Nazwy tworzą drzewo. Czym schodzenie po drzewie DNS przypomina szukanie w drzewie BST z W9, a czym się różni?
+        <details class="odp"><summary>Wskazówka</summary><div>Ile dzieci ma węzeł w BST, a ile w drzewie nazw? Jak wybiera się, w którą stronę zejść?</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Podobieństwo: w obu schodzi się od korzenia, a każdy krok zawęża poszukiwanie do jednego poddrzewa, więc kroków jest tyle, ile poziomów. Różnice: w DNS węzeł może mieć tysiące dzieci, a kierunek wybiera się po etykiecie nazwy (pl, edu, swps), a nie przez porównanie „mniejsze/większe”. Do tego każdą część drzewa obsługuje inny serwer i odpowiedzi są zapamiętywane.</div></details>
       </li>
     </ol>
   </div>
-  <p class="src">P. Mockapetris, RFC 1034 i RFC 1035, 1987; Kurose, Ross, rozdz. 2.2 (HTTP), 2.4 (DNS), 3 (TCP i UDP); RFC 9110 (kody odpowiedzi HTTP).</p>
+  <p class="src">P. Mockapetris, RFC 1034 i RFC 1035, 1987; Kurose, Ross, rozdz. 2.2 (HTTP), 2.4 (DNS), 3 (TCP i UDP); RFC 9110 (kody odpowiedzi HTTP).</p>
 </section>
 
 <!-- ═══════════════════ 5. OPÓŹNIENIE ═══════════════════ -->
 <section id="v-opoznienie" hidden>
   <h2>6. Kalkulator opóźnień</h2>
-  <p class="lead">Transmisja d<sub>trans</sub> = L / R zależy od rozmiaru danych i przepustowości, a nie od odległości. Propagacja d<sub>prop</sub> = s / v zależy od odległości, a nie od rozmiaru. Pomijamy kolejki i przetwarzanie.</p>
-  <aside class="pulapka" aria-label="Pułapka"><div><p class="pul-tyt">Pułapka! <span>„przepustowość = szybkość”</span></p><p>Szybsze łącze skraca transmisję, ale nie propagację. Krótkie wiadomości ogranicza odległość, duże pliki — przepustowość.</p><p class="pul-zr">Wykład 12, slajd 23</p></div></aside>
+  <p class="lead">Transmisja d<sub>trans</sub> = L / R zależy od rozmiaru danych i przepustowości, a nie od odległości. Propagacja d<sub>prop</sub> = s / v zależy od odległości, a nie od rozmiaru. Pomijamy kolejki i przetwarzanie.</p>
+  <aside class="pulapka" aria-label="Pułapka"><div><p class="pul-tyt">Pułapka! <span>„przepustowość = szybkość”</span></p><p>Szybsze łącze skraca transmisję, ale nie propagację. Krótkie wiadomości ogranicza odległość, duże pliki — przepustowość.</p><p class="pul-zr">Wykład 12, slajd 23</p></div></aside>
   <details class="przyp">
     <summary>Przypomnienie: jednostki</summary>
     <ul>
-      <li>1 bajt (B) = 8 bitów (b). Przepustowość podaje się w bitach na sekundę: 1 Mb/s = 10⁶ b/s, 1 Gb/s = 10⁹ b/s.</li>
-      <li>Przykład transmisji: pakiet 1500 B = 12 000 b. Łączem 10 Mb/s: 12 000 / 10⁷ s = 0,0012 s = 1,2 ms.</li>
-      <li>Przykład propagacji: 2 · 10⁸ m/s to 200 000 km/s, więc 1000 km światłowodu sygnał pokonuje w 5 ms.</li>
-      <li>1 ms = 0,001 s. RTT to czas tam i z powrotem, czyli 2 · d<sub>prop</sub>, gdy pomijamy transmisję i kolejki.</li>
+      <li>1 bajt (B) = 8 bitów (b). Przepustowość podaje się w bitach na sekundę: 1 Mb/s = 10⁶ b/s, 1 Gb/s = 10⁹ b/s.</li>
+      <li>Przykład transmisji: pakiet 1500 B = 12 000 b. Łączem 10 Mb/s: 12 000 / 10⁷ s = 0,0012 s = 1,2 ms.</li>
+      <li>Przykład propagacji: 2 · 10⁸ m/s to 200 000 km/s, więc 1000 km światłowodu sygnał pokonuje w 5 ms.</li>
+      <li>1 ms = 0,001 s. RTT to czas tam i z powrotem, czyli 2 · d<sub>prop</sub>, gdy pomijamy transmisję i kolejki.</li>
     </ul>
   </details>
 
@@ -940,37 +943,37 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
     <p id="ozWyj"></p>
     <div class="row"><button type="button" class="btn ghost" id="ozNowe">Nowe zadanie</button></div>
     <div class="stats"><div class="stat"><div class="k">poprawne</div><div class="v" id="ozOk">0</div></div><div class="stat"><div class="k">zadania</div><div class="v" id="ozIle">0</div></div></div>
-    <p class="small muted">Mini-zadania ze slajdu (Sydney) tu nie ma — policz je na kartce.</p>
+    <p class="small muted">Mini-zadania ze slajdu (Sydney) tu nie ma — policz je na kartce.</p>
   </div>
 
   <div class="think">
     <h3>Do przemyślenia</h3>
     <ol>
-      <li>Dla pakietu 1500 B do Nowego Jorku: o ile skróci opóźnienie łącze 10 razy szybsze? A o ile przy pliku 100 MB?
-        <details class="odp"><summary>Wskazówka</summary><div>Odczytaj osobno d_trans i d_prop. Którą część zmienia szybsze łącze?</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Dla 1500 B łączem 100 Mb/s d_trans to 0,12 ms, a d_prop do Nowego Jorku 34,3 ms. Łącze 10 razy szybsze skraca transmisję do 0,012 ms, czyli zyskujesz ok. 0,1 ms z 34,4 ms, prawie nic. Dla 100 MB transmisja trwa 8 s, a po przyspieszeniu 0,8 s, więc zyskujesz ok. 7,2 s. Szybsze łącze pomaga przy dużych plikach, a przy małych pakietach liczy się odległość.</div></details>
+      <li>Dla pakietu 1500 B do Nowego Jorku: o ile skróci opóźnienie łącze 10 razy szybsze? A o ile przy pliku 100 MB?
+        <details class="odp"><summary>Wskazówka</summary><div>Odczytaj osobno d_trans i d_prop. Którą część zmienia szybsze łącze?</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Dla 1500 B łączem 100 Mb/s d_trans to 0,12 ms, a d_prop do Nowego Jorku 34,3 ms. Łącze 10 razy szybsze skraca transmisję do 0,012 ms, czyli zyskujesz ok. 0,1 ms z 34,4 ms, prawie nic. Dla 100 MB transmisja trwa 8 s, a po przyspieszeniu 0,8 s, więc zyskujesz ok. 7,2 s. Szybsze łącze pomaga przy dużych plikach, a przy małych pakietach liczy się odległość.</div></details>
       </li>
-      <li>Nawet w próżni (3·10⁸ m/s) RTT do Tokio przekracza próg 0,1 s, gdy otwarcie strony wymaga kilku RTT. Co mogą zrobić duże serwisy?
-        <details class="odp"><summary>Wskazówka</summary><div>Czego nie da się przyspieszyć, a co da się skrócić albo usunąć?</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Prędkości światła nie da się zwiększyć, więc trzeba skrócić drogę albo zmniejszyć liczbę wymian. Duże serwisy stawiają serwery i kopie treści blisko użytkowników (CDN), utrzymują otwarte połączenia, łączą uzgodnienia w jedno (QUIC, HTTP/3) i zapamiętują odpowiedzi DNS. Tokio w próżni to ok. 57 ms RTT, więc 4 RTT to ok. 230 ms.</div></details>
+      <li>Nawet w próżni (3·10⁸ m/s) RTT do Tokio przekracza próg 0,1 s, gdy otwarcie strony wymaga kilku RTT. Co mogą zrobić duże serwisy?
+        <details class="odp"><summary>Wskazówka</summary><div>Czego nie da się przyspieszyć, a co da się skrócić albo usunąć?</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Prędkości światła nie da się zwiększyć, więc trzeba skrócić drogę albo zmniejszyć liczbę wymian. Duże serwisy stawiają serwery i kopie treści blisko użytkowników (CDN), utrzymują otwarte połączenia, łączą uzgodnienia w jedno (QUIC, HTTP/3) i zapamiętują odpowiedzi DNS. Tokio w próżni to ok. 57 ms RTT, więc 4 RTT to ok. 230 ms.</div></details>
       </li>
-      <li>Polecenie traceroute z otwarcia pokazało rzeczywiste czasy. Dlaczego są większe niż wynik kalkulatora?
-        <details class="odp"><summary>Wskazówka</summary><div>Czego kalkulator nie liczy i jaką drogą naprawdę biegną kable?</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Kalkulator liczy drogę po kole wielkim i pomija kolejki, przetwarzanie i transmisję. Prawdziwe kable biegną okrężnie, wzdłuż dróg i dna morza, a trasa przechodzi przez wiele routerów, z których każdy dokłada czas w kolejce i na przetwarzanie. Do tego traceroute mierzy tam i z powrotem przez te same opóźnienia.</div></details>
+      <li>Polecenie traceroute z otwarcia pokazało rzeczywiste czasy. Dlaczego są większe niż wynik kalkulatora?
+        <details class="odp"><summary>Wskazówka</summary><div>Czego kalkulator nie liczy i jaką drogą naprawdę biegną kable?</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Kalkulator liczy drogę po kole wielkim i pomija kolejki, przetwarzanie i transmisję. Prawdziwe kable biegną okrężnie, wzdłuż dróg i dna morza, a trasa przechodzi przez wiele routerów, z których każdy dokłada czas w kolejce i na przetwarzanie. Do tego traceroute mierzy tam i z powrotem przez te same opóźnienia.</div></details>
       </li>
     </ol>
   </div>
-  <p class="src">Kurose, Ross, rozdz. 1.4 (opóźnienia, analogia z karawaną). Odległości: po kole wielkim (wzór haversine) między centrami miast, zaokrąglone do km.</p>
+  <p class="src">Kurose, Ross, rozdz. 1.4 (opóźnienia, analogia z karawaną). Odległości: po kole wielkim (wzór haversine) między centrami miast, zaokrąglone do km.</p>
 </section>
 
 <!-- ═══════════════════ 7. OTWARCIE STRONY ═══════════════════ -->
 <section id="v-otwarcie" hidden>
   <h2>7. Otwarcie strony krok po kroku</h2>
-  <p class="lead">Wpisujesz <span class="mono">https://www.swps.edu.pl</span>, a przeglądarka nic nie pamięta. Zanim zobaczysz stronę, kilka razy wymienia z siecią wiadomości tam i z powrotem. Każda taka wymiana trwa co najmniej jeden RTT, a RTT zależy od odległości (kalkulator opóźnień).</p>
+  <p class="lead">Wpisujesz <span class="mono">https://www.swps.edu.pl</span>, a przeglądarka nic nie pamięta. Zanim zobaczysz stronę, kilka razy wymienia z siecią wiadomości tam i z powrotem. Każda taka wymiana trwa co najmniej jeden RTT, a RTT zależy od odległości (kalkulator opóźnień).</p>
 
   <div class="card">
-    <h3>Część A: ułóż kroki w kolejności</h3>
-    <p class="small muted">Klikaj kroki w kolejności, w jakiej się dzieją. To zadanie ze slajdu „Ułóż kroki w kolejności”.</p>
+    <h3>Część A: ułóż kroki w kolejności</h3>
+    <p class="small muted">Klikaj kroki w kolejności, w jakiej się dzieją. To zadanie ze slajdu „Ułóż kroki w kolejności”.</p>
     <div class="row odp" id="otKarty"></div>
     <ol class="otkol" id="otKol" aria-label="Twoja kolejność"></ol>
     <div class="row"><button type="button" class="btn ghost small" id="otCofnij">Cofnij</button><button type="button" class="btn ghost small" id="otOdNowa">Od nowa</button></div>
@@ -989,40 +992,40 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
     <div class="otos" id="otOs"></div>
     <ol class="otleg" id="otLeg"></ol>
     <p id="otOpis" aria-live="polite"></p>
-    <p class="small muted">Uproszczenie jak na slajdzie: każdy krok to 1 RTT do serwera w wybranym mieście (światłowód, 2·10⁸ m/s, po kole wielkim). Pomijamy transmisję, kolejki i przetwarzanie, więc prawdziwy czas jest dłuższy. Lokalny serwer DNS jest zwykle bliżej niż serwer strony, ale bywa, że sam musi pytać dalej.</p>
+    <p class="small muted">Uproszczenie jak na slajdzie: każdy krok to 1 RTT do serwera w wybranym mieście (światłowód, 2·10⁸ m/s, po kole wielkim). Pomijamy transmisję, kolejki i przetwarzanie, więc prawdziwy czas jest dłuższy. Lokalny serwer DNS jest zwykle bliżej niż serwer strony, ale bywa, że sam musi pytać dalej.</p>
   </div>
 
   <div class="think">
     <h3>Do przemyślenia</h3>
     <ol>
-      <li>Dla Nowego Jorku szybsze łącze nie skróci żadnego z tych kroków. Dlaczego? Co by pomogło?
-        <details class="odp"><summary>Wskazówka</summary><div>Z czego składa się jeden RTT i co z tego zależy od przepustowości?</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Każdy krok to krótka wiadomość tam i z powrotem, a jej czas to prawie sama propagacja (68,5 ms RTT), a nie transmisja. Szybsze łącze skraca transmisję, której tu prawie nie ma. Pomaga bliższy serwer (CDN) albo mniej wymian: zapamiętany adres z DNS i HTTP/3, które łączy TCP i TLS.</div></details>
+      <li>Dla Nowego Jorku szybsze łącze nie skróci żadnego z tych kroków. Dlaczego? Co by pomogło?
+        <details class="odp"><summary>Wskazówka</summary><div>Z czego składa się jeden RTT i co z tego zależy od przepustowości?</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Każdy krok to krótka wiadomość tam i z powrotem, a jej czas to prawie sama propagacja (68,5 ms RTT), a nie transmisja. Szybsze łącze skraca transmisję, której tu prawie nie ma. Pomaga bliższy serwer (CDN) albo mniej wymian: zapamiętany adres z DNS i HTTP/3, które łączy TCP i TLS.</div></details>
       </li>
-      <li>Duże serwisy trzymają kopie stron w wielu miastach (CDN). Wybierz Frankfurt zamiast Nowego Jorku: ile razy krócej czekasz?
+      <li>Duże serwisy trzymają kopie stron w wielu miastach (CDN). Wybierz Frankfurt zamiast Nowego Jorku: ile razy krócej czekasz?
         <details class="odp"><summary>Wskazówka</summary><div>Porównaj liczby „strona po co najmniej” dla obu miast.</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Frankfurt jest ok. 890 km od Warszawy, a Nowy Jork 6854 km. Otwarcie trwa ok. 36 ms zamiast 274 ms, czyli ok. 7,7 razy krócej. To poniżej progu 0,1 s, więc strona wydaje się natychmiastowa.</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Frankfurt jest ok. 890 km od Warszawy, a Nowy Jork 6854 km. Otwarcie trwa ok. 36 ms zamiast 274 ms, czyli ok. 7,7 razy krócej. To poniżej progu 0,1 s, więc strona wydaje się natychmiastowa.</div></details>
       </li>
-      <li>Które dwa ustawienia razem zbijają otwarcie strony z Nowego Jorku najbliżej progu 0,1 s? Czy udaje się zejść poniżej?
-        <details class="odp"><summary>Wskazówka</summary><div>Zaznacz oba pola wyboru i odczytaj liczbę RTT oraz czas.</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Zapamiętany adres z DNS i HTTP/3 razem zostawiają 2 RTT zamiast 4, czyli ok. 137 ms. To połowa wcześniejszego czasu, ale nadal ponad 0,1 s. Żeby zejść poniżej progu, potrzebny jest bliższy serwer.</div></details>
+      <li>Które dwa ustawienia razem zbijają otwarcie strony z Nowego Jorku najbliżej progu 0,1 s? Czy udaje się zejść poniżej?
+        <details class="odp"><summary>Wskazówka</summary><div>Zaznacz oba pola wyboru i odczytaj liczbę RTT oraz czas.</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Zapamiętany adres z DNS i HTTP/3 razem zostawiają 2 RTT zamiast 4, czyli ok. 137 ms. To połowa wcześniejszego czasu, ale nadal ponad 0,1 s. Żeby zejść poniżej progu, potrzebny jest bliższy serwer.</div></details>
       </li>
     </ol>
   </div>
-  <p class="src">Slajdy „Ułóż kroki w kolejności”, „Przykład: Warszawa – Nowy Jork” i „Ile czekania zniesie człowiek?” (W12). Kurose, Ross, rozdz. 2.2 (HTTP i RTT), 2.6.3 (CDN), 3 (TCP); RFC 8446 (TLS 1.3), RFC 9000 (QUIC).</p>
+  <p class="src">Slajdy „Ułóż kroki w kolejności”, „Przykład: Warszawa – Nowy Jork” i „Ile czekania zniesie człowiek?” (W12). Kurose, Ross, rozdz. 2.2 (HTTP i RTT), 2.6.3 (CDN), 3 (TCP); RFC 8446 (TLS 1.3), RFC 9000 (QUIC).</p>
 </section>
 
 <!-- ═══════════════════ 6. CZEKANIE ═══════════════════ -->
 <section id="v-czekanie" hidden>
   <h2>8. Ile czekania zniesiesz?</h2>
-  <p class="lead">Klikasz przycisk, a „serwer” odpowiada po chwili — od kilkudziesięciu milisekund do kilku sekund. Po każdej odpowiedzi oceń, jak odbierasz czekanie. Na końcu zobaczysz swoje progi.</p>
+  <p class="lead">Klikasz przycisk, a „serwer” odpowiada po chwili — od kilkudziesięciu milisekund do kilku sekund. Po każdej odpowiedzi oceń, jak odbierasz czekanie. Na końcu zobaczysz swoje progi.</p>
 
   <div class="card" id="czIntro">
     <h3>Zasady</h3>
     <ul>
-      <li>24 próby, ok. 2 minuty. Kliknij „Wyślij zapytanie”, poczekaj na odpowiedź i wybierz jedną z trzech ocen.</li>
-      <li>Nie ma dobrych ani złych odpowiedzi — pytamy o Twoje wrażenie.</li>
-      <li>Najlepiej rób to w ciszy i bez innych kart w tle.</li>
+      <li>24 próby, ok. 2 minuty. Kliknij „Wyślij zapytanie”, poczekaj na odpowiedź i wybierz jedną z trzech ocen.</li>
+      <li>Nie ma dobrych ani złych odpowiedzi — pytamy o Twoje wrażenie.</li>
+      <li>Najlepiej rób to w ciszy i bez innych kart w tle.</li>
     </ul>
     <button type="button" class="btn" id="czStart">Zaczynamy</button>
   </div>
@@ -1050,54 +1053,54 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 
   <div class="card most">
     <h3>Psychologia ↔ informatyka: progi czasu odpowiedzi</h3>
-    <p>R. B. Miller (1968) i S. K. Card z zespołem (1991) opisali trzy orientacyjne progi: ok. <b>0,1 s</b> — reakcja wydaje się natychmiastowa; ok. <b>1 s</b> — opóźnienie zauważalne, ale tok myślenia nie zostaje przerwany; ok. <b>10 s</b> — granica utrzymania uwagi na zadaniu. Tego trzeciego progu ten pomiar nie sprawdza: najdłuższe czekanie trwa tu 4 s.</p>
-    <p class="small"><b>Reguły orientacyjne.</b> Progi to praktyczne wskazówki projektowe, a nie ścisłe prawa; zależą od zadania i oczekiwań. Twoje oceny zależą też od tego, jakie czasy pojawiły się wcześniej w tym pomiarze.</p>
+    <p>R. B. Miller (1968) i S. K. Card z zespołem (1991) opisali trzy orientacyjne progi: ok. <b>0,1 s</b> — reakcja wydaje się natychmiastowa; ok. <b>1 s</b> — opóźnienie zauważalne, ale tok myślenia nie zostaje przerwany; ok. <b>10 s</b> — granica utrzymania uwagi na zadaniu. Tego trzeciego progu ten pomiar nie sprawdza: najdłuższe czekanie trwa tu 4 s.</p>
+    <p class="small"><b>Reguły orientacyjne.</b> Progi to praktyczne wskazówki projektowe, a nie ścisłe prawa; zależą od zadania i oczekiwań. Twoje oceny zależą też od tego, jakie czasy pojawiły się wcześniej w tym pomiarze.</p>
   </div>
 
   <div class="think">
     <h3>Do przemyślenia</h3>
     <ol>
-      <li>Gdzie wypadł Twój próg „natychmiast”? Czy jest bliżej 0,1 s czy 1 s?
-        <details class="odp"><summary>Wskazówka</summary><div>Odczytaj w wyniku, przy jakim czasie „natychmiast” przestało być najczęstszą oceną.</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>To zależy od Twojego wyniku. U wielu osób granica „natychmiast” wypada w okolicy 0,1–0,3 s, czyli bliżej 0,1 s. Wynik zależy jednak od zadania, nastawienia i tego, jakie czasy pojawiły się wcześniej w pomiarze.</div></details>
+      <li>Gdzie wypadł Twój próg „natychmiast”? Czy jest bliżej 0,1 s czy 1 s?
+        <details class="odp"><summary>Wskazówka</summary><div>Odczytaj w wyniku, przy jakim czasie „natychmiast” przestało być najczęstszą oceną.</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>To zależy od Twojego wyniku. U wielu osób granica „natychmiast” wypada w okolicy 0,1–0,3 s, czyli bliżej 0,1 s. Wynik zależy jednak od zadania, nastawienia i tego, jakie czasy pojawiły się wcześniej w pomiarze.</div></details>
       </li>
-      <li>Otwarcie strony z Nowego Jorku to co najmniej 4 RTT ≈ 274 ms. Jak oceniasz takie czekanie? A z serwera w Polsce?
-        <details class="odp"><summary>Wskazówka</summary><div>274 ms leży między dwoma progami. Ile RTT do serwera w Polsce?</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>274 ms jest powyżej progu 0,1 s i poniżej 1 s, więc zwykle odbiera się je jako „zauważalnie, ale nie przeszkadza”. Serwer w Polsce ma RTT kilka milisekund, więc 4 RTT to wciąż mniej niż 0,1 s, a otwarcie wydaje się natychmiastowe (jeśli serwer szybko odpowiada).</div></details>
+      <li>Otwarcie strony z Nowego Jorku to co najmniej 4 RTT ≈ 274 ms. Jak oceniasz takie czekanie? A z serwera w Polsce?
+        <details class="odp"><summary>Wskazówka</summary><div>274 ms leży między dwoma progami. Ile RTT do serwera w Polsce?</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>274 ms jest powyżej progu 0,1 s i poniżej 1 s, więc zwykle odbiera się je jako „zauważalnie, ale nie przeszkadza”. Serwer w Polsce ma RTT kilka milisekund, więc 4 RTT to wciąż mniej niż 0,1 s, a otwarcie wydaje się natychmiastowe (jeśli serwer szybko odpowiada).</div></details>
       </li>
       <li>Kręcący się wskaźnik ładowania nie skraca czekania. Dlaczego mimo to projektanci go dodają?
         <details class="odp"><summary>Wskazówka</summary><div>Co użytkownik wie bez wskaźnika, gdy nic się nie dzieje?</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Wskaźnik daje informację zwrotną: system działa, nie zawiesił się. Bez niego użytkownik nie wie, czy kliknięcie zadziałało, czeka w niepewności i często klika jeszcze raz albo odświeża, co dodatkowo obciąża serwer (zob. moduł „Dlaczego zapisy zwalniają?”). Czekanie z widocznym postępem wydaje się też krótsze i mniej frustrujące.</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Wskaźnik daje informację zwrotną: system działa, nie zawiesił się. Bez niego użytkownik nie wie, czy kliknięcie zadziałało, czeka w niepewności i często klika jeszcze raz albo odświeża, co dodatkowo obciąża serwer (zob. moduł „Dlaczego zapisy zwalniają?”). Czekanie z widocznym postępem wydaje się też krótsze i mniej frustrujące.</div></details>
       </li>
     </ol>
   </div>
-  <p class="src">R. B. Miller, <em>Response Time in Man-Computer Conversational Transactions</em>, AFIPS FJCC 33, 1968, s. 267–277; S. K. Card, G. G. Robertson, J. D. Mackinlay, <em>The Information Visualizer, an Information Workspace</em>, CHI 1991.</p>
+  <p class="src">R. B. Miller, <em>Response Time in Man-Computer Conversational Transactions</em>, AFIPS FJCC 33, 1968, s. 267–277; S. K. Card, G. G. Robertson, J. D. Mackinlay, <em>The Information Visualizer, an Information Workspace</em>, CHI 1991.</p>
 </section>
 
 <!-- ═══════════════════ 9. KOREK W SIECI ═══════════════════ -->
 <section id="v-korek" hidden>
-  <h2>9. Korek w sieci</h2>
-  <p class="lead">Router wysyła pakiety po kolei. Gdy przychodzą szybciej, niż łącze je wypycha, czekają w kolejce, a gdy bufor jest pełny — giną. Obciążenie łącza ρ = La / R mówi, jaką część czasu łącze jest zajęte.</p>
+  <h2>9. Korek w sieci</h2>
+  <p class="lead">Router wysyła pakiety po kolei. Gdy przychodzą szybciej, niż łącze je wypycha, czekają w kolejce, a gdy bufor jest pełny — giną. Obciążenie łącza ρ = La / R mówi, jaką część czasu łącze jest zajęte.</p>
   <div class="todo">
     <h3>Co zrobić</h3>
     <ol>
-      <li>W części A przesuwaj obciążenie ρ od 0,5 do 0,95 i patrz, jak rośnie czas w routerze: krzywa modelu 1 / (1 − ρ) i wynik symulacji.</li>
+      <li>W części A przesuwaj obciążenie ρ od 0,5 do 0,95 i patrz, jak rośnie czas w routerze: krzywa modelu 1 / (1 − ρ) i wynik symulacji.</li>
       <li>Przełącz bufor na „10 pakietów”. Czekanie przestaje rosnąć bez końca, ale pojawiają się utracone pakiety.</li>
-      <li>W części B ustaw bardzo różne tempa startowe obu nadawców i obserwuj wykres tempa.</li>
-      <li>Przełącz nadawcę 2 na „nie reaguje (stałe tempo)” i zobacz, kto na tym traci.</li>
+      <li>W części B ustaw bardzo różne tempa startowe obu nadawców i obserwuj wykres tempa.</li>
+      <li>Przełącz nadawcę 2 na „nie reaguje (stałe tempo)” i zobacz, kto na tym traci.</li>
     </ol>
     <p><b>Na co zwrócić uwagę:</b> przy łączu prawie pełnym mały wzrost obciążenia bardzo wydłuża czekanie. TCP dzieli łącze mniej więcej po równo, choć nikt nie mówi nadawcom, ile im wolno.</p>
   </div>
   <details class="przyp">
-    <summary>Przypomnienie: co znaczy ρ i 1 / (1 − ρ)</summary>
+    <summary>Przypomnienie: co znaczy ρ i 1 / (1 − ρ)</summary>
     <ul>
-      <li>ρ = La / R: L to rozmiar pakietu w bitach, a to liczba pakietów przychodzących na sekundę, R to przepustowość łącza w b/s. La to bity napływające w sekundzie, więc ρ mówi, jaką część możliwości łącza zużywa napływ.</li>
+      <li>ρ = La / R: L to rozmiar pakietu w bitach, a to liczba pakietów przychodzących na sekundę, R to przepustowość łącza w b/s. La to bity napływające w sekundzie, więc ρ mówi, jaką część możliwości łącza zużywa napływ.</li>
       <li>1 / (1 − ρ) rośnie coraz szybciej, gdy ρ zbliża się do 1: dla ρ = 0,5 daje 2, dla 0,9 daje 10, dla 0,99 daje 100.</li>
     </ul>
   </details>
 
   <div class="card">
-    <h3>Część A: kolejka w routerze</h3>
+    <h3>Część A: kolejka w routerze</h3>
     <div class="row" style="gap: 18px">
       <span class="row"><label for="kkRho">obciążenie ρ =</label><input id="kkRho" type="range" min="10" max="99" value="50"><span class="mono" id="kkRhov">0,50</span></span>
       <span class="row"><span class="small muted" id="kkBufLab">bufor:</span><span class="seg" id="kkBuf" role="group" aria-labelledby="kkBufLab"><button type="button" data-k="10" aria-pressed="false">10 pakietów</button><button type="button" data-k="50" aria-pressed="false">50</button><button type="button" data-k="0" aria-pressed="true">bez limitu</button></span></span>
@@ -1112,7 +1115,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 
   <div class="card">
     <h3>Część B: TCP, czyli sprzężenie zwrotne</h3>
-    <p class="small">Dwóch nadawców dzieli łącze, które mieści 100 pakietów na RTT. Każdy nadawca TCP po każdym RTT bez strat wysyła o 1 pakiet więcej, a po stracie zmniejsza tempo o połowę. Nikt nie mówi im, ile wolno.</p>
+    <p class="small">Dwóch nadawców dzieli łącze, które mieści 100 pakietów na RTT. Każdy nadawca TCP po każdym RTT bez strat wysyła o 1 pakiet więcej, a po stracie zmniejsza tempo o połowę. Nikt nie mówi im, ile wolno.</p>
     <div class="row" style="gap: 18px">
       <span class="row"><label for="tcA">start nadawcy 1:</label><input id="tcA" type="range" min="1" max="100" value="80"><span class="mono" id="tcAv">80</span></span>
       <span class="row"><label for="tcB">start nadawcy 2:</label><input id="tcB" type="range" min="1" max="100" value="5"><span class="mono" id="tcBv">5</span></span>
@@ -1130,45 +1133,45 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
   <div class="think">
     <h3>Do przemyślenia</h3>
     <ol>
-      <li>Przesuń ρ z 0,5 na 0,9, a potem na 0,95. Ile razy wydłuża się czas w routerze przy każdym kroku? Dlaczego ostatnie 5 punktów procentowych kosztuje więcej niż poprzednie 40?
-        <details class="odp"><summary>Wskazówka</summary><div>Odczytaj krzywą modelu dla ρ = 0,5, 0,9 i 0,95. Ile wolnego miejsca zostaje na łączu?</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Z 2 do 10, czyli 5 razy, a potem z 10 do 20, czyli jeszcze 2 razy. Czas w routerze zależy od wolnej części łącza, 1 − ρ. Przy 0,5 → 0,9 zapas spada z 0,5 do 0,1, a przy 0,9 → 0,95 z 0,1 do 0,05, czyli o połowę. Blisko pełnego łącza każda mała zmiana obciążenia mocno zmienia zapas, więc i czekanie.</div></details>
+      <li>Przesuń ρ z 0,5 na 0,9, a potem na 0,95. Ile razy wydłuża się czas w routerze przy każdym kroku? Dlaczego ostatnie 5 punktów procentowych kosztuje więcej niż poprzednie 40?
+        <details class="odp"><summary>Wskazówka</summary><div>Odczytaj krzywą modelu dla ρ = 0,5, 0,9 i 0,95. Ile wolnego miejsca zostaje na łączu?</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Z 2 do 10, czyli 5 razy, a potem z 10 do 20, czyli jeszcze 2 razy. Czas w routerze zależy od wolnej części łącza, 1 − ρ. Przy 0,5 → 0,9 zapas spada z 0,5 do 0,1, a przy 0,9 → 0,95 z 0,1 do 0,05, czyli o połowę. Blisko pełnego łącza każda mała zmiana obciążenia mocno zmienia zapas, więc i czekanie.</div></details>
       </li>
-      <li>Ustaw bufor 10 pakietów i ρ = 0,95. Co się dzieje z czasem w routerze, a co z utratą pakietów? Co woli rozmowa wideo, a co pobieranie pliku?
-        <details class="odp"><summary>Wskazówka</summary><div>Porównaj czas w routerze i liczbę utraconych pakietów dla bufora 10 i bez limitu.</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Z buforem 10 pakietów czas w routerze jest ograniczony, ale część pakietów ginie, bo nie ma dla nich miejsca. Rozmowa wideo woli straty niż opóźnienie: zgubiona klatka to chwila zakłócenia, a spóźniona jest bezużyteczna. Pobieranie pliku woli opóźnienie, bo każdy bajt musi dotrzeć, a zgubione pakiety trzeba wysłać jeszcze raz.</div></details>
+      <li>Ustaw bufor 10 pakietów i ρ = 0,95. Co się dzieje z czasem w routerze, a co z utratą pakietów? Co woli rozmowa wideo, a co pobieranie pliku?
+        <details class="odp"><summary>Wskazówka</summary><div>Porównaj czas w routerze i liczbę utraconych pakietów dla bufora 10 i bez limitu.</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Z buforem 10 pakietów czas w routerze jest ograniczony, ale część pakietów ginie, bo nie ma dla nich miejsca. Rozmowa wideo woli straty niż opóźnienie: zgubiona klatka to chwila zakłócenia, a spóźniona jest bezużyteczna. Pobieranie pliku woli opóźnienie, bo każdy bajt musi dotrzeć, a zgubione pakiety trzeba wysłać jeszcze raz.</div></details>
       </li>
-      <li>W części B ustaw bardzo różne tempa startowe. Po ilu RTT nadawcy dzielą łącze mniej więcej po równo? Kto o tym zdecydował?
+      <li>W części B ustaw bardzo różne tempa startowe. Po ilu RTT nadawcy dzielą łącze mniej więcej po równo? Kto o tym zdecydował?
         <details class="odp"><summary>Wskazówka</summary><div>Odczytaj licznik „podział prawie równy od RTT”.</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Przy starcie 80 i 5 nadawcy dzielą łącze prawie po równo po ok. 90 RTT (licznik pokazuje dokładną liczbę). Nikt o tym nie zdecydował: każde przepełnienie zabiera obu połowę tempa, więc szybszy traci więcej, a przyrost o 1 jest dla obu jednakowy. Różnica maleje sama, dzięki sprzężeniu zwrotnemu.</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Przy starcie 80 i 5 nadawcy dzielą łącze prawie po równo po ok. 90 RTT (licznik pokazuje dokładną liczbę). Nikt o tym nie zdecydował: każde przepełnienie zabiera obu połowę tempa, więc szybszy traci więcej, a przyrost o 1 jest dla obu jednakowy. Różnica maleje sama, dzięki sprzężeniu zwrotnemu.</div></details>
       </li>
-      <li>Przełącz nadawcę 2 na „nie reaguje” i daj mu tempo 60, a potem 100. Kto na tym traci? Dlaczego aplikacje działające na UDP też powinny ograniczać tempo?
-        <details class="odp"><summary>Wskazówka</summary><div>Porównaj średnie tempo nadawcy 1 przy tempie 60 i 100 nadawcy 2.</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Traci nadawca TCP. Przy 60 dostaje tylko ok. 30, bo sam zwalnia po stratach, a nadawca 2 nie. Przy 100 nie przesyła prawie nic. Aplikacje na UDP powinny same ograniczać tempo, bo inaczej zabierają łącze uczciwym nadawcom i mogą doprowadzić do zatkania sieci, w której ginie większość pakietów.</div></details>
+      <li>Przełącz nadawcę 2 na „nie reaguje” i daj mu tempo 60, a potem 100. Kto na tym traci? Dlaczego aplikacje działające na UDP też powinny ograniczać tempo?
+        <details class="odp"><summary>Wskazówka</summary><div>Porównaj średnie tempo nadawcy 1 przy tempie 60 i 100 nadawcy 2.</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Traci nadawca TCP. Przy 60 dostaje tylko ok. 30, bo sam zwalnia po stratach, a nadawca 2 nie. Przy 100 nie przesyła prawie nic. Aplikacje na UDP powinny same ograniczać tempo, bo inaczej zabierają łącze uczciwym nadawcom i mogą doprowadzić do zatkania sieci, w której ginie większość pakietów.</div></details>
       </li>
     </ol>
   </div>
-  <p class="src">Kurose, Ross, rozdz. 1.4.2 (opóźnienie kolejki i utrata pakietów), 3.6–3.7 (kontrola przeciążenia, AIMD, sprawiedliwość); V. Jacobson, <em>Congestion Avoidance and Control</em>, SIGCOMM 1988. Część A: model kolejki M/M/1 (losowe przyjścia i czasy wysyłania), czas w jednostkach średniego czasu wysłania jednego pakietu. Część B: uproszczenie — oba połączenia mają to samo RTT i tracą pakiety w tej samej chwili.</p>
+  <p class="src">Kurose, Ross, rozdz. 1.4.2 (opóźnienie kolejki i utrata pakietów), 3.6–3.7 (kontrola przeciążenia, AIMD, sprawiedliwość); V. Jacobson, <em>Congestion Avoidance and Control</em>, SIGCOMM 1988. Część A: model kolejki M/M/1 (losowe przyjścia i czasy wysyłania), czas w jednostkach średniego czasu wysłania jednego pakietu. Część B: uproszczenie — oba połączenia mają to samo RTT i tracą pakiety w tej samej chwili.</p>
 </section>
 
 <!-- ═══════════════════ 10. DIAGNOZA ═══════════════════ -->
 <section id="v-diagnoza" hidden>
   <h2>10. Dlaczego zapisy zwalniają?</h2>
-  <p class="lead">Uczelniany system zapisów na zajęcia ma architekturę trójwarstwową (W11): przeglądarka, serwer aplikacji, baza danych. W poniedziałek o 9:00 otwierają się zapisy i ok. 2000 studentów wchodzi naraz. Strona ładuje się kilkanaście sekund, część osób widzi błąd. Twoje zadanie: znaleźć przyczynę i zaproponować poprawkę.</p>
+  <p class="lead">Uczelniany system zapisów na zajęcia ma architekturę trójwarstwową (W11): przeglądarka, serwer aplikacji, baza danych. W poniedziałek o 9:00 otwierają się zapisy i ok. 2000 studentów wchodzi naraz. Strona ładuje się kilkanaście sekund, część osób widzi błąd. Twoje zadanie: znaleźć przyczynę i zaproponować poprawkę.</p>
 
   <div class="card">
     <h3>Pomiary</h3>
     <p class="small muted">Rozwiń te, które chcesz obejrzeć. Dobry diagnosta najpierw mierzy, potem zgaduje.</p>
     <div class="dgpom">
-      <details><summary>Czas odpowiedzi a liczba użytkowników</summary>
+      <details><summary>Czas odpowiedzi a liczba użytkowników</summary>
         <div class="scroll-x"><table class="t"><thead><tr><th>użytkowników naraz</th><th>średni czas odpowiedzi</th></tr></thead><tbody>
           <tr><td>100</td><td>0,26 s</td></tr><tr><td>500</td><td>0,33 s</td></tr><tr><td>1000</td><td>0,49 s</td></tr><tr><td>1500</td><td>0,94 s</td></tr><tr><td>1900</td><td>3,6 s</td></tr><tr><td>2000</td><td>12,8 s</td></tr>
         </tbody></table></div></details>
-      <details><summary>Procesor serwera aplikacji</summary><p class="small">O 9:00 zajęty w 98%. W nocy: 3%.</p></details>
-      <details><summary>Łącze internetowe uczelni</summary><p class="small">O 9:00 wykorzystane w 35%. Strona zapisów waży ok. 60 kB.</p></details>
-      <details><summary>DNS</summary><p class="small">Nazwa serwera zapisów jest w pamięci podręcznej serwerów DNS uczelni; odpowiedź w ok. 2 ms.</p></details>
-      <details><summary>Baza danych</summary><p class="small">Pojedyncze zapytanie trwa 2–4 ms, dysk bazy zajęty w 20%.</p></details>
-      <details><summary>Żądania na sekundę</summary><p class="small">9:00 — ok. 300 na sekundę; 9:02 — ok. 520 na sekundę, choć zalogowanych jest tyle samo osób. W dzienniku widać wiele żądań tej samej strony od tych samych studentów co kilka sekund.</p></details>
+      <details><summary>Procesor serwera aplikacji</summary><p class="small">O 9:00 zajęty w 98%. W nocy: 3%.</p></details>
+      <details><summary>Łącze internetowe uczelni</summary><p class="small">O 9:00 wykorzystane w 35%. Strona zapisów waży ok. 60 kB.</p></details>
+      <details><summary>DNS</summary><p class="small">Nazwa serwera zapisów jest w pamięci podręcznej serwerów DNS uczelni; odpowiedź w ok. 2 ms.</p></details>
+      <details><summary>Baza danych</summary><p class="small">Pojedyncze zapytanie trwa 2–4 ms, dysk bazy zajęty w 20%.</p></details>
+      <details><summary>Żądania na sekundę</summary><p class="small">9:00 — ok. 300 na sekundę; 9:02 — ok. 520 na sekundę, choć zalogowanych jest tyle samo osób. W dzienniku widać wiele żądań tej samej strony od tych samych studentów co kilka sekund.</p></details>
     </div>
   </div>
 
@@ -1177,42 +1180,42 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
   <div class="think">
     <h3>Do przemyślenia</h3>
     <ol>
-      <li>Przy 1000 użytkowników odpowiedź trwa 0,5 s, przy 2000 — prawie 13 s. Dlaczego dwa razy więcej osób to aż 26 razy dłuższe czekanie? (Moduł „Korek w sieci”.)
-        <details class="odp"><summary>Wskazówka</summary><div>Policz ρ = użytkownicy / 2040 dla 1000 i 2000 użytkowników, a potem 0,25 s / (1 − ρ).</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Przy 1000 użytkowników ρ ≈ 0,49 i czas to 0,25 / 0,51 ≈ 0,49 s. Przy 2000 ρ ≈ 0,98 i czas to 0,25 / 0,02 ≈ 12,8 s. Dwa razy więcej osób zmniejsza wolną część możliwości serwera z ok. 0,5 do 0,02, czyli ok. 26 razy, i tyle razy dłużej się czeka. Serwer jest tuż przed granicą swoich możliwości.</div></details>
+      <li>Przy 1000 użytkowników odpowiedź trwa 0,5 s, przy 2000 — prawie 13 s. Dlaczego dwa razy więcej osób to aż 26 razy dłuższe czekanie? (Moduł „Korek w sieci”.)
+        <details class="odp"><summary>Wskazówka</summary><div>Policz ρ = użytkownicy / 2040 dla 1000 i 2000 użytkowników, a potem 0,25 s / (1 − ρ).</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Przy 1000 użytkowników ρ ≈ 0,49 i czas to 0,25 / 0,51 ≈ 0,49 s. Przy 2000 ρ ≈ 0,98 i czas to 0,25 / 0,02 ≈ 12,8 s. Dwa razy więcej osób zmniejsza wolną część możliwości serwera z ok. 0,5 do 0,02, czyli ok. 26 razy, i tyle razy dłużej się czeka. Serwer jest tuż przed granicą swoich możliwości.</div></details>
       </li>
-      <li>Szybsze łącze nic by tu nie dało. Jak to wyczytać z pomiarów, zanim wyda się pieniądze?
-        <details class="odp"><summary>Wskazówka</summary><div>Które zasoby są zajęte prawie w 100%, a które mają duży zapas?</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Łącze uczelni jest wykorzystane tylko w 35%, a DNS i baza odpowiadają szybko (dysk zajęty w 20%). Prawie pełny jest procesor serwera aplikacji: 98% o 9:00 i 3% w nocy. Wąskim gardłem jest procesor, a szybsze łącze przyspieszyłoby coś, co i tak nie jest pełne.</div></details>
+      <li>Szybsze łącze nic by tu nie dało. Jak to wyczytać z pomiarów, zanim wyda się pieniądze?
+        <details class="odp"><summary>Wskazówka</summary><div>Które zasoby są zajęte prawie w 100%, a które mają duży zapas?</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Łącze uczelni jest wykorzystane tylko w 35%, a DNS i baza odpowiadają szybko (dysk zajęty w 20%). Prawie pełny jest procesor serwera aplikacji: 98% o 9:00 i 3% w nocy. Wąskim gardłem jest procesor, a szybsze łącze przyspieszyłoby coś, co i tak nie jest pełne.</div></details>
       </li>
-      <li>Drugi serwer aplikacji też by pomógł. Co jest lepsze na początek: poprawka w kodzie czy drugi serwer? Od czego to zależy?
-        <details class="odp"><summary>Wskazówka</summary><div>Ile kosztuje każde rozwiązanie i czy problem wróci, gdy studentów przybędzie?</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Zależy od przyczyny i kosztów. Jeśli kod robi coś zbędnego przy każdym żądaniu albo przeglądarki same co kilka sekund odświeżają stronę, poprawka w kodzie jest tania i usuwa przyczynę. Drugi serwer pomaga szybko, jeśli architektura pozwala dodać go bez zmian, ale kosztuje stale i może tylko przesunąć problem. Rozsądnie jest najpierw zmierzyć, gdzie procesor traci czas.</div></details>
+      <li>Drugi serwer aplikacji też by pomógł. Co jest lepsze na początek: poprawka w kodzie czy drugi serwer? Od czego to zależy?
+        <details class="odp"><summary>Wskazówka</summary><div>Ile kosztuje każde rozwiązanie i czy problem wróci, gdy studentów przybędzie?</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Zależy od przyczyny i kosztów. Jeśli kod robi coś zbędnego przy każdym żądaniu albo przeglądarki same co kilka sekund odświeżają stronę, poprawka w kodzie jest tania i usuwa przyczynę. Drugi serwer pomaga szybko, jeśli architektura pozwala dodać go bez zmian, ale kosztuje stale i może tylko przesunąć problem. Rozsądnie jest najpierw zmierzyć, gdzie procesor traci czas.</div></details>
       </li>
-      <li>Wskaż w tej historii: wąskie gardło, kompromis, sprzężenie zwrotne i warstwy (strona główna: „Pięć idei, które wracają”).
-        <details class="odp"><summary>Wskazówka</summary><div>Szukaj kolejno: co jest pełne, co się wymienia, co się samo nakręca, w której warstwie jest problem.</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Wąskie gardło: procesor serwera aplikacji (98%). Kompromis: koszt drugiego serwera wobec czasu na poprawkę kodu. Sprzężenie zwrotne: wolna strona sprawia, że studenci odświeżają ją co kilka sekund, żądań przybywa (300 → 520 na sekundę) i strona zwalnia jeszcze bardziej, czyli pętla wzmacniająca. Warstwy: problem leży w warstwie logiki, a nie w sieci, DNS czy bazie danych.</div></details>
+      <li>Wskaż w tej historii: wąskie gardło, kompromis, sprzężenie zwrotne i warstwy (strona główna: „Pięć idei, które wracają”).
+        <details class="odp"><summary>Wskazówka</summary><div>Szukaj kolejno: co jest pełne, co się wymienia, co się samo nakręca, w której warstwie jest problem.</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Wąskie gardło: procesor serwera aplikacji (98%). Kompromis: koszt drugiego serwera wobec czasu na poprawkę kodu. Sprzężenie zwrotne: wolna strona sprawia, że studenci odświeżają ją co kilka sekund, żądań przybywa (300 → 520 na sekundę) i strona zwalnia jeszcze bardziej, czyli pętla wzmacniająca. Warstwy: problem leży w warstwie logiki, a nie w sieci, DNS czy bazie danych.</div></details>
       </li>
     </ol>
   </div>
-  <p class="src">Przykład dydaktyczny: system i dane są zmyślone, czasy odpowiedzi policzone z modelu kolejki 0,25 s / (1 − ρ), ρ = liczba użytkowników / 2040 (jak w module „Korek w sieci”). Haszowanie: W9; planowanie i architektura trójwarstwowa: W11; kolejki i TCP: W12.</p>
+  <p class="src">Przykład dydaktyczny: system i dane są zmyślone, czasy odpowiedzi policzone z modelu kolejki 0,25 s / (1 − ρ), ρ = liczba użytkowników / 2040 (jak w module „Korek w sieci”). Haszowanie: W9; planowanie i architektura trójwarstwowa: W11; kolejki i TCP: W12.</p>
 </section>
 
 <section id="v-ustawienia" hidden>
   <h2>Dla prowadzącego: wspólne wyniki grupy</h2>
-  <p class="lead">Ćwiczenie 6 („Ile czekania zniesiesz?”) może wysyłać anonimowe wyniki do Formularza Google i pokazywać wyniki całej sali. Bez tej konfiguracji strona działa samodzielnie i nic nie wysyła. Można użyć tego samego formularza co w poprzednich wykładach.</p>
+  <p class="lead">Ćwiczenie 6 („Ile czekania zniesiesz?”) może wysyłać anonimowe wyniki do Formularza Google i pokazywać wyniki całej sali. Bez tej konfiguracji strona działa samodzielnie i nic nie wysyła. Można użyć tego samego formularza co w poprzednich wykładach.</p>
 
   <div class="card">
-    <h3>Jednorazowe przygotowanie (ok. 10 min)</h3>
+    <h3>Jednorazowe przygotowanie (ok. 10 min)</h3>
     <ol>
-      <li>Utwórz nowy Formularz Google z <strong>czterema pytaniami typu „Krótka odpowiedź”</strong> o nazwach dokładnie: <code>aplikacja</code>, <code>sesja</code>, <code>wariant</code>, <code>wynik</code>. Żadne nie powinno być wymagane.</li>
-      <li>W <strong>Ustawieniach → Odpowiedzi</strong> wyłącz zbieranie adresów e-mail i <strong>ograniczenie do użytkowników SWPS</strong>. Nie włączaj „Ogranicz do 1 odpowiedzi”. Inaczej wysyłka ze strony nie zadziała.</li>
-      <li>W zakładce <strong>Odpowiedzi</strong> kliknij „Połącz z Arkuszami” i utwórz nowy arkusz.</li>
-      <li>W arkuszu: <strong>Plik → Udostępnij → Opublikuj w internecie</strong>. Wybierz arkusz z odpowiedziami i format <strong>CSV</strong>, opublikuj i skopiuj link.</li>
-      <li>W formularzu: <strong>⋮ → Pobierz link wstępnie wypełniony</strong>. Wpisz w pola kolejno <code>APLIKACJA</code>, <code>SESJA</code>, <code>WARIANT</code>, <code>WYNIK</code>, kliknij „Pobierz link” i skopiuj go.</li>
-      <li>Wklej oba linki poniżej, nadaj nazwę sesji i kliknij „Sprawdź”.</li>
+      <li>Utwórz nowy Formularz Google z <strong>czterema pytaniami typu „Krótka odpowiedź”</strong> o nazwach dokładnie: <code>aplikacja</code>, <code>sesja</code>, <code>wariant</code>, <code>wynik</code>. Żadne nie powinno być wymagane.</li>
+      <li>W <strong>Ustawieniach → Odpowiedzi</strong> wyłącz zbieranie adresów e-mail i <strong>ograniczenie do użytkowników SWPS</strong>. Nie włączaj „Ogranicz do 1 odpowiedzi”. Inaczej wysyłka ze strony nie zadziała.</li>
+      <li>W zakładce <strong>Odpowiedzi</strong> kliknij „Połącz z Arkuszami” i utwórz nowy arkusz.</li>
+      <li>W arkuszu: <strong>Plik → Udostępnij → Opublikuj w internecie</strong>. Wybierz arkusz z odpowiedziami i format <strong>CSV</strong>, opublikuj i skopiuj link.</li>
+      <li>W formularzu: <strong>⋮ → Pobierz link wstępnie wypełniony</strong>. Wpisz w pola kolejno <code>APLIKACJA</code>, <code>SESJA</code>, <code>WARIANT</code>, <code>WYNIK</code>, kliknij „Pobierz link” i skopiuj go.</li>
+      <li>Wklej oba linki poniżej, nadaj nazwę sesji i kliknij „Sprawdź”.</li>
     </ol>
-    <p class="small muted">Wysyłane są tylko: nazwa ćwiczenia, nazwa sesji, rodzaj progu („natychmiast” albo „rozprasza”) i oszacowany próg w ms — najwyżej dwa wiersze na osobę. Opublikowany CSV jest publiczny, więc nie dodawaj do formularza pytań o dane osobowe.</p>
+    <p class="small muted">Wysyłane są tylko: nazwa ćwiczenia, nazwa sesji, rodzaj progu („natychmiast” albo „rozprasza”) i oszacowany próg w ms — najwyżej dwa wiersze na osobę. Opublikowany CSV jest publiczny, więc nie dodawaj do formularza pytań o dane osobowe.</p>
   </div>
 
   <div class="card">
@@ -1246,7 +1249,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 
   <div class="card" id="sLinksCard" hidden>
     <h3>Linki dla studentów (tryb grupowy)</h3>
-    <p class="small muted">Te linki włączają wysyłanie wyników i wykresy sali. Pokaż je na slajdzie (najlepiej jako kod QR). Zwykły adres strony, bez parametru <code>cfg</code>, działa bez wysyłania.</p>
+    <p class="small muted">Te linki włączają wysyłanie wyników i wykresy sali. Pokaż je na slajdzie (najlepiej jako kod QR). Zwykły adres strony, bez parametru <code>cfg</code>, działa bez wysyłania.</p>
     <div class="field"><label for="sLink0">Ile czekania zniesiesz?</label><div class="row"><input id="sLink0" type="text" readonly style="flex:1"><button type="button" class="btn small" data-copy="sLink0">Kopiuj</button></div></div>
   </div>
 </section>
@@ -1255,7 +1258,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 
 <footer>
   <div class="wrap">
-    <p>Wprowadzenie do informatyki · dr Paweł Róg · Uniwersytet SWPS. Strona działa offline. Wysyła dane wyłącznie w trybie grupowym, i to tylko anonimowe wyniki.</p>
+    <p>Wprowadzenie do informatyki · dr Paweł Róg · Uniwersytet SWPS. Strona działa offline. Wysyła dane wyłącznie w trybie grupowym, i to tylko anonimowe wyniki.</p>
     <p><a href="#ustawienia">Dla prowadzącego: wspólne wyniki grupy</a></p>
   </div>
 </footer>

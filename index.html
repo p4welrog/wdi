@@ -15,7 +15,7 @@ body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.5 "Int
 header { background: var(--head-bg); color: var(--head-ink); padding: 28px 0 22px; }
 header h1 { margin: 0 0 4px; font-size: 1.7rem; }
 header p { margin: 0; opacity: .85; }
-main { padding: 24px 0 40px; }
+main.wrap { padding-top: 24px; padding-bottom: 40px; }
 .lec { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; margin: 14px 0; }
 .lec h2 { margin: 0 0 4px; font-size: 1.2rem; }
 .lec h2 a { text-decoration: none; }
@@ -153,7 +153,7 @@ header .akson:is([data-stan="spoczynek"], [data-stan="mysli"]) { --ax-c: #8fb7e0
     <div class="ax-postac"><svg class="akson" viewBox="-150 -185 300 340" data-stan="spoczynek" aria-hidden="true" focusable="false"><ellipse class="cien" cx="20" cy="140" rx="70" ry="7"/><g class="cialo"><g class="ogon"><path class="g" d="M50.0 60.0 C95.0 70.0 75.0 115.0 105.0 120.0" stroke-width="9.38"/><path class="impuls" pathLength="1" d="M50.0 60.0 C95.0 70.0 75.0 115.0 105.0 120.0" stroke-width="13.64"/><rect class="mielina" x="70.0" y="72.0" width="26" height="12" rx="5" transform="rotate(60 83.0 78.0)" stroke-width="4.26"/><rect class="mielina" x="79.0" y="100.0" width="26" height="12" rx="5" transform="rotate(85 92.0 106.0)" stroke-width="4.26"/><path class="g" d="M105.0 120.0 L93.0 132.0" stroke-width="6.82"/><circle class="gf" cx="93.0" cy="132.0" r="4.5"/><path class="g" d="M105.0 120.0 L110.0 132.0" stroke-width="6.82"/><circle class="gf" cx="110.0" cy="132.0" r="4.5"/><path class="g" d="M105.0 120.0 L125.0 132.0" stroke-width="6.82"/><circle class="gf" cx="125.0" cy="132.0" r="4.5"/></g><g class="m m-neutralna"><path class="g" d="M-52.0 -60.0 Q-74.0 -80.0 -62.0 -102.0" stroke-width="6.82"/><path class="g" d="M-62.0 -102.0 L-48.6 -108.7" stroke-width="5.12"/><path class="g" d="M-62.0 -102.0 L-63.7 -116.9" stroke-width="5.12"/><path class="g" d="M50.0 -62.0 Q66.0 -78.0 50.0 -94.0" stroke-width="6.82"/><path class="g" d="M50.0 -94.0 L47.4 -108.8" stroke-width="5.12"/><path class="g" d="M50.0 -94.0 L35.2 -96.6" stroke-width="5.12"/><path class="g" d="M-62.0 50.0 Q-76.0 66.0 -90.0 82.0" stroke-width="6.82"/><path class="g" d="M-90.0 82.0 L-104.6 85.6" stroke-width="5.12"/><path class="g" d="M-90.0 82.0 L-91.6 96.9" stroke-width="5.12"/></g><g class="m m-zadowolona"><path class="g" d="M-50.0 -62.0 Q-62.0 -86.0 -44.0 -106.0" stroke-width="6.82"/><path class="g" d="M-44.0 -106.0 L-29.4 -109.4" stroke-width="5.12"/><path class="g" d="M-44.0 -106.0 L-42.2 -120.9" stroke-width="5.12"/><path class="g" d="M48.0 -64.0 Q60.0 -90.0 52.0 -112.0" stroke-width="6.82"/><path class="g" d="M52.0 -112.0 L55.9 -126.5" stroke-width="5.12"/><path class="g" d="M52.0 -112.0 L39.7 -120.6" stroke-width="5.12"/><path class="g" d="M-66.0 45.0 Q-86.0 50.0 -98.0 66.0" stroke-width="6.82"/><path class="g" d="M-98.0 66.0 L-112.3 70.7" stroke-width="5.12"/><path class="g" d="M-98.0 66.0 L-98.5 81.0" stroke-width="5.12"/></g><g class="m m-zdziwiona"><path class="g" d="M-42.0 -68.0 Q-46.0 -92.0 -40.0 -116.0" stroke-width="6.82"/><path class="g" d="M-40.0 -116.0 L-28.7 -125.8" stroke-width="5.12"/><path class="g" d="M-40.0 -116.0 L-45.4 -130.0" stroke-width="5.12"/><path class="g" d="M44.0 -66.0 Q50.0 -88.0 48.0 -112.0" stroke-width="6.82"/><path class="g" d="M48.0 -112.0 L55.6 -125.0" stroke-width="5.12"/><path class="g" d="M48.0 -112.0 L38.4 -123.5" stroke-width="5.12"/><path class="g" d="M-68.0 42.0 Q-90.0 44.0 -102.0 50.0" stroke-width="6.82"/><path class="g" d="M-102.0 50.0 L-116.8 47.8" stroke-width="5.12"/><path class="g" d="M-102.0 50.0 L-109.1 63.2" stroke-width="5.12"/></g><g class="m m-ostrzegajaca"><path class="g" d="M-54.0 -58.0 Q-78.0 -70.0 -86.0 -90.0" stroke-width="6.82"/><path class="g" d="M-86.0 -90.0 L-82.6 -104.6" stroke-width="5.12"/><path class="g" d="M-86.0 -90.0 L-98.6 -98.2" stroke-width="5.12"/><path class="g" d="M46.0 -64.0 Q56.0 -80.0 42.0 -92.0" stroke-width="6.82"/><path class="g" d="M42.0 -92.0 L38.3 -106.5" stroke-width="5.12"/><path class="g" d="M42.0 -92.0 L27.1 -93.5" stroke-width="5.12"/><path class="g" d="M-60.0 52.0 Q-70.0 72.0 -76.0 92.0" stroke-width="6.82"/><path class="g" d="M-76.0 92.0 L-87.8 101.3" stroke-width="5.12"/><path class="g" d="M-76.0 92.0 L-71.3 106.2" stroke-width="5.12"/></g><g class="antena"><path class="g" d="M0.0 -76.0 C-8.0 -105.0 25.0 -112.0 18.0 -132.0" stroke-width="8.53"/><path class="g" d="M5.0 -100.0 L-16.0 -118.0" stroke-width="6.39"/><circle class="kolbka" cx="18.0" cy="-136.0" r="12.0" stroke-width="4.26"/><g class="promienie"><path class="c" d="M34.5 -145.5 L43.1 -150.5" stroke-width="5.12"/><path class="c" d="M18.0 -155.0 L18.0 -165.0" stroke-width="5.12"/><path class="c" d="M1.5 -145.5 L-7.1 -150.5" stroke-width="5.12"/></g></g><g class="m m-neutralna"><g class="ra-l"><path class="g" d="M-72.0 10.0 C-100.0 25.0 -100.0 25.0 -110.0 50.0" stroke-width="8.53"/><path class="g" d="M-110.0 50.0 L-122.6 58.2" stroke-width="5.97"/><path class="g" d="M-110.0 50.0 L-106.6 64.6" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 10.0 C100.0 20.0 100.0 20.0 112.0 45.0" stroke-width="8.53"/><path class="g" d="M112.0 45.0 L109.6 59.8" stroke-width="5.97"/><path class="g" d="M112.0 45.0 L125.1 52.4" stroke-width="5.97"/></g></g><g class="m m-zadowolona"><g class="ra-l"><path class="g" d="M-72.0 5.0 C-100.0 -10.0 -100.0 -10.0 -105.0 -45.0" stroke-width="8.53"/><path class="g" d="M-105.0 -45.0 L-98.2 -58.4" stroke-width="5.97"/><path class="g" d="M-105.0 -45.0 L-115.3 -55.9" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 5.0 C100.0 -5.0 100.0 -5.0 110.0 -35.0" stroke-width="8.53"/><path class="g" d="M110.0 -35.0 L122.0 -43.9" stroke-width="5.97"/><path class="g" d="M110.0 -35.0 L105.7 -49.4" stroke-width="5.97"/></g></g><g class="m m-zdziwiona"><g class="ra-l"><path class="g" d="M-72.0 -5.0 C-100.0 -50.0 -100.0 -50.0 -95.0 -85.0" stroke-width="8.53"/><path class="g" d="M-95.0 -85.0 L-84.7 -95.9" stroke-width="5.97"/><path class="g" d="M-95.0 -85.0 L-101.8 -98.4" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 -5.0 C100.0 -50.0 100.0 -50.0 95.0 -85.0" stroke-width="8.53"/><path class="g" d="M95.0 -85.0 L101.8 -98.4" stroke-width="5.97"/><path class="g" d="M95.0 -85.0 L84.7 -95.9" stroke-width="5.97"/></g></g><g class="m m-ostrzegajaca"><g class="ra-l"><path class="g" d="M-72.0 10.0 C-100.0 30.0 -100.0 30.0 -110.0 55.0" stroke-width="8.53"/><path class="g" d="M-110.0 55.0 L-122.6 63.2" stroke-width="5.97"/><path class="g" d="M-110.0 55.0 L-106.6 69.6" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 -5.0 C105.0 -20.0 100.0 -60.0 100.0 -95.0" stroke-width="8.53"/><g class="palec"><path class="g" d="M100.0 -95.0 L100.0 -122.0" stroke-width="7.67"/><path class="g" d="M100.0 -95.0 L114.0 -107.0" stroke-width="6.39"/></g></g></g><ellipse class="soma" cx="0" cy="0" rx="80" ry="78" stroke-width="6.39"/><g class="m m-neutralna twarz"><g class="oczy"><g class="zr"><circle class="tf" cx="-32.0" cy="-10.0" r="10.0"/><circle class="bf" cx="-28.5" cy="-14.0" r="3.0"/><circle class="tf" cx="32.0" cy="-10.0" r="10.0"/><circle class="bf" cx="35.5" cy="-14.0" r="3.0"/></g></g><path class="t" d="M-20.0 22.0 C-8.0 32.0 8.0 32.0 20.0 22.0" stroke-width="6.82"/></g><g class="m m-zadowolona twarz"><path class="t" d="M-45.0 -10.0 A13.0 13.0 0 0 1 -19.0 -10.0" stroke-width="7.67"/><path class="t" d="M19.0 -10.0 A13.0 13.0 0 0 1 45.0 -10.0" stroke-width="7.67"/><path class="t" d="M-28.0 20.0 C-12.0 45.0 12.0 45.0 28.0 20.0" stroke-width="7.67"/></g><g class="m m-zdziwiona twarz"><g class="oczy"><circle class="bialko" cx="-32.0" cy="-10.0" r="15.0" stroke-width="5.12"/><g class="zr"><circle class="tf" cx="-32.0" cy="-10.0" r="7.0"/></g><circle class="bialko" cx="32.0" cy="-10.0" r="15.0" stroke-width="5.12"/><g class="zr"><circle class="tf" cx="32.0" cy="-10.0" r="7.0"/></g></g><g class="brew"><path class="t" d="M-47.0 -37.0 A16.0 16.0 0 0 1 -16.9 -37.0" stroke-width="5.97"/></g><g class="brew"><path class="t" d="M17.0 -37.0 A16.0 16.0 0 0 1 47.1 -37.0" stroke-width="5.97"/></g><ellipse class="tf usta-o" cx="0" cy="28" rx="9" ry="12"/></g><g class="m m-ostrzegajaca twarz"><g class="oczy"><circle class="tf" cx="-32.0" cy="-10.0" r="9.0"/><circle class="tf" cx="32.0" cy="-10.0" r="9.0"/></g><path class="t" d="M-49.0 -35.0 L-18.0 -25.0" stroke-width="7.67"/><path class="t" d="M49.0 -35.0 L18.0 -25.0" stroke-width="7.67"/><path class="t" d="M-20.0 28.0 L20.0 28.0" stroke-width="7.67"/></g></g></svg></div>
     <div>
     <h1>Wprowadzenie do informatyki</h1>
-    <p>Materiały interaktywne do wykładu · Uniwersytet SWPS, Psychologia i informatyka</p>
+    <p>Materiały interaktywne do wykładu · Uniwersytet SWPS, Psychologia i informatyka</p>
     </div>
   </div>
 </header>
@@ -164,45 +164,45 @@ header .akson:is([data-stan="spoczynek"], [data-stan="mysli"]) { --ax-c: #8fb7e0
 <main class="wrap">
   <section class="lec" id="podrecznik">
     <h2><a href="skrypt/index.html">Podręcznik do wykładu</a></h2>
-    <div class="meta">Dwanaście rozdziałów w formie książki: tekst czytelny bez slajdów, kod w Pythonie, rysunki, zadania z odpowiedziami</div>
+    <div class="meta">Dwanaście rozdziałów w formie książki: tekst czytelny bez slajdów, kod w Pythonie, rysunki, zadania z odpowiedziami</div>
     <ul>
-      <li><a href="skrypt/index.html">Przedmowa i spis treści wszystkich rozdziałów</a></li>
+      <li><a href="skrypt/index.html">Przedmowa i spis treści wszystkich rozdziałów</a></li>
     </ul>
   </section>
   <section class="lec jak" id="jak">
-    <h2>Jak korzystać z ćwiczeń</h2>
+    <h2>Jak korzystać z ćwiczeń</h2>
     <ul>
-      <li>Każdy wykład ma osobną stronę z kilkoma ćwiczeniami. Kafelek ćwiczenia podaje czas i slajdy, do których się odnosi. Najlepiej zrobić je zaraz po tych slajdach albo po wykładzie. Listę ćwiczeń do wykładu (z kodem QR) znajdziesz też na slajdzie „Ćwicz na stronie”.</li>
-      <li>Zacznij od akapitu pod tytułem ćwiczenia: mówi, co się dzieje i po co. W dłuższych ćwiczeniach ramka „Co zrobić” podaje kolejne kroki.</li>
-      <li>Zanim klikniesz „Krok” albo „Sprawdź”, spróbuj przewidzieć wynik. Najwięcej uczy porównanie przewidywania z tym, co się stało.</li>
+      <li>Każdy wykład ma osobną stronę z kilkoma ćwiczeniami. Kafelek ćwiczenia podaje czas i slajdy, do których się odnosi. Najlepiej zrobić je zaraz po tych slajdach albo po wykładzie. Listę ćwiczeń do wykładu (z kodem QR) znajdziesz też na slajdzie „Ćwicz na stronie”.</li>
+      <li>Zacznij od akapitu pod tytułem ćwiczenia: mówi, co się dzieje i po co. W dłuższych ćwiczeniach ramka „Co zrobić” podaje kolejne kroki.</li>
+      <li>Zanim klikniesz „Krok” albo „Sprawdź”, spróbuj przewidzieć wynik. Najwięcej uczy porównanie przewidywania z tym, co się stało.</li>
       <li>Na końcu ćwiczenia są pytania „Do przemyślenia”. Odpowiedz na nie własnymi słowami, najlepiej na piśmie: to dobry sprawdzian, czy rozumiesz temat.</li>
-      <li>Ćwiczenia oznaczone „dla chętnych” poszerzają wykład i nie są obowiązkowe.</li>
+      <li>Ćwiczenia oznaczone „dla chętnych” poszerzają wykład i nie są obowiązkowe.</li>
       <li>Strony działają też bez internetu: pod każdym wykładem jest link do pobrania jednego pliku HTML.</li>
     </ul>
   </section>
   <section class="lec">
-    <h2><a href="w01.html">Wykład 1. Czym jest informatyka?</a></h2>
+    <h2><a href="w01.html">Wykład 1. Czym jest informatyka?</a></h2>
     <div class="meta">Informacja jako wybór, algorytm, gałęzie informatyki</div>
     <div class="material">
-      <a href="w01.html#mapa"><svg aria-hidden="true"><use href="#i-mapa"/></svg><span><b>Mapa pojęć</b> <small>Co z czym się łączy, z wersją do uzupełnienia</small></span></a>
-      <a href="skrypt/w01.html"><svg aria-hidden="true"><use href="#i-ksiazka"/></svg><span><b>Podręcznik, rozdział 1</b> <small>Tekst do czytania, zadania z odpowiedziami</small></span></a>
+      <a href="w01.html#mapa"><svg aria-hidden="true"><use href="#i-mapa"/></svg><span><b>Mapa pojęć</b> <small>Co z czym się łączy, z wersją do uzupełnienia</small></span></a>
+      <a href="skrypt/w01.html"><svg aria-hidden="true"><use href="#i-ksiazka"/></svg><span><b>Podręcznik, rozdział 1</b> <small>Tekst do czytania, zadania z odpowiedziami</small></span></a>
     </div>
     <h3 class="dzial">Ćwiczenia</h3>
     <ul class="cwiczenia">
       <li><a href="w01.html#bauby">Jak napisać książkę, mrugając okiem?</a></li>
       <li><a href="w01.html#zgadnij">Zgadnij liczbę</a></li>
       <li><a href="w01.html#kompresja">Ile miejsca zajmuje informacja?</a></li>
-      <li><a href="w01.html#kawalki">Bity i kawałki</a></li>
+      <li><a href="w01.html#kawalki">Bity i kawałki</a></li>
       <li><a href="w01.html#galezie">Do której gałęzi to należy?</a></li>
     </ul>
     <a class="dl" href="w01.html" download>Pobierz do pracy bez internetu (jeden plik HTML)</a>
   </section>
   <section class="lec">
-    <h2><a href="w02.html">Wykład 2. Teoria informacji i kodowanie</a></h2>
+    <h2><a href="w02.html">Wykład 2. Teoria informacji i kodowanie</a></h2>
     <div class="meta">Entropia, prawo Hicka–Hymana, kody prefiksowe, redundancja, kod genetyczny, Huffman</div>
     <div class="material">
-      <a href="w02.html#mapa"><svg aria-hidden="true"><use href="#i-mapa"/></svg><span><b>Mapa pojęć</b> <small>Co z czym się łączy, z wersją do uzupełnienia</small></span></a>
-      <a href="skrypt/w02.html"><svg aria-hidden="true"><use href="#i-ksiazka"/></svg><span><b>Podręcznik, rozdział 2</b> <small>Tekst do czytania, zadania z odpowiedziami</small></span></a>
+      <a href="w02.html#mapa"><svg aria-hidden="true"><use href="#i-mapa"/></svg><span><b>Mapa pojęć</b> <small>Co z czym się łączy, z wersją do uzupełnienia</small></span></a>
+      <a href="skrypt/w02.html"><svg aria-hidden="true"><use href="#i-ksiazka"/></svg><span><b>Podręcznik, rozdział 2</b> <small>Tekst do czytania, zadania z odpowiedziami</small></span></a>
     </div>
     <h3 class="dzial">Ćwiczenia</h3>
     <ul class="cwiczenia">
@@ -210,211 +210,211 @@ header .akson:is([data-stan="spoczynek"], [data-stan="mysli"]) { --ax-c: #8fb7e0
       <li><a href="w02.html#hick">Prawo Hicka–Hymana: zmierz swój czas reakcji</a></li>
       <li><a href="w02.html#pracownia">Pracownia kodów</a></li>
       <li><a href="w02.html#litera">Zgadnij następną literę (gra Shannona)</a></li>
-      <li><a href="w02.html#szum">Szum i pożądana redundancja</a></li>
+      <li><a href="w02.html#szum">Szum i pożądana redundancja</a></li>
       <li><a href="w02.html#dna">Kod genetyczny: DNA → białko</a></li>
-      <li><a href="w02.html#kody">Huffman i Shannon–Fano krok po kroku</a></li>
+      <li><a href="w02.html#kody">Huffman i Shannon–Fano krok po kroku</a></li>
     </ul>
     <a class="dl" href="w02.html" download>Pobierz do pracy bez internetu (jeden plik HTML)</a>
   </section>
   <section class="lec">
-    <h2><a href="w03.html">Wykład 3. Systemy liczbowe i reprezentacja liczb</a></h2>
-    <div class="meta">Zapis pozycyjny, zamiana systemów, U2, liczby zmiennoprzecinkowe, IEEE 754 i kodowanie tekstu</div>
+    <h2><a href="w03.html">Wykład 3. Systemy liczbowe i reprezentacja liczb</a></h2>
+    <div class="meta">Zapis pozycyjny, zamiana systemów, U2, liczby zmiennoprzecinkowe, IEEE 754 i kodowanie tekstu</div>
     <div class="material">
-      <a href="w03.html#mapa"><svg aria-hidden="true"><use href="#i-mapa"/></svg><span><b>Mapa pojęć</b> <small>Co z czym się łączy, z wersją do uzupełnienia</small></span></a>
-      <a href="skrypt/w03.html"><svg aria-hidden="true"><use href="#i-ksiazka"/></svg><span><b>Podręcznik, rozdział 3</b> <small>Tekst do czytania, zadania z odpowiedziami</small></span></a>
+      <a href="w03.html#mapa"><svg aria-hidden="true"><use href="#i-mapa"/></svg><span><b>Mapa pojęć</b> <small>Co z czym się łączy, z wersją do uzupełnienia</small></span></a>
+      <a href="skrypt/w03.html"><svg aria-hidden="true"><use href="#i-ksiazka"/></svg><span><b>Podręcznik, rozdział 3</b> <small>Tekst do czytania, zadania z odpowiedziami</small></span></a>
     </div>
     <h3 class="dzial">Ćwiczenia</h3>
     <ul class="cwiczenia">
-      <li><a href="w03.html#pozycyjny">Jedna liczba, cztery zapisy: systemy 2, 8, 10 i 16</a></li>
-      <li><a href="w03.html#grupy">Grupuj od prawej: ósemkowy, szesnastkowy, kolory i chmod</a></li>
-      <li><a href="w03.html#u2">Licznik U2: przeniesienie a nadmiar; jedno słowo, cztery liczby</a></li>
-      <li><a href="w03.html#os">Mikroskop na oś liczb: zmienny i stały przecinek</a></li>
-      <li><a href="w03.html#ieee">Rentgen IEEE 754: float i double bit po bicie</a></li>
-      <li><a href="w03.html#tekst">Rentgen tekstu: Unicode, UTF-8 i „krzaczki”</a></li>
+      <li><a href="w03.html#pozycyjny">Jedna liczba, cztery zapisy: systemy 2, 8, 10 i 16</a></li>
+      <li><a href="w03.html#grupy">Grupuj od prawej: ósemkowy, szesnastkowy, kolory i chmod</a></li>
+      <li><a href="w03.html#u2">Licznik U2: przeniesienie a nadmiar; jedno słowo, cztery liczby</a></li>
+      <li><a href="w03.html#os">Mikroskop na oś liczb: zmienny i stały przecinek</a></li>
+      <li><a href="w03.html#ieee">Rentgen IEEE 754: float i double bit po bicie</a></li>
+      <li><a href="w03.html#tekst">Rentgen tekstu: Unicode, UTF-8 i „krzaczki”</a></li>
     </ul>
     <a class="dl" href="w03.html" download>Pobierz do pracy bez internetu (jeden plik HTML)</a>
   </section>
   <section class="lec">
-    <h2><a href="w04.html">Wykład 4. Maszyna Turinga i granice obliczalności</a></h2>
+    <h2><a href="w04.html">Wykład 4. Maszyna Turinga i granice obliczalności</a></h2>
     <div class="meta">Tablica sterująca, diagram postępu, pracowity bóbr, problem stopu</div>
     <div class="material">
-      <a href="w04.html#mapa"><svg aria-hidden="true"><use href="#i-mapa"/></svg><span><b>Mapa pojęć</b> <small>Co z czym się łączy, z wersją do uzupełnienia</small></span></a>
-      <a href="skrypt/w04.html"><svg aria-hidden="true"><use href="#i-ksiazka"/></svg><span><b>Podręcznik, rozdział 4</b> <small>Tekst do czytania, zadania z odpowiedziami</small></span></a>
+      <a href="w04.html#mapa"><svg aria-hidden="true"><use href="#i-mapa"/></svg><span><b>Mapa pojęć</b> <small>Co z czym się łączy, z wersją do uzupełnienia</small></span></a>
+      <a href="skrypt/w04.html"><svg aria-hidden="true"><use href="#i-ksiazka"/></svg><span><b>Podręcznik, rozdział 4</b> <small>Tekst do czytania, zadania z odpowiedziami</small></span></a>
     </div>
     <h3 class="dzial">Ćwiczenia</h3>
     <ul class="cwiczenia">
       <li><a href="w04.html#warsztat">Warsztat maszyny Turinga: uruchom, popraw, zbuduj własną</a></li>
-      <li><a href="w04.html#wyscig">Wyścig bobrów: najwięcej jedynek, najwięcej kroków — i stop</a></li>
+      <li><a href="w04.html#wyscig">Wyścig bobrów: najwięcej jedynek, najwięcej kroków — i stop</a></li>
       <li><a href="w04.html#stop">Czy to się zatrzyma? Dwanaście programów na czas</a></li>
       <li><a href="w04.html#przekora">Przekora: program, który oszuka każdy detektor pętli</a></li>
-      <li><a href="w04.html#wieze">Wieże Knutha: a↑b, a↑↑b, a↑↑↑b i liczby większe niż Wszechświat</a></li>
-      <li><a href="w04.html#jezyki">Gramatyki i automaty: hierarchia Chomsky'ego (dla chętnych)</a></li>
+      <li><a href="w04.html#wieze">Wieże Knutha: a↑b, a↑↑b, a↑↑↑b i liczby większe niż Wszechświat</a></li>
+      <li><a href="w04.html#jezyki">Gramatyki i automaty: hierarchia Chomsky’ego (dla chętnych)</a></li>
     </ul>
     <a class="dl" href="w04.html" download>Pobierz do pracy bez internetu (jeden plik HTML)</a>
   </section>
   <section class="lec">
-    <h2><a href="w05.html">Wykład 5. Architektura von Neumanna i procesor</a></h2>
-    <div class="meta">Program w pamięci, cykl pobierz–dekoduj–wykonaj, PMC, tryby adresowania</div>
+    <h2><a href="w05.html">Wykład 5. Architektura von Neumanna i procesor</a></h2>
+    <div class="meta">Program w pamięci, cykl pobierz–dekoduj–wykonaj, PMC, tryby adresowania</div>
     <div class="material">
-      <a href="w05.html#mapa"><svg aria-hidden="true"><use href="#i-mapa"/></svg><span><b>Mapa pojęć</b> <small>Co z czym się łączy, z wersją do uzupełnienia</small></span></a>
-      <a href="skrypt/w05.html"><svg aria-hidden="true"><use href="#i-ksiazka"/></svg><span><b>Podręcznik, rozdział 5</b> <small>Tekst do czytania, zadania z odpowiedziami</small></span></a>
+      <a href="w05.html#mapa"><svg aria-hidden="true"><use href="#i-mapa"/></svg><span><b>Mapa pojęć</b> <small>Co z czym się łączy, z wersją do uzupełnienia</small></span></a>
+      <a href="skrypt/w05.html"><svg aria-hidden="true"><use href="#i-ksiazka"/></svg><span><b>Podręcznik, rozdział 5</b> <small>Tekst do czytania, zadania z odpowiedziami</small></span></a>
     </div>
     <h3 class="dzial">Ćwiczenia</h3>
     <ul class="cwiczenia">
-      <li><a href="w05.html#pmc">Symulator PMC: rejestry, pamięć i cykl rozkazu faza po fazie</a></li>
+      <li><a href="w05.html#pmc">Symulator PMC: rejestry, pamięć i cykl rozkazu faza po fazie</a></li>
       <li><a href="w05.html#rentgen">Rentgen słowa: jedno słowo, pięć znaczeń</a></li>
-      <li><a href="w05.html#operand">Skąd operand? Tryby adresowania w 10 pytaniach</a></li>
-      <li><a href="w05.html#procesor">Bądź procesorem: programy PMC w głowie, pamięć robocza kontra rejestry</a></li>
-      <li><a href="w05.html#bramki">Piętra abstrakcji: od tranzystora przez bramki NAND i przerzutnik do rejestru</a></li>
-      <li><a href="https://nandgame.com/" target="_blank" rel="noopener">Wszystko z NAND: komputer od jednej bramki (nandgame.com, strona zewnętrzna) ↗</a></li>
+      <li><a href="w05.html#operand">Skąd operand? Tryby adresowania w 10 pytaniach</a></li>
+      <li><a href="w05.html#procesor">Bądź procesorem: programy PMC w głowie, pamięć robocza kontra rejestry</a></li>
+      <li><a href="w05.html#bramki">Piętra abstrakcji: od tranzystora przez bramki NAND i przerzutnik do rejestru</a></li>
+      <li><a href="https://nandgame.com/" target="_blank" rel="noopener">Wszystko z NAND: komputer od jednej bramki (nandgame.com, strona zewnętrzna) ↗</a></li>
     </ul>
     <a class="dl" href="w05.html" download>Pobierz do pracy bez internetu (jeden plik HTML)</a>
   </section>
   <section class="lec">
-    <h2><a href="w06.html">Wykład 6. Algorytmy: zapis, poprawność, złożoność</a></h2>
-    <div class="meta">Schemat blokowy i kod, specyfikacja i testy, notacja O, wyszukiwanie liniowe i binarne</div>
+    <h2><a href="w06.html">Wykład 6. Algorytmy: zapis, poprawność, złożoność</a></h2>
+    <div class="meta">Schemat blokowy i kod, specyfikacja i testy, notacja O, wyszukiwanie liniowe i binarne</div>
     <div class="material">
-      <a href="w06.html#mapa"><svg aria-hidden="true"><use href="#i-mapa"/></svg><span><b>Mapa pojęć</b> <small>Co z czym się łączy, z wersją do uzupełnienia</small></span></a>
-      <a href="skrypt/w06.html"><svg aria-hidden="true"><use href="#i-ksiazka"/></svg><span><b>Podręcznik, rozdział 6</b> <small>Tekst do czytania, zadania z odpowiedziami</small></span></a>
+      <a href="w06.html#mapa"><svg aria-hidden="true"><use href="#i-mapa"/></svg><span><b>Mapa pojęć</b> <small>Co z czym się łączy, z wersją do uzupełnienia</small></span></a>
+      <a href="skrypt/w06.html"><svg aria-hidden="true"><use href="#i-ksiazka"/></svg><span><b>Podręcznik, rozdział 6</b> <small>Tekst do czytania, zadania z odpowiedziami</small></span></a>
     </div>
     <h3 class="dzial">Ćwiczenia</h3>
     <ul class="cwiczenia">
-      <li><a href="w06.html#schemat">Schemat i kod: algorytm NWD krok po kroku w dwóch zapisach</a></li>
+      <li><a href="w06.html#schemat">Schemat i kod: algorytm NWD krok po kroku w dwóch zapisach</a></li>
       <li><a href="w06.html#testy">Łowca błędów: dane testowe, które obalą funkcję</a></li>
-      <li><a href="w06.html#wzrost">Wyścig wzrostu: log n, n, n log n, n², 2ⁿ i licznik kroków NWD</a></li>
-      <li><a href="w06.html#binarne">Binarne krok po kroku: niezmiennik pętli, wersja poprawna i błędy „o jeden”</a></li>
-      <li><a href="w06.html#slownik">Słownik w głowie: Ty kontra wyszukiwanie binarne i interpolacyjne</a></li>
+      <li><a href="w06.html#wzrost">Wyścig wzrostu: log n, n, n log n, n², 2ⁿ i licznik kroków NWD</a></li>
+      <li><a href="w06.html#binarne">Binarne krok po kroku: niezmiennik pętli, wersja poprawna i błędy „o jeden”</a></li>
+      <li><a href="w06.html#slownik">Słownik w głowie: Ty kontra wyszukiwanie binarne i interpolacyjne</a></li>
     </ul>
     <a class="dl" href="w06.html" download>Pobierz do pracy bez internetu (jeden plik HTML)</a>
   </section>
   <section class="lec">
-    <h2><a href="w07.html">Wykład 7. Struktury danych i techniki projektowania</a></h2>
+    <h2><a href="w07.html">Wykład 7. Struktury danych i techniki projektowania</a></h2>
     <div class="meta">Stos, kolejka, lista wiązana, rekurencja, metoda zachłanna, programowanie dynamiczne</div>
     <div class="material">
-      <a href="w07.html#mapa"><svg aria-hidden="true"><use href="#i-mapa"/></svg><span><b>Mapa pojęć</b> <small>Co z czym się łączy, z wersją do uzupełnienia</small></span></a>
-      <a href="skrypt/w07.html"><svg aria-hidden="true"><use href="#i-ksiazka"/></svg><span><b>Podręcznik, rozdział 7</b> <small>Tekst do czytania, zadania z odpowiedziami</small></span></a>
+      <a href="w07.html#mapa"><svg aria-hidden="true"><use href="#i-mapa"/></svg><span><b>Mapa pojęć</b> <small>Co z czym się łączy, z wersją do uzupełnienia</small></span></a>
+      <a href="skrypt/w07.html"><svg aria-hidden="true"><use href="#i-ksiazka"/></svg><span><b>Podręcznik, rozdział 7</b> <small>Tekst do czytania, zadania z odpowiedziami</small></span></a>
     </div>
     <h3 class="dzial">Ćwiczenia</h3>
     <ul class="cwiczenia">
-      <li><a href="w07.html#struktury">Stos czy kolejka? Wkładaj, wyjmuj i rozwiąż zagadki</a></li>
-      <li><a href="w07.html#nawiasy">Nawiasy i zdania: stos krok po kroku i zdania zagnieżdżone</a></li>
-      <li><a href="w07.html#pamiec">Pamięć pod lupą: tablica a lista wiązana, komórka po komórce</a></li>
-      <li><a href="w07.html#rekurencja">Drzewo wywołań: fib(n) ze stosem wywołań, bez pamięci i z pamięcią; szybkie potęgowanie</a></li>
-      <li><a href="w07.html#reszta">Kasjer: reszta zachłannie i programowaniem dynamicznym</a></li>
+      <li><a href="w07.html#struktury">Stos czy kolejka? Wkładaj, wyjmuj i rozwiąż zagadki</a></li>
+      <li><a href="w07.html#nawiasy">Nawiasy i zdania: stos krok po kroku i zdania zagnieżdżone</a></li>
+      <li><a href="w07.html#pamiec">Pamięć pod lupą: tablica a lista wiązana, komórka po komórce</a></li>
+      <li><a href="w07.html#rekurencja">Drzewo wywołań: fib(n) ze stosem wywołań, bez pamięci i z pamięcią; szybkie potęgowanie</a></li>
+      <li><a href="w07.html#reszta">Kasjer: reszta zachłannie i programowaniem dynamicznym</a></li>
       <li><a href="w07.html#plan">Plan sali: Ty kontra trzy reguły zachłanne</a></li>
-      <li><a href="w07.html#onp">Stacja rozrządowa i ONP (dla chętnych)</a></li>
+      <li><a href="w07.html#onp">Stacja rozrządowa i ONP (dla chętnych)</a></li>
     </ul>
     <a class="dl" href="w07.html" download>Pobierz do pracy bez internetu (jeden plik HTML)</a>
   </section>
   <section class="lec">
-    <h2><a href="w08.html">Wykład 8. Sortowanie</a></h2>
-    <div class="meta">Wybór, wstawianie, scalanie, quicksort, kopiec i heapsort, dolna granica, sortowanie pozycyjne</div>
+    <h2><a href="w08.html">Wykład 8. Sortowanie</a></h2>
+    <div class="meta">Wybór, wstawianie, scalanie, quicksort, kopiec i heapsort, dolna granica, sortowanie pozycyjne</div>
     <div class="material">
-      <a href="w08.html#mapa"><svg aria-hidden="true"><use href="#i-mapa"/></svg><span><b>Mapa pojęć</b> <small>Co z czym się łączy, z wersją do uzupełnienia</small></span></a>
-      <a href="skrypt/w08.html"><svg aria-hidden="true"><use href="#i-ksiazka"/></svg><span><b>Podręcznik, rozdział 8</b> <small>Tekst do czytania, zadania z odpowiedziami</small></span></a>
+      <a href="w08.html#mapa"><svg aria-hidden="true"><use href="#i-mapa"/></svg><span><b>Mapa pojęć</b> <small>Co z czym się łączy, z wersją do uzupełnienia</small></span></a>
+      <a href="skrypt/w08.html"><svg aria-hidden="true"><use href="#i-ksiazka"/></svg><span><b>Podręcznik, rozdział 8</b> <small>Tekst do czytania, zadania z odpowiedziami</small></span></a>
     </div>
     <h3 class="dzial">Ćwiczenia</h3>
     <ul class="cwiczenia">
-      <li><a href="w08.html#sortownia">Sortownia: pięć algorytmów krok po kroku, porównania i zapisy</a></li>
-      <li><a href="w08.html#kopiec">Kopiec na żywo: drzewo i tablica, przesiewanie w górę i w dół</a></li>
+      <li><a href="w08.html#sortownia">Sortownia: pięć algorytmów krok po kroku, porównania i zapisy</a></li>
+      <li><a href="w08.html#kopiec">Kopiec na żywo: drzewo i tablica, przesiewanie w górę i w dół</a></li>
       <li><a href="w08.html#ranking">Ranking parami: czy Twoje wybory są przechodnie?</a></li>
       <li><a href="w08.html#waga">Waga szalkowa: ile porównań wystarczy do posortowania?</a></li>
-      <li><a href="w08.html#radix">Przegródki: sortowanie pozycyjne i stabilność</a></li>
+      <li><a href="w08.html#radix">Przegródki: sortowanie pozycyjne i stabilność</a></li>
     </ul>
     <a class="dl" href="w08.html" download>Pobierz do pracy bez internetu (jeden plik HTML)</a>
   </section>
   <section class="lec">
-    <h2><a href="w09.html">Wykład 9. Słowniki: drzewa BST i haszowanie</a></h2>
-    <div class="meta">Szukanie, wstawianie i usuwanie w BST, wysokość drzewa, kolizje, łańcuchy i adresowanie otwarte</div>
+    <h2><a href="w09.html">Wykład 9. Słowniki: drzewa BST i haszowanie</a></h2>
+    <div class="meta">Szukanie, wstawianie i usuwanie w BST, wysokość drzewa, kolizje, łańcuchy i adresowanie otwarte</div>
     <div class="material">
-      <a href="w09.html#mapa"><svg aria-hidden="true"><use href="#i-mapa"/></svg><span><b>Mapa pojęć</b> <small>Co z czym się łączy, z wersją do uzupełnienia</small></span></a>
-      <a href="skrypt/w09.html"><svg aria-hidden="true"><use href="#i-ksiazka"/></svg><span><b>Podręcznik, rozdział 9</b> <small>Tekst do czytania, zadania z odpowiedziami</small></span></a>
+      <a href="w09.html#mapa"><svg aria-hidden="true"><use href="#i-mapa"/></svg><span><b>Mapa pojęć</b> <small>Co z czym się łączy, z wersją do uzupełnienia</small></span></a>
+      <a href="skrypt/w09.html"><svg aria-hidden="true"><use href="#i-ksiazka"/></svg><span><b>Podręcznik, rozdział 9</b> <small>Tekst do czytania, zadania z odpowiedziami</small></span></a>
     </div>
     <h3 class="dzial">Ćwiczenia</h3>
     <ul class="cwiczenia">
-      <li><a href="w09.html#bst">Ogród BST: wstawianie, szukanie, usuwanie i przejście w porządku</a></li>
+      <li><a href="w09.html#bst">Ogród BST: wstawianie, szukanie, usuwanie i przejście w porządku</a></li>
       <li><a href="w09.html#kolejnosc">Kolejność ma znaczenie: wysokość losowych drzew BST</a></li>
-      <li><a href="w09.html#siec">Kanarek ma skórę? Czas weryfikacji zdań w sieci semantycznej</a></li>
+      <li><a href="w09.html#siec">Kanarek ma skórę? Czas weryfikacji zdań w sieci semantycznej</a></li>
       <li><a href="w09.html#urodziny">Paradoks urodzin: kiedy pojawia się pierwsza kolizja</a></li>
-      <li><a href="w09.html#hasz">Tablica z haszowaniem: łańcuchowo i z próbkowaniem liniowym</a></li>
+      <li><a href="w09.html#hasz">Tablica z haszowaniem: łańcuchowo i z próbkowaniem liniowym</a></li>
     </ul>
     <a class="dl" href="w09.html" download>Pobierz do pracy bez internetu (jeden plik HTML)</a>
   </section>
   <section class="lec">
-    <h2><a href="w10.html">Wykład 10. Grafy</a></h2>
-    <div class="meta">BFS i DFS, sortowanie topologiczne, algorytm Dijkstry, minimalne drzewo rozpinające</div>
+    <h2><a href="w10.html">Wykład 10. Grafy</a></h2>
+    <div class="meta">BFS i DFS, sortowanie topologiczne, algorytm Dijkstry, minimalne drzewo rozpinające</div>
     <div class="material">
-      <a href="w10.html#mapa"><svg aria-hidden="true"><use href="#i-mapa"/></svg><span><b>Mapa pojęć</b> <small>Co z czym się łączy, z wersją do uzupełnienia</small></span></a>
-      <a href="skrypt/w10.html"><svg aria-hidden="true"><use href="#i-ksiazka"/></svg><span><b>Podręcznik, rozdział 10</b> <small>Tekst do czytania, zadania z odpowiedziami</small></span></a>
+      <a href="w10.html#mapa"><svg aria-hidden="true"><use href="#i-mapa"/></svg><span><b>Mapa pojęć</b> <small>Co z czym się łączy, z wersją do uzupełnienia</small></span></a>
+      <a href="skrypt/w10.html"><svg aria-hidden="true"><use href="#i-ksiazka"/></svg><span><b>Podręcznik, rozdział 10</b> <small>Tekst do czytania, zadania z odpowiedziami</small></span></a>
     </div>
     <h3 class="dzial">Ćwiczenia</h3>
     <ul class="cwiczenia">
-      <li><a href="w10.html#przeszukiwanie">BFS i DFS krok po kroku: kolejka, stos wywołań, odległości</a></li>
+      <li><a href="w10.html#przeszukiwanie">BFS i DFS krok po kroku: kolejka, stos wywołań, odległości</a></li>
       <li><a href="w10.html#labirynt">Labirynt: fala BFS kontra korytarze DFS</a></li>
-      <li><a href="w10.html#topo">Plan badania: sortowanie topologiczne i algorytm Kahna</a></li>
+      <li><a href="w10.html#topo">Plan badania: sortowanie topologiczne i algorytm Kahna</a></li>
       <li><a href="w10.html#dijkstra">Dijkstra krok po kroku: kopiec, relaksacja, ujemna waga</a></li>
-      <li><a href="w10.html#mst">Połącz osiedla: Ty kontra Kruskal i Prim</a></li>
+      <li><a href="w10.html#mst">Połącz osiedla: Ty kontra Kruskal i Prim</a></li>
     </ul>
     <a class="dl" href="w10.html" download>Pobierz do pracy bez internetu (jeden plik HTML)</a>
   </section>
   <section class="lec">
-    <h2><a href="w11.html">Wykład 11. Systemy operacyjne, architektury systemów i wirtualizacja</a></h2>
-    <div class="meta">Stany procesu, planowanie procesora, pamięć wirtualna, architektury, maszyny wirtualne, kontenery i chmura</div>
+    <h2><a href="w11.html">Wykład 11. Systemy operacyjne, architektury systemów i wirtualizacja</a></h2>
+    <div class="meta">Stany procesu, planowanie procesora, pamięć wirtualna, architektury, maszyny wirtualne, kontenery i chmura</div>
     <div class="material">
-      <a href="w11.html#mapa"><svg aria-hidden="true"><use href="#i-mapa"/></svg><span><b>Mapa pojęć</b> <small>Co z czym się łączy, z wersją do uzupełnienia</small></span></a>
-      <a href="skrypt/w11.html"><svg aria-hidden="true"><use href="#i-ksiazka"/></svg><span><b>Podręcznik, rozdział 11</b> <small>Tekst do czytania, zadania z odpowiedziami</small></span></a>
+      <a href="w11.html#mapa"><svg aria-hidden="true"><use href="#i-mapa"/></svg><span><b>Mapa pojęć</b> <small>Co z czym się łączy, z wersją do uzupełnienia</small></span></a>
+      <a href="skrypt/w11.html"><svg aria-hidden="true"><use href="#i-ksiazka"/></svg><span><b>Podręcznik, rozdział 11</b> <small>Tekst do czytania, zadania z odpowiedziami</small></span></a>
     </div>
     <h3 class="dzial">Ćwiczenia</h3>
     <ul class="cwiczenia">
-      <li><a href="w11.html#stany">Stany procesu: dziesięć zdarzeń z życia programu</a></li>
-      <li><a href="w11.html#planista">Planista procesora: FCFS, SJF, rotacyjna i priorytetowa na wykresach Gantta, zagłodzenie i starzenie</a></li>
-      <li><a href="w11.html#przelaczanie">Przełączanie zadań u ludzi: zmierz koszt przełączenia</a></li>
-      <li><a href="w11.html#pamiec">Pamięć wirtualna: strona, przesunięcie, ramka i ochrona</a></li>
-      <li><a href="w11.html#architektury">Gdzie to działa? Warstwy, klient–serwer i peer-to-peer</a></li>
+      <li><a href="w11.html#stany">Stany procesu: dziesięć zdarzeń z życia programu</a></li>
+      <li><a href="w11.html#planista">Planista procesora: FCFS, SJF, rotacyjna i priorytetowa na wykresach Gantta, zagłodzenie i starzenie</a></li>
+      <li><a href="w11.html#przelaczanie">Przełączanie zadań u ludzi: zmierz koszt przełączenia</a></li>
+      <li><a href="w11.html#pamiec">Pamięć wirtualna: strona, przesunięcie, ramka i ochrona</a></li>
+      <li><a href="w11.html#architektury">Gdzie to działa? Warstwy, klient–serwer i peer-to-peer</a></li>
       <li><a href="w11.html#wirtualizacja">Maszyna wirtualna, kontener, chmura: kto czym zarządza</a></li>
     </ul>
     <a class="dl" href="w11.html" download>Pobierz do pracy bez internetu (jeden plik HTML)</a>
   </section>
   <section class="lec">
-    <h2><a href="w12.html">Wykład 12. Sieci komputerowe</a></h2>
-    <div class="meta">Przełączanie pakietów, warstwy i enkapsulacja, trasowanie, DNS, TCP i UDP, opóźnienia</div>
+    <h2><a href="w12.html">Wykład 12. Sieci komputerowe</a></h2>
+    <div class="meta">Przełączanie pakietów, warstwy i enkapsulacja, trasowanie, DNS, TCP i UDP, opóźnienia</div>
     <div class="material">
-      <a href="w12.html#mapa"><svg aria-hidden="true"><use href="#i-mapa"/></svg><span><b>Mapa pojęć</b> <small>Co z czym się łączy, z wersją do uzupełnienia</small></span></a>
-      <a href="skrypt/w12.html"><svg aria-hidden="true"><use href="#i-ksiazka"/></svg><span><b>Podręcznik, rozdział 12</b> <small>Tekst do czytania, zadania z odpowiedziami</small></span></a>
+      <a href="w12.html#mapa"><svg aria-hidden="true"><use href="#i-mapa"/></svg><span><b>Mapa pojęć</b> <small>Co z czym się łączy, z wersją do uzupełnienia</small></span></a>
+      <a href="skrypt/w12.html"><svg aria-hidden="true"><use href="#i-ksiazka"/></svg><span><b>Podręcznik, rozdział 12</b> <small>Tekst do czytania, zadania z odpowiedziami</small></span></a>
     </div>
     <h3 class="dzial">Ćwiczenia</h3>
     <ul class="cwiczenia">
-      <li><a href="w12.html#pakiety">Obwody czy pakiety? Rozkład dwumianowy i dzielone łącze</a></li>
-      <li><a href="w12.html#warstwy">Koperta w kopercie: enkapsulacja krok po kroku i warstwy protokołów</a></li>
-      <li><a href="w12.html#adres">Adres IP i port: 32 bity adresu, ile adresów daje n bitów, który port</a></li>
-      <li><a href="w12.html#trasowanie">Trasowanie: Dijkstra w routerze, awarie łączy, tablica przekazywania i obciążenie łączy</a></li>
-      <li><a href="w12.html#dns">DNS i transport: drzewo nazw, pamięć podręczna, TCP czy UDP</a></li>
-      <li><a href="w12.html#opoznienie">Kalkulator opóźnień: transmisja a propagacja</a></li>
-      <li><a href="w12.html#otwarcie">Otwarcie strony: kolejność kroków i oś czasu w RTT</a></li>
+      <li><a href="w12.html#pakiety">Obwody czy pakiety? Rozkład dwumianowy i dzielone łącze</a></li>
+      <li><a href="w12.html#warstwy">Koperta w kopercie: enkapsulacja krok po kroku i warstwy protokołów</a></li>
+      <li><a href="w12.html#adres">Adres IP i port: 32 bity adresu, ile adresów daje n bitów, który port</a></li>
+      <li><a href="w12.html#trasowanie">Trasowanie: Dijkstra w routerze, awarie łączy, tablica przekazywania i obciążenie łączy</a></li>
+      <li><a href="w12.html#dns">DNS i transport: drzewo nazw, pamięć podręczna, TCP czy UDP</a></li>
+      <li><a href="w12.html#opoznienie">Kalkulator opóźnień: transmisja a propagacja</a></li>
+      <li><a href="w12.html#otwarcie">Otwarcie strony: kolejność kroków i oś czasu w RTT</a></li>
       <li><a href="w12.html#czekanie">Ile czekania zniesiesz? Progi czasu odpowiedzi</a></li>
-      <li><a href="w12.html#korek">Korek w sieci: kolejka przy pełnym łączu i sprzężenie zwrotne w TCP</a></li>
+      <li><a href="w12.html#korek">Korek w sieci: kolejka przy pełnym łączu i sprzężenie zwrotne w TCP</a></li>
       <li><a href="w12.html#diagnoza">Dlaczego zapisy zwalniają? Studium przypadku na koniec kursu</a></li>
     </ul>
     <a class="dl" href="w12.html" download>Pobierz do pracy bez internetu (jeden plik HTML)</a>
   </section>
   <section class="lec idee" id="idee">
     <h2>Pięć idei, które wracają przez cały kurs</h2>
-    <div class="meta">Te same sposoby myślenia o systemach pojawiają się w różnych wykładach. Linki prowadzą do ćwiczeń, w których widać je w działaniu.</div>
+    <div class="meta">Te same sposoby myślenia o systemach pojawiają się w różnych wykładach. Linki prowadzą do ćwiczeń, w których widać je w działaniu.</div>
     <dl>
-      <dt>Warstwy i abstrakcja</dt>
-      <dd>Każde piętro korzysta z usług niższego i nie musi znać jego szczegółów: <a href="w05.html#bramki">od tranzystora do rejestru</a>, <a href="w11.html#wirtualizacja">maszyna wirtualna i kontener</a>, <a href="w12.html#warstwy">koperta w kopercie</a>.</dd>
+      <dt>Warstwy i abstrakcja</dt>
+      <dd>Każde piętro korzysta z usług niższego i nie musi znać jego szczegółów: <a href="w05.html#bramki">od tranzystora do rejestru</a>, <a href="w11.html#wirtualizacja">maszyna wirtualna i kontener</a>, <a href="w12.html#warstwy">koperta w kopercie</a>.</dd>
       <dt>Wąskie gardło</dt>
       <dd>Całość działa tak szybko jak jej najwolniejszy element; przyspieszanie innych niewiele daje: <a href="w12.html#opoznienie">łącze czy odległość?</a>, <a href="w12.html#trasowanie">obciążenie łączy po awarii</a>.</dd>
       <dt>Kompromis</dt>
-      <dd>Nie da się mieć wszystkiego naraz, więc wybór zależy od celu: <a href="w09.html#hasz">haszowanie a zapełnienie tablicy</a>, <a href="w11.html#planista">reguły planisty</a>, <a href="w11.html#wirtualizacja">izolacja a lekkość</a>, <a href="w12.html#dns">TCP czy UDP</a>.</dd>
+      <dd>Nie da się mieć wszystkiego naraz, więc wybór zależy od celu: <a href="w09.html#hasz">haszowanie a zapełnienie tablicy</a>, <a href="w11.html#planista">reguły planisty</a>, <a href="w11.html#wirtualizacja">izolacja a lekkość</a>, <a href="w12.html#dns">TCP czy UDP</a>.</dd>
       <dt>Sprzężenie zwrotne</dt>
-      <dd>Skutek wraca i wpływa na swoją przyczynę: wzmacnia ją albo osłabia. <a href="w05.html#bramki">Przerzutnik pamięta bit</a>, <a href="w09.html#hasz">bloki w tablicy same się sklejają</a>, <a href="w11.html#planista">starzenie chroni przed zagłodzeniem</a>, <a href="w12.html#korek">TCP zwalnia przy przeciążeniu</a>.</dd>
+      <dd>Skutek wraca i wpływa na swoją przyczynę: wzmacnia ją albo osłabia. <a href="w05.html#bramki">Przerzutnik pamięta bit</a>, <a href="w09.html#hasz">bloki w tablicy same się sklejają</a>, <a href="w11.html#planista">starzenie chroni przed zagłodzeniem</a>, <a href="w12.html#korek">TCP zwalnia przy przeciążeniu</a>.</dd>
       <dt>Lokalne reguły, zachowanie całości</dt>
-      <dd>Wynik dla całego systemu wyłania się z decyzji podejmowanych lokalnie i nie zawsze jest najlepszy: <a href="w07.html#reszta">zachłanny kasjer</a>, <a href="w12.html#trasowanie">każdy router liczy sam</a>, <a href="w12.html#korek">nadawcy bez centrali dzielą łącze</a>.</dd>
+      <dd>Wynik dla całego systemu wyłania się z decyzji podejmowanych lokalnie i nie zawsze jest najlepszy: <a href="w07.html#reszta">zachłanny kasjer</a>, <a href="w12.html#trasowanie">każdy router liczy sam</a>, <a href="w12.html#korek">nadawcy bez centrali dzielą łącze</a>.</dd>
     </dl>
-    <p style="margin: 12px 0 0">Wszystko naraz: <a href="w12.html#diagnoza">Dlaczego zapisy zwalniają?</a> — studium przypadku na koniec kursu.</p>
+    <p style="margin: 12px 0 0">Wszystko naraz: <a href="w12.html#diagnoza">Dlaczego zapisy zwalniają?</a> — studium przypadku na koniec kursu.</p>
   </section>
 </main>
-<footer><div class="wrap">dr Paweł Róg · Uniwersytet SWPS. Strony działają w przeglądarce i niczego nie wysyłają (poza trybem grupowym na wykładzie).</div></footer>
+<footer><div class="wrap">dr Paweł Róg · Uniwersytet SWPS. Strony działają w przeglądarce i niczego nie wysyłają (poza trybem grupowym na wykładzie).</div></footer>
 </body>
 </html>

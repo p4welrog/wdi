@@ -56,7 +56,7 @@ h1 { font-size: 1.7rem; }
 h2 { font-size: 1.45rem; }
 h3 { font-size: 1.08rem; }
 p { margin: 0 0 .8em; }
-code, .mono { font-family: var(--mono); }
+code, .mono { font-family: var(--mono); font-variant-ligatures: none; }
 .wrap { max-width: 980px; margin: 0 auto; padding: 0 16px; }
 .muted { color: var(--muted); }
 .small { font-size: .88rem; }
@@ -69,16 +69,18 @@ code, .mono { font-family: var(--mono); }
 .top .lft { display: flex; align-items: baseline; gap: 6px 14px; flex-wrap: wrap; min-width: 0; }
 html { scroll-padding-top: 96px; }
 @media (max-width: 560px) { html { scroll-padding-top: 124px; } }
-.home { color: inherit; opacity: .85; text-decoration: none; font-size: .85rem; white-space: nowrap; }
+.home { color: inherit; opacity: .85; text-decoration: none; font-size: .86rem; white-space: nowrap; }
 .home:hover, .home:focus-visible { opacity: 1; text-decoration: underline; }
-.badge { font-size: .78rem; padding: 3px 9px; border-radius: 99px; background: rgba(255,255,255,.18); color: inherit; text-decoration: none; white-space: nowrap; }
+.badge { font-size: .86rem; padding: 3px 9px; border-radius: 99px; background: rgba(255,255,255,.18); color: inherit; text-decoration: none; white-space: nowrap; }
 .tabs { display: flex; gap: 4px; overflow-x: auto; padding-bottom: 8px; scrollbar-width: none; }
 .tabs::-webkit-scrollbar { display: none; }
 .tabs a { color: inherit; text-decoration: none; padding: 6px 12px; border-radius: 99px; white-space: nowrap; font-size: .92rem; opacity: .85; }
 .tabs a[aria-current="page"] { background: var(--head-ink); color: var(--head-bg); opacity: 1; font-weight: 600; }
 .tabs a:focus-visible { outline: 2px solid var(--head-ink); outline-offset: 2px; }
 
-main { padding-top: 22px; padding-bottom: 40px; }
+main.wrap { padding-top: 28px; padding-bottom: 40px; }
+body > footer { border-top: 1px solid var(--border); color: var(--muted); font-size: .9rem; padding: 18px 0 28px; }
+body > footer p { margin: 0 0 .4em; }
 .lead { font-size: 1.05rem; color: var(--text-2); text-wrap: pretty; }
 
 /* ───────── Karty ───────── */
@@ -90,25 +92,26 @@ main { padding-top: 22px; padding-bottom: 40px; }
 .tile .num { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-weight: 700; margin-bottom: 8px; }
 .tile h3 { margin-bottom: .3em; }
 .tile p { color: var(--text-2); margin: 0; font-size: .94rem; }
-.tile .meta { margin-top: 8px; font-size: .82rem; color: var(--muted); }
+.tile .meta { margin-top: 8px; font-size: .86rem; color: var(--muted); }
 
 .think { background: var(--amber-soft); border-left: 4px solid var(--amber); border-radius: 0 var(--radius) var(--radius) 0; padding: 12px 16px; margin: 14px 0; }
-.think h3 { color: var(--amber); font-size: .82rem; letter-spacing: .04em; text-transform: uppercase; margin-bottom: .4em; }
+.think h3 { color: var(--amber); font-size: .86rem; letter-spacing: .04em; text-transform: uppercase; margin-bottom: .4em; }
 .think ol, .think ul { margin: 0; padding-left: 1.2em; }
+.think li + li { margin-top: .7em; }
 .think details.odp { margin: 4px 0 2px; }
-.think details.odp summary { cursor: pointer; color: var(--amber); font-weight: 600; font-size: .85rem; }
+.think details.odp summary { cursor: pointer; color: var(--amber); font-weight: 600; font-size: .86rem; }
 .think details.odp > div { color: var(--text-2); font-size: .93rem; margin: .3em 0 .5em; }
 .przyp { background: var(--surface); border: 1px dashed var(--border); border-radius: var(--radius); padding: 8px 14px; margin: 10px 0; }
 .przyp summary { cursor: pointer; color: var(--accent); font-weight: 600; font-size: .92rem; }
 .przyp ul { margin: .5em 0 0; padding-left: 1.2em; color: var(--text-2); font-size: .95rem; }
 .przyp li { margin: 3px 0; }
 .todo { background: var(--accent-soft); border-left: 4px solid var(--accent); border-radius: 0 var(--radius) var(--radius) 0; padding: 12px 16px; margin: 14px 0; }
-.todo h3 { color: var(--accent); font-size: .82rem; letter-spacing: .04em; text-transform: uppercase; margin: 0 0 .4em; }
+.todo h3 { color: var(--accent); font-size: .86rem; letter-spacing: .04em; text-transform: uppercase; margin: 0 0 .4em; }
 .todo ol { margin: 0; padding-left: 1.2em; }
-.todo li { margin: 3px 0; }
+.todo li { margin: 5px 0; }
 .todo p { margin: .6em 0 0; color: var(--text-2); }
 .note { background: var(--accent-soft); border-radius: var(--radius); padding: 10px 14px; font-size: .92rem; color: var(--text-2); margin: 10px 0; }
-.src { font-size: .8rem; color: var(--muted); margin-top: 18px; }
+.src { font-size: .86rem; color: var(--muted); margin-top: 18px; }
 
 /* ───────── Formularze i przyciski ───────── */
 label { font-weight: 500; }
@@ -127,33 +130,33 @@ input:focus-visible, textarea:focus-visible, select:focus-visible, button:focus-
 .seg { display: inline-flex; border: 1px solid var(--border); border-radius: 99px; padding: 3px; background: var(--surface-2); flex-wrap: wrap; }
 .seg button { font: inherit; border: 0; background: transparent; color: var(--text-2); padding: 6px 14px; border-radius: 99px; cursor: pointer; min-height: 36px; }
 .seg button[aria-pressed="true"] { background: var(--surface); color: var(--accent); font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,.12); }
-.err { color: var(--bad); font-size: .9rem; }
+.err { color: var(--bad); font-size: .90rem; }
 .ok { color: var(--good); }
 
 .stats { display: flex; flex-wrap: wrap; gap: 10px 24px; margin: 6px 0 10px; }
-.stat .k { font-size: .78rem; color: var(--muted); }
+.stat .k { font-size: .86rem; color: var(--muted); }
 .stat .v { font-size: 1.35rem; font-weight: 600; font-variant-numeric: tabular-nums; }
 
 /* Słupki poziome (HTML) */
 .hbars { display: grid; gap: 8px; }
 .hbar { display: grid; grid-template-columns: minmax(150px, 34%) 1fr; gap: 10px; align-items: center; }
-.hbar .lab { font-size: .9rem; color: var(--text-2); }
+.hbar .lab { font-size: .90rem; color: var(--text-2); }
 .hbar .track { position: relative; height: 22px; }
 .hbar .fill { position: absolute; left: 0; top: 3px; height: 16px; background: var(--s1); border-radius: 0 4px 4px 0; min-width: 2px; }
-.hbar .val { position: absolute; top: 0; font-size: .85rem; font-variant-numeric: tabular-nums; color: var(--text); white-space: nowrap; line-height: 22px; }
+.hbar .val { position: absolute; top: 0; font-size: .86rem; font-variant-numeric: tabular-nums; color: var(--text); white-space: nowrap; line-height: 22px; }
 @media (max-width: 560px) { .hbar { grid-template-columns: 1fr; gap: 2px; } }
 
 /* Tabela */
-table.t { border-collapse: collapse; width: 100%; font-size: .9rem; }
+table.t { border-collapse: collapse; width: 100%; font-size: .90rem; }
 table.t th, table.t td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--border); vertical-align: middle; }
-table.t th { color: var(--muted); font-weight: 600; font-size: .8rem; }
+table.t th { color: var(--muted); font-weight: 600; font-size: .86rem; }
 table.t td.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .scroll-x { overflow-x: auto; }
 @media (max-width: 640px) {
   table.stack thead { display: none; }
   table.stack tr { display: block; border-bottom: 1px solid var(--border); padding: 8px 0; }
   table.stack td { display: grid; grid-template-columns: 9.5em 1fr; gap: 8px; border: 0; padding: 2px 0; text-align: left !important; }
-  table.stack td::before { content: attr(data-l); color: var(--muted); font-size: .8rem; }
+  table.stack td::before { content: attr(data-l); color: var(--muted); font-size: .86rem; }
   table.stack td:first-child { font-weight: 600; grid-template-columns: 1fr; }
   table.stack td:first-child::before { content: none; }
   table.stack td:empty { display: none; }
@@ -164,11 +167,11 @@ table.t td.n { text-align: right; font-variant-numeric: tabular-nums; white-spac
 .nfields { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
 @media (max-width: 720px) { .nfields { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .nfield { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-.nfield label { font-size: .85rem; color: var(--text-2); }
+.nfield label { font-size: .86rem; color: var(--text-2); }
 .nfield label .sub { font-family: var(--mono); color: var(--muted); font-weight: 400; }
 .nfield input { font-family: var(--mono); font-size: 1.1rem; width: 100%; }
 .nfield input.zly { border-color: var(--bad); background: var(--bad-soft); }
-.nfield .err { min-height: 1.2em; font-size: .8rem; }
+.nfield .err { min-height: 1.2em; font-size: .86rem; }
 .zakres { display: flex; align-items: center; gap: 10px; margin: 10px 0 2px; }
 .zakres input[type="range"] { flex: 1; min-width: 0; accent-color: var(--accent); }
 
@@ -176,15 +179,15 @@ table.t td.n { text-align: right; font-variant-numeric: tabular-nums; white-spac
 .nib { display: flex; gap: 2px; padding: 0 3px; }
 .nib + .nib { border-left: 1px dashed var(--border); padding-left: 7px; }
 .bcol { display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 0; }
-.bcol .w { font: .7rem/1.1 var(--mono); color: var(--muted); white-space: nowrap; }
-.bcol .w sup { font-size: .62rem; }
-.bcol .wv { font: .68rem/1.1 var(--mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+.bcol .w { font: .82rem/1.1 var(--mono); color: var(--muted); white-space: nowrap; }
+.bcol .w sup { font-size: .76rem; }
+.bcol .wv { font: .76rem/1.1 var(--mono); color: var(--muted); font-variant-numeric: tabular-nums; }
 .bbtn { font: 700 1.25rem var(--mono); width: 2.1rem; height: 2.6rem; border-radius: 6px; border: 1px solid var(--border); background: var(--surface-2); color: var(--muted); cursor: pointer; padding: 0; touch-action: manipulation; }
 .bbtn.on { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
 .bcol.on .wv { color: var(--accent); font-weight: 700; }
 @media (max-width: 640px) {
   .bbtn { width: 1.55rem; height: 2.2rem; font-size: 1rem; }
-  .bcol .w, .bcol .wv { font-size: .56rem; }
+  .bcol .w, .bcol .wv { font-size: .68rem; }
   .nib + .nib { padding-left: 4px; }
   .bitrow { gap: 1px; }
 }
@@ -193,10 +196,10 @@ table.t td.n { text-align: right; font-variant-numeric: tabular-nums; white-spac
 
 .grupy { display: grid; gap: 6px; margin-top: 12px; }
 .grupa { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-.grupa .k { font-size: .82rem; color: var(--muted); width: 10.5em; }
+.grupa .k { font-size: .86rem; color: var(--muted); width: 10.5em; }
 .grupa .gg { display: flex; gap: 6px; flex-wrap: wrap; font-family: var(--mono); }
 .gchip { display: inline-flex; flex-direction: column; align-items: center; border: 1px solid var(--border); border-radius: 6px; padding: 2px 7px; background: var(--surface); }
-.gchip .b { font-size: .85rem; letter-spacing: .04em; }
+.gchip .b { font-size: .86rem; letter-spacing: .04em; }
 .gchip .b .pad { color: var(--muted); opacity: .6; }
 .gchip .c { font-weight: 700; color: var(--accent); }
 
@@ -229,7 +232,7 @@ table.t td.n { text-align: right; font-variant-numeric: tabular-nums; white-spac
 .ciag .gval { display: none; }
 .ciag.pokaz .grp { display: inline-flex; flex-direction: column; align-items: center; }
 .grwiz { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 8px; font-family: var(--mono); }
-.sciaga { display: grid; grid-template-columns: repeat(8, auto); gap: 2px 12px; font-family: var(--mono); font-size: .85rem; margin-top: 6px; width: max-content; }
+.sciaga { display: grid; grid-template-columns: repeat(8, auto); gap: 2px 12px; font-family: var(--mono); font-size: .86rem; margin-top: 6px; width: max-content; }
 .sciaga b { color: var(--accent); }
 
 .kolor { display: grid; grid-template-columns: 120px 1fr; gap: 16px; align-items: center; margin-top: 10px; }
@@ -276,22 +279,22 @@ table.odczyty tr.u2 td { background: var(--accent-soft); }
 .slup { font-family: var(--mono); display: grid; gap: 2px; margin: 14px auto 6px; width: max-content; font-size: 1.15rem; }
 .slup { --lab: 10rem; --col: 1.95rem; --dec: 9rem; }
 .slup .r { display: grid; grid-template-columns: var(--lab) repeat(var(--n), var(--col)) var(--dec); align-items: center; text-align: center; min-height: 1.6em; }
-@media (max-width: 560px) { .slup { --lab: 5.2rem; --col: 1.45rem; --dec: 5.5rem; font-size: 1rem; } .slup .r .lab { font-size: .68rem; } .slup .r .dec { font-size: .72rem; padding-left: 6px; } }
-.slup .r .lab { font-family: var(--font); font-size: .78rem; color: var(--muted); text-align: right; padding-right: 10px; }
-.slup .r.car { font-size: .8rem; color: var(--s1); }
+@media (max-width: 560px) { .slup { --lab: 5.2rem; --col: 1.45rem; --dec: 5.5rem; font-size: 1rem; } .slup .r .lab { font-size: .76rem; } .slup .r .dec { font-size: .82rem; padding-left: 6px; } }
+.slup .r .lab { font-family: var(--font); font-size: .86rem; color: var(--muted); text-align: right; padding-right: 10px; }
+.slup .r.car { font-size: .86rem; color: var(--s1); }
 .slup .r.car .out { color: #fff; background: var(--s1); border-radius: 4px; }
 .slup .r.car .in { outline: 2px solid var(--bad); outline-offset: -1px; border-radius: 4px; }
 .slup .r.sum { border-top: 2px solid var(--text-2); padding-top: 2px; font-weight: 700; }
 .slup .r .bt { cursor: pointer; border-radius: 4px; }
 .slup .r .bt:hover { background: var(--accent-soft); }
-.slup .r .dec { font-family: var(--font); font-size: .85rem; color: var(--text-2); padding-left: 10px; text-align: left; }
+.slup .r .dec { font-family: var(--font); font-size: .86rem; color: var(--text-2); padding-left: 10px; text-align: left; }
 .flagi { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin: 8px 0 12px; }
-.flaga { border-radius: 99px; padding: 4px 12px; font-size: .9rem; border: 1px solid var(--border); background: var(--surface-2); color: var(--text-2); }
+.flaga { border-radius: 99px; padding: 4px 12px; font-size: .90rem; border: 1px solid var(--border); background: var(--surface-2); color: var(--text-2); }
 .flaga.on.c { background: var(--s1); border-color: var(--s1); color: #fff; }
 .flaga.on.v { background: var(--bad); border-color: var(--bad); color: #fff; }
 #suInterp td.ok { color: var(--good); font-weight: 600; }
 #suInterp td.bad { color: var(--bad); font-weight: 600; }
-#v-u2 .legend { display: flex; gap: 8px 18px; flex-wrap: wrap; font-size: .85rem; color: var(--text-2); margin-top: 10px; }
+#v-u2 .legend { display: flex; gap: 8px 18px; flex-wrap: wrap; font-size: .86rem; color: var(--text-2); margin-top: 10px; }
 #v-u2 .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
 table.t th.n { text-align: right; }
 
@@ -301,7 +304,7 @@ table.t th.n { text-align: right; }
 .osch svg text.axt { fill: var(--muted); font-size: 12px; font-family: var(--font); }
 .osch .gridline { stroke: var(--grid); stroke-width: 1; }
 .osch .oscel { stroke: var(--text-2); stroke-width: 1.5; stroke-dasharray: 4 3; }
-#v-os .legend, #v-ieee .legend { display: flex; gap: 8px 18px; flex-wrap: wrap; font-size: .85rem; color: var(--text-2); margin-top: 6px; }
+#v-os .legend, #v-ieee .legend { display: flex; gap: 8px 18px; flex-wrap: wrap; font-size: .86rem; color: var(--text-2); margin-top: 6px; }
 #v-os .legend i, #v-ieee .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
 #osTab td.bad { color: var(--bad); font-weight: 600; }
 
@@ -309,7 +312,7 @@ table.t th.n { text-align: right; }
 .ie2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (max-width: 720px) { .ie2 { grid-template-columns: 1fr; } }
 .iebity { display: flex; flex-wrap: wrap; gap: 10px 14px; margin: 14px 0 6px; align-items: flex-start; }
-.ieblok .ielab { font-size: .75rem; color: var(--muted); margin-bottom: 3px; }
+.ieblok .ielab { font-size: .82rem; color: var(--muted); margin-bottom: 3px; }
 .iebits { display: flex; flex-wrap: wrap; gap: 2px; max-width: 100%; }
 .ib { font: 700 .92rem var(--mono); width: 1.3rem; height: 1.8rem; padding: 0; border-radius: 4px; border: 1px solid var(--border); background: var(--surface-2); color: var(--muted); cursor: pointer; touch-action: manipulation; }
 .ieblok.zn .ib.on { background: var(--s2); border-color: var(--s2); color: #fff; }
@@ -319,13 +322,13 @@ table.t th.n { text-align: right; }
 .ieblok.ce .ib { border-color: color-mix(in srgb, var(--s1) 55%, var(--border)); }
 .ieblok.ma .ib { border-color: color-mix(in srgb, var(--good) 55%, var(--border)); }
 .ieblok.ma { flex: 1 1 420px; }
-@media (max-width: 560px) { .ib { width: 1.1rem; height: 1.6rem; font-size: .8rem; } }
+@media (max-width: 560px) { .ib { width: 1.1rem; height: 1.6rem; font-size: .86rem; } }
 .iewzor { font-family: var(--mono); font-size: 1.05rem; margin: 10px 0; padding: 8px 12px; background: var(--surface-2); border-radius: 8px; overflow-x: auto; white-space: nowrap; }
-#ieTab th { color: var(--muted); font-weight: 600; font-size: .82rem; vertical-align: top; }
+#ieTab th { color: var(--muted); font-weight: 600; font-size: .86rem; vertical-align: top; }
 #ieTab td { word-break: break-word; }
 /* ───────── 6. Rentgen tekstu ───────── */
 .txtab td.zn { font-size: 1.35rem; text-align: center; min-width: 2.2em; }
-.txtab td.zn .lbl { font-size: .72rem; font-family: var(--mono); color: var(--muted); }
+.txtab td.zn .lbl { font-size: .82rem; font-family: var(--mono); color: var(--muted); }
 .u8b { font-family: var(--mono); white-space: nowrap; }
 .u8b .byte { display: inline-block; margin-right: .6em; }
 .u8b .pf { color: var(--s2); font-weight: 700; }
@@ -334,12 +337,12 @@ table.t th.n { text-align: right; }
 .txtab td.brak { color: var(--bad); }
 .ctl { display: inline-block; font-family: var(--mono); font-size: .7em; line-height: 1.1; padding: 1px 3px; margin: 0 1px; border: 1px dashed var(--muted); border-radius: 3px; color: var(--muted); vertical-align: middle; }
 .bajty { display: flex; flex-wrap: wrap; gap: 4px; margin: 12px 0 8px; }
-.bajty .bt { padding: 2px 6px; border-radius: 4px; background: var(--surface-2); border: 1px solid var(--border); font-size: .9rem; }
+.bajty .bt { padding: 2px 6px; border-radius: 4px; background: var(--surface-2); border: 1px solid var(--border); font-size: .90rem; }
 .bajty .bt.wys { background: var(--amber-soft); border-color: var(--amber); }
 .bajty .bt.zly { background: var(--bad-soft); border-color: var(--bad); }
 .krwynik { font-size: 1.5rem; padding: 10px 14px; border-radius: var(--radius); background: var(--surface-2); border: 1px solid var(--border); min-height: 2.2em; overflow-wrap: anywhere; }
 .dtnapis { font-size: 1.5rem; padding: 6px 12px; border-radius: 8px; background: var(--surface-2); border: 1px solid var(--border); display: inline-block; margin: 6px 0; overflow-wrap: anywhere; }
-#v-tekst .legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: .85rem; color: var(--text-2); margin-top: 8px; }
+#v-tekst .legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: .86rem; color: var(--text-2); margin-top: 8px; }
 #v-tekst .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
 
 /* ───────── Wspólne: sygnał przewijania w bok, ograniczenie ruchu ───────── */
@@ -357,11 +360,11 @@ table.t th.n { text-align: right; }
 .material a { display: grid; grid-template-columns: 34px 1fr; column-gap: 12px; align-items: center; padding: 12px 14px; border: 1px solid transparent; border-radius: 12px; background: var(--accent-soft); color: var(--text); text-decoration: none; }
 .material svg { width: 34px; height: 34px; color: var(--accent); }
 .material b { display: block; color: var(--accent); }
-.material small { display: block; font-size: .875rem; line-height: 1.4; color: var(--text-2); }
+.material small { display: block; font-size: .88rem; line-height: 1.4; color: var(--text-2); }
 .material a:hover { border-color: var(--accent); }
 .material a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 @media (max-width: 600px) { .material { grid-template-columns: 1fr; gap: 10px; } }
-svg.mp { display: block; width: 100%; min-width: 760px; height: auto; margin: 4px 0; touch-action: manipulation; }
+svg.mp { display: block; width: 100%; min-width: 900px; height: auto; margin: 4px 0; touch-action: manipulation; }
 svg.mp .kr { stroke: var(--muted); stroke-width: 1.6; fill: none; transition: opacity .15s; }
 svg.mp .kr.petla { stroke-dasharray: 6 4; }
 svg.mp .et { fill: var(--text-2); font: italic 12.5px var(--font); text-anchor: middle; dominant-baseline: central; paint-order: stroke; stroke: var(--surface); stroke-width: 5px; stroke-linejoin: round; pointer-events: none; transition: opacity .15s; }
@@ -389,13 +392,13 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 .mpleg > span:not([hidden]) { display: inline-flex; align-items: center; gap: 7px; }
 .mpleg i { width: 28px; height: 15px; border: 1.6px solid var(--accent); border-radius: 4px; background: var(--surface); }
 .mpleg i.poza { border-color: var(--muted); border-radius: 99px; background: var(--surface-2); }
-.mppoza { margin-left: 8px; font-size: .72rem; padding: 2px 9px; border-radius: 99px; background: var(--surface-2); color: var(--muted); font-weight: 600; white-space: nowrap; vertical-align: middle; }
+.mppoza { margin-left: 8px; font-size: .82rem; padding: 2px 9px; border-radius: 99px; background: var(--surface-2); color: var(--muted); font-weight: 600; white-space: nowrap; vertical-align: middle; }
 .mpinfo { min-height: 120px; }
 .mpinfo h3 { margin-bottom: .35em; }
 .mpinfo ul { margin: .3em 0 .6em; padding-left: 1.2em; }
 .mpinfo li { margin: .15em 0; }
 .mplinki { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
-.mplinki a, .mplinki span { display: inline-block; font-size: .9rem; padding: 4px 10px; border-radius: 99px; border: 1px solid var(--border); text-decoration: none; }
+.mplinki a, .mplinki span { display: inline-block; font-size: .90rem; padding: 4px 10px; border-radius: 99px; border: 1px solid var(--border); text-decoration: none; }
 .mplinki a.mod { background: var(--accent-soft); border-color: var(--accent); font-weight: 600; }
 .mplinki span { color: var(--muted); }
 .mppola { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px 14px; margin: 8px 0; }
@@ -404,7 +407,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 .mppola input { width: 100%; }
 .mppola input.dobrze { border-color: var(--good); background: var(--good-soft); }
 .mppola input.zle { border-color: var(--bad); background: var(--bad-soft); }
-.mppola .pod { font-size: .82rem; color: var(--muted); min-height: 1.2em; }
+.mppola .pod { font-size: .86rem; color: var(--muted); min-height: 1.2em; }
 .mpzdania { columns: 2 320px; column-gap: 28px; padding-left: 1.2em; margin: 6px 0 0; }
 .mpzdania li { break-inside: avoid; margin: .15em 0; }
 
@@ -516,9 +519,9 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 .pulapka .ax-postac { width: 54px; flex: none; margin-top: -2px; }
 .pulapka > div:last-child { min-width: 0; }
 .pulapka p { margin: 0; font-size: .95rem; }
-.pulapka .pul-tyt { color: var(--bad); font-weight: 700; font-size: .82rem; letter-spacing: .04em; text-transform: uppercase; margin-bottom: 2px; }
+.pulapka .pul-tyt { color: var(--bad); font-weight: 700; font-size: .86rem; letter-spacing: .04em; text-transform: uppercase; margin-bottom: 2px; }
 .pulapka .pul-tyt span { text-transform: none; letter-spacing: 0; font-weight: 600; }
-.pulapka .pul-zr { color: var(--muted); font-size: .8rem; margin-top: 4px; }
+.pulapka .pul-zr { color: var(--muted); font-size: .86rem; margin-top: 4px; }
 .pulapka code { font-family: var(--mono); font-size: .88em; background: var(--surface); border-radius: 4px; padding: 0 4px; white-space: nowrap; }
 @media (max-width: 480px) { .pulapka .ax-postac { width: 42px; } }
 </style>
@@ -549,26 +552,26 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 
 <!-- ═══════════════════ START ═══════════════════ -->
 <section id="v-start">
-  <h1>Systemy liczbowe i reprezentacja liczb: ćwiczenia</h1>
-  <div class="ax-powitanie"><div class="ax-postac"><svg class="akson" viewBox="-150 -185 300 340" data-stan="spoczynek" aria-hidden="true" focusable="false"><ellipse class="cien" cx="20" cy="140" rx="70" ry="7"/><g class="cialo"><g class="ogon"><path class="g" d="M50.0 60.0 C95.0 70.0 75.0 115.0 105.0 120.0" stroke-width="9.38"/><path class="impuls" pathLength="1" d="M50.0 60.0 C95.0 70.0 75.0 115.0 105.0 120.0" stroke-width="13.64"/><rect class="mielina" x="70.0" y="72.0" width="26" height="12" rx="5" transform="rotate(60 83.0 78.0)" stroke-width="4.26"/><rect class="mielina" x="79.0" y="100.0" width="26" height="12" rx="5" transform="rotate(85 92.0 106.0)" stroke-width="4.26"/><path class="g" d="M105.0 120.0 L93.0 132.0" stroke-width="6.82"/><circle class="gf" cx="93.0" cy="132.0" r="4.5"/><path class="g" d="M105.0 120.0 L110.0 132.0" stroke-width="6.82"/><circle class="gf" cx="110.0" cy="132.0" r="4.5"/><path class="g" d="M105.0 120.0 L125.0 132.0" stroke-width="6.82"/><circle class="gf" cx="125.0" cy="132.0" r="4.5"/></g><g class="m m-neutralna"><path class="g" d="M-52.0 -60.0 Q-74.0 -80.0 -62.0 -102.0" stroke-width="6.82"/><path class="g" d="M-62.0 -102.0 L-48.6 -108.7" stroke-width="5.12"/><path class="g" d="M-62.0 -102.0 L-63.7 -116.9" stroke-width="5.12"/><path class="g" d="M50.0 -62.0 Q66.0 -78.0 50.0 -94.0" stroke-width="6.82"/><path class="g" d="M50.0 -94.0 L47.4 -108.8" stroke-width="5.12"/><path class="g" d="M50.0 -94.0 L35.2 -96.6" stroke-width="5.12"/><path class="g" d="M-62.0 50.0 Q-76.0 66.0 -90.0 82.0" stroke-width="6.82"/><path class="g" d="M-90.0 82.0 L-104.6 85.6" stroke-width="5.12"/><path class="g" d="M-90.0 82.0 L-91.6 96.9" stroke-width="5.12"/></g><g class="m m-zadowolona"><path class="g" d="M-50.0 -62.0 Q-62.0 -86.0 -44.0 -106.0" stroke-width="6.82"/><path class="g" d="M-44.0 -106.0 L-29.4 -109.4" stroke-width="5.12"/><path class="g" d="M-44.0 -106.0 L-42.2 -120.9" stroke-width="5.12"/><path class="g" d="M48.0 -64.0 Q60.0 -90.0 52.0 -112.0" stroke-width="6.82"/><path class="g" d="M52.0 -112.0 L55.9 -126.5" stroke-width="5.12"/><path class="g" d="M52.0 -112.0 L39.7 -120.6" stroke-width="5.12"/><path class="g" d="M-66.0 45.0 Q-86.0 50.0 -98.0 66.0" stroke-width="6.82"/><path class="g" d="M-98.0 66.0 L-112.3 70.7" stroke-width="5.12"/><path class="g" d="M-98.0 66.0 L-98.5 81.0" stroke-width="5.12"/></g><g class="m m-zdziwiona"><path class="g" d="M-42.0 -68.0 Q-46.0 -92.0 -40.0 -116.0" stroke-width="6.82"/><path class="g" d="M-40.0 -116.0 L-28.7 -125.8" stroke-width="5.12"/><path class="g" d="M-40.0 -116.0 L-45.4 -130.0" stroke-width="5.12"/><path class="g" d="M44.0 -66.0 Q50.0 -88.0 48.0 -112.0" stroke-width="6.82"/><path class="g" d="M48.0 -112.0 L55.6 -125.0" stroke-width="5.12"/><path class="g" d="M48.0 -112.0 L38.4 -123.5" stroke-width="5.12"/><path class="g" d="M-68.0 42.0 Q-90.0 44.0 -102.0 50.0" stroke-width="6.82"/><path class="g" d="M-102.0 50.0 L-116.8 47.8" stroke-width="5.12"/><path class="g" d="M-102.0 50.0 L-109.1 63.2" stroke-width="5.12"/></g><g class="m m-ostrzegajaca"><path class="g" d="M-54.0 -58.0 Q-78.0 -70.0 -86.0 -90.0" stroke-width="6.82"/><path class="g" d="M-86.0 -90.0 L-82.6 -104.6" stroke-width="5.12"/><path class="g" d="M-86.0 -90.0 L-98.6 -98.2" stroke-width="5.12"/><path class="g" d="M46.0 -64.0 Q56.0 -80.0 42.0 -92.0" stroke-width="6.82"/><path class="g" d="M42.0 -92.0 L38.3 -106.5" stroke-width="5.12"/><path class="g" d="M42.0 -92.0 L27.1 -93.5" stroke-width="5.12"/><path class="g" d="M-60.0 52.0 Q-70.0 72.0 -76.0 92.0" stroke-width="6.82"/><path class="g" d="M-76.0 92.0 L-87.8 101.3" stroke-width="5.12"/><path class="g" d="M-76.0 92.0 L-71.3 106.2" stroke-width="5.12"/></g><g class="antena"><path class="g" d="M0.0 -76.0 C-8.0 -105.0 25.0 -112.0 18.0 -132.0" stroke-width="8.53"/><path class="g" d="M5.0 -100.0 L-16.0 -118.0" stroke-width="6.39"/><circle class="kolbka" cx="18.0" cy="-136.0" r="12.0" stroke-width="4.26"/><g class="promienie"><path class="c" d="M34.5 -145.5 L43.1 -150.5" stroke-width="5.12"/><path class="c" d="M18.0 -155.0 L18.0 -165.0" stroke-width="5.12"/><path class="c" d="M1.5 -145.5 L-7.1 -150.5" stroke-width="5.12"/></g></g><g class="m m-neutralna"><g class="ra-l"><path class="g" d="M-72.0 10.0 C-100.0 25.0 -100.0 25.0 -110.0 50.0" stroke-width="8.53"/><path class="g" d="M-110.0 50.0 L-122.6 58.2" stroke-width="5.97"/><path class="g" d="M-110.0 50.0 L-106.6 64.6" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 10.0 C100.0 20.0 100.0 20.0 112.0 45.0" stroke-width="8.53"/><path class="g" d="M112.0 45.0 L109.6 59.8" stroke-width="5.97"/><path class="g" d="M112.0 45.0 L125.1 52.4" stroke-width="5.97"/></g></g><g class="m m-zadowolona"><g class="ra-l"><path class="g" d="M-72.0 5.0 C-100.0 -10.0 -100.0 -10.0 -105.0 -45.0" stroke-width="8.53"/><path class="g" d="M-105.0 -45.0 L-98.2 -58.4" stroke-width="5.97"/><path class="g" d="M-105.0 -45.0 L-115.3 -55.9" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 5.0 C100.0 -5.0 100.0 -5.0 110.0 -35.0" stroke-width="8.53"/><path class="g" d="M110.0 -35.0 L122.0 -43.9" stroke-width="5.97"/><path class="g" d="M110.0 -35.0 L105.7 -49.4" stroke-width="5.97"/></g></g><g class="m m-zdziwiona"><g class="ra-l"><path class="g" d="M-72.0 -5.0 C-100.0 -50.0 -100.0 -50.0 -95.0 -85.0" stroke-width="8.53"/><path class="g" d="M-95.0 -85.0 L-84.7 -95.9" stroke-width="5.97"/><path class="g" d="M-95.0 -85.0 L-101.8 -98.4" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 -5.0 C100.0 -50.0 100.0 -50.0 95.0 -85.0" stroke-width="8.53"/><path class="g" d="M95.0 -85.0 L101.8 -98.4" stroke-width="5.97"/><path class="g" d="M95.0 -85.0 L84.7 -95.9" stroke-width="5.97"/></g></g><g class="m m-ostrzegajaca"><g class="ra-l"><path class="g" d="M-72.0 10.0 C-100.0 30.0 -100.0 30.0 -110.0 55.0" stroke-width="8.53"/><path class="g" d="M-110.0 55.0 L-122.6 63.2" stroke-width="5.97"/><path class="g" d="M-110.0 55.0 L-106.6 69.6" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 -5.0 C105.0 -20.0 100.0 -60.0 100.0 -95.0" stroke-width="8.53"/><g class="palec"><path class="g" d="M100.0 -95.0 L100.0 -122.0" stroke-width="7.67"/><path class="g" d="M100.0 -95.0 L114.0 -107.0" stroke-width="6.39"/></g></g></g><ellipse class="soma" cx="0" cy="0" rx="80" ry="78" stroke-width="6.39"/><g class="m m-neutralna twarz"><g class="oczy"><g class="zr"><circle class="tf" cx="-32.0" cy="-10.0" r="10.0"/><circle class="bf" cx="-28.5" cy="-14.0" r="3.0"/><circle class="tf" cx="32.0" cy="-10.0" r="10.0"/><circle class="bf" cx="35.5" cy="-14.0" r="3.0"/></g></g><path class="t" d="M-20.0 22.0 C-8.0 32.0 8.0 32.0 20.0 22.0" stroke-width="6.82"/></g><g class="m m-zadowolona twarz"><path class="t" d="M-45.0 -10.0 A13.0 13.0 0 0 1 -19.0 -10.0" stroke-width="7.67"/><path class="t" d="M19.0 -10.0 A13.0 13.0 0 0 1 45.0 -10.0" stroke-width="7.67"/><path class="t" d="M-28.0 20.0 C-12.0 45.0 12.0 45.0 28.0 20.0" stroke-width="7.67"/></g><g class="m m-zdziwiona twarz"><g class="oczy"><circle class="bialko" cx="-32.0" cy="-10.0" r="15.0" stroke-width="5.12"/><g class="zr"><circle class="tf" cx="-32.0" cy="-10.0" r="7.0"/></g><circle class="bialko" cx="32.0" cy="-10.0" r="15.0" stroke-width="5.12"/><g class="zr"><circle class="tf" cx="32.0" cy="-10.0" r="7.0"/></g></g><g class="brew"><path class="t" d="M-47.0 -37.0 A16.0 16.0 0 0 1 -16.9 -37.0" stroke-width="5.97"/></g><g class="brew"><path class="t" d="M17.0 -37.0 A16.0 16.0 0 0 1 47.1 -37.0" stroke-width="5.97"/></g><ellipse class="tf usta-o" cx="0" cy="28" rx="9" ry="12"/></g><g class="m m-ostrzegajaca twarz"><g class="oczy"><circle class="tf" cx="-32.0" cy="-10.0" r="9.0"/><circle class="tf" cx="32.0" cy="-10.0" r="9.0"/></g><path class="t" d="M-49.0 -35.0 L-18.0 -25.0" stroke-width="7.67"/><path class="t" d="M49.0 -35.0 L18.0 -25.0" stroke-width="7.67"/><path class="t" d="M-20.0 28.0 L20.0 28.0" stroke-width="7.67"/></g></g></svg></div><p class="lead">Ćwiczenia do wykładu 3, w kolejności slajdów. Działają w przeglądarce, także bez internetu, i niczego nie wysyłają.</p></div>
+  <h1>Systemy liczbowe i reprezentacja liczb: ćwiczenia</h1>
+  <div class="ax-powitanie"><div class="ax-postac"><svg class="akson" viewBox="-150 -185 300 340" data-stan="spoczynek" aria-hidden="true" focusable="false"><ellipse class="cien" cx="20" cy="140" rx="70" ry="7"/><g class="cialo"><g class="ogon"><path class="g" d="M50.0 60.0 C95.0 70.0 75.0 115.0 105.0 120.0" stroke-width="9.38"/><path class="impuls" pathLength="1" d="M50.0 60.0 C95.0 70.0 75.0 115.0 105.0 120.0" stroke-width="13.64"/><rect class="mielina" x="70.0" y="72.0" width="26" height="12" rx="5" transform="rotate(60 83.0 78.0)" stroke-width="4.26"/><rect class="mielina" x="79.0" y="100.0" width="26" height="12" rx="5" transform="rotate(85 92.0 106.0)" stroke-width="4.26"/><path class="g" d="M105.0 120.0 L93.0 132.0" stroke-width="6.82"/><circle class="gf" cx="93.0" cy="132.0" r="4.5"/><path class="g" d="M105.0 120.0 L110.0 132.0" stroke-width="6.82"/><circle class="gf" cx="110.0" cy="132.0" r="4.5"/><path class="g" d="M105.0 120.0 L125.0 132.0" stroke-width="6.82"/><circle class="gf" cx="125.0" cy="132.0" r="4.5"/></g><g class="m m-neutralna"><path class="g" d="M-52.0 -60.0 Q-74.0 -80.0 -62.0 -102.0" stroke-width="6.82"/><path class="g" d="M-62.0 -102.0 L-48.6 -108.7" stroke-width="5.12"/><path class="g" d="M-62.0 -102.0 L-63.7 -116.9" stroke-width="5.12"/><path class="g" d="M50.0 -62.0 Q66.0 -78.0 50.0 -94.0" stroke-width="6.82"/><path class="g" d="M50.0 -94.0 L47.4 -108.8" stroke-width="5.12"/><path class="g" d="M50.0 -94.0 L35.2 -96.6" stroke-width="5.12"/><path class="g" d="M-62.0 50.0 Q-76.0 66.0 -90.0 82.0" stroke-width="6.82"/><path class="g" d="M-90.0 82.0 L-104.6 85.6" stroke-width="5.12"/><path class="g" d="M-90.0 82.0 L-91.6 96.9" stroke-width="5.12"/></g><g class="m m-zadowolona"><path class="g" d="M-50.0 -62.0 Q-62.0 -86.0 -44.0 -106.0" stroke-width="6.82"/><path class="g" d="M-44.0 -106.0 L-29.4 -109.4" stroke-width="5.12"/><path class="g" d="M-44.0 -106.0 L-42.2 -120.9" stroke-width="5.12"/><path class="g" d="M48.0 -64.0 Q60.0 -90.0 52.0 -112.0" stroke-width="6.82"/><path class="g" d="M52.0 -112.0 L55.9 -126.5" stroke-width="5.12"/><path class="g" d="M52.0 -112.0 L39.7 -120.6" stroke-width="5.12"/><path class="g" d="M-66.0 45.0 Q-86.0 50.0 -98.0 66.0" stroke-width="6.82"/><path class="g" d="M-98.0 66.0 L-112.3 70.7" stroke-width="5.12"/><path class="g" d="M-98.0 66.0 L-98.5 81.0" stroke-width="5.12"/></g><g class="m m-zdziwiona"><path class="g" d="M-42.0 -68.0 Q-46.0 -92.0 -40.0 -116.0" stroke-width="6.82"/><path class="g" d="M-40.0 -116.0 L-28.7 -125.8" stroke-width="5.12"/><path class="g" d="M-40.0 -116.0 L-45.4 -130.0" stroke-width="5.12"/><path class="g" d="M44.0 -66.0 Q50.0 -88.0 48.0 -112.0" stroke-width="6.82"/><path class="g" d="M48.0 -112.0 L55.6 -125.0" stroke-width="5.12"/><path class="g" d="M48.0 -112.0 L38.4 -123.5" stroke-width="5.12"/><path class="g" d="M-68.0 42.0 Q-90.0 44.0 -102.0 50.0" stroke-width="6.82"/><path class="g" d="M-102.0 50.0 L-116.8 47.8" stroke-width="5.12"/><path class="g" d="M-102.0 50.0 L-109.1 63.2" stroke-width="5.12"/></g><g class="m m-ostrzegajaca"><path class="g" d="M-54.0 -58.0 Q-78.0 -70.0 -86.0 -90.0" stroke-width="6.82"/><path class="g" d="M-86.0 -90.0 L-82.6 -104.6" stroke-width="5.12"/><path class="g" d="M-86.0 -90.0 L-98.6 -98.2" stroke-width="5.12"/><path class="g" d="M46.0 -64.0 Q56.0 -80.0 42.0 -92.0" stroke-width="6.82"/><path class="g" d="M42.0 -92.0 L38.3 -106.5" stroke-width="5.12"/><path class="g" d="M42.0 -92.0 L27.1 -93.5" stroke-width="5.12"/><path class="g" d="M-60.0 52.0 Q-70.0 72.0 -76.0 92.0" stroke-width="6.82"/><path class="g" d="M-76.0 92.0 L-87.8 101.3" stroke-width="5.12"/><path class="g" d="M-76.0 92.0 L-71.3 106.2" stroke-width="5.12"/></g><g class="antena"><path class="g" d="M0.0 -76.0 C-8.0 -105.0 25.0 -112.0 18.0 -132.0" stroke-width="8.53"/><path class="g" d="M5.0 -100.0 L-16.0 -118.0" stroke-width="6.39"/><circle class="kolbka" cx="18.0" cy="-136.0" r="12.0" stroke-width="4.26"/><g class="promienie"><path class="c" d="M34.5 -145.5 L43.1 -150.5" stroke-width="5.12"/><path class="c" d="M18.0 -155.0 L18.0 -165.0" stroke-width="5.12"/><path class="c" d="M1.5 -145.5 L-7.1 -150.5" stroke-width="5.12"/></g></g><g class="m m-neutralna"><g class="ra-l"><path class="g" d="M-72.0 10.0 C-100.0 25.0 -100.0 25.0 -110.0 50.0" stroke-width="8.53"/><path class="g" d="M-110.0 50.0 L-122.6 58.2" stroke-width="5.97"/><path class="g" d="M-110.0 50.0 L-106.6 64.6" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 10.0 C100.0 20.0 100.0 20.0 112.0 45.0" stroke-width="8.53"/><path class="g" d="M112.0 45.0 L109.6 59.8" stroke-width="5.97"/><path class="g" d="M112.0 45.0 L125.1 52.4" stroke-width="5.97"/></g></g><g class="m m-zadowolona"><g class="ra-l"><path class="g" d="M-72.0 5.0 C-100.0 -10.0 -100.0 -10.0 -105.0 -45.0" stroke-width="8.53"/><path class="g" d="M-105.0 -45.0 L-98.2 -58.4" stroke-width="5.97"/><path class="g" d="M-105.0 -45.0 L-115.3 -55.9" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 5.0 C100.0 -5.0 100.0 -5.0 110.0 -35.0" stroke-width="8.53"/><path class="g" d="M110.0 -35.0 L122.0 -43.9" stroke-width="5.97"/><path class="g" d="M110.0 -35.0 L105.7 -49.4" stroke-width="5.97"/></g></g><g class="m m-zdziwiona"><g class="ra-l"><path class="g" d="M-72.0 -5.0 C-100.0 -50.0 -100.0 -50.0 -95.0 -85.0" stroke-width="8.53"/><path class="g" d="M-95.0 -85.0 L-84.7 -95.9" stroke-width="5.97"/><path class="g" d="M-95.0 -85.0 L-101.8 -98.4" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 -5.0 C100.0 -50.0 100.0 -50.0 95.0 -85.0" stroke-width="8.53"/><path class="g" d="M95.0 -85.0 L101.8 -98.4" stroke-width="5.97"/><path class="g" d="M95.0 -85.0 L84.7 -95.9" stroke-width="5.97"/></g></g><g class="m m-ostrzegajaca"><g class="ra-l"><path class="g" d="M-72.0 10.0 C-100.0 30.0 -100.0 30.0 -110.0 55.0" stroke-width="8.53"/><path class="g" d="M-110.0 55.0 L-122.6 63.2" stroke-width="5.97"/><path class="g" d="M-110.0 55.0 L-106.6 69.6" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 -5.0 C105.0 -20.0 100.0 -60.0 100.0 -95.0" stroke-width="8.53"/><g class="palec"><path class="g" d="M100.0 -95.0 L100.0 -122.0" stroke-width="7.67"/><path class="g" d="M100.0 -95.0 L114.0 -107.0" stroke-width="6.39"/></g></g></g><ellipse class="soma" cx="0" cy="0" rx="80" ry="78" stroke-width="6.39"/><g class="m m-neutralna twarz"><g class="oczy"><g class="zr"><circle class="tf" cx="-32.0" cy="-10.0" r="10.0"/><circle class="bf" cx="-28.5" cy="-14.0" r="3.0"/><circle class="tf" cx="32.0" cy="-10.0" r="10.0"/><circle class="bf" cx="35.5" cy="-14.0" r="3.0"/></g></g><path class="t" d="M-20.0 22.0 C-8.0 32.0 8.0 32.0 20.0 22.0" stroke-width="6.82"/></g><g class="m m-zadowolona twarz"><path class="t" d="M-45.0 -10.0 A13.0 13.0 0 0 1 -19.0 -10.0" stroke-width="7.67"/><path class="t" d="M19.0 -10.0 A13.0 13.0 0 0 1 45.0 -10.0" stroke-width="7.67"/><path class="t" d="M-28.0 20.0 C-12.0 45.0 12.0 45.0 28.0 20.0" stroke-width="7.67"/></g><g class="m m-zdziwiona twarz"><g class="oczy"><circle class="bialko" cx="-32.0" cy="-10.0" r="15.0" stroke-width="5.12"/><g class="zr"><circle class="tf" cx="-32.0" cy="-10.0" r="7.0"/></g><circle class="bialko" cx="32.0" cy="-10.0" r="15.0" stroke-width="5.12"/><g class="zr"><circle class="tf" cx="32.0" cy="-10.0" r="7.0"/></g></g><g class="brew"><path class="t" d="M-47.0 -37.0 A16.0 16.0 0 0 1 -16.9 -37.0" stroke-width="5.97"/></g><g class="brew"><path class="t" d="M17.0 -37.0 A16.0 16.0 0 0 1 47.1 -37.0" stroke-width="5.97"/></g><ellipse class="tf usta-o" cx="0" cy="28" rx="9" ry="12"/></g><g class="m m-ostrzegajaca twarz"><g class="oczy"><circle class="tf" cx="-32.0" cy="-10.0" r="9.0"/><circle class="tf" cx="32.0" cy="-10.0" r="9.0"/></g><path class="t" d="M-49.0 -35.0 L-18.0 -25.0" stroke-width="7.67"/><path class="t" d="M49.0 -35.0 L18.0 -25.0" stroke-width="7.67"/><path class="t" d="M-20.0 28.0 L20.0 28.0" stroke-width="7.67"/></g></g></svg></div><p class="lead">Ćwiczenia do wykładu 3, w kolejności slajdów. Działają w przeglądarce, także bez internetu, i niczego nie wysyłają.</p></div>
   <div class="material">
     <a href="#mapa"><svg aria-hidden="true"><use href="#i-mapa"/></svg><span><b>Mapa pojęć</b> <small>Co z czym się łączy, z wersją do uzupełnienia</small></span></a>
     <a href="skrypt/w03.html"><svg aria-hidden="true"><use href="#i-ksiazka"/></svg><span><b>Podręcznik, rozdział 3</b> <small>Tekst do czytania, zadania z odpowiedziami</small></span></a>
   </div>
   <div class="grid2">
-    <a class="tile" href="#pozycyjny"><span class="num">1</span><h3>Jedna liczba, cztery zapisy</h3><p>Ta sama liczba w systemach 2, 8, 10 i 16. Klikaj bity, patrz na wagi pozycji, przejdź krok po kroku dzielenie przez podstawę i schemat Hornera, a potem sprawdź się w zadaniach.</p><div class="meta">ok. 8 min · slajdy od „Ta sama liczba, różne zapisy” do „Ósemkowy i szesnastkowy”</div></a>
-    <a class="tile" href="#grupy"><span class="num">2</span><h3>Grupuj od prawej</h3><p>Potnij ciąg bitów na trójki albo czwórki i zamień go na zapis ósemkowy lub szesnastkowy. Do tego kolory CSS i uprawnienia plików (chmod) jako przykłady z życia.</p><div class="meta">ok. 6 min · slajdy „Ósemkowy i szesnastkowy” i „Mini-zadanie: szesnastkowy w praktyce”</div></a>
-    <a class="tile" href="#u2"><span class="num">3</span><h3>Licznik U2</h3><p>Koło liczb 3-, 4- i 5-bitowych z odczytem bez znaku, w ZM, U1 i U2. Sumator kolumnowy z flagami C i OF pokazuje, że przeniesienie i nadmiar to dwie różne rzeczy.</p><div class="meta">ok. 8 min · slajdy od „Kod uzupełnień do dwóch (U2)” do „Jedno słowo — cztery liczby”</div></a>
-    <a class="tile" href="#os"><span class="num">4</span><h3>Mikroskop na oś liczb</h3><p>Wszystkie liczby formatu zabawkowego i stałoprzecinkowego na jednej osi. Przybliżaj, klikaj i porównuj błąd bezwzględny i względny.</p><div class="meta">ok. 7 min · slajdy od „Zapisu stałoprzecinkowego” do „Logarytmicznej osi liczb w głowie”</div></a>
-    <a class="tile" href="#ieee"><span class="num">5</span><h3>Rentgen IEEE 754</h3><p>Bity prawdziwego float i double: znak, cecha, mantysa, wartość dokładna co do cyfry, sąsiednie liczby, wartości specjalne i rozwiązanie zagadki 0.1 + 0.2.</p><div class="meta">ok. 8 min · slajdy od „Standardu IEEE 754” do „Rozwiązania zagadki”</div></a>
-    <a class="tile" href="#tekst"><span class="num">6</span><h3>Rentgen tekstu</h3><p>Napis rozłożony na punkty kodowe Unicode i bajty UTF-8, ręczne kodowanie znaków w UTF-8, fabryka „krzaczków” i detektyw pomylonych kodowań.</p><div class="meta">ok. 10 min · slajdy od „ASCII: 128 znaków, 7 bitów” do „Mini-zadania: bajty i litery”</div></a>
+    <a class="tile" href="#pozycyjny"><span class="num">1</span><h3>Jedna liczba, cztery zapisy</h3><p>Ta sama liczba w systemach 2, 8, 10 i 16. Klikaj bity, patrz na wagi pozycji, przejdź krok po kroku dzielenie przez podstawę i schemat Hornera, a potem sprawdź się w zadaniach.</p><div class="meta">ok. 8 min · slajdy od „Ta sama liczba, różne zapisy” do „Ósemkowy i szesnastkowy”</div></a>
+    <a class="tile" href="#grupy"><span class="num">2</span><h3>Grupuj od prawej</h3><p>Potnij ciąg bitów na trójki albo czwórki i zamień go na zapis ósemkowy lub szesnastkowy. Do tego kolory CSS i uprawnienia plików (chmod) jako przykłady z życia.</p><div class="meta">ok. 6 min · slajdy „Ósemkowy i szesnastkowy” i „Mini-zadanie: szesnastkowy w praktyce”</div></a>
+    <a class="tile" href="#u2"><span class="num">3</span><h3>Licznik U2</h3><p>Koło liczb 3-, 4- i 5-bitowych z odczytem bez znaku, w ZM, U1 i U2. Sumator kolumnowy z flagami C i OF pokazuje, że przeniesienie i nadmiar to dwie różne rzeczy.</p><div class="meta">ok. 8 min · slajdy od „Kod uzupełnień do dwóch (U2)” do „Jedno słowo — cztery liczby”</div></a>
+    <a class="tile" href="#os"><span class="num">4</span><h3>Mikroskop na oś liczb</h3><p>Wszystkie liczby formatu zabawkowego i stałoprzecinkowego na jednej osi. Przybliżaj, klikaj i porównuj błąd bezwzględny i względny.</p><div class="meta">ok. 7 min · slajdy od „Zapisu stałoprzecinkowego” do „Logarytmicznej osi liczb w głowie”</div></a>
+    <a class="tile" href="#ieee"><span class="num">5</span><h3>Rentgen IEEE 754</h3><p>Bity prawdziwego float i double: znak, cecha, mantysa, wartość dokładna co do cyfry, sąsiednie liczby, wartości specjalne i rozwiązanie zagadki 0.1 + 0.2.</p><div class="meta">ok. 8 min · slajdy od „Standardu IEEE 754” do „Rozwiązania zagadki”</div></a>
+    <a class="tile" href="#tekst"><span class="num">6</span><h3>Rentgen tekstu</h3><p>Napis rozłożony na punkty kodowe Unicode i bajty UTF-8, ręczne kodowanie znaków w UTF-8, fabryka „krzaczków” i detektyw pomylonych kodowań.</p><div class="meta">ok. 10 min · slajdy od „ASCII: 128 znaków, 7 bitów” do „Mini-zadania: bajty i litery”</div></a>
   </div>
 </section>
 
 <!-- ═══════════════════ MAPA POJĘĆ ═══════════════════ -->
 <section id="v-mapa" hidden>
-  <h2>Mapa pojęć: wykład i rozdział&nbsp;3</h2>
-  <p class="lead">Najważniejsze pojęcia wykładu i podręcznika oraz to, jak się ze sobą łączą. Strzałkę czytaj jak zdanie: „Słowo <em>czytane jako liczba całkowita to</em> kod U2”. Kliknij pojęcie, żeby zobaczyć, co znaczy, z czym się łączy, na którym slajdzie i gdzie w podręczniku jest opisane oraz które ćwiczenie je trenuje.</p>
+  <h2>Mapa pojęć: wykład i rozdział&nbsp;3</h2>
+  <p class="lead">Najważniejsze pojęcia wykładu i podręcznika oraz to, jak się ze sobą łączą. Strzałkę czytaj jak zdanie: „Słowo <em>czytane jako liczba całkowita to</em> kod U2”. Kliknij pojęcie, żeby zobaczyć, co znaczy, z czym się łączy, na którym slajdzie i gdzie w podręczniku jest opisane oraz które ćwiczenie je trenuje.</p>
 
   <div class="card">
     <div class="row" style="justify-content: space-between">
@@ -578,7 +581,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
     <div class="mpleg"><span><i></i>z wykładu (jest też w podręczniku)</span><span id="mpLegPoza"><i class="poza"></i>tylko w podręczniku, poza wykładem</span><span class="muted">Na telefonie przesuń mapę w bok.</span></div>
     <div class="scroll-x" data-srodek><svg class="mp" id="mpSvg" viewBox="0 -125 1000 865" role="group" aria-label="Mapa pojęć wykładu 3 i rozdziału 3 podręcznika. Pojęcia są przyciskami; ta sama treść jest też poniżej jako lista zdań."></svg></div>
     <div id="mpUzup" hidden>
-      <p class="small">W 6 pustych polach brakuje pojęć. Odczytaj je z podpisanych strzałek i wpisz poniżej. Pisownia i polskie znaki nie muszą być idealne.</p>
+      <p class="small">W 6 pustych polach brakuje pojęć. Odczytaj je z podpisanych strzałek i wpisz poniżej. Pisownia i polskie znaki nie muszą być idealne.</p>
       <div class="mppola" id="mpPola"></div>
       <div class="row">
         <button type="button" class="btn" id="mpSprawdz">Sprawdź</button>
@@ -600,25 +603,25 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
   <div class="think">
     <h3>Do przemyślenia</h3>
     <ol>
-      <li>Z jednego węzła wychodzą strzałki do liczb całkowitych, niecałkowitych i tekstu. Co to mówi o bitach zapisanych w pamięci? (Slajd „Jedno słowo — cztery liczby”.)</li>
-      <li>Które pojęcie ma najwięcej połączeń? Co to mówi o jego roli w tym wykładzie?</li>
-      <li>Zrób własną mapę na kartce z pamięci, a dopiero potem porównaj ją z tą. Czego zabrakło, a co masz ponad nią?</li>
+      <li>Z jednego węzła wychodzą strzałki do liczb całkowitych, niecałkowitych i tekstu. Co to mówi o bitach zapisanych w pamięci? (Slajd „Jedno słowo — cztery liczby”.)</li>
+      <li>Które pojęcie ma najwięcej połączeń? Co to mówi o jego roli w tym wykładzie?</li>
+      <li>Zrób własną mapę na kartce z pamięci, a dopiero potem porównaj ją z tą. Czego zabrakło, a co masz ponad nią?</li>
     </ol>
   </div>
-  <p class="src">Mapa pojęć (concept map) według J. D. Novaka: pojęcia połączone podpisanymi relacjami. Metaanaliza J. C. Nesbit, O. O. Adesope, <em>Learning With Concept and Knowledge Maps</em>, Review of Educational Research 76(3), 2006, s. 413–448: uczenie się z map pojęć, gotowych i budowanych samodzielnie, dawało średnio lepsze zapamiętywanie niż czytanie tekstu, list czy konspektów. Numery slajdów według pliku <a href="slajdy/W03.pdf">W03.pdf</a> (slajdy wykładu).</p>
+  <p class="src">Mapa pojęć (concept map) według J. D. Novaka: pojęcia połączone podpisanymi relacjami. Metaanaliza J. C. Nesbit, O. O. Adesope, <em>Learning With Concept and Knowledge Maps</em>, Review of Educational Research 76(3), 2006, s. 413–448: uczenie się z map pojęć, gotowych i budowanych samodzielnie, dawało średnio lepsze zapamiętywanie niż czytanie tekstu, list czy konspektów. Numery slajdów według pliku <a href="slajdy/W03.pdf">W03.pdf</a> (slajdy wykładu).</p>
 </section>
 
 
 <!-- ═══════════════════ 1. ZEGAR POZYCYJNY ═══════════════════ -->
 <section id="v-pozycyjny" hidden>
   <h2>1. Jedna liczba, cztery zapisy</h2>
-  <p class="lead">Ta sama liczba w czterech zapisach. Wpisz ją w dowolne pole albo klikaj bity: każdy bit to pytanie „czy ta waga wchodzi do sumy?”. Zmienia się tylko <em>zapis</em>, liczba jest cały czas ta sama.</p>
+  <p class="lead">Ta sama liczba w czterech zapisach. Wpisz ją w dowolne pole albo klikaj bity: każdy bit to pytanie „czy ta waga wchodzi do sumy?”. Zmienia się tylko <em>zapis</em>, liczba jest cały czas ta sama.</p>
   <details class="przyp">
     <summary>Przypomnienie: potęgi</summary>
     <ul>
       <li>p⁰ = 1 dla każdej podstawy p, p¹ = p, p² = p · p, p³ = p · p · p.</li>
       <li>Potęgi dwójki warto znać na pamięć: 1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024.</li>
-      <li>2ᵏ zapisane dwójkowo to jedynka i k zer (8 = 1000₂), a 2ᵏ − 1 to k jedynek (7 = 111₂, 255 = 11111111₂).</li>
+      <li>2ᵏ zapisane dwójkowo to jedynka i k zer (8 = 1000₂), a 2ᵏ − 1 to k jedynek (7 = 111₂, 255 = 11111111₂).</li>
     </ul>
   </details>
 
@@ -655,7 +658,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
       <div class="grupa"><span class="k">Trójki bitów → ósemkowy</span><span class="gg" id="pzG3"></span></div>
       <div class="grupa"><span class="k">Czwórki bitów → szesnastkowy</span><span class="gg" id="pzG4"></span></div>
     </div>
-    <p class="small muted" style="margin-top:8px">Grupy liczymy <strong>od prawej</strong>. Szare zera z lewej to dopełnienie: nie zmieniają wartości.</p>
+    <p class="small muted" style="margin-top:8px">Grupy liczymy <strong>od prawej</strong>. Szare zera z lewej to dopełnienie: nie zmieniają wartości.</p>
   </div>
 
   <div class="card">
@@ -690,43 +693,43 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
       </div>
       <div class="qfb" id="pzFb" aria-live="polite"></div>
       <div class="stats"><div class="stat"><div class="k">Poprawne</div><div class="v" id="pzOk">0</div></div><div class="stat"><div class="k">Zadania</div><div class="v" id="pzAll2">0</div></div></div>
-      <p class="small muted">Spacje, podkreślenia, zera z przodu i przedrostki <span class="mono">0b</span>, <span class="mono">0o</span>, <span class="mono">0x</span> są dozwolone. Wielkość liter w szesnastkowym nie ma znaczenia.</p>
+      <p class="small muted">Spacje, podkreślenia, zera z przodu i przedrostki <span class="mono">0b</span>, <span class="mono">0o</span>, <span class="mono">0x</span> są dozwolone. Wielkość liter w szesnastkowym nie ma znaczenia.</p>
     </div>
   </div>
 
   <div class="think">
     <h3>Do przemyślenia</h3>
     <ol>
-      <li>Przy dzieleniu przez 2 reszty czytamy od dołu. Która reszta jest cyfrą jedności i dlaczego wychodzi jako pierwsza?
-        <details class="odp"><summary>Wskazówka</summary><div>Reszta z dzielenia przez 2 mówi, czy liczba jest parzysta. Która cyfra zapisu dwójkowego o tym decyduje?</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Pierwsza reszta to cyfra jedności: liczba jest parzysta wtedy i tylko wtedy, gdy jej ostatnia cyfra dwójkowa to 0. Dzielenie przez 2 „odcina” ostatnią cyfrę, więc kolejne reszty to kolejne cyfry od prawej. Zapisujemy od lewej, od najstarszej, dlatego reszty czytamy od dołu.</div></details>
+      <li>Przy dzieleniu przez 2 reszty czytamy od dołu. Która reszta jest cyfrą jedności i dlaczego wychodzi jako pierwsza?
+        <details class="odp"><summary>Wskazówka</summary><div>Reszta z dzielenia przez 2 mówi, czy liczba jest parzysta. Która cyfra zapisu dwójkowego o tym decyduje?</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Pierwsza reszta to cyfra jedności: liczba jest parzysta wtedy i tylko wtedy, gdy jej ostatnia cyfra dwójkowa to 0. Dzielenie przez 2 „odcina” ostatnią cyfrę, więc kolejne reszty to kolejne cyfry od prawej. Zapisujemy od lewej, od najstarszej, dlatego reszty czytamy od dołu.</div></details>
       </li>
-      <li>Ustaw 8 bitów i liczbę 255, a potem kliknij +1. Co się stało i ilu bitów potrzeba na 256? Ile cyfr ma liczba n w systemie o podstawie p?
-        <details class="odp"><summary>Wskazówka</summary><div>Ile wynosi 255 dwójkowo, a ile 256?</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>255 = 11111111₂ to największa liczba na 8 bitach. 256 = 100000000₂ ma już 9 cyfr, więc na 8 bitach się nie mieści. Liczba n &gt; 0 ma w systemie o podstawie p dokładnie ⌊log_p n⌋ + 1 cyfr. Dla 256 w systemie dwójkowym: log₂ 256 = 8, więc 9 cyfr.</div></details>
+      <li>Ustaw 8 bitów i liczbę 255, a potem kliknij +1. Co się stało i ilu bitów potrzeba na 256? Ile cyfr ma liczba n w systemie o podstawie p?
+        <details class="odp"><summary>Wskazówka</summary><div>Ile wynosi 255 dwójkowo, a ile 256?</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>255 = 11111111₂ to największa liczba na 8 bitach. 256 = 100000000₂ ma już 9 cyfr, więc na 8 bitach się nie mieści. Liczba n &gt; 0 ma w systemie o podstawie p dokładnie ⌊log_p n⌋ + 1 cyfr. Dla 256 w systemie dwójkowym: log₂ 256 = 8, więc 9 cyfr.</div></details>
       </li>
-      <li>Kliknij kilka razy „×2 (≪)”. Dlaczego mnożenie przez podstawę to przesunięcie cyfr? Co robi dopisanie zera w systemie dziesiętnym?
-        <details class="odp"><summary>Wskazówka</summary><div>Jaką wagę ma każda cyfra przed przesunięciem, a jaką po nim?</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Przesunięcie o jedną pozycję w lewo zwiększa wagę każdej cyfry p razy, więc cała liczba rośnie p razy. W systemie dwójkowym to mnożenie przez 2, a w dziesiętnym dopisanie zera mnoży przez 10 (47 → 470).</div></details>
+      <li>Kliknij kilka razy „×2 (≪)”. Dlaczego mnożenie przez podstawę to przesunięcie cyfr? Co robi dopisanie zera w systemie dziesiętnym?
+        <details class="odp"><summary>Wskazówka</summary><div>Jaką wagę ma każda cyfra przed przesunięciem, a jaką po nim?</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Przesunięcie o jedną pozycję w lewo zwiększa wagę każdej cyfry p razy, więc cała liczba rośnie p razy. W systemie dwójkowym to mnożenie przez 2, a w dziesiętnym dopisanie zera mnoży przez 10 (47 → 470).</div></details>
       </li>
-      <li>Dlaczego jedna cyfra szesnastkowa to dokładnie 4 bity, a jednej cyfrze dziesiętnej nie odpowiada żadna stała liczba bitów?
+      <li>Dlaczego jedna cyfra szesnastkowa to dokładnie 4 bity, a jednej cyfrze dziesiętnej nie odpowiada żadna stała liczba bitów?
         <details class="odp"><summary>Wskazówka</summary><div>16 = 2⁴. Czy 10 jest potęgą dwójki?</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>16 = 2⁴, więc 4 bity dają dokładnie 16 kombinacji, po jednej na każdą cyfrę szesnastkową. 10 nie jest potęgą dwójki: jedna cyfra dziesiętna to log₂ 10 ≈ 3,32 bitu. Granice cyfr dziesiętnych nie pokrywają się więc z granicami grup bitów i nie da się zamieniać „po kawałku”.</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>16 = 2⁴, więc 4 bity dają dokładnie 16 kombinacji, po jednej na każdą cyfrę szesnastkową. 10 nie jest potęgą dwójki: jedna cyfra dziesiętna to log₂ 10 ≈ 3,32 bitu. Granice cyfr dziesiętnych nie pokrywają się więc z granicami grup bitów i nie da się zamieniać „po kawałku”.</div></details>
       </li>
-      <li>Ile mnożeń wykonuje schemat Hornera dla liczby o n cyfrach? Porównaj z liczeniem każdej potęgi od zera.
+      <li>Ile mnożeń wykonuje schemat Hornera dla liczby o n cyfrach? Porównaj z liczeniem każdej potęgi od zera.
         <details class="odp"><summary>Wskazówka</summary><div>Horner liczy (…((c₁ · p + c₂) · p + c₃) …). Ile razy pojawia się „· p”?</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Schemat Hornera wykonuje n − 1 mnożeń, po jednym na każdą cyfrę oprócz pierwszej. Liczenie każdej potęgi od zera wymaga dla cyfry na pozycji k aż k mnożeń (k − 1 na potęgę i jedno przez cyfrę), razem n(n − 1)/2. Dla 10 cyfr to 9 mnożeń zamiast 45.</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Schemat Hornera wykonuje n − 1 mnożeń, po jednym na każdą cyfrę oprócz pierwszej. Liczenie każdej potęgi od zera wymaga dla cyfry na pozycji k aż k mnożeń (k − 1 na potęgę i jedno przez cyfrę), razem n(n − 1)/2. Dla 10 cyfr to 9 mnożeń zamiast 45.</div></details>
       </li>
     </ol>
   </div>
-  <p class="src">R. Kawa, J. Lembas, <em>Wstęp do informatyki</em>, PWN 2017, rozdz. 3; D. E. Knuth, <em>The Art of Computer Programming</em>, t. 2, §4.4 (zamiana podstaw).</p>
+  <p class="src">R. Kawa, J. Lembas, <em>Wstęp do informatyki</em>, PWN 2017, rozdz. 3; D. E. Knuth, <em>The Art of Computer Programming</em>, t. 2, §4.4 (zamiana podstaw).</p>
 </section>
 
 <!-- ═══════════════════ 2. GRUPUJ OD PRAWEJ ═══════════════════ -->
 <section id="v-grupy" hidden>
   <h2>2. Grupuj od prawej</h2>
-  <p class="lead">Jedna cyfra ósemkowa to dokładnie 3 bity, a szesnastkowa to 4 bity. Dlatego zamiana sprowadza się do pocięcia ciągu bitów na grupy. Trzeba tylko wiedzieć, <em>od której strony</em> zacząć ciąć.</p>
-  <aside class="pulapka" aria-label="Pułapka"><div><p class="pul-tyt">Pułapka! <span>grupowanie od lewej</span></p><p>Grupujemy od prawej (od najmniej znaczącego bitu). Grupowanie od lewej daje błędne <code>EA2AF55</code> — zgubione dwa bity.</p><p class="pul-zr">Wykład 3, slajd 11</p></div></aside>
+  <p class="lead">Jedna cyfra ósemkowa to dokładnie 3 bity, a szesnastkowa to 4 bity. Dlatego zamiana sprowadza się do pocięcia ciągu bitów na grupy. Trzeba tylko wiedzieć, <em>od której strony</em> zacząć ciąć.</p>
+  <aside class="pulapka" aria-label="Pułapka"><div><p class="pul-tyt">Pułapka! <span>grupowanie od lewej</span></p><p>Grupujemy od prawej (od najmniej znaczącego bitu). Grupowanie od lewej daje błędne <code>EA2AF55</code> — zgubione dwa bity.</p><p class="pul-zr">Wykład 3, slajd 11</p></div></aside>
 
   <div class="card">
     <h3>Potnij ciąg bitów</h3>
@@ -758,14 +761,14 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
         </div>
       </div>
       <div class="qfb" id="grFb2" aria-live="polite"></div>
-      <details class="small" style="margin-top:6px"><summary>Ściąga: grupy bitów i cyfry</summary><div class="scroll-x" id="grSciaga"></div></details>
+      <details class="small" style="margin-top:6px"><summary>Ściąga: grupy bitów i cyfry</summary><div class="scroll-x" id="grSciaga"></div></details>
     </div>
     <div class="stats" style="margin-top:6px"><div class="stat"><div class="k">Zrobione ciągi</div><div class="v" id="grOk">0</div></div></div>
   </div>
 
   <div class="card">
-    <h3>Kolor w CSS: trzy bajty, sześć cyfr</h3>
-    <p class="small muted">Kolor <span class="mono">#RRGGBB</span> to trzy bajty: czerwony, zielony i niebieski. Każdy bajt to 8 bitów, czyli dokładnie 2 cyfry szesnastkowe.</p>
+    <h3>Kolor w CSS: trzy bajty, sześć cyfr</h3>
+    <p class="small muted">Kolor <span class="mono">#RRGGBB</span> to trzy bajty: czerwony, zielony i niebieski. Każdy bajt to 8 bitów, czyli dokładnie 2 cyfry szesnastkowe.</p>
     <div class="kolor">
       <div class="probka" id="kolProbka" aria-label="Podgląd koloru"></div>
       <div class="kanaly" id="kolKanaly"></div>
@@ -780,8 +783,8 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
   </div>
 
   <div class="card">
-    <h3>Uprawnienia plików: <span class="mono">chmod</span> i system ósemkowy</h3>
-    <p class="small muted">W systemach uniksowych (Linux, macOS) plik ma 9 bitów uprawnień: czytanie (r), zapis (w) i wykonywanie (x), osobno dla właściciela, grupy i pozostałych. Trzy bity to jedna cyfra ósemkowa.</p>
+    <h3>Uprawnienia plików: <span class="mono">chmod</span> i system ósemkowy</h3>
+    <p class="small muted">W systemach uniksowych (Linux, macOS) plik ma 9 bitów uprawnień: czytanie (r), zapis (w) i wykonywanie (x), osobno dla właściciela, grupy i pozostałych. Trzy bity to jedna cyfra ósemkowa.</p>
     <div class="scroll-x"><table class="t uprawn" id="chTab"></table></div>
     <div class="row" style="margin-top:10px">
       <label for="chOct">chmod</label>
@@ -796,32 +799,32 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
   <div class="think">
     <h3>Do przemyślenia</h3>
     <ol>
-      <li>Dlaczego zera dopisane z lewej nie zmieniają liczby, a dopisane z prawej zmieniają? Co to mówi o cięciu od lewej?
-        <details class="odp"><summary>Wskazówka</summary><div>Dopisz zero z lewej, a potem z prawej do 101₂. Co się dzieje z wartością?</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Zera z lewej mają wagę zero, więc niczego nie dodają. Zero z prawej przesuwa wszystkie cyfry i mnoży liczbę przez podstawę. Cięcie od lewej działa tak, jakby niepełną ostatnią grupę dopełnić zerami z prawej, a to zmienia wartość. Dlatego grupy tniemy od prawej, a niepełną grupę dopełniamy z lewej.</div></details>
+      <li>Dlaczego zera dopisane z lewej nie zmieniają liczby, a dopisane z prawej zmieniają? Co to mówi o cięciu od lewej?
+        <details class="odp"><summary>Wskazówka</summary><div>Dopisz zero z lewej, a potem z prawej do 101₂. Co się dzieje z wartością?</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Zera z lewej mają wagę zero, więc niczego nie dodają. Zero z prawej przesuwa wszystkie cyfry i mnoży liczbę przez podstawę. Cięcie od lewej działa tak, jakby niepełną ostatnią grupę dopełnić zerami z prawej, a to zmienia wartość. Dlatego grupy tniemy od prawej, a niepełną grupę dopełniamy z lewej.</div></details>
       </li>
-      <li>Kolor zajmuje 3 bajty. Ile różnych kolorów da się tak zapisać? Dlaczego w CSS piszemy je szesnastkowo, a nie dziesiętnie?
-        <details class="odp"><summary>Wskazówka</summary><div>Każdy kanał to 8 bitów. Ile różnych wartości mają 3 bajty?</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>3 bajty to 24 bity, czyli 2²⁴ = 16 777 216 kolorów. Szesnastkowo każdy bajt to dokładnie 2 cyfry, więc w #RRGGBB od razu widać wartość każdego kanału. Zapis dziesiętny całej liczby (np. 16 711 680) ukrywa granice bajtów.</div></details>
+      <li>Kolor zajmuje 3 bajty. Ile różnych kolorów da się tak zapisać? Dlaczego w CSS piszemy je szesnastkowo, a nie dziesiętnie?
+        <details class="odp"><summary>Wskazówka</summary><div>Każdy kanał to 8 bitów. Ile różnych wartości mają 3 bajty?</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>3 bajty to 24 bity, czyli 2²⁴ = 16 777 216 kolorów. Szesnastkowo każdy bajt to dokładnie 2 cyfry, więc w #RRGGBB od razu widać wartość każdego kanału. Zapis dziesiętny całej liczby (np. 16 711 680) ukrywa granice bajtów.</div></details>
       </li>
-      <li>Dlaczego do uprawnień pasuje system ósemkowy, a do kolorów szesnastkowy?
-        <details class="odp"><summary>Wskazówka</summary><div>Ile bitów ma jedna grupa uprawnień rwx, a ile jeden kanał koloru?</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Uprawnienia tworzą grupy po 3 bity (rwx dla właściciela, grupy i pozostałych), a 3 bity to dokładnie jedna cyfra ósemkowa: 755 to rwx r-x r-x. Kolor składa się z bajtów po 8 bitów, a bajt to dokładnie 2 cyfry szesnastkowe. Wybieramy system, którego cyfry pasują do naturalnych grup danych.</div></details>
+      <li>Dlaczego do uprawnień pasuje system ósemkowy, a do kolorów szesnastkowy?
+        <details class="odp"><summary>Wskazówka</summary><div>Ile bitów ma jedna grupa uprawnień rwx, a ile jeden kanał koloru?</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Uprawnienia tworzą grupy po 3 bity (rwx dla właściciela, grupy i pozostałych), a 3 bity to dokładnie jedna cyfra ósemkowa: 755 to rwx r-x r-x. Kolor składa się z bajtów po 8 bitów, a bajt to dokładnie 2 cyfry szesnastkowe. Wybieramy system, którego cyfry pasują do naturalnych grup danych.</div></details>
       </li>
-      <li>Spróbuj zapamiętać ciąg 12 bitów, a potem te same bity jako 3 cyfry szesnastkowe. Co jest łatwiejsze? Porównaj z ćwiczeniem „Bity i kawałki” z wykładu 1.
-        <details class="odp"><summary>Wskazówka</summary><div>Ile kawałków zapamiętujesz w każdej wersji?</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Zwykle łatwiejsze są 3 cyfry szesnastkowe: to 3 kawałki zamiast 12. Ilość informacji się nie zmienia (12 bitów), zmienia się tylko liczba elementów do zapamiętania. To ten sam efekt przekodowania co w ćwiczeniu „Bity i kawałki”.</div></details>
+      <li>Spróbuj zapamiętać ciąg 12 bitów, a potem te same bity jako 3 cyfry szesnastkowe. Co jest łatwiejsze? Porównaj z ćwiczeniem „Bity i kawałki” z wykładu 1.
+        <details class="odp"><summary>Wskazówka</summary><div>Ile kawałków zapamiętujesz w każdej wersji?</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Zwykle łatwiejsze są 3 cyfry szesnastkowe: to 3 kawałki zamiast 12. Ilość informacji się nie zmienia (12 bitów), zmienia się tylko liczba elementów do zapamiętania. To ten sam efekt przekodowania co w ćwiczeniu „Bity i kawałki”.</div></details>
       </li>
     </ol>
   </div>
-  <p class="src">R. Kawa, J. Lembas, <em>Wstęp do informatyki</em>, PWN 2017, rozdz. 3; W3C, <em>CSS Color Module Level 4</em> (zapis #RRGGBB); POSIX, opis polecenia <span class="mono">chmod</span>.</p>
+  <p class="src">R. Kawa, J. Lembas, <em>Wstęp do informatyki</em>, PWN 2017, rozdz. 3; W3C, <em>CSS Color Module Level 4</em> (zapis #RRGGBB); POSIX, opis polecenia <span class="mono">chmod</span>.</p>
 </section>
 
 <!-- ═══════════════════ 3. LICZNIK U2 ═══════════════════ -->
 <section id="v-u2" hidden>
   <h2>3. Licznik U2</h2>
-  <p class="lead">W kodzie U2 najstarszy bit ma wagę ujemną. Bity można sobie wyobrazić jako licznik kilometrów zwinięty w koło: cofając od 0000, trafiamy na 1111, czyli −1. Tu zobaczysz, gdzie na tym kole leży <em>przeniesienie</em>, a gdzie <em>nadmiar</em>, i dlaczego to nie to samo.</p>
-  <aside class="pulapka" aria-label="Pułapka"><div><p class="pul-tyt">Pułapka! <span>przeniesienie to nie nadmiar</span></p><p>Przeniesienie poza bit znaku to nie to samo co nadmiar: w (−3) + (−2) przeniesienie jest, nadmiaru nie ma. Zakres jest asymetryczny: w 4 bitach −(−8) daje znowu −8.</p><p class="pul-zr">Wykład 3, slajd 18</p></div></aside>
+  <p class="lead">W kodzie U2 najstarszy bit ma wagę ujemną. Bity można sobie wyobrazić jako licznik kilometrów zwinięty w koło: cofając od 0000, trafiamy na 1111, czyli −1. Tu zobaczysz, gdzie na tym kole leży <em>przeniesienie</em>, a gdzie <em>nadmiar</em>, i dlaczego to nie to samo.</p>
+  <aside class="pulapka" aria-label="Pułapka"><div><p class="pul-tyt">Pułapka! <span>przeniesienie to nie nadmiar</span></p><p>Przeniesienie poza bit znaku to nie to samo co nadmiar: w (−3) + (−2) przeniesienie jest, nadmiaru nie ma. Zakres jest asymetryczny: w 4 bitach −(−8) daje znowu −8.</p><p class="pul-zr">Wykład 3, slajd 18</p></div></aside>
 
   <div class="card">
     <h3>Koło liczb</h3>
@@ -891,7 +894,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 
   <div class="card">
     <h3>Jedno słowo, cztery liczby</h3>
-    <p class="small muted">Te same 8 bitów, cztery umowy. Wpisz, jaką liczbę oznacza słowo w każdym kodzie (jak na slajdzie „Jedno słowo — cztery liczby”).</p>
+    <p class="small muted">Te same 8 bitów, cztery umowy. Wpisz, jaką liczbę oznacza słowo w każdym kodzie (jak na slajdzie „Jedno słowo — cztery liczby”).</p>
     <div class="qtask" id="jsSlowo"></div>
     <div class="nfields" style="margin-top:10px">
       <div class="nfield"><label for="jsU">bez znaku</label><input id="jsU" type="text" inputmode="numeric" autocomplete="off"><span class="err" id="jsUe"></span></div>
@@ -911,30 +914,30 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
     <h3>Do przemyślenia</h3>
     <ol>
       <li>Dlaczego nadmiar może się zdarzyć tylko przy dodawaniu liczb tego samego znaku?
-        <details class="odp"><summary>Wskazówka</summary><div>Gdzie leży suma liczby dodatniej i ujemnej względem obu składników?</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Suma liczb o różnych znakach leży między nimi, więc mieści się w zakresie, jeśli oba składniki się mieszczą. Nadmiar jest możliwy tylko przy dodawaniu liczb tego samego znaku: wtedy suma może wyjść poza zakres i „przeskoczyć” na drugą stronę koła.</div></details>
+        <details class="odp"><summary>Wskazówka</summary><div>Gdzie leży suma liczby dodatniej i ujemnej względem obu składników?</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Suma liczb o różnych znakach leży między nimi, więc mieści się w zakresie, jeśli oba składniki się mieszczą. Nadmiar jest możliwy tylko przy dodawaniu liczb tego samego znaku: wtedy suma może wyjść poza zakres i „przeskoczyć” na drugą stronę koła.</div></details>
       </li>
-      <li>Znajdź liczbę różną od 0, której negacja w U2 daje ją samą. Dlaczego zakres U2 jest asymetryczny?
+      <li>Znajdź liczbę różną od 0, której negacja w U2 daje ją samą. Dlaczego zakres U2 jest asymetryczny?
         <details class="odp"><summary>Wskazówka</summary><div>Sprawdź najmniejszą liczbę na kole 4-bitowym.</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Na 4 bitach to −8 = 1000: odwrócenie bitów daje 0111, a +1 znowu 1000. Zakres jest asymetryczny, bo zero ma najstarszy bit 0 i zajmuje jedno z miejsc „nieujemnych”. Na 4 bitach 16 słów to: zero, 8 liczb ujemnych i tylko 7 dodatnich.</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Na 4 bitach to −8 = 1000: odwrócenie bitów daje 0111, a +1 znowu 1000. Zakres jest asymetryczny, bo zero ma najstarszy bit 0 i zajmuje jedno z miejsc „nieujemnych”. Na 4 bitach 16 słów to: zero, 8 liczb ujemnych i tylko 7 dodatnich.</div></details>
       </li>
-      <li>Ten sam sumator dodaje liczby bez znaku i liczby w U2. Znajdź przykład, w którym wynik jest dobry w jednej interpretacji, a zły w drugiej.
-        <details class="odp"><summary>Wskazówka</summary><div>Spróbuj w sumatorze 4-bitowym 0111 + 0001 i 1111 + 0001. Patrz osobno na flagi C i OF.</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>0111 + 0001 = 1000: bez znaku 7 + 1 = 8 jest dobrze, w U2 7 + 1 = −8 jest źle (nadmiar, OF). 1111 + 0001 = 0000 z przeniesieniem: bez znaku 15 + 1 = 0 jest źle (C), w U2 −1 + 1 = 0 jest dobrze. Sumator robi to samo, a o tym, czy wynik jest dobry, decyduje interpretacja.</div></details>
+      <li>Ten sam sumator dodaje liczby bez znaku i liczby w U2. Znajdź przykład, w którym wynik jest dobry w jednej interpretacji, a zły w drugiej.
+        <details class="odp"><summary>Wskazówka</summary><div>Spróbuj w sumatorze 4-bitowym 0111 + 0001 i 1111 + 0001. Patrz osobno na flagi C i OF.</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>0111 + 0001 = 1000: bez znaku 7 + 1 = 8 jest dobrze, w U2 7 + 1 = −8 jest źle (nadmiar, OF). 1111 + 0001 = 0000 z przeniesieniem: bez znaku 15 + 1 = 0 jest źle (C), w U2 −1 + 1 = 0 jest dobrze. Sumator robi to samo, a o tym, czy wynik jest dobry, decyduje interpretacja.</div></details>
       </li>
-      <li>W Pythonie <span class="mono">127 + 1</span> daje 128, a w <span class="mono">numpy.int8</span> daje −128. Skąd ta różnica? Co ma z tym wspólnego Ariane 5?
-        <details class="odp"><summary>Wskazówka</summary><div>Ile bitów ma int w Pythonie, a ile numpy.int8?</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Liczby całkowite w Pythonie nie mają ustalonej liczby bitów i rosną w miarę potrzeby, więc 127 + 1 = 128. numpy.int8 ma dokładnie 8 bitów w U2: 127 + 1 przekracza zakres i zawija się do −128. W 1996 r. rakieta Ariane 5 zniszczyła się, bo zamiana 64-bitowej liczby zmiennoprzecinkowej na 16-bitową liczbę całkowitą przekroczyła zakres.</div></details>
+      <li>W Pythonie <span class="mono">127 + 1</span> daje 128, a w <span class="mono">numpy.int8</span> daje −128. Skąd ta różnica? Co ma z tym wspólnego Ariane 5?
+        <details class="odp"><summary>Wskazówka</summary><div>Ile bitów ma int w Pythonie, a ile numpy.int8?</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Liczby całkowite w Pythonie nie mają ustalonej liczby bitów i rosną w miarę potrzeby, więc 127 + 1 = 128. numpy.int8 ma dokładnie 8 bitów w U2: 127 + 1 przekracza zakres i zawija się do −128. W 1996 r. rakieta Ariane 5 zniszczyła się, bo zamiana 64-bitowej liczby zmiennoprzecinkowej na 16-bitową liczbę całkowitą przekroczyła zakres.</div></details>
       </li>
     </ol>
   </div>
-  <p class="src">R. Kawa, J. Lembas, <em>Wstęp do informatyki</em>, PWN 2017, rozdz. 4; J. G. Brookshear, D. Brylow, <em>Computer Science: An Overview</em>, §1.6 (zapis U2 i nadmiar).</p>
+  <p class="src">R. Kawa, J. Lembas, <em>Wstęp do informatyki</em>, PWN 2017, rozdz. 4; J. G. Brookshear, D. Brylow, <em>Computer Science: An Overview</em>, §1.6 (zapis U2 i nadmiar).</p>
 </section>
 
 <!-- ═══════════════════ 4. MIKROSKOP ═══════════════════ -->
 <section id="v-os" hidden>
   <h2>4. Mikroskop na oś liczb</h2>
-  <p class="lead">Komputer nie zapisuje dowolnej liczby rzeczywistej, tylko wybraną z <em>skończonego zbioru</em>. Tu widać ten zbiór na osi. Porównaj format zmiennoprzecinkowy z wykładu (<span class="mono">s eee mmmm</span>, nadmiar 3) z zapisem stałoprzecinkowym. Przybliżaj, oddalaj i klikaj w oś.</p>
+  <p class="lead">Komputer nie zapisuje dowolnej liczby rzeczywistej, tylko wybraną z <em>skończonego zbioru</em>. Tu widać ten zbiór na osi. Porównaj format zmiennoprzecinkowy z wykładu (<span class="mono">s eee mmmm</span>, nadmiar 3) z zapisem stałoprzecinkowym. Przybliżaj, oddalaj i klikaj w oś.</p>
 
   <div class="card">
     <div class="row" style="justify-content: space-between">
@@ -967,27 +970,27 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
     </div>
     <p class="err" id="osErr"></p>
     <div class="scroll-x"><table class="t" id="osTab"></table></div>
-    <p class="small muted" style="margin-top:8px">Zaokrąglamy do najbliższej liczby formatu. Przy remisie wybieramy tę z parzystą ostatnią cyfrą (zasada IEEE 754). Pokazujemy liczby dodatnie; ujemne są lustrzanym odbiciem.</p>
+    <p class="small muted" style="margin-top:8px">Zaokrąglamy do najbliższej liczby formatu. Przy remisie wybieramy tę z parzystą ostatnią cyfrą (zasada IEEE 754). Pokazujemy liczby dodatnie; ujemne są lustrzanym odbiciem.</p>
   </div>
 
   <div class="think">
     <h3>Do przemyślenia</h3>
     <ol>
-      <li>Ile liczb ≥ 0 ma każdy z formatów 8-bitowych (statystyka pod osią)? Skoro tyle samo, to czym te formaty się różnią?
-        <details class="odp"><summary>Wskazówka</summary><div>Odczytaj statystykę „wszystkie liczby ≥ 0” pod osią i porównaj rozmieszczenie kresek.</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Oba formaty mają po 128 liczb ≥ 0, bo oba mają 8 bitów, w tym bit znaku. Różnią się rozmieszczeniem. Q4.4 ma równe odstępy 1/16 od 0 do 7,9375. Format zmiennoprzecinkowy ma gęste liczby przy małych wartościach, a rzadkie przy dużych, za to sięga dalej.</div></details>
+      <li>Ile liczb ≥ 0 ma każdy z formatów 8-bitowych (statystyka pod osią)? Skoro tyle samo, to czym te formaty się różnią?
+        <details class="odp"><summary>Wskazówka</summary><div>Odczytaj statystykę „wszystkie liczby ≥ 0” pod osią i porównaj rozmieszczenie kresek.</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Oba formaty mają po 128 liczb ≥ 0, bo oba mają 8 bitów, w tym bit znaku. Różnią się rozmieszczeniem. Q4.4 ma równe odstępy 1/16 od 0 do 7,9375. Format zmiennoprzecinkowy ma gęste liczby przy małych wartościach, a rzadkie przy dużych, za to sięga dalej.</div></details>
       </li>
-      <li>Gdzie format zmiennoprzecinkowy jest dokładniejszy od Q4.4, a gdzie mniej dokładny? Spójrz na błąd bezwzględny i względny dla 0,1, 5,3 i 30.
-        <details class="odp"><summary>Wskazówka</summary><div>Wpisz 0,1, 5,3 i 30 w polu „Zapisz liczbę” i porównaj kolumny błędów.</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Dla 5,3 dokładniejszy jest Q4.4 (5,3125, błąd ok. 0,24%) niż format zmiennoprzecinkowy (5,25, ok. 0,94%), bo w okolicy 5 jego krok 1/16 jest drobniejszy niż 1/4. Liczbę 30 zapisze tylko format zmiennoprzecinkowy, i to dokładnie, bo Q4.4 kończy się poniżej 8. Dla 0,1 oba dają 0,125 (błąd 25%), bo 0,1 jest poniżej najmniejszej liczby obu formatów.</div></details>
+      <li>Gdzie format zmiennoprzecinkowy jest dokładniejszy od Q4.4, a gdzie mniej dokładny? Spójrz na błąd bezwzględny i względny dla 0,1, 5,3 i 30.
+        <details class="odp"><summary>Wskazówka</summary><div>Wpisz 0,1, 5,3 i 30 w polu „Zapisz liczbę” i porównaj kolumny błędów.</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Dla 5,3 dokładniejszy jest Q4.4 (5,3125, błąd ok. 0,24%) niż format zmiennoprzecinkowy (5,25, ok. 0,94%), bo w okolicy 5 jego krok 1/16 jest drobniejszy niż 1/4. Liczbę 30 zapisze tylko format zmiennoprzecinkowy, i to dokładnie, bo Q4.4 kończy się poniżej 8. Dla 0,1 oba dają 0,125 (błąd 25%), bo 0,1 jest poniżej najmniejszej liczby obu formatów.</div></details>
       </li>
-      <li>Dlaczego pomiar czasu w sekundach od uruchomienia (Patriot) to zły pomysł dla formatu, w którym odstępy rosną z wielkością liczby? A dla stałoprzecinkowego?
-        <details class="odp"><summary>Wskazówka</summary><div>Co się dzieje z odstępem między sąsiednimi liczbami, gdy liczba rośnie?</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>W formacie zmiennoprzecinkowym im dłużej system działa, tym większa liczba sekund i tym większe odstępy, więc rośnie też błąd bezwzględny pomiaru czasu. W stałoprzecinkowym krok jest stały, ale każde dodanie niedokładnej 0,1 s dokłada ten sam mały błąd i błędy się sumują. Tak było w Patriocie: po ok. 100 godzinach pracy błąd zegara wynosił ok. 0,34 s, a to wystarczyło, by chybić celu.</div></details>
+      <li>Dlaczego pomiar czasu w sekundach od uruchomienia (Patriot) to zły pomysł dla formatu, w którym odstępy rosną z wielkością liczby? A dla stałoprzecinkowego?
+        <details class="odp"><summary>Wskazówka</summary><div>Co się dzieje z odstępem między sąsiednimi liczbami, gdy liczba rośnie?</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>W formacie zmiennoprzecinkowym im dłużej system działa, tym większa liczba sekund i tym większe odstępy, więc rośnie też błąd bezwzględny pomiaru czasu. W stałoprzecinkowym krok jest stały, ale każde dodanie niedokładnej 0,1 s dokłada ten sam mały błąd i błędy się sumują. Tak było w Patriocie: po ok. 100 godzinach pracy błąd zegara wynosił ok. 0,34 s, a to wystarczyło, by chybić celu.</div></details>
       </li>
-      <li>Ułóż w głowie liczby 1, 10, 100 i 1000 na osi od 0 do 1000. Czy Twoje „wewnętrzne odstępy” przypominają któryś z tych formatów? (Most do slajdu o logarytmicznej osi liczb).
-        <details class="odp"><summary>Wskazówka</summary><div>Gdzie na Twojej osi wypadło 10: blisko 0 czy wyraźnie dalej? Porównaj odstęp między 1 a 10 z odstępem między 100 a 1000.</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Wiele osób, zwłaszcza dzieci, stawia małe liczby za daleko od siebie, a duże za blisko, jak na osi logarytmicznej. Taka „wewnętrzna oś” przypomina format zmiennoprzecinkowy: gęsto i dokładnie przy małych liczbach, rzadko przy dużych. Z wiekiem i doświadczeniem z liczbami oś w głowie staje się bardziej liniowa.</div></details>
+      <li>Ułóż w głowie liczby 1, 10, 100 i 1000 na osi od 0 do 1000. Czy Twoje „wewnętrzne odstępy” przypominają któryś z tych formatów? (Most do slajdu o logarytmicznej osi liczb).
+        <details class="odp"><summary>Wskazówka</summary><div>Gdzie na Twojej osi wypadło 10: blisko 0 czy wyraźnie dalej? Porównaj odstęp między 1 a 10 z odstępem między 100 a 1000.</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Wiele osób, zwłaszcza dzieci, stawia małe liczby za daleko od siebie, a duże za blisko, jak na osi logarytmicznej. Taka „wewnętrzna oś” przypomina format zmiennoprzecinkowy: gęsto i dokładnie przy małych liczbach, rzadko przy dużych. Z wiekiem i doświadczeniem z liczbami oś w głowie staje się bardziej liniowa.</div></details>
       </li>
     </ol>
   </div>
@@ -997,17 +1000,17 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 <!-- ═══════════════════ 5. RENTGEN IEEE 754 ═══════════════════ -->
 <section id="v-ieee" hidden>
   <h2>5. Rentgen IEEE 754</h2>
-  <p class="lead">Tak naprawdę zapisany jest <span class="mono">float</span> i <span class="mono">double</span> (w Pythonie <span class="mono">float</span> to <span class="mono">double</span>). Klikaj bity albo wpisz liczbę i zobacz, co komputer przechowuje <em>dokładnie</em>.</p>
-  <aside class="pulapka" aria-label="Pułapka"><div><p class="pul-tyt">Pułapka! <span>porównywanie liczb zmiennoprzecinkowych</span></p><p>Porównując wyniki obliczeń, użyj tolerancji względnej (<code>math.isclose</code>). Stałe epsilon = 10<sup>−9</sup> zawodzi dla bardzo dużych i bardzo małych liczb.</p><p class="pul-zr">Wykład 3, slajd 33</p></div></aside>
+  <p class="lead">Tak naprawdę zapisany jest <span class="mono">float</span> i <span class="mono">double</span> (w Pythonie <span class="mono">float</span> to <span class="mono">double</span>). Klikaj bity albo wpisz liczbę i zobacz, co komputer przechowuje <em>dokładnie</em>.</p>
+  <aside class="pulapka" aria-label="Pułapka"><div><p class="pul-tyt">Pułapka! <span>porównywanie liczb zmiennoprzecinkowych</span></p><p>Porównując wyniki obliczeń, użyj tolerancji względnej (<code>math.isclose</code>). Stałe epsilon = 10<sup>−9</sup> zawodzi dla bardzo dużych i bardzo małych liczb.</p><p class="pul-zr">Wykład 3, slajd 33</p></div></aside>
   <div class="todo">
     <h3>Co zrobić</h3>
     <ol>
-      <li>Zacznij od wpisanej liczby 0,1. Znajdź trzy pola bitów: znak, cechę i mantysę, i przeczytaj wiersz „wartość dokładnie”.</li>
-      <li>Kliknij przykład „−5,75” i sprawdź, jak wzór pod bitami składa tę liczbę ze znaku, cechy i mantysy.</li>
-      <li>Wpisz 1 i kliknij „następna →”, a potem to samo dla 16 777 216. Porównaj odstępy.</li>
+      <li>Zacznij od wpisanej liczby 0,1. Znajdź trzy pola bitów: znak, cechę i mantysę, i przeczytaj wiersz „wartość dokładnie”.</li>
+      <li>Kliknij przykład „−5,75” i sprawdź, jak wzór pod bitami składa tę liczbę ze znaku, cechy i mantysy.</li>
+      <li>Wpisz 1 i kliknij „następna →”, a potem to samo dla 16 777 216. Porównaj odstępy.</li>
       <li>Obejrzyj tabelę „Dlaczego 0.1 + 0.2 ≠ 0.3” najpierw dla float, potem dla double.</li>
     </ol>
-    <p><b>Na co zwrócić uwagę:</b> większość ułamków dziesiętnych nie ma dokładnego zapisu dwójkowego. Komputer przechowuje najbliższą liczbę formatu, a odstępy między takimi liczbami rosną razem z liczbą.</p>
+    <p><b>Na co zwrócić uwagę:</b> większość ułamków dziesiętnych nie ma dokładnego zapisu dwójkowego. Komputer przechowuje najbliższą liczbę formatu, a odstępy między takimi liczbami rosną razem z liczbą.</p>
   </div>
 
   <div class="card">
@@ -1039,21 +1042,21 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
   <div class="think">
     <h3>Do przemyślenia</h3>
     <ol>
-      <li>Kliknij „następna →” przy 1, a potem przy 16 777 216 (float). Jak duży jest odstęp w obu miejscach? Dlaczego <span class="mono">float</span> nie zapisze 16 777 217?
-        <details class="odp"><summary>Wskazówka</summary><div>Odstęp to 2 do potęgi (wykładnik − 23) dla float. Jaki jest wykładnik dla 1, a jaki dla 2²⁴?</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Przy 1 odstęp wynosi 2⁻²³ ≈ 0,00000012, a przy 16 777 216 = 2²⁴ już 2. Mantysa ma 23 bity, więc w przedziale od 2²⁴ do 2²⁵ zmieszczą się tylko co drugie liczby całkowite. 16 777 217 leży między dwiema liczbami formatu i zostaje zaokrąglona.</div></details>
+      <li>Kliknij „następna →” przy 1, a potem przy 16 777 216 (float). Jak duży jest odstęp w obu miejscach? Dlaczego <span class="mono">float</span> nie zapisze 16 777 217?
+        <details class="odp"><summary>Wskazówka</summary><div>Odstęp to 2 do potęgi (wykładnik − 23) dla float. Jaki jest wykładnik dla 1, a jaki dla 2²⁴?</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Przy 1 odstęp wynosi 2⁻²³ ≈ 0,00000012, a przy 16 777 216 = 2²⁴ już 2. Mantysa ma 23 bity, więc w przedziale od 2²⁴ do 2²⁵ zmieszczą się tylko co drugie liczby całkowite. 16 777 217 leży między dwiema liczbami formatu i zostaje zaokrąglona.</div></details>
       </li>
-      <li>Zmień tylko pierwszy bit. Co się dzieje z liczbą? Dlaczego zmiana znaku jest w IEEE 754 taka tania?
-        <details class="odp"><summary>Wskazówka</summary><div>Który bit jest bitem znaku i czy zależy od niego cecha albo mantysa?</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Zmienia się tylko znak liczby. Znak jest osobnym bitem, a cecha i mantysa opisują wartość bezwzględną, jak w zapisie znak–moduł. Zmiana znaku to więc odwrócenie jednego bitu, bez żadnych rachunków, inaczej niż w U2.</div></details>
+      <li>Zmień tylko pierwszy bit. Co się dzieje z liczbą? Dlaczego zmiana znaku jest w IEEE 754 taka tania?
+        <details class="odp"><summary>Wskazówka</summary><div>Który bit jest bitem znaku i czy zależy od niego cecha albo mantysa?</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Zmienia się tylko znak liczby. Znak jest osobnym bitem, a cecha i mantysa opisują wartość bezwzględną, jak w zapisie znak–moduł. Zmiana znaku to więc odwrócenie jednego bitu, bez żadnych rachunków, inaczej niż w U2.</div></details>
       </li>
-      <li>Ustaw same zera w cesze i jedynkę na ostatnim bicie mantysy. Ile to jest i dlaczego ta liczba nie ma ukrytej jedynki?
-        <details class="odp"><summary>Wskazówka</summary><div>Cecha 0 oznacza w IEEE 754 liczby zdenormalizowane. Jaki jest wtedy wykładnik?</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>To 2⁻¹⁴⁹ ≈ 1,4 · 10⁻⁴⁵, najmniejsza dodatnia liczba float. Przy cesze 0 liczba jest zdenormalizowana: mantysa jest odczytywana jako 0,mmm…, a nie 1,mmm…. Dzięki temu da się zapisać zero i liczby bliższe zeru niż najmniejsza znormalizowana, a odstępy przy zerze nie mają „dziury”.</div></details>
+      <li>Ustaw same zera w cesze i jedynkę na ostatnim bicie mantysy. Ile to jest i dlaczego ta liczba nie ma ukrytej jedynki?
+        <details class="odp"><summary>Wskazówka</summary><div>Cecha 0 oznacza w IEEE 754 liczby zdenormalizowane. Jaki jest wtedy wykładnik?</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>To 2⁻¹⁴⁹ ≈ 1,4 · 10⁻⁴⁵, najmniejsza dodatnia liczba float. Przy cesze 0 liczba jest zdenormalizowana: mantysa jest odczytywana jako 0,mmm…, a nie 1,mmm…. Dzięki temu da się zapisać zero i liczby bliższe zeru niż najmniejsza znormalizowana, a odstępy przy zerze nie mają „dziury”.</div></details>
       </li>
-      <li>W tabeli „0.1 + 0.2” suma różni się od 0.3 o ile kroków? Czy <span class="mono">math.isclose(0.1 + 0.2, 0.3)</span> powinno dać <span class="mono">True</span>?
-        <details class="odp"><summary>Wskazówka</summary><div>Porównaj w tabeli bity sumy i bity 0.3, najpierw dla float, potem dla double.</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Dla float suma trafia dokładnie w tę samą liczbę co 0.3 (0 kroków). Dla double różni się o jeden krok, czyli o najmniejszy możliwy odstęp: 0.30000000000000004 wobec 0.3. math.isclose(0.1 + 0.2, 0.3) daje True, bo porównuje z tolerancją względną. Dlatego liczby zmiennoprzecinkowe porównuje się z tolerancją, a nie przez ==.</div></details>
+      <li>W tabeli „0.1 + 0.2” suma różni się od 0.3 o ile kroków? Czy <span class="mono">math.isclose(0.1 + 0.2, 0.3)</span> powinno dać <span class="mono">True</span>?
+        <details class="odp"><summary>Wskazówka</summary><div>Porównaj w tabeli bity sumy i bity 0.3, najpierw dla float, potem dla double.</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Dla float suma trafia dokładnie w tę samą liczbę co 0.3 (0 kroków). Dla double różni się o jeden krok, czyli o najmniejszy możliwy odstęp: 0.30000000000000004 wobec 0.3. math.isclose(0.1 + 0.2, 0.3) daje True, bo porównuje z tolerancją względną. Dlatego liczby zmiennoprzecinkowe porównuje się z tolerancją, a nie przez ==.</div></details>
       </li>
     </ol>
   </div>
@@ -1063,16 +1066,16 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 <!-- ═══════════════════ 6. RENTGEN TEKSTU ═══════════════════ -->
 <section id="v-tekst" hidden>
   <h2>6. Rentgen tekstu</h2>
-  <p class="lead">Komputer nie przechowuje liter, tylko ich <em>numery</em>. Unicode nadaje każdemu znakowi numer (punkt kodowy), a kodowanie, np. UTF-8, mówi, jakimi bajtami ten numer zapisać. Wpisz dowolny napis i zobacz, z czego się składa.</p>
+  <p class="lead">Komputer nie przechowuje liter, tylko ich <em>numery</em>. Unicode nadaje każdemu znakowi numer (punkt kodowy), a kodowanie, np. UTF-8, mówi, jakimi bajtami ten numer zapisać. Wpisz dowolny napis i zobacz, z czego się składa.</p>
   <div class="todo">
     <h3>Co zrobić</h3>
     <ol>
-      <li>W „Napisie pod lupą” klikaj przykłady (np. „gęś”, „€ 5”, „rodzina”) i porównaj trzy liczby: punkty kodowe, znaki widoczne i bajty w UTF-8.</li>
-      <li>W „Zakoduj ręcznie w UTF-8” zakoduj kilka znaków. Gdy nie wiesz jak, kliknij „Krok po kroku”.</li>
-      <li>W „Fabryce krzaczków” zapisz polski napis w UTF-8 i odczytaj go jako Windows-1250 albo ISO 8859-2.</li>
-      <li>Rozwiąż kilka zagadek w „Detektywie kodowań”.</li>
+      <li>W „Napisie pod lupą” klikaj przykłady (np. „gęś”, „€ 5”, „rodzina”) i porównaj trzy liczby: punkty kodowe, znaki widoczne i bajty w UTF-8.</li>
+      <li>W „Zakoduj ręcznie w UTF-8” zakoduj kilka znaków. Gdy nie wiesz jak, kliknij „Krok po kroku”.</li>
+      <li>W „Fabryce krzaczków” zapisz polski napis w UTF-8 i odczytaj go jako Windows-1250 albo ISO 8859-2.</li>
+      <li>Rozwiąż kilka zagadek w „Detektywie kodowań”.</li>
     </ol>
-    <p><b>Na co zwrócić uwagę:</b> znak, jego numer (punkt kodowy) i bajty w pliku to trzy różne rzeczy. Polska litera zajmuje w UTF-8 dwa bajty, a „krzaczki” powstają, gdy te bajty odczyta się według innej umowy.</p>
+    <p><b>Na co zwrócić uwagę:</b> znak, jego numer (punkt kodowy) i bajty w pliku to trzy różne rzeczy. Polska litera zajmuje w UTF-8 dwa bajty, a „krzaczki” powstają, gdy te bajty odczyta się według innej umowy.</p>
   </div>
 
   <div class="card">
@@ -1095,8 +1098,8 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
   </div>
 
   <div class="card">
-    <h3>Zakoduj ręcznie w UTF-8</h3>
-    <p class="small muted">Wzorce: U+0000…007F → <span class="mono">0xxxxxxx</span>; U+0080…07FF → <span class="mono">110xxxxx 10xxxxxx</span>; U+0800…FFFF → <span class="mono">1110xxxx 10xxxxxx 10xxxxxx</span>; U+10000…10FFFF → <span class="mono">11110xxx 10xxxxxx 10xxxxxx 10xxxxxx</span>. Bity numeru wpisujemy w miejsca <span class="mono">x</span> od prawej, brakujące uzupełniamy zerami z lewej.</p>
+    <h3>Zakoduj ręcznie w UTF-8</h3>
+    <p class="small muted">Wzorce: U+0000…007F → <span class="mono">0xxxxxxx</span>; U+0080…07FF → <span class="mono">110xxxxx 10xxxxxx</span>; U+0800…FFFF → <span class="mono">1110xxxx 10xxxxxx 10xxxxxx</span>; U+10000…10FFFF → <span class="mono">11110xxx 10xxxxxx 10xxxxxx 10xxxxxx</span>. Bity numeru wpisujemy w miejsca <span class="mono">x</span> od prawej, brakujące uzupełniamy zerami z lewej.</p>
     <div class="quiz">
       <div class="qtask" id="u8Q"></div>
       <div class="row">
@@ -1108,13 +1111,13 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
       <div class="qfb" id="u8Fb" aria-live="polite"></div>
       <div class="scroll-x"><table class="t krokwiz" id="u8Kroki" hidden></table></div>
       <div class="stats"><div class="stat"><div class="k">Poprawne</div><div class="v" id="u8Ok">0</div></div><div class="stat"><div class="k">Znaki</div><div class="v" id="u8Ile">0</div></div></div>
-      <p class="small muted">Bajty wpisz szesnastkowo, np. <span class="mono">C4 85</span>, <span class="mono">c485</span> albo <span class="mono">\xc4\x85</span>. Litery „ł” celowo tu nie ma (także w przykładach powyżej i poniżej): to mini-zadanie z wykładu.</p>
+      <p class="small muted">Bajty wpisz szesnastkowo, np. <span class="mono">C4 85</span>, <span class="mono">c485</span> albo <span class="mono">\xc4\x85</span>. Litery „ł” celowo tu nie ma (także w przykładach powyżej i poniżej): to mini-zadanie z wykładu.</p>
     </div>
   </div>
 
   <div class="card">
     <h3>Fabryka krzaczków</h3>
-    <p class="small muted">Plik tekstowy zwykle nie mówi, w jakim kodowaniu go zapisano. Zapisz napis według jednej umowy i odczytaj według innej.</p>
+    <p class="small muted">Plik tekstowy zwykle nie mówi, w jakim kodowaniu go zapisano. Zapisz napis według jednej umowy i odczytaj według innej.</p>
     <div class="row">
       <label for="krIn">Napis</label>
       <input id="krIn" type="text" value="Pięść, ćma i źródło" autocomplete="off" spellcheck="false" style="flex: 1; min-width: 200px">
@@ -1134,7 +1137,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 
   <div class="card">
     <h3>Detektyw kodowań</h3>
-    <p class="small muted">Ktoś zapisał tekst w jednym kodowaniu, a program odczytał go w innym. Co się stało?</p>
+    <p class="small muted">Ktoś zapisał tekst w jednym kodowaniu, a program odczytał go w innym. Co się stało?</p>
     <div class="quiz">
       <div class="qtask" id="dtQ"></div>
       <div class="row" id="dtOpcje"></div>
@@ -1147,32 +1150,32 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
   <div class="think">
     <h3>Do przemyślenia</h3>
     <ol>
-      <li>Wpisz „é” (dwa punkty kodowe) i skopiuj obok „é” z przycisku „é (jeden)”. Wyglądają tak samo. Czy Python uzna je za równe? Co z tego wynika dla wyszukiwania w tekście?
+      <li>Wpisz „é” (dwa punkty kodowe) i skopiuj obok „é” z przycisku „é (jeden)”. Wyglądają tak samo. Czy Python uzna je za równe? Co z tego wynika dla wyszukiwania w tekście?
         <details class="odp"><summary>Wskazówka</summary><div>Spójrz na kolumnę „punkt kodowy” dla obu wersji.</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Nie: „é” jako jeden znak to U+00E9, a jako dwa to „e” (U+0065) i znak łączący U+0301. Python porównuje ciągi punktów kodowych, więc uzna je za różne. Przed wyszukiwaniem trzeba ujednolicić zapis (normalizacja Unicode, np. unicodedata.normalize("NFC", s)), inaczej „kawé” nie znajdzie „kawé”.</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Nie: „é” jako jeden znak to U+00E9, a jako dwa to „e” (U+0065) i znak łączący U+0301. Python porównuje ciągi punktów kodowych, więc uzna je za różne. Przed wyszukiwaniem trzeba ujednolicić zapis (normalizacja Unicode, np. unicodedata.normalize("NFC", s)), inaczej „kawé” nie znajdzie „kawé”.</div></details>
       </li>
-      <li>W UTF-8 bajt zaczynający się od <span class="mono">10</span> nigdy nie rozpoczyna znaku. Dlaczego to ułatwia odczyt pliku, w którym zgubił się jeden bajt?
+      <li>W UTF-8 bajt zaczynający się od <span class="mono">10</span> nigdy nie rozpoczyna znaku. Dlaczego to ułatwia odczyt pliku, w którym zgubił się jeden bajt?
         <details class="odp"><summary>Wskazówka</summary><div>Bajt 10xxxxxx to zawsze kontynuacja znaku. Co robi program, który trafi na środek znaku?</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Program, który trafi na bajt 10xxxxxx, wie, że to środek znaku. Przeskakuje takie bajty aż do najbliższego bajtu zaczynającego znak i od niego czyta dalej poprawnie. Zgubienie bajtu psuje więc tylko jeden znak, a nie resztę pliku.</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Program, który trafi na bajt 10xxxxxx, wie, że to środek znaku. Przeskakuje takie bajty aż do najbliższego bajtu zaczynającego znak i od niego czyta dalej poprawnie. Zgubienie bajtu psuje więc tylko jeden znak, a nie resztę pliku.</div></details>
       </li>
-      <li>W fabryce krzaczków zapisz napis w UTF-8 i odczytaj jako Windows-1250. Ile obcych znaków powstaje z jednej polskiej litery i dlaczego akurat tyle?
-        <details class="odp"><summary>Wskazówka</summary><div>Ile bajtów ma polska litera w UTF-8, a ile bajtów na znak czyta kodowanie jednobajtowe?</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Z każdej polskiej litery powstają dwa obce znaki. W UTF-8 polska litera zajmuje 2 bajty, a Windows-1250 czyta każdy bajt jako osobny znak. Litery ASCII mają w UTF-8 jeden bajt i odczytują się poprawnie.</div></details>
+      <li>W fabryce krzaczków zapisz napis w UTF-8 i odczytaj jako Windows-1250. Ile obcych znaków powstaje z jednej polskiej litery i dlaczego akurat tyle?
+        <details class="odp"><summary>Wskazówka</summary><div>Ile bajtów ma polska litera w UTF-8, a ile bajtów na znak czyta kodowanie jednobajtowe?</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Z każdej polskiej litery powstają dwa obce znaki. W UTF-8 polska litera zajmuje 2 bajty, a Windows-1250 czyta każdy bajt jako osobny znak. Litery ASCII mają w UTF-8 jeden bajt i odczytują się poprawnie.</div></details>
       </li>
-      <li>Ile bajtów zajmuje emoji „rodzina”, a ile znaków widzisz na ekranie? Które z tych liczb zwraca <span class="mono">len()</span> w Pythonie?
-        <details class="odp"><summary>Wskazówka</summary><div>Spójrz na wiersze tabeli: ile jest punktów kodowych i co oznacza znak między emoji?</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>„Rodzina” w tym ćwiczeniu to 3 emoji osób połączone 2 niewidocznymi znakami ZWJ (U+200D): 5 punktów kodowych i 18 bajtów w UTF-8 (3 · 4 + 2 · 3). Na ekranie widać 1 znak. len() w Pythonie zwraca liczbę punktów kodowych, czyli 5.</div></details>
+      <li>Ile bajtów zajmuje emoji „rodzina”, a ile znaków widzisz na ekranie? Które z tych liczb zwraca <span class="mono">len()</span> w Pythonie?
+        <details class="odp"><summary>Wskazówka</summary><div>Spójrz na wiersze tabeli: ile jest punktów kodowych i co oznacza znak między emoji?</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>„Rodzina” w tym ćwiczeniu to 3 emoji osób połączone 2 niewidocznymi znakami ZWJ (U+200D): 5 punktów kodowych i 18 bajtów w UTF-8 (3 · 4 + 2 · 3). Na ekranie widać 1 znak. len() w Pythonie zwraca liczbę punktów kodowych, czyli 5.</div></details>
       </li>
     </ol>
   </div>
-  <p class="src">F. Yergeau, <em>UTF-8, a transformation format of ISO 10646</em>, RFC 3629, 2003, rozdz. 3; The Unicode Consortium, <em>The Unicode Standard</em>, rozdz. 2 i 3.9; tablice ISO/IEC 8859-2, Windows-1250 i CP852 wg modułu <span class="mono">codecs</span> Pythona.</p>
+  <p class="src">F. Yergeau, <em>UTF-8, a transformation format of ISO 10646</em>, RFC 3629, 2003, rozdz. 3; The Unicode Consortium, <em>The Unicode Standard</em>, rozdz. 2 i 3.9; tablice ISO/IEC 8859-2, Windows-1250 i CP852 wg modułu <span class="mono">codecs</span> Pythona.</p>
 </section>
 
 </main>
 
 <footer>
   <div class="wrap">
-    <p>Wprowadzenie do informatyki · dr Paweł Róg · Uniwersytet SWPS. Strona działa offline i niczego nie wysyła.</p>
+    <p>Wprowadzenie do informatyki · dr Paweł Róg · Uniwersytet SWPS. Strona działa offline i niczego nie wysyła.</p>
   </div>
 </footer>
 
