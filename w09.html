@@ -443,6 +443,21 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 .pulapka .pul-zr { color: var(--muted); font-size: .86rem; margin-top: 4px; }
 .pulapka code { font-family: var(--mono); font-size: .88em; background: var(--surface); border-radius: 4px; padding: 0 4px; white-space: nowrap; }
 @media (max-width: 480px) { .pulapka .ax-postac { width: 42px; } }
+/* ───────── 6. Rozpoznaj melodię ───────── */
+#v-melodia .zakres { display: flex; align-items: center; gap: 10px; margin: 8px 0; } #v-melodia .zakres label { min-width: 8.5em; } #v-melodia .zakres input { flex: 1; min-width: 0; min-height: 40px; accent-color: var(--accent); } #v-melodia .zakres output { min-width: 4.2em; text-align: right; font-variant-numeric: tabular-nums; }
+@media (max-width: 560px) { #v-melodia .zakres { flex-wrap: wrap; gap: 0 10px; } #v-melodia .zakres label { flex: 1 0 100%; } }
+#v-melodia .row { margin: 8px 0; } #v-melodia h4 { margin: 16px 0 4px; font-size: .98rem; }
+#v-melodia .wykres svg { display: block; width: 100%; height: auto; } #v-melodia .wykres text { fill: var(--text-2); font: 13px var(--font); }
+#v-melodia canvas { display: block; width: 100%; height: 240px; border-radius: 6px; }
+#v-melodia .miernik { height: 10px; border-radius: 5px; background: var(--grid); overflow: hidden; margin: 8px 0; } #v-melodia .miernik i { display: block; height: 100%; width: 0; background: var(--s1); }
+#v-melodia .btn[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+#v-melodia .utwory { display: flex; flex-wrap: wrap; gap: 8px; } #v-melodia .klucz-l { overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+#v-melodia .werdykt { font-size: 1.25rem; font-weight: 600; margin: 8px 0; }
+.todo { background: var(--accent-soft); border-left: 4px solid var(--accent); border-radius: 0 var(--radius) var(--radius) 0; padding: 12px 16px; margin: 14px 0; }
+.todo h3 { color: var(--accent); font-size: .86rem; letter-spacing: .04em; text-transform: uppercase; margin: 0 0 .4em; }
+.todo ol { margin: 0; padding-left: 1.2em; }
+.todo li { margin: 5px 0; }
+.todo p { margin: .6em 0 0; color: var(--text-2); }
 </style>
 </head>
 <body>
@@ -460,6 +475,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
     <a href="#siec">3. Kanarek ma skórę?</a>
     <a href="#urodziny">4. Urodziny</a>
     <a href="#hasz">5. Haszowanie</a>
+    <a href="#melodia">6. Rozpoznaj melodię</a>
   </nav>
 </header>
 
@@ -483,6 +499,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
     <a class="tile" href="#siec"><span class="num">3</span><h3>Kanarek ma skórę?</h3><p>Odpowiadaj jak najszybciej, czy zdanie jest prawdziwe. Mierzymy czas, jak w eksperymencie Collinsa i Quilliana. Czy dłużej myślisz nad tym, co leży „wyżej” w hierarchii?</p><div class="meta">ok. 4 min · slajd „Pamięć jako drzewo?”</div></a>
     <a class="tile" href="#urodziny"><span class="num">4</span><h3>Paradoks urodzin</h3><p>Ile kluczy trzeba wrzucić do tablicy o m miejscach, zanim dwa trafią w to samo? Symulacja i wzór — dla dni roku i dla tablic.</p><div class="meta">ok. 3 min · slajd „Kolizje są nieuniknione”</div></a>
     <a class="tile" href="#hasz"><span class="num">5</span><h3>Tablica z haszowaniem</h3><p>Wstawiaj i szukaj kluczy łańcuchowo albo z próbkowaniem liniowym. Licznik prób, współczynnik zapełnienia i bloki, które same się sklejają.</p><div class="meta">ok. 8 min · slajdy od „Dwóch sposobów na kolizje” do „Mini-zadania: wstaw do tablicy”</div></a>
+    <a class="tile" href="#melodia"><span class="num">6</span><h3>Rozpoznaj melodię</h3><p>Dla chętnych. Kilka sekund muzyki zamienia się w setki kluczy, a tablica z haszowaniem podaje tytuł. Dodaj szum, zmień tonację albo dorzuć własne nagranie.</p><div class="meta">ok. 8 min · działa też bez mikrofonu · podręcznik: „Droga piosenki: co to za utwór?”</div></a>
   </div>
 </section>
 
@@ -824,6 +841,98 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 </section>
 
 
+<!-- ═══════════════════ 6. ROZPOZNAJ MELODIĘ ═══════════════════ -->
+<section id="v-melodia" hidden>
+  <h2>6. Rozpoznaj melodię <span class="small muted">(dla chętnych)</span></h2>
+  <p class="lead">Kilka sekund muzyki z szumem w tle wystarcza, żeby aplikacja podała tytuł. Nie porównuje nagrania ze wszystkimi piosenkami po kolei. Zamienia je na setki kluczy i szuka ich w tablicy z haszowaniem.</p>
+  <div class="todo">
+    <h3>Co zrobić</h3>
+    <ol>
+      <li>Wylosuj fragment, posłuchaj i odgadnij tytuł. Potem sprawdź, co powie program.</li>
+      <li>Dodawaj szum. Kiedy program się poddaje, a kiedy Ty?</li>
+      <li>Włącz inną tonację. Ty nadal poznajesz melodię. A program?</li>
+      <li>Dodaj do katalogu własne nagranie i sprawdź, czy da się je odnaleźć.</li>
+    </ol>
+    <p><b>Na co zwrócić uwagę:</b> pojedyncze trafienia zdarzają się też w obcych utworach. Liczy się, ile z nich wskazuje to samo miejsce tego samego utworu.</p>
+  </div>
+
+  <div class="card">
+    <h3>A. Co to za utwór?</h3>
+    <div class="row"><div class="seg" id="meZ" role="group" aria-label="Skąd dźwięk"><button type="button" data-w="los" aria-pressed="true">Fragment z katalogu</button><button type="button" data-w="mik" aria-pressed="false">Mikrofon</button></div></div>
+    <div id="meLos">
+      <div class="row"><button type="button" class="btn" id="meNowy">Wylosuj fragment</button><button type="button" class="btn ghost" id="meGraj" aria-pressed="false">▶ Posłuchaj</button></div>
+      <div class="zakres"><label for="meSz">Szum</label><input id="meSz" type="range" min="0" max="20" value="2"><output id="meSzv" for="meSz"></output></div>
+      <div class="row"><div class="seg" id="meZm" role="group" aria-label="Zmiana melodii"><button type="button" data-w="0" aria-pressed="true">To samo nagranie</button><button type="button" data-w="1" aria-pressed="false">Inna tonacja</button><button type="button" data-w="2" aria-pressed="false">Szybsze tempo</button></div></div>
+      <div class="row"><button type="button" class="btn" id="meSpr">Co mówi program?</button></div>
+    </div>
+    <div id="meMik" hidden>
+      <p class="small">Zagraj utwór z katalogu (część D) na drugim urządzeniu i zbliż je do mikrofonu. Możesz też odtworzyć piosenkę, której nagranie zostało wcześniej dodane do katalogu.</p>
+      <div class="row"><button type="button" class="btn" id="meSluch">Słuchaj 6 sekund</button></div>
+    </div>
+    <div class="miernik" id="meMier" hidden><i></i></div>
+    <p class="small" id="meStan" role="status"></p>
+    <div class="zakres"><label for="meVol">Głośność</label><input id="meVol" type="range" min="0" max="100" value="50"><output id="meVolv" for="meVol">50%</output></div>
+    <div id="meWyn" hidden>
+      <p class="werdykt" id="meWer" role="status"></p>
+      <p class="small">Ile kluczy zgodnie wskazuje jedno miejsce utworu:</p>
+      <div class="hbars" id="meSlup"></div>
+      <p class="note" id="meOpis"></p>
+    </div>
+  </div>
+
+  <div class="card" id="meB" hidden>
+    <h3>B. Z dźwięku zostają szczyty</h3>
+    <p class="small">Czas biegnie w prawo, częstotliwość w górę. Kółka to szczyty, czyli miejsca głośniejsze od otoczenia. Pełne kółka biorą udział w trafieniach, które wskazały zwycięzcę.</p>
+    <canvas id="meNiebo" role="img" aria-label="Obraz fragmentu ze szczytami"></canvas>
+    <h4>Trafienia w zwycięskim utworze</h4>
+    <p class="small">Dla każdego trafienia liczymy przesunięcie: chwila w katalogu minus chwila we fragmencie. Prawdziwy fragment daje wysoki słupek, a gdy motyw się w utworze powtarza, kilka.</p>
+    <div class="wykres" id="meHist"></div>
+  </div>
+
+  <div class="card">
+    <h3>C. Zajrzyj do tablicy</h3>
+    <p>Klucz to para szczytów: dwie częstotliwości i odstęp czasu między nimi, razem upakowane w jedną liczbę. Adres w tablicy to reszta z dzielenia tej liczby przez rozmiar tablicy, a kolizje rozwiązują listy. Rozmiar możesz zmienić.</p>
+    <div class="row"><div class="seg" id="meM" role="group" aria-label="Rozmiar tablicy"><button type="button" data-w="12289" aria-pressed="true">12 289 (liczba pierwsza)</button><button type="button" data-w="16384" aria-pressed="false">16 384 (potęga dwójki)</button></div></div>
+    <div class="stats" id="meTab"></div>
+    <div id="meKlB" hidden><div class="row"><button type="button" class="btn ghost" id="meKl">Pokaż inny klucz z fragmentu</button></div><p class="note klucz-l" id="meKlO"></p></div>
+  </div>
+
+  <div class="card">
+    <h3>D. Katalog</h3>
+    <p class="small">Dotknij tytułu, żeby posłuchać. Melodie gra sama strona, każdą trochę inną barwą.</p>
+    <div class="utwory" id="meKat"></div>
+    <h4>Dodaj własne nagranie</h4>
+    <p class="small">Włącz dowolną muzykę, choćby z radia, i nagraj 10 sekund. Potem puść ten sam fragment jeszcze raz i w części A wybierz „Mikrofon”.</p>
+    <div class="row"><button type="button" class="btn ghost" id="meDodaj">Nagraj 10 sekund do katalogu</button></div>
+    <p class="small" id="meDodO" role="status"></p>
+    <p class="small muted">Nagranie zostaje w tej karcie przeglądarki, a w katalogu zapisują się tylko klucze. Strona niczego nie wysyła i wszystko znika po jej zamknięciu.</p>
+  </div>
+
+  <div class="card">
+    <h3>Psychologia ↔ informatyka: nagranie czy melodia?</h3>
+    <p>Człowiek poznaje melodię także w innej tonacji, tempie i na innym instrumencie, bo zapamiętuje głównie układ: czy dźwięk idzie w górę, czy w dół, i o ile. Jay Dowling opisał w 1978 r. dwa składniki takiej pamięci: kontur melodii i skalę, w której się porusza. Program z tego ćwiczenia zapamiętuje bezwzględne częstotliwości i odstępy, więc rozpoznaje konkretne nagranie. Jest za to odporny na szum i ma w pamięci każdy utwór jednakowo dobrze.</p>
+  </div>
+
+  <div class="think">
+    <h3>Do przemyślenia</h3>
+    <ol>
+      <li>Katalog rośnie z 12 utworów do 12 milionów. Co się zmieni w szukaniu jednego fragmentu, a co nie?
+        <details class="odp"><summary>Wskazówka</summary><div>Od czego zależy liczba szukanych kluczy, a od czego długość listy znalezionej pod jednym kluczem?</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Liczba szukanych kluczy się nie zmieni, bo zależy tylko od fragmentu. Tablicę można powiększyć, żeby znalezienie klucza trwało dalej średnio tyle samo. Zmieni się liczba utworów zapisanych pod jednym kluczem: ten sam układ dwóch szczytów trafi się w wielu piosenkach. Dlatego przy wielkim katalogu klucz powinien być dokładniejszy, na przykład mieć więcej bitów na częstotliwość.</div></details>
+      </li>
+      <li>Przełącz rozmiar tablicy na 16 384. Miejsc jest więcej, a listy robią się dłuższe. Dlaczego?
+        <details class="odp"><summary>Wskazówka</summary><div>Reszta z dzielenia przez 2¹⁴ to po prostu 14 ostatnich bitów liczby. Co się w nich mieści?</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Ostatnie 6 bitów klucza to odstęp, a przed nimi stoi 9 bitów drugiej częstotliwości. Reszta z dzielenia przez 2¹⁴ zależy więc tylko od odstępu i drugiej częstotliwości, a pierwszą pomija. Wszystkie pary różniące się tylko pierwszym szczytem trafiają pod ten sam adres. Przy liczbie pierwszej na adres wpływają wszystkie bity klucza.</div></details>
+      </li>
+      <li>Program szuka też kluczy sąsiednich, w których jedna z trzech liczb różni się o 1. Po co, skoro to siedem razy więcej szukania?
+        <details class="odp"><summary>Wskazówka</summary><div>Co funkcja haszująca robi z dwoma prawie równymi kluczami?</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Tablica z haszowaniem znajduje tylko klucze dokładnie równe. Szum albo inna chwila rozpoczęcia nagrania potrafi przesunąć szczyt o jedno pasmo lub jedną chwilę, a wtedy klucz jest inny i ma zupełnie inny adres. Sprawdzenie sąsiadów to nadal stała liczba kroków na klucz, więc czas nie zależy od wielkości katalogu, a trafień jest dużo więcej.</div></details>
+      </li>
+    </ol>
+  </div>
+  <p class="src">A. L. Wang, An Industrial Strength Audio Search Algorithm, ISMIR 2003; W. J. Dowling, Scale and contour: Two components of a theory of memory for melodies, Psychological Review 85(4), 1978, s. 341–354. Program jest uproszczoną wersją metody Wanga. Więcej w podręczniku: <a href="skrypt/w09.html#pb4">Droga piosenki: co to za utwór?</a></p>
+</section>
+
 <!-- ═══════════════════ USTAWIENIA PROWADZĄCEGO ═══════════════════ -->
 <section id="v-ustawienia" hidden>
   <h2>Dla prowadzącego: wspólne wyniki grupy</h2>
@@ -954,7 +1063,7 @@ document.addEventListener('DOMContentLoaded', () => {
 </script>
 <script>
 'use strict';
-const KONF = {"wyk": "W09", "key": "wdi-w09-grupa", "widoki": {"mapa": "Mapa pojęć · W9", "start": "Wykład 9 · ćwiczenia", "bst": "Ogród BST · W9", "kolejnosc": "Kolejność ma znaczenie · W9", "siec": "Kanarek ma skórę? · W9", "urodziny": "Paradoks urodzin · W9", "hasz": "Tablica z haszowaniem · W9", "ustawienia": "Ustawienia prowadzącego · W9"}, "linki": [{"id": "sLink0", "hash": "siec", "label": "Kanarek ma skórę?"}]};
+const KONF = {"wyk": "W09", "key": "wdi-w09-grupa", "widoki": {"mapa": "Mapa pojęć · W9", "start": "Wykład 9 · ćwiczenia", "bst": "Ogród BST · W9", "kolejnosc": "Kolejność ma znaczenie · W9", "siec": "Kanarek ma skórę? · W9", "urodziny": "Paradoks urodzin · W9", "hasz": "Tablica z haszowaniem · W9", "melodia": "Rozpoznaj melodię · W9", "ustawienia": "Ustawienia prowadzącego · W9"}, "linki": [{"id": "sLink0", "hash": "siec", "label": "Kanarek ma skórę?"}]};
 /* ═════════════════════ Narzędzia ═════════════════════ */
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -1535,7 +1644,184 @@ const Hasz = (() => {
   return { init };
 })();
 
-const MODULY = { bst: BST, kolejnosc: Kolejnosc, siec: Siec, urodziny: Urodziny, hasz: Hasz };
+/* ═════════════════════ 6. Rozpoznaj melodię ═════════════════════ */
+const Melodia = (() => {
+  /* ── Dwanaście melodii: nuty i czas w ćwierćnutach ── */
+  const NUTY = [
+    ['Oda do radości', 'L. van Beethoven', 132, 'e4 e4 f4 g4 g4 f4 e4 d4 c4 c4 d4 e4 e4:1.5 d4:.5 d4:2 e4 e4 f4 g4 g4 f4 e4 d4 c4 c4 d4 e4 d4:1.5 c4:.5 c4:2'],
+    ['Panie Janie', 'melodia francuska', 126, 'c4 d4 e4 c4 c4 d4 e4 c4 e4 f4 g4:2 e4 f4 g4:2 g4:.5 a4:.5 g4:.5 f4:.5 e4 c4 g4:.5 a4:.5 g4:.5 f4:.5 e4 c4 c4 g3 c4:2 c4 g3 c4:2'],
+    ['Ah! vous dirai-je, maman', 'melodia francuska', 116, 'c4 c4 g4 g4 a4 a4 g4:2 f4 f4 e4 e4 d4 d4 c4:2 g4 g4 f4 f4 e4 e4 d4:2'],
+    ['Jingle Bells', 'J. Pierpont', 176, 'e4 e4 e4:2 e4 e4 e4:2 e4 g4 c4:1.5 d4:.5 e4:4 f4 f4 f4:1.5 f4:.5 f4 e4 e4 e4:.5 e4:.5 e4 d4 d4 e4 d4:2 g4:2'],
+    ['Cicha noc', 'F. X. Gruber', 104, 'g4:1.5 a4:.5 g4 e4:3 g4:1.5 a4:.5 g4 e4:3 d5:2 d5 b4:3 c5:2 c5 g4:3'],
+    ['Dla Elizy', 'L. van Beethoven', 76, 'e5:.25 d#5:.25 e5:.25 d#5:.25 e5:.25 b4:.25 d5:.25 c5:.25 a4:.75 c4:.25 e4:.25 a4:.25 b4:.75 e4:.25 g#4:.25 b4:.25 c5:.75 e4:.25 e5:.25 d#5:.25 e5:.25 d#5:.25 e5:.25 b4:.25 d5:.25 c5:.25 a4:.75 c4:.25 e4:.25 a4:.25 b4:.75 e4:.25 c5:.25 b4:.25 a4:1.5'],
+    ['Wlazł kotek na płotek', 'melodia polska', 120, 'g4 e4 e4 f4 d4 d4 c4:.5 e4:.5 g4:2 g4 e4 e4 f4 d4 d4 c4:.5 e4:.5 c4:2'],
+    ['Menuet G-dur', 'Ch. Petzold', 122, 'd5 g4:.5 a4:.5 b4:.5 c5:.5 d5 g4 g4 e5 c5:.5 d5:.5 e5:.5 f#5:.5 g5 g4 g4 c5 d5:.5 c5:.5 b4:.5 a4:.5 b4 c5:.5 b4:.5 a4:.5 g4:.5 f#4 g4:.5 a4:.5 b4:.5 g4:.5 a4:3'],
+    ['Eine kleine Nachtmusik', 'W. A. Mozart', 138, 'g4 r:.5 d4:.5 g4 r:.5 d4:.5 g4:.5 d4:.5 g4:.5 b4:.5 d5 r c5 r:.5 a4:.5 c5 r:.5 a4:.5 c5:.5 a4:.5 f#4:.5 a4:.5 d4 r'],
+    ['When the Saints', 'pieśń amerykańska', 168, 'c4 e4 f4 g4:4 r c4 e4 f4 g4:4 r c4 e4 f4 g4:2 e4:2 c4:2 e4:2 d4:4'],
+    ['Greensleeves', 'pieśń angielska', 126, 'a4 c5:2 d5 e5:1.5 f#5:.5 e5 d5:2 b4 g4:1.5 a4:.5 b4 c5:2 a4 a4:1.5 g#4:.5 a4 b4:2 g#4 e4:2'],
+    ['Kanon D-dur', 'J. Pachelbel', 112, 'f#5:2 e5:2 d5:2 c#5:2 b4:2 a4:2 b4:2 c#5:2 d5 f#5 c#5 e5 b4 d5 a4 c#5'],
+  ];
+  const TON = { c: 0, d: 2, e: 4, f: 5, g: 7, a: 9, b: 11 }, CZAS = 14;
+  /** Gra melodię od chwili od przez ile sekund: tony z harmonicznymi i cichszym głosem oktawę niżej; barwa zależy od numeru utworu. */
+  function zagraj(nr, od, ile, fs, ton = 0, tempo = 1) {
+    const y = new Float32Array(Math.round(ile * fs)), cw = 60 / (NUTY[nr][2] * tempo), nuty = NUTY[nr][3].split(' '), g = .5 + .35 * (nr % 3), sp = 1.6 + .5 * (nr % 4); let t = 0;
+    for (let k = 0; t < od + ile; k = (k + 1) % nuty.length) {
+      const m = nuty[k].match(/^([a-g])(#?)(\d)(?::([\d.]+))?$|^r(?::([\d.]+))?$/), cz = +(m[4] || m[5] || 1) * cw, dl = Math.min(cz * 1.25, cz + .25);
+      if (m[1] && t + dl > od) { const f0 = 440 * 2 ** ((TON[m[1]] + (m[2] ? 1 : 0) + 12 * m[3] - 57 + ton) / 12), a = Math.max(0, Math.ceil((t - od) * fs)), b = Math.min(y.length, Math.floor((t + dl - od) * fs));
+        for (const [f, s, H] of [[f0, 1, 7], [f0 / 2, .45, 3]]) for (let q = 1; q <= H && f * q < 4800; q++) { const w = 2 * Math.PI * f * q / fs, am = s / q ** g / (q % 2 || nr % 2 ? 1 : 2); for (let i = a; i < b; i++) { const u = i / fs + od - t; y[i] += am * Math.sin(w * (i + (od - t) * fs)) * Math.min(1, u / .008, (dl - u) / .03) * Math.exp(-u * sp); } } }
+      t += cz; if (k === nuty.length - 1) t += cw;
+    }
+    let mx = .001; for (const v of y) mx = Math.max(mx, Math.abs(v)); return y.map((v) => v * .6 / mx);
+  }
+
+  /* ── Od dźwięku do kluczy ── */
+  const FA = 12000, N = 1024, KROK = 384, ODB = 17, DOB = 400, OKNO = Float64Array.from({ length: N }, (_, i) => .5 - .5 * Math.cos(2 * Math.PI * i / N));
+  /** Zmienia częstotliwość próbkowania na 12 kHz; najpierw odcina wszystko powyżej ok. 5 kHz. */
+  function na12k(y, fs) {
+    const q = fs / FA, pol = Math.ceil(12 * q), fc = 5400 / fs, w = new Float32Array(Math.floor(y.length / q));
+    for (let i = 0; i < w.length; i++) { const c = i * q; let s = 0; for (let j = Math.max(0, Math.ceil(c - pol)); j <= Math.min(y.length - 1, c + pol); j++) { const d = j - c; s += y[j] * (Math.abs(d) < 1e-9 ? 2 * fc : Math.sin(2 * Math.PI * fc * d) / (Math.PI * d)) * (.5 + .5 * Math.cos(Math.PI * d / (pol + 1))); } w[i] = s; } return w;
+  }
+  const CO = Float64Array.from({ length: N / 2 }, (_, i) => Math.cos(2 * Math.PI * i / N)), SI = Float64Array.from({ length: N / 2 }, (_, i) => -Math.sin(2 * Math.PI * i / N));
+  function widma(y) {
+    const R = Math.max(0, Math.floor((y.length - N) / KROK) + 1), W = new Float32Array(R * N / 2), re = new Float64Array(N), im = new Float64Array(N);
+    for (let r = 0; r < R; r++) {
+      for (let i = 0; i < N; i++) { re[i] = y[r * KROK + i] * OKNO[i]; im[i] = 0; }
+      for (let i = 1, j = 0; i < N; i++) { let b = N >> 1; for (; j & b; b >>= 1) j ^= b; j ^= b; if (i < j) { const t = re[i]; re[i] = re[j]; re[j] = t; } }
+      for (let l = 2; l <= N; l <<= 1) { const p = l >> 1, st = N / l; for (let i = 0; i < N; i += l) for (let k = 0; k < p; k++) { const u = i + k, v = u + p, c = CO[k * st], s = SI[k * st], a = re[v] * c - im[v] * s, b = re[v] * s + im[v] * c; re[v] = re[u] - a; im[v] = im[u] - b; re[u] += a; im[u] += b; } }
+      for (let k = 0; k < N / 2; k++) W[r * N / 2 + k] = 10 * Math.log10(re[k] ** 2 + im[k] ** 2 + 1e-9);
+    }
+    return { W, R };
+  }
+  /** Szczyty: miejsca głośniejsze od całego otoczenia (±10 pasm, ±5 chwil) i wyraźnie ponad szumem. Zostaje najwyżej GEST najsilniejszych w pobliżu. */
+  const GEST = 8;
+  function szczyty({ W, R }) {
+    const M = N / 2, w = [], v = (r, k) => W[r * M + k]; let mx = -200; for (const q of W) if (q > mx) mx = q;
+    for (let r = 0; r < R; r++) for (let k = ODB; k < DOB; k++) {
+      const q = v(r, k); if (q < mx - 40 || q < v(r, k - 1) || q <= v(r, k + 1)) continue; let ok = true;
+      for (let a = Math.max(0, r - 5); ok && a <= Math.min(R - 1, r + 5); a++) for (let b = k - 10; b <= k + 10; b++) if ((a !== r || b !== k) && (v(a, b) > q || (v(a, b) === q && a < r))) { ok = false; break; }
+      if (!ok) continue; const s = W.slice(r * M + Math.max(1, k - 40), r * M + k + 41).sort(); if (q > s[s.length >> 1] + 14) w.push([r, k, q]);
+    }
+    return w.filter(([r, , q]) => { let s = 0; for (const [a, , u] of w) if (Math.abs(a - r) <= 8 && u > q) s++; return s < GEST; });
+  }
+  /** Klucze: pary szczytów (częstotliwość, częstotliwość, odstęp) upakowane w jedną liczbę: 9 + 9 + 6 bitów. */
+  function klucze(sz) { const w = []; sz.forEach(([t1, f1], i) => { let n = 0; for (let j = i + 1; j < sz.length && n < 9; j++) { const d = sz[j][0] - t1; if (d < 2) continue; if (d > 63) break; w.push([(f1 << 15) + (sz[j][1] << 6) + d, t1, f1, sz[j][1], d]); n++; } }); return w; }
+
+  /* ── Tablica z haszowaniem: listy par [klucz, [[utwór, chwila], …]] ── */
+  let m = 12289, T = null, ileKl = 0, wpisy = [], wlasne = [], fr = null, wynik = null, widoczny = false, nrKl = 0, ctx = null, gra = null, nagr = null, prosba = 0, zrodlo = 'los';
+  const tytul = (i) => i < NUTY.length ? NUTY[i][0] : wlasne[i - NUTY.length];
+  function wstaw([k, t], u) { const a = k % m, l = T[a] ||= []; let p = l.find((q) => q[0] === k); if (!p) { l.push(p = [k, []]); ileKl++; } p[1].push([u, t]); }
+  function znajdz(k, lic) { const l = T[k % m]; if (!l) return null; for (const p of l) { if (lic) lic.n++; if (p[0] === k) return p[1]; } return null; }
+  function zbuduj() { T = []; ileKl = 0; wpisy.forEach((w, u) => { for (const k of w) wstaw(k, u); }); tabela(); }
+  function tabela() {
+    let naj = 0, zaj = 0, por = 0; for (const l of T) if (l) { zaj++; naj = Math.max(naj, l.length); por += l.length * (l.length + 1) / 2; }
+    const st = (k, v) => el('div', { class: 'stat' }, el('div', { class: 'k', text: k }), el('div', { class: 'v', text: v }));
+    $('#meTab').replaceChildren(st('różnych kluczy', liczba(ileKl)), st('zajęte miejsca', liczba(zaj)), st('najdłuższa lista', String(naj)), st('porównań na znaleziony klucz', ulamek(por / ileKl, 2)));
+  }
+  const SASIAD = [0, 1, -1, 64, -64, 32768, -32768];
+  function rozpoznaj(y, fs) {
+    const w = widma(na12k(y, fs)), sz = szczyty(w), kl = klucze(sz), g = new Map(), lic = { n: 0 }; let traf = 0;
+    for (const q of kl) for (const d of SASIAD) for (const [u, t] of znajdz(q[0] + d, lic) || []) { const z = u * 8192 + t - q[1] + 4096; let e = g.get(z); if (!e) g.set(z, e = []); e.push(q); traf++; }
+    const n = wpisy.map(() => [0, 0]); for (const [z, e] of g) { const u = Math.floor(z / 8192); if (e.length > n[u][0]) n[u] = [e.length, z % 8192 - 4096]; }
+    const o = n.map(([v, p], u) => ({ u, v, p })).sort((a, b) => b.v - a.v), pewny = o[0].v >= 12 && o[0].v >= 2 * o[1].v && o[0].v >= .08 * kl.length;
+    return { w, sz, kl, o, pewny, traf, g, szukan: kl.length * SASIAD.length };
+  }
+
+  /* ── Fragment z katalogu ── */
+  const losowy = (z) => () => ((z = Math.imul(z ^ z >>> 15, 1 | z) + 0x6D2B79F5 | 0, (z ^ z >>> 14) >>> 0) / 4294967296);
+  function losujFr() { let u; do u = Math.floor(Math.random() * NUTY.length); while (fr && u === fr.u); fr = { u, od: Math.random() * (CZAS - 6), z: Math.floor(Math.random() * 1e9) }; widoczny = false; ukryj(); przelicz(); }
+  function przelicz() {
+    cisza(); const zm = $('#meZm [aria-pressed="true"]').dataset.w, r = losowy(fr.z), s = $('#meSz').value * .025; fr.y = zagraj(fr.u, fr.od / (zm === '2' ? 1.3 : 1), 5, 24000, zm === '1' ? 6 : 0, zm === '2' ? 1.3 : 1).map((v) => v * .6 + s * Math.sqrt(-2 * Math.log(1 - r())) * Math.cos(2 * Math.PI * r())); fr.zm = zm;
+    $('#meSzv').textContent = s === 0 ? 'brak' : s < .12 ? 'mały' : s < .3 ? 'średni' : 'duży'; $('#meStan').textContent = widoczny ? '' : 'Fragment gotowy. Posłuchaj i odgadnij tytuł, zanim zapytasz program.'; if (widoczny) pokaz(fr.y, 24000);
+  }
+  function ukryj() { wynik = null; for (const s of ['#meWyn', '#meB', '#meKlB']) $(s).hidden = true; }
+
+  /* ── Wynik ── */
+  function pokaz(y, fs) {
+    const w = wynik = rozpoznaj(y, fs), a = w.o[0], mik = zrodlo === 'mik'; $('#meWyn').hidden = $('#meB').hidden = $('#meKlB').hidden = false; $('#meStan').textContent = '';
+    $('#meWer').textContent = w.pewny ? `Program: „${tytul(a.u)}”, ${sekundy(a.p)}` : 'Program: nie wiem';
+    const mx = Math.max(1, a.v); slupki($('#meSlup'), w.o.slice(0, 5).map((o) => ({ lab: tytul(o.u), pc: 100 * o.v / mx, tekst: String(o.v) })));
+    $('#meOpis').textContent = `Fragment ma ${w.sz.length} ${odm(w.sz.length, 'szczyt', 'szczyty', 'szczytów')} i ${liczba(w.kl.length)} ${odm(w.kl.length, 'klucz', 'klucze', 'kluczy')}. `
+      + (mik ? '' : `To „${NUTY[fr.u][0]}” (${NUTY[fr.u][1]}). ${w.pewny ? (a.u === fr.u ? 'Program ma rację. ' : 'Program się myli. ') : ''}${fr.zm === '1' ? 'Melodię podnieśliśmy o sześć półtonów, więc wszystkie częstotliwości są inne niż w katalogu. Trafienia są przypadkowe.' : fr.zm === '2' ? 'Melodia gra o 30% szybciej, więc odstępy między szczytami są inne niż w katalogu. ' : ''} `)
+      + (w.pewny ? '' : 'Program podaje tytuł dopiero wtedy, gdy zwycięzca ma co najmniej 12 zgodnych trafień, 8% wszystkich kluczy i dwa razy więcej niż drugi utwór.');
+    nrKl = 0; niebo(); histogram(); kluczO();
+  }
+  const sekundy = (p) => { const s = p * KROK / FA; return s < .3 ? 'sam początek' : `ok. ${ulamek(s, 1)} s od początku`; };
+  const kolor = (n) => { const c = document.createElement('canvas').getContext('2d'); c.fillStyle = getComputedStyle(document.documentElement).getPropertyValue(n).trim(); c.fillRect(0, 0, 1, 1); return c.getImageData(0, 0, 1, 1).data; };
+  function zwyc() { const a = wynik.o[0]; return wynik.g.get(a.u * 8192 + a.p + 4096) || []; }
+  function niebo() {
+    const { w: { W, R }, sz } = wynik, cv = $('#meNiebo'), w = Math.max(280, cv.clientWidth || 860), H = 240, L = 48, D = 22, dpr = Math.min(2, window.devicePixelRatio || 1), h2 = H - D, K0 = 10, K1 = 260; cv.width = w * dpr; cv.height = H * dpr; const c = cv.getContext('2d'); c.scale(dpr, dpr);
+    let mx = -200; for (const v of W) mx = Math.max(mx, v); const im = new ImageData(R, K1 - K0), a = kolor('--surface-2'), b = kolor('--s1');
+    for (let r = 0; r < R; r++) for (let k = K0; k < K1; k++) { const s = .75 * Math.max(0, Math.min(1, 1 + (W[r * N / 2 + k] - mx) / 55)), i = 4 * ((K1 - 1 - k) * R + r); for (let z = 0; z < 3; z++) im.data[i + z] = a[z] + (b[z] - a[z]) * s; im.data[i + 3] = 255; }
+    const t = document.createElement('canvas'); t.width = R; t.height = K1 - K0; t.getContext('2d').putImageData(im, 0, 0); c.drawImage(t, L, 0, w - L, h2);
+    const X = (r) => L + (r + .5) / R * (w - L), Y = (k) => h2 * (1 - (k + .5 - K0) / (K1 - K0)), st = getComputedStyle(document.documentElement), traf = new Set(); for (const [, t1, f1, f2, d] of zwyc()) { traf.add(t1 * 512 + f1); traf.add((t1 + d) * 512 + f2); }
+    c.strokeStyle = c.fillStyle = st.getPropertyValue('--s2'); c.lineWidth = 2; for (const [r, k] of sz) if (k > K0 && k < K1) { c.beginPath(); c.arc(X(r), Y(k), 4, 0, 7); if (traf.has(r * 512 + k)) c.fill(); c.stroke(); }
+    c.fillStyle = st.getPropertyValue('--text-2'); c.font = '13px ' + getComputedStyle(document.body).fontFamily; c.textAlign = 'right'; for (const f of [1000, 2000, 3000]) c.fillText(f === 3000 ? '3 kHz' : String(f / 1000), L - 5, Math.max(12, Y(f / FA * N) + 5)); c.fillText(ulamek(R * KROK / FA, 1) + ' s', w - 2, H - 5); c.textAlign = 'left'; c.fillText('0 s', L, H - 5);
+  }
+  function histogram() {
+    const u = wynik.o[0].u, d = []; for (const [z, e] of wynik.g) if (Math.floor(z / 8192) === u) d.push([(z % 8192 - 4096) * KROK / FA, e.length]);
+    const host = $('#meHist'), W = Math.max(280, host.clientWidth || 860), H = 170, L = 8, a = Math.min(-5, ...d.map((q) => q[0])), b = Math.max(CZAS, ...d.map((q) => q[0])), mx = Math.max(1, ...d.map((q) => q[1])), X = (t) => L + (t - a) / (b - a) * (W - 2 * L), s = sv('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': `Przesunięcia trafień: najwięcej zgodnych ${mx}` });
+    s.append(sv('line', { x1: 0, x2: W, y1: H - 24, y2: H - 24, stroke: 'var(--muted)' })); for (const [t, v] of d) s.append(sv('rect', { x: X(t) - 1.5, width: 3, y: H - 24 - v / mx * (H - 50), height: v / mx * (H - 50), fill: v === mx ? 'var(--s2)' : 'var(--s1)' }));
+    for (let t = Math.ceil(a / 5) * 5; t <= b; t += 5) s.append(sv('text', { x: Math.min(W - 18, Math.max(14, X(t))), y: H - 6, 'text-anchor': 'middle' }, `${String(t).replace('-', '−')} s`)); s.append(sv('text', { x: 4, y: 14 }, `najwyższy słupek: ${mx}`)); host.replaceChildren(s);
+  }
+  function kluczO() {
+    if (!wynik || !wynik.kl.length) { $('#meKlB').hidden = true; return; } const z = zwyc(), l = z.length ? z : wynik.kl, [k, , f1, f2, d] = l[nrKl % l.length], a = k % m, lista = T[a] || [], q = lista.find((p) => p[0] === k), hz = (f) => Math.round(f * FA / N);
+    $('#meKlO').textContent = `Szczyty ${liczba(hz(f1))} Hz i ${liczba(hz(f2))} Hz w odstępie ${ulamek(d * KROK / FA, 2)} s. Numery pasm i odstęp (${f1}, ${f2}, ${d}) dają liczbę ${f1} · 32 768 + ${f2} · 64 + ${d} = ${liczba(k)}. Adres: ${liczba(k)} mod ${liczba(m)} = ${liczba(a)}. ` + (lista.length ? `Lista pod tym adresem ma ${lista.length} ${odm(lista.length, 'klucz', 'klucze', 'kluczy')}` + (q ? `, a pod szukanym zapisano: ${q[1].slice(0, 4).map(([u, t]) => `${tytul(u)} (${ulamek(t * KROK / FA, 1)} s)`).join(', ')}${q[1].length > 4 ? ' i dalsze' : ''}.` : ', ale szukanego wśród nich nie ma. Pasuje dopiero klucz sąsiedni, różny o 1.') : 'Pod tym adresem nic nie ma. Pasuje dopiero klucz sąsiedni, różny o 1.');
+  }
+
+  /* ── Odtwarzanie ── */
+  const glosnosc = () => ($('#meVol').value / 100) ** 2, sesja = (t) => { try { if (navigator.audioSession) navigator.audioSession.type = t; } catch { /* tylko Safari */ } };
+  function kontekst() { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null; if (!ctx || ctx.state === 'closed') ctx = new AC(); ctx.resume(); return ctx; }
+  function cisza() { if (gra) { const g = gra; gra = null; g.z.onended = null; try { g.g.gain.setTargetAtTime(0, ctx.currentTime, .01); g.z.stop(ctx.currentTime + .06); } catch { /* już stoi */ } } for (const b of $$('#meGraj, #meKat button')) { b.setAttribute('aria-pressed', 'false'); b.textContent = b.textContent.replace('■', '▶'); } }
+  function graj(robY, b) {
+    const bylo = gra && gra.b === b; cisza(); if (bylo || nagr) return; sesja('playback'); if (!kontekst()) { $('#meStan').textContent = 'Ta przeglądarka nie odtwarza dźwięku ze strony. Rozpoznawanie działa bez niego.'; return; }
+    const y = robY(); let mx = .001; for (const v of y) mx = Math.max(mx, Math.abs(v)); const n = y.length, buf = ctx.createBuffer(1, n, 24000); buf.getChannelData(0).set(y.map((v, i) => v * Math.min(1, .6 / mx) * Math.min(1, i / 240, (n - 1 - i) / 960)));
+    const z = ctx.createBufferSource(), g = ctx.createGain(); z.buffer = buf; g.gain.value = glosnosc(); z.connect(g).connect(ctx.destination); z.onended = cisza; z.start(); gra = { z, g, b }; b.setAttribute('aria-pressed', 'true'); b.textContent = b.textContent.replace('▶', '■');
+  }
+  function katalog() { $('#meKat').replaceChildren(...NUTY.map(([t], i) => { const b = el('button', { type: 'button', class: 'btn ghost small', 'aria-pressed': 'false', text: '▶ ' + t }); b.addEventListener('click', () => graj(() => zagraj(i, 0, CZAS, 24000), b)); return b; }), ...wlasne.map((t) => el('span', { class: 'small', text: '✓ ' + t }))); }
+
+  /* ── Mikrofon ── */
+  function stopMik() { const n = nagr; nagr = null; prosba++; $('#meMier').hidden = true; $('#meSluch').textContent = 'Słuchaj 6 sekund'; $('#meDodaj').textContent = 'Nagraj 10 sekund do katalogu'; $('#meSluch').disabled = $('#meDodaj').disabled = false; if (n) { clearTimeout(n.zegar); if (n.proc) { n.proc.onaudioprocess = null; n.proc.disconnect(); n.wej.disconnect(); } n.str.getTracks().forEach((t) => t.stop()); sesja('auto'); } return n; }
+  async function nagraj(ile, guzik, stan, gotowe) {
+    const mow = (t, zle) => { stan.textContent = t; stan.classList.toggle('err', !!zle); };
+    if (nagr) { const n = stopMik(); if (n.ile > 3 * n.rate) n.gotowe(n); else mow('Nagranie jest za krótkie. Potrzeba co najmniej 3 sekund.', true); return; }
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { mow('W tym miejscu przeglądarka nie udostępnia mikrofonu. Otwórz ćwiczenie na stronie przedmiotu albo użyj fragmentu z katalogu.', true); return; }
+    cisza(); const nr = ++prosba; let str; $('#meSluch').disabled = $('#meDodaj').disabled = true; mow('Czekam na zgodę na mikrofon…'); sesja('play-and-record'); const c = kontekst();
+    try { str = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } }); }
+    catch (e) { sesja('auto'); mow(e && e.name === 'NotFoundError' ? 'Nie widzę mikrofonu. Fragmenty z katalogu działają bez niego.' : 'Mikrofon jest niedostępny albo nie ma zgody na jego użycie. Fragmenty z katalogu działają bez niego.', true); $('#meSluch').disabled = $('#meDodaj').disabled = false; return; }
+    if (nr !== prosba || $('#v-melodia').hidden) { str.getTracks().forEach((t) => t.stop()); sesja('auto'); mow(''); return; }
+    try {
+      const n = nagr = { str, kaw: [], ile: 0, rate: c.sampleRate, gotowe }; n.wej = c.createMediaStreamSource(str); n.proc = c.createScriptProcessor(4096, 1, 1); const kon = () => { if (nagr === n) { stopMik(); gotowe(n); } };
+      n.proc.onaudioprocess = (e) => { const d = e.inputBuffer.getChannelData(0); let mx = 0; for (const v of d) mx = Math.max(mx, Math.abs(v)); n.kaw.push(new Float32Array(d)); n.ile += d.length; $('#meMier i').style.width = Math.min(100, 100 * Math.sqrt(mx)) + '%'; if (n.ile >= ile * n.rate) kon(); };
+      n.wej.connect(n.proc); n.proc.connect(c.destination); n.zegar = setTimeout(kon, ile * 1000 + 3000); $('#meMier').hidden = false; guzik.disabled = false; guzik.textContent = '■ Zakończ'; mow('Słucham…');
+    } catch { stopMik(); mow('Nie udało się włączyć mikrofonu. Fragmenty z katalogu działają bez niego.', true); }
+  }
+  const sklej = (n) => { const y = new Float32Array(n.ile); let o = 0, mx = 0; for (const k of n.kaw) { y.set(k, o); o += k.length; } for (const v of y) mx = Math.max(mx, Math.abs(v)); return mx < .003 ? null : y; };
+  function zMikrofonu(n) { const y = sklej(n); if (!y) { ukryj(); $('#meStan').textContent = 'Prawie nic nie słychać. Zbliż źródło dźwięku do mikrofonu i spróbuj jeszcze raz.'; return; } $('#meStan').textContent = 'Szukam…'; setTimeout(() => { if (!$('#v-melodia').hidden && zrodlo === 'mik') pokaz(y, n.rate); }, 30); }
+  function doKatalogu(n) {
+    const y = sklej(n); if (!y) { $('#meDodO').textContent = 'Prawie nic nie słychać. Zbliż źródło dźwięku do mikrofonu i spróbuj jeszcze raz.'; return; }
+    const k = klucze(szczyty(widma(na12k(y, n.rate)))); if (k.length < 150) { $('#meDodO').textContent = `To nagranie dało tylko ${k.length} kluczy, za mało, żeby je potem rozpoznać. Spróbuj głośniej albo z inną muzyką.`; return; }
+    wlasne.push(`Moje nagranie ${wlasne.length + 1}`); wpisy.push(k.map(([q, t]) => [q, t])); for (const q of k) wstaw(q, wpisy.length - 1); tabela(); katalog(); if (zrodlo === 'los') ukryj(), widoczny = false; $('#meDodO').textContent = `„${wlasne[wlasne.length - 1]}” jest w katalogu: ${liczba(k.length)} ${odm(k.length, 'klucz', 'klucze', 'kluczy')}.`;
+  }
+
+  function init() {
+    seg($('#meZ'), (w) => { zrodlo = w; cisza(); stopMik(); $('#meLos').hidden = w !== 'los'; $('#meMik').hidden = w !== 'mik'; ukryj(); widoczny = false; $('#meStan').textContent = ''; if (w === 'los') przelicz(); });
+    seg($('#meZm'), () => przelicz()); seg($('#meM'), (w) => { m = +w; zbuduj(); if (wynik) kluczO(); });
+    $('#meSz').addEventListener('input', przelicz); $('#meNowy').addEventListener('click', losujFr); $('#meGraj').addEventListener('click', () => graj(() => fr.y, $('#meGraj'))); $('#meSpr').addEventListener('click', () => { widoczny = true; pokaz(fr.y, 24000); }); $('#meKl').addEventListener('click', () => { nrKl++; kluczO(); });
+    $('#meVol').addEventListener('input', () => { $('#meVolv').textContent = $('#meVol').value + '%'; if (gra) gra.g.gain.setTargetAtTime(glosnosc(), ctx.currentTime, .02); });
+    $('#meSluch').addEventListener('click', () => nagraj(6, $('#meSluch'), $('#meStan'), zMikrofonu)); $('#meDodaj').addEventListener('click', () => nagraj(10, $('#meDodaj'), $('#meDodO'), doKatalogu));
+    const od = () => { if (!$('#v-melodia').hidden && wynik) { niebo(); histogram(); } }; let t; window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(od, 200); }); window.matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', od);
+    document.addEventListener('visibilitychange', () => { if (document.hidden) wyjscie(); });
+  }
+  let start = false;
+  function wejscie() {
+    if (start) return; start = true; $('#meStan').textContent = 'Układam katalog…'; $('#meSpr').disabled = $('#meNowy').disabled = $('#meGraj').disabled = true; katalog();
+    setTimeout(() => { wpisy = NUTY.map((_, i) => klucze(szczyty(widma(zagraj(i, 0, CZAS, FA)))).map(([k, t]) => [k, t])); zbuduj(); $('#meSpr').disabled = $('#meNowy').disabled = $('#meGraj').disabled = false; losujFr(); }, 60);
+  }
+  function wyjscie() { cisza(); stopMik(); }
+  return { init, wejscie, wyjscie, _t: { fr: () => fr, zagraj, tytul } };
+})();
+
+const MODULY = { bst: BST, kolejnosc: Kolejnosc, siec: Siec, urodziny: Urodziny, hasz: Hasz, melodia: Melodia };
 
 /* ═════════════════════ Ustawienia prowadzącego ═════════════════════ */
 const Ustawienia = (() => {
