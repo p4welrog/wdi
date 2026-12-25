@@ -345,6 +345,33 @@ table.t th.n { text-align: right; }
 #v-tekst .legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: .86rem; color: var(--text-2); margin-top: 8px; }
 #v-tekst .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
 
+/* ───────── 7. Dźwięk w liczbach ───────── */
+#v-dzwiek .dzrzad { display: grid; grid-template-columns: 11em minmax(0, 1fr); gap: 8px 14px; align-items: center; margin: 12px 0; }
+#v-dzwiek .dzrzad > .k { font-weight: 500; }
+@media (max-width: 620px) { #v-dzwiek .dzrzad { grid-template-columns: minmax(0, 1fr); gap: 5px; } }
+#v-dzwiek .seg button { padding: 6px 12px; }
+#v-dzwiek .zakres { margin: 0; } #v-dzwiek .zakres input { min-height: 40px; }
+#v-dzwiek .zakres output { min-width: 5.2em; text-align: right; font-variant-numeric: tabular-nums; }
+#v-dzwiek .legend { display: flex; gap: 6px 18px; flex-wrap: wrap; font-size: .86rem; color: var(--text-2); margin-top: 6px; }
+#v-dzwiek .legend i { display: inline-block; width: 16px; height: 4px; border-radius: 2px; margin-right: 6px; vertical-align: 3px; }
+#v-dzwiek .legend i.kr { width: 10px; height: 10px; border-radius: 50%; vertical-align: -1px; }
+#v-dzwiek .wykres svg { display: block; width: 100%; height: auto; }
+#v-dzwiek .wykres text { fill: var(--text-2); font: 13px var(--font); }
+#v-dzwiek .btn[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+#v-dzwiek h4 { margin: 18px 0 4px; font-size: .98rem; }
+#v-dzwiek .miernik { height: 10px; border-radius: 5px; background: var(--grid); overflow: hidden; margin: 8px 0; }
+#v-dzwiek .miernik i { display: block; height: 100%; width: 0; background: var(--bad); }
+#v-dzwiek #dzTab td { font-family: var(--mono); font-variant-ligatures: none; }
+/* ───────── 8. Ile bitów słyszysz? ───────── */
+#v-prog .zakres input { min-height: 40px; } #v-prog .zakres output { min-width: 3.4em; text-align: right; font-variant-numeric: tabular-nums; }
+#v-prog .prpas { display: flex; align-items: center; gap: 10px; margin: 8px 0; }
+#v-prog .prpas canvas { flex: 1; min-width: 0; width: 100%; height: 74px; border-radius: 4px; border: 1px solid var(--muted); }
+#v-prog .wykres svg { display: block; width: 100%; height: auto; } #v-prog .wykres text { fill: var(--text-2); font: 13px var(--font); }
+#v-prog .legend { display: flex; gap: 6px 18px; flex-wrap: wrap; font-size: .86rem; color: var(--text-2); margin-top: 6px; }
+#v-prog .legend i.kr { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+#v-prog h4 { margin: 18px 0 4px; font-size: .98rem; }
+#v-prog #prAudio .btn { min-width: 6.5em; }
+
 /* ───────── Wspólne: sygnał przewijania w bok, ograniczenie ruchu ───────── */
 [data-przewin="p"] { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent); }
 [data-przewin="l"] { -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(to left, #000 calc(100% - 36px), transparent); }
@@ -541,6 +568,8 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
     <a href="#os">4. Oś liczb</a>
     <a href="#ieee">5. IEEE 754</a>
     <a href="#tekst">6. Rentgen tekstu</a>
+    <a href="#dzwiek">7. Dźwięk w liczbach</a>
+    <a href="#prog">8. Ile bitów słyszysz?</a>
   </nav>
 </header>
 
@@ -565,6 +594,8 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
     <a class="tile" href="#os"><span class="num">4</span><h3>Mikroskop na oś liczb</h3><p>Wszystkie liczby formatu zabawkowego i stałoprzecinkowego na jednej osi. Przybliżaj, klikaj i porównuj błąd bezwzględny i względny.</p><div class="meta">ok. 7 min · slajdy od „Zapisu stałoprzecinkowego” do „Logarytmicznej osi liczb w głowie”</div></a>
     <a class="tile" href="#ieee"><span class="num">5</span><h3>Rentgen IEEE 754</h3><p>Bity prawdziwego float i double: znak, cecha, mantysa, wartość dokładna co do cyfry, sąsiednie liczby, wartości specjalne i rozwiązanie zagadki 0.1 + 0.2.</p><div class="meta">ok. 8 min · slajdy od „Standardu IEEE 754” do „Rozwiązania zagadki”</div></a>
     <a class="tile" href="#tekst"><span class="num">6</span><h3>Rentgen tekstu</h3><p>Napis rozłożony na punkty kodowe Unicode i bajty UTF-8, ręczne kodowanie znaków w UTF-8, fabryka „krzaczków” i detektyw pomylonych kodowań.</p><div class="meta">ok. 10 min · slajdy od „ASCII: 128 znaków, 7 bitów” do „Mini-zadania: bajty i litery”</div></a>
+    <a class="tile" href="#dzwiek"><span class="num">7</span><h3>Dźwięk w liczbach</h3><p>Nagraj głos albo użyj gotowej melodii. Zmieniaj liczbę próbek i bitów, słuchaj, co ginie, i sprawdź, kiedy wysoki ton udaje niski.</p><div class="meta">ok. 10 min · przydadzą się słuchawki, mikrofon niekonieczny · slajd „Dlaczego komputer liczy dwójkowo?”, podręcznik: „Droga piosenki”</div></a>
+    <a class="tile" href="#prog"><span class="num">8</span><h3>Ile bitów słyszysz?</h3><p>Ślepy test: który z dwóch dźwięków zapisano na mniejszej liczbie bitów? Strona sama dobiera trudność i szacuje Twój próg. Jest też wersja dla oka.</p><div class="meta">ok. 5 min · najlepiej w słuchawkach · slajd „Dlaczego komputer liczy dwójkowo?”, podręcznik: „Droga piosenki”</div></a>
   </div>
 </section>
 
@@ -1169,6 +1200,179 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
     </ol>
   </div>
   <p class="src">F. Yergeau, <em>UTF-8, a transformation format of ISO 10646</em>, RFC 3629, 2003, rozdz. 3; The Unicode Consortium, <em>The Unicode Standard</em>, rozdz. 2 i 3.9; tablice ISO/IEC 8859-2, Windows-1250 i CP852 wg modułu <span class="mono">codecs</span> Pythona.</p>
+</section>
+
+<!-- ═══════════════════ 7. DŹWIĘK W LICZBACH ═══════════════════ -->
+<section id="v-dzwiek" hidden>
+  <h2>7. Dźwięk w liczbach</h2>
+  <p class="lead">Mikrofon oddaje falę, a komputer zapisuje same liczby. Nagraj swój głos albo użyj gotowej melodii, zmień liczbę pomiarów na sekundę i liczbę bitów na pomiar, a potem posłuchaj, co zginęło.</p>
+  <div class="todo">
+    <h3>Co zrobić</h3>
+    <ol>
+      <li>Wybierz melodię albo nagraj głos (np. „sześć szyszek”). Posłuchaj oryginału.</li>
+      <li>Zostaw 16 bitów i zmniejszaj częstotliwość próbkowania. Czego ubywa?</li>
+      <li>Wróć do 48 kHz i zmniejszaj liczbę bitów. Co się pojawia?</li>
+      <li>Wybierz „Ton”, 8 kHz, ustaw 5000 Hz i wyłącz filtr. Porównaj ton z wynikiem.</li>
+    </ol>
+    <p><b>Na co zwrócić uwagę:</b> za rzadkie pomiary i za mało bitów psują dźwięk na dwa różne sposoby. To samo widać na wykresach, więc ćwiczenie da się zrobić także bez słuchania.</p>
+  </div>
+
+  <div class="card">
+    <h3>Źródło dźwięku</h3>
+    <div class="row">
+      <div class="seg" id="dzZr" role="group" aria-label="Źródło dźwięku"><button type="button" data-z="melodia" aria-pressed="true">Melodia</button><button type="button" data-z="ton" aria-pressed="false">Ton</button><button type="button" data-z="glos" aria-pressed="false">Twoje nagranie</button></div>
+    </div>
+    <div id="dzTonBox" hidden>
+      <div class="zakres" style="margin-top:12px"><label for="dzF">Częstotliwość</label><input id="dzF" type="range" min="200" max="7800" step="100" value="1000"><output id="dzFv" for="dzF"></output></div>
+    </div>
+    <div id="dzMikBox" hidden>
+      <div class="row" style="margin-top:12px"><button type="button" class="btn" id="dzNagraj">Nagraj 4 sekundy</button></div>
+      <div class="miernik" id="dzMiernik" hidden><i></i></div>
+      <p class="small" id="dzMikStan" role="status" style="margin-top:8px"></p>
+      <p class="small muted">Nagranie zostaje w tej karcie przeglądarki: strona nigdzie go nie wysyła ani nie zapisuje. Znika po zamknięciu lub odświeżeniu strony. Przeglądarka zapyta Cię o zgodę na mikrofon.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Przetwornik: z fali na liczby</h3>
+    <div class="dzrzad"><span class="k" id="dzFsL">Próbki na sekundę</span><div><div class="seg" id="dzFs" role="group" aria-labelledby="dzFsL"><button type="button" data-m="1">48 kHz</button><button type="button" data-m="3">16 kHz</button><button type="button" data-m="6">8 kHz</button><button type="button" data-m="12">4 kHz</button><button type="button" data-m="24">2 kHz</button></div></div></div>
+    <div class="dzrzad"><span class="k" id="dzBL">Bity na próbkę</span><div><div class="seg" id="dzB" role="group" aria-labelledby="dzBL"><button type="button" data-b="16">16</button><button type="button" data-b="8">8</button><button type="button" data-b="6">6</button><button type="button" data-b="4">4</button><button type="button" data-b="3">3</button><button type="button" data-b="2">2</button><button type="button" data-b="1">1</button></div></div></div>
+    <div class="dzrzad"><span class="k">Filtr</span><label style="font-weight:400"><input type="checkbox" id="dzFiltr" checked> przed pomiarem usuń częstotliwości od połowy próbkowania wzwyż</label></div>
+
+    <h4>Posłuchaj</h4>
+    <div class="row" id="dzGraj">
+      <button type="button" class="btn ghost" data-g="orig" aria-pressed="false">▶ Oryginał</button>
+      <button type="button" class="btn ghost" data-g="wynik" aria-pressed="false">▶ Wynik</button>
+      <button type="button" class="btn ghost" data-g="blad" aria-pressed="false">▶ Sama różnica</button>
+    </div>
+    <div class="zakres" style="margin-top:8px"><label for="dzVol">Głośność</label><input id="dzVol" type="range" min="0" max="100" value="50"><output id="dzVolv" for="dzVol"></output></div>
+    <p class="small muted" style="margin-top:6px"><b>W słuchawkach zacznij cicho.</b> „Sama różnica” to wynik minus oryginał, czyli to, co przetwornik zepsuł. Zwykle jest cicha, więc strona ją wzmacnia, najwyżej do głośności oryginału.</p>
+
+    <p class="note" id="dzOpis" role="status"></p>
+    <div class="stats">
+      <div class="stat"><div class="k">Bity na sekundę</div><div class="v" id="dzBps"></div></div>
+      <div class="stat"><div class="k">Rozmiar tego dźwięku</div><div class="v" id="dzRozm"></div></div>
+      <div class="stat"><div class="k">Odstęp od szumu kwantyzacji</div><div class="v" id="dzSnr"></div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Co widać</h3>
+    <div class="row"><span class="small muted" id="dzOknoL">Wycinek</span><div class="seg" id="dzOkno" role="group" aria-labelledby="dzOknoL"><button type="button" data-o="3" aria-pressed="true">3 ms</button><button type="button" data-o="10" aria-pressed="false">10 ms</button><button type="button" data-o="40" aria-pressed="false">40 ms</button></div></div>
+    <div class="zakres" style="margin-top:8px"><label for="dzMiejsce">Miejsce</label><input id="dzMiejsce" type="range" min="0" max="1000" value="300"><output id="dzMiejscev" for="dzMiejsce"></output></div>
+    <h4>Fala</h4>
+    <div class="wykres" id="dzFala"></div>
+    <div class="legend"><span><i style="background: var(--s1)"></i>oryginał</span><span><i class="kr" style="background: var(--s2)"></i>zapisane próbki</span><span><i style="background: var(--s2)"></i>fala odtworzona z próbek</span></div>
+    <h4>Jakie częstotliwości są w dźwięku?</h4>
+    <div class="wykres" id="dzWidmo"></div>
+    <div class="legend"><span><i style="background: var(--s1)"></i>oryginał</span><span><i style="background: var(--s2)"></i>wynik</span><span>linia przerywana: połowa częstotliwości próbkowania</span></div>
+    <details style="margin-top:14px"><summary><strong>Pierwsze próbki z wycinka jako liczby</strong></summary>
+      <div class="scroll-x"><table class="t" id="dzTab"></table></div>
+      <p class="small muted" style="margin-top:8px">Numer przedziału to liczba w kodzie U2, tak jak w ćwiczeniu <a href="#u2">3. Licznik U2</a>. Przy odtwarzaniu każdy numer zamienia się na środek swojego przedziału, więc błąd to najwyżej pół odstępu między poziomami.</p>
+    </details>
+  </div>
+
+  <div class="card">
+    <h3>Sprawdź się: co usłyszysz?</h3>
+    <div class="quiz">
+      <div class="qtask" id="dzQ"></div>
+      <div class="row">
+        <input id="dzA" type="text" inputmode="numeric" autocomplete="off" aria-label="Częstotliwość w hercach" placeholder="Hz" style="font-family: var(--mono); width: 8em">
+        <button type="button" class="btn" id="dzCheck">Sprawdź</button>
+        <button type="button" class="btn ghost" id="dzNew">Nowe zadanie</button>
+        <button type="button" class="btn ghost" id="dzUstaw" hidden>Pokaż na wykresach</button>
+      </div>
+      <div class="qfb" id="dzFb" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <div class="think">
+    <h3>Do przemyślenia</h3>
+    <ol>
+      <li>Nagraj „s” i „a”, a potem ustaw 4 kHz z filtrem. Która głoska cierpi bardziej i dlaczego? Bez mikrofonu: co dzieje się z „cykaniem” w melodii?
+        <details class="odp"><summary>Wskazówka</summary><div>Zobacz na wykresie częstotliwości, gdzie leży energia każdego z tych dźwięków względem linii przerywanej.</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Bardziej cierpi „s”. To szum, którego energia leży głównie w wysokich częstotliwościach, a przy 4 kHz zostaje tylko to, co jest poniżej 2 kHz. Najsilniejsze składowe „a” leżą niżej, więc samogłoskę nadal rozpoznasz. Tak samo znika „cykanie” w melodii, a sama melodia zostaje.</div></details>
+      </li>
+      <li>Ustaw ton 5000 Hz, 8 kHz bez filtra, a potem ton 3000 Hz. Czy program, który dostał tylko próbki, może odróżnić te dwa nagrania?
+        <details class="odp"><summary>Wskazówka</summary><div>Porównaj wykresy częstotliwości wyniku w obu przypadkach.</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Nie. Ton 5000 Hz daje takie próbki jak ton 8000 − 5000 = 3000 Hz (najwyżej przesunięte w fazie, a tego jako innego tonu nie słychać). Informacja o prawdziwej częstotliwości zginęła przy pomiarze, dlatego filtr musi działać przed próbkowaniem, a nie po nim. To zjawisko to aliasing.</div></details>
+      </li>
+      <li>8 kHz i 16 bitów to tyle samo bitów na sekundę co 16 kHz i 8 bitów. Która wersja mowy brzmi lepiej? Czy sama liczba bitów wystarcza, żeby ocenić jakość?
+        <details class="odp"><summary>Wskazówka</summary><div>Jedna wersja traci wysokie częstotliwości, a druga dodaje szum. Co bardziej przeszkadza Tobie?</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Obie zajmują 128 000 bitów na sekundę, ale psują co innego: pierwsza brzmi głucho, jak przez telefon, a druga zachowuje „s” i „sz”, ale lekko szumi. Wybór zależy od dźwięku i od słuchacza. Liczba bitów mówi, ile miejsca zajmuje zapis, a nie jak dobrze pasuje do ludzkiego ucha.</div></details>
+      </li>
+    </ol>
+  </div>
+  <p class="src">C. E. Shannon, <em>A Mathematical Theory of Communication</em>, Bell System Technical Journal 27, 1948 (twierdzenie o próbkowaniu). Więcej w podręczniku: <a href="skrypt/w03.html#pb3">Droga piosenki: od fali do próbek</a> i dwa następne podrozdziały.</p>
+</section>
+
+<!-- ═══════════════════ 8. ILE BITÓW SŁYSZYSZ? ═══════════════════ -->
+<section id="v-prog" hidden>
+  <h2>8. Ile bitów słyszysz?</h2>
+  <p class="lead">Dwa razy to samo, ale raz zapisane na 16 bitach, a raz na mniejszej ich liczbie. Od ilu bitów przestajesz słyszeć różnicę? To ślepy test: strona nie zdradza, gdzie jest która wersja, dopóki nie odpowiesz.</p>
+
+  <div class="card">
+    <h3>Zasady</h3>
+    <ul style="margin:0;padding-left:1.2em">
+      <li>W każdej próbie porównujesz A i B. Wskaż wersję, w której jest <strong>mniej bitów</strong>, czyli więcej szumu lub zgrzytu. Gdy nie słyszysz różnicy, zgaduj.</li>
+      <li>Po dwóch trafieniach z rzędu przybywa jeden bit i robi się trudniej. Po pomyłce jeden bit znika.</li>
+      <li>Prób jest najwyżej 24, czyli ok. 4 minuty. Najlepiej w słuchawkach i w cichym miejscu.</li>
+      <li>Nie możesz lub nie chcesz słuchać? Wybierz „Obraz”: ta sama metoda, ale z odcieniami szarości.</li>
+    </ul>
+    <div class="row" style="margin-top:14px">
+      <div class="seg" id="prTryb" role="group" aria-label="Rodzaj testu"><button type="button" data-t="dzwiek" aria-pressed="true">Dźwięk</button><button type="button" data-t="obraz" aria-pressed="false">Obraz</button></div>
+      <button type="button" class="btn" id="prStart">Zacznij</button>
+    </div>
+    <div class="zakres" id="prVolBox" style="margin-top:12px"><label for="prVol">Głośność</label><input id="prVol" type="range" min="0" max="100" value="50"><output id="prVolv" for="prVol">50%</output></div>
+    <p class="small muted" id="prVolOpis" style="margin-top:6px"><b>W słuchawkach zacznij cicho.</b> Ustaw głośność w pierwszej próbie i potem jej nie zmieniaj, bo głośniejszy szum łatwiej usłyszeć.</p>
+  </div>
+
+  <div class="card" id="prTest" hidden>
+    <h3 id="prNr"></h3>
+    <div class="row" id="prAudio">
+      <button type="button" class="btn ghost" data-s="0">▶ A</button>
+      <button type="button" class="btn ghost" data-s="1">▶ B</button>
+    </div>
+    <div id="prObraz" hidden><p class="prpas"><b>A</b><canvas width="768" height="1" role="img" aria-label="Pasek A: przejście od ciemnego do jasnego"></canvas></p><p class="prpas"><b>B</b><canvas width="768" height="1" role="img" aria-label="Pasek B: przejście od ciemnego do jasnego"></canvas></p></div>
+    <p style="margin:14px 0 6px">W której wersji jest mniej bitów?</p>
+    <div class="row" id="prOdp"><button type="button" class="btn" data-s="0">W wersji A</button><button type="button" class="btn" data-s="1">W wersji B</button></div>
+    <div class="qfb" id="prFb" aria-live="polite" style="margin-top:8px"></div>
+  </div>
+
+  <div class="card" id="prWynik" hidden>
+    <h3>Twój wynik</h3>
+    <p id="prTekst"></p>
+    <div class="wykres" id="prWykres"></div>
+    <div class="legend"><span><i class="kr" style="background: var(--good)"></i>trafienie</span><span><i class="kr" style="background: var(--surface); border: 2px solid var(--bad)"></i>pomyłka</span></div>
+    <h4>Trafienia według liczby bitów</h4>
+    <div class="scroll-x"><table class="t" id="prTab"></table></div>
+  </div>
+
+  <div class="card">
+    <h3>Psychologia ↔ informatyka: próg różnicy</h3>
+    <p>Najmniejszą różnicę, jaką człowiek zauważa, psychologia mierzy od XIX wieku i nazywa progiem różnicy. Nie jest to ostra granica: w pobliżu progu raz różnicę słychać, a raz nie. Dlatego zamiast pytać „czy słyszysz?”, każe się wybierać spośród dwóch wersji i liczy trafienia. Samo zgadywanie daje 50%.</p>
+    <p>Schemat „dwa trafienia w górę, jedna pomyłka w dół” sam dochodzi do poziomu, na którym trafiasz w ok. 71% prób. Twój łączny odsetek trafień nie jest więc oceną słuchu. Wynikiem jest liczba bitów, przy której schodki się zatrzymały.</p>
+    <p class="small muted">To zabawa, a nie badanie słuchu ani wzroku. Wynik zależy od słuchawek, głośności, hałasu i od samego dźwięku.</p>
+  </div>
+
+  <div class="think">
+    <h3>Do przemyślenia</h3>
+    <ol>
+      <li>Dlaczego różnicę najłatwiej usłyszeć, gdy dźwięk cichnie, a nie na jego początku?
+        <details class="odp"><summary>Wskazówka</summary><div>Czy błąd zaokrąglenia maleje razem z dźwiękiem?</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Odstęp między poziomami jest stały, więc błąd ma podobną wielkość przez cały czas. Na początku głośny dźwięk go zasłania (maskuje), a gdy dźwięk cichnie, błąd staje się w porównaniu z nim coraz większy.</div></details>
+      </li>
+      <li>Ktoś trafił 14 razy na 24. Czy to dowód, że słyszał różnicę?
+        <details class="odp"><summary>Wskazówka</summary><div>Ile trafień da średnio rzucanie monetą? Czy 14 bardzo od tego odbiega?</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Nie. Moneta daje średnio 12 trafień, a 14 lub więcej zdarza się jej w ok. 27% serii po 24 rzuty. Taki wynik łatwo uzyskać przypadkiem. Dopiero 17 lub więcej trafień zdarza się monecie rzadziej niż raz na 20 serii.</div></details>
+      </li>
+      <li>Skoro przy kilkunastu bitach różnicy już nie słychać, po co w studiu nagrywa się na 24 bitach?
+        <details class="odp"><summary>Wskazówka</summary><div>Co stanie się z błędem, gdy ciche nagranie trzeba potem mocno podgłośnić albo dodać do siebie wiele ścieżek?</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Dla zapasu przy dalszej obróbce. Można nagrywać ciszej i nie ryzykować przesterowania, a potem podgłośnić dźwięk razem z bardzo małym błędem. Błędy z wielu ścieżek i przekształceń też się sumują. Słuchaczowi wystarcza potem mniej bitów.</div></details>
+      </li>
+    </ol>
+  </div>
+  <p class="src">H. Levitt, <em>Transformed Up-Down Methods in Psychoacoustics</em>, Journal of the Acoustical Society of America 49(2B), 1971, s. 467–477 (schemat 2 w górę, 1 w dół). Więcej w podręczniku: <a href="skrypt/w03.html#pb4">Droga piosenki: poziomy i szum</a>.</p>
 </section>
 
 </main>
@@ -2532,22 +2736,404 @@ const Tekst = (() => {
   return { init, _t: { zakoduj, odkoduj, krzak, utf8 } };
 })();
 
+/* ═════════════════════ 7. Dźwięk w liczbach ═════════════════════ */
+const Dzwiek = (() => {
+  const FS = 48000;                       // „oryginał” liczymy zawsze przy 48 kHz
+  const K = 64;                           // połowa długości filtra, w okresach próbkowania
+  let zrodlo = 'melodia', M = 1, b = 16, okno = 3;
+  let nagranie = null, x = null, wyn = null, zad = null;
+  let ctx = null, gra = null, nagrywa = null, zegar = null;
+  const nf = (v, d = 0) => v.toLocaleString('pl-PL', { maximumFractionDigits: d, minimumFractionDigits: d });
+
+  /* ── Dźwięki ── */
+  function melodia() {
+    const n = 4 * FS, y = new Float32Array(n), nuty = [261.63, 329.63, 392, 523.25, 440, 349.23, 392, 261.63];
+    const kr = FS / 2;
+    nuty.forEach((f, i) => {
+      for (let j = 0; j < kr * 1.6 && i * kr + j < n; j++) {
+        const t = j / FS, ob = Math.min(1, t / .008) * Math.exp(-4 * t);
+        let s = 0; for (let k = 1; k <= 8; k++) s += Math.sin(2 * Math.PI * f * k * t) / (k * k) ** .8;
+        y[i * kr + j] += .5 * ob * s;
+      }
+    });
+    let z = 12345, p1 = 0, p2 = 0;         // „cykanie”: szum z wyciętymi niskimi częstotliwościami
+    for (let i = 0; i < n; i++) {
+      z = (z * 1103515245 + 12345) % 2147483648; const r = z / 1073741824 - 1;
+      const hp = r - 2 * p1 + p2; p2 = p1; p1 = r;
+      const t = (i % (FS / 4)) / FS; y[i] += .09 * hp * Math.exp(-45 * t) * Math.min(1, t / .001);
+    }
+    return norm(y);
+  }
+  function ton(f, s = 2) { const y = new Float32Array(s * FS); for (let i = 0; i < y.length; i++) y[i] = .9 * Math.sin(2 * Math.PI * f * i / FS + .5); return y; }
+  function szczyt(y) { let m = 0; for (const v of y) m = Math.max(m, Math.abs(v)); return m; }
+  function norm(y) { const m = szczyt(y); if (m > 0) for (let i = 0; i < y.length; i++) y[i] *= .9 / m; return y; }
+  const rms = (y) => { let s = 0; for (const v of y) s += v * v; return Math.sqrt(s / Math.max(1, y.length)); };
+
+  /* ── Filtr dolnoprzepustowy (sinc z oknem Blackmana), odcięcie tuż pod połową fs/M ── */
+  const filtry = {};
+  function filtr(m) {
+    if (filtry[m]) return filtry[m];
+    const L = K * m, h = new Float64Array(2 * L + 1), fc = .478 / m; let s = 0;
+    for (let i = -L; i <= L; i++) {
+      const w = .42 + .5 * Math.cos(Math.PI * i / L) + .08 * Math.cos(2 * Math.PI * i / L);
+      h[i + L] = (i === 0 ? 2 * fc : Math.sin(2 * Math.PI * fc * i) / (Math.PI * i)) * w; s += h[i + L];
+    }
+    for (let i = 0; i < h.length; i++) h[i] /= s;
+    return (filtry[m] = h);
+  }
+  const kwant = (v, bity) => { const p = 2 ** (bity - 1); return Math.max(-p, Math.min(p - 1, Math.floor(v * p))); };
+  function przetworz(we, m, bity, zFiltrem) {
+    const n = Math.floor((we.length - 1) / m) + 1, s = new Float32Array(n), q = new Int32Array(n), p = 2 ** (bity - 1);
+    const L = K * m, h = m > 1 ? filtr(m) : null;
+    for (let i = 0; i < n; i++) {
+      let v = 0; const c = i * m;
+      if (m > 1 && zFiltrem) { for (let j = Math.max(-L, -c), e = Math.min(L, we.length - 1 - c); j <= e; j++) v += we[c + j] * h[j + L]; } else v = we[c];
+      s[i] = v; q[i] = kwant(v, bity);
+    }
+    const y = new Float32Array(we.length);
+    if (m === 1) for (let i = 0; i < n; i++) y[i] = (q[i] + .5) / p;
+    else for (let i = 0; i < y.length; i++) {
+      let v = 0; const od = Math.max(0, Math.ceil((i - L) / m)), do_ = Math.min(n - 1, Math.floor((i + L) / m));
+      for (let k = od; k <= do_; k++) v += (q[k] + .5) / p * h[i - k * m + L];
+      y[i] = v * m;
+    }
+    let ps = 0, pe = 0; for (let i = 0; i < n; i++) { const e = (q[i] + .5) / p - s[i]; ps += s[i] * s[i]; pe += e * e; }
+    return { s, q, y, snr: ps / n > 1e-7 ? 10 * Math.log10(ps / pe) : null };
+  }
+
+  /* ── Widmo mocy (dB), uśrednione okna Hanna ── */
+  const NF = 4096;
+  function fft(re, im) {
+    const n = re.length;
+    for (let i = 1, j = 0; i < n; i++) { let w = n >> 1; for (; j & w; w >>= 1) j ^= w; j ^= w; if (i < j) { [re[i], re[j]] = [re[j], re[i]]; [im[i], im[j]] = [im[j], im[i]]; } }
+    for (let l = 2; l <= n; l <<= 1) {
+      const a = -2 * Math.PI / l, H = l >> 1;
+      for (let k = 0; k < H; k++) { const c = Math.cos(a * k), s = Math.sin(a * k);
+        for (let i = k; i < n; i += l) { const j = i + H, r = re[j] * c - im[j] * s, t = re[j] * s + im[j] * c; re[j] = re[i] - r; im[j] = im[i] - t; re[i] += r; im[i] += t; } }
+    }
+  }
+  function widmo(y) {
+    const P = new Float64Array(NF / 2), sk = Math.max(NF / 2, Math.floor((y.length - NF) / 24)); let ile = 0;
+    for (let o = 0; o + NF <= y.length; o += sk) {
+      const re = new Float64Array(NF), im = new Float64Array(NF);
+      for (let i = 0; i < NF; i++) re[i] = y[o + i] * (.5 - .5 * Math.cos(2 * Math.PI * i / NF));
+      fft(re, im); for (let i = 0; i < NF / 2; i++) P[i] += (re[i] ** 2 + im[i] ** 2) / (NF / 4) ** 2; ile++;
+    }
+    return P.map((v) => 10 * Math.log10(v / Math.max(1, ile) + 1e-12));
+  }
+
+  /* ── Odtwarzanie ── */
+  function stop() {
+    if (gra) { const g = gra; gra = null; g.stop(); }
+    for (const p of $$('#dzGraj button')) { p.setAttribute('aria-pressed', 'false'); p.textContent = p.textContent.replace('■', '▶'); }
+  }
+  function kontekst() {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    if (!ctx || ctx.state === 'closed') ctx = new AC();
+    ctx.resume(); return ctx;
+  }
+  function sesja(typ) { try { if (navigator.audioSession) navigator.audioSession.type = typ; } catch { /* tylko Safari */ } }
+  /** Gra próbki y (48 kHz) z łagodnym początkiem i końcem. Zwraca {stop, glos} albo null. */
+  function odtworz(y, sk, proc, koniec) {
+    sesja('playback'); if (!kontekst()) return null;
+    const buf = ctx.createBuffer(1, y.length, FS), d = buf.getChannelData(0), zan = FS * .02;
+    for (let i = 0; i < y.length; i++) d[i] = Math.max(-1, Math.min(1, y[i] * sk)) * Math.min(1, i / zan, (y.length - 1 - i) / zan);
+    const wez = ctx.createBufferSource(), gain = ctx.createGain(); wez.buffer = buf; gain.gain.value = (proc / 100) ** 2;
+    wez.connect(gain).connect(ctx.destination); wez.onended = koniec; wez.start();
+    return {
+      stop() { wez.onended = null; try { gain.gain.setTargetAtTime(0, ctx.currentTime, .01); wez.stop(ctx.currentTime + .06); } catch { /* już stoi */ } },
+      glos(v) { gain.gain.setTargetAtTime((v / 100) ** 2, ctx.currentTime, .02); },
+    };
+  }
+  function graj(co, guzik) {
+    const bylo = gra && gra.co === co; stop(); if (bylo || nagrywa || !x) return;
+    if (!kontekst()) { $('#dzOpis').textContent = 'Ta przeglądarka nie odtwarza dźwięku ze strony. Porównaj wykresy poniżej.'; return; }
+    const rx = Math.max(1e-6, rms(x)), skala = Math.min(1, .16 / rx);   // podobna głośność każdego źródła
+    let y, sk = skala;
+    if (co === 'orig') y = x; else if (co === 'wynik') y = wyn.y;
+    else { y = new Float32Array(x.length); for (let i = 0; i < y.length; i++) y[i] = wyn.y[i] - x[i]; let sr = 0; for (const v of y) sr += v; sr /= y.length; for (let i = 0; i < y.length; i++) y[i] -= sr; const e = rms(y); sk = e < 1e-7 ? 0 : skala * Math.min(200, Math.max(1, rx / e), .95 / (skala * szczyt(y))); }
+    gra = { co, ...odtworz(y, sk, +$('#dzVol').value, stop) };
+    guzik.setAttribute('aria-pressed', 'true'); guzik.textContent = guzik.textContent.replace('▶', '■');
+  }
+
+  /* ── Mikrofon: surowe próbki, bez zapisu i bez wysyłania ── */
+  const mow = (t, zle) => { const e = $('#dzMikStan'); e.textContent = t; e.classList.toggle('err', !!zle); };
+  function koniecNagrania() {
+    clearTimeout(zegar); const n = nagrywa; nagrywa = null; $('#dzMiernik').hidden = true; $('#dzNagraj').textContent = nagranie ? 'Nagraj jeszcze raz' : 'Nagraj 4 sekundy';
+    if (n) { if (n.proc) { n.proc.onaudioprocess = null; n.proc.disconnect(); n.wej.disconnect(); } n.str.getTracks().forEach((t) => t.stop()); sesja('auto'); }
+    return n;
+  }
+  let prosba = 0;
+  async function nagraj() {
+    if (nagrywa) { zakoncz(); return; }
+    stop();
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { mow('W tym miejscu przeglądarka nie udostępnia mikrofonu. Otwórz ćwiczenie na stronie przedmiotu albo pracuj na melodii i tonie.', true); return; }
+    const nr = ++prosba; let str;
+    $('#dzNagraj').disabled = true; mow('Czekam na zgodę na mikrofon…'); sesja('play-and-record');
+    const c = kontekst();
+    try { str = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } }); }
+    catch (e) {
+      sesja('auto');
+      mow(e && e.name === 'NotFoundError' ? 'Nie widzę mikrofonu. Podłącz go albo pracuj na melodii i tonie.' : 'Mikrofon jest niedostępny albo nie ma zgody na jego użycie. Zgodę zmienisz w ustawieniach strony w przeglądarce. Melodia i ton działają bez mikrofonu.', true);
+      return;
+    } finally { $('#dzNagraj').disabled = false; }
+    if (nr !== prosba || $('#v-dzwiek').hidden || zrodlo !== 'glos') { str.getTracks().forEach((t) => t.stop()); sesja('auto'); mow(''); return; }
+    try {
+      const n = { str, kaw: [], ile: 0, rate: c.sampleRate }; nagrywa = n;
+      n.wej = c.createMediaStreamSource(str); n.proc = c.createScriptProcessor(4096, 1, 1);
+      const pas = $('#dzMiernik i');
+      n.proc.onaudioprocess = (e) => {
+        const d = e.inputBuffer.getChannelData(0); n.kaw.push(new Float32Array(d)); n.ile += d.length;
+        pas.style.width = Math.min(100, 100 * Math.sqrt(szczyt(d))) + '%';
+        if (n.ile >= 4 * n.rate) zakoncz();
+      };
+      n.wej.connect(n.proc); n.proc.connect(c.destination);
+      $('#dzMiernik').hidden = false; $('#dzNagraj').textContent = '■ Zakończ'; mow('Nagrywam. Mów teraz.');
+      zegar = setTimeout(zakoncz, 6000);
+    } catch (e) { koniecNagrania(); mow('Nie udało się rozpocząć nagrania. Melodia i ton działają bez mikrofonu.', true); }
+  }
+  async function zakoncz() {
+    const n = koniecNagrania(); if (!n) return;
+    if (n.ile < n.rate * .3) { mow('Nagranie jest za krótkie. Spróbuj jeszcze raz.', true); return; }
+    let y = new Float32Array(n.ile), o = 0; for (const k of n.kaw) { y.set(k, o); o += k.length; }
+    if (n.rate !== FS) {
+      const OC = window.OfflineAudioContext || window.webkitOfflineAudioContext, oc = new OC(1, Math.floor(y.length * FS / n.rate), FS);
+      const bu = oc.createBuffer(1, y.length, n.rate); bu.getChannelData(0).set(y);
+      const w = oc.createBufferSource(); w.buffer = bu; w.connect(oc.destination); w.start(); y = (await oc.startRendering()).getChannelData(0).slice();
+    }
+    let sr = 0; for (const v of y) sr += v; sr /= y.length; for (let i = 0; i < y.length; i++) y[i] -= sr;
+    if (szczyt(y) < .004) { mow('Prawie nic nie słychać. Podejdź bliżej mikrofonu i spróbuj jeszcze raz.', true); return; }
+    nagranie = norm(y); mow(`Gotowe: ${nf(y.length / FS, 1)} s. Posłuchaj oryginału, a potem zmieniaj ustawienia.`);
+    $('#dzNagraj').textContent = 'Nagraj jeszcze raz'; if (zrodlo === 'glos') noweZrodlo();
+  }
+
+  /* ── Rysunki ── */
+  const S = (t, a, ...k) => { const e = document.createElementNS('http://www.w3.org/2000/svg', t); for (const q in a) e.setAttribute(q, a[q]); e.append(...k); return e; };
+  function poczatek() { const w = okno * FS / 1000; return Math.round(+$('#dzMiejsce').value / 1000 * Math.max(0, x.length - w - 1)); }
+  function fala() {
+    const host = $('#dzFala'), W = Math.max(280, host.clientWidth || 900), H = 230, od = poczatek(), ile = okno * FS / 1000, p = 2 ** (b - 1);
+    let mx = .02; for (let i = od; i <= od + ile; i++) mx = Math.max(mx, Math.abs(x[i]), Math.abs(wyn.y[i])); mx = b <= 4 ? 1.05 : mx * 1.1;
+    const X = (i) => 6 + (W - 12) * (i - od) / ile, Y = (v) => H / 2 - 12 - v / mx * (H / 2 - 16);
+    const svg = S('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': `Wycinek fali, ${okno} ms: oryginał, zapisane próbki i fala odtworzona z próbek` });
+    if (b <= 4) for (let k = -p; k < p; k++) svg.append(S('line', { x1: 0, x2: W, y1: Y((k + .5) / p), y2: Y((k + .5) / p), stroke: 'var(--grid)' }));
+    svg.append(S('line', { x1: 0, x2: W, y1: Y(0), y2: Y(0), stroke: 'var(--muted)', 'stroke-width': .7 }));
+    const lin = (t) => { let d = ''; for (let i = od; i <= od + ile; i++) d += (d ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(t[i]).toFixed(1); return d; };
+    svg.append(S('path', { d: lin(x), fill: 'none', stroke: 'var(--s1)', 'stroke-width': 2.5 }), S('path', { d: lin(wyn.y), fill: 'none', stroke: 'var(--s2)', 'stroke-width': 1.6 }));
+    const a = Math.ceil(od / M), z = Math.floor((od + ile) / M);
+    if ((z - a) * 7 < W) for (let k = a; k <= z; k++) svg.append(S('circle', { cx: X(k * M), cy: Y((wyn.q[k] + .5) / p), r: 3.4, fill: 'var(--s2)' }));
+    svg.append(S('text', { x: 6, y: H - 4 }, `od ${nf(od / FS, 3)} s`), S('text', { x: W - 6, y: H - 4, 'text-anchor': 'end' }, `${okno} ms`));
+    if ((z - a) * 7 >= W) svg.append(S('text', { x: W / 2, y: H - 4, 'text-anchor': 'middle' }, 'próbek za dużo na kropki'));
+    host.replaceChildren(svg);
+    $('#dzMiejscev').textContent = nf(od / FS, 2) + ' s';
+    const tab = h('tbody'); for (let k = a; k <= Math.min(z, a + 5); k++) {
+      const u = wyn.q[k] < 0 ? wyn.q[k] + 2 ** b : wyn.q[k];
+      tab.append(h('tr', {}, h('td', { class: 'n', text: nf(wyn.s[k], 5) }), h('td', { class: 'n', text: nf(wyn.q[k]) }), h('td', { text: u.toString(2).padStart(b, '0') }), h('td', { class: 'n', text: nf((wyn.q[k] + .5) / p, 5) })));
+    }
+    $('#dzTab').replaceChildren(h('thead', {}, h('tr', {}, ...['pomiar', 'numer przedziału', `zapis U2 (bity: ${b})`, 'po odtworzeniu'].map((t) => h('th', { text: t })))), tab);
+  }
+  let wOrig = null;
+  function rysWidmo() {
+    const host = $('#dzWidmo'), W = Math.max(280, host.clientWidth || 900), H = 230, FM = zrodlo === 'ton' ? 8000 : 16000, ny = FS / M / 2;
+    const X = (f) => 34 + (W - 44) * f / FM, Y = (d) => 8 + (H - 34) * Math.min(1, Math.max(0, -d / 90)), bin = FS / NF;
+    const svg = S('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'Poziom składowych dźwięku w zależności od częstotliwości: oryginał i wynik. Opis słowny jest nad wykresami.' });
+    for (const d of [0, -30, -60, -90]) svg.append(S('line', { x1: 34, x2: W - 10, y1: Y(d), y2: Y(d), stroke: 'var(--grid)' }), S('text', { x: 29, y: Y(d) + 4, 'text-anchor': 'end' }, String(d).replace('-', '−')));
+    for (let f = 0; f <= FM; f += FM / 4) svg.append(S('text', { x: X(f), y: H - 6, 'text-anchor': f === FM ? 'end' : 'middle' }, f === FM ? `${f / 1000} kHz` : String(f / 1000)));
+    const px = Math.max(1, Math.round(FM / bin / ((W - 44) / 1.5)));
+    const top = Math.max(...wOrig.slice(2));
+    const lin = (t) => { let d = ''; for (let i = 2; i * bin <= FM; i += px) { let m = -200; for (let j = 0; j < px; j++) m = Math.max(m, t[i + j]); d += (d ? 'L' : 'M') + X(i * bin).toFixed(1) + ' ' + Y(m - top).toFixed(1); } return d; };
+    svg.append(S('path', { d: lin(wOrig), fill: 'none', stroke: 'var(--s1)', 'stroke-width': 2.4 }), S('path', { d: lin(widmo(wyn.y)), fill: 'none', stroke: 'var(--s2)', 'stroke-width': 1.6 }));
+    if (ny <= FM) svg.append(S('line', { x1: X(ny), x2: X(ny), y1: 8, y2: H - 26, stroke: 'var(--text-2)', 'stroke-width': 1.5, 'stroke-dasharray': '5 4' }));
+    svg.append(S('text', { x: W - 10, y: 22, 'text-anchor': 'end' }, 'poziom w dB'));
+    host.replaceChildren(svg);
+  }
+
+  /* ── Opis słowny: to samo, co słychać ── */
+  function opisz() {
+    const ny = FS / M / 2, f = +$('#dzF').value, fil = $('#dzFiltr').checked, cz = [];
+    if (zrodlo === 'ton') {
+      if (f < ny) cz.push(`Ton ${nf(f)} Hz leży poniżej połowy próbkowania (${nf(ny)} Hz), więc zostaje na swoim miejscu${f > .45 * FS / M && M > 1 ? ', choć jest cichszy: prawdziwy filtr nie odcina idealnie ostro' : ''}.`);
+      else if (f === ny) cz.push(`Ton ${nf(f)} Hz leży dokładnie na granicy, czyli w połowie próbkowania. Tego przypadku twierdzenie o próbkowaniu nie obejmuje, a filtr ${fil ? 'przed pomiarem' : 'przy odtwarzaniu'} go usuwa.`);
+      else if (fil) cz.push(`Ton ${nf(f)} Hz leży powyżej połowy próbkowania (${nf(ny)} Hz), więc filtr go usunął. Zostaje cisza albo sam ślad zaokrąglania.`);
+      else { const g = alias(f, FS / M); cz.push(g === 0 ? `Ton ${nf(f)} Hz to wielokrotność próbkowania: każda próbka trafia w to samo miejsce fali, więc wychodzi stała wartość, czyli cisza.` : g === ny ? `Ton ${nf(f)} Hz udaje ton z samej granicy (${nf(ny)} Hz), a filtr przy odtwarzaniu go usuwa.` : `Ton ${nf(f)} Hz udaje niższy: z próbek wychodzi ${nf(g)} Hz. To aliasing.`); }
+    } else if (M === 1) cz.push('Pomiarów jest dość na wszystkie słyszalne częstotliwości.');
+    else if (fil) cz.push(`Zniknęły częstotliwości od ${nf(ny)} Hz wzwyż. Dźwięk jest bardziej głuchy: ${zrodlo === 'melodia' ? 'najpierw cichnie „cykanie”, potem melodia traci blask' : 'najpierw słabną głoski „s” i „sz”'}.`);
+    else cz.push(`Bez filtra częstotliwości powyżej ${nf(ny)} Hz nie znikają, tylko odbijają się i wracają jako niższe, których w oryginale nie było. To aliasing.`);
+    const poz = 2 ** b;
+    cz.push(b === 16 ? `Poziomów jest ${nf(poz)}, więc szumu zaokrąglania praktycznie nie słychać.` : b >= 6 ? `Poziomów jest tylko ${nf(poz)}: w cichych miejscach może być słychać szum.` : `Poziomy są tylko ${nf(poz)}: słychać wyraźny szum albo zgrzyt.`.replace('Poziomy są tylko 16', 'Poziomów jest tylko 16').replace('Poziomy są tylko 8', 'Poziomów jest tylko 8'));
+    $('#dzOpis').textContent = cz.join(' ');
+  }
+  const alias = (f, fs) => { const r = f % fs; return Math.min(r, fs - r); };
+
+  /* ── Przeliczanie ── */
+  function licz() {
+    stop();
+    for (const e of ['#dzGraj', '#dzOpis']) $(e).hidden = !x;
+    for (const g of $$('#dzFs button')) g.setAttribute('aria-pressed', String(+g.dataset.m === M));
+    for (const g of $$('#dzB button')) g.setAttribute('aria-pressed', String(+g.dataset.b === b));
+    $('#dzFv').textContent = nf(+$('#dzF').value) + ' Hz'; $('#dzVolv').textContent = $('#dzVol').value + '%';
+    $('#dzBps').textContent = nf(FS / M * b);
+    if (!x) { for (const e of ['#dzFala', '#dzWidmo', '#dzTab']) $(e).replaceChildren(); $('#dzRozm').textContent = $('#dzSnr').textContent = '–'; $('#dzFala').append(h('p', { class: 'muted', text: 'Wykresy pojawią się po nagraniu.' })); return; }
+    wyn = przetworz(x, M, b, $('#dzFiltr').checked);
+    $('#dzRozm').textContent = nf(wyn.q.length * b / 8 / 1000, 1) + ' kB';
+    $('#dzSnr').textContent = wyn.snr == null ? '–' : nf(wyn.snr) + ' dB';
+    opisz(); fala(); rysWidmo();
+  }
+  function noweZrodlo() {
+    x = zrodlo === 'melodia' ? melodia() : zrodlo === 'ton' ? ton(+$('#dzF').value) : nagranie;
+    wOrig = x && widmo(x);
+    for (const g of $$('#dzZr button')) g.setAttribute('aria-pressed', String(g.dataset.z === zrodlo));
+    $('#dzTonBox').hidden = zrodlo !== 'ton'; $('#dzMikBox').hidden = zrodlo !== 'glos';
+    licz();
+  }
+  function wybierz(z) { if (z !== 'glos') { prosba++; koniecNagrania(); } zrodlo = z; noweZrodlo(); }
+
+  /* ── Sprawdź się ── */
+  function noweZad() {
+    let n; do { const fs = [4000, 8000][Math.floor(Math.random() * 2)], u = Math.floor(Math.random() * 17) + 1; n = { fs, f: Math.round(fs * u / 20 / 100) * 100 + 0 }; if (Math.random() < .7 && n.f < fs / 2) n.f = fs - n.f; }
+    while (n.f < 400 || n.f > 7800 || n.f === n.fs / 2 || n.f >= n.fs || Math.abs(n.f - n.fs / 2) < .06 * n.fs || (zad && zad.f === n.f && zad.fs === n.fs) || (n.fs === 8000 && n.f === 5000));
+    zad = n; $('#dzQ').textContent = `Do przetwornika bez filtra trafia czysty ton ${nf(n.f)} Hz. Próbek jest ${nf(n.fs)} na sekundę. Jaką częstotliwość będzie miał ton po odtworzeniu?`;
+    $('#dzA').value = ''; $('#dzFb').className = 'qfb'; $('#dzFb').textContent = ''; $('#dzUstaw').hidden = true;
+  }
+  function sprawdz() {
+    const v = parseFloat($('#dzA').value.replace(/[\s\u00a0\u202f]/g, '').replace(',', '.').replace(/hz$/i, '')), fb = $('#dzFb'), dob = alias(zad.f, zad.fs), pol = zad.fs / 2;
+    if (!Number.isFinite(v)) { fb.className = 'qfb'; fb.textContent = 'Wpisz liczbę w hercach.'; return; }
+    $('#dzUstaw').hidden = false;
+    if (v === dob) { fb.className = 'qfb good'; fb.textContent = zad.f < pol ? `Tak. ${nf(zad.f)} Hz to mniej niż połowa próbkowania (${nf(pol)} Hz), więc nic się nie zmienia.` : `Tak. ${nf(zad.fs)} − ${nf(zad.f)} = ${nf(dob)} Hz.`; return; }
+    fb.className = 'qfb bad';
+    fb.textContent = zad.f < pol ? `Nie. Porównaj ${nf(zad.f)} Hz z połową częstotliwości próbkowania. Czy ten ton jest za wysoki?` : v === zad.f ? `Nie. ${nf(zad.f)} Hz to więcej niż połowa próbkowania (${nf(pol)} Hz), więc ton nie może zostać na swoim miejscu.` : v === pol ? 'Nie. Ton nie zatrzymuje się na granicy, tylko odbija się od niej.' : `Nie. Policz, o ile ton przekracza granicę ${nf(pol)} Hz, i odbij go o tyle samo w dół.`;
+  }
+
+  function init() {
+    for (const g of $$('#dzZr button')) g.addEventListener('click', () => wybierz(g.dataset.z));
+    for (const g of $$('#dzFs button')) g.addEventListener('click', () => { M = +g.dataset.m; licz(); });
+    for (const g of $$('#dzB button')) g.addEventListener('click', () => { b = +g.dataset.b; licz(); });
+    for (const g of $$('#dzOkno button')) g.addEventListener('click', () => { okno = +g.dataset.o; for (const q of $$('#dzOkno button')) q.setAttribute('aria-pressed', String(q === g)); if (x) fala(); });
+    for (const g of $$('#dzGraj button')) g.addEventListener('click', () => graj(g.dataset.g, g));
+    $('#dzFiltr').addEventListener('change', licz);
+    let t = null; $('#dzF').addEventListener('input', () => { $('#dzFv').textContent = nf(+$('#dzF').value) + ' Hz'; clearTimeout(t); t = setTimeout(noweZrodlo, 90); });
+    $('#dzMiejsce').addEventListener('input', () => { if (x) fala(); });
+    $('#dzVol').addEventListener('input', () => { $('#dzVolv').textContent = $('#dzVol').value + '%'; if (gra) gra.glos(+$('#dzVol').value); });
+    $('#dzNagraj').addEventListener('click', nagraj);
+    $('#dzCheck').addEventListener('click', sprawdz); $('#dzNew').addEventListener('click', noweZad);
+    $('#dzA').addEventListener('keydown', (e) => { if (e.key === 'Enter') sprawdz(); });
+    $('#dzUstaw').addEventListener('click', () => { $('#dzF').value = zad.f; M = FS / zad.fs; b = 16; $('#dzFiltr').checked = false; wybierz('ton'); $('#dzZr').closest('.card').scrollIntoView(); });
+    document.addEventListener('visibilitychange', () => { if (document.hidden) wyjscie(); });
+    noweZad();
+  }
+  function wejscie() { if (!x && zrodlo !== 'glos') noweZrodlo(); else licz(); }
+  function wyjscie() { prosba++; stop(); if (nagrywa) { koniecNagrania(); mow('Nagrywanie przerwane.'); } }
+  return { init, wejscie, wyjscie, FS, S, kwant, rms, odtworz, _t: { przetworz, ton, melodia, alias, widmo, kwant, rms } };
+})();
+
+/* ═════════════════════ 8. Ile bitów słyszysz? ═════════════════════ */
+/* Wybór z dwóch możliwości + schodki 2 w górę / 1 w dół (Levitt 1971). */
+const Prog = (() => {
+  const ILE = 24, ZAKRES = { dzwiek: { min: 2, max: 14, start: 5, wzor: 16 }, obraz: { min: 1, max: 7, start: 3, wzor: 8 } };
+  let tryb = 'dzwiek', T = null, gra = null;
+  const bity = (n) => `${n} ${n === 1 ? 'bit' : n < 5 ? 'bity' : 'bitów'}`;
+  const nf1 = (v) => v.toLocaleString('pl-PL', { maximumFractionDigits: 1 });
+
+  function klip() {                          // dwa szarpnięte dźwięki, które wybrzmiewają
+    const FS = Dzwiek.FS, y = new Float32Array(1.8 * FS), G = [261.63, 293.66, 329.63, 392, 440, 523.25];
+    const a = Math.floor(Math.random() * 6), b2 = (a + 1 + Math.floor(Math.random() * 5)) % 6;
+    [G[a], G[b2]].forEach((f, i) => { const od = Math.round(i * .6 * FS);
+      for (let j = od; j < y.length; j++) { const t = (j - od) / FS; let s = 0; for (let k = 1; k <= 5; k++) s += Math.sin(2 * Math.PI * f * k * t) / k ** 1.6; y[j] += s * Math.min(1, t / .005) * Math.exp(-4.5 * t); } });
+    let m = 0; for (const v of y) m = Math.max(m, Math.abs(v)); for (let i = 0; i < y.length; i++) y[i] *= .9 / m;
+    return y;
+  }
+  const naBity = (y, n) => { const p = 2 ** (n - 1); return y.map((v) => (Dzwiek.kwant(v, n) + .5) / p); };
+  function pasek(cv, n) {
+    const W = cv.width, c = cv.getContext('2d'), im = c.createImageData(W, 1), p = 2 ** n;
+    for (let i = 0; i < W; i++) { const v = Math.round(255 * Math.min(p - 1, Math.floor(i / W * p)) / (p - 1)); im.data.set([v, v, v, 255], 4 * i); }
+    c.putImageData(im, 0, 0);
+  }
+
+  function cisza() { if (gra) { gra.stop(); gra = null; } for (const g of $$('#prAudio button')) g.textContent = g.textContent.replace('■', '▶'); }
+  function posluchaj(s, g) {
+    const byl = gra && gra.s === s; cisza(); if (byl || !T || !T.pr) return;
+    const o = Dzwiek.odtworz(T.pr.w[s], T.pr.sk, +$('#prVol').value, () => { gra = null; cisza(); });
+    if (!o) { $('#prFb').textContent = 'Ta przeglądarka nie odtwarza dźwięku ze strony. Wybierz tryb „Obraz”.'; return; }
+    gra = { ...o, s }; g.textContent = g.textContent.replace('▶', '■');
+    T.pr.sl[s] = true; if (T.pr.sl[0] && T.pr.sl[1]) blokuj(false);
+  }
+  const blokuj = (t) => { for (const g of $$('#prOdp button')) g.disabled = t; };
+
+  function zacznij() {
+    const Z = ZAKRES[tryb]; T = { Z, n: Z.start, seria: 0, kier: 0, zwroty: [], hist: [], pr: null };
+    $('#prTest').hidden = false; $('#prWynik').hidden = true; $('#prStart').textContent = 'Zacznij od nowa'; $('#prFb').textContent = ''; $('#prFb').className = 'qfb';
+    $('#prAudio').hidden = tryb !== 'dzwiek'; $('#prObraz').hidden = tryb !== 'obraz'; proba();
+  }
+  function proba() {
+    cisza(); const gorsza = Math.random() < .5 ? 0 : 1, pr = { gorsza, sl: [false, false] }; T.pr = pr;
+    $('#prNr').textContent = `Próba ${T.hist.length + 1} z ${ILE}`;
+    if (tryb === 'dzwiek') {
+      const x = klip(), a = naBity(x, T.n), w = naBity(x, T.Z.wzor); pr.w = gorsza ? [w, a] : [a, w]; pr.sk = Math.min(1, .16 / Dzwiek.rms(x)); blokuj(true);
+    } else { $$('#prObraz canvas').forEach((c, i) => pasek(c, i === gorsza ? T.n : T.Z.wzor)); blokuj(false); }
+  }
+  function odpowiedz(s) {
+    if (!T || !T.pr) return;
+    const ok = s === T.pr.gorsza, Z = T.Z, n = T.n, lit = 'AB'[T.pr.gorsza]; T.hist.push({ n, ok }); T.pr = null;
+    let kr = 0; if (ok) { if (++T.seria === 2) { T.seria = 0; kr = 1; } } else { T.seria = 0; kr = -1; }
+    if (kr) { if (T.kier && kr !== T.kier) T.zwroty.push(n); T.kier = kr; T.n = Math.max(Z.min, Math.min(Z.max, n + kr)); }
+    const fb = $('#prFb'); fb.className = 'qfb ' + (ok ? 'good' : 'bad'); fb.textContent = `${T.hist.length < ILE ? 'Poprzednia próba: ' : ''}${ok ? 'trafienie' : 'pomyłka'}. Wersja ${lit} miała ${bity(n)}, a druga ${Z.wzor}.`;
+    if (T.hist.length >= ILE) koniec(); else proba();
+  }
+  function prog(t) { const z = t.zwroty.length > 4 ? t.zwroty.slice(2) : t.zwroty; return z.length >= 3 ? z.reduce((a, v) => a + v, 0) / z.length : null; }
+  function koniec() {
+    cisza(); $('#prTest').hidden = true; $('#prWynik').hidden = false;
+    const p = prog(T), H = T.hist, Z = T.Z, ost = H.slice(-6), tr = H.filter((q) => q.ok).length, ob = tryb === 'obraz', co = ob ? 'widzieć' : 'słyszeć';
+    const gora = ost.filter((q) => q.n === Z.max && q.ok).length >= 3, dol = ost.filter((q) => q.n === Z.min).length >= 3;
+    $('#prTekst').textContent = (gora ? `Doszło do ${Z.max} bitów, czyli do końca skali tego testu. Próg leży co najmniej tak wysoko.`
+      : dol ? `Schodki zeszły do ${Z.min === 1 ? '1 bitu' : Z.min + ' bitów'}, czyli do początku skali. Zwykle to znak zgadywania albo ${ob ? 'zbyt ciemnego ekranu' : 'zbyt cichego dźwięku'}. Spróbuj jeszcze raz.`
+      : p === null ? 'Za mało zwrotów, żeby oszacować próg. Spróbuj jeszcze raz.'
+      : `Próg: ok. ${nf1(p)} bitu. Powyżej tej liczby bitów coraz trudniej było Ci ${co} różnicę względem wersji ${Z.wzor}-bitowej.`) + ` Trafienia: ${tr} z ${H.length}.`;
+    rysuj(); const g = new Map(); for (const q of H) { const r = g.get(q.n) || [0, 0]; r[0] += q.ok; r[1]++; g.set(q.n, r); }
+    $('#prTab').replaceChildren(h('thead', {}, h('tr', {}, ...['bity', 'liczba poziomów', 'trafienia'].map((t) => h('th', { text: t })))),
+      h('tbody', {}, ...[...g].sort((a, b) => a[0] - b[0]).map(([n, r]) => h('tr', {}, h('td', { text: String(n) }), h('td', { text: (2 ** n).toLocaleString('pl-PL') }), h('td', { text: `${r[0]} z ${r[1]}` })))));
+    $('#prWynik').scrollIntoView({ block: 'nearest' });
+  }
+  function rysuj() {
+    if (!T || T.hist.length < ILE) return;
+    const S = Dzwiek.S, host = $('#prWykres'), W = Math.max(280, host.clientWidth || 900), H = 240, Z = T.Z, X = (i) => 40 + (W - 56) * i / (ILE - 1), Y = (n) => H - 34 - (H - 66) * (n - Z.min) / (Z.max - Z.min);
+    const svg = S('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'Liczba bitów w kolejnych próbach: ' + T.hist.map((q) => q.n + (q.ok ? ' tak' : ' nie')).join(', ') });
+    for (let n = Z.min; n <= Z.max; n += Z.max > 8 ? 2 : 1) svg.append(S('line', { x1: 34, x2: W - 6, y1: Y(n), y2: Y(n), stroke: 'var(--grid)' }), S('text', { x: 28, y: Y(n) + 4, 'text-anchor': 'end' }, String(n)));
+    svg.append(S('polyline', { points: T.hist.map((q, i) => X(i) + ',' + Y(q.n)).join(' '), fill: 'none', stroke: 'var(--muted)', 'stroke-width': 1.5 }));
+    T.hist.forEach((q, i) => svg.append(S('circle', { cx: X(i), cy: Y(q.n), r: 5, fill: q.ok ? 'var(--good)' : 'var(--surface)', stroke: q.ok ? 'var(--good)' : 'var(--bad)', 'stroke-width': 2 })));
+    for (const i of [0, 7, 15, 23]) svg.append(S('text', { x: X(i), y: H - 8, 'text-anchor': 'middle' }, String(i + 1)));
+    svg.append(S('text', { x: 6, y: 13 }, 'bity'), S('text', { x: W / 2 + 26, y: H - 8, 'text-anchor': 'middle' }, 'próba')); host.replaceChildren(svg);
+  }
+  function wyjscie() { cisza(); }
+  function init() {
+    for (const g of $$('#prTryb button')) g.addEventListener('click', () => {
+      if (tryb === g.dataset.t) return; cisza(); tryb = g.dataset.t; T = null; for (const q of $$('#prTryb button')) q.setAttribute('aria-pressed', String(q === g));
+      $('#prTest').hidden = $('#prWynik').hidden = true; $('#prStart').textContent = 'Zacznij'; $('#prVolBox').hidden = $('#prVolOpis').hidden = tryb === 'obraz'; });
+    $('#prStart').addEventListener('click', zacznij);
+    for (const g of $$('#prAudio button')) g.addEventListener('click', () => posluchaj(+g.dataset.s, g));
+    for (const g of $$('#prOdp button')) g.addEventListener('click', () => odpowiedz(+g.dataset.s));
+    $('#prVol').addEventListener('input', () => { $('#prVolv').textContent = $('#prVol').value + '%'; if (gra) gra.glos(+$('#prVol').value); });
+    document.addEventListener('visibilitychange', () => { if (document.hidden) cisza(); });
+  }
+  return { init, wyjscie, wejscie: rysuj, _t: { stan: () => T, prog } };
+})();
+
 /* ═════════════════════ Nawigacja ═════════════════════ */
-const WIDOKI = ['start', 'mapa', 'pozycyjny', 'grupy', 'u2', 'os', 'ieee', 'tekst'];
-const MODULY = { u2: U2, os: Os };
+const WIDOKI = ['start', 'mapa', 'pozycyjny', 'grupy', 'u2', 'os', 'ieee', 'tekst', 'dzwiek', 'prog'];
+const MODULY = { u2: U2, os: Os, dzwiek: Dzwiek, prog: Prog };
 let biezacy = null;
 function nawiguj() {
   const v = WIDOKI.includes(location.hash.slice(1).split(':')[0]) ? location.hash.slice(1).split(':')[0] : 'start';
   for (const w of WIDOKI) $('#v-' + w).hidden = w !== v;
   for (const a of $$('.tabs a')) a.setAttribute('aria-current', a.getAttribute('href') === '#' + v ? 'page' : 'false');
+  if (biezacy !== v && MODULY[biezacy] && MODULY[biezacy].wyjscie) MODULY[biezacy].wyjscie();
   if (MODULY[v] && MODULY[v].wejscie) MODULY[v].wejscie();
   if (biezacy !== null) window.scrollTo(0, 0);
   biezacy = v;
-  document.title = { mapa: 'Mapa pojęć · W3', start: 'Wykład 3 · ćwiczenia', pozycyjny: 'Jedna liczba, cztery zapisy · W3', grupy: 'Grupuj od prawej · W3', u2: 'Licznik U2 · W3', os: 'Mikroskop na oś liczb · W3', ieee: 'Rentgen IEEE 754 · W3', tekst: 'Rentgen tekstu · W3' }[v];
+  document.title = { mapa: 'Mapa pojęć · W3', start: 'Wykład 3 · ćwiczenia', pozycyjny: 'Jedna liczba, cztery zapisy · W3', grupy: 'Grupuj od prawej · W3', u2: 'Licznik U2 · W3', os: 'Mikroskop na oś liczb · W3', ieee: 'Rentgen IEEE 754 · W3', tekst: 'Rentgen tekstu · W3', dzwiek: 'Dźwięk w liczbach · W3', prog: 'Ile bitów słyszysz? · W3' }[v];
 }
-Pozycyjny.init(); Grupy.init(); U2.init(); JednoSlowo.init(); Os.init(); IEEE.init(); Tekst.init();
-let resizeT = null;
-window.addEventListener('resize', () => { clearTimeout(resizeT); resizeT = setTimeout(() => { if (biezacy === 'os') Os.wejscie(); }, 150); });
+Pozycyjny.init(); Grupy.init(); U2.init(); JednoSlowo.init(); Os.init(); IEEE.init(); Tekst.init(); Dzwiek.init(); Prog.init();
+let resizeT = null, szer = window.innerWidth;
+window.addEventListener('resize', () => { clearTimeout(resizeT); resizeT = setTimeout(() => { if (biezacy === 'os') Os.wejscie(); if (window.innerWidth !== szer) { szer = window.innerWidth; if (biezacy === 'dzwiek') Dzwiek.wejscie(); if (biezacy === 'prog') Prog.wejscie(); } }, 150); });
 window.addEventListener('hashchange', nawiguj);
 nawiguj();
 </script>
