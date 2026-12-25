@@ -484,6 +484,20 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 .pulapka .pul-zr { color: var(--muted); font-size: .86rem; margin-top: 4px; }
 .pulapka code { font-family: var(--mono); font-size: .88em; background: var(--surface); border-radius: 4px; padding: 0 4px; white-space: nowrap; }
 @media (max-width: 480px) { .pulapka .ax-postac { width: 42px; } }
+
+/* ───────── W11: wywołania systemowe ───────── */
+.tryby { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 14px; margin: 14px 0 6px; font-size: .92rem; }
+.tryby .gl { font-weight: 700; font-size: .86rem; padding: 6px 10px; border-radius: 8px 8px 0 0; }
+.tryby .u { background: var(--accent-soft); }
+.tryby .j { background: var(--hl); color: var(--hl-ink); }
+.tryby .pole { padding: 6px 10px; min-height: 34px; overflow-wrap: anywhere; font-family: var(--mono); }
+.tryby .pole.j { border-radius: 8px; margin: 3px 0; position: relative; }
+.tryby .pole.j::before { content: "⇄"; position: absolute; left: -15px; top: 5px; width: 15px; text-align: center; color: var(--text); font-family: var(--font, sans-serif); }
+.tryby .pole.u { border-left: 4px solid var(--accent); }
+.tryby .pole small { display: block; font-family: var(--font); font-size: .84rem; opacity: .85; }
+.prog { font: 1rem/1.7 var(--mono); margin: 10px 0; padding: 10px 0; border: 1px solid var(--border); border-radius: 10px; overflow-x: auto; }
+.prog div { padding: 0 12px; white-space: pre; border-left: 4px solid transparent; }
+.prog div.tu { background: var(--hl); color: var(--hl-ink); border-left-color: var(--amber); }
 </style>
 </head>
 <body>
@@ -502,6 +516,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
     <a href="#pamiec">4. Pamięć wirtualna</a>
     <a href="#architektury">5. Gdzie to działa?</a>
     <a href="#wirtualizacja">6. VM, kontener, chmura</a>
+    <a href="#wywolania">7. Program prosi jądro</a>
   </nav>
 </header>
 
@@ -526,6 +541,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
     <a class="tile" href="#pamiec"><span class="num">4</span><h3>Pamięć wirtualna</h3><p>Adres wirtualny rozłożony na stronę i przesunięcie, tablice stron dwóch procesów, adres fizyczny. Co się stanie przy zapisie do kodu, wykonaniu danych albo odwołaniu do strony na dysku?</p><div class="meta">ok. 7 min · slajdy „Pamięć wirtualna” i „Ochrona: izolacja, uprawnienia, bit NX”</div></a>
     <a class="tile" href="#architektury"><span class="num">5</span><h3>Gdzie to działa?</h3><p>Elementy systemu zapisów na zajęcia rozdziel między warstwy: prezentację, logikę i dane. Potem rozpoznaj klienta, serwer i sieć peer-to-peer.</p><div class="meta">ok. 5 min · slajdy od „Klient–serwer i peer-to-peer” do „Monolitu czy mikroserwisów?”</div></a>
     <a class="tile" href="#wirtualizacja"><span class="num">6</span><h3>Maszyna wirtualna, kontener, chmura</h3><p>Warstwy maszyn wirtualnych i kontenerów obok siebie. Tabela „kto czym zarządza” w IaaS, PaaS i SaaS do uzupełnienia oraz scenariusze do rozstrzygnięcia.</p><div class="meta">ok. 8 min · slajdy od „Maszyny wirtualnej” do „Częstych błędów o chmurze”</div></a>
+    <a class="tile" href="#wywolania"><span class="num">7</span><h3>Program prosi jądro</h3><p>Krótki program w Pythonie, krok po kroku. Kiedy wystarczy procesor, a kiedy potrzebne jest wywołanie systemowe? Do tego bufor: 10 000 próśb albo 25.</p><div class="meta">ok. 6 min · slajd „Wywołanie systemowe: program prosi jądro” (dla chętnych)</div></a>
   </div>
 </section>
 
@@ -931,6 +947,63 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
   <p class="src">G. J. Popek, R. P. Goldberg, Comm. ACM 17(7), 1974, s. 412–421; P. Mell, T. Grance, <em>The NIST Definition of Cloud Computing</em>, NIST SP 800-145, 2011; dokumentacja Dockera (docs.docker.com). Tabela „kto czym zarządza” jest uproszczeniem: granice zależą od konkretnej usługi.</p>
 </section>
 
+<!-- ═══════════════════ 7. WYWOŁANIA SYSTEMOWE ═══════════════════ -->
+<section id="v-wywolania" hidden>
+  <h2>7. Program prosi jądro</h2>
+  <p class="lead">Program w trybie użytkownika sam liczy, ale nie dotknie dysku ani ekranu. Musi poprosić o to jądro wywołaniem systemowym. Prześledź krótki program i wskaż miejsca, w których prosi.</p>
+  <div class="card">
+    <h3>Suma ocen z pliku</h3>
+    <p class="small">Plik <code>oceny.txt</code> ma sześć krótkich linii: 4, 5, 3, 5, 4, 3. Razem 12 bajtów, bo każda linia to cyfra i znak końca linii.</p>
+    <div class="prog" id="wsProg" aria-label="Program"></div>
+    <div class="row" style="justify-content: space-between"><span class="pill" id="wsNr"></span><span class="small muted" id="wsWynik"></span></div>
+    <p class="zad" id="wsQ"></p>
+    <div class="row odp" id="wsOdp">
+      <button type="button" class="btn ghost" data-w="nie">Procesor wystarczy</button>
+      <button type="button" class="btn ghost" data-w="tak">Trzeba poprosić jądro</button>
+    </div>
+    <p class="fbline" id="wsFb" role="status"></p>
+    <p id="wsWyj"></p>
+    <div class="row"><button type="button" class="btn" id="wsDalej" hidden>Dalej →</button></div>
+    <div class="tryby" id="wsTryby" aria-label="Przebieg programu"></div>
+    <p class="small" id="wsKoniec" hidden>Prawą kolumnę możesz zobaczyć na własnym Linuksie: <code>strace python3 suma.py</code>. Zapis będzie znacznie dłuższy. W naszej próbie sam start Pythona wykonał ponad 600 wywołań, zanim ruszyła pierwsza linia programu, a przy pliku było też kilka pomocniczych, które tu pominięto.</p>
+  </div>
+  <div class="card">
+    <h3>Po co jest bufor?</h3>
+    <p>Program zapisuje do pliku 10 000 linii po 20 bajtów. Może prosić jądro po każdej linii albo zbierać dane u siebie, w <b>buforze</b>, i oddawać je większymi porcjami.</p>
+    <div class="ctrl"><span class="small muted" id="wsBufLab">Oddawaj co</span>
+      <div class="seg" id="wsBuf" role="group" aria-labelledby="wsBufLab">
+        <button type="button" data-w="20" aria-pressed="true">1 linię</button>
+        <button type="button" data-w="200" aria-pressed="false">10 linii</button>
+        <button type="button" data-w="1000" aria-pressed="false">50 linii</button>
+        <button type="button" data-w="8192" aria-pressed="false">8 KiB</button>
+      </div></div>
+    <div class="stats">
+      <div class="stat"><div class="k">wywołań write</div><div class="v" id="wsIle"></div></div>
+      <div class="stat"><div class="k">przepadnie przy awarii najwyżej</div><div class="v" id="wsStrata"></div></div>
+    </div>
+    <div id="wsSlupki"></div>
+    <p class="small" id="wsBufOp" aria-live="polite"></p>
+  </div>
+  <div class="think">
+    <h3>Do przemyślenia</h3>
+    <ol>
+      <li>Pliku <code>oceny.txt</code> nie ma. Kto to wykryje: Python czy jądro? I kto zdecyduje, co dalej?
+        <details class="odp"><summary>Wskazówka</summary><div>Kto zna zawartość katalogów na dysku? A kto wie, czy bez tego pliku program ma sens?</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Wykryje to jądro: <code>openat</code> zwróci kod błędu ENOENT („nie ma takiego pliku”) zamiast numeru pliku. Python zamieni go na wyjątek <code>FileNotFoundError</code>. O dalszym ciągu decyduje program: może złapać wyjątek i np. zapytać o inną nazwę albo pozwolić, by wyjątek go zakończył. Jądro i inne programy działają dalej.</div></details>
+      </li>
+      <li>Dlaczego program nie może sam odczytać dysku? Byłoby szybciej, bo odpadłoby przejście do jądra.
+        <details class="odp"><summary>Wskazówka</summary><div>Na tym samym dysku leżą pliki innych osób i innych programów.</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Program z bezpośrednim dostępem do dysku mógłby odczytać cudze pliki albo zniszczyć system plików. Jądro przy otwieraniu sprawdza uprawnienia i pilnuje, by programy nie wchodziły sobie w drogę. Reguły byłyby bezużyteczne, gdyby dało się je obejść, dlatego pilnuje ich sprzęt: w trybie użytkownika procesor nie wykona instrukcji sterujących urządzeniami.</div></details>
+      </li>
+      <li>Program do badania zapisuje odpowiedzi uczestnika przez bufor i nagle się zawiesza. Co mogło przepaść? Jak temu zapobiec?
+        <details class="odp"><summary>Wskazówka</summary><div>Gdzie są dane, których program jeszcze nie oddał jądru?</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Mogły przepaść odpowiedzi, które były jeszcze w buforze, czyli w pamięci procesu. Warto po każdej próbie wywołać <code>f.flush()</code>, które oddaje bufor jądru. Kosztuje to jedno wywołanie na próbę, a przy kilkuset próbach to niezauważalne. Przed nagłym brakiem prądu <code>flush</code> nie chroni w pełni, bo jądro też zapisuje na dysk z opóźnieniem.</div></details>
+      </li>
+    </ol>
+  </div>
+  <p class="src">A. S. Tanenbaum, H. Bos, <em>Modern Operating Systems</em>, rozdz. 1.6 (wywołania systemowe); podręcznik systemowy Linuksa: openat(2), read(2), write(2), close(2). Wywołania i liczby 10 000 oraz 25 sprawdzone programem strace w Pythonie 3.13 na Linuksie; w innych systemach nazwy i liczby mogą być inne.</p>
+</section>
+
 <section id="v-ustawienia" hidden>
   <h2>Dla prowadzącego: wspólne wyniki grupy</h2>
   <p class="lead">Ćwiczenie 3 („Przełączanie zadań u ludzi”) może wysyłać anonimowe wyniki do Formularza Google i pokazywać wyniki całej sali. Bez tej konfiguracji strona działa samodzielnie i nic nie wysyła. Można użyć tego samego formularza co w poprzednich wykładach.</p>
@@ -1060,7 +1133,7 @@ document.addEventListener('DOMContentLoaded', () => {
 </script>
 <script>
 'use strict';
-const KONF = {"wyk": "W11", "key": "wdi-w11-grupa", "widoki": {"mapa": "Mapa pojęć · W11", "start": "Wykład 11 · ćwiczenia", "stany": "Stany procesu · W11", "planista": "Planista procesora · W11", "przelaczanie": "Przełączanie zadań u ludzi · W11", "pamiec": "Pamięć wirtualna · W11", "architektury": "Gdzie to działa? · W11", "wirtualizacja": "Maszyna wirtualna, kontener, chmura · W11", "ustawienia": "Ustawienia prowadzącego · W11"}, "linki": [{"id": "sLink0", "hash": "przelaczanie", "label": "Przełączanie zadań u ludzi"}]};
+const KONF = {"wyk": "W11", "key": "wdi-w11-grupa", "widoki": {"mapa": "Mapa pojęć · W11", "start": "Wykład 11 · ćwiczenia", "stany": "Stany procesu · W11", "planista": "Planista procesora · W11", "przelaczanie": "Przełączanie zadań u ludzi · W11", "pamiec": "Pamięć wirtualna · W11", "architektury": "Gdzie to działa? · W11", "wirtualizacja": "Maszyna wirtualna, kontener, chmura · W11", "wywolania": "Program prosi jądro · W11", "ustawienia": "Ustawienia prowadzącego · W11"}, "linki": [{"id": "sLink0", "hash": "przelaczanie", "label": "Przełączanie zadań u ludzi"}]};
 /* ═════════════════════ Narzędzia ═════════════════════ */
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -1821,7 +1894,61 @@ const Wirtualizacja = (() => {
   return { init };
 })();
 
-const MODULY = { stany: Stany, planista: Planista, przelaczanie: Przelaczanie, pamiec: Pamiec, architektury: Architektury, wirtualizacja: Wirtualizacja };
+/* ═════════════════════ Ćwiczenie 7: wywołania systemowe ═════════════════════ */
+const Wywolania = (() => {
+  const PROG = ['suma = 0', 'with open("oceny.txt") as f:', '    for linia in f:', '        suma += int(linia)', 'print(suma)'];
+  // l: podświetlona linia programu, k: podpis w lewej kolumnie, j: [wywołanie, co robi] albo null
+  const KROKI = [
+    { l: 0, k: 'suma = 0', q: 'Program ustawia zmienną suma na 0.', j: null, wyj: 'Zmienna leży w pamięci procesu. Zapisze ją sam procesor, w trybie użytkownika.' },
+    { l: 1, k: 'open(…)', q: 'Program otwiera plik z ocenami.', j: ['openat(…) = 3', 'sprawdza uprawnienia, zwraca numer pliku'], wyj: 'Plik należy do systemu plików, a nie do programu. Jądro sprawdza uprawnienia i zwraca numer 3. Numery 0, 1 i 2 są już zajęte: to klawiatura, ekran i wyjście błędów.' },
+    { l: 2, k: 'for: pierwsza linia', q: 'Pętla bierze pierwszą linię pliku.', j: ['read(3) = 12', 'kopiuje dane z pliku do bufora programu'], wyj: 'Dane trzeba dostarczyć z dysku. Python prosi od razu o większą porcję, do 8192 bajtów, i dostaje cały plik: 12 bajtów.' },
+    { l: 3, k: 'suma += int(linia)', q: 'Program zamienia tekst „4” na liczbę i dodaje ją do sumy.', j: null, wyj: 'Zamiana tekstu na liczbę i dodawanie to zwykłe obliczenia w pamięci procesu.' },
+    { l: 2, k: 'for: druga linia', q: 'Pętla bierze drugą linię pliku.', j: null, pul: true, wyj: 'Cały plik jest już w buforze, w pamięci programu. Tak samo będzie z liniami od trzeciej do szóstej.' },
+    { l: 2, k: 'for: po szóstej linii', q: 'Bufor jest pusty, a pętla chce wziąć następną linię.', j: ['read(3) = 0', 'zero bajtów oznacza koniec pliku'], wyj: 'Program nie wie, że plik się skończył. Prosi o dalszy ciąg, a jądro odpowiada: 0 bajtów. Dopiero to kończy pętlę.' },
+    { l: 1, k: 'koniec bloku with', q: 'Blok with się kończy, więc plik zostaje zamknięty.', j: ['close(3)', 'zwalnia numer 3'], wyj: 'Listę otwartych plików prowadzi jądro, więc program musi mu powiedzieć, że numer 3 nie jest już potrzebny.' },
+    { l: 4, k: 'print(suma)', q: 'Program wypisuje sumę na ekran.', j: ['write(1, "24\\n") = 3', 'oddaje 3 bajty do okna terminala'], wyj: 'Ekran jest wspólny dla wszystkich programów. Program oddaje jądru trzy bajty: „2”, „4” i znak końca linii. Numer 1 to standardowe wyjście.' },
+    { l: null, k: 'koniec programu', q: 'Nie ma już żadnych linii do wykonania.', j: ['exit_group(0)', 'kończy proces, zwalnia pamięć'], wyj: 'Proces nie może sam zniknąć. Prosi jądro, żeby go zakończyło i odzyskało pamięć. Zero oznacza, że wszystko poszło dobrze.' },
+  ];
+  let nr = 0, dobre = 0;
+  function pokaz() {
+    const p = KROKI[nr], koniec = !p;
+    $('#wsProg').replaceChildren(...PROG.map((t, i) => el('div', { class: p && p.l === i ? 'tu' : '', text: t })));
+    $('#wsNr').textContent = koniec ? 'koniec' : `${nr + 1} / ${KROKI.length}`;
+    $('#wsWynik').textContent = `poprawne: ${dobre}`;
+    $('#wsQ').textContent = koniec ? `Wynik: ${dobre} z ${KROKI.length}. Program prosił jądro ${KROKI.filter((k) => k.j).length} razy, a zsumował sześć liczb bez jego pomocy.` : `${p.q} Czy procesor wystarczy, czy trzeba poprosić jądro?`;
+    $('#wsOdp').hidden = koniec; $('#wsOdp').style.display = koniec ? 'none' : ''; $('#wsKoniec').hidden = !koniec;
+    for (const b of $$('#wsOdp button')) { b.disabled = false; b.className = 'btn ghost'; }
+    $('#wsFb').textContent = ''; $('#wsFb').className = 'fbline'; $('#wsWyj').textContent = '';
+    $('#wsDalej').hidden = !koniec; $('#wsDalej').textContent = koniec ? 'Jeszcze raz' : 'Dalej →';
+    if (nr === 0) $('#wsTryby').replaceChildren(el('div', { class: 'gl u', text: 'tryb użytkownika' }), el('div', { class: 'gl j', text: 'tryb jądra' }));
+  }
+  function odpowiedz(b) {
+    const p = KROKI[nr], ok = p.j ? 'tak' : 'nie', fb = $('#wsFb');
+    for (const x of $$('#wsOdp button')) { x.disabled = true; if (x.dataset.w === ok) x.className = 'btn dobra'; }
+    if (b.dataset.w === ok) { dobre++; fb.className = 'fbline dobrze'; fb.textContent = 'Dobrze.'; }
+    else { b.className = 'btn zla'; fb.className = 'fbline zle'; fb.textContent = p.j ? 'Nie, tu potrzebne jest jądro.' : 'Nie, tu procesor wystarczy.'; }
+    $('#wsWyj').textContent = p.wyj; $('#wsWynik').textContent = `poprawne: ${dobre}`;
+    $('#wsTryby').append(el('div', { class: 'pole u', text: p.k }), p.j ? el('div', { class: 'pole j' }, p.j[0], el('small', { text: p.j[1] })) : el('div', { class: 'pole' }));
+    $('#wsDalej').hidden = false; $('#wsDalej').focus({ preventScroll: true });
+  }
+  const BAJTY = 200000, PORCJE = [[20, '1 linia'], [200, '10 linii'], [1000, '50 linii'], [8192, '8 KiB']];
+  function bufor(b) {
+    const ile = Math.ceil(BAJTY / b);
+    $('#wsIle').textContent = liczba(ile);
+    $('#wsStrata').textContent = b === 20 ? 'jedna linia' : `ok. ${Math.round(b / 20)} linii`;
+    slupki($('#wsSlupki'), PORCJE.map(([x, lab]) => ({ lab: (x === b ? '▸ ' : '') + lab, pc: (Math.ceil(BAJTY / x) / 10000) * 100, tekst: liczba(Math.ceil(BAJTY / x)) })));
+    $('#wsBufOp').textContent = b === 20 ? 'Każda linia to osobne przejście do jądra i z powrotem.' : b === 8192 ? 'Tak zapisuje Python, jeśli nie poprosisz o co innego: 25 wywołań zamiast 10 000. Ceną są dane, które czekają w pamięci programu.' : 'Mniej przejść do jądra, ale więcej danych czeka w pamięci programu.';
+  }
+  function init() {
+    for (const b of $$('#wsOdp button')) b.addEventListener('click', () => odpowiedz(b));
+    $('#wsDalej').addEventListener('click', () => { if (nr >= KROKI.length) { nr = 0; dobre = 0; } else nr++; pokaz(); });
+    seg($('#wsBuf'), (w) => bufor(Number(w)));
+    pokaz(); bufor(20);
+  }
+  return { init };
+})();
+
+const MODULY = { stany: Stany, planista: Planista, przelaczanie: Przelaczanie, pamiec: Pamiec, architektury: Architektury, wirtualizacja: Wirtualizacja, wywolania: Wywolania };
 
 /* ═════════════════════ Ustawienia prowadzącego ═════════════════════ */
 const Ustawienia = (() => {
