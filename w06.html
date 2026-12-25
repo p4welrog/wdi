@@ -601,7 +601,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
   <div class="think">
     <h3>Do przemyślenia</h3>
     <ol>
-      <li>Które błędy znalazłeś pierwszym albo drugim testem, a które wymagały wielu prób? Co odróżnia te przypadki?
+      <li>Które błędy wychodzą już w pierwszym albo drugim teście, a które wymagały wielu prób? Co odróżnia te przypadki?
         <details class="odp"><summary>Wskazówka</summary><div>Przy których funkcjach błąd tkwił w przypadku brzegowym (pusta lista, same ujemne), a przy których w jednej konkretnej liczbie?</div></details>
         <details class="odp"><summary>Odpowiedź</summary><div>Szybko wychodzą błędy w przypadkach brzegowych, o które warto zapytać od razu: pusta lista, same liczby ujemne, lista z jednym elementem. Długo szuka się błędu, który dotyczy jednej, niczym niewyróżnionej wartości, jak n = 4 w czy_pierwsza. Dobre testy celują najpierw w granice.</div></details>
       </li>
@@ -817,7 +817,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
   <div class="think">
     <h3>Do przemyślenia</h3>
     <ol>
-      <li>W których rundach byłeś lepszy od wyszukiwania binarnego, a w których gorszy? Po czym poznałeś, że półka jest „nierówna”?
+      <li>W których rundach Twój wynik był lepszy od wyszukiwania binarnego, a w których gorszy? Po czym widać, że półka jest „nierówna”?
         <details class="odp"><summary>Wskazówka</summary><div>Przypomnij sobie, kiedy znaleziona liczba była daleko od oczekiwanego miejsca.</div></details>
         <details class="odp"><summary>Odpowiedź</summary><div>Zwykle na półkach wypełnionych równomiernie da się wygrać z wyszukiwaniem binarnym: otwierasz tam, gdzie liczba „powinna” być. Na półkach nierównych intuicja prowadzi w złe miejsce i trzeba wielu prób. Nierówność widać po tym, że pierwszy otwarty tom ma liczbę daleką od oczekiwanej.</div></details>
       </li>
@@ -1711,8 +1711,8 @@ const Slownik = (() => {
     }
     wykres($('#slWykres'), gr);
     const tyR = srednia(wyniki.filter((x) => x.rodzaj === 'rown').map((x) => x.ty)), tyN = srednia(wyniki.filter((x) => x.rodzaj === 'nier').map((x) => x.ty));
-    $('#slWniosek').textContent = tyN > tyR ? `Na półkach nierównych potrzebowałeś średnio ${ulamek(tyN - tyR, 1)} otwarcia więcej. Intuicja „liczba jest mniej więcej tam, gdzie wskazuje jej wartość” działa tylko przy równomiernym rozkładzie.` :
-      'Na półkach nierównych radziłeś sobie nie gorzej niż na równych — czy szybko zauważyłeś, że rozkład jest inny, i zmieniłeś strategię?';
+    $('#slWniosek').textContent = tyN > tyR ? `Na półkach nierównych potrzeba było średnio ${ulamek(tyN - tyR, 1)} otwarcia więcej. Intuicja „liczba jest mniej więcej tam, gdzie wskazuje jej wartość” działa tylko przy równomiernym rozkładzie.` :
+      'Na półkach nierównych wynik nie był gorszy niż na równych — czy rozkład od razu wyglądał na inny i strategia się zmieniła?';
     if (panel) panel.gotowe(wyniki);
   }
   function start() {

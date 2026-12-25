@@ -483,7 +483,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 <!-- ═══════════════════ 1. BAUBY ═══════════════════ -->
 <section id="v-bauby" hidden>
   <h2>1. Jak napisać książkę, mrugając okiem?</h2>
-  <p class="lead">Jean-Dominique Bauby po udarze mógł poruszać tylko jedną powieką. Pomocnik czytał mu litery, a on mrugał przy właściwej. Policz, ile <strong>kroków</strong> (odczytanych liter albo zadanych pytań) potrzeba przy różnych strategiach, a potem spróbuj sam.</p>
+  <p class="lead">Jean-Dominique Bauby po udarze mógł poruszać tylko jedną powieką. Pomocnik czytał mu litery, a on mrugał przy właściwej. Policz, ile <strong>kroków</strong> (odczytanych liter albo zadanych pytań) potrzeba przy różnych strategiach, a potem spróbuj samodzielnie.</p>
 
   <div class="card">
     <h3>Twoja wiadomość</h3>
@@ -543,7 +543,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
   <div class="think">
     <h3>Do przemyślenia</h3>
     <ol>
-      <li>Która strategia wygrała w symulacji, a która była najwygodniejsza, gdy grałeś sam? Dlaczego to nie musi być to samo?
+      <li>Która strategia wygrała w symulacji, a która była najwygodniejsza w Twojej grze? Dlaczego to nie musi być to samo?
         <details class="odp"><summary>Wskazówka</summary><div>Policz nie tylko kroki, ale też wysiłek mrugającego przy każdym kroku.</div></details>
         <details class="odp"><summary>Odpowiedź</summary><div>W symulacji zwykle wygrywa strategia z grupami liter ułożonymi według częstości, bo potrzebuje najmniej kroków. Przy samodzielnej grze często wygodniejsze jest czytanie liter po kolei, bo każdy krok to jedno łatwe porównanie. Liczba kroków to tylko jedna miara kosztu: człowiek płaci też czasem i uwagą przy każdym kroku.</div></details>
       </li>
@@ -1432,8 +1432,8 @@ const Zgadnij = (() => {
     $('#zAnswer').hidden = true;
     const sup = (n) => String(n).replace(/\d/g, (d) => '⁰¹²³⁴⁵⁶⁷⁸⁹'[d]);
     const gw = `Dzielenie na pół gwarantuje ${pl(opt(), 'pytanie', 'pytania', 'pytań')} dla N = ${fmtInt(N)}, bo 2${sup(opt())} = ${fmtInt(2 ** opt())} ≥ ${fmtInt(N)}${opt() > 1 ? `, a 2${sup(opt() - 1)} = ${fmtInt(2 ** (opt() - 1))} to za mało` : ''}.`;
-    if (tryb === 'ty') sm.textContent = `Ukryta liczba to ${x}. Zadałeś ${pl(q, 'pytanie', 'pytania', 'pytań')}. ${gw}${q < opt() ? ' Tym razem miałeś szczęście, ale nie da się tego zagwarantować.' : ''}`;
-    else if (tryb === 'zlosliwy') sm.textContent = `Została tylko liczba ${x}. Zadałeś ${pl(q, 'pytanie', 'pytania', 'pytań')}. Przeciwnik do końca nie miał ustalonej liczby, więc szczęście nie pomogło. ${gw} Żadna strategia nie gwarantuje mniej.`;
+    if (tryb === 'ty') sm.textContent = `Ukryta liczba to ${x}. Liczba zadanych pytań: ${q}. ${gw}${q < opt() ? ' Tym razem pomogło szczęście, ale nie da się tego zagwarantować.' : ''}`;
+    else if (tryb === 'zlosliwy') sm.textContent = `Została tylko liczba ${x}. Liczba zadanych pytań: ${q}. Przeciwnik do końca nie miał ustalonej liczby, więc szczęście nie pomogło. ${gw} Żadna strategia nie gwarantuje mniej.`;
     else sm.textContent = `Twoja liczba to ${x}. Komputer zadał ${pl(q, 'pytanie', 'pytania', 'pytań')}. ${gw}`;
     if (panel && tryb === 'ty' && N === 100) panel.gotowe([{ wariant: 'N100', wynik: q }]);
   }
@@ -1546,7 +1546,7 @@ const Kawalki = (() => {
       let buf = '';
       const show = h('div', { class: 'entry', 'aria-live': 'polite' });
       const info = h('p', { class: 'small muted', text: faza === 'A' ? `Wpisz ${pl(dlugosc, 'cyfrę', 'cyfry', 'cyfr')} w tej samej kolejności.` : `Wpisz ${pl(dlugosc / 3, 'cyfrę ósemkową', 'cyfry ósemkowe', 'cyfr ósemkowych')} (każda to trójka cyfr dwójkowych).` });
-      ekran(h('p', { text: 'Co zobaczyłeś?' }), show, info);
+      ekran(h('p', { text: 'Co widać?' }), show, info);
       const upd = () => { show.textContent = (faza === 'B' ? (buf.match(/.{1,3}/g) || []).join(' ') : buf) || ' '; };
       upd();
       const dodaj = (x) => { if (buf.length + x.length <= dlugosc + 3) { buf += x; upd(); } };
@@ -1739,8 +1739,8 @@ const Galezie = (() => {
     KARTY.forEach((k, i) => { if (!k.glowna.length) return; n++; if (k.glowna.every((g) => (odpowiedzi[i] || []).includes(g))) traf++; });
     const sr = odpowiedzi.reduce((a, o) => a + (o ? o.length : 0), 0) / KARTY.length;
     box.append(h('h3', { text: 'Podsumowanie' }),
-      h('p', {}, `Główny obszar wskazany w ${traf} z ${n} problemów, które go mają. Średnio zaznaczałeś ${Number.isInteger(sr) ? pl(sr, 'obszar', 'obszary', 'obszarów') : `${fmt(sr, 1)} obszaru`} na problem.`),
-      h('p', { class: 'small muted', text: 'Jeśli przy jakimś problemie wybrałeś inny obszar i umiesz to uzasadnić, Twoja odpowiedź też jest dobra: granice między gałęziami są umowne.' }),
+      h('p', {}, `Główny obszar wskazany w ${traf} z ${n} problemów, które go mają. Średnio zaznaczone na problem: ${Number.isInteger(sr) ? pl(sr, 'obszar', 'obszary', 'obszarów') : `${fmt(sr, 1)} obszaru`}.`),
+      h('p', { class: 'small muted', text: 'Jeśli przy jakimś problemie Twój wybór to inny obszar i umiesz to uzasadnić, Twoja odpowiedź też jest dobra: granice między gałęziami są umowne.' }),
       h('button', { class: 'btn ghost', text: 'Zacznij od nowa', onclick: () => { idx = 0; wybor = new Set(); sprawdzone = false; odpowiedzi = []; if (panel) panel.gotowe(null); rysuj(); } }));
     if (panel) {
       const p = []; KARTY.forEach((k, i) => (odpowiedzi[i] || []).forEach((o) => p.push({ wariant: k.id, wynik: o + 1 })));

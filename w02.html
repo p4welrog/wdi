@@ -613,7 +613,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
     <a class="tile" href="#litera"><span class="num">4</span><h3>Zgadnij następną literę</h3><p>Gra Shannona: zgaduj kolejne znaki ukrytego zdania. Z liczby prób oszacujesz, ile bitów niesie jedna litera polskiego tekstu, i porównasz się z maszyną.</p><div class="meta">ok. 7 min · slajdy „Entropia źródła” i „Redundancja”</div></a>
     <a class="tile" href="#szum"><span class="num">5</span><h3>Szum i pożądana redundancja</h3><p>Wyślij wiadomość przez zaszumiony kanał. Porównaj: bez zabezpieczeń, bit parzystości, potrójne powtórzenie i kod Hamminga.</p><div class="meta">ok. 6 min · slajd „Redundancja”</div></a>
     <a class="tile" href="#dna"><span class="num">6</span><h3>Kod genetyczny: DNA → białko</h3><p>Kod blokowy z natury: 64 kodony na 21 znaczeń. Zamieniaj, wstawiaj i usuwaj litery i zobacz, kiedy redundancja chroni białko, a kiedy przesunięcie ramki niszczy wszystko.</p><div class="meta">ok. 6 min · slajd „Przykład z biologii: kod genetyczny”</div></a>
-    <a class="tile" href="#kody"><span class="num">7</span><h3>Huffman i Shannon–Fano krok po kroku</h3><p>Zbuduj kod sam: łącz najlżejsze drzewa albo tnij posortowaną listę. Porównaj wyniki z entropią.</p><div class="meta">ok. 10 min · slajdy od „Metody Shannona–Fano” do „ABRAKADABRA”</div></a>
+    <a class="tile" href="#kody"><span class="num">7</span><h3>Huffman i Shannon–Fano krok po kroku</h3><p>Zbuduj kod samodzielnie: łącz najlżejsze drzewa albo tnij posortowaną listę. Porównaj wyniki z entropią.</p><div class="meta">ok. 10 min · slajdy od „Metody Shannona–Fano” do „ABRAKADABRA”</div></a>
   </div>
 </section>
 
@@ -997,7 +997,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
   <div class="card" id="lWynik" hidden>
     <h3>Twój wynik</h3>
     <p id="lPodsum"></p>
-    <p class="small muted" style="margin-bottom:4px">Za którym razem trafiałeś (procent znaków):</p>
+    <p class="small muted" style="margin-bottom:4px">Za którym razem trafiony znak (procent znaków):</p>
     <div id="lRozklad"></div>
     <div class="scroll-x" style="margin-top:14px"><table class="t" id="lTab"><thead><tr><th>Kto zgaduje</th><th class="n">Za 1. razem</th><th class="n">Oszacowanie H (bity na znak)</th></tr></thead><tbody></tbody></table></div>
     <p class="small muted" id="lGw" hidden>* Dolne oszacowanie Shannona zakłada, że najczęściej trafia się za 1. razem, rzadziej za 2. itd. Przy tym zgadywaniu warunek nie zachodzi, więc podajemy tylko górne.</p>
@@ -1020,7 +1020,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
   <div class="think">
     <h3>Do przemyślenia</h3>
     <ol>
-      <li>Gdzie trafiałeś od razu, a gdzie potrzebowałeś wielu prób? Porównaj początki i końce wyrazów.
+      <li>Gdzie trafienie przychodziło od razu, a gdzie potrzeba było wielu prób? Porównaj początki i końce wyrazów.
         <details class="odp"><summary>Wskazówka</summary><div>Porównaj liczby prób na początku wyrazu, w środku i przy spacji.</div></details>
         <details class="odp"><summary>Odpowiedź</summary><div>Zwykle najtrudniejsze są pierwsze litery wyrazu, bo wtedy możliwości jest najwięcej. Końcówki wyrazów i spacje często trafia się za pierwszym razem, bo gramatyka i słownictwo bardzo zawężają wybór. Właśnie te przewidywalne miejsca obniżają entropię tekstu.</div></details>
       </li>
@@ -2424,7 +2424,7 @@ const Litera = (() => {
     const maszyny = [0, 1, 2, 3].map((k) => ({ k, g: probyMaszyny(t, k) }));
     $('#lWynik').hidden = false;
     const sr = proby.reduce((a, b) => a + b, 0) / proby.length;
-    $('#lPodsum').textContent = `Odgadłeś ${pl(poz, 'znak', 'znaki', 'znaków')}. Za pierwszym razem: ${fmt(100 * ty.p1, 0)}%. Średnio ${bnz(sr)} próby na znak.`;
+    $('#lPodsum').textContent = `Odgadnięte znaki: ${poz}. Za pierwszym razem: ${fmt(100 * ty.p1, 0)}%. Średnio ${bnz(sr)} próby na znak.`;
     const c = rozklad(proby); const items = [];
     for (let i = 1; i <= 9; i++) items.push({ label: `za ${i}. razem`, v: (100 * c[i]) / poz });
     items.push({ label: 'za 10. lub dalej', v: (100 * c.slice(10).reduce((a, b) => a + b, 0)) / poz });

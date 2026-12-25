@@ -1564,7 +1564,7 @@ const Waga = (() => {
     $('#wgFb').textContent = ok ? `Dobrze! Ważeń: ${ile}, granica: ${g}.` : `Nie. Prawidłowo: ${[...Array(n).keys()].sort((x, y) => masy[x] - masy[y]).map((x) => LIT[x]).join(' < ')}.`;
     $('#wgFbOpis').textContent = (jedn
       ? 'Twoje ważenia wyznaczały kolejność jednoznacznie.'
-      : `Twoje ważenia nie wyznaczały kolejności: zgodnych było ${zgodne.length}. ${ok ? 'Trafiłeś, ale to było zgadywanie.' : ''}`)
+      : `Twoje ważenia nie wyznaczały kolejności: zgodnych było ${zgodne.length}. ${ok ? 'Trafienie, ale to było zgadywanie.' : ''}`)
       + (ok && jedn && ile <= g ? ' Lepiej się nie da: to dolna granica dla najgorszego przypadku.' : '')
       + (ok && jedn && ile > g ? ` Każde ważenie daje najwyżej 1 bit, a trzeba było ${ulamek(log2silnia(n), 2)} bitu, więc co najmniej ${g} ważeń w najgorszym przypadku. Czasem wystarczy mniej, jeśli ma się szczęście.` : '');
     rysuj();
