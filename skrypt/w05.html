@@ -16,7 +16,7 @@
   --s1: #2a78d6; --s2: #eb6834; --grid: #e5e7eb;
   --hl: #ffd166; --hl-ink: #1a1a1a;
   --head-bg: #1f4e79; --head-ink: #ffffff;
-  --radius: 10px; --violet: #6d5a8c; --violet-soft: #f1edf6;
+  --radius: 10px; --violet: #6d5a8c; --violet-soft: #f1edf6; --kod-tekst: #23704f; --kod-liczba: #8a560c; --kod-kom: #5f6875;
   --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --mono: ui-monospace, "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, "DejaVu Sans Mono", monospace;
   color-scheme: light;
@@ -30,7 +30,7 @@
     --amber: #e6b25c; --amber-soft: #33281a;
     --s1: #3987e5; --s2: #d95926; --grid: #2a3038;
     --hl: #e0b34a; --hl-ink: #111418;
-    --head-bg: #182a3f; --head-ink: #eceff3; --violet: #b7a6d6; --violet-soft: #29233a;
+    --head-bg: #182a3f; --head-ink: #eceff3; --violet: #b7a6d6; --violet-soft: #29233a; --kod-tekst: #6cc49a; --kod-liczba: #e6b25c; --kod-kom: #97a1ad;
     color-scheme: dark;
   }
 }
@@ -42,7 +42,7 @@
   --amber: #e6b25c; --amber-soft: #33281a;
   --s1: #3987e5; --s2: #d95926; --grid: #2a3038;
   --hl: #e0b34a; --hl-ink: #111418;
-  --head-bg: #182a3f; --head-ink: #eceff3; --violet: #b7a6d6; --violet-soft: #29233a;
+  --head-bg: #182a3f; --head-ink: #eceff3; --violet: #b7a6d6; --violet-soft: #29233a; --kod-tekst: #6cc49a; --kod-liczba: #e6b25c; --kod-kom: #97a1ad;
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
@@ -112,6 +112,8 @@ li { margin: .2em 0; }
 code { font-family: var(--mono); font-size: .88em; background: var(--surface-2); padding: 1px 4px; border-radius: 4px; overflow-wrap: anywhere; }
 pre.kod { background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; overflow-x: auto; margin: .6em 0 1em; }
 pre.kod code { background: none; padding: 0; font-size: .86rem; overflow-wrap: normal; }
+.kod .ks { color: var(--accent); font-weight: 600; } .kod .kn { color: var(--violet); } .kod .kt { color: var(--kod-tekst); }
+.kod .kl { color: var(--kod-liczba); } .kod .kk { color: var(--kod-kom); }
 .small { font-size: .86rem; }
 .muted { color: var(--muted); }
 .maly { font-size: .9em; color: var(--text-2); }
@@ -273,57 +275,57 @@ ul.moduly li { margin: .35em 0; }
 <h3 id="p17">Cykl pracy</h3>
 <div class="fr" id="s17"><div class="marg"><a class="sl" href="../slajdy/W05.pdf#page=17" target="_blank" rel="noopener" title="Slajd 17 w PDF">slajd 17</a></div><div class="tx"><p>Procesor PMC powtarza w kółko cztery etapy. <strong>Pobranie</strong>: IR ← MEM[PC], a potem PC ← PC + 1. <strong>Dekodowanie</strong>: wydzielenie pól IR.code, IR.mode i IR.arg. <strong>Operand</strong>: wyznaczenie OR według trybu adresowania. <strong>Wykonanie</strong>: działanie według IR.code.</p><figure class="rys ilu"><img src="rys/w05-2ae51edfa6.svg" alt="Koło z czterech etapów: pobierz, dekoduj, operand, wykonaj. Po ostatnim znowu następuje pierwszy." width="700" height="315" decoding="async"><figcaption><span class="nr">Rysunek 5.5.</span> Cztery etapy w kółko, dla każdego rozkazu tak samo.</figcaption></figure></div><div class="ramka uw"><div class="rl">Uwaga — częsty błąd</div><p>PC rośnie <strong>przy pobraniu</strong>, przed wykonaniem. Dlatego po wykonaniu rozkazu z komórki 3 PC = 4 — chyba że rozkaz był skokiem i nadpisał PC.</p></div><div class="teza">Każdy procesor wykonuje ten sam cykl — miliardy razy na sekundę.</div><aside class="akson m-zdziwiona"><img src="rys/akson-zdziwiona.svg" alt="" width="44" height="44"><div><span class="rl">Akson · Ciekawostka</span> W prawdziwych procesorach etapy się nakładają: gdy jeden rozkaz się wykonuje, następny jest już pobierany (<em>potokowanie</em>).</div></aside></div>
 <h3 id="p18">Pierwszy program</h3>
-<div class="fr" id="s18"><div class="marg"><a class="sl" href="../slajdy/W05.pdf#page=18" target="_blank" rel="noopener" title="Slajd 18 w PDF">slajd 18</a></div><div class="tx"><p>Napiszmy program, który oblicza <span class="m">2 · (<i>a</i> + <i>b</i>)</span> dla <span class="m"><i>a</i> = 21</span> i <span class="m"><i>b</i> = 34</span>. Program i dane leżą w tej samej pamięci: rozkazy w komórkach 0–4, dane w komórkach 5–7.</p></div><figure class="tabela"><figcaption><span class="nr">Tabela 5.7.</span> Program PMC obliczający 2 · (a + b)</figcaption><div class="tab"><table><tr><th class="sr">adres</th><th>zawartość</th><th>komentarz</th></tr><tr><td class="sr">0</td><td><code>LOAD @ 5</code></td><td>AC ← a</td></tr><tr><td class="sr">1</td><td><code>ADD @ 6</code></td><td>AC ← a + b</td></tr><tr><td class="sr">2</td><td><code>MULT $ 2</code></td><td>AC ← 2 · AC</td></tr><tr><td class="sr">3</td><td><code>STORE $ 7</code></td><td>MEM[7] ← AC</td></tr><tr><td class="sr">4</td><td><code>STOP</code></td><td></td></tr><tr><td class="sr">5</td><td>21</td><td>a</td></tr><tr><td class="sr">6</td><td>34</td><td>b</td></tr><tr><td class="sr">7</td><td>0</td><td>wynik</td></tr></table></div></figure><pre class="kod"><code>a, b = 21, 34
-wynik = 2 * (a + b)</code></pre><div class="ramka pyt" id="zad5-2"><div class="rl">Zadanie 5.2</div><p>Dlaczego <code>STORE $ 7</code>, a nie <code>STORE @ 7</code>?</p><details class="odp"><summary>Odpowiedź</summary><div><p>W trybie natychmiastowym operand to sam argument, czyli adres 7, więc wynik trafi do komórki 7. Co by się stało przy <code>STORE @ 7</code>, zobaczysz w następnym podrozdziale.</p></div></details></div><div class="tx"><p>Jedna linijka w Pythonie to kilka rozkazów maszynowych.</p></div></div>
+<div class="fr" id="s18"><div class="marg"><a class="sl" href="../slajdy/W05.pdf#page=18" target="_blank" rel="noopener" title="Slajd 18 w PDF">slajd 18</a></div><div class="tx"><p>Napiszmy program, który oblicza <span class="m">2 · (<i>a</i> + <i>b</i>)</span> dla <span class="m"><i>a</i> = 21</span> i <span class="m"><i>b</i> = 34</span>. Program i dane leżą w tej samej pamięci: rozkazy w komórkach 0–4, dane w komórkach 5–7.</p></div><figure class="tabela"><figcaption><span class="nr">Tabela 5.7.</span> Program PMC obliczający 2 · (a + b)</figcaption><div class="tab"><table><tr><th class="sr">adres</th><th>zawartość</th><th>komentarz</th></tr><tr><td class="sr">0</td><td><code>LOAD @ 5</code></td><td>AC ← a</td></tr><tr><td class="sr">1</td><td><code>ADD @ 6</code></td><td>AC ← a + b</td></tr><tr><td class="sr">2</td><td><code>MULT $ 2</code></td><td>AC ← 2 · AC</td></tr><tr><td class="sr">3</td><td><code>STORE $ 7</code></td><td>MEM[7] ← AC</td></tr><tr><td class="sr">4</td><td><code>STOP</code></td><td></td></tr><tr><td class="sr">5</td><td>21</td><td>a</td></tr><tr><td class="sr">6</td><td>34</td><td>b</td></tr><tr><td class="sr">7</td><td>0</td><td>wynik</td></tr></table></div></figure><pre class="kod"><code>a, b = <span class="kl">21</span>, <span class="kl">34</span>
+wynik = <span class="kl">2</span> * (a + b)</code></pre><div class="ramka pyt" id="zad5-2"><div class="rl">Zadanie 5.2</div><p>Dlaczego <code>STORE $ 7</code>, a nie <code>STORE @ 7</code>?</p><details class="odp"><summary>Odpowiedź</summary><div><p>W trybie natychmiastowym operand to sam argument, czyli adres 7, więc wynik trafi do komórki 7. Co by się stało przy <code>STORE @ 7</code>, zobaczysz w następnym podrozdziale.</p></div></details></div><div class="tx"><p>Jedna linijka w Pythonie to kilka rozkazów maszynowych.</p></div></div>
 <h3 id="p19">Śledzenie wykonania</h3>
 <div class="fr" id="s19"><div class="marg"><a class="sl" href="../slajdy/W05.pdf#page=19" target="_blank" rel="noopener" title="Slajd 19 w PDF">slajd 19</a></div><div class="tx"><p>Prześledźmy wykonanie programu rozkaz po rozkazie.</p></div><figure class="tabela"><figcaption><span class="nr">Tabela 5.8.</span> Śledzenie wykonania programu 2 · (a + b)</figcaption><div class="tab"><table><tr><th class="sr">PC przed</th><th>IR</th><th>wyznaczenie OR</th><th class="sr">OR</th><th class="sr">AC</th><th>skutek</th></tr><tr><td class="sr">0</td><td>LOAD @ 5</td><td>MEM[5]</td><td class="sr">21</td><td class="sr">21</td><td>PC = 1</td></tr><tr><td class="sr">1</td><td>ADD @ 6</td><td>MEM[6]</td><td class="sr">34</td><td class="sr">55</td><td>PC = 2</td></tr><tr><td class="sr">2</td><td>MULT $ 2</td><td>arg</td><td class="sr">2</td><td class="sr">110</td><td>PC = 3</td></tr><tr><td class="sr">3</td><td>STORE $ 7</td><td>arg</td><td class="sr">7</td><td class="sr">110</td><td>MEM[7] ← 110; PC = 4</td></tr><tr><td class="sr">4</td><td>STOP</td><td>—</td><td class="sr">—</td><td class="sr">110</td><td>koniec</td></tr></table></div></figure><div class="ramka uw"><div class="rl">Uwaga — częsty błąd<span class="rn"> — STORE @ 7</span></div><p>OR ← MEM[7] = 0, więc wynik 110 trafi do <strong>MEM[0]</strong> — w miejsce rozkazu <code>LOAD @ 5</code>. Dane nadpisały program, a MEM[7] dalej zawiera 0.</p></div><div class="cwicz"><a class="karta" href="../w05.html#pmc"><span class="et">Ćwiczenie na stronie</span><strong>Symulator PMC →</strong><span class="op">Przykładowa Maszyna Cyfrowa w działaniu: rejestry AC, OR, PC, IR, pamięć i cykl pobierz–dekoduj–operand–wykonaj, faza po fazie. Programy z wykładu, pułapka STORE @ 7 i zadania sprawdzane testami.</span><span class="meta">ok. 20 min · slajdy od „PMC: model dydaktyczny” do „Mini-zadania: pętla w PMC”</span></a><a class="karta" href="../w05.html#operand"><span class="et">Ćwiczenie na stronie</span><strong>Skąd operand? →</strong><span class="op">Seria 10 pytań z losowym stanem pamięci: co trafi do OR w trybie $, @, &amp; i +, dokąd zapisze STORE, dokąd skoczy JUMP. Po każdej odpowiedzi — droga przez pamięć i nazwa popełnionej pomyłki.</span><span class="meta">ok. 10 min · slajdy „Tryby adresowania” i „Śledzenie wykonania”</span></a></div></div>
 <div class="fr" id="s20"><div class="marg"><a class="sl" href="../slajdy/W05.pdf#page=20" target="_blank" rel="noopener" title="Slajd 20 w PDF">slajd 20</a><span class="plak">NST: do samodzielnej pracy</span></div><div class="tx"><p>Skoki pozwalają zapisać pętlę. Prześledź samodzielnie poniższy program.</p></div><figure class="tabela"><figcaption><span class="nr">Tabela 5.9.</span> Program PMC z pętlą</figcaption><div class="tab"><table><tr><th class="sr">adres</th><th>zawartość</th></tr><tr><td class="sr">0</td><td><code>LOAD @ 10</code></td></tr><tr><td class="sr">1</td><td><code>JZERO $ 8</code></td></tr><tr><td class="sr">2</td><td><code>ADD @ 11</code></td></tr><tr><td class="sr">3</td><td><code>STORE $ 11</code></td></tr><tr><td class="sr">4</td><td><code>LOAD @ 10</code></td></tr><tr><td class="sr">5</td><td><code>SUB $ 1</code></td></tr><tr><td class="sr">6</td><td><code>STORE $ 10</code></td></tr><tr><td class="sr">7</td><td><code>JUMP $ 0</code></td></tr><tr><td class="sr">8</td><td><code>STOP</code></td></tr><tr><td class="sr">10, 11</td><td>3, 0</td></tr></table></div></figure><div class="ramka pyt" id="zad5-3"><div class="rl">Zadanie 5.3</div><ol><li>Ile razy wykona się rozkaz z komórki 2?</li><li>Co będzie w MEM[11] po zatrzymaniu?</li><li>Ile rozkazów (łącznie ze STOP) wykona maszyna?</li><li>Zapisz ten program w Pythonie.</li></ol><details class="odp"><summary>Odpowiedź</summary><div><ol><li>3 razy.</li><li><span class="m">6 = 3 + 2 + 1</span>.</li><li>27 rozkazów: 8 na każdy z 3 obiegów oraz LOAD, JZERO i STOP na końcu.</li><li><code>n, s = 3, 0</code>, a potem <code>while n != 0:</code> z instrukcjami <code>s = n + s</code> i <code>n = n - 1</code>.</li></ol><p>Para JZERO i JUMP tworzy pętlę <code>while</code>.</p></div></details></div></div>
 <h3 id="p21">PMC a prawdziwe procesory</h3>
 <div class="fr" id="s21"><div class="marg"><a class="sl" href="../slajdy/W05.pdf#page=21" target="_blank" rel="noopener" title="Slajd 21 w PDF">slajd 21</a><span class="plak">NST: dla chętnych</span></div><div class="tx"><p>Prawdziwe procesory działają na tej samej zasadzie, ale są znacznie bardziej rozbudowane.</p></div><figure class="tabela"><figcaption><span class="nr">Tabela 5.10.</span> PMC a współczesne procesory</figcaption><div class="tab"><table><tr><th></th><th>PMC</th><th>współczesne procesory</th></tr><tr><td>rejestry ogólnego przeznaczenia</td><td>1 (AC)</td><td>x86-64: 16; ARM AArch64: 31; RISC-V: 32</td></tr><tr><td>słowo</td><td>16 bitów</td><td>64 bity</td></tr><tr><td>rozkazy</td><td>16</td><td>setki (x86) lub kilkadziesiąt podstawowych (RISC-V)</td></tr><tr><td>wykonanie</td><td>jeden rozkaz naraz</td><td>potokowanie, kilka rdzeni, wykonanie poza kolejnością</td></tr></table></div></figure><div class="ramka uw"><div class="rl">Uwaga — częsty błąd<span class="rn"> — CISC vs RISC</span></div><p>Różnica dotyczy <strong>rozkazów</strong>, nie liczby rejestrów: CISC (x86) — złożone, różnej długości, sięgające do pamięci; RISC (ARM, RISC-V) — proste, stałej długości, pamięć tylko przez LOAD/STORE.</p></div></div>
 <h3 id="pb2">PMC w Pythonie</h3>
-<div class="fr rozw" id="b2"><div class="marg"><span class="rozwl">poza wykładem</span></div><p>Tak jak maszynę Turinga w rozdziale 4, PMC możesz uruchomić w Pythonie. Pamięć to lista 512 liczb, a rozkazy są w niej zwykłymi 16-bitowymi słowami. Funkcja <code>slowo</code> składa słowo z pól rozkazu przesunięciami bitów z rozdziału 3, a funkcja <code>pmc</code> powtarza cykl pracy: pobranie, dekodowanie, wyznaczenie operandu i wykonanie.</p><pre class="kod"><code>KODY = {"STOP": 0, "LOAD": 1, "STORE": 2, "JUMP": 3, "JNEG": 4,
-        "JZERO": 5, "ADD": 6, "SUB": 7, "MULT": 8}
-TRYBY = {"$": 0, "@": 1, "&amp;": 2, "+": 3}
+<div class="fr rozw" id="b2"><div class="marg"><span class="rozwl">poza wykładem</span></div><p>Tak jak maszynę Turinga w rozdziale 4, PMC możesz uruchomić w Pythonie. Pamięć to lista 512 liczb, a rozkazy są w niej zwykłymi 16-bitowymi słowami. Funkcja <code>slowo</code> składa słowo z pól rozkazu przesunięciami bitów z rozdziału 3, a funkcja <code>pmc</code> powtarza cykl pracy: pobranie, dekodowanie, wyznaczenie operandu i wykonanie.</p><pre class="kod"><code>KODY = {<span class="kt">"STOP"</span>: <span class="kl">0</span>, <span class="kt">"LOAD"</span>: <span class="kl">1</span>, <span class="kt">"STORE"</span>: <span class="kl">2</span>, <span class="kt">"JUMP"</span>: <span class="kl">3</span>, <span class="kt">"JNEG"</span>: <span class="kl">4</span>,
+        <span class="kt">"JZERO"</span>: <span class="kl">5</span>, <span class="kt">"ADD"</span>: <span class="kl">6</span>, <span class="kt">"SUB"</span>: <span class="kl">7</span>, <span class="kt">"MULT"</span>: <span class="kl">8</span>}
+TRYBY = {<span class="kt">"$"</span>: <span class="kl">0</span>, <span class="kt">"@"</span>: <span class="kl">1</span>, <span class="kt">"&amp;"</span>: <span class="kl">2</span>, <span class="kt">"+"</span>: <span class="kl">3</span>}
 
-def slowo(rozkaz, tryb="$", arg=0):
-    return KODY[rozkaz] &lt;&lt; 11 | TRYBY[tryb] &lt;&lt; 9 | arg
+<span class="ks">def</span> <span class="kn">slowo</span>(rozkaz, tryb=<span class="kt">"$"</span>, arg=<span class="kl">0</span>):
+    <span class="ks">return</span> KODY[rozkaz] &lt;&lt; <span class="kl">11</span> | TRYBY[tryb] &lt;&lt; <span class="kl">9</span> | arg
 
-def u2(x):                    # obcięcie do 16 bitów w kodzie U2
-    x &amp;= 0xFFFF
-    return x - 0x10000 if x &amp; 0x8000 else x
+<span class="ks">def</span> <span class="kn">u2</span>(x):                    <span class="kk"># obcięcie do 16 bitów w kodzie U2</span>
+    x &amp;= <span class="kl">0xFFFF</span>
+    <span class="ks">return</span> x - <span class="kl">0x10000</span> <span class="ks">if</span> x &amp; <span class="kl">0x8000</span> <span class="ks">else</span> x
 
-def pmc(mem, limit=10_000):
-    ac, pc = 0, 0
-    for krok in range(1, limit + 1):
-        ir = mem[pc]                                 # pobranie
-        pc += 1
-        code, mode, arg = ir &gt;&gt; 11 &amp; 15, ir &gt;&gt; 9 &amp; 3, ir &amp; 511   # dekodowanie
-        if code == 0:                                # STOP
-            return krok
-        if mode == 0:   op = arg                     # operand
-        elif mode == 1: op = mem[arg]
-        elif mode == 2: op = mem[mem[arg]]
-        else:           op = mem[ac + arg]
-        if code == 1:   ac = op                      # wykonanie
-        elif code == 2: mem[op] = ac
-        elif code == 3: pc = op
-        elif code == 4: pc = op if ac &lt; 0 else pc
-        elif code == 5: pc = op if ac == 0 else pc
-        elif code == 6: ac = u2(ac + op)
-        elif code == 7: ac = u2(ac - op)
-        elif code == 8: ac = u2(ac * op)
-    return krok</code></pre><p>Funkcja zwraca liczbę wykonanych rozkazów razem ze <code>STOP</code>. Symulator zna tylko rozkazy o kodach 0–8; pozostałe możesz dopisać tak samo. Najpierw sprawdź słowo z początku rozdziału, a potem uruchom pierwszy program:</p><pre class="kod"><code>print(slowo("LOAD", "@", 5))     # 2565
+<span class="ks">def</span> <span class="kn">pmc</span>(mem, limit=<span class="kl">10_000</span>):
+    ac, pc = <span class="kl">0</span>, <span class="kl">0</span>
+    <span class="ks">for</span> krok <span class="ks">in</span> <span class="kn">range</span>(<span class="kl">1</span>, limit + <span class="kl">1</span>):
+        ir = mem[pc]                                 <span class="kk"># pobranie</span>
+        pc += <span class="kl">1</span>
+        code, mode, arg = ir &gt;&gt; <span class="kl">11</span> &amp; <span class="kl">15</span>, ir &gt;&gt; <span class="kl">9</span> &amp; <span class="kl">3</span>, ir &amp; <span class="kl">511</span>   <span class="kk"># dekodowanie</span>
+        <span class="ks">if</span> code == <span class="kl">0</span>:                                <span class="kk"># STOP</span>
+            <span class="ks">return</span> krok
+        <span class="ks">if</span> mode == <span class="kl">0</span>:   op = arg                     <span class="kk"># operand</span>
+        <span class="ks">elif</span> mode == <span class="kl">1</span>: op = mem[arg]
+        <span class="ks">elif</span> mode == <span class="kl">2</span>: op = mem[mem[arg]]
+        <span class="ks">else</span>:           op = mem[ac + arg]
+        <span class="ks">if</span> code == <span class="kl">1</span>:   ac = op                      <span class="kk"># wykonanie</span>
+        <span class="ks">elif</span> code == <span class="kl">2</span>: mem[op] = ac
+        <span class="ks">elif</span> code == <span class="kl">3</span>: pc = op
+        <span class="ks">elif</span> code == <span class="kl">4</span>: pc = op <span class="ks">if</span> ac &lt; <span class="kl">0</span> <span class="ks">else</span> pc
+        <span class="ks">elif</span> code == <span class="kl">5</span>: pc = op <span class="ks">if</span> ac == <span class="kl">0</span> <span class="ks">else</span> pc
+        <span class="ks">elif</span> code == <span class="kl">6</span>: ac = u2(ac + op)
+        <span class="ks">elif</span> code == <span class="kl">7</span>: ac = u2(ac - op)
+        <span class="ks">elif</span> code == <span class="kl">8</span>: ac = u2(ac * op)
+    <span class="ks">return</span> krok</code></pre><p>Funkcja zwraca liczbę wykonanych rozkazów razem ze <code>STOP</code>. Symulator zna tylko rozkazy o kodach 0–8; pozostałe możesz dopisać tak samo. Najpierw sprawdź słowo z początku rozdziału, a potem uruchom pierwszy program:</p><pre class="kod"><code><span class="kn">print</span>(slowo(<span class="kt">"LOAD"</span>, <span class="kt">"@"</span>, <span class="kl">5</span>))     <span class="kk"># 2565</span>
 
-mem = [0] * 512
-mem[0:8] = [slowo("LOAD", "@", 5), slowo("ADD", "@", 6),
-            slowo("MULT", "$", 2), slowo("STORE", "$", 7),
-            slowo("STOP"), 21, 34, 0]
-print(pmc(mem), mem[7])          # 5 110</code></pre><p>Liczba 2565 to dokładnie słowo <code>0000 1010 0000 0101</code> z zagadki. Program wykonał 5 rozkazów i zapisał 110 w komórce 7. Teraz zamień w komórce 3 tryb na <code>@</code>, czyli <code>slowo("STORE", "@", 7)</code>, i uruchom go jeszcze raz na świeżej pamięci. Tym razem <code>mem[0]</code> zawiera 110, a <code>mem[7]</code> dalej 0: wynik nadpisał pierwszy rozkaz programu. Co ciekawe, <span class="m">110 = 1101110<sub>2</sub></span>, a pole kodu tego słowa to same zera, więc przy ponownym uruchomieniu maszyna od razu wykona <code>STOP</code>. Zmieniony program jest nadal programem, tylko zupełnie innym.</p><p>Tak samo uruchomisz program z pętlą z mini-zadania. Symulator potwierdza wynik <code>MEM[11] = 6</code> i 27 wykonanych rozkazów.</p><div class="ramka pyt" id="zad5-4"><div class="rl">Zadanie 5.4</div><p>Chcesz, żeby program 2 · (a + b) zapisał wynik pod adresem 20, ale adres ma być zapisany w danych, w komórce 7, a nie w rozkazie. Jakiego trybu adresowania użyjesz w rozkazie <code>STORE</code> i co wpiszesz do komórki 7? Sprawdź to w symulatorze.</p><details class="odp"><summary>Odpowiedź</summary><div><p>Wystarczy tryb bezpośredni: <code>STORE @ 7</code> i <code>mem[7] = 20</code>. Wtedy OR = MEM[7] = 20, a <code>STORE</code> zapisuje AC pod adresem OR, więc <code>mem[20] = 110</code>. To ten sam rozkaz, który w pułapce nadpisał program: tam komórka 7 zawierała 0, więc wynik trafił pod adres 0. Tryb <code>&amp;</code> sięgnąłby o jedno odwołanie dalej: OR = MEM[MEM[7]] = MEM[20], czyli wynik poszedłby pod adres zapisany w komórce 20.</p></div></details></div></div>
+mem = [<span class="kl">0</span>] * <span class="kl">512</span>
+mem[<span class="kl">0</span>:<span class="kl">8</span>] = [slowo(<span class="kt">"LOAD"</span>, <span class="kt">"@"</span>, <span class="kl">5</span>), slowo(<span class="kt">"ADD"</span>, <span class="kt">"@"</span>, <span class="kl">6</span>),
+            slowo(<span class="kt">"MULT"</span>, <span class="kt">"$"</span>, <span class="kl">2</span>), slowo(<span class="kt">"STORE"</span>, <span class="kt">"$"</span>, <span class="kl">7</span>),
+            slowo(<span class="kt">"STOP"</span>), <span class="kl">21</span>, <span class="kl">34</span>, <span class="kl">0</span>]
+<span class="kn">print</span>(pmc(mem), mem[<span class="kl">7</span>])          <span class="kk"># 5 110</span></code></pre><p>Liczba 2565 to dokładnie słowo <code>0000 1010 0000 0101</code> z zagadki. Program wykonał 5 rozkazów i zapisał 110 w komórce 7. Teraz zamień w komórce 3 tryb na <code>@</code>, czyli <code>slowo("STORE", "@", 7)</code>, i uruchom go jeszcze raz na świeżej pamięci. Tym razem <code>mem[0]</code> zawiera 110, a <code>mem[7]</code> dalej 0: wynik nadpisał pierwszy rozkaz programu. Co ciekawe, <span class="m">110 = 1101110<sub>2</sub></span>, a pole kodu tego słowa to same zera, więc przy ponownym uruchomieniu maszyna od razu wykona <code>STOP</code>. Zmieniony program jest nadal programem, tylko zupełnie innym.</p><p>Tak samo uruchomisz program z pętlą z mini-zadania. Symulator potwierdza wynik <code>MEM[11] = 6</code> i 27 wykonanych rozkazów.</p><div class="ramka pyt" id="zad5-4"><div class="rl">Zadanie 5.4</div><p>Chcesz, żeby program 2 · (a + b) zapisał wynik pod adresem 20, ale adres ma być zapisany w danych, w komórce 7, a nie w rozkazie. Jakiego trybu adresowania użyjesz w rozkazie <code>STORE</code> i co wpiszesz do komórki 7? Sprawdź to w symulatorze.</p><details class="odp"><summary>Odpowiedź</summary><div><p>Wystarczy tryb bezpośredni: <code>STORE @ 7</code> i <code>mem[7] = 20</code>. Wtedy OR = MEM[7] = 20, a <code>STORE</code> zapisuje AC pod adresem OR, więc <code>mem[20] = 110</code>. To ten sam rozkaz, który w pułapce nadpisał program: tam komórka 7 zawierała 0, więc wynik trafił pod adres 0. Tryb <code>&amp;</code> sięgnąłby o jedno odwołanie dalej: OR = MEM[MEM[7]] = MEM[20], czyli wynik poszedłby pod adres zapisany w komórce 20.</p></div></details></div></div>
 <h3 id="pb3">Od Pythona do rozkazów maszynowych</h3>
-<div class="fr rozw" id="b3"><div class="marg"><span class="rozwl">poza wykładem</span></div><p>Procesor wykonuje tylko rozkazy ze swojej listy. Program w Pythonie czy w C musi więc zostać przetłumaczony na takie rozkazy. Robi się to na dwa sposoby.</p><ul><li><strong>Kompilator</strong> tłumaczy cały program z góry na rozkazy konkretnego procesora i zapisuje je w pliku wykonywalnym. Tak działają m.in. C, C++ i Rust.</li><li><strong>Interpreter</strong> to program, który czyta inny program i wykonuje go na bieżąco, polecenie po poleceniu.</li></ul><p>Python łączy oba sposoby. Najpierw tłumaczy kod źródłowy na <strong>kod bajtowy</strong> (<em>bytecode</em>), czyli rozkazy prostej maszyny wirtualnej. Potem interpreter (w standardowej implementacji, CPython, sam będący programem w języku C) wykonuje te rozkazy w pętli: pobiera rozkaz, rozpoznaje go i wykonuje. To ten sam cykl co w PMC, tylko na poziomie oprogramowania. Kod bajtowy możesz obejrzeć modułem <code>dis</code>:</p><pre class="kod"><code>import dis
+<div class="fr rozw" id="b3"><div class="marg"><span class="rozwl">poza wykładem</span></div><p>Procesor wykonuje tylko rozkazy ze swojej listy. Program w Pythonie czy w C musi więc zostać przetłumaczony na takie rozkazy. Robi się to na dwa sposoby.</p><ul><li><strong>Kompilator</strong> tłumaczy cały program z góry na rozkazy konkretnego procesora i zapisuje je w pliku wykonywalnym. Tak działają m.in. C, C++ i Rust.</li><li><strong>Interpreter</strong> to program, który czyta inny program i wykonuje go na bieżąco, polecenie po poleceniu.</li></ul><p>Python łączy oba sposoby. Najpierw tłumaczy kod źródłowy na <strong>kod bajtowy</strong> (<em>bytecode</em>), czyli rozkazy prostej maszyny wirtualnej. Potem interpreter (w standardowej implementacji, CPython, sam będący programem w języku C) wykonuje te rozkazy w pętli: pobiera rozkaz, rozpoznaje go i wykonuje. To ten sam cykl co w PMC, tylko na poziomie oprogramowania. Kod bajtowy możesz obejrzeć modułem <code>dis</code>:</p><pre class="kod"><code><span class="ks">import</span> dis
 
-def f(a, b):
-    return 2 * (a + b)
+<span class="ks">def</span> <span class="kn">f</span>(a, b):
+    <span class="ks">return</span> <span class="kl">2</span> * (a + b)
 
 dis.dis(f)</code></pre><p>W Pythonie 3.13 najważniejsza część wyniku wygląda tak (w innych wersjach nazwy rozkazów bywają inne):</p><pre class="kod"><code>LOAD_CONST               1 (2)
 LOAD_FAST_LOAD_FAST      1 (a, b)
