@@ -611,6 +611,15 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 #v-stratne .wykres svg { display: block; width: 100%; height: auto; } #v-stratne .wykres text { fill: var(--text-2); font: 13px var(--font); }
 #v-stratne .klucz { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: .9rem; color: var(--text-2); margin: 6px 0; } #v-stratne .klucz i { display: inline-block; width: 16px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; } #v-stratne .klucz i.l { height: 0; width: 22px; border-top: 3px solid; border-radius: 0; vertical-align: 4px; }
 #v-stratne .btn[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); } #v-stratne table.t td { font-variant-numeric: tabular-nums; }
+/* ───────── 10. Wiadomość dźwiękiem ───────── */
+#v-wiadomosc .zakres { display: flex; align-items: center; gap: 10px; margin: 8px 0; } #v-wiadomosc .zakres label { min-width: 8.5em; } #v-wiadomosc .zakres input { flex: 1; min-width: 0; min-height: 40px; accent-color: var(--accent); } #v-wiadomosc .zakres output { min-width: 4.2em; text-align: right; font-variant-numeric: tabular-nums; }
+@media (max-width: 560px) { #v-wiadomosc .zakres { flex-wrap: wrap; gap: 0 10px; } #v-wiadomosc .zakres label { flex: 1 0 100%; } }
+#v-wiadomosc .row { margin: 8px 0; } #v-wiadomosc h4 { margin: 16px 0 4px; font-size: .98rem; }
+#v-wiadomosc .wykres svg { display: block; width: 100%; height: auto; } #v-wiadomosc .wykres text { fill: var(--text-2); font: 13px var(--font); }
+#v-wiadomosc .bity { display: flex; flex-wrap: wrap; gap: 3px; margin: 8px 0; } #v-wiadomosc .bity i { font: 13px/20px var(--mono); width: 18px; height: 22px; text-align: center; border: 1px solid var(--border); border-radius: 4px; background: var(--surface-2); } #v-wiadomosc .bity i.zle { background: var(--bad); color: var(--surface); border-color: var(--bad); font-weight: 700; } #v-wiadomosc .bity i.popr { outline: 2px solid var(--good); outline-offset: 0; }
+#v-wiadomosc .odebr { font: 600 1.5rem/1.4 var(--mono); overflow-wrap: anywhere; min-height: 1.4em; margin: 6px 0; }
+#v-wiadomosc .miernik { height: 10px; border-radius: 5px; background: var(--grid); overflow: hidden; margin: 8px 0; } #v-wiadomosc .miernik i { display: block; height: 100%; width: 0; background: var(--s1); }
+#v-wiadomosc .btn[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); } #v-wiadomosc table.t td { font-variant-numeric: tabular-nums; }
 </style>
 </head>
 <body>
@@ -632,6 +641,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
     <a href="#kody">7. Huffman i Shannon–Fano</a>
     <a href="#glos">8. Bity głosu</a>
     <a href="#stratne">9. Kodowanie stratne</a>
+    <a href="#wiadomosc">10. Wiadomość dźwiękiem</a>
   </nav>
 </header>
 
@@ -659,6 +669,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
     <a class="tile" href="#kody"><span class="num">7</span><h3>Huffman i Shannon–Fano krok po kroku</h3><p>Zbuduj kod samodzielnie: łącz najlżejsze drzewa albo tnij posortowaną listę. Porównaj wyniki z entropią.</p><div class="meta">ok. 10 min · slajdy od „Metody Shannona–Fano” do „ABRAKADABRA”</div></a>
     <a class="tile" href="#glos"><span class="num">8</span><h3>Ile bitów ma Twój głos?</h3><p>Nagraj głos albo użyj gotowej melodii i szumu. Zmierz entropię próbek i różnic między nimi i sprawdź, dlaczego nagranie da się skrócić bez strat.</p><div class="meta">ok. 7 min · działa też bez mikrofonu · podręcznik: „Droga piosenki: ile bitów ma piosenka?”</div></a>
     <a class="tile" href="#stratne"><span class="num">9</span><h3>Kodowanie stratne</h3><p>Dla chętnych. Głośny dźwięk zasłania cichy, a MP3 na tym oszczędza. Zmierz maskowanie na sobie i porównaj zapis, który zna Twoje ucho, z takim, który go nie zna.</p><div class="meta">ok. 8 min · działa też bez mikrofonu · podręcznik: „Kompresja w praktyce: bezstratna i stratna”</div></a>
+    <a class="tile" href="#wiadomosc"><span class="num">10</span><h3>Wiadomość dźwiękiem</h3><p>Dla chętnych. Wyślij tekst z telefonu na telefon samymi tonami. Szum, pogłos i trzask psują bity, a kod Hamminga je naprawia.</p><div class="meta">ok. 8 min · działa też bez mikrofonu, najciekawiej na dwóch urządzeniach</div></a>
   </div>
 </section>
 
@@ -1287,6 +1298,83 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
   </div>
   <p class="src">T. Painter, A. Spanias, Perceptual coding of digital audio, Proc. IEEE 88(4), 2000, s. 451–515. Więcej w podręczniku: <a href="skrypt/w02.html#pb3">Kompresja w praktyce: bezstratna i stratna</a>.</p>
 </section>
+
+<section id="v-wiadomosc" hidden>
+  <h2>10. Wiadomość dźwiękiem <span class="small muted">(dla chętnych)</span></h2>
+  <p class="lead">Telefon może przekazać wiadomość samym głośnikiem: każdy bit to krótki ton, niższy dla zera i wyższy dla jedynki. Drugi telefon słucha i odczytuje bity. Po drodze czekają szum, pogłos i trzaśnięcie drzwiami, a pomaga kod Hamminga.</p>
+  <div class="todo">
+    <h3>Co zrobić</h3>
+    <ol>
+      <li>Wpisz wiadomość i posłuchaj, jak brzmi. Potem wyślij ją przez symulowany pokój.</li>
+      <li>Ustaw 40 bitów na sekundę i włącz trzask. Porównaj trzy sposoby zabezpieczenia.</li>
+      <li>Macie dwa urządzenia? Na jednym włącz odbiór przez mikrofon, a na drugim nadaj. Prędkość musi być ta sama.</li>
+    </ol>
+    <p><b>Na co zwrócić uwagę:</b> szum psuje pojedyncze bity, a trzask kilka sąsiednich naraz. To dwa różne kłopoty.</p>
+  </div>
+
+  <div class="card">
+    <h3>A. Nadajnik</h3>
+    <div class="row"><label for="wdT">Wiadomość</label><input id="wdT" type="text" maxlength="16" value="SPOTKANIE 5" autocomplete="off" spellcheck="false" style="flex: 1; min-width: 10em; font-family: var(--mono)"></div>
+    <div class="row"><span class="small muted" id="wdPL">Bitów na sekundę</span><div class="seg" id="wdP" role="group" aria-labelledby="wdPL"><button type="button" data-ms="100" aria-pressed="false">10</button><button type="button" data-ms="50" aria-pressed="true">20</button><button type="button" data-ms="25" aria-pressed="false">40</button></div></div>
+    <div class="row"><div class="seg" id="wdS" role="group" aria-label="Zabezpieczenie"><button type="button" data-s="0" aria-pressed="false">Bez zabezpieczenia</button><button type="button" data-s="1" aria-pressed="true">Hamming</button><button type="button" data-s="2" aria-pressed="false">Hamming z przeplotem</button></div></div>
+    <p class="small" id="wdSO"></p>
+    <div class="zakres"><label for="wdVol">Głośność</label><input id="wdVol" type="range" min="0" max="100" value="60"><output id="wdVolv" for="wdVol">60%</output></div>
+    <div class="row"><button type="button" class="btn" id="wdNad" aria-pressed="false">▶ Nadaj</button><span class="small muted" id="wdIle"></span></div>
+    <h4>Pierwsze 24 bity jako tony</h4>
+    <div class="wykres" id="wdTony"></div>
+    <p class="small muted">Transmisję otwiera zawsze ten sam znacznik z 16 bitów. Po nim odbiornik poznaje, gdzie zaczyna się wiadomość. Cztery pary tonów zmieniają się co bit, żeby pogłos poprzedniego bitu nie mylił się z następnym.</p>
+  </div>
+
+  <div class="card">
+    <h3>B. Odbiornik: symulowany pokój</h3>
+    <div class="zakres"><label for="wdSz">Szum</label><input id="wdSz" type="range" min="0" max="30" value="4"><output id="wdSzv" for="wdSz"></output></div>
+    <div class="row"><span class="small muted" id="wdPoL">Pogłos</span><div class="seg" id="wdPo" role="group" aria-labelledby="wdPoL"><button type="button" data-p="0" aria-pressed="true">brak</button><button type="button" data-p="0.5" aria-pressed="false">pokój</button><button type="button" data-p="1.5" aria-pressed="false">duża sala</button></div><label class="small"><input type="checkbox" id="wdKl"> trzask w trakcie</label></div>
+    <div class="row"><button type="button" class="btn" id="wdWys">Wyślij</button><button type="button" class="btn ghost" id="wdSlych" disabled aria-pressed="false">▶ Posłuchaj, co dotarło</button><button type="button" class="btn ghost" id="wd20">Wyślij 20 razy każdym sposobem</button></div>
+    <p class="small muted">Tu dźwięk liczy sama strona, bez głośnika i mikrofonu.</p>
+    <div class="scroll-x" id="wdTabB" hidden><table class="t" id="wdTab"></table></div>
+  </div>
+
+  <div class="card">
+    <h3>C. Odbiornik: prawdziwy mikrofon</h3>
+    <div class="row"><button type="button" class="btn" id="wdMik">Słuchaj</button></div>
+    <div class="miernik" id="wdMier" hidden><i></i></div>
+    <p class="small" id="wdMikO" role="status">Najlepiej użyć dwóch urządzeń położonych obok siebie. Jedno urządzenie też wystarczy, jeśli słyszy własny głośnik.</p>
+    <p class="small muted">Strona niczego nie nagrywa ani nie wysyła: od razu zamienia dźwięk na bity. Przeglądarka zapyta o zgodę na mikrofon.</p>
+  </div>
+
+  <div class="card">
+    <h3>Odebrano</h3>
+    <p class="odebr" id="wdOd" role="status">–</p>
+    <p class="note" id="wdOdO">Jeszcze nic nie dotarło.</p>
+    <div class="bity" id="wdBity"></div>
+    <p class="small muted" id="wdLeg" hidden><b>Zielona ramka</b> to bit poprawiony przez kod Hamminga. <b>Czerwone tło</b> to bit odebrany błędnie, co wiadomo tylko w symulacji, bo tam znamy oryginał.</p>
+  </div>
+
+  <div class="card">
+    <h3>Psychologia ↔ informatyka: mowa też jest kodem z zapasem</h3>
+    <p>W 1970 r. Richard Warren wyciął z nagranego zdania jedną głoskę i wstawił w to miejsce kaszlnięcie. Badani nie zauważyli braku: słyszeli całe słowo i nie umieli dokładnie wskazać, gdzie był kaszel. Mózg uzupełnił głoskę z kontekstu, bo język ma dużą redundancję. Kod Hamminga robi coś podobnego, tylko według ścisłej reguły. Porównano też tempo mówienia w 17 językach: mimo różnic między nimi mowa przenosi średnio ok. 39 bitów na sekundę, czyli mniej więcej tyle, ile najszybsze ustawienie w tym ćwiczeniu.</p>
+  </div>
+
+  <div class="think">
+    <h3>Do przemyślenia</h3>
+    <ol>
+      <li>Trzask zniszczył pięć kolejnych bitów. Dlaczego sam kod Hamminga ich nie naprawi, a z przeplotem tak?
+        <details class="odp"><summary>Wskazówka</summary><div>Ile błędów naprawia kod Hamminga w jednym bloku siedmiu bitów?</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>W każdym bloku siedmiu bitów naprawia jeden błąd. Pięć sąsiednich błędów trafia w jeden lub dwa bloki, więc to za dużo. Przeplot zmienia kolejność wysyłania: najpierw idą pierwsze bity wszystkich bloków, potem drugie i tak dalej. Pięć kolejnych bitów należy wtedy do pięciu różnych bloków i w każdym jest tylko jeden błąd. Liczba wysłanych bitów się nie zmienia. Tak samo chroni się płyty CD przed rysami.</div></details>
+      </li>
+      <li>Na końcu wiadomości idzie jeszcze suma kontrolna: osiem bitów obliczonych z treści. Po co, skoro jest kod Hamminga?
+        <details class="odp"><summary>Wskazówka</summary><div>Co zrobi kod Hamminga z blokiem, w którym są dwa błędy?</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Przy dwóch błędach „poprawi” niewłaściwy bit i nic nie zauważy. Suma kontrolna sprawdza całość: jeśli po poprawkach się nie zgadza, wiadomość jest uszkodzona i trzeba ją wysłać ponownie. Hamming naprawia, a suma wykrywa. Ona też może się pomylić: przypadkowo zepsuta treść pasuje do ośmiu bitów średnio raz na 256 przypadków.</div></details>
+      </li>
+      <li>Przy tym samym szumie 10 bitów na sekundę dociera bez błędów, a 40 już nie. Czy to znaczy, że szybciej się nie da?
+        <details class="odp"><summary>Wskazówka</summary><div>Jak długo odbiornik może się przysłuchiwać jednemu tonowi?</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Dłuższy ton łatwiej odróżnić od szumu, bo szum się uśrednia, a ton nie. Za szybkość płaci się więc błędami. Można jednak wysyłać szybko i dodać bity zabezpieczające. Shannon udowodnił w 1948 r., że każdy zaszumiony kanał ma swoją przepustowość i poniżej niej da się przesyłać dowolnie niezawodnie, jeśli dobierze się odpowiedni kod. Nasz prosty nadajnik jest od tej granicy daleko.</div></details>
+      </li>
+    </ol>
+  </div>
+  <p class="src">R. W. Hamming, Error Detecting and Error Correcting Codes, Bell System Technical Journal 29(2), 1950, s. 147–160; R. M. Warren, Perceptual Restoration of Missing Speech Sounds, Science 167(3917), 1970, s. 392–393; C. Coupé i in., Different languages, similar encoding efficiency, Science Advances 5(9), 2019, eaaw2594. Zob. też ćwiczenie <a href="#szum">5. Szum i pożądana redundancja</a>.</p>
+</section>
+
 
 
 <!-- ═══════════════════ USTAWIENIA PROWADZĄCEGO ═══════════════════ -->
@@ -3048,6 +3136,152 @@ const Stratne = (() => {
   return { init, wejscie: licz, wyjscie() { nr++; ucisz(); }, _t: { analiza, synteza } };
 })();
 
+/* ═════════════════════ 10. Wiadomość dźwiękiem ═════════════════════ */
+const Wiadomosc = (() => {
+  const FS = 24000, nf = (v, d = 0) => v.toLocaleString('pl-PL', { maximumFractionDigits: d });
+  const S = (t, a = {}, ...k) => { const e = document.createElementNS('http://www.w3.org/2000/svg', t); for (const q in a) e.setAttribute(q, a[q]); e.append(...k); return e; };
+
+  /* ── Ramka: znacznik początku (16 bitów), nagłówek (sposób i długość), treść, suma kontrolna ── */
+  const PARY = [[1200, 1550], [1900, 2250], [2600, 2950], [3300, 3650]], ZNAK = [1, 1, 1, 0, 1, 0, 0, 1, 1, 0, 0, 0, 1, 0, 1, 0].map((b) => 2 * b - 1), MAKS = 40;
+  const naBity = (t) => t.flatMap((b) => [7, 6, 5, 4, 3, 2, 1, 0].map((i) => b >> i & 1)), naBajty = (b) => { const w = []; for (let i = 0; i + 8 <= b.length; i += 8) w.push(b.slice(i, i + 8).reduce((a, v) => a * 2 + v, 0)); return w; };
+  const suma = (t) => { let c = 0x5A; for (const b of t) { c ^= b; for (let i = 0; i < 8; i++) c = c & 128 ? c << 1 & 255 ^ 7 : c << 1; } return c; };   // CRC-8
+  const ham = ([a, b, c, d]) => [a ^ b ^ d, a ^ c ^ d, a, b ^ c ^ d, b, c, d];
+  /** Zwraca dane i miejsce poprawki (1–7) albo 0. */
+  function odham(s) { const w = [...s], z = (w[0] ^ w[2] ^ w[4] ^ w[6]) + 2 * (w[1] ^ w[2] ^ w[5] ^ w[6]) + 4 * (w[3] ^ w[4] ^ w[5] ^ w[6]); if (z) w[z - 1] ^= 1; return { d: [w[2], w[4], w[5], w[6]], z }; }
+  const bloki = (b, n) => Array.from({ length: b.length / n }, (_, i) => b.slice(i * n, i * n + n));
+  const ileTresci = (n, sp) => (n + 1) * (sp ? 14 : 8);
+  /** Przeplot: słowa po 7 bitów stoją w wierszach, a wysyłamy kolumnami. */
+  const kolej = (n) => { const w = []; for (let k = 0; k < 7; k++) for (let r = 0; r < n / 7; r++) w.push(r * 7 + k); return w; };
+  function ramka(bajty, sp) {
+    const n = bajty.length, nag = bloki([sp >> 1, sp & 1, n >> 5 & 1, n >> 4 & 1, n >> 3 & 1, n >> 2 & 1, n >> 1 & 1, n & 1], 4).flatMap(ham);
+    let t = naBity([...bajty, suma(bajty)]); if (sp) t = bloki(t, 4).flatMap(ham); if (sp === 2) t = kolej(t.length).map((i) => t[i]);
+    return [...ZNAK.map((v) => +(v > 0)), ...nag, ...t];
+  }
+  function naglowek(b) { const d = [...odham(b.slice(0, 7)).d, ...odham(b.slice(7, 14)).d], n = d.slice(2).reduce((a, v) => 2 * a + v, 0), sp = 2 * d[0] + d[1]; return sp < 3 && n > 0 && n <= MAKS ? { sp, n } : null; }
+  function tresc(t, sp) {
+    let b = t, popr = []; if (sp === 2) { b = []; kolej(t.length).forEach((i, j) => { b[i] = t[j]; }); }
+    if (sp) b = bloki(b, 7).flatMap((s, i) => { const o = odham(s); if (o.z) popr.push(i * 7 + o.z - 1); return o.d; });
+    const w = naBajty(b), k = w.pop(); return { bajty: w, ok: k === suma(w), popr: sp === 2 ? popr.map((i) => kolej(t.length).indexOf(i)) : popr };
+  }
+
+  /* ── Nadajnik: każdy bit to jeden z dwóch tonów, a pary tonów zmieniają się co bit, żeby pogłos poprzedniego bitu nie mylił się z następnym ── */
+  function dzwiek(bity, ms, fs) {
+    const s = ms * fs / 1000, n = Math.round(bity.length * s), y = new Float32Array(n + Math.round(.35 * fs)), o = Math.round(.1 * fs); let f = 0;
+    for (let i = 0; i < n; i++) { const k = Math.min(bity.length - 1, Math.floor(i / s)); f += 2 * Math.PI * PARY[k % 4][bity[k]] / fs; y[o + i] = .5 * Math.sin(f) * Math.min(1, i / 200, (n - i) / 200); }
+    return y;
+  }
+
+  /* ── Odbiornik: siła obu tonów w oknie, liczona z sum narastających co 1 ms ── */
+  function odbiornik(fs, ms) {
+    const W = PARY.flat().map((f) => 2 * Math.PI * f / fs), P = W.flatMap(() => [[0], [0]]), a = new Float64Array(16), oc = new Float64Array(8).fill(1), os = new Float64Array(8), dc = W.map(Math.cos), ds = W.map(Math.sin); let i = 0, blok = 1, od = 0, znal = null;
+    const sila = (k, x, y) => (P[k][y] - P[k][x]) ** 2 + (P[k + 1][y] - P[k + 1][x]) ** 2;
+    const bit = (t, nr) => { const p = Math.round(t + .2 * ms), k = Math.round(t + ms), q = 4 * (nr % 4), z = sila(q, p, k), j = sila(q + 2, p, k); return (j - z) / (j + z + 1e-12); };   // od −1 (na pewno 0) do 1 (na pewno 1)
+    const zgod = (t) => { let s = 0; for (let k = 0; k < 16; k++) s += ZNAK[k] * bit(t + k * ms, k); return s / 16; };
+    return {
+      wez(y) { for (const v of y) { for (let k = 0; k < 8; k++) { const c = oc[k], q = os[k]; a[2 * k] += v * c; a[2 * k + 1] += v * q; oc[k] = c * dc[k] - q * ds[k]; os[k] = q * dc[k] + c * ds[k]; } i++; if (i >= blok * fs / 1000) { for (let k = 0; k < 16; k++) P[k].push(a[k]); for (let k = 0; k < 8; k++) { oc[k] = Math.cos(W[k] * i); os[k] = Math.sin(W[k] * i); } blok++; } } },
+      /** Szuka początku, a potem czyta kolejne bity. Zwraca stan: null, {bity, ile, n, sp} albo gotowy wynik. */
+      czytaj() {
+        const ile = P[0].length - 1;
+        while (!znal && od + 17 * ms + 2 < ile) {
+          if (zgod(od) > .6) { let t = od, z = 0; for (let k = od; k <= od + ms; k++) { const s = zgod(k); if (s > z) { z = s; t = k; } } if (od + 18 * ms + 2 >= ile) return null; znal = { t: t + 16 * ms, b: [], nag: null }; } else od++;
+        }
+        if (!znal) return null; const r = znal, cel = () => 14 + (r.nag ? ileTresci(r.nag.n, r.nag.sp) : 0);
+        while (r.b.length < cel() && Math.round(r.t + (r.b.length + 1) * ms) <= ile) {
+          r.b.push(+(bit(r.t + r.b.length * ms, r.b.length) > 0));
+          if (r.b.length === 14 && !(r.nag = naglowek(r.b))) { od = Math.round(r.t - 15 * ms); znal = null; return null; }
+        }
+        if (!r.nag) return { bity: r.b, ile: 0 }; const st = { ...r.nag, bity: r.b.slice(14), ile: cel() - 14 }; if (st.bity.length < st.ile) return st;
+        od = Math.round(r.t + r.b.length * ms); znal = null; return { ...st, ...tresc(st.bity, st.sp), gotowe: true };
+      },
+    };
+  }
+
+  /* ── Symulowany pokój: szum, pogłos (cztery sprzężone opóźnienia) i klaśnięcie ── */
+  const gauss = () => Math.sqrt(-2 * Math.log(1 - Math.random())) * Math.cos(2 * Math.PI * Math.random());
+  function pokoj(y, fs, szum, pog, klas) {
+    let w = y; if (pog) { w = Float32Array.from(y); for (const d of [.0297, .0371, .0411, .0437]) { const n = Math.round(d * fs), g = 10 ** (-3 * d / pog), l = new Float32Array(n); for (let i = 0, k = 0; i < y.length; i++) { const s = l[k]; w[i] += .25 * s; l[k] = y[i] + g * s; k = (k + 1) % n; } } }
+    const o = Math.round((.25 + .6 * Math.random()) * y.length), z = Float32Array.from(w, (v) => v * .6 + szum * gauss());
+    if (klas) for (let i = 0; i < .3 * fs && o + i < z.length; i++) z[o + i] += 8 * gauss() * Math.exp(-i / (.09 * fs)); return z;
+  }
+
+  /* ── Stan i nadajnik ── */
+  let ms = 50, sp = 1, pog = 0, ctx = null, gra = null, dotarlo = null, seria = 0, slucha = null, prosba = 0;
+  const NAZWY = ['bez zabezpieczenia', 'Hamming', 'Hamming z przeplotem'], koduj = () => { let t = $('#wdT').value.trim() || '?', b = [...new TextEncoder().encode(t)]; while (b.length > MAKS) { t = [...t].slice(0, -1).join(''); b = [...new TextEncoder().encode(t)]; } return { t, b }; };
+  const tekst = (b) => new TextDecoder().decode(new Uint8Array(b)).replace(/[\u0000-\u001f]/g, '�');
+  function opis() {
+    const { b } = koduj(), r = ramka(b, sp);
+    $('#wdSO').textContent = ['Bity idą wprost. Jeden błąd psuje literę.', 'Na każde 4 bity treści przypadają 3 dodatkowe. W każdym bloku 7 bitów da się naprawić jeden błąd.', 'To samo co Hamming, ale bity wszystkich bloków są przemieszane. Seria błędów rozkłada się po jednym na blok.'][sp];
+    $('#wdIle').textContent = `${nf(r.length)} bitów, ${nf(r.length * ms / 1000, 1)} s`;
+    const h1 = $('#wdTony'), W = Math.max(280, h1.clientWidth || 860), H = 150, L = 62, n = 24, w = (W - L) / n, Y = (f) => 12 + (3800 - f) / 2800 * 104, svg = S('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'Częstotliwości tonów dla pierwszych 24 bitów: ' + r.slice(0, n).join('') });
+    for (const f of [1000, 2000, 3000]) svg.append(S('line', { x1: L, x2: W, y1: Y(f), y2: Y(f), stroke: 'var(--grid)' }), S('text', { x: L - 6, y: Y(f) + 5, 'text-anchor': 'end' }, nf(f) + ' Hz'));
+    r.slice(0, n).forEach((q, i) => svg.append(S('rect', { x: L + i * w + 1, width: w - 2, y: Y(PARY[i % 4][q]) - 4, height: 8, rx: 3, fill: q ? 'var(--s2)' : 'var(--s1)' }), S('text', { x: L + (i + .5) * w, y: H - 8, 'text-anchor': 'middle' }, String(q)))); h1.replaceChildren(svg);
+  }
+
+  /* ── Odtwarzanie ── */
+  const glosnosc = () => ($('#wdVol').value / 100) ** 2, sesja = (t) => { try { if (navigator.audioSession) navigator.audioSession.type = t; } catch { /* tylko Safari */ } };
+  function kontekst() { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null; if (!ctx || ctx.state === 'closed') ctx = new AC(); ctx.resume(); return ctx; }
+  function cisza() { if (gra) { const g = gra; gra = null; g.z.onended = null; try { g.g.gain.setTargetAtTime(0, ctx.currentTime, .01); g.z.stop(ctx.currentTime + .06); } catch { /* już stoi */ } } for (const b of [$('#wdNad'), $('#wdSlych')]) { b.setAttribute('aria-pressed', 'false'); b.textContent = b.textContent.replace('■', '▶'); } }
+  function graj(y, fs, b) {
+    const bylo = gra && gra.b === b; cisza(); if (bylo) return; if (!slucha) sesja('playback'); if (!kontekst()) { $('#wdIle').textContent = 'Ta przeglądarka nie odtwarza dźwięku ze strony. Symulacja poniżej działa bez niego.'; return; }
+    let m = .001; for (const v of y) m = Math.max(m, Math.abs(v)); const buf = ctx.createBuffer(1, y.length, fs); buf.getChannelData(0).set(y.map((v) => v * Math.min(1, .7 / m)));
+    const z = ctx.createBufferSource(), g = ctx.createGain(); z.buffer = buf; g.gain.value = glosnosc(); z.connect(g).connect(ctx.destination); z.onended = cisza; z.start(); gra = { z, g, b }; b.setAttribute('aria-pressed', 'true'); b.textContent = b.textContent.replace('▶', '■');
+  }
+
+  /* ── Wynik na ekranie ── */
+  function pokaz(r, wzor) {
+    const bl = new Set(), po = new Set(r.popr || []); if (wzor) r.bity.forEach((b, i) => { if (b !== wzor[i]) bl.add(i); });
+    $('#wdBity').replaceChildren(...r.bity.map((b, i) => h('i', { class: (bl.has(i) ? 'zle ' : '') + (po.has(i) ? 'popr' : ''), text: String(b) }))); $('#wdLeg').hidden = false;
+    if (!r.gotowe) { $('#wdOd').textContent = '…'; $('#wdOdO').textContent = `Odbieram: ${r.bity.length} z ${r.ile || '?'} bitów.`; return; }
+    $('#wdOd').textContent = tekst(r.bajty); const p = po.size, od = (n, a, c, e) => n === 1 ? a : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? c : e;
+    $('#wdOdO').textContent = (wzor ? `Po drodze zepsuło się ${bl.size} ${od(bl.size, 'bit', 'bity', 'bitów')} z ${wzor.length}. ` : '') + (r.sp ? `Kod Hamminga zmienił ${p} ${od(p, 'bit', 'bity', 'bitów')}. ` : 'Bez zabezpieczenia nic nie da się naprawić. ') + (r.ok ? 'Suma kontrolna się zgadza, więc wiadomość jest cała.' : 'Suma kontrolna się nie zgadza: wiadomość jest uszkodzona i trzeba ją wysłać ponownie.');
+  }
+  function przeslij(b, s) {
+    const f = ramka(b, s), y = pokoj(dzwiek(f, ms, FS), FS, $('#wdSz').value / 10, pog, $('#wdKl').checked), o = odbiornik(FS, ms); o.wez(y); o.wez(new Float32Array(Math.round(.1 * FS)));
+    let r = null; for (let i = 0; i < 6 && !(r && r.gotowe); i++) r = o.czytaj(); return { y, r: r && r.gotowe ? r : null, wzor: f.slice(30) };
+  }
+  function wyslij() {
+    cisza(); const { b } = koduj(), w = przeslij(b, sp); dotarlo = w.y; $('#wdSlych').disabled = false;
+    if (w.r) pokaz(w.r, w.r.bity.length === w.wzor.length ? w.wzor : null); else { $('#wdOd').textContent = '–'; $('#wdBity').replaceChildren(); $('#wdOdO').textContent = 'Odbiornik nie rozpoznał początku wiadomości. Zmniejsz szum albo prędkość.'; }
+  }
+  async function wyslij20() {
+    const nr = ++seria, { b } = koduj(), w = [0, 1, 2].map(() => [0, 0]), wzor = String(b); $('#wdTabB').hidden = false; $('#wd20').disabled = true;
+    const tab = (n) => $('#wdTab').replaceChildren(h('thead', {}, h('tr', {}, ...['sposób', 'bitów do wysłania', 'dotarło w całości'].map((t) => h('th', { text: t })))), h('tbody', {}, ...w.map(([d], s) => h('tr', {}, h('th', { scope: 'row', text: NAZWY[s] }), h('td', { text: String(ramka(b, s).length) }), h('td', { text: `${d} z ${n}` })))));
+    for (let i = 0; i < 20; i++) { for (let s = 0; s < 3; s++) { const { r } = przeslij(b, s); w[s][r && r.ok && String(r.bajty) === wzor ? 0 : 1]++; await new Promise((q) => setTimeout(q, 0)); if (nr !== seria) { $('#wd20').disabled = false; return; } } tab(i + 1); }
+    $('#wd20').disabled = false;
+  }
+
+  /* ── Mikrofon ── */
+  const mow = (t, zle) => { const e = $('#wdMikO'); e.textContent = t; e.classList.toggle('err', !!zle); };
+  function koniec(t) { const n = slucha; slucha = null; prosba++; $('#wdMier').hidden = true; $('#wdMik').textContent = 'Słuchaj'; if (n) { clearTimeout(n.zegar); if (n.proc) { n.proc.onaudioprocess = null; n.proc.disconnect(); n.wej.disconnect(); } n.str.getTracks().forEach((q) => q.stop()); sesja('auto'); mow(t || 'Odbiór wyłączony.'); } }
+  async function sluchaj() {
+    if (slucha) { koniec(); return; }
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { mow('W tym miejscu przeglądarka nie udostępnia mikrofonu. Otwórz ćwiczenie na stronie przedmiotu albo użyj symulacji.', true); return; }
+    cisza(); const nr = ++prosba; let str; $('#wdMik').disabled = true; mow('Czekam na zgodę na mikrofon…'); sesja('play-and-record'); const c = kontekst();
+    try { str = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } }); }
+    catch (e) { sesja('auto'); mow(e && e.name === 'NotFoundError' ? 'Nie widzę mikrofonu. Symulacja działa bez niego.' : 'Mikrofon jest niedostępny albo nie ma zgody na jego użycie. Symulacja działa bez niego.', true); return; }
+    finally { $('#wdMik').disabled = false; }
+    if (nr !== prosba || $('#v-wiadomosc').hidden) { str.getTracks().forEach((t) => t.stop()); sesja('auto'); mow(''); return; }
+    try {
+      const n = slucha = { str }, rest = () => { n.odb = odbiornik(c.sampleRate, ms); }; n.rest = rest; rest(); n.wej = c.createMediaStreamSource(str); n.proc = c.createScriptProcessor(4096, 1, 1);
+      n.proc.onaudioprocess = (e) => { const d = e.inputBuffer.getChannelData(0); let m = 0; for (const v of d) m = Math.max(m, Math.abs(v)); $('#wdMier i').style.width = Math.min(100, 100 * Math.sqrt(m)) + '%'; n.odb.wez(d); const r = n.odb.czytaj(); if (r && r.ile) pokaz(r); if (r && r.gotowe) { mow(`${r.ok ? 'Odebrano' : 'Odebrano z błędami'}: „${tekst(r.bajty)}”. Słucham dalej.`); rest(); } };
+      n.wej.connect(n.proc); n.proc.connect(c.destination); n.zegar = setTimeout(() => koniec('Minęły dwie minuty, więc odbiór się wyłączył.'), 120000); $('#wdMier').hidden = false; $('#wdMik').textContent = '■ Przestań słuchać'; mow(`Słucham z prędkością ${1000 / ms} bitów na sekundę. Teraz nadaj wiadomość z drugiego urządzenia.`);
+    } catch { koniec(); mow('Nie udało się włączyć odbioru. Symulacja działa bez mikrofonu.', true); }
+  }
+
+  function init() {
+    const gr = (s, f) => { for (const b of $$(s + ' button')) b.addEventListener('click', () => { for (const q of $$(s + ' button')) q.setAttribute('aria-pressed', String(q === b)); seria++; cisza(); f(b.dataset); }); };
+    gr('#wdP', (d) => { ms = +d.ms; if (slucha) { slucha.rest(); mow(`Słucham z prędkością ${1000 / ms} bitów na sekundę.`); } opis(); }); gr('#wdS', (d) => { sp = +d.s; opis(); }); gr('#wdPo', (d) => { pog = +d.p; });
+    $('#wdT').addEventListener('input', () => { seria++; cisza(); opis(); }); $('#wdKl').addEventListener('change', () => { seria++; });
+    const sz = () => { const v = +$('#wdSz').value; $('#wdSzv').textContent = v === 0 ? 'brak' : v < 8 ? 'mały' : v < 18 ? 'średni' : 'duży'; }; $('#wdSz').addEventListener('input', () => { seria++; sz(); }); sz();
+    $('#wdVol').addEventListener('input', () => { $('#wdVolv').textContent = $('#wdVol').value + '%'; if (gra) gra.g.gain.setTargetAtTime(glosnosc(), ctx.currentTime, .02); });
+    $('#wdNad').addEventListener('click', () => graj(dzwiek(ramka(koduj().b, sp), ms, 48000), 48000, $('#wdNad'))); $('#wdSlych').addEventListener('click', () => { if (dotarlo) graj(dotarlo, FS, $('#wdSlych')); });
+    $('#wdWys').addEventListener('click', wyslij); $('#wd20').addEventListener('click', wyslij20); $('#wdMik').addEventListener('click', sluchaj);
+    let t; window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => { if (!$('#v-wiadomosc').hidden) opis(); }, 150); }); document.addEventListener('visibilitychange', () => { if (document.hidden) wyjscie(); });
+  }
+  function wyjscie() { seria++; cisza(); koniec(); }
+  return { init, wejscie: opis, wyjscie, _t: { ramka, dzwiek } };
+})();
+
 /* ═════════════════════ Ustawienia prowadzącego ═════════════════════ */
 const Ustawienia = (() => {
   let roboczy = null;
@@ -3137,8 +3371,8 @@ const Ustawienia = (() => {
 
 
 /* ═════════════════════ Nawigacja ═════════════════════ */
-const WIDOKI = ['start', 'mapa', 'entropia', 'hick', 'pracownia', 'litera', 'szum', 'dna', 'kody', 'glos', 'stratne', 'ustawienia'];
-const MODULY = { entropia: Entropia, hick: Hick, litera: Litera, glos: Glos, stratne: Stratne };
+const WIDOKI = ['start', 'mapa', 'entropia', 'hick', 'pracownia', 'litera', 'szum', 'dna', 'kody', 'glos', 'stratne', 'wiadomosc', 'ustawienia'];
+const MODULY = { entropia: Entropia, hick: Hick, litera: Litera, glos: Glos, stratne: Stratne, wiadomosc: Wiadomosc };
 let biezacy = null;
 function nawiguj() {
   const v = WIDOKI.includes(location.hash.slice(1).split(':')[0]) ? location.hash.slice(1).split(':')[0] : 'start';
@@ -3148,10 +3382,10 @@ function nawiguj() {
   if (MODULY[v] && MODULY[v].wejscie) MODULY[v].wejscie();
   if (biezacy !== null) window.scrollTo(0, 0);
   biezacy = v;
-  document.title = { stratne: 'Kodowanie stratne · W2', glos: 'Ile bitów ma Twój głos? · W2', mapa: 'Mapa pojęć · W2', start: 'Wykład 2 · ćwiczenia', entropia: 'Entropia · W2', kody: 'Huffman i Shannon–Fano · W2', pracownia: 'Pracownia kodów · W2', szum: 'Szum i redundancja · W2', litera: 'Następna litera · W2', dna: 'Kod genetyczny · W2', hick: 'Hick–Hyman · W2', ustawienia: 'Ustawienia prowadzącego · W2' }[v];
+  document.title = { wiadomosc: 'Wiadomość dźwiękiem · W2', stratne: 'Kodowanie stratne · W2', glos: 'Ile bitów ma Twój głos? · W2', mapa: 'Mapa pojęć · W2', start: 'Wykład 2 · ćwiczenia', entropia: 'Entropia · W2', kody: 'Huffman i Shannon–Fano · W2', pracownia: 'Pracownia kodów · W2', szum: 'Szum i redundancja · W2', litera: 'Następna litera · W2', dna: 'Kod genetyczny · W2', hick: 'Hick–Hyman · W2', ustawienia: 'Ustawienia prowadzącego · W2' }[v];
 }
 Grupa.init();
-Entropia.init(); Pracownia.init(); Szum.init(); Kody.init(); Hick.init(); Litera.init(); Gen.init(); Glos.init(); Stratne.init(); Ustawienia.init();
+Entropia.init(); Pracownia.init(); Szum.init(); Kody.init(); Hick.init(); Litera.init(); Gen.init(); Glos.init(); Stratne.init(); Wiadomosc.init(); Ustawienia.init();
 window.addEventListener('hashchange', nawiguj);
 nawiguj();
 </script>
