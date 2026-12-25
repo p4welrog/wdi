@@ -3362,12 +3362,15 @@ const Mora = (() => {
   const prazkow = (k) => `${nf(k, 1)} ${Number.isInteger(k) ? (k === 1 ? 'pas' : k % 10 >= 2 && k % 10 <= 4 && (k % 100 < 12 || k % 100 > 14) ? 'pasy' : 'pasów') : 'pasa'}`;
   const zwin = (f) => f - n * Math.round(f / n);            // częstotliwość po próbkowaniu, od −n/2 do n/2
   const stan = () => { const f = +$('#moF').value, k = +$('#moK').value * Math.PI / 180, fx = f * Math.cos(k), fy = f * Math.sin(k); return { f, k, fx, fy, gx: zwin(fx), gy: zwin(fy), fil: $('#moFil').checked }; };
-  /** Rysuje w siatce m × m pikseli wzór o podanych częstotliwościach; faza liczona w środku piksela. */
+  /** Rysuje w siatce m × m pikseli wzór o podanych częstotliwościach; faza liczona w środku piksela.
+   *  Sinus, nie cosinus: na granicy (np. 48 prążków, 32 piksele) piksele trafiają w środki jasnych i ciemnych pasów, a nie w połowę między nimi. */
   function wzor(cv, m, fx, fy, amp) {
     cv.width = cv.height = m; const c = cv.getContext('2d'), im = c.createImageData(m, m);
-    for (let y = 0; y < m; y++) for (let x = 0; x < m; x++) { const v = 128 + 112 * amp * Math.cos(2 * Math.PI * (fx * (x + .5) + fy * (y + .5)) / m), a = 4 * (y * m + x); im.data[a] = v * .55 + 90; im.data[a + 1] = v * .75 + 55; im.data[a + 2] = v * .6 + 95; im.data[a + 3] = 255; }
+    for (let y = 0; y < m; y++) for (let x = 0; x < m; x++) { const v = 128 + 112 * amp * Math.sin(2 * Math.PI * (fx * (x + .5) + fy * (y + .5)) / m), a = 4 * (y * m + x); im.data[a] = v * .55 + 90; im.data[a + 1] = v * .75 + 55; im.data[a + 2] = v * .6 + 95; im.data[a + 3] = 255; }
     c.putImageData(im, 0, 0);
   }
+  /** „2,03 piksela”, „1 piksel”, „8 pikseli”; blisko dwóch dwa miejsca po przecinku, żeby nie wyszło „2 to więcej niż dwa”. */
+  const pikseli = (v) => { const q = v > 2 && v < 2.1 ? Math.ceil(v * 100 - 1e-9) / 100 : Math.round(v * 10) / 10; return `${nf(q, 2)} ${!Number.isInteger(q) ? 'piksela' : q === 1 ? 'piksel' : q >= 2 && q <= 4 ? 'piksele' : 'pikseli'}`; };
   const rachunek = (f) => { const w = Math.round(f / n), d = f - w * n, wn = w === 1 ? `${n}` : `${w} · ${n}`; return d < 0 ? ` To ${wn} − ${f} = ${-d}.` : ` To ${f} − ${wn} = ${d}.`; };
   function obraz() {
     const s = stan(), za = Math.abs(s.fx) >= n / 2 || Math.abs(s.fy) >= n / 2, amp = s.fil && za ? 0 : 1, ile = Math.hypot(s.gx, s.gy);
@@ -3376,16 +3379,16 @@ const Mora = (() => {
     const m = document.createElement('canvas'); wzor(m, n, s.fx, s.fy, amp);          // zapis: jedna próbka na piksel
     const zap = $('#moZap'), P = n * Math.max(2, Math.ceil(W / n)); zap.width = zap.height = P; const c = zap.getContext('2d'); c.imageSmoothingEnabled = false; c.drawImage(m, 0, 0, P, P);
     $('#moPod').textContent = `Zapis: ${n} × ${n} pikseli`;
-    const gran = Math.abs(s.f - n / 2) < 1e-9 && s.k === 0;
-    $('#moOpis').textContent = gran ? `Dokładnie dwa piksele na prążek. To przypadek graniczny: wynik zależy od tego, w które miejsce prążka trafi piksel${s.fil ? ', dlatego filtr już go usuwa' : ''}.`
-      : !za ? `Na prążek przypada ${nf(n / s.f, 1)} piksela. To więcej niż dwa, więc zapis oddaje prawdziwe prążki, choć widać kwadraciki.`
+    const gran = s.k === 0 && Math.abs(s.gx) === n / 2, los = 'Tu piksele trafiają w środki jasnych i ciemnych pasów. Gdyby przesunąć materiał o ćwierć prążka, zapis byłby jednolicie szary.';
+    $('#moOpis').textContent = gran && s.f === n / 2 ? `Dokładnie dwa piksele na prążek. To przypadek graniczny: wynik zależy od tego, w które miejsce prążka trafi piksel${s.fil ? ', dlatego filtr już go usuwa.' : '. ' + los}`
+      : !za ? `${s.k ? 'W wierszu na' : 'Na'} prążek ${n / s.fx === 4 || n / s.fx === 3 ? 'przypadają' : 'przypada'} ${pikseli(n / s.fx)}. To więcej niż dwa, więc zapis oddaje prawdziwe prążki, choć widać kwadraciki.`
       : s.fil ? 'Prążki są za drobne na tyle pikseli, więc filtr je usunął. Zostaje gładki, uśredniony kolor. Szczegółu nie ma, ale nie ma też fałszywego wzoru.'
       : ile < .05 ? 'Każdy piksel trafia w to samo miejsce prążka, więc zapis pokazuje jednolity kolor.'
-      : `Na prążek przypada tylko ${nf(n / s.f, 1)} piksela. Zapis pokazuje ${prazkow(Math.round(ile * 10) / 10)}, a na materiale jest ich ${s.f}.` + (s.k === 0 ? rachunek(s.f) : ' Pasy biegną też w innym kierunku niż prążki.');
+      : `Na prążek przypada tylko ${pikseli(n / s.f)}. Zapis pokazuje ${prazkow(Math.round(ile * 10) / 10)}, a na materiale jest ich ${s.f}.` + (gran ? `${rachunek(s.f)} To dokładnie połowa z ${n}, czyli przypadek graniczny. ${los}` : s.k === 0 ? rachunek(s.f) : ' Pasy biegną też w innym kierunku niż prążki.');
     // dźwięk: te same liczby razy 50, bez przechylenia
-    const f = s.f * KROT, fs = n * KROT, g = Math.abs(zwin(s.f)) * KROT;
-    $('#moDzOp').textContent = `Pomnóż obie liczby przez ${KROT}: ton ${nf(f)} Hz zapisany ${nf(fs)} próbkami na sekundę. ` + (s.f === n / 2 ? 'Leży dokładnie na granicy, więc przy odtwarzaniu znika.' : s.f < n / 2 ? 'Mieści się poniżej połowy, więc po zapisie brzmi tak samo.' : s.fil ? 'Jest za wysoki, więc filtr go usuwa i zostaje cisza.' : g ? `Po zapisie słychać ${nf(g)} Hz, czyli fałszywy, niższy ton.` : 'Każda próbka wypada w tym samym miejscu fali, więc zostaje cisza.');
-    $('#moGraj [data-g="zap"]').disabled = s.f === n / 2 || (s.f > n / 2 && (s.fil || !g));
+    const f = s.f * KROT, fs = n * KROT, g = Math.abs(zwin(s.f)) * KROT, naGr = g === fs / 2;
+    $('#moDzOp').textContent = `Pomnóż obie liczby przez ${KROT}: ton ${nf(f)} Hz zapisany ${nf(fs)} próbkami na sekundę. ` + (naGr && !s.fil ? `${s.f === n / 2 ? 'Leży' : `Po zapisie wypada na ${nf(g)} Hz, czyli`} dokładnie na granicy. Zależnie od chwili pobrania próbek zostaje cały ton, jego część albo cisza, więc nie ma jednego wyniku do odtworzenia.` : s.f < n / 2 ? 'Mieści się poniżej połowy, więc po zapisie brzmi tak samo.' : s.fil ? s.f === n / 2 ? 'Leży dokładnie na granicy, więc filtr go usuwa i zostaje cisza.' : 'Jest za wysoki, więc filtr go usuwa i zostaje cisza.' : g ? `Po zapisie słychać ${nf(g)} Hz, czyli fałszywy, niższy ton.` : 'Każda próbka wypada w tym samym miejscu fali, więc zostaje cisza.');
+    $('#moGraj [data-g="zap"]').disabled = naGr || (s.f > n / 2 && (s.fil || !g));
     return { f, g };
   }
   function dudnienia() {
