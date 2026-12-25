@@ -215,6 +215,21 @@ pre.kod { --violet: #6d5a8c; --kod-tekst: #23704f; --kod-liczba: #8a560c; --kod-
 .kod .ks { color: var(--accent); font-weight: 600; } .kod .kn { color: var(--violet); } .kod .kt { color: var(--kod-tekst); }
 .kod .kl { color: var(--kod-liczba); } .kod .kk { color: var(--kod-kom); }
 .kod > .cur [class^="k"] { color: inherit; }
+/* zapis algorytmu: Tekst / Klocki / Python; klocki wyglądają jak w podręczniku */
+.seg.zapis { margin-bottom: 10px; } .seg.zapis button { min-height: 44px; font-size: 1rem; }
+pre.kod b { font-weight: 800; }
+pre.kod:has(> .ps) { background: none; border: 0; padding: 0; }
+pre.kod > .ps { display: block; padding: 0; width: fit-content; max-width: 100%; white-space: pre-wrap; font-size: 1rem; line-height: 1.45; color: #1a1a1a; }
+.ps .wc { font-size: 0; }
+.ps .in, .ps .ob, .ps .gl, .ps .wn { display: block; }
+.ps .in { width: fit-content; background: var(--b); border-radius: 6px; padding: 5px 14px 5px 12px; box-shadow: inset 0 -2px 0 rgba(0,0,0,.13); }
+.ps .ob { background: var(--b); border-radius: 8px; padding-bottom: 12px; box-shadow: inset 0 -2px 0 rgba(0,0,0,.13); }
+.ps .in + .in, .ps .in + .ob, .ps .ob + .in, .ps .ob + .ob { margin-top: 3px; }
+.ps .gl { padding: 6px 14px 6px 12px; border-radius: 6px; }
+.ps .wn { margin-left: 14px; background: var(--surface); border-radius: 7px 0 0 7px; padding: 4px 0 4px 4px; }
+.ps .fun { --b: #f3b6c0; } .ps .petla { --b: #f2b24c; } .ps .war { --b: #c6b3ea; } .ps .instr { --b: #a9cdf0; } .ps .zwr { --b: #9fd9b9; }
+.ps .cur { background: var(--text); color: var(--surface); }
+.ps .zly { box-shadow: inset 5px 0 0 #b3261e; }
 .zm { display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0; }
 .zm .box { border: 1px solid var(--border); border-radius: var(--radius); padding: 6px 14px; background: var(--surface-2); min-width: 90px; }
 .zm .box .k { font-size: .86rem; color: var(--muted); font-family: var(--mono); }
@@ -553,7 +568,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 <!-- ═══════════════════ 1. SCHEMAT I KOD ═══════════════════ -->
 <section id="v-schemat" hidden>
   <h2>1. Schemat i kod</h2>
-  <p class="lead">Ten sam algorytm w dwóch zapisach naraz. Każdy krok podświetla blok schematu i odpowiadającą mu linię Pythona. Obserwuj, jak zmieniają się zmienne.</p>
+  <p class="lead">Ten sam algorytm w dwóch zapisach naraz. Każdy krok podświetla blok schematu i odpowiadające mu miejsce w kodzie. Obserwuj, jak zmieniają się zmienne. Python możesz przełączyć na pseudokod: zwykły tekst albo kolorowe klocki.</p>
   <aside class="pulapka" aria-label="Pułapka"><div><p class="pul-tyt">Pułapka! <span>kolejność przypisań</span></p><p>Zapis <code>a = b</code>, a potem <code>b = a % b</code> psuje NWD: w drugim wierszu <code>a</code> jest już zmienione, więc reszta wychodzi 0. Dla (252, 105) wersja błędna zwraca 105 zamiast 21. Poprawnie: <code>a, b = b, a % b</code>.</p><p class="pul-zr">Wykład 6, slajd 11</p></div></aside>
 
   <div class="card">
@@ -577,6 +592,11 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
     <div class="sk-grid">
       <div><svg class="flow" id="skSvg" role="img" aria-label="Schemat blokowy algorytmu"></svg></div>
       <div>
+        <div class="seg zapis" id="skZapis" role="group" aria-label="Zapis algorytmu">
+          <button type="button" data-w="tekst" aria-pressed="false">Tekst</button>
+          <button type="button" data-w="klocki" aria-pressed="false">Klocki</button>
+          <button type="button" data-w="python" aria-pressed="true">Python</button>
+        </div>
         <pre class="kod" id="skKod" aria-label="Kod w Pythonie"></pre>
         <div class="zm">
           <div class="box" id="skVa"><div class="k">a</div><div class="v">—</div></div>
@@ -762,7 +782,12 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
         <div id="bsStatus" class="alert" hidden role="status"></div>
         <div class="niez" id="bsNiez" aria-live="polite"></div>
       </div>
-      <div><pre class="kod" id="bsKod"></pre></div>
+      <div><div class="seg zapis" id="bsZapis" role="group" aria-label="Zapis algorytmu">
+          <button type="button" data-w="tekst" aria-pressed="false">Tekst</button>
+          <button type="button" data-w="klocki" aria-pressed="false">Klocki</button>
+          <button type="button" data-w="python" aria-pressed="true">Python</button>
+        </div>
+        <pre class="kod" id="bsKod" aria-label="Kod w Pythonie"></pre></div>
     </div>
     <div class="scroll-x" style="margin-top: 8px"><table class="t" id="bsSlad"></table></div>
   </div>
@@ -1029,6 +1054,43 @@ const koloruj = (() => {
     return out;
   };
 })();
+// Zapisy algorytmu: Tekst / Klocki / Python. Wiersz pseudokodu to [tekst, numer odpowiadającego mu wiersza Pythona].
+// Podział na klocki jak pseudokod_bloki() w generatorze podręcznika.
+const STER = /^(funkcja|dopóki|dla każde(?:go|j)|dla|w przeciwnym razie, jeśli|w przeciwnym razie|jeśli|zwróć|zamień)(?![\p{L}])/u;
+function zapisKodu(pre, przyciski) {
+  let d = null, tryb = 'python', cur = -1;
+  const wciecie = (w) => w.length - w.trimStart().length;
+  const pogrub = (t) => { const m = STER.exec(t); return m ? [el('b', { text: m[0] }), t.slice(m[0].length)] : [t]; };
+  const rodzaj = (t) => t.startsWith('funkcja') ? 'fun' : /^(dopóki|dla )/.test(t) ? 'petla' : /^(jeśli|w przeciwnym razie)/.test(t) ? 'war' : t.startsWith('zwróć') ? 'zwr' : 'instr';
+  const zly = (i) => d.zle.includes(i) ? ' zly' : '';
+  const wiersz = (kl, [t, i]) => el('span', { class: kl + zly(i), 'data-l': String(i) }, el('span', { class: 'wc', text: ' '.repeat(wciecie(t)) }), ...pogrub(t.trimStart()), '\n');
+  const klocki = (ww) => {
+    const out = [];
+    for (let i = 0; i < ww.length;) {
+      const t = ww[i][0].trimStart(), r = rodzaj(t), n = wciecie(ww[i][0]);
+      if (!t.endsWith(':')) { out.push(wiersz(`in ${r}`, ww[i++])); continue; }
+      const ob = el('span', { class: `ob ${r}` });
+      do {
+        let j = i + 1;
+        while (j < ww.length && wciecie(ww[j][0]) > n) j++;
+        ob.append(wiersz('gl', ww[i]), el('span', { class: 'wn' }, ...klocki(ww.slice(i + 1, j))));
+        i = j;
+      } while (r === 'war' && i < ww.length && wciecie(ww[i][0]) === n && ww[i][0].trimStart().startsWith('w przeciwnym razie'));
+      out.push(ob);
+    }
+    return out;
+  };
+  const zaznacz = () => { for (const s of $$('[data-l]', pre)) s.classList.toggle('cur', Number(s.dataset.l) === cur); };
+  const rysuj = () => {
+    if (tryb === 'python') pre.replaceChildren(...d.kod.map((t, i) => el('span', { class: zly(i).trim(), 'data-l': String(i) }, ...koloruj(t))));
+    else if (tryb === 'tekst') pre.replaceChildren(...d.pseudo.map(([t, i]) => el('span', { class: zly(i).trim(), 'data-l': String(i) }, ' '.repeat(wciecie(t)), ...pogrub(t.trimStart()))));
+    else pre.replaceChildren(el('span', { class: 'ps' }, ...klocki(d.pseudo)));
+    pre.setAttribute('aria-label', { python: 'Kod w Pythonie', tekst: 'Pseudokod', klocki: 'Pseudokod jako klocki' }[tryb]);
+    zaznacz();
+  };
+  seg(przyciski, (w) => { tryb = w; rysuj(); });
+  return { ustaw(kod, pseudo, zle = []) { d = { kod, pseudo, zle }; rysuj(); }, podswietl(i) { cur = i; zaznacz(); } };
+}
 const SVGNS = 'http://www.w3.org/2000/svg';
 const sv = (tag, attrs = {}, txt) => {
   const e = document.createElementNS(SVGNS, tag);
@@ -1087,6 +1149,7 @@ const Schemat = (() => {
       opis: 'Wersja ze slajdów „Trzy zapisy” i „Schemat blokowy”. Warunek początkowy: a, b ≥ 1.',
       vb: [390, 495],
       kod: ['def nwd(a, b):', '    while a != b:', '        if a > b:', '            a = a - b', '        else:', '            b = b - a', '    return a'],
+      pseudo: [['funkcja nwd(a, b):', 0], ['    dopóki a ≠ b:', 1], ['        jeśli a > b:', 2], ['            a ← a − b', 3], ['        w przeciwnym razie:', 4], ['            b ← b − a', 5], ['    zwróć a', 6]],
       w: {
         start: { k: 'start', t: 'owal', x: 170, y: 25, w: 100, h: 32, txt: 'START', l: 0, nast: 'we' },
         we: { k: 'wczyt', t: 'we', x: 170, y: 80, w: 150, h: 34, txt: 'wczytaj a, b', l: 0, nast: 'd1' },
@@ -1112,6 +1175,7 @@ const Schemat = (() => {
       opis: 'Algorytm Euklidesa ze slajdu „Szybciej: reszta zamiast odejmowań”. Warunek początkowy: a, b ≥ 0, nie oba równe 0.',
       vb: [390, 345],
       kod: ['def nwd(a, b):', '    while b != 0:', '        a, b = b, a % b', '    return a'],
+      pseudo: [['funkcja nwd(a, b):', 0], ['    dopóki b ≠ 0:', 1], ['        r ← a mod b', 2], ['        a ← b', 2], ['        b ← r', 2], ['    zwróć a', 3]],
       w: {
         start: { k: 'start', t: 'owal', x: 170, y: 25, w: 100, h: 32, txt: 'START', l: 0, nast: 'we' },
         we: { k: 'wczyt', t: 'we', x: 170, y: 80, w: 150, h: 34, txt: 'wczytaj a, b', l: 0, nast: 'd1' },
@@ -1132,6 +1196,7 @@ const Schemat = (() => {
       opis: 'Błąd ze slajdu „Częste błędy przy przypisaniu”: dwa osobne przypisania zamiast jednego równoczesnego.',
       vb: [390, 375],
       kod: ['def nwd(a, b):', '    while b != 0:', '        a = b', '        b = a % b', '    return a'],
+      pseudo: [['funkcja nwd(a, b):', 0], ['    dopóki b ≠ 0:', 1], ['        a ← b', 2], ['        b ← a mod b', 3], ['    zwróć a', 4]],
       zle: [2, 3],
       w: {
         start: { k: 'start', t: 'owal', x: 170, y: 25, w: 100, h: 32, txt: 'START', l: 0, nast: 'we' },
@@ -1153,7 +1218,7 @@ const Schemat = (() => {
     },
   };
   const PRZYK = [[252, 105], [51, 36], [10000, 30], [1071, 462], [7, 0]];
-  let war = 'odej', S = null, timer = null;
+  let war = 'odej', S = null, timer = null, zapis = null;
 
   function ksztalt(n) {
     const x0 = n.x - n.w / 2, y0 = n.y - n.h / 2;
@@ -1180,7 +1245,7 @@ const Schemat = (() => {
       g.append(ksztalt(n), sv('text', { x: n.x, y: n.y + 4, 'text-anchor': 'middle' }, n.txt));
       svg.append(g);
     }
-    $('#skKod').replaceChildren(...d.kod.map((t, i) => el('span', { class: (d.zle || []).includes(i) ? 'zly' : '' }, ...koloruj(t))));
+    zapis.ustaw(d.kod, d.pseudo, d.zle);
     $('#skOpis').textContent = d.opis;
   }
 
@@ -1222,7 +1287,7 @@ const Schemat = (() => {
   function rysujStan() {
     for (const g of $$('#skSvg .nd')) g.classList.toggle('cur', !S.koniec && g.dataset.id === S.wezel);
     const n = W[war].w[S.wezel];
-    $$('#skKod > span').forEach((s, i) => s.classList.toggle('cur', !S.koniec && i === n.l && S.wezel !== 'start'));
+    zapis.podswietl(!S.koniec && S.wezel !== 'start' ? n.l : -1);
     const box = (id, v, zm) => { $(`#${id} .v`).textContent = v === null ? '—' : liczba(v); $(`#${id}`).classList.toggle('zmiana', !!zm); };
     box('skVa', S.a, S.zmiana.includes('a'));
     box('skVb', S.b, S.zmiana.includes('b'));
@@ -1254,6 +1319,7 @@ const Schemat = (() => {
     timer = setInterval(() => { krok(); rysujStan(); if (S.koniec) stopGraj(); }, 450);
   }
   function init() {
+    zapis = zapisKodu($('#skKod'), $('#skZapis'));
     seg($('#skWar'), (w) => { war = w; rysujSchemat(); reset(); });
     $('#skPrzyk').replaceChildren(...PRZYK.map(([a, b]) => {
       const btn = el('button', { type: 'button', class: 'btn ghost small', text: `${liczba(a)}, ${b}` });
@@ -1505,6 +1571,11 @@ const Binarne = (() => {
   };
   KOD.lt.linie = KOD.ok.linie.map((l, i) => i === 2 ? '    while lewy < prawy:' : l);
   KOD.mid.linie = KOD.ok.linie.map((l, i) => i === 7 ? '            lewy = srodek' : l);
+  const PSEUDO = [['funkcja szukaj_binarnie(A, x):', 0], ['    lewy ← 0', 1], ['    prawy ← długość A − 1', 1], ['    dopóki lewy ≤ prawy:', 2], ['        srodek ← ⌊(lewy + prawy) / 2⌋', 3],
+    ['        jeśli A[srodek] = x:', 4], ['            zwróć srodek', 5], ['        w przeciwnym razie, jeśli A[srodek] < x:', 6], ['            lewy ← srodek + 1', 7],
+    ['        w przeciwnym razie:', 8], ['            prawy ← srodek − 1', 9], ['    zwróć −1', 10]];
+  const zmien = (nr, t) => PSEUDO.map((w) => w[1] === nr ? [t, nr] : w);
+  KOD.ok.pseudo = PSEUDO; KOD.lt.pseudo = zmien(2, '    dopóki lewy < prawy:'); KOD.mid.pseudo = zmien(7, '            lewy ← srodek');
   let war = 'ok', A = [], x = 0, S = null, posort = true;
 
   function wczytaj() {
@@ -1573,7 +1644,6 @@ const Binarne = (() => {
         el('div', { class: 'cv', text: String(v) }), el('div', { class: 'ci', text: String(i) }), el('div', { class: 'cm', text: S.koniec ? '' : zn }));
     }));
     $('#bsObiegi').textContent = String(S.obiegi);
-    $$('#bsKod > span').forEach((s) => s.classList.remove('cur'));
     const st = $('#bsStatus'), j = A.indexOf(x);
     if (S.koniec) {
       st.hidden = false;
@@ -1587,8 +1657,9 @@ const Binarne = (() => {
     $('#bsKrok').disabled = S.koniec; $('#bsKoniec').disabled = S.koniec;
   }
   function init() {
-    seg($('#bsWar'), (w) => { war = w; $('#bsKod').replaceChildren(...KOD[w].linie.map((t, i) => el('span', { class: KOD[w].zle.includes(i) ? 'zly' : '' }, ...koloruj(t)))); reset(); });
-    $('#bsKod').replaceChildren(...KOD.ok.linie.map((t) => el('span', {}, ...koloruj(t))));
+    const zapis = zapisKodu($('#bsKod'), $('#bsZapis'));
+    seg($('#bsWar'), (w) => { war = w; zapis.ustaw(KOD[w].linie, KOD[w].pseudo, KOD[w].zle); reset(); });
+    zapis.ustaw(KOD.ok.linie, KOD.ok.pseudo);
     const losowa = () => { const s = new Set(); while (s.size < 15) s.add(1 + Math.floor(Math.random() * 99)); return [...s].sort((a, b) => a - b); };
     const przyk = [
       ['Ze slajdu, x = 52', () => [SLAJD, 52]], ['Ze slajdu, x = 20', () => [SLAJD, 20]], ['[1, 2], x = 2', () => [[1, 2], 2]],

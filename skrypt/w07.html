@@ -136,6 +136,19 @@ pre.kod:has(.ps) { background: none; border: 0; padding: 0; }
 .ps .wn { margin-left: 14px; background: var(--bg); border-radius: 7px 0 0 7px; padding: 4px 0 4px 4px; }
 .ps .petla { --b: #f2b24c; } .ps .war { --b: #c6b3ea; } .ps .instr { --b: #a9cdf0; } .ps .zwr { --b: #9fd9b9; }
 @media print { .ps { print-color-adjust: exact; -webkit-print-color-adjust: exact; } }
+/* przełącznik zapisów algorytmu: Tekst / Klocki / Python */
+.ps .fun { --b: #f3b6c0; }
+.zapisy { margin: 1.3em 0 1.6em; }
+.zapisy pre.kod { margin: 0; } .pst b { font-weight: 800; }
+.zapisy .zt { font-weight: 700; margin: .9em 0 .35em; } .zapisy .zn { margin: .6em 0 0; font-size: .95rem; } .zn code { white-space: nowrap; }
+.zapisy .zak:not([hidden]) { display: inline-flex; gap: 4px; padding: 4px; margin-bottom: 10px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; }
+.zak button { font: inherit; font-size: 1rem; font-weight: 600; color: var(--text-2); background: none; border: 0; border-radius: 8px; min-height: 44px; padding: 0 18px; cursor: pointer; }
+.zak button[aria-selected="true"] { background: var(--accent); color: var(--accent-ink); }
+.zak button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 640px) { .ps { width: fit-content; max-width: 100%; white-space: pre-wrap; } .ps .in { width: fit-content; } }
+@media screen { .zapisy.js .zt, .zapisy.js .zapis:not(.akt) { display: none; } }
+.zapisy.jeden:not(.js) .zapis:not(:last-child), .zapisy.jeden:not(.js) .zt { display: none; }
+@media print { .zapisy .zak:not([hidden]), .zapisy.jeden .zapis:not(:last-child), .zapisy.jeden .zt { display: none; } .zapis { break-inside: avoid; } }
 .kod .ks { color: var(--accent); font-weight: 600; } .kod .kn { color: var(--violet); } .kod .kt { color: var(--kod-tekst); }
 .kod .kl { color: var(--kod-liczba); } .kod .kk { color: var(--kod-kom); }
 .small { font-size: .92rem; }
@@ -322,7 +335,34 @@ stos.append(<span class="kt">"kota"</span>)
 stos.pop()           <span class="kk"># 'kota'</span>
 stos[-<span class="kl">1</span>]             <span class="kk"># top: 'ma'</span></code></pre><div class="tx"><p>W Pythonie stosem jest zwykła lista z metodami <code>append</code> i <code>pop</code>. Każda operacja kosztuje <span class="m"><i>O</i>(1)</span>. Stos stoi za przyciskiem Ctrl+Z, przyciskiem „Wstecz” w przeglądarce i wywołaniami funkcji.</p></div></div>
 <h3 id="p8">Czy nawiasy są poprawne?</h3>
-<div class="fr" id="s8"><div class="marg"><a class="sl" href="../slajdy/W07.pdf#page=8" target="_blank" rel="noopener" title="Slajd 8 w PDF">slajd 8</a></div><div class="tx"><p>Klasyczne zastosowanie stosu to sprawdzanie nawiasów. Ostatni otwarty nawias musi zamknąć się <strong>pierwszy</strong>, a to dokładnie zasada stosu. Funkcja odkłada nawiasy otwierające na stos, a przy zamykającym zdejmuje wierzch i sprawdza, czy pasuje.</p></div><pre class="kod"><code><span class="ks">def</span> <span class="kn">nawiasy_ok</span>(tekst):
+<div class="fr" id="s8"><div class="marg"><a class="sl" href="../slajdy/W07.pdf#page=8" target="_blank" rel="noopener" title="Slajd 8 w PDF">slajd 8</a></div><div class="tx"><p>Klasyczne zastosowanie stosu to sprawdzanie nawiasów. Ostatni otwarty nawias musi zamknąć się <strong>pierwszy</strong>, a to dokładnie zasada stosu. Funkcja odkłada nawiasy otwierające na stos, a przy zamykającym zdejmuje wierzch i sprawdza, czy pasuje.</p></div><div class="zapisy jeden" data-start="python"><div class="zak" role="tablist" aria-label="Zapis algorytmu" hidden><button type="button" role="tab" id="zz1-tekst" aria-controls="zp1-tekst">Tekst</button><button type="button" role="tab" id="zz1-klocki" aria-controls="zp1-klocki">Klocki</button><button type="button" role="tab" id="zz1-python" aria-controls="zp1-python">Python</button></div><div class="zapis" id="zp1-tekst"><p class="zt">Tekst</p><pre class="kod pst"><code><b>funkcja</b> nawiasy_ok(tekst):
+    stos ← pusty stos
+    <b>dla każdego</b> znaku z w napisie tekst:
+        <b>jeśli</b> z to nawias otwierający:
+            połóż z na stosie
+        <b>w przeciwnym razie, jeśli</b> z to nawias zamykający:
+            <b>jeśli</b> stos jest pusty:
+                <b>zwróć</b> fałsz
+            o ← zdejmij nawias ze stosu
+            <b>jeśli</b> o nie pasuje do z:
+                <b>zwróć</b> fałsz
+    <b>jeśli</b> stos jest pusty:
+        <b>zwróć</b> prawdę
+    <b>zwróć</b> fałsz</code></pre><p class="zn"><b>x ← 5</b>: przypisz x wartość 5 (w Pythonie <code>x = 5</code>).</p></div><div class="zapis" id="zp1-klocki"><p class="zt">Klocki</p><pre class="kod"><code><span class="ps"><span class="ob fun"><span class="gl"><b>funkcja</b> nawiasy_ok(tekst):
+</span><span class="wn"><span class="in instr"><span class="wc">    </span>stos ← pusty stos
+</span><span class="ob petla"><span class="gl"><span class="wc">    </span><b>dla każdego</b> znaku z w napisie tekst:
+</span><span class="wn"><span class="ob war"><span class="gl"><span class="wc">        </span><b>jeśli</b> z to nawias otwierający:
+</span><span class="wn"><span class="in instr"><span class="wc">            </span>połóż z na stosie
+</span></span><span class="gl"><span class="wc">        </span><b>w przeciwnym razie, jeśli</b> z to nawias zamykający:
+</span><span class="wn"><span class="ob war"><span class="gl"><span class="wc">            </span><b>jeśli</b> stos jest pusty:
+</span><span class="wn"><span class="in zwr"><span class="wc">                </span><b>zwróć</b> fałsz
+</span></span></span><span class="in instr"><span class="wc">            </span>o ← zdejmij nawias ze stosu
+</span><span class="ob war"><span class="gl"><span class="wc">            </span><b>jeśli</b> o nie pasuje do z:
+</span><span class="wn"><span class="in zwr"><span class="wc">                </span><b>zwróć</b> fałsz
+</span></span></span></span></span></span></span><span class="ob war"><span class="gl"><span class="wc">    </span><b>jeśli</b> stos jest pusty:
+</span><span class="wn"><span class="in zwr"><span class="wc">        </span><b>zwróć</b> prawdę
+</span></span></span><span class="in zwr"><span class="wc">    </span><b>zwróć</b> fałsz
+</span></span></span></span></code></pre><p class="zn"><b>x ← 5</b>: przypisz x wartość 5 (w Pythonie <code>x = 5</code>).</p></div><div class="zapis" id="zp1-python"><p class="zt">Python</p><pre class="kod"><code><span class="ks">def</span> <span class="kn">nawiasy_ok</span>(tekst):
     para = {<span class="kt">")"</span>: <span class="kt">"("</span>, <span class="kt">"]"</span>: <span class="kt">"["</span>, <span class="kt">"}"</span>: <span class="kt">"{"</span>}
     stos = []
     <span class="ks">for</span> z <span class="ks">in</span> tekst:
@@ -333,7 +373,7 @@ stos[-<span class="kl">1</span>]             <span class="kk"># top: 'ma'</span>
                 <span class="ks">return</span> <span class="ks">False</span>
             <span class="ks">if</span> stos.pop() != para[z]:
                 <span class="ks">return</span> <span class="ks">False</span>
-    <span class="ks">return</span> <span class="ks">not</span> stos</code></pre><figure class="tabela"><figcaption><span class="nr">Tabela 7.2.</span> Wyniki funkcji nawiasy_ok dla kilku napisów</figcaption><div class="tab"><table><tr><th>wejście</th><th>wynik</th></tr><tr><td><code>([]{})</code></td><td><code>True</code></td></tr><tr><td><code>([)]</code></td><td><code>False</code> — zły rodzaj</td></tr><tr><td><code>((</code></td><td><code>False</code> — stos niepusty</td></tr><tr><td><code>())</code></td><td><code>False</code> — pusty stos</td></tr></table></div></figure><aside class="akson m-neutralna"><img src="rys/akson-neutralna.svg" alt="" width="44" height="44"><div><span class="rl">Akson · Na co dzień</span> Tak samo edytor kodu podświetla pary nawiasów, a Python zgłasza <code>SyntaxError</code>.</div></aside><div class="tx"><p>Prześledź napis <code>([)]</code>: po <code>(</code> i <code>[</code> na stosie leżą <code>(</code> i <code>[</code>. Przychodzi <code>)</code>, zdejmujemy <code>[</code>, który nie pasuje do <code>)</code>, więc wynik to <code>False</code>.</p></div><div class="cwicz"><a class="karta" href="../w07.html#nawiasy"><span class="et">Ćwiczenie na stronie</span><strong>Nawiasy i zdania →</strong><span class="op">Sprawdzanie nawiasów krok po kroku ze stosem na widoku. Potem pomiar: zdania z coraz głębiej zagnieżdżonymi zdaniami podrzędnymi — trafność i czas czytania, także dla całej sali.</span><span class="meta">ok. 8 min · slajdy „Przykład: czy nawiasy są poprawne?” i „Zdania jak nawiasy”</span></a></div></div>
+    <span class="ks">return</span> <span class="ks">not</span> stos</code></pre></div></div><figure class="tabela"><figcaption><span class="nr">Tabela 7.2.</span> Wyniki funkcji nawiasy_ok dla kilku napisów</figcaption><div class="tab"><table><tr><th>wejście</th><th>wynik</th></tr><tr><td><code>([]{})</code></td><td><code>True</code></td></tr><tr><td><code>([)]</code></td><td><code>False</code> — zły rodzaj</td></tr><tr><td><code>((</code></td><td><code>False</code> — stos niepusty</td></tr><tr><td><code>())</code></td><td><code>False</code> — pusty stos</td></tr></table></div></figure><aside class="akson m-neutralna"><img src="rys/akson-neutralna.svg" alt="" width="44" height="44"><div><span class="rl">Akson · Na co dzień</span> Tak samo edytor kodu podświetla pary nawiasów, a Python zgłasza <code>SyntaxError</code>.</div></aside><div class="tx"><p>Prześledź napis <code>([)]</code>: po <code>(</code> i <code>[</code> na stosie leżą <code>(</code> i <code>[</code>. Przychodzi <code>)</code>, zdejmujemy <code>[</code>, który nie pasuje do <code>)</code>, więc wynik to <code>False</code>.</p></div><div class="cwicz"><a class="karta" href="../w07.html#nawiasy"><span class="et">Ćwiczenie na stronie</span><strong>Nawiasy i zdania →</strong><span class="op">Sprawdzanie nawiasów krok po kroku ze stosem na widoku. Potem pomiar: zdania z coraz głębiej zagnieżdżonymi zdaniami podrzędnymi — trafność i czas czytania, także dla całej sali.</span><span class="meta">ok. 8 min · slajdy „Przykład: czy nawiasy są poprawne?” i „Zdania jak nawiasy”</span></a></div></div>
 <h3 id="p9">Kolejka</h3>
 <div class="fr" id="s9"><div class="marg"><a class="sl" href="../slajdy/W07.pdf#page=9" target="_blank" rel="noopener" title="Slajd 9 w PDF">slajd 9</a></div><div class="tx"><p>Druga struktura to kolejka. Intuicja: kolejka w sklepie, do której dochodzimy na koniec, a obsługiwany jest początek. Pierwszy element, który wszedł, wychodzi pierwszy (FIFO, <em>first in, first out</em>).</p></div><figure class="tabela"><figcaption><span class="nr">Tabela 7.3.</span> Operacje kolejki</figcaption><div class="tab"><table><tr><th>operacja</th><th>działanie</th></tr><tr><td><code>enqueue(x)</code></td><td>dopisz <code>x</code> na końcu</td></tr><tr><td><code>dequeue()</code></td><td>usuń i zwróć początek</td></tr><tr><td><code>front()</code></td><td>podejrzyj początek</td></tr></table></div></figure><pre class="kod"><code><span class="ks">from</span> collections <span class="ks">import</span> deque
 kolejka = deque()
@@ -398,13 +438,26 @@ glowa = Wezel(<span class="kl">1</span>, glowa)  <span class="kk"># na początek
         <span class="ks">return</span> <span class="kl">1</span>
     <span class="ks">return</span> n * silnia(n - <span class="kl">1</span>)</code></pre><figure class="tabela"><figcaption><span class="nr">Tabela 7.6.</span> Stos wywołań dla silnia(3)</figcaption><div class="tab"><table><tr><th>stos (wierzch u góry)</th><th>zwraca</th></tr><tr><td><code>silnia(0)</code></td><td>1</td></tr><tr><td><code>silnia(1)</code></td><td>1 · 1 = 1</td></tr><tr><td><code>silnia(2)</code></td><td>2 · 1 = 2</td></tr><tr><td><code>silnia(3)</code></td><td>3 · 2 = 6</td></tr></table></div></figure><div class="tx"><p>Każde wywołanie czeka na wynik następnego, a Python odkłada czekające wywołania na <a class="poj" href="../w07.html#mapa:wywolania" title="Mapa pojęć: Stos wywołań"><strong>stos wywołań</strong></a>. Gdy dochodzi do przypadku bazowego, wywołania zdejmowane są ze stosu w odwrotnej kolejności.</p><figure class="rys ilu"><img src="rys/w07-50d6cee45c.svg" alt="Pudełko silnia(3), w nim silnia(2), w nim silnia(1), a w środku silnia(0) = 1. Wyniki 1, 2 i 6 wychodzą na zewnątrz." width="700" height="315" decoding="async"><figcaption><span class="nr">Rysunek 7.4.</span> Rekurencja jak pudełko w pudełku. Dopiero najmniejsze daje odpowiedź od razu.</figcaption></figure></div></div>
 <h3 id="p18">Szybkie potęgowanie</h3>
-<div class="fr" id="s18"><div class="marg"><a class="sl" href="../slajdy/W07.pdf#page=18" target="_blank" rel="noopener" title="Slajd 18 w PDF">slajd 18</a></div><div class="tx"><p>Jak policzyć <span class="m"><i>x</i><sup><i>n</i></sup></span>? Naiwnie potrzeba <span class="m"><i>n</i> − 1</span> mnożeń. Szybciej: <span class="m"><i>x</i><sup>10</sup> = (<i>x</i><sup>5</sup>)<sup>2</sup></span>, a <span class="m"><i>x</i><sup>5</sup> = <i>x</i> · (<i>x</i><sup>2</sup>)<sup>2</sup></span>. Za każdym razem wykładnik zmniejsza się o połowę.</p></div><pre class="kod"><code><span class="ks">def</span> <span class="kn">potega</span>(x, n):
+<div class="fr" id="s18"><div class="marg"><a class="sl" href="../slajdy/W07.pdf#page=18" target="_blank" rel="noopener" title="Slajd 18 w PDF">slajd 18</a></div><div class="tx"><p>Jak policzyć <span class="m"><i>x</i><sup><i>n</i></sup></span>? Naiwnie potrzeba <span class="m"><i>n</i> − 1</span> mnożeń. Szybciej: <span class="m"><i>x</i><sup>10</sup> = (<i>x</i><sup>5</sup>)<sup>2</sup></span>, a <span class="m"><i>x</i><sup>5</sup> = <i>x</i> · (<i>x</i><sup>2</sup>)<sup>2</sup></span>. Za każdym razem wykładnik zmniejsza się o połowę.</p></div><div class="zapisy jeden" data-start="python"><div class="zak" role="tablist" aria-label="Zapis algorytmu" hidden><button type="button" role="tab" id="zz2-tekst" aria-controls="zp2-tekst">Tekst</button><button type="button" role="tab" id="zz2-klocki" aria-controls="zp2-klocki">Klocki</button><button type="button" role="tab" id="zz2-python" aria-controls="zp2-python">Python</button></div><div class="zapis" id="zp2-tekst"><p class="zt">Tekst</p><pre class="kod pst"><code><b>funkcja</b> potega(x, n):
+    <b>jeśli</b> n = 0:
+        <b>zwróć</b> 1
+    h ← potega(x, ⌊n / 2⌋)
+    <b>jeśli</b> n mod 2 = 0:
+        <b>zwróć</b> h · h
+    <b>zwróć</b> x · h · h</code></pre><p class="zn"><b>⌊n / 2⌋</b>: wynik dzielenia zaokrąglony w dół (<code>n // 2</code>); <b>n mod 2</b>: reszta z dzielenia (<code>n % 2</code>).</p></div><div class="zapis" id="zp2-klocki"><p class="zt">Klocki</p><pre class="kod"><code><span class="ps"><span class="ob fun"><span class="gl"><b>funkcja</b> potega(x, n):
+</span><span class="wn"><span class="ob war"><span class="gl"><span class="wc">    </span><b>jeśli</b> n = 0:
+</span><span class="wn"><span class="in zwr"><span class="wc">        </span><b>zwróć</b> 1
+</span></span></span><span class="in instr"><span class="wc">    </span>h ← potega(x, ⌊n / 2⌋)
+</span><span class="ob war"><span class="gl"><span class="wc">    </span><b>jeśli</b> n mod 2 = 0:
+</span><span class="wn"><span class="in zwr"><span class="wc">        </span><b>zwróć</b> h · h
+</span></span></span><span class="in zwr"><span class="wc">    </span><b>zwróć</b> x · h · h
+</span></span></span></span></code></pre><p class="zn"><b>⌊n / 2⌋</b>: wynik dzielenia zaokrąglony w dół (<code>n // 2</code>); <b>n mod 2</b>: reszta z dzielenia (<code>n % 2</code>).</p></div><div class="zapis" id="zp2-python"><p class="zt">Python</p><pre class="kod"><code><span class="ks">def</span> <span class="kn">potega</span>(x, n):
     <span class="ks">if</span> n == <span class="kl">0</span>:
         <span class="ks">return</span> <span class="kl">1</span>
     h = potega(x, n // <span class="kl">2</span>)   <span class="kk"># połowa</span>
     <span class="ks">if</span> n % <span class="kl">2</span> == <span class="kl">0</span>:
         <span class="ks">return</span> h * h
-    <span class="ks">return</span> x * h * h</code></pre><figure class="tabela"><figcaption><span class="nr">Tabela 7.7.</span> Liczba mnożeń przy potęgowaniu naiwnym i szybkim</figcaption><div class="tab"><table><tr><th class="pr"><span class="m"><i>n</i></span></th><th class="pr">mnożenia naiwnie</th><th class="pr">w tym kodzie</th></tr><tr><td class="pr">10</td><td class="pr">9</td><td class="pr">6</td></tr><tr><td class="pr">1000</td><td class="pr">999</td><td class="pr">16</td></tr><tr><td class="pr"><span class="m">10<sup>6</sup></span></td><td class="pr">999 999</td><td class="pr">27</td></tr></table></div></figure><div class="tx"><p>Liczba mnożeń rośnie jak <span class="m"><span class="mt">log</span> <sub>2</sub><i>n</i></span>, więc złożoność to <span class="m"><i>O</i>(<span class="mt">log</span> <i>n</i>)</span>.</p></div></div>
+    <span class="ks">return</span> x * h * h</code></pre></div></div><figure class="tabela"><figcaption><span class="nr">Tabela 7.7.</span> Liczba mnożeń przy potęgowaniu naiwnym i szybkim</figcaption><div class="tab"><table><tr><th class="pr"><span class="m"><i>n</i></span></th><th class="pr">mnożenia naiwnie</th><th class="pr">w tym kodzie</th></tr><tr><td class="pr">10</td><td class="pr">9</td><td class="pr">6</td></tr><tr><td class="pr">1000</td><td class="pr">999</td><td class="pr">16</td></tr><tr><td class="pr"><span class="m">10<sup>6</sup></span></td><td class="pr">999 999</td><td class="pr">27</td></tr></table></div></figure><div class="tx"><p>Liczba mnożeń rośnie jak <span class="m"><span class="mt">log</span> <sub>2</sub><i>n</i></span>, więc złożoność to <span class="m"><i>O</i>(<span class="mt">log</span> <i>n</i>)</span>.</p></div></div>
 <h3 id="p19">Częste błędy w rekurencji</h3>
 <div class="fr" id="s19"><div class="marg"><a class="sl" href="../slajdy/W07.pdf#page=19" target="_blank" rel="noopener" title="Slajd 19 w PDF">slajd 19</a><span class="plak">NST: do samodzielnej pracy</span></div><div class="tx"><p>Rekurencja ma dwie typowe pułapki.</p></div><div class="ramka uw"><div class="rl">Uwaga — częsty błąd<span class="rn"> — brak przypadku bazowego</span></div><p>Bez <code>if n == 0</code> funkcja wywołuje się bez końca. Python przerywa po ok. 1000 poziomach: <code>RecursionError</code>.</p></div><div class="ramka uw"><div class="rl">Uwaga — częsty błąd<span class="rn"> — powtarzające się podproblemy</span></div><p><pre class="kod"><code><span class="ks">def</span> <span class="kn">fib</span>(n):
     <span class="ks">if</span> n &lt; <span class="kl">2</span>:
@@ -637,6 +690,27 @@ DZIALANIA = {<span class="kt">"+"</span>: op.add, <span class="kt">"-"</span>: o
   matchMedia('(min-width: 1320px)').addEventListener('change', () => ustaw(false));
   zaznacz();
 })();
+</script>
+<script>
+// Przełącznik zapisów algorytmu: karty (role=tab), strzałki, Home i End
+for (const z of document.querySelectorAll('.zapisy')) {
+  const karty = [...z.querySelectorAll('[role=tab]')], pola = karty.map(k => document.getElementById(k.getAttribute('aria-controls')));
+  const wybierz = (i, fokus) => {
+    karty.forEach((k, j) => { k.setAttribute('aria-selected', String(i === j)); k.tabIndex = i === j ? 0 : -1; pola[j].classList.toggle('akt', i === j); });
+    if (fokus) karty[i].focus();
+  };
+  karty.forEach((k, i) => {
+    pola[i].setAttribute('role', 'tabpanel'); pola[i].setAttribute('aria-labelledby', k.id);
+    k.addEventListener('click', () => wybierz(i));
+    k.addEventListener('keydown', e => {
+      const n = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: karty.length - 1 }[e.key];
+      if (n === undefined) return;
+      e.preventDefault(); wybierz((n + karty.length) % karty.length, true);
+    });
+  });
+  z.querySelector('.zak').hidden = false; z.classList.add('js');
+  wybierz(Math.max(0, karty.findIndex(k => k.id.endsWith('-' + z.dataset.start))));
+}
 </script>
 </body>
 </html>
