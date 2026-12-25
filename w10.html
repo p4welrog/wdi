@@ -446,6 +446,37 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 .pulapka .pul-zr { color: var(--muted); font-size: .86rem; margin-top: 4px; }
 .pulapka code { font-family: var(--mono); font-size: .88em; background: var(--surface); border-radius: 4px; padding: 0 4px; white-space: nowrap; }
 @media (max-width: 480px) { .pulapka .ax-postac { width: 42px; } }
+
+/* ───────── W10: sześć stopni, komiwojażer ───────── */
+.todo { background: var(--accent-soft); border-left: 4px solid var(--accent); border-radius: 0 var(--radius) var(--radius) 0; padding: 12px 16px; margin: 14px 0; }
+.todo h3 { color: var(--accent); font-size: .86rem; letter-spacing: .04em; text-transform: uppercase; margin: 0 0 .4em; }
+.todo ol { margin: 0; padding-left: 1.2em; }
+.todo li { margin: 5px 0; }
+.todo p { margin: .6em 0 0; color: var(--text-2); }
+.hbar .lab { display: block; background: none; border: 0; }
+svg.mapa-tsp .w text { font-size: 22px; }
+svg.graf.siec { max-width: 440px; }
+svg.siec line.zn { stroke: var(--muted); stroke-width: 1.5; }
+svg.siec line.skrot { stroke: var(--s2); stroke-width: 1.5; }
+svg.siec line.trasa { stroke: var(--good); stroke-width: 5; stroke-linecap: round; }
+svg.siec .os { fill: var(--surface); stroke: var(--accent); stroke-width: 1.5; pointer-events: none; }
+svg.siec .os.po { fill: var(--good); stroke: var(--good); }
+svg.siec .os.ab { fill: var(--accent); }
+svg.siec .cel { fill: transparent; cursor: pointer; }
+svg.siec text { fill: var(--text); font: 700 18px var(--mono); text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+svg.mapa-tsp { border: 1px solid var(--border); border-radius: 10px; touch-action: manipulation; }
+svg.mapa-tsp line { stroke-width: 4; stroke-linecap: round; }
+svg.mapa-tsp line.moja { stroke: var(--s1); }
+svg.mapa-tsp line.nn { stroke: var(--s2); }
+svg.mapa-tsp line.opt { stroke: var(--good); }
+svg.mapa-tsp line.drz { stroke: var(--muted); stroke-dasharray: 9 7; }
+svg.mapa-tsp .w circle.pole { fill: transparent; stroke: none; }
+svg.mapa-tsp .w.wolne { cursor: pointer; }
+svg.mapa-tsp .w.byl circle:not(.pole) { fill: var(--accent-soft); }
+svg.mapa-tsp .w.start circle:not(.pole) { fill: var(--accent); }
+svg.mapa-tsp .w.start text { fill: var(--surface); }
+svg.mapa-tsp .w:focus { outline: none; }
+svg.mapa-tsp .w:focus-visible circle:not(.pole) { stroke: var(--s2); stroke-width: 5; }
 </style>
 </head>
 <body>
@@ -463,6 +494,8 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
     <a href="#topo">3. Plan badania</a>
     <a href="#dijkstra">4. Dijkstra</a>
     <a href="#mst">5. Połącz osiedla</a>
+    <a href="#stopnie">6. Sześć stopni</a>
+    <a href="#komiwojazer">7. Komiwojażer</a>
   </nav>
 </header>
 
@@ -486,6 +519,8 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
     <a class="tile" href="#topo"><span class="num">3</span><h3>Plan badania</h3><p>Ułóż zadania projektu badawczego w kolejności, która szanuje zależności. Potem algorytm Kahna krok po kroku — i co się dzieje, gdy zależności tworzą cykl.</p><div class="meta">ok. 4 min · slajd „Sortowanie topologiczne”</div></a>
     <a class="tile" href="#dijkstra"><span class="num">4</span><h3>Dijkstra krok po kroku</h3><p>Kopiec, relaksacja i ostateczne odległości. Grafy ze slajdu i z mini-zadania, a do tego kontrprzykład z ujemną wagą.</p><div class="meta">ok. 8 min · slajdy od „Algorytmu Dijkstry: idea” do „Mini-zadania: policz odległości”</div></a>
     <a class="tile" href="#mst"><span class="num">5</span><h3>Połącz osiedla</h3><p>Wybierz krawędzie, które połączą wszystkie osiedla jak najtaniej. Trzy plansze na czas, porównanie z algorytmem Kruskala i Prima, wyniki sali.</p><div class="meta">ok. 7 min · slajdy od „Drzewa rozpinającego” do „Częstego błędu: MST to nie najkrótsze ścieżki”</div></a>
+    <a class="tile" href="#stopnie"><span class="num">6</span><h3>Sześć stopni oddalenia</h3><p>Krąg sześćdziesięciu osób, w którym każdy zna tylko sąsiadów. Dodawaj losowe znajomości i patrz, jak szybko maleje liczba pośredników. Potem to samo dla tysiąca osób.</p><div class="meta">ok. 6 min · slajd „Sześć stopni oddalenia”</div></a>
+    <a class="tile" href="#komiwojazer"><span class="num">7</span><h3>Komiwojażer</h3><p>Ułóż trasę przez wszystkie miasta i porównaj ją z regułą najbliższego sąsiada, z trasą najlepszą i z drzewem rozpinającym. Dlaczego tu nie ma szybkiego algorytmu?</p><div class="meta">ok. 7 min · slajd „Łatwe i trudne: MST a komiwojażer” (dla chętnych)</div></a>
   </div>
 </section>
 
@@ -781,6 +816,142 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
   <p class="src">J. B. Kruskal, Proc. Amer. Math. Soc. 7(1), 1956, s. 48–50; R. C. Prim, Bell Syst. Tech. J. 36(6), 1957, s. 1389–1401; T. H. Cormen i in., rozdz. 23. Plansza 1 — graf ze slajdów W10; na planszach 2 i 3 wagi są różne, więc najtańsza sieć jest jedna.</p>
 </section>
 
+<!-- ═══════════════════ 6. SZEŚĆ STOPNI ═══════════════════ -->
+<section id="v-stopnie" hidden>
+  <h2>6. Sześć stopni oddalenia</h2>
+  <p class="lead">Sześćdziesiąt osób stoi w kręgu i każda zna tylko dwie: tę po lewej i tę po prawej. Ilu pośredników potrzeba, żeby wiadomość przeszła od A do B? I co się stanie, gdy kilka osób pozna kogoś z daleka?</p>
+  <div class="todo">
+    <h3>Co zrobić</h3>
+    <ol>
+      <li>Najpierw wytypuj: ile losowych znajomości wystarczy, żeby średnia liczba pośredników spadła o połowę?</li>
+      <li>Dodawaj znajomości po jednej i patrz na zieloną drogę od A do B oraz na średnią.</li>
+      <li>Kliknij dwie osoby w kręgu, żeby sprawdzić inną parę. Potem policz to samo dla tysiąca osób.</li>
+    </ol>
+    <p><b>Na co zwrócić uwagę:</b> liczba pośredników to odległość w grafie minus 1. Droga o trzech krawędziach prowadzi przez dwie osoby.</p>
+  </div>
+  <div class="card">
+    <div class="ctrl"><span class="small muted" id="stTypLab">Mój typ</span>
+      <div class="seg" id="stTyp" role="group" aria-labelledby="stTypLab">
+        <button type="button" data-w="6" aria-pressed="false">ok. 6</button>
+        <button type="button" data-w="20" aria-pressed="false">ok. 20</button>
+        <button type="button" data-w="60" aria-pressed="false">ok. 60</button>
+      </div></div>
+    <div class="ctrl">
+      <button type="button" class="btn" id="stPlus1">+1 znajomość</button>
+      <button type="button" class="btn ghost" id="stPlus5">+5</button>
+      <button type="button" class="btn ghost" id="stPara">Losowa para</button>
+      <button type="button" class="btn ghost" id="stNowa">Od nowa</button>
+    </div>
+    <svg class="graf siec" id="stSvg" viewBox="0 0 440 440" role="img" aria-label="Krąg sześćdziesięciu osób z zaznaczoną najkrótszą drogą od A do B"></svg>
+    <p class="statusl" id="stDroga" aria-live="polite"></p>
+    <div class="stats">
+      <div class="stat"><div class="k">losowe znajomości</div><div class="v" id="stIle"></div></div>
+      <div class="stat"><div class="k">średnio pośredników</div><div class="v" id="stSr"></div></div>
+      <div class="stat"><div class="k">najdalsza para</div><div class="v" id="stMax"></div></div>
+    </div>
+    <p class="fbline" id="stFb" role="status"></p>
+    <p class="small" id="stWyj"></p>
+  </div>
+  <div class="card">
+    <h3>Większy świat: 1000 osób</h3>
+    <p>Teraz każdy zna dziesięć najbliższych osób, po pięć z każdej strony. Razem to 5000 znajomości. Przeglądarka uruchomi BFS z każdej z tysiąca osób i policzy średnią dla wszystkich par.</p>
+    <button type="button" class="btn" id="stDuzy">Policz</button>
+    <div id="stSlupki" style="margin-top: 12px" aria-live="polite"></div>
+    <p class="small" id="stDuzyOp"></p>
+  </div>
+  <div class="card">
+    <h3>Psychologia ↔ informatyka: siła słabych więzi</h3>
+    <p>Bliscy znajomi zwykle znają się też między sobą, więc nowy bliski znajomy rzadko skraca drogę do obcych. Robi to dopiero ktoś z innego środowiska. Mark Granovetter opisał to w 1973 r. jako „siłę słabych więzi”: wiadomości o pracy często przychodziły od dalekich znajomych. Duncan Watts i Steven Strogatz pokazali w 1998 r. na modelu podobnym do tego kręgu, że już niewiele losowych połączeń skraca drogi w całej sieci.</p>
+  </div>
+  <div class="think">
+    <h3>Do przemyślenia</h3>
+    <ol>
+      <li>Dlaczego pierwsze losowe znajomości skracają drogi najbardziej, a pięćdziesiąta prawie nic nie zmienia?
+        <details class="odp"><summary>Wskazówka</summary><div>Kto korzysta ze skrótu: tylko dwie osoby, które się poznały, czy także ich sąsiedzi?</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Ze skrótu korzystają też wszyscy, którzy stoją blisko jego końców. Pierwszy skrót łączy dwie odległe okolice, więc skraca drogę bardzo wielu parom naraz. Gdy skrótów jest już dużo, większość osób ma jakiś w pobliżu i kolejny niewiele zmienia. Średnia nie może też spaść do zera, bo pośredników nie potrzebują tylko ci, którzy znają się bezpośrednio.</div></details>
+      </li>
+      <li>Do rozsyłania plotki potrzeba krótkich dróg. Co jeszcze w tej sieci rozejdzie się szybciej po dodaniu kilku skrótów? Czy to zawsze dobrze?
+        <details class="odp"><summary>Wskazówka</summary><div>Pomyśl o wszystkim, co przechodzi z osoby na osobę.</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Szybciej rozejdzie się wszystko, co przechodzi od osoby do osoby: pomoc i oferty pracy, ale też infekcja, fałszywa wiadomość albo złośliwe oprogramowanie. Struktura sieci nie odróżnia treści pożytecznej od szkodliwej. Dlatego w epidemii ogranicza się przede wszystkim kontakty między odległymi grupami.</div></details>
+      </li>
+      <li>Krąg jest dużym uproszczeniem. Czym prawdziwa sieć znajomości różni się od tego modelu?
+        <details class="odp"><summary>Wskazówka</summary><div>Czy każdy ma tyle samo znajomych? Czy dalecy znajomi są naprawdę losowi?</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Liczba znajomych bardzo się różni między osobami, a znajomości skupiają się w rodzinach, szkołach i miejscach pracy. Dalekie znajomości też nie są losowe: zależą od zawodu, języka i miejsca zamieszkania. Model nie opisuje więc konkretnych ludzi. Pokazuje jedną rzecz: do krótkich dróg wystarczy niewiele dalekich połączeń.</div></details>
+      </li>
+    </ol>
+  </div>
+  <p class="src">J. Travers, S. Milgram, Sociometry 32(4), 1969, s. 425–443; M. S. Granovetter, The Strength of Weak Ties, Amer. J. Sociology 78(6), 1973, s. 1360–1380; D. J. Watts, S. H. Strogatz, Collective dynamics of ‘small-world’ networks, Nature 393, 1998, s. 440–442 (tam połączenia się przepina, tutaj dodaje). Sieci w ćwiczeniu są losowane.</p>
+</section>
+
+<!-- ═══════════════════ 7. KOMIWOJAŻER ═══════════════════ -->
+<section id="v-komiwojazer" hidden>
+  <h2>7. Komiwojażer</h2>
+  <p class="lead">Kurier ma odwiedzić każde miasto dokładnie raz i wrócić do pierwszego. Ułóż jak najkrótszą trasę, a potem porównaj ją z prostą regułą i z najlepszą możliwą.</p>
+  <div class="card">
+    <h3>Zasady</h3>
+    <ul>
+      <li>Klikaj miasta w kolejności odwiedzania. Po ostatnim trasa sama wróci do początku.</li>
+      <li>Reguła <b>najbliższego sąsiada</b> zaczyna w tym samym mieście co Ty i zawsze jedzie do najbliższego nieodwiedzonego.</li>
+      <li><b>Najlepszą trasę</b> komputer znajduje dokładnie, algorytmem Helda–Karpa. Przy tak małej liczbie miast trwa to ułamek sekundy.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="ctrl"><span class="small muted" id="kmIleLab">Liczba miast</span>
+      <div class="seg" id="kmIle" role="group" aria-labelledby="kmIleLab">
+        <button type="button" data-w="7" aria-pressed="true">7</button>
+        <button type="button" data-w="9" aria-pressed="false">9</button>
+        <button type="button" data-w="11" aria-pressed="false">11</button>
+      </div>
+      <button type="button" class="btn ghost" id="kmCofnij">Cofnij</button>
+      <button type="button" class="btn ghost" id="kmCzysc">Wyczyść trasę</button>
+      <button type="button" class="btn ghost" id="kmNowe">Nowe miasta</button>
+    </div>
+    <svg class="graf mapa-tsp" id="kmSvg" viewBox="0 0 540 400" role="group" aria-label="Mapa miast"></svg>
+    <p class="statusl" id="kmStatus" aria-live="polite"></p>
+    <div id="kmPorown" hidden>
+      <p class="fbline" id="kmFb" role="status"></p>
+      <div class="ctrl"><span class="small muted" id="kmPokLab">Pokaż na mapie</span>
+        <div class="seg" id="kmPok" role="group" aria-labelledby="kmPokLab">
+          <button type="button" data-w="moja" aria-pressed="true">Twoja</button>
+          <button type="button" data-w="nn" aria-pressed="false">Najbliższy sąsiad</button>
+          <button type="button" data-w="opt" aria-pressed="false">Najlepsza</button>
+          <button type="button" data-w="drz" aria-pressed="false">Drzewo (MST)</button>
+        </div></div>
+      <div class="scroll-x"><table class="t" id="kmTab"></table></div>
+      <p class="small" id="kmUw"></p>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Dlaczego nie sprawdzić wszystkich tras?</h3>
+    <div class="ctrl"><label class="speed" for="kmN">Miast: <b id="kmNv"></b></label><input type="range" id="kmN" min="5" max="60" value="20" style="width: min(100%, 260px)"></div>
+    <div class="stats"><div class="stat"><div class="k">różnych tras: (n − 1)! / 2</div><div class="v" id="kmTras"></div></div></div>
+    <div class="scroll-x"><table class="t"><thead><tr><th>Co robi komputer</th><th>Liczba kroków</th><th>Czas przy miliardzie kroków na sekundę</th></tr></thead><tbody id="kmCzas"></tbody></table></div>
+    <p class="small">Liczby kroków są przybliżone: pokazują, jak szybko rośnie koszt, a nie dokładny czas konkretnego programu.</p>
+  </div>
+  <div class="card">
+    <h3>Psychologia ↔ informatyka: trasa na oko</h3>
+    <p>Ludzie całkiem dobrze radzą sobie z tym zadaniem, gdy punktów jest niewiele i leżą na płaszczyźnie. James MacGregor i Tom Ormerod badali to w 1996 r. na planszach z 10 i 20 punktami: trasy rysowane przez uczestników były bliskie najlepszym. Nie wynika z tego, że człowiek ma sposób na duże zadania. Obraz podpowiada dobrą trasę, ale nie daje dowodu, że krótszej nie ma.</p>
+  </div>
+  <div class="think">
+    <h3>Do przemyślenia</h3>
+    <ol>
+      <li>Skąd we wzorze (n − 1)! / 2 bierze się „−1”, a skąd dzielenie przez 2?
+        <details class="odp"><summary>Wskazówka</summary><div>Trasa jest pętlą. Czy A–B–C–D–A i B–C–D–A–B to różne trasy? A ta sama pętla przejechana w drugą stronę?</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Pętla nie ma wyróżnionego początku, więc można ustalić pierwsze miasto i układać tylko pozostałe n − 1. To daje (n − 1)! kolejności. Każdą pętlę policzono jednak dwa razy, raz w każdym kierunku, a długość jest taka sama. Stąd dzielenie przez 2.</div></details>
+      </li>
+      <li>Drzewo rozpinające jest zawsze krótsze niż najlepsza trasa. Dlaczego? Do czego można to wykorzystać, gdy najlepszej trasy nie znamy?
+        <details class="odp"><summary>Wskazówka</summary><div>Co zostanie z trasy, gdy usuniesz z niej jeden odcinek?</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Trasa bez jednego odcinka łączy wszystkie miasta i nie ma cyklu, więc jest drzewem rozpinającym. Najkrótsze drzewo nie może być od niej dłuższe, a usunięty odcinek miał dodatnią długość. Drzewo daje więc dolną granicę, którą liczy się szybko. Jeśli trasa jest np. o 20% dłuższa od drzewa, to od najlepszej trasy jest dłuższa najwyżej o 20%, choć tej najlepszej nie znamy.</div></details>
+      </li>
+      <li>Firma kurierska ma codziennie setki adresów. Czego powinna oczekiwać od programu, który układa trasy?
+        <details class="odp"><summary>Wskazówka</summary><div>Ile warte jest skrócenie trasy o ostatni procent, jeśli trzeba na nie czekać do jutra?</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Trasy wystarczająco dobrej, gotowej na czas. Programy zaczynają od prostej reguły, a potem poprawiają trasę, np. rozplątując skrzyżowania. Trudność problemu nie oznacza, że nie da się go rozwiązywać: dla wielu dużych zestawów miast znaleziono nawet trasy najlepsze. Nie znamy jednak algorytmu, który robi to szybko dla każdego zestawu.</div></details>
+      </li>
+    </ol>
+  </div>
+  <p class="src">M. Held, R. M. Karp, J. SIAM 10(1), 1962, s. 196–210; J. N. MacGregor, T. Ormerod, Human performance on the traveling salesman problem, Perception &amp; Psychophysics 58(4), 1996, s. 527–539; A. Y. Bhargava, <em>Grokking Algorithms</em>, rozdz. 8. Miasta są losowane, a odległości liczone w linii prostej.</p>
+</section>
+
 
 <!-- ═══════════════════ USTAWIENIA PROWADZĄCEGO ═══════════════════ -->
 <section id="v-ustawienia" hidden>
@@ -912,7 +1083,7 @@ document.addEventListener('DOMContentLoaded', () => {
 </script>
 <script>
 'use strict';
-const KONF = {"wyk": "W10", "key": "wdi-w10-grupa", "widoki": {"mapa": "Mapa pojęć · W10", "start": "Wykład 10 · ćwiczenia", "przeszukiwanie": "BFS i DFS krok po kroku · W10", "labirynt": "Labirynt · W10", "topo": "Plan badania · W10", "dijkstra": "Dijkstra krok po kroku · W10", "mst": "Połącz osiedla · W10", "ustawienia": "Ustawienia prowadzącego · W10"}, "linki": [{"id": "sLink0", "hash": "mst", "label": "Połącz osiedla"}]};
+const KONF = {"wyk": "W10", "key": "wdi-w10-grupa", "widoki": {"mapa": "Mapa pojęć · W10", "start": "Wykład 10 · ćwiczenia", "przeszukiwanie": "BFS i DFS krok po kroku · W10", "labirynt": "Labirynt · W10", "topo": "Plan badania · W10", "dijkstra": "Dijkstra krok po kroku · W10", "mst": "Połącz osiedla · W10", "stopnie": "Sześć stopni oddalenia · W10", "komiwojazer": "Komiwojażer · W10", "ustawienia": "Ustawienia prowadzącego · W10"}, "linki": [{"id": "sLink0", "hash": "mst", "label": "Połącz osiedla"}]};
 /* ═════════════════════ Narzędzia ═════════════════════ */
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -1550,7 +1721,209 @@ const MST = (() => {
   return { init, wejscie: () => panel?.start(), wyjscie: () => panel?.stop() };
 })();
 
-const MODULY = { przeszukiwanie: Przeszukiwanie, labirynt: Labirynt, topo: Topo, dijkstra: Dijkstra, mst: MST };
+/* ═════════════════════ Ćwiczenie 6: sześć stopni oddalenia ═════════════════════ */
+const Stopnie = (() => {
+  const N = 60, R = 185, S = 220;
+  let G = [], skroty = [], a = 0, b = 30, nast = 'a', typ = null, polowa = null, bazowa = 0;
+  const krag = (n, k) => { const g = Array.from({ length: n }, () => new Set()); for (let i = 0; i < n; i++) for (let j = 1; j <= k; j++) { g[i].add((i + j) % n); g[(i + j) % n].add(i); } return g; };
+  function dodaj(g) {
+    const n = g.length; if (g.every((s) => s.size === n - 1)) return null;
+    for (;;) { const u = losuj(0, n - 1), v = losuj(0, n - 1); if (u !== v && !g[u].has(v)) { g[u].add(v); g[v].add(u); return [u, v]; } }
+  }
+  function bfs(sasiedzi, s) {
+    const d = new Int32Array(sasiedzi.length).fill(-1), skad = new Int32Array(sasiedzi.length).fill(-1), kol = [s]; d[s] = 0;
+    for (let i = 0; i < kol.length; i++) for (const w of sasiedzi[kol[i]]) if (d[w] < 0) { d[w] = d[kol[i]] + 1; skad[w] = kol[i]; kol.push(w); }
+    return { d, skad };
+  }
+  /** Średnia i największa liczba pośredników po wszystkich parach. */
+  function miary(g) {
+    const t = g.map((s) => [...s]); let suma = 0, max = 0;
+    for (let s = 0; s < t.length; s++) for (const x of bfs(t, s).d) { suma += x; if (x > max) max = x; }
+    return { sr: suma / (t.length * (t.length - 1)) - 1, max: max - 1 };
+  }
+  const xy = (i, r = R) => { const f = (i / N) * 2 * Math.PI - Math.PI / 2; return [S + r * Math.cos(f), S + r * Math.sin(f)]; };
+  const kreska = (u, v, kl) => { const [x1, y1] = xy(u), [x2, y2] = xy(v); return sv('line', { x1, y1, x2, y2, class: kl }); };
+  const posr = (n) => `${n} ${odm(n, 'pośrednik', 'pośrednicy', 'pośredników')}`;
+  function rysuj() {
+    const { skad } = bfs(G.map((s) => [...s]), a), droga = [b];
+    while (droga[0] !== a) droga.unshift(skad[droga[0]]);
+    const w = [];
+    for (let i = 0; i < N; i++) w.push(kreska(i, (i + 1) % N, 'zn'));
+    for (const [u, v] of skroty) w.push(kreska(u, v, 'skrot'));
+    for (let i = 1; i < droga.length; i++) w.push(kreska(droga[i - 1], droga[i], 'trasa'));
+    for (let i = 0; i < N; i++) { const [cx, cy] = xy(i); w.push(sv('circle', { cx, cy, r: i === a || i === b ? 8 : 5, class: 'os' + (i === a || i === b ? ' ab' : droga.includes(i) ? ' po' : '') })); }
+    for (const [i, t] of [[a, 'A'], [b, 'B']]) { const [x, y] = xy(i, R + 21); w.push(sv('text', { x, y }, t)); }
+    for (let i = 0; i < N; i++) { const [cx, cy] = xy(i, R + 4); const c = sv('circle', { cx, cy, r: 10.5, class: 'cel' }); c.addEventListener('click', () => wskaz(i)); w.push(c); }
+    $('#stSvg').replaceChildren(...w);
+    const p = droga.length - 2, sk = droga.slice(1).filter((v, i) => skroty.some(([x, y]) => (x === v && y === droga[i]) || (y === v && x === droga[i]))).length;
+    $('#stDroga').textContent = (p === 0 ? 'A i B znają się bezpośrednio: 0 pośredników.' : `Najkrótsza droga od A do B: ${posr(p)}.`) + (sk ? ` Prowadzi przez ${sk} ${odm(sk, 'losową znajomość', 'losowe znajomości', 'losowych znajomości')}.` : '') + (nast === 'b' ? ' Teraz kliknij osobę B.' : '');
+  }
+  function licz() {
+    const m = miary(G);
+    $('#stIle').textContent = skroty.length; $('#stSr').textContent = ulamek(m.sr); $('#stMax').textContent = posr(m.max);
+    if (!skroty.length) bazowa = m.sr;
+    if (polowa === null && m.sr <= bazowa / 2) polowa = skroty.length;
+    ocena();
+  }
+  function ocena() {
+    const fb = $('#stFb'), w = $('#stWyj');
+    if (polowa === null) { fb.className = 'fbline'; fb.textContent = ''; w.textContent = skroty.length ? `Na początku było średnio ${ulamek(bazowa)}. Połowa to ${ulamek(bazowa / 2)}.` : ''; return; }
+    fb.className = 'fbline' + (typ === 6 ? ' dobrze' : typ ? ' zle' : '');
+    fb.textContent = `Średnia spadła o połowę już po ${polowa} ${odm(polowa, 'znajomości', 'znajomościach', 'znajomościach')}.` + (typ ? ` Twój typ: ok. ${typ}.` : '');
+    w.textContent = 'W 300 próbnych losowaniach wystarczało zwykle od 4 do 8 nowych znajomości, przy 60, które były od początku.';
+  }
+  function plus(ile) {
+    // po jednej, żeby dokładnie zapisać chwilę, w której średnia spadła o połowę
+    for (let i = 0; i < ile; i++) { const e = dodaj(G); if (!e) break; skroty.push(e); if (polowa === null && miary(G).sr <= bazowa / 2) polowa = skroty.length; }
+    rysuj(); licz();
+  }
+  function wskaz(i) {
+    if (nast === 'a') { if (i === b) b = a; a = i; nast = 'b'; }
+    else { if (i === a) return; b = i; nast = 'a'; }
+    rysuj();
+  }
+  function nowa() { G = krag(N, 1); skroty = []; a = 0; b = 30; nast = 'a'; polowa = null; rysuj(); licz(); }
+  function duzy() {
+    const btn = $('#stDuzy'); btn.disabled = true; btn.textContent = 'Liczę…';
+    setTimeout(() => {
+      const g = krag(1000, 5), dane = []; let ile = 0;
+      for (const cel of [0, 10, 30, 100, 300, 1000]) { while (ile < cel) { dodaj(g); ile++; } dane.push([cel, miary(g).sr]); }
+      slupki($('#stSlupki'), dane.map(([c, s]) => ({ lab: c ? `+${liczba(c)} losowych` : 'sam krąg', pc: (s / dane[0][1]) * 100, tekst: ulamek(s) })));
+      $('#stDuzyOp').textContent = `Średnia liczba pośredników. Sto losowych znajomości to 2% z 5000, a średnia spadła z ${ulamek(dane[0][1])} do ${ulamek(dane[3][1])}.`;
+      btn.disabled = false; btn.textContent = 'Policz jeszcze raz';
+    }, 30);
+  }
+  function init() {
+    seg($('#stTyp'), (w) => { typ = Number(w); ocena(); });
+    $('#stPlus1').addEventListener('click', () => plus(1));
+    $('#stPlus5').addEventListener('click', () => plus(5));
+    $('#stNowa').addEventListener('click', nowa);
+    $('#stPara').addEventListener('click', () => { a = losuj(0, N - 1); b = (a + losuj(1, N - 1)) % N; nast = 'a'; rysuj(); });
+    $('#stDuzy').addEventListener('click', duzy);
+    nowa();
+  }
+  return { init };
+})();
+
+/* ═════════════════════ Ćwiczenie 7: komiwojażer ═════════════════════ */
+const Komiwojazer = (() => {
+  let n = 7, M = [], T = [], wynik = null, widok = 'moja';
+  const odl = (i, j) => Math.hypot(M[i][0] - M[j][0], M[i][1] - M[j][1]);
+  const dl = (t) => t.reduce((s, v, i) => s + odl(v, t[(i + 1) % t.length]), 0);
+  const lit = (i) => 'ABCDEFGHIJK'[i];
+  function losujMiasta() {
+    for (;;) {
+      M = [];
+      for (let p = 0; p < 3000 && M.length < n; p++) { const q = [losuj(35, 505), losuj(35, 365)]; if (M.every((m) => Math.hypot(m[0] - q[0], m[1] - q[1]) > 78)) M.push(q); }
+      if (M.length === n) return;
+    }
+  }
+  function sasiad(s) {
+    const t = [s], wolne = new Set(M.keys()); wolne.delete(s);
+    while (wolne.size) { let best = -1; for (const v of wolne) if (best < 0 || odl(t.at(-1), v) < odl(t.at(-1), best)) best = v; t.push(best); wolne.delete(best); }
+    return t;
+  }
+  /** Held–Karp: D[maska][j] = najkrótsza droga z miasta 0 przez miasta maski, kończąca się w j. */
+  function najlepsza() {
+    const m = n - 1, pelna = (1 << m) - 1, D = Array.from({ length: 1 << m }, () => new Float64Array(m).fill(Infinity)), P = Array.from({ length: 1 << m }, () => new Int8Array(m).fill(-1));
+    for (let j = 0; j < m; j++) D[1 << j][j] = odl(0, j + 1);
+    for (let s = 1; s <= pelna; s++) for (let j = 0; j < m; j++) if (s & (1 << j) && D[s][j] < Infinity)
+      for (let k = 0; k < m; k++) if (!(s & (1 << k))) { const c = D[s][j] + odl(j + 1, k + 1), z = s | (1 << k); if (c < D[z][k]) { D[z][k] = c; P[z][k] = j; } }
+    let j = 0; for (let k = 1; k < m; k++) if (D[pelna][k] + odl(k + 1, 0) < D[pelna][j] + odl(j + 1, 0)) j = k;
+    const t = []; let s = pelna;
+    while (j >= 0) { t.unshift(j + 1); const p = P[s][j]; s ^= 1 << j; j = p; }
+    return [0, ...t];
+  }
+  function drzewo() {
+    const w = new Set([0]), kr = [];
+    while (w.size < n) { let best = null; for (const u of w) for (let v = 0; v < n; v++) if (!w.has(v) && (!best || odl(u, v) < odl(...best))) best = [u, v]; w.add(best[1]); kr.push(best); }
+    return kr;
+  }
+  function skrzyzowania(t) {
+    const znak = (p, q, r) => Math.sign((q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0]));
+    let ile = 0;
+    for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) {
+      const x = [t[i], t[(i + 1) % n], t[j], t[(j + 1) % n]]; if (new Set(x).size < 4) continue;
+      const [p, q, r, s] = x.map((v) => M[v]);
+      if (znak(p, q, r) * znak(p, q, s) < 0 && znak(r, s, p) * znak(r, s, q) < 0) ile++;
+    }
+    return ile;
+  }
+  const petla = (t) => t.map((v, i) => [v, t[(i + 1) % t.length]]);
+  function rysuj(fokus) {
+    const kr = !wynik ? T.slice(1).map((v, i) => [T[i], v]) : widok === 'drz' ? wynik.drz : petla(widok === 'moja' ? T : wynik[widok]);
+    const w = kr.map(([u, v]) => sv('line', { x1: M[u][0], y1: M[u][1], x2: M[v][0], y2: M[v][1], class: widok }));
+    M.forEach(([x, y], i) => {
+      const k = T.indexOf(i), wolne = !wynik && k < 0;
+      const g = sv('g', { class: 'w' + (wolne ? ' wolne' : '') + (k === 0 ? ' start' : k > 0 ? ' byl' : ''), 'aria-label': `Miasto ${lit(i)}` + (k >= 0 ? `, na trasie: ${k + 1}.` : ''), role: wolne ? 'button' : 'img', transform: `translate(${x},${y})` });
+      if (wolne) g.setAttribute('tabindex', '0');
+      g.append(sv('circle', { r: 32, class: 'pole' }), sv('circle', { r: 21 }), sv('text', {}, lit(i)));
+      if (wolne) { g.addEventListener('click', () => klik(i)); g.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); klik(i, true); } }); }
+      w.push(g);
+    });
+    $('#kmSvg').replaceChildren(...w);
+    if (fokus) $('#kmSvg .wolne')?.focus();
+    $('#kmCofnij').disabled = $('#kmCzysc').disabled = !T.length;
+    $('#kmPorown').hidden = !wynik;
+    const zapis = T.map(lit).join('–');
+    $('#kmStatus').textContent = !T.length ? 'Kliknij miasto, z którego kurier wyrusza.' : wynik ? `Trasa: ${zapis}–${lit(T[0])}.` : `Trasa: ${zapis}. Do odwiedzenia: ${n - T.length}.`;
+  }
+  function klik(i, zKlaw) {
+    if (wynik || T.includes(i)) return;
+    T.push(i);
+    if (T.length === n) porownaj();
+    rysuj(zKlaw);
+  }
+  function porownaj() {
+    const nn = sasiad(T[0]), opt = najlepsza(), drz = drzewo();
+    wynik = { nn, opt, drz }; ustaw('moja');
+    const o = dl(opt), moja = dl(T), dn = dl(nn), dd = drz.reduce((s, [u, v]) => s + odl(u, v), 0), rowne = (x, y) => Math.abs(x - y) < 1e-6;
+    const proc = (x) => rowne(x, o) ? 'najlepsza' : `o ${ulamek((x / o - 1) * 100)}%`;
+    const wiersz = (naz, x, p) => el('tr', {}, el('td', { text: naz }), el('td', { class: 'n', text: ulamek(x, 0) }), el('td', { text: p }));
+    $('#kmTab').replaceChildren(el('thead', {}, el('tr', {}, el('th', { text: 'Trasa' }), el('th', { text: 'Długość' }), el('th', { text: 'Dłuższa od najlepszej' }))),
+      el('tbody', {}, wiersz('Twoja', moja, proc(moja)), wiersz(`Najbliższy sąsiad z ${lit(T[0])}`, dn, proc(dn)), wiersz('Najlepsza możliwa', o, '—'), wiersz('Drzewo (MST)', dd, 'to nie trasa')));
+    const fb = $('#kmFb'), x = skrzyzowania(T);
+    fb.className = 'fbline ' + (rowne(moja, o) ? 'dobrze' : 'zle');
+    fb.textContent = rowne(moja, o) ? 'To najkrótsza możliwa trasa.' : `Twoja trasa jest dłuższa od najlepszej o ${ulamek((moja / o - 1) * 100)}%` + (rowne(moja, dn) ? ', tak samo jak trasa reguły.' : moja < dn ? ', ale krótsza niż trasa reguły.' : '.');
+    $('#kmUw').textContent = (x ? `Twoja trasa przecina się sama ze sobą ${x} ${odm(x, 'raz', 'razy', 'razy')}. Każde skrzyżowanie można rozplątać i zawsze skraca to trasę, więc najlepsza trasa nigdy się nie przecina. ` : '')
+      + `Drzewo łączy wszystkie miasta i jest o ${ulamek((1 - dd / o) * 100)}% krótsze od najlepszej trasy, ale kurier nie może nim objechać miast bez zawracania.`;
+  }
+  function ustaw(w) { widok = w; for (const b of $$('#kmPok button')) b.setAttribute('aria-pressed', b.dataset.w === w ? 'true' : 'false'); }
+  function czysc() { T = []; wynik = null; ustaw('moja'); rysuj(); }
+  // licznik tras
+  const GORNE = '⁰¹²³⁴⁵⁶⁷⁸⁹';
+  const duza = (x) => { if (x < 1e12) return liczba(Math.round(x)); let [m, e] = x.toExponential(1).split('e+'); return `${m.replace('.', ',').replace(',0', '')} · 10${[...e].map((c) => GORNE[c]).join('')}`; };
+  function czas(s) {
+    if (s < 1e-6) return 'mniej niż mikrosekunda';
+    if (s < 1e-3) return `${ulamek(s * 1e6)} µs`;
+    if (s < 1) return `${ulamek(s * 1e3)} ms`;
+    if (s < 120) return `${ulamek(s)} s`;
+    if (s < 7200) return `${ulamek(s / 60)} min`;
+    if (s < 172800) return `${ulamek(s / 3600)} godz.`;
+    const lat = s / 31557600;
+    if (lat < 1) return `${ulamek(s / 86400)} dnia`;
+    if (lat > 1.38e10) return `${duza(lat)} lat, dłużej niż istnieje Wszechświat`;
+    return lat < 100 ? `${ulamek(lat)} roku` : `${duza(lat)} lat`;
+  }
+  function licznik() {
+    const k = Number($('#kmN').value); let t = 0.5; for (let i = 2; i < k; i++) t *= i;
+    const m = (k * (k - 1)) / 2, mst = m * Math.log2(m), hk = k * k * 2 ** k;
+    $('#kmNv').textContent = k; $('#kmTras').textContent = duza(t);
+    $('#kmCzas').replaceChildren(...[['Drzewo rozpinające (Kruskal)', mst], ['Najlepsza trasa: Held–Karp, n²·2ⁿ', hk], ['Najlepsza trasa: sprawdzenie wszystkich', t]].map(([a, x]) => el('tr', {}, el('td', { text: a }), el('td', { text: duza(x) }), el('td', { text: czas(x / 1e9) }))));
+  }
+  function init() {
+    seg($('#kmIle'), (w) => { n = Number(w); losujMiasta(); czysc(); });
+    seg($('#kmPok'), (w) => { widok = w; rysuj(); });
+    $('#kmCofnij').addEventListener('click', () => { wynik = null; ustaw('moja'); T.pop(); rysuj(); });
+    $('#kmCzysc').addEventListener('click', czysc);
+    $('#kmNowe').addEventListener('click', () => { losujMiasta(); czysc(); });
+    $('#kmN').addEventListener('input', licznik);
+    losujMiasta(); czysc(); licznik();
+  }
+  return { init };
+})();
+
+const MODULY = { przeszukiwanie: Przeszukiwanie, labirynt: Labirynt, topo: Topo, dijkstra: Dijkstra, mst: MST, stopnie: Stopnie, komiwojazer: Komiwojazer };
 
 /* ═════════════════════ Ustawienia prowadzącego ═════════════════════ */
 const Ustawienia = (() => {
