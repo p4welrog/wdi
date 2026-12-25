@@ -594,6 +594,16 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 .pulapka .pul-zr { color: var(--muted); font-size: .86rem; margin-top: 4px; }
 .pulapka code { font-family: var(--mono); font-size: .88em; background: var(--surface); border-radius: 4px; padding: 0 4px; white-space: nowrap; }
 @media (max-width: 480px) { .pulapka .ax-postac { width: 42px; } }
+
+/* ───────── W2: ile bitów ma Twój głos ───────── */
+#v-glos .zakres { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
+#v-glos .zakres input { flex: 1; min-width: 0; min-height: 40px; accent-color: var(--accent); }
+#v-glos .zakres output { min-width: 3.4em; text-align: right; font-variant-numeric: tabular-nums; }
+#v-glos .wykres svg { display: block; width: 100%; height: auto; }
+#v-glos .wykres text { fill: var(--text-2); font: 13px var(--font); }
+#v-glos .miernik { height: 10px; border-radius: 5px; background: var(--grid); overflow: hidden; margin: 8px 0; }
+#v-glos .miernik i { display: block; height: 100%; width: 0; background: var(--bad); }
+#v-glos table.t td { font-variant-numeric: tabular-nums; white-space: nowrap; }
 </style>
 </head>
 <body>
@@ -613,6 +623,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
     <a href="#szum">5. Szum</a>
     <a href="#dna">6. Kod genetyczny</a>
     <a href="#kody">7. Huffman i Shannon–Fano</a>
+    <a href="#glos">8. Bity głosu</a>
   </nav>
 </header>
 
@@ -638,6 +649,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
     <a class="tile" href="#szum"><span class="num">5</span><h3>Szum i pożądana redundancja</h3><p>Wyślij wiadomość przez zaszumiony kanał. Porównaj: bez zabezpieczeń, bit parzystości, potrójne powtórzenie i kod Hamminga.</p><div class="meta">ok. 6 min · slajd „Redundancja”</div></a>
     <a class="tile" href="#dna"><span class="num">6</span><h3>Kod genetyczny: DNA → białko</h3><p>Kod blokowy z natury: 64 kodony na 21 znaczeń. Zamieniaj, wstawiaj i usuwaj litery i zobacz, kiedy redundancja chroni białko, a kiedy przesunięcie ramki niszczy wszystko.</p><div class="meta">ok. 6 min · slajd „Przykład z biologii: kod genetyczny”</div></a>
     <a class="tile" href="#kody"><span class="num">7</span><h3>Huffman i Shannon–Fano krok po kroku</h3><p>Zbuduj kod samodzielnie: łącz najlżejsze drzewa albo tnij posortowaną listę. Porównaj wyniki z entropią.</p><div class="meta">ok. 10 min · slajdy od „Metody Shannona–Fano” do „ABRAKADABRA”</div></a>
+    <a class="tile" href="#glos"><span class="num">8</span><h3>Ile bitów ma Twój głos?</h3><p>Nagraj głos albo użyj gotowej melodii i szumu. Zmierz entropię próbek i różnic między nimi i sprawdź, dlaczego nagranie da się skrócić bez strat.</p><div class="meta">ok. 7 min · działa też bez mikrofonu · podręcznik: „Droga piosenki: ile bitów ma piosenka?”</div></a>
   </div>
 </section>
 
@@ -1131,6 +1143,74 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
     </ol>
   </div>
   <p class="src">F. H. C. Crick, J. S. Griffith, L. E. Orgel, <em>Codes Without Commas</em>, PNAS 43(5), 1957, s. 416–421; M. W. Nirenberg, J. H. Matthaei, PNAS 47(10), 1961, s. 1588–1602; F. H. C. Crick, L. Barnett, S. Brenner, R. J. Watts-Tobin, <em>General Nature of the Genetic Code for Proteins</em>, Nature 192, 1961, s. 1227–1232. Sekwencje przykładowe są wymyślone.</p>
+</section>
+
+<!-- ═══════════════════ 8. ILE BITÓW MA TWÓJ GŁOS ═══════════════════ -->
+<section id="v-glos" hidden>
+  <h2>8. Ile bitów ma Twój głos?</h2>
+  <p class="lead">Każda próbka dźwięku zajmuje 16 bitów. Czy tyle naprawdę potrzeba? Zmierz entropię melodii, szumu albo własnego głosu i zobacz, jak nagranie skrócić bez utraty choćby jednego bitu.</p>
+  <div class="todo">
+    <h3>Co zrobić</h3>
+    <ol>
+      <li>Zacznij od melodii. Przełącz „Próbki” na „Różnice” i patrz, co dzieje się z wykresami i z entropią.</li>
+      <li>Wybierz szum. Zanim spojrzysz na wynik, odpowiedz: czy różnice też będą małe?</li>
+      <li>Nagraj cztery sekundy głosu, najlepiej z pauzami. Porównaj rozmiar przed i po.</li>
+    </ol>
+    <p><b>Na co zwrócić uwagę:</b> z pierwszej próbki i samych różnic da się odtworzyć całe nagranie. Zmienia się zapis, a dźwięk zostaje ten sam.</p>
+  </div>
+
+  <div class="card">
+    <h3>Źródło dźwięku</h3>
+    <div class="row"><div class="seg" id="glZr" role="group" aria-label="Źródło dźwięku"><button type="button" data-z="melodia" aria-pressed="true">Melodia</button><button type="button" data-z="szum" aria-pressed="false">Szum</button><button type="button" data-z="glos" aria-pressed="false">Twój głos</button></div>
+      <button type="button" class="btn ghost" id="glGraj" aria-pressed="false">▶ Posłuchaj</button></div>
+    <div class="zakres"><label for="glVol">Głośność</label><input id="glVol" type="range" min="0" max="100" value="40"><output id="glVolv" for="glVol">40%</output></div>
+    <div id="glMikBox" hidden>
+      <div class="row" style="margin-top: 12px"><button type="button" class="btn" id="glNagraj">Nagraj 4 sekundy</button></div>
+      <div class="miernik" id="glMiernik" hidden><i></i></div>
+      <p class="small" id="glMikStan" role="status" style="margin-top: 8px"></p>
+      <p class="small muted">Nagranie zostaje w tej karcie przeglądarki: strona nigdzie go nie wysyła ani nie zapisuje. Znika po zamknięciu lub odświeżeniu strony. Przeglądarka zapyta Cię o zgodę na mikrofon.</p>
+    </div>
+  </div>
+
+  <div class="card" id="glWyniki">
+    <h3>Co właściwie zapisujemy?</h3>
+    <div class="seg" id="glCo" role="group" aria-label="Co zapisujemy"><button type="button" data-r="0" aria-pressed="true">Próbki</button><button type="button" data-r="1" aria-pressed="false">Różnice</button><button type="button" data-r="2" aria-pressed="false">Różnice różnic</button></div>
+    <p class="small" id="glCoOp"></p>
+    <h4>Sześć milisekund nagrania</h4>
+    <div class="wykres" id="glFala"></div>
+    <div class="scroll-x"><table class="t" id="glTab" aria-label="Osiem kolejnych wartości"></table></div>
+    <h4>Jak często trafiają się jakie liczby?</h4>
+    <div class="wykres" id="glHist"></div>
+    <h4>Entropia: ile bitów na próbkę?</h4>
+    <div id="glEnt"></div>
+    <p class="note" id="glOpis" role="status"></p>
+  </div>
+
+  <div class="card" id="glRozm">
+    <h3>Ile zajmie plik?</h3>
+    <div id="glPlik"></div>
+    <p class="small" id="glPlikOp"></p>
+    <p class="small muted">„Przewidywanie i krótkie kody” to uproszczony FLAC. Strona dzieli nagranie na bloki po 4096 próbek. W każdym bloku wybiera najlepszy z czterech sposobów przewidywania i zapisuje pomyłki kodem Rice’a: małe liczby krótko, duże długo. Gdy żaden sposób nie pomaga, zostawia próbki bez zmian.</p>
+  </div>
+
+  <div class="think">
+    <h3>Do przemyślenia</h3>
+    <ol>
+      <li>Dlaczego szumu nie da się skrócić, a obliczanie różnic nawet pogarsza sprawę?
+        <details class="odp"><summary>Wskazówka</summary><div>Czy znajomość jednej próbki szumu pomaga zgadnąć następną? Jak duża może być różnica między skrajnymi wartościami?</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Próbki szumu są niezależne, więc poprzednia nic nie mówi o następnej i nie ma czego przewidzieć. Różnica dwóch niezależnych liczb ma za to dwa razy szerszy zakres niż każda z nich, więc jej entropia jest większa. Zły model źródła nie tylko nie pomaga, ale szkodzi. Dlatego FLAC sprawdza kilka sposobów i w razie potrzeby zostawia próbki bez zmian.</div></details>
+      </li>
+      <li>Nagraj to samo zdanie raz cicho, a raz głośno. Które nagranie zajmie mniej po spakowaniu? Czy to znaczy, że niesie mniej treści?
+        <details class="odp"><summary>Wskazówka</summary><div>Jak duże są próbki i różnice w cichym nagraniu? A ile słów pada w każdym z nich?</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Zwykle ciche: jego próbki i różnice są mniejszymi liczbami, więc wystarczą krótsze kody. Słowa są jednak te same. Entropia próbek opisuje falę, a nie sens wypowiedzi. Zapis samego zdania jako tekstu zająłby kilkadziesiąt bajtów, tysiące razy mniej niż dźwięk. Ginie wtedy głos: barwa, tempo i emocje.</div></details>
+      </li>
+      <li>Muzyka w serwisie strumieniowym zajmuje kilka razy mniej, niż pozwala nawet dobry zapis bezstratny. Skąd ta różnica?
+        <details class="odp"><summary>Wskazówka</summary><div>Czy słuchacz zauważy każdy szczegół fali?</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Serwis zapisuje mniej informacji. Koder korzysta z modelu słuchu: pomija albo zaokrągla to, co zagłuszają inne dźwięki. Tego, co odrzucił, nie da się odzyskać, dlatego to zapis stratny. Zapis bezstratny musi oddać każdą próbkę, razem z szumem, którego nikt nie słyszy, a szum kosztuje najwięcej.</div></details>
+      </li>
+    </ol>
+  </div>
+  <p class="src">C. E. Shannon, A Mathematical Theory of Communication, 1948; RFC 9639 (format FLAC), 2024, rozdz. 4: przewidywanie i kody Rice’a. Entropia jest tu liczona z częstości wartości w jednym krótkim nagraniu, więc to przybliżenie, a nie entropia prawdziwego źródła. Przy tak wielu możliwych wartościach wynik dla samych próbek jest trochę zaniżony.</p>
 </section>
 
 <!-- ═══════════════════ USTAWIENIA PROWADZĄCEGO ═══════════════════ -->
@@ -2549,6 +2629,201 @@ const Litera = (() => {
   return { init, wejscie, wyjscie, _test: { norm, probyMaszyny, oszacowanie, rozklad, odtworz } };
 })();
 
+/* ═════════════════════ 8. ILE BITÓW MA TWÓJ GŁOS ═════════════════════ */
+const Glos = (() => {
+  const FS = 48000, CZAS = 4, BLOK = 4096;
+  let zrodlo = 'melodia', r = 0, nagranie = null, x = null, D = null, ent = null, bity = 0, zipB = null, wersja = 0, od = 0, gotowe = false;
+  let ctx = null, gra = null, nagrywa = null, zegar = null, prosba = 0;
+  const nf = (v, d = 0) => v.toLocaleString('pl-PL', { maximumFractionDigits: d, minimumFractionDigits: d });
+  const naCalk = (y) => Int32Array.from(y, (v) => Math.max(-32768, Math.min(32767, Math.round(v * 32767))));
+
+  /* ── Dźwięki: gotowe są liczone, nie nagrane ── */
+  function melodia() {
+    const n = CZAS * FS, y = new Float64Array(n), kr = FS / 2;
+    [261.63, 329.63, 392, 523.25, 440, 349.23, 392, 261.63].forEach((f, i) => {
+      for (let j = 0; j < kr * 1.6 && i * kr + j < n; j++) {
+        const t = j / FS, ob = Math.min(1, t / .008) * Math.exp(-4 * t);
+        let s = 0; for (let k = 1; k <= 8; k++) s += Math.sin(2 * Math.PI * f * k * t) / (k * k) ** .8;
+        y[i * kr + j] += ob * s;
+      }
+    });
+    let m = 0; for (const v of y) m = Math.max(m, Math.abs(v));
+    for (let i = 0; i < n; i++) y[i] = y[i] * .8 / m + (Math.random() - .5) * .001;   // cichy szum, jak w prawdziwym nagraniu
+    return naCalk(y);
+  }
+  const szum = () => naCalk(Float64Array.from({ length: CZAS * FS }, () => (Math.random() * 2 - 1) * .8));
+
+  /* ── Liczenie ── */
+  const roznice = (t) => { const w = new Int32Array(t.length); w[0] = t[0]; for (let i = 1; i < t.length; i++) w[i] = t[i] - t[i - 1]; return w; };
+  const suma = (t) => { const w = new Int32Array(t.length); w[0] = t[0]; for (let i = 1; i < t.length; i++) w[i] = w[i - 1] + t[i]; return w; };
+  const maks = (t) => { let m = 0; for (const v of t) m = Math.max(m, Math.abs(v)); return m; };
+  function entropia(t) {
+    const m = maks(t), c = new Uint32Array(2 * m + 1); for (const v of t) c[v + m]++;
+    let H = 0; for (const k of c) if (k) H += k / t.length * Math.log2(t.length / k);
+    return H;
+  }
+  /** Długość kodu Rice'a: w bloku najlepszy rząd przewidywania (0–3) i najlepszy parametr k. */
+  function rice(rzedy) {
+    let razem = 0; const n = rzedy[0].length;
+    for (let o = 0; o < n; o += BLOK) {
+      const kon = Math.min(n, o + BLOK); let best = 16 * (kon - o);   // gdy żaden sposób nie pomaga, próbki zostają bez zmian
+      for (const t of rzedy) for (let k = 0; k <= 17; k++) {
+        let b = 0; for (let i = o; i < kon && b < best; i++) { const u = t[i] >= 0 ? 2 * t[i] : -2 * t[i] - 1; b += Math.floor(u / 2 ** k) + 1 + k; }
+        if (b < best) best = b;
+      }
+      razem += best + 16;                    // 16 bitów na opis bloku
+    }
+    return razem;
+  }
+  async function zip(t) {
+    if (typeof CompressionStream === 'undefined') return null;
+    try { const s = new Blob([Int16Array.from(t).buffer]).stream().pipeThrough(new CompressionStream('gzip')); return (await new Response(s).arrayBuffer()).byteLength; } catch { return null; }
+  }
+  function przelicz() {
+    stop(); const nr = ++wersja;
+    $('#glWyniki').hidden = $('#glRozm').hidden = !x; $('#glGraj').disabled = !x;
+    if (!x) return;
+    const d1 = roznice(x), d2 = roznice(d1), d3 = roznice(d2);
+    D = [x, d1, d2]; ent = D.map(entropia); bity = rice([x, d1, d2, d3]); zipB = undefined;
+    // sprawdzenie, że zapis jest bezstratny
+    const y = suma(suma(d2)); gotowe = y.every((v, i) => v === x[i]);
+    // głośne miejsce do pokazania
+    let naj = -1; od = 0; const sk = FS / 20;
+    for (let i = 0; i + sk < x.length; i += sk) { let e = 0; for (let j = 0; j < sk; j += 4) e += x[i + j] ** 2; if (e > naj) { naj = e; od = i + sk / 4; } }
+    rysuj(); plik();
+    zip(x).then((b) => { if (nr === wersja) { zipB = b; plik(); } });
+  }
+
+  /* ── Rysunki ── */
+  const S = (t, a, ...k) => { const e = document.createElementNS('http://www.w3.org/2000/svg', t); for (const q in a) e.setAttribute(q, a[q]); e.append(...k); return e; };
+  const NAZWY = ['próbki', 'różnice', 'różnice różnic'];
+  const paski = (host, dane) => host.replaceChildren(...dane.map(([lab, pc, txt, kol]) => h('div', { class: 'hbar' }, h('div', { class: 'lab', text: lab }),
+    h('div', { class: 'track' }, h('div', { class: 'fill', style: `width: ${pc * .6}%${kol ? '; background: ' + kol : ''}` }), h('span', { class: 'val', style: `left: calc(${pc * .6}% + 6px)`, text: txt })))));
+  function rysuj() {
+    if (!x) return;
+    const t = D[r], W = Math.max(280, $('#glFala').clientWidth || 900);
+    for (const g of $$('#glCo button')) g.setAttribute('aria-pressed', String(+g.dataset.r === r));
+    $('#glCoOp').textContent = ['Kolejne pomiary fali, tak jak zapisuje je mikrofon.', 'O ile następna próbka różni się od poprzedniej.', 'O ile zmieniła się sama różnica. To przewidywanie, że fala pójdzie dalej prosto: zapisujemy tylko pomyłkę.'][r];
+    // fala, jedna skala dla wszystkich trzech
+    const ile = .006 * FS, H = 190; let m = 1; for (const q of D) for (let i = od; i <= od + ile; i++) m = Math.max(m, Math.abs(q[i]));
+    const X = (i) => 4 + (W - 8) * i / ile, Y = (v) => H / 2 - v / m * (H / 2 - 8), sciezka = (q) => { let d = ''; for (let i = 0; i <= ile; i++) d += (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(q[od + i]).toFixed(1); return d; };
+    const f = S('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': `Sześć milisekund: ${NAZWY[r]}, na tle próbek` });
+    f.append(S('line', { x1: 0, x2: W, y1: Y(0), y2: Y(0), stroke: 'var(--grid)' }));
+    if (r) f.append(S('path', { d: sciezka(x), fill: 'none', stroke: 'var(--grid)', 'stroke-width': 2 }));
+    f.append(S('path', { d: sciezka(t), fill: 'none', stroke: r ? 'var(--s2)' : 'var(--s1)', 'stroke-width': 2.2 }));
+    $('#glFala').replaceChildren(f);
+    const wiersz = (n, q) => h('tr', {}, h('th', { scope: 'row', text: n }), ...Array.from(q.slice(od, od + 8), (v) => h('td', { class: 'n', text: String(v).replace('-', '−') })));
+    $('#glTab').replaceChildren(h('tbody', {}, wiersz('próbki', x), r ? wiersz(NAZWY[r], t) : null));
+    // histogram, wspólna oś pozioma
+    const R = Math.max(...D.map(maks)), K = 41, c = new Array(K).fill(0); for (const v of t) c[Math.min(K - 1, Math.floor((v + R) / (2 * R + 1) * K))]++;
+    const naj = Math.max(...c), Hh = 190, g = S('svg', { viewBox: `0 0 ${W} ${Hh}`, role: 'img', 'aria-label': `Rozkład wartości: ${NAZWY[r]}. Najczęstszy przedział zawiera ${nf(naj / t.length * 100)}% wartości.` });
+    const w = (W - 8) / K; c.forEach((k, i) => g.append(S('rect', { x: 4 + i * w + 1, width: Math.max(1, w - 2), y: 24 + (Hh - 48) * (1 - k / naj), height: (Hh - 48) * k / naj, fill: r ? 'var(--s2)' : 'var(--s1)' })));
+    g.append(S('line', { x1: 0, x2: W, y1: Hh - 24, y2: Hh - 24, stroke: 'var(--muted)' }), S('text', { x: 4, y: Hh - 6 }, '−' + nf(R)), S('text', { x: W / 2, y: Hh - 6, 'text-anchor': 'middle' }, '0'), S('text', { x: W - 4, y: Hh - 6, 'text-anchor': 'end' }, nf(R)),
+      S('text', { x: 4, y: 14 }, `najwyższy słupek: ${nf(naj / t.length * 100)}% wartości`));
+    $('#glHist').replaceChildren(g);
+    paski($('#glEnt'), [['zapis wprost', 100, '16 bitów', 'var(--muted)'], ...ent.map((H1, i) => [NAZWY[i], H1 / 16 * 100, nf(H1, 1) + (i === r ? ' ◂' : ''), i ? 'var(--s2)' : ''])]);
+    const naj2 = ent.indexOf(Math.min(...ent)), zysk = ent[0] - ent[naj2];
+    $('#glOpis').textContent = naj2 === 0 ? `Najmniejszą entropię mają same próbki: ${nf(ent[0], 1)} bitu. Różnice są tu większe niż próbki, bo poprzednia próbka nie podpowiada następnej.`
+      : `Najmniejszą entropię mają ${NAZWY[naj2]}: ${nf(ent[naj2], 1)} zamiast ${nf(ent[0], 1)} bitu na próbkę. Fala zmienia się płynnie, więc kolejną próbkę da się w dużej części przewidzieć. ${zysk > .2 * ent[0] ? 'Zapisać trzeba tylko pomyłkę.' : 'Tu jednak podpowiedź jest słaba, więc oszczędność jest niewielka.'}`;
+  }
+  function plik() {
+    const b0 = x.length * 2, b1 = bity / 8, kb = (b) => nf(b / 1000) + ' kB', dane = [['bez kompresji', 100, kb(b0), 'var(--muted)']];
+    if (zipB) dane.push(['ZIP wprost na próbkach', Math.min(105, zipB / b0 * 100), kb(zipB), '']);
+    dane.push(['przewidywanie i krótkie kody', b1 / b0 * 100, kb(b1), 'var(--s2)']);
+    paski($('#glPlik'), dane);
+    const p = 100 * (1 - b1 / b0);
+    $('#glPlikOp').textContent = (p > 1.5 ? `Zapis z przewidywaniem jest o ${nf(p)}% krótszy. ` : 'Tego nagrania prawie nie da się skrócić. ')
+      + (gotowe ? `Sprawdzone: z samych różnic strona odtworzyła komplet ${nf(x.length)} próbek bez ani jednego błędu.` : '')
+      + (zipB && zipB > b1 * 1.1 ? ' ZIP wypada gorzej, bo szuka dokładnych powtórzeń, a w dźwięku sąsiednie próbki są tylko podobne.' : '');
+  }
+
+  /* ── Odtwarzanie ── */
+  function kontekst() { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null; if (!ctx || ctx.state === 'closed') ctx = new AC(); ctx.resume(); return ctx; }
+  function sesja(typ) { try { if (navigator.audioSession) navigator.audioSession.type = typ; } catch { /* tylko Safari */ } }
+  const glosnosc = () => (+$('#glVol').value / 100) ** 2;
+  function stop() {
+    if (gra) { const g = gra; gra = null; g.wez.onended = null; try { g.gain.gain.setTargetAtTime(0, ctx.currentTime, .01); g.wez.stop(ctx.currentTime + .06); } catch { /* już stoi */ } }
+    $('#glGraj').textContent = '▶ Posłuchaj'; $('#glGraj').setAttribute('aria-pressed', 'false');
+  }
+  function graj() {
+    if (gra) { stop(); return; }
+    if (!x || nagrywa) return;
+    sesja('playback'); if (!kontekst()) { $('#glOpis').textContent = 'Ta przeglądarka nie odtwarza dźwięku ze strony. Wykresy działają bez niego.'; return; }
+    let e = 0; for (const v of x) e += (v / 32768) ** 2;
+    const sk = Math.min(8, .9 / (maks(x) / 32768 + 1e-6), .16 / Math.sqrt(e / x.length + 1e-9)), buf = ctx.createBuffer(1, x.length, FS), d = buf.getChannelData(0), zan = FS * .02;
+    for (let i = 0; i < x.length; i++) d[i] = x[i] / 32768 * sk * Math.min(1, i / zan, (x.length - 1 - i) / zan);
+    const wez = ctx.createBufferSource(), gain = ctx.createGain(); wez.buffer = buf; gain.gain.value = glosnosc();
+    wez.connect(gain).connect(ctx.destination); wez.onended = stop; wez.start(); gra = { wez, gain };
+    $('#glGraj').textContent = '■ Zatrzymaj'; $('#glGraj').setAttribute('aria-pressed', 'true');
+  }
+
+  /* ── Mikrofon: surowe próbki, bez zapisu i bez wysyłania ── */
+  const mow = (t, zle) => { const e = $('#glMikStan'); e.textContent = t; e.classList.toggle('err', !!zle); };
+  function koniecNagrania() {
+    clearTimeout(zegar); const n = nagrywa; nagrywa = null; $('#glMiernik').hidden = true; $('#glNagraj').textContent = nagranie ? 'Nagraj jeszcze raz' : 'Nagraj 4 sekundy';
+    if (n) { if (n.proc) { n.proc.onaudioprocess = null; n.proc.disconnect(); n.wej.disconnect(); } n.str.getTracks().forEach((t) => t.stop()); sesja('auto'); }
+    return n;
+  }
+  async function nagraj() {
+    if (nagrywa) { zakoncz(); return; }
+    stop();
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { mow('W tym miejscu przeglądarka nie udostępnia mikrofonu. Otwórz ćwiczenie na stronie przedmiotu albo pracuj na melodii i szumie.', true); return; }
+    const nr = ++prosba; let str;
+    $('#glNagraj').disabled = true; mow('Czekam na zgodę na mikrofon…'); sesja('play-and-record');
+    const c = kontekst();
+    try { str = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } }); }
+    catch (e) {
+      sesja('auto');
+      mow(e && e.name === 'NotFoundError' ? 'Nie widzę mikrofonu. Podłącz go albo pracuj na melodii i szumie.' : 'Mikrofon jest niedostępny albo nie ma zgody na jego użycie. Zgodę zmienisz w ustawieniach strony w przeglądarce.', true);
+      return;
+    } finally { $('#glNagraj').disabled = false; }
+    if (nr !== prosba || $('#v-glos').hidden || zrodlo !== 'glos') { str.getTracks().forEach((t) => t.stop()); sesja('auto'); mow(''); return; }
+    try {
+      const n = { str, kaw: [], ile: 0, rate: c.sampleRate }; nagrywa = n;
+      n.wej = c.createMediaStreamSource(str); n.proc = c.createScriptProcessor(4096, 1, 1);
+      n.proc.onaudioprocess = (e) => {
+        const d = e.inputBuffer.getChannelData(0); n.kaw.push(new Float32Array(d)); n.ile += d.length;
+        $('#glMiernik i').style.width = Math.min(100, 100 * Math.sqrt(maks(d))) + '%';
+        if (n.ile >= CZAS * n.rate) zakoncz();
+      };
+      n.wej.connect(n.proc); n.proc.connect(c.destination);
+      $('#glMiernik').hidden = false; $('#glNagraj').textContent = '■ Zakończ'; mow('Nagrywam. Mów teraz.');
+      zegar = setTimeout(zakoncz, 6000);
+    } catch { koniecNagrania(); mow('Nie udało się rozpocząć nagrania. Melodia i szum działają bez mikrofonu.', true); }
+  }
+  async function zakoncz() {
+    const n = koniecNagrania(); if (!n) return;
+    if (n.ile < n.rate * .3) { mow('Nagranie jest za krótkie. Spróbuj jeszcze raz.', true); return; }
+    let y = new Float32Array(n.ile), o = 0; for (const k of n.kaw) { y.set(k, o); o += k.length; }
+    if (n.rate !== FS) {
+      const OC = window.OfflineAudioContext || window.webkitOfflineAudioContext, oc = new OC(1, Math.floor(y.length * FS / n.rate), FS);
+      const bu = oc.createBuffer(1, y.length, n.rate); bu.getChannelData(0).set(y);
+      const w = oc.createBufferSource(); w.buffer = bu; w.connect(oc.destination); w.start(); y = (await oc.startRendering()).getChannelData(0);
+    }
+    if (maks(y) < .004) { mow('Prawie nic nie słychać. Podejdź bliżej mikrofonu i spróbuj jeszcze raz.', true); return; }
+    nagranie = naCalk(y); mow(`Gotowe: ${nf(y.length / FS, 1)} s. Wyniki są poniżej.`);
+    $('#glNagraj').textContent = 'Nagraj jeszcze raz'; if (zrodlo === 'glos') { x = nagranie; przelicz(); }
+  }
+
+  function wybierz(z) {
+    if (z !== 'glos') { prosba++; koniecNagrania(); }
+    zrodlo = z; x = z === 'melodia' ? melodia() : z === 'szum' ? szum() : nagranie;
+    for (const g of $$('#glZr button')) g.setAttribute('aria-pressed', String(g.dataset.z === z));
+    $('#glMikBox').hidden = z !== 'glos'; przelicz();
+  }
+  function init() {
+    for (const g of $$('#glZr button')) g.addEventListener('click', () => wybierz(g.dataset.z));
+    for (const g of $$('#glCo button')) g.addEventListener('click', () => { r = +g.dataset.r; rysuj(); });
+    $('#glGraj').addEventListener('click', graj); $('#glNagraj').addEventListener('click', nagraj);
+    $('#glVol').addEventListener('input', () => { $('#glVolv').textContent = $('#glVol').value + '%'; if (gra) gra.gain.gain.setTargetAtTime(glosnosc(), ctx.currentTime, .02); });
+    let t; window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => { if (!$('#v-glos').hidden) rysuj(); }, 150); });
+    document.addEventListener('visibilitychange', () => { if (document.hidden) wyjscie(); });
+  }
+  function wejscie() { if (!x && zrodlo !== 'glos') wybierz(zrodlo); else rysuj(); }
+  function wyjscie() { prosba++; stop(); if (nagrywa) { koniecNagrania(); mow('Nagrywanie przerwane.'); } }
+  return { init, wejscie, wyjscie };
+})();
+
 /* ═════════════════════ Ustawienia prowadzącego ═════════════════════ */
 const Ustawienia = (() => {
   let roboczy = null;
@@ -2638,8 +2913,8 @@ const Ustawienia = (() => {
 
 
 /* ═════════════════════ Nawigacja ═════════════════════ */
-const WIDOKI = ['start', 'mapa', 'entropia', 'hick', 'pracownia', 'litera', 'szum', 'dna', 'kody', 'ustawienia'];
-const MODULY = { entropia: Entropia, hick: Hick, litera: Litera };
+const WIDOKI = ['start', 'mapa', 'entropia', 'hick', 'pracownia', 'litera', 'szum', 'dna', 'kody', 'glos', 'ustawienia'];
+const MODULY = { entropia: Entropia, hick: Hick, litera: Litera, glos: Glos };
 let biezacy = null;
 function nawiguj() {
   const v = WIDOKI.includes(location.hash.slice(1).split(':')[0]) ? location.hash.slice(1).split(':')[0] : 'start';
@@ -2649,10 +2924,10 @@ function nawiguj() {
   if (MODULY[v] && MODULY[v].wejscie) MODULY[v].wejscie();
   if (biezacy !== null) window.scrollTo(0, 0);
   biezacy = v;
-  document.title = { mapa: 'Mapa pojęć · W2', start: 'Wykład 2 · ćwiczenia', entropia: 'Entropia · W2', kody: 'Huffman i Shannon–Fano · W2', pracownia: 'Pracownia kodów · W2', szum: 'Szum i redundancja · W2', litera: 'Następna litera · W2', dna: 'Kod genetyczny · W2', hick: 'Hick–Hyman · W2', ustawienia: 'Ustawienia prowadzącego · W2' }[v];
+  document.title = { glos: 'Ile bitów ma Twój głos? · W2', mapa: 'Mapa pojęć · W2', start: 'Wykład 2 · ćwiczenia', entropia: 'Entropia · W2', kody: 'Huffman i Shannon–Fano · W2', pracownia: 'Pracownia kodów · W2', szum: 'Szum i redundancja · W2', litera: 'Następna litera · W2', dna: 'Kod genetyczny · W2', hick: 'Hick–Hyman · W2', ustawienia: 'Ustawienia prowadzącego · W2' }[v];
 }
 Grupa.init();
-Entropia.init(); Pracownia.init(); Szum.init(); Kody.init(); Hick.init(); Litera.init(); Gen.init(); Ustawienia.init();
+Entropia.init(); Pracownia.init(); Szum.init(); Kody.init(); Hick.init(); Litera.init(); Gen.init(); Glos.init(); Ustawienia.init();
 window.addEventListener('hashchange', nawiguj);
 nawiguj();
 </script>
