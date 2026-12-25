@@ -71,16 +71,18 @@ code, .mono { font-family: var(--mono); }
 .top .lft { display: flex; align-items: baseline; gap: 6px 14px; flex-wrap: wrap; min-width: 0; }
 html { scroll-padding-top: 96px; }
 @media (max-width: 560px) { html { scroll-padding-top: 124px; } }
-.home { color: inherit; opacity: .85; text-decoration: none; font-size: .85rem; white-space: nowrap; }
+.home { color: inherit; opacity: .85; text-decoration: none; font-size: .86rem; white-space: nowrap; }
 .home:hover, .home:focus-visible { opacity: 1; text-decoration: underline; }
-.badge { font-size: .78rem; padding: 3px 9px; border-radius: 99px; background: rgba(255,255,255,.18); color: inherit; text-decoration: none; white-space: nowrap; }
+.badge { font-size: .86rem; padding: 3px 9px; border-radius: 99px; background: rgba(255,255,255,.18); color: inherit; text-decoration: none; white-space: nowrap; }
 .tabs { display: flex; gap: 4px; overflow-x: auto; padding-bottom: 8px; scrollbar-width: none; }
 .tabs::-webkit-scrollbar { display: none; }
 .tabs a { color: inherit; text-decoration: none; padding: 6px 12px; border-radius: 99px; white-space: nowrap; font-size: .92rem; opacity: .85; }
 .tabs a[aria-current="page"] { background: var(--head-ink); color: var(--head-bg); opacity: 1; font-weight: 600; }
 .tabs a:focus-visible { outline: 2px solid var(--head-ink); outline-offset: 2px; }
 
-main { padding-top: 22px; padding-bottom: 40px; }
+main.wrap { padding-top: 28px; padding-bottom: 40px; }
+body > footer { border-top: 1px solid var(--border); color: var(--muted); font-size: .9rem; padding: 18px 0 28px; }
+body > footer p { margin: 0 0 .4em; }
 .lead { font-size: 1.05rem; color: var(--text-2); text-wrap: pretty; }
 
 /* ───────── Karty ───────── */
@@ -92,20 +94,21 @@ main { padding-top: 22px; padding-bottom: 40px; }
 .tile .num { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-weight: 700; margin-bottom: 8px; }
 .tile h3 { margin-bottom: .3em; }
 .tile p { color: var(--text-2); margin: 0; font-size: .94rem; }
-.tile .meta { margin-top: 8px; font-size: .82rem; color: var(--muted); }
+.tile .meta { margin-top: 8px; font-size: .86rem; color: var(--muted); }
 
 .think { background: var(--amber-soft); border-left: 4px solid var(--amber); border-radius: 0 var(--radius) var(--radius) 0; padding: 12px 16px; margin: 14px 0; }
-.think h3 { color: var(--amber); font-size: .82rem; letter-spacing: .04em; text-transform: uppercase; margin-bottom: .4em; }
+.think h3 { color: var(--amber); font-size: .86rem; letter-spacing: .04em; text-transform: uppercase; margin-bottom: .4em; }
 .think ol, .think ul { margin: 0; padding-left: 1.2em; }
+.think li + li { margin-top: .7em; }
 .think details.odp { margin: 4px 0 2px; }
-.think details.odp summary { cursor: pointer; color: var(--amber); font-weight: 600; font-size: .85rem; }
+.think details.odp summary { cursor: pointer; color: var(--amber); font-weight: 600; font-size: .86rem; }
 .think details.odp > div { color: var(--text-2); font-size: .93rem; margin: .3em 0 .5em; }
 .przyp { background: var(--surface); border: 1px dashed var(--border); border-radius: var(--radius); padding: 8px 14px; margin: 10px 0; }
 .przyp summary { cursor: pointer; color: var(--accent); font-weight: 600; font-size: .92rem; }
 .przyp ul { margin: .5em 0 0; padding-left: 1.2em; color: var(--text-2); font-size: .95rem; }
 .przyp li { margin: 3px 0; }
 .note { background: var(--accent-soft); border-radius: var(--radius); padding: 10px 14px; font-size: .92rem; color: var(--text-2); margin: 10px 0; }
-.src { font-size: .8rem; color: var(--muted); margin-top: 18px; }
+.src { font-size: .86rem; color: var(--muted); margin-top: 18px; }
 
 /* ───────── Formularze i przyciski ───────── */
 label { font-weight: 500; }
@@ -124,33 +127,33 @@ input:focus-visible, textarea:focus-visible, select:focus-visible, button:focus-
 .seg { display: inline-flex; border: 1px solid var(--border); border-radius: 99px; padding: 3px; background: var(--surface-2); flex-wrap: wrap; }
 .seg button { font: inherit; border: 0; background: transparent; color: var(--text-2); padding: 6px 14px; border-radius: 99px; cursor: pointer; min-height: 36px; }
 .seg button[aria-pressed="true"] { background: var(--surface); color: var(--accent); font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,.12); }
-.err { color: var(--bad); font-size: .9rem; }
+.err { color: var(--bad); font-size: .90rem; }
 .ok { color: var(--good); }
 
 .stats { display: flex; flex-wrap: wrap; gap: 10px 24px; margin: 6px 0 10px; }
-.stat .k { font-size: .78rem; color: var(--muted); }
+.stat .k { font-size: .86rem; color: var(--muted); }
 .stat .v { font-size: 1.35rem; font-weight: 600; font-variant-numeric: tabular-nums; }
 
 /* Słupki poziome (HTML) */
 .hbars { display: grid; gap: 8px; }
 .hbar { display: grid; grid-template-columns: minmax(150px, 34%) 1fr; gap: 10px; align-items: center; }
-.hbar .lab { font-size: .9rem; color: var(--text-2); }
+.hbar .lab { font-size: .90rem; color: var(--text-2); }
 .hbar .track { position: relative; height: 22px; }
 .hbar .fill { position: absolute; left: 0; top: 3px; height: 16px; background: var(--s1); border-radius: 0 4px 4px 0; min-width: 2px; }
-.hbar .val { position: absolute; top: 0; font-size: .85rem; font-variant-numeric: tabular-nums; color: var(--text); white-space: nowrap; line-height: 22px; }
+.hbar .val { position: absolute; top: 0; font-size: .86rem; font-variant-numeric: tabular-nums; color: var(--text); white-space: nowrap; line-height: 22px; }
 @media (max-width: 560px) { .hbar { grid-template-columns: 1fr; gap: 2px; } }
 
 /* Tabela */
-table.t { border-collapse: collapse; width: 100%; font-size: .9rem; }
+table.t { border-collapse: collapse; width: 100%; font-size: .90rem; }
 table.t th, table.t td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--border); vertical-align: middle; }
-table.t th { color: var(--muted); font-weight: 600; font-size: .8rem; }
+table.t th { color: var(--muted); font-weight: 600; font-size: .86rem; }
 table.t td.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .scroll-x { overflow-x: auto; }
 @media (max-width: 640px) {
   table.stack thead { display: none; }
   table.stack tr { display: block; border-bottom: 1px solid var(--border); padding: 8px 0; }
   table.stack td { display: grid; grid-template-columns: 9.5em 1fr; gap: 8px; border: 0; padding: 2px 0; text-align: left !important; }
-  table.stack td::before { content: attr(data-l); color: var(--muted); font-size: .8rem; }
+  table.stack td::before { content: attr(data-l); color: var(--muted); font-size: .86rem; }
   table.stack td:first-child { font-weight: 600; grid-template-columns: 1fr; }
   table.stack td:first-child::before { content: none; }
   table.stack td:empty { display: none; }
@@ -159,7 +162,7 @@ table.t td.n { text-align: right; font-variant-numeric: tabular-nums; white-spac
 
 /* ───────── Wspólne elementy (jak w W05) ───────── */
 .dirty { color: var(--amber); font-size: .88rem; }
-.errlist { margin: 6px 0 0; padding-left: 1.2em; color: var(--bad); font-size: .9rem; }
+.errlist { margin: 6px 0 0; padding-left: 1.2em; color: var(--bad); font-size: .90rem; }
 .alert { border-radius: 8px; padding: 8px 12px; font-size: .92rem; margin: 6px 0; }
 .alert.bad { background: var(--bad-soft); color: var(--bad); }
 .alert.warn { background: var(--amber-soft); color: var(--amber); }
@@ -177,7 +180,7 @@ table.t td.n { text-align: right; font-variant-numeric: tabular-nums; white-spac
 .res td.okc { color: var(--good); font-weight: 700; }
 .res td.badc { color: var(--bad); font-weight: 700; }
 .res td.mono { font-family: var(--mono); }
-.pill { display: inline-block; font-size: .78rem; padding: 2px 9px; border-radius: 99px; background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.pill { display: inline-block; font-size: .86rem; padding: 2px 9px; border-radius: 99px; background: var(--accent-soft); color: var(--accent); font-weight: 600; }
 .pill.ok { background: var(--good-soft); color: var(--good); }
 details.ref { margin-top: 10px; }
 details.ref summary { cursor: pointer; font-weight: 600; color: var(--accent); }
@@ -208,7 +211,7 @@ input.liczba { width: 9em; font-family: var(--mono); }
 .el { font-family: var(--mono); font-weight: 700; padding: 6px 12px; border-radius: 8px; background: var(--accent-soft); color: var(--accent); text-align: center; border: 1.5px solid transparent; }
 .el.wierzch { border-color: var(--accent); }
 .el.nowy { background: var(--hl); color: var(--hl-ink); }
-.pusty { color: var(--muted); font-size: .85rem; font-style: italic; padding: 4px; }
+.pusty { color: var(--muted); font-size: .86rem; font-style: italic; padding: 4px; }
 .ops { font-size: 1rem; line-height: 1.7; background: var(--surface-2); padding: 8px 12px; border-radius: 8px; }
 
 
@@ -233,14 +236,14 @@ svg.drz line.os { stroke: var(--grid); stroke-dasharray: 2 3; }
 /* ───────── W09: tablica z haszowaniem ───────── */
 .ht { display: grid; gap: 4px; margin: 10px 0; }
 .ht .wiersz { display: grid; grid-template-columns: 44px 1fr; gap: 8px; align-items: center; min-height: 38px; }
-.ht .nr { font: 700 .9rem var(--mono); color: var(--muted); text-align: right; }
+.ht .nr { font: 700 .90rem var(--mono); color: var(--muted); text-align: right; }
 .ht .kom { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; min-height: 36px; padding: 3px 6px; border: 1.5px solid var(--border); border-radius: 8px; background: var(--surface); }
 .ht .kom.cel { border-color: var(--accent); }
 .ht .kl { font: 700 .95rem var(--mono); padding: 3px 9px; border-radius: 6px; background: var(--accent-soft); color: var(--accent); }
 .ht .kl.nowy { background: var(--hl); color: var(--hl-ink); }
 .ht .kl.prob { box-shadow: inset 0 0 0 2px var(--amber); }
 .ht .kl.znal { background: var(--good-soft); color: var(--good); box-shadow: inset 0 0 0 2px var(--good); }
-.ht .str { color: var(--muted); font-size: .85rem; }
+.ht .str { color: var(--muted); font-size: .86rem; }
 .ht .kom.prob { background: var(--amber-soft); border-color: var(--amber); }
 .ht .kom.znal { background: var(--good-soft); border-color: var(--good); }
 .ht .kom.pusta-st { background: var(--surface-2); }
@@ -249,13 +252,13 @@ svg.drz line.os { stroke: var(--grid); stroke-dasharray: 2 3; }
 .hist { display: flex; align-items: flex-end; gap: 2px; height: 160px; border-bottom: 2px solid var(--border); padding-top: 6px; }
 .hist div { flex: 1 1 0; background: var(--s1); border-radius: 3px 3px 0 0; min-width: 2px; }
 .hist div.zaz { background: var(--s2); }
-.histos { display: flex; justify-content: space-between; font: .78rem var(--mono); color: var(--muted); margin-top: 2px; }
+.histos { display: flex; justify-content: space-between; font: .86rem var(--mono); color: var(--muted); margin-top: 2px; }
 
 /* ───────── W09: weryfikacja zdań ───────── */
 .bodziec { font-size: 1.7rem; font-weight: 600; text-align: center; min-height: 3.2em; display: grid; place-items: center; margin: 18px 0; }
 .odpowiedzi { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .odpowiedzi .btn { min-height: 64px; font-size: 1.15rem; }
-.kbd { font: 600 .8rem var(--mono); border: 1px solid var(--border); border-radius: 4px; padding: 0 5px; background: var(--surface-2); }
+.kbd { font: 600 .86rem var(--mono); border: 1px solid var(--border); border-radius: 4px; padding: 0 5px; background: var(--surface-2); }
 
 
 /* ───────── Wspólne: sygnał przewijania w bok, ograniczenie ruchu ───────── */
@@ -276,11 +279,11 @@ svg.drz line.os { stroke: var(--grid); stroke-dasharray: 2 3; }
 .material a { display: grid; grid-template-columns: 34px 1fr; column-gap: 12px; align-items: center; padding: 12px 14px; border: 1px solid transparent; border-radius: 12px; background: var(--accent-soft); color: var(--text); text-decoration: none; }
 .material svg { width: 34px; height: 34px; color: var(--accent); }
 .material b { display: block; color: var(--accent); }
-.material small { display: block; font-size: .875rem; line-height: 1.4; color: var(--text-2); }
+.material small { display: block; font-size: .88rem; line-height: 1.4; color: var(--text-2); }
 .material a:hover { border-color: var(--accent); }
 .material a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 @media (max-width: 600px) { .material { grid-template-columns: 1fr; gap: 10px; } }
-svg.mp { display: block; width: 100%; min-width: 760px; height: auto; margin: 4px 0; touch-action: manipulation; }
+svg.mp { display: block; width: 100%; min-width: 900px; height: auto; margin: 4px 0; touch-action: manipulation; }
 svg.mp .kr { stroke: var(--muted); stroke-width: 1.6; fill: none; transition: opacity .15s; }
 svg.mp .kr.petla { stroke-dasharray: 6 4; }
 svg.mp .et { fill: var(--text-2); font: italic 12.5px var(--font); text-anchor: middle; dominant-baseline: central; paint-order: stroke; stroke: var(--surface); stroke-width: 5px; stroke-linejoin: round; pointer-events: none; transition: opacity .15s; }
@@ -308,13 +311,13 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 .mpleg > span:not([hidden]) { display: inline-flex; align-items: center; gap: 7px; }
 .mpleg i { width: 28px; height: 15px; border: 1.6px solid var(--accent); border-radius: 4px; background: var(--surface); }
 .mpleg i.poza { border-color: var(--muted); border-radius: 99px; background: var(--surface-2); }
-.mppoza { margin-left: 8px; font-size: .72rem; padding: 2px 9px; border-radius: 99px; background: var(--surface-2); color: var(--muted); font-weight: 600; white-space: nowrap; vertical-align: middle; }
+.mppoza { margin-left: 8px; font-size: .82rem; padding: 2px 9px; border-radius: 99px; background: var(--surface-2); color: var(--muted); font-weight: 600; white-space: nowrap; vertical-align: middle; }
 .mpinfo { min-height: 120px; }
 .mpinfo h3 { margin-bottom: .35em; }
 .mpinfo ul { margin: .3em 0 .6em; padding-left: 1.2em; }
 .mpinfo li { margin: .15em 0; }
 .mplinki { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
-.mplinki a, .mplinki span { display: inline-block; font-size: .9rem; padding: 4px 10px; border-radius: 99px; border: 1px solid var(--border); text-decoration: none; }
+.mplinki a, .mplinki span { display: inline-block; font-size: .90rem; padding: 4px 10px; border-radius: 99px; border: 1px solid var(--border); text-decoration: none; }
 .mplinki a.mod { background: var(--accent-soft); border-color: var(--accent); font-weight: 600; }
 .mplinki span { color: var(--muted); }
 .mppola { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px 14px; margin: 8px 0; }
@@ -323,7 +326,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 .mppola input { width: 100%; }
 .mppola input.dobrze { border-color: var(--good); background: var(--good-soft); }
 .mppola input.zle { border-color: var(--bad); background: var(--bad-soft); }
-.mppola .pod { font-size: .82rem; color: var(--muted); min-height: 1.2em; }
+.mppola .pod { font-size: .86rem; color: var(--muted); min-height: 1.2em; }
 .mpzdania { columns: 2 320px; column-gap: 28px; padding-left: 1.2em; margin: 6px 0 0; }
 .mpzdania li { break-inside: avoid; margin: .15em 0; }
 
@@ -435,9 +438,9 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 .pulapka .ax-postac { width: 54px; flex: none; margin-top: -2px; }
 .pulapka > div:last-child { min-width: 0; }
 .pulapka p { margin: 0; font-size: .95rem; }
-.pulapka .pul-tyt { color: var(--bad); font-weight: 700; font-size: .82rem; letter-spacing: .04em; text-transform: uppercase; margin-bottom: 2px; }
+.pulapka .pul-tyt { color: var(--bad); font-weight: 700; font-size: .86rem; letter-spacing: .04em; text-transform: uppercase; margin-bottom: 2px; }
 .pulapka .pul-tyt span { text-transform: none; letter-spacing: 0; font-weight: 600; }
-.pulapka .pul-zr { color: var(--muted); font-size: .8rem; margin-top: 4px; }
+.pulapka .pul-zr { color: var(--muted); font-size: .86rem; margin-top: 4px; }
 .pulapka code { font-family: var(--mono); font-size: .88em; background: var(--surface); border-radius: 4px; padding: 0 4px; white-space: nowrap; }
 @media (max-width: 480px) { .pulapka .ax-postac { width: 42px; } }
 </style>
@@ -468,25 +471,25 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 
 <!-- ═══════════════════ START ═══════════════════ -->
 <section id="v-start">
-  <h1>Słowniki: drzewa BST i haszowanie — ćwiczenia</h1>
-  <div class="ax-powitanie"><div class="ax-postac"><svg class="akson" viewBox="-150 -185 300 340" data-stan="spoczynek" aria-hidden="true" focusable="false"><ellipse class="cien" cx="20" cy="140" rx="70" ry="7"/><g class="cialo"><g class="ogon"><path class="g" d="M50.0 60.0 C95.0 70.0 75.0 115.0 105.0 120.0" stroke-width="9.38"/><path class="impuls" pathLength="1" d="M50.0 60.0 C95.0 70.0 75.0 115.0 105.0 120.0" stroke-width="13.64"/><rect class="mielina" x="70.0" y="72.0" width="26" height="12" rx="5" transform="rotate(60 83.0 78.0)" stroke-width="4.26"/><rect class="mielina" x="79.0" y="100.0" width="26" height="12" rx="5" transform="rotate(85 92.0 106.0)" stroke-width="4.26"/><path class="g" d="M105.0 120.0 L93.0 132.0" stroke-width="6.82"/><circle class="gf" cx="93.0" cy="132.0" r="4.5"/><path class="g" d="M105.0 120.0 L110.0 132.0" stroke-width="6.82"/><circle class="gf" cx="110.0" cy="132.0" r="4.5"/><path class="g" d="M105.0 120.0 L125.0 132.0" stroke-width="6.82"/><circle class="gf" cx="125.0" cy="132.0" r="4.5"/></g><g class="m m-neutralna"><path class="g" d="M-52.0 -60.0 Q-74.0 -80.0 -62.0 -102.0" stroke-width="6.82"/><path class="g" d="M-62.0 -102.0 L-48.6 -108.7" stroke-width="5.12"/><path class="g" d="M-62.0 -102.0 L-63.7 -116.9" stroke-width="5.12"/><path class="g" d="M50.0 -62.0 Q66.0 -78.0 50.0 -94.0" stroke-width="6.82"/><path class="g" d="M50.0 -94.0 L47.4 -108.8" stroke-width="5.12"/><path class="g" d="M50.0 -94.0 L35.2 -96.6" stroke-width="5.12"/><path class="g" d="M-62.0 50.0 Q-76.0 66.0 -90.0 82.0" stroke-width="6.82"/><path class="g" d="M-90.0 82.0 L-104.6 85.6" stroke-width="5.12"/><path class="g" d="M-90.0 82.0 L-91.6 96.9" stroke-width="5.12"/></g><g class="m m-zadowolona"><path class="g" d="M-50.0 -62.0 Q-62.0 -86.0 -44.0 -106.0" stroke-width="6.82"/><path class="g" d="M-44.0 -106.0 L-29.4 -109.4" stroke-width="5.12"/><path class="g" d="M-44.0 -106.0 L-42.2 -120.9" stroke-width="5.12"/><path class="g" d="M48.0 -64.0 Q60.0 -90.0 52.0 -112.0" stroke-width="6.82"/><path class="g" d="M52.0 -112.0 L55.9 -126.5" stroke-width="5.12"/><path class="g" d="M52.0 -112.0 L39.7 -120.6" stroke-width="5.12"/><path class="g" d="M-66.0 45.0 Q-86.0 50.0 -98.0 66.0" stroke-width="6.82"/><path class="g" d="M-98.0 66.0 L-112.3 70.7" stroke-width="5.12"/><path class="g" d="M-98.0 66.0 L-98.5 81.0" stroke-width="5.12"/></g><g class="m m-zdziwiona"><path class="g" d="M-42.0 -68.0 Q-46.0 -92.0 -40.0 -116.0" stroke-width="6.82"/><path class="g" d="M-40.0 -116.0 L-28.7 -125.8" stroke-width="5.12"/><path class="g" d="M-40.0 -116.0 L-45.4 -130.0" stroke-width="5.12"/><path class="g" d="M44.0 -66.0 Q50.0 -88.0 48.0 -112.0" stroke-width="6.82"/><path class="g" d="M48.0 -112.0 L55.6 -125.0" stroke-width="5.12"/><path class="g" d="M48.0 -112.0 L38.4 -123.5" stroke-width="5.12"/><path class="g" d="M-68.0 42.0 Q-90.0 44.0 -102.0 50.0" stroke-width="6.82"/><path class="g" d="M-102.0 50.0 L-116.8 47.8" stroke-width="5.12"/><path class="g" d="M-102.0 50.0 L-109.1 63.2" stroke-width="5.12"/></g><g class="m m-ostrzegajaca"><path class="g" d="M-54.0 -58.0 Q-78.0 -70.0 -86.0 -90.0" stroke-width="6.82"/><path class="g" d="M-86.0 -90.0 L-82.6 -104.6" stroke-width="5.12"/><path class="g" d="M-86.0 -90.0 L-98.6 -98.2" stroke-width="5.12"/><path class="g" d="M46.0 -64.0 Q56.0 -80.0 42.0 -92.0" stroke-width="6.82"/><path class="g" d="M42.0 -92.0 L38.3 -106.5" stroke-width="5.12"/><path class="g" d="M42.0 -92.0 L27.1 -93.5" stroke-width="5.12"/><path class="g" d="M-60.0 52.0 Q-70.0 72.0 -76.0 92.0" stroke-width="6.82"/><path class="g" d="M-76.0 92.0 L-87.8 101.3" stroke-width="5.12"/><path class="g" d="M-76.0 92.0 L-71.3 106.2" stroke-width="5.12"/></g><g class="antena"><path class="g" d="M0.0 -76.0 C-8.0 -105.0 25.0 -112.0 18.0 -132.0" stroke-width="8.53"/><path class="g" d="M5.0 -100.0 L-16.0 -118.0" stroke-width="6.39"/><circle class="kolbka" cx="18.0" cy="-136.0" r="12.0" stroke-width="4.26"/><g class="promienie"><path class="c" d="M34.5 -145.5 L43.1 -150.5" stroke-width="5.12"/><path class="c" d="M18.0 -155.0 L18.0 -165.0" stroke-width="5.12"/><path class="c" d="M1.5 -145.5 L-7.1 -150.5" stroke-width="5.12"/></g></g><g class="m m-neutralna"><g class="ra-l"><path class="g" d="M-72.0 10.0 C-100.0 25.0 -100.0 25.0 -110.0 50.0" stroke-width="8.53"/><path class="g" d="M-110.0 50.0 L-122.6 58.2" stroke-width="5.97"/><path class="g" d="M-110.0 50.0 L-106.6 64.6" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 10.0 C100.0 20.0 100.0 20.0 112.0 45.0" stroke-width="8.53"/><path class="g" d="M112.0 45.0 L109.6 59.8" stroke-width="5.97"/><path class="g" d="M112.0 45.0 L125.1 52.4" stroke-width="5.97"/></g></g><g class="m m-zadowolona"><g class="ra-l"><path class="g" d="M-72.0 5.0 C-100.0 -10.0 -100.0 -10.0 -105.0 -45.0" stroke-width="8.53"/><path class="g" d="M-105.0 -45.0 L-98.2 -58.4" stroke-width="5.97"/><path class="g" d="M-105.0 -45.0 L-115.3 -55.9" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 5.0 C100.0 -5.0 100.0 -5.0 110.0 -35.0" stroke-width="8.53"/><path class="g" d="M110.0 -35.0 L122.0 -43.9" stroke-width="5.97"/><path class="g" d="M110.0 -35.0 L105.7 -49.4" stroke-width="5.97"/></g></g><g class="m m-zdziwiona"><g class="ra-l"><path class="g" d="M-72.0 -5.0 C-100.0 -50.0 -100.0 -50.0 -95.0 -85.0" stroke-width="8.53"/><path class="g" d="M-95.0 -85.0 L-84.7 -95.9" stroke-width="5.97"/><path class="g" d="M-95.0 -85.0 L-101.8 -98.4" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 -5.0 C100.0 -50.0 100.0 -50.0 95.0 -85.0" stroke-width="8.53"/><path class="g" d="M95.0 -85.0 L101.8 -98.4" stroke-width="5.97"/><path class="g" d="M95.0 -85.0 L84.7 -95.9" stroke-width="5.97"/></g></g><g class="m m-ostrzegajaca"><g class="ra-l"><path class="g" d="M-72.0 10.0 C-100.0 30.0 -100.0 30.0 -110.0 55.0" stroke-width="8.53"/><path class="g" d="M-110.0 55.0 L-122.6 63.2" stroke-width="5.97"/><path class="g" d="M-110.0 55.0 L-106.6 69.6" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 -5.0 C105.0 -20.0 100.0 -60.0 100.0 -95.0" stroke-width="8.53"/><g class="palec"><path class="g" d="M100.0 -95.0 L100.0 -122.0" stroke-width="7.67"/><path class="g" d="M100.0 -95.0 L114.0 -107.0" stroke-width="6.39"/></g></g></g><ellipse class="soma" cx="0" cy="0" rx="80" ry="78" stroke-width="6.39"/><g class="m m-neutralna twarz"><g class="oczy"><g class="zr"><circle class="tf" cx="-32.0" cy="-10.0" r="10.0"/><circle class="bf" cx="-28.5" cy="-14.0" r="3.0"/><circle class="tf" cx="32.0" cy="-10.0" r="10.0"/><circle class="bf" cx="35.5" cy="-14.0" r="3.0"/></g></g><path class="t" d="M-20.0 22.0 C-8.0 32.0 8.0 32.0 20.0 22.0" stroke-width="6.82"/></g><g class="m m-zadowolona twarz"><path class="t" d="M-45.0 -10.0 A13.0 13.0 0 0 1 -19.0 -10.0" stroke-width="7.67"/><path class="t" d="M19.0 -10.0 A13.0 13.0 0 0 1 45.0 -10.0" stroke-width="7.67"/><path class="t" d="M-28.0 20.0 C-12.0 45.0 12.0 45.0 28.0 20.0" stroke-width="7.67"/></g><g class="m m-zdziwiona twarz"><g class="oczy"><circle class="bialko" cx="-32.0" cy="-10.0" r="15.0" stroke-width="5.12"/><g class="zr"><circle class="tf" cx="-32.0" cy="-10.0" r="7.0"/></g><circle class="bialko" cx="32.0" cy="-10.0" r="15.0" stroke-width="5.12"/><g class="zr"><circle class="tf" cx="32.0" cy="-10.0" r="7.0"/></g></g><g class="brew"><path class="t" d="M-47.0 -37.0 A16.0 16.0 0 0 1 -16.9 -37.0" stroke-width="5.97"/></g><g class="brew"><path class="t" d="M17.0 -37.0 A16.0 16.0 0 0 1 47.1 -37.0" stroke-width="5.97"/></g><ellipse class="tf usta-o" cx="0" cy="28" rx="9" ry="12"/></g><g class="m m-ostrzegajaca twarz"><g class="oczy"><circle class="tf" cx="-32.0" cy="-10.0" r="9.0"/><circle class="tf" cx="32.0" cy="-10.0" r="9.0"/></g><path class="t" d="M-49.0 -35.0 L-18.0 -25.0" stroke-width="7.67"/><path class="t" d="M49.0 -35.0 L18.0 -25.0" stroke-width="7.67"/><path class="t" d="M-20.0 28.0 L20.0 28.0" stroke-width="7.67"/></g></g></svg></div><p class="lead">Ćwiczenia do wykładu 9, w kolejności slajdów. Działają w przeglądarce, także bez internetu, i niczego nie wysyłają, chyba że prowadzący włączy tryb grupowy.</p></div>
+  <h1>Słowniki: drzewa BST i haszowanie — ćwiczenia</h1>
+  <div class="ax-powitanie"><div class="ax-postac"><svg class="akson" viewBox="-150 -185 300 340" data-stan="spoczynek" aria-hidden="true" focusable="false"><ellipse class="cien" cx="20" cy="140" rx="70" ry="7"/><g class="cialo"><g class="ogon"><path class="g" d="M50.0 60.0 C95.0 70.0 75.0 115.0 105.0 120.0" stroke-width="9.38"/><path class="impuls" pathLength="1" d="M50.0 60.0 C95.0 70.0 75.0 115.0 105.0 120.0" stroke-width="13.64"/><rect class="mielina" x="70.0" y="72.0" width="26" height="12" rx="5" transform="rotate(60 83.0 78.0)" stroke-width="4.26"/><rect class="mielina" x="79.0" y="100.0" width="26" height="12" rx="5" transform="rotate(85 92.0 106.0)" stroke-width="4.26"/><path class="g" d="M105.0 120.0 L93.0 132.0" stroke-width="6.82"/><circle class="gf" cx="93.0" cy="132.0" r="4.5"/><path class="g" d="M105.0 120.0 L110.0 132.0" stroke-width="6.82"/><circle class="gf" cx="110.0" cy="132.0" r="4.5"/><path class="g" d="M105.0 120.0 L125.0 132.0" stroke-width="6.82"/><circle class="gf" cx="125.0" cy="132.0" r="4.5"/></g><g class="m m-neutralna"><path class="g" d="M-52.0 -60.0 Q-74.0 -80.0 -62.0 -102.0" stroke-width="6.82"/><path class="g" d="M-62.0 -102.0 L-48.6 -108.7" stroke-width="5.12"/><path class="g" d="M-62.0 -102.0 L-63.7 -116.9" stroke-width="5.12"/><path class="g" d="M50.0 -62.0 Q66.0 -78.0 50.0 -94.0" stroke-width="6.82"/><path class="g" d="M50.0 -94.0 L47.4 -108.8" stroke-width="5.12"/><path class="g" d="M50.0 -94.0 L35.2 -96.6" stroke-width="5.12"/><path class="g" d="M-62.0 50.0 Q-76.0 66.0 -90.0 82.0" stroke-width="6.82"/><path class="g" d="M-90.0 82.0 L-104.6 85.6" stroke-width="5.12"/><path class="g" d="M-90.0 82.0 L-91.6 96.9" stroke-width="5.12"/></g><g class="m m-zadowolona"><path class="g" d="M-50.0 -62.0 Q-62.0 -86.0 -44.0 -106.0" stroke-width="6.82"/><path class="g" d="M-44.0 -106.0 L-29.4 -109.4" stroke-width="5.12"/><path class="g" d="M-44.0 -106.0 L-42.2 -120.9" stroke-width="5.12"/><path class="g" d="M48.0 -64.0 Q60.0 -90.0 52.0 -112.0" stroke-width="6.82"/><path class="g" d="M52.0 -112.0 L55.9 -126.5" stroke-width="5.12"/><path class="g" d="M52.0 -112.0 L39.7 -120.6" stroke-width="5.12"/><path class="g" d="M-66.0 45.0 Q-86.0 50.0 -98.0 66.0" stroke-width="6.82"/><path class="g" d="M-98.0 66.0 L-112.3 70.7" stroke-width="5.12"/><path class="g" d="M-98.0 66.0 L-98.5 81.0" stroke-width="5.12"/></g><g class="m m-zdziwiona"><path class="g" d="M-42.0 -68.0 Q-46.0 -92.0 -40.0 -116.0" stroke-width="6.82"/><path class="g" d="M-40.0 -116.0 L-28.7 -125.8" stroke-width="5.12"/><path class="g" d="M-40.0 -116.0 L-45.4 -130.0" stroke-width="5.12"/><path class="g" d="M44.0 -66.0 Q50.0 -88.0 48.0 -112.0" stroke-width="6.82"/><path class="g" d="M48.0 -112.0 L55.6 -125.0" stroke-width="5.12"/><path class="g" d="M48.0 -112.0 L38.4 -123.5" stroke-width="5.12"/><path class="g" d="M-68.0 42.0 Q-90.0 44.0 -102.0 50.0" stroke-width="6.82"/><path class="g" d="M-102.0 50.0 L-116.8 47.8" stroke-width="5.12"/><path class="g" d="M-102.0 50.0 L-109.1 63.2" stroke-width="5.12"/></g><g class="m m-ostrzegajaca"><path class="g" d="M-54.0 -58.0 Q-78.0 -70.0 -86.0 -90.0" stroke-width="6.82"/><path class="g" d="M-86.0 -90.0 L-82.6 -104.6" stroke-width="5.12"/><path class="g" d="M-86.0 -90.0 L-98.6 -98.2" stroke-width="5.12"/><path class="g" d="M46.0 -64.0 Q56.0 -80.0 42.0 -92.0" stroke-width="6.82"/><path class="g" d="M42.0 -92.0 L38.3 -106.5" stroke-width="5.12"/><path class="g" d="M42.0 -92.0 L27.1 -93.5" stroke-width="5.12"/><path class="g" d="M-60.0 52.0 Q-70.0 72.0 -76.0 92.0" stroke-width="6.82"/><path class="g" d="M-76.0 92.0 L-87.8 101.3" stroke-width="5.12"/><path class="g" d="M-76.0 92.0 L-71.3 106.2" stroke-width="5.12"/></g><g class="antena"><path class="g" d="M0.0 -76.0 C-8.0 -105.0 25.0 -112.0 18.0 -132.0" stroke-width="8.53"/><path class="g" d="M5.0 -100.0 L-16.0 -118.0" stroke-width="6.39"/><circle class="kolbka" cx="18.0" cy="-136.0" r="12.0" stroke-width="4.26"/><g class="promienie"><path class="c" d="M34.5 -145.5 L43.1 -150.5" stroke-width="5.12"/><path class="c" d="M18.0 -155.0 L18.0 -165.0" stroke-width="5.12"/><path class="c" d="M1.5 -145.5 L-7.1 -150.5" stroke-width="5.12"/></g></g><g class="m m-neutralna"><g class="ra-l"><path class="g" d="M-72.0 10.0 C-100.0 25.0 -100.0 25.0 -110.0 50.0" stroke-width="8.53"/><path class="g" d="M-110.0 50.0 L-122.6 58.2" stroke-width="5.97"/><path class="g" d="M-110.0 50.0 L-106.6 64.6" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 10.0 C100.0 20.0 100.0 20.0 112.0 45.0" stroke-width="8.53"/><path class="g" d="M112.0 45.0 L109.6 59.8" stroke-width="5.97"/><path class="g" d="M112.0 45.0 L125.1 52.4" stroke-width="5.97"/></g></g><g class="m m-zadowolona"><g class="ra-l"><path class="g" d="M-72.0 5.0 C-100.0 -10.0 -100.0 -10.0 -105.0 -45.0" stroke-width="8.53"/><path class="g" d="M-105.0 -45.0 L-98.2 -58.4" stroke-width="5.97"/><path class="g" d="M-105.0 -45.0 L-115.3 -55.9" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 5.0 C100.0 -5.0 100.0 -5.0 110.0 -35.0" stroke-width="8.53"/><path class="g" d="M110.0 -35.0 L122.0 -43.9" stroke-width="5.97"/><path class="g" d="M110.0 -35.0 L105.7 -49.4" stroke-width="5.97"/></g></g><g class="m m-zdziwiona"><g class="ra-l"><path class="g" d="M-72.0 -5.0 C-100.0 -50.0 -100.0 -50.0 -95.0 -85.0" stroke-width="8.53"/><path class="g" d="M-95.0 -85.0 L-84.7 -95.9" stroke-width="5.97"/><path class="g" d="M-95.0 -85.0 L-101.8 -98.4" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 -5.0 C100.0 -50.0 100.0 -50.0 95.0 -85.0" stroke-width="8.53"/><path class="g" d="M95.0 -85.0 L101.8 -98.4" stroke-width="5.97"/><path class="g" d="M95.0 -85.0 L84.7 -95.9" stroke-width="5.97"/></g></g><g class="m m-ostrzegajaca"><g class="ra-l"><path class="g" d="M-72.0 10.0 C-100.0 30.0 -100.0 30.0 -110.0 55.0" stroke-width="8.53"/><path class="g" d="M-110.0 55.0 L-122.6 63.2" stroke-width="5.97"/><path class="g" d="M-110.0 55.0 L-106.6 69.6" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 -5.0 C105.0 -20.0 100.0 -60.0 100.0 -95.0" stroke-width="8.53"/><g class="palec"><path class="g" d="M100.0 -95.0 L100.0 -122.0" stroke-width="7.67"/><path class="g" d="M100.0 -95.0 L114.0 -107.0" stroke-width="6.39"/></g></g></g><ellipse class="soma" cx="0" cy="0" rx="80" ry="78" stroke-width="6.39"/><g class="m m-neutralna twarz"><g class="oczy"><g class="zr"><circle class="tf" cx="-32.0" cy="-10.0" r="10.0"/><circle class="bf" cx="-28.5" cy="-14.0" r="3.0"/><circle class="tf" cx="32.0" cy="-10.0" r="10.0"/><circle class="bf" cx="35.5" cy="-14.0" r="3.0"/></g></g><path class="t" d="M-20.0 22.0 C-8.0 32.0 8.0 32.0 20.0 22.0" stroke-width="6.82"/></g><g class="m m-zadowolona twarz"><path class="t" d="M-45.0 -10.0 A13.0 13.0 0 0 1 -19.0 -10.0" stroke-width="7.67"/><path class="t" d="M19.0 -10.0 A13.0 13.0 0 0 1 45.0 -10.0" stroke-width="7.67"/><path class="t" d="M-28.0 20.0 C-12.0 45.0 12.0 45.0 28.0 20.0" stroke-width="7.67"/></g><g class="m m-zdziwiona twarz"><g class="oczy"><circle class="bialko" cx="-32.0" cy="-10.0" r="15.0" stroke-width="5.12"/><g class="zr"><circle class="tf" cx="-32.0" cy="-10.0" r="7.0"/></g><circle class="bialko" cx="32.0" cy="-10.0" r="15.0" stroke-width="5.12"/><g class="zr"><circle class="tf" cx="32.0" cy="-10.0" r="7.0"/></g></g><g class="brew"><path class="t" d="M-47.0 -37.0 A16.0 16.0 0 0 1 -16.9 -37.0" stroke-width="5.97"/></g><g class="brew"><path class="t" d="M17.0 -37.0 A16.0 16.0 0 0 1 47.1 -37.0" stroke-width="5.97"/></g><ellipse class="tf usta-o" cx="0" cy="28" rx="9" ry="12"/></g><g class="m m-ostrzegajaca twarz"><g class="oczy"><circle class="tf" cx="-32.0" cy="-10.0" r="9.0"/><circle class="tf" cx="32.0" cy="-10.0" r="9.0"/></g><path class="t" d="M-49.0 -35.0 L-18.0 -25.0" stroke-width="7.67"/><path class="t" d="M49.0 -35.0 L18.0 -25.0" stroke-width="7.67"/><path class="t" d="M-20.0 28.0 L20.0 28.0" stroke-width="7.67"/></g></g></svg></div><p class="lead">Ćwiczenia do wykładu 9, w kolejności slajdów. Działają w przeglądarce, także bez internetu, i niczego nie wysyłają, chyba że prowadzący włączy tryb grupowy.</p></div>
   <div class="material">
     <a href="#mapa"><svg aria-hidden="true"><use href="#i-mapa"/></svg><span><b>Mapa pojęć</b> <small>Co z czym się łączy, z wersją do uzupełnienia</small></span></a>
     <a href="skrypt/w09.html"><svg aria-hidden="true"><use href="#i-ksiazka"/></svg><span><b>Podręcznik, rozdział 9</b> <small>Tekst do czytania, zadania z odpowiedziami</small></span></a>
   </div>
   <div class="grid2">
-    <a class="tile" href="#bst"><span class="num">1</span><h3>Ogród BST</h3><p>Wstawiaj, szukaj i usuwaj klucze w drzewie poszukiwań binarnych, krok po kroku. Węzły stoją w kolejności kluczy, więc przejście w porządku widać gołym okiem.</p><div class="meta">ok. 8 min · slajdy od „Drzewa BST” do „Mini-zadania: zbuduj drzewo”</div></a>
-    <a class="tile" href="#kolejnosc"><span class="num">2</span><h3>Kolejność ma znaczenie</h3><p>Te same klucze, różne kolejności wstawiania. Setki losowych drzew w sekundę: jak wysokie są zwykle, a jak wysokie mogą być?</p><div class="meta">ok. 4 min · slajd „Kolejność wstawiania ma znaczenie”</div></a>
-    <a class="tile" href="#siec"><span class="num">3</span><h3>Kanarek ma skórę?</h3><p>Odpowiadaj jak najszybciej, czy zdanie jest prawdziwe. Mierzymy czas, jak w eksperymencie Collinsa i Quilliana. Czy dłużej myślisz nad tym, co leży „wyżej” w hierarchii?</p><div class="meta">ok. 4 min · slajd „Pamięć jako drzewo?”</div></a>
-    <a class="tile" href="#urodziny"><span class="num">4</span><h3>Paradoks urodzin</h3><p>Ile kluczy trzeba wrzucić do tablicy o m miejscach, zanim dwa trafią w to samo? Symulacja i wzór — dla dni roku i dla tablic.</p><div class="meta">ok. 3 min · slajd „Kolizje są nieuniknione”</div></a>
-    <a class="tile" href="#hasz"><span class="num">5</span><h3>Tablica z haszowaniem</h3><p>Wstawiaj i szukaj kluczy łańcuchowo albo z próbkowaniem liniowym. Licznik prób, współczynnik zapełnienia i bloki, które same się sklejają.</p><div class="meta">ok. 8 min · slajdy od „Dwóch sposobów na kolizje” do „Mini-zadania: wstaw do tablicy”</div></a>
+    <a class="tile" href="#bst"><span class="num">1</span><h3>Ogród BST</h3><p>Wstawiaj, szukaj i usuwaj klucze w drzewie poszukiwań binarnych, krok po kroku. Węzły stoją w kolejności kluczy, więc przejście w porządku widać gołym okiem.</p><div class="meta">ok. 8 min · slajdy od „Drzewa BST” do „Mini-zadania: zbuduj drzewo”</div></a>
+    <a class="tile" href="#kolejnosc"><span class="num">2</span><h3>Kolejność ma znaczenie</h3><p>Te same klucze, różne kolejności wstawiania. Setki losowych drzew w sekundę: jak wysokie są zwykle, a jak wysokie mogą być?</p><div class="meta">ok. 4 min · slajd „Kolejność wstawiania ma znaczenie”</div></a>
+    <a class="tile" href="#siec"><span class="num">3</span><h3>Kanarek ma skórę?</h3><p>Odpowiadaj jak najszybciej, czy zdanie jest prawdziwe. Mierzymy czas, jak w eksperymencie Collinsa i Quilliana. Czy dłużej myślisz nad tym, co leży „wyżej” w hierarchii?</p><div class="meta">ok. 4 min · slajd „Pamięć jako drzewo?”</div></a>
+    <a class="tile" href="#urodziny"><span class="num">4</span><h3>Paradoks urodzin</h3><p>Ile kluczy trzeba wrzucić do tablicy o m miejscach, zanim dwa trafią w to samo? Symulacja i wzór — dla dni roku i dla tablic.</p><div class="meta">ok. 3 min · slajd „Kolizje są nieuniknione”</div></a>
+    <a class="tile" href="#hasz"><span class="num">5</span><h3>Tablica z haszowaniem</h3><p>Wstawiaj i szukaj kluczy łańcuchowo albo z próbkowaniem liniowym. Licznik prób, współczynnik zapełnienia i bloki, które same się sklejają.</p><div class="meta">ok. 8 min · slajdy od „Dwóch sposobów na kolizje” do „Mini-zadania: wstaw do tablicy”</div></a>
   </div>
 </section>
 
 <!-- ═══════════════════ MAPA POJĘĆ ═══════════════════ -->
 <section id="v-mapa" hidden>
-  <h2>Mapa pojęć: wykład i rozdział&nbsp;9</h2>
-  <p class="lead">Najważniejsze pojęcia wykładu i podręcznika oraz to, jak się ze sobą łączą. Strzałkę czytaj jak zdanie: „Kolejność wstawiania <em>decyduje o</em> wysokości drzewa”. Kliknij pojęcie, żeby zobaczyć, co znaczy, z czym się łączy, na którym slajdzie i gdzie w podręczniku jest opisane oraz które ćwiczenie je trenuje.</p>
+  <h2>Mapa pojęć: wykład i rozdział&nbsp;9</h2>
+  <p class="lead">Najważniejsze pojęcia wykładu i podręcznika oraz to, jak się ze sobą łączą. Strzałkę czytaj jak zdanie: „Kolejność wstawiania <em>decyduje o</em> wysokości drzewa”. Kliknij pojęcie, żeby zobaczyć, co znaczy, z czym się łączy, na którym slajdzie i gdzie w podręczniku jest opisane oraz które ćwiczenie je trenuje.</p>
 
   <div class="card">
     <div class="row" style="justify-content: space-between">
@@ -496,7 +499,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
     <div class="mpleg"><span><i></i>z wykładu (jest też w podręczniku)</span><span id="mpLegPoza"><i class="poza"></i>tylko w podręczniku, poza wykładem</span><span class="muted">Na telefonie przesuń mapę w bok.</span></div>
     <div class="scroll-x" data-srodek><svg class="mp" id="mpSvg" viewBox="0 -125 1000 740" role="group" aria-label="Mapa pojęć wykładu 9 i rozdziału 9 podręcznika. Pojęcia są przyciskami; ta sama treść jest też poniżej jako lista zdań."></svg></div>
     <div id="mpUzup" hidden>
-      <p class="small">W 6 pustych polach brakuje pojęć. Odczytaj je z podpisanych strzałek i wpisz poniżej. Pisownia i polskie znaki nie muszą być idealne.</p>
+      <p class="small">W 6 pustych polach brakuje pojęć. Odczytaj je z podpisanych strzałek i wpisz poniżej. Pisownia i polskie znaki nie muszą być idealne.</p>
       <div class="mppola" id="mpPola"></div>
       <div class="row">
         <button type="button" class="btn" id="mpSprawdz">Sprawdź</button>
@@ -518,19 +521,19 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
   <div class="think">
     <h3>Do przemyślenia</h3>
     <ol>
-      <li>Po której stronie mapy jest porządek kluczy, a po której średnio O(1)? Kiedy lepiej wybrać BST, a kiedy haszowanie?</li>
-      <li>Które pojęcie ma najwięcej połączeń? Co to mówi o jego roli w tym wykładzie?</li>
-      <li>Zrób własną mapę na kartce z pamięci, a dopiero potem porównaj ją z tą. Czego zabrakło, a co masz ponad nią?</li>
+      <li>Po której stronie mapy jest porządek kluczy, a po której średnio O(1)? Kiedy lepiej wybrać BST, a kiedy haszowanie?</li>
+      <li>Które pojęcie ma najwięcej połączeń? Co to mówi o jego roli w tym wykładzie?</li>
+      <li>Zrób własną mapę na kartce z pamięci, a dopiero potem porównaj ją z tą. Czego zabrakło, a co masz ponad nią?</li>
     </ol>
   </div>
-  <p class="src">Mapa pojęć (concept map) według J. D. Novaka: pojęcia połączone podpisanymi relacjami. Metaanaliza J. C. Nesbit, O. O. Adesope, <em>Learning With Concept and Knowledge Maps</em>, Review of Educational Research 76(3), 2006, s. 413–448: uczenie się z map pojęć, gotowych i budowanych samodzielnie, dawało średnio lepsze zapamiętywanie niż czytanie tekstu, list czy konspektów. Numery slajdów według pliku <a href="slajdy/W09.pdf">W09.pdf</a> (slajdy wykładu).</p>
+  <p class="src">Mapa pojęć (concept map) według J. D. Novaka: pojęcia połączone podpisanymi relacjami. Metaanaliza J. C. Nesbit, O. O. Adesope, <em>Learning With Concept and Knowledge Maps</em>, Review of Educational Research 76(3), 2006, s. 413–448: uczenie się z map pojęć, gotowych i budowanych samodzielnie, dawało średnio lepsze zapamiętywanie niż czytanie tekstu, list czy konspektów. Numery slajdów według pliku <a href="slajdy/W09.pdf">W09.pdf</a> (slajdy wykładu).</p>
 </section>
 
 
 <!-- ═══════════════════ 1. BST ═══════════════════ -->
 <section id="v-bst" hidden>
   <h2>1. Ogród BST</h2>
-  <p class="lead">W każdym węźle: klucze w lewym poddrzewie są mniejsze, w prawym — większe. Węzły rysujemy w kolejności kluczy od lewej do prawej, a w dół według głębokości.</p>
+  <p class="lead">W każdym węźle: klucze w lewym poddrzewie są mniejsze, w prawym — większe. Węzły rysujemy w kolejności kluczy od lewej do prawej, a w dół według głębokości.</p>
 
   <div class="card">
     <div class="row">
@@ -567,33 +570,33 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
   <div class="think">
     <h3>Do przemyślenia</h3>
     <ol>
-      <li>Mini-zadanie ze slajdu: zbuduj drzewo z 8, 3, 10, 1, 6, 14, 4, 7, 13 na kartce, potem sprawdź. Ile porównań kosztuje znajdź(7), a ile znajdź(5)?
-        <details class="odp"><summary>Wskazówka</summary><div>Przy szukaniu porównujesz klucz z każdym węzłem na drodze od korzenia. Gdzie kończy się droga do 5?</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Drzewo: korzeń 8, jego dzieci 3 i 10, pod 3 są 1 i 6, pod 6 są 4 i 7, a pod 10 jest 14 z lewym dzieckiem 13. znajdź(7) kosztuje 4 porównania: 8, 3, 6, 7. znajdź(5) też 4: 8, 3, 6, 4. Po 4 trzeba iść w prawo, a tam nic nie ma, więc 5 nie występuje. Nieudane szukanie kosztuje tyle, ile długość drogi do pustego miejsca.</div></details>
+      <li>Mini-zadanie ze slajdu: zbuduj drzewo z 8, 3, 10, 1, 6, 14, 4, 7, 13 na kartce, potem sprawdź. Ile porównań kosztuje znajdź(7), a ile znajdź(5)?
+        <details class="odp"><summary>Wskazówka</summary><div>Przy szukaniu porównujesz klucz z każdym węzłem na drodze od korzenia. Gdzie kończy się droga do 5?</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Drzewo: korzeń 8, jego dzieci 3 i 10, pod 3 są 1 i 6, pod 6 są 4 i 7, a pod 10 jest 14 z lewym dzieckiem 13. znajdź(7) kosztuje 4 porównania: 8, 3, 6, 7. znajdź(5) też 4: 8, 3, 6, 4. Po 4 trzeba iść w prawo, a tam nic nie ma, więc 5 nie występuje. Nieudane szukanie kosztuje tyle, ile długość drogi do pustego miejsca.</div></details>
       </li>
-      <li>Usuń 50 z drzewa ze slajdu. Kto zajmuje jego miejsce i dlaczego właśnie on?
-        <details class="odp"><summary>Wskazówka</summary><div>Szukamy klucza, który może stanąć w miejscu 50 tak, by lewe poddrzewo było mniejsze, a prawe większe.</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Miejsce 50 zajmuje 60, czyli następnik: najmniejszy klucz w prawym poddrzewie (od 70 idziemy w lewo, dopóki się da). Jest większy od wszystkich kluczy po lewej i mniejszy od pozostałych po prawej, więc porządek BST zostaje zachowany. Następnik ma najwyżej jedno dziecko (prawe), więc łatwo go wyjąć z jego starego miejsca.</div></details>
+      <li>Usuń 50 z drzewa ze slajdu. Kto zajmuje jego miejsce i dlaczego właśnie on?
+        <details class="odp"><summary>Wskazówka</summary><div>Szukamy klucza, który może stanąć w miejscu 50 tak, by lewe poddrzewo było mniejsze, a prawe większe.</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Miejsce 50 zajmuje 60, czyli następnik: najmniejszy klucz w prawym poddrzewie (od 70 idziemy w lewo, dopóki się da). Jest większy od wszystkich kluczy po lewej i mniejszy od pozostałych po prawej, więc porządek BST zostaje zachowany. Następnik ma najwyżej jedno dziecko (prawe), więc łatwo go wyjąć z jego starego miejsca.</div></details>
       </li>
-      <li>Dlaczego przejście w porządku daje klucze rosnąco? Spójrz na rysunek: co znaczy pozycja węzła w poziomie?
-        <details class="odp"><summary>Wskazówka</summary><div>Węzły na rysunku stoją w poziomie w kolejności kluczy. Co robi przejście: lewe poddrzewo, węzeł, prawe poddrzewo?</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Pozycja w poziomie to miejsce klucza w posortowanej kolejności. Przejście w porządku najpierw wypisuje całe lewe poddrzewo (same mniejsze klucze), potem węzeł, a potem prawe poddrzewo (same większe). Robi to tak samo w każdym poddrzewie, więc czyta rysunek od lewej do prawej.</div></details>
+      <li>Dlaczego przejście w porządku daje klucze rosnąco? Spójrz na rysunek: co znaczy pozycja węzła w poziomie?
+        <details class="odp"><summary>Wskazówka</summary><div>Węzły na rysunku stoją w poziomie w kolejności kluczy. Co robi przejście: lewe poddrzewo, węzeł, prawe poddrzewo?</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Pozycja w poziomie to miejsce klucza w posortowanej kolejności. Przejście w porządku najpierw wypisuje całe lewe poddrzewo (same mniejsze klucze), potem węzeł, a potem prawe poddrzewo (same większe). Robi to tak samo w każdym poddrzewie, więc czyta rysunek od lewej do prawej.</div></details>
       </li>
     </ol>
   </div>
-  <p class="src">T. H. Cormen i in., <em>Wprowadzenie do algorytmów</em>, rozdz. 12 (drzewa poszukiwań binarnych; usuwanie przez następnika).</p>
+  <p class="src">T. H. Cormen i in., <em>Wprowadzenie do algorytmów</em>, rozdz. 12 (drzewa poszukiwań binarnych; usuwanie przez następnika).</p>
 </section>
 
 <!-- ═══════════════════ 2. KOLEJNOŚĆ ═══════════════════ -->
 <section id="v-kolejnosc" hidden>
   <h2>2. Kolejność ma znaczenie</h2>
-  <p class="lead">Wstawiamy klucze 1, 2, …, n do pustego BST w losowej kolejności i mierzymy wysokość drzewa. Powtarzamy wiele razy.</p>
-  <aside class="pulapka" aria-label="Pułapka"><div><p class="pul-tyt">Pułapka! <span>„BST = zawsze O(log n)”</span></p><p>Tylko gdy drzewo jest zrównoważone. Dla danych posortowanych zwykłe BST jest tak wolne jak wyszukiwanie liniowe.</p><p class="pul-zr">Wykład 9, slajd 12</p></div></aside>
+  <p class="lead">Wstawiamy klucze 1, 2, …, n do pustego BST w losowej kolejności i mierzymy wysokość drzewa. Powtarzamy wiele razy.</p>
+  <aside class="pulapka" aria-label="Pułapka"><div><p class="pul-tyt">Pułapka! <span>„BST = zawsze O(log n)”</span></p><p>Tylko gdy drzewo jest zrównoważone. Dla danych posortowanych zwykłe BST jest tak wolne jak wyszukiwanie liniowe.</p><p class="pul-zr">Wykład 9, slajd 12</p></div></aside>
   <details class="przyp">
     <summary>Przypomnienie: ile węzłów mieści się na poziomach</summary>
     <ul>
       <li>Pełne drzewo binarne ma na kolejnych poziomach 1, 2, 4, 8, … węzłów, więc h poziomów mieści 2ʰ − 1 węzłów.</li>
-      <li>1000 kluczy zmieści się w 10 poziomach (2¹⁰ − 1 = 1023), a milion w 20. Wysokość liczymy tu w krawędziach (poziomy minus 1), więc najmniejsza możliwa wysokość to ok. log₂ n: dla 1000 kluczy 9.</li>
+      <li>1000 kluczy zmieści się w 10 poziomach (2¹⁰ − 1 = 1023), a milion w 20. Wysokość liczymy tu w krawędziach (poziomy minus 1), więc najmniejsza możliwa wysokość to ok. log₂ n: dla 1000 kluczy 9.</li>
     </ul>
   </details>
 
@@ -621,21 +624,21 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
   <div class="think">
     <h3>Do przemyślenia</h3>
     <ol>
-      <li>Średnia wysokość dla 1000 kluczy to ok. 21, a dla 10 000 — ok. 30. O ile rośnie wysokość, gdy n rośnie dziesięciokrotnie? Jak rośnie log₂ n?
-        <details class="odp"><summary>Wskazówka</summary><div>Porównaj przyrost wysokości z przyrostem log₂ n przy dziesięciokrotnie większym n.</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Wysokość rośnie o ok. 9, gdy n rośnie dziesięciokrotnie. log₂ n rośnie wtedy o log₂ 10 ≈ 3,3. Losowe drzewo jest więc ok. 2–3 razy wyższe od najniższego możliwego, ale rośnie w tym samym tempie, logarytmicznie. To nadal bardzo dobrze w porównaniu z drzewem-listą.</div></details>
+      <li>Średnia wysokość dla 1000 kluczy to ok. 21, a dla 10 000 — ok. 30. O ile rośnie wysokość, gdy n rośnie dziesięciokrotnie? Jak rośnie log₂ n?
+        <details class="odp"><summary>Wskazówka</summary><div>Porównaj przyrost wysokości z przyrostem log₂ n przy dziesięciokrotnie większym n.</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Wysokość rośnie o ok. 9, gdy n rośnie dziesięciokrotnie. log₂ n rośnie wtedy o log₂ 10 ≈ 3,3. Losowe drzewo jest więc ok. 2–3 razy wyższe od najniższego możliwego, ale rośnie w tym samym tempie, logarytmicznie. To nadal bardzo dobrze w porównaniu z drzewem-listą.</div></details>
       </li>
       <li>Jaka jest szansa, że losowa kolejność da drzewo-listę? Ile jest takich kolejności dla n kluczy?
         <details class="odp"><summary>Wskazówka</summary><div>Drzewo jest listą, gdy każdy kolejny klucz jest najmniejszy albo największy spośród pozostałych. Ile to wyborów?</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Drzewo-lista powstaje, gdy każdy klucz jest najmniejszym albo największym z pozostałych. Przy każdym kluczu oprócz ostatniego są 2 możliwości, więc takich kolejności jest 2ⁿ⁻¹ na n! wszystkich. Dla n = 15 to 16 384 na ok. 1,3 · 10¹² kolejności, czyli szansa ok. 1 na 80 milionów.</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Drzewo-lista powstaje, gdy każdy klucz jest najmniejszym albo największym z pozostałych. Przy każdym kluczu oprócz ostatniego są 2 możliwości, więc takich kolejności jest 2ⁿ⁻¹ na n! wszystkich. Dla n = 15 to 16 384 na ok. 1,3 · 10¹² kolejności, czyli szansa ok. 1 na 80 milionów.</div></details>
       </li>
-      <li>Dane z życia rzadko są losowe: numery albumów nadawane rosnąco, daty. Co wtedy?
+      <li>Dane z życia rzadko są losowe: numery albumów nadawane rosnąco, daty. Co wtedy?
         <details class="odp"><summary>Wskazówka</summary><div>Jakie drzewo powstaje, gdy klucze przychodzą posortowane?</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Dane posortowane albo prawie posortowane dają drzewo bardzo wysokie, bliskie listy, i szukanie staje się liniowe. Dlatego w praktyce używa się drzew samorównoważących (np. AVL, czerwono-czarnych), które po każdym wstawieniu przebudowują się tak, by wysokość została rzędu log₂ n.</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Dane posortowane albo prawie posortowane dają drzewo bardzo wysokie, bliskie listy, i szukanie staje się liniowe. Dlatego w praktyce używa się drzew samorównoważących (np. AVL, czerwono-czarnych), które po każdym wstawieniu przebudowują się tak, by wysokość została rzędu log₂ n.</div></details>
       </li>
     </ol>
   </div>
-  <p class="src">Średnia wysokość losowego BST rośnie jak ok. 4,31 ln n (B. Reed, J. ACM 50(3), 2003); dla małych n liczby z symulacji są mniejsze niż ten wzór. Drzewa samorównoważące: Cormen i in., rozdz. 13.</p>
+  <p class="src">Średnia wysokość losowego BST rośnie jak ok. 4,31 ln n (B. Reed, J. ACM 50(3), 2003); dla małych n liczby z symulacji są mniejsze niż ten wzór. Drzewa samorównoważące: Cormen i in., rozdz. 13.</p>
 </section>
 
 <!-- ═══════════════════ 3. SIEĆ SEMANTYCZNA ═══════════════════ -->
@@ -646,9 +649,9 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
   <div class="card" id="swIntro">
     <h3>Zasady</h3>
     <ul>
-      <li>Na klawiaturze: <span class="kbd">F</span> — prawda, <span class="kbd">J</span> — fałsz. Na telefonie: przyciski.</li>
+      <li>Na klawiaturze: <span class="kbd">F</span> — prawda, <span class="kbd">J</span> — fałsz. Na telefonie: przyciski.</li>
       <li>Trzymaj palce na klawiszach. Liczy się szybkość, ale staraj się nie mylić.</li>
-      <li>Każde zdanie poprzedza krótka przerwa z krzyżykiem.</li>
+      <li>Każde zdanie poprzedza krótka przerwa z krzyżykiem.</li>
     </ul>
     <button type="button" class="btn" id="swStart">Zaczynamy</button>
   </div>
@@ -668,41 +671,41 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
   <div class="card most">
     <h3>Psychologia ↔ informatyka: sieć semantyczna</h3>
     <ul>
-      <li>Collins i Quillian (1969): pojęcia w hierarchii kanarek → ptak → zwierzę; cecha zapisana raz, przy najogólniejszym pojęciu (zwierzę oddycha i ma skórę).</li>
-      <li>Przewidywanie: im więcej poziomów trzeba przejść, tym dłużej trwa weryfikacja — jak szukanie głębiej w drzewie. W ich eksperymencie różnice wynosiły kilkadziesiąt milisekund na poziom.</li>
-      <li>Późniejsze badania: część efektu wyjaśnia to, jak często cecha kojarzy się z pojęciem (Conrad 1972), a <strong>typowość</strong> zmienia czas przy tym samym poziomie (Rips, Shoben, Smith 1973). To model, nie opis budowy mózgu, i nie jest to BST: hierarchia nie ma porządku kluczy.</li>
+      <li>Collins i Quillian (1969): pojęcia w hierarchii kanarek → ptak → zwierzę; cecha zapisana raz, przy najogólniejszym pojęciu (zwierzę oddycha i ma skórę).</li>
+      <li>Przewidywanie: im więcej poziomów trzeba przejść, tym dłużej trwa weryfikacja — jak szukanie głębiej w drzewie. W ich eksperymencie różnice wynosiły kilkadziesiąt milisekund na poziom.</li>
+      <li>Późniejsze badania: część efektu wyjaśnia to, jak często cecha kojarzy się z pojęciem (Conrad 1972), a <strong>typowość</strong> zmienia czas przy tym samym poziomie (Rips, Shoben, Smith 1973). To model, nie opis budowy mózgu, i nie jest to BST: hierarchia nie ma porządku kluczy.</li>
     </ul>
   </div>
   <div class="think">
     <h3>Do przemyślenia</h3>
     <ol>
-      <li>Czy Twoje czasy rosły z poziomem cechy (poziom 0, 1, 2)? Jeśli nie, co mogło zakłócić tak krótki pomiar?
-        <details class="odp"><summary>Wskazówka</summary><div>Ile było zdań na każdy poziom i jak duże są różnice, których szukasz?</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>To zależy od Twojego wyniku. Efekt jest mały (kilkadziesiąt milisekund na poziom), a zdań na poziom jest niewiele, więc łatwo go zagłuszyć. Wystarczą chwila nieuwagi, pomyłka palca, zdanie wyjątkowo znajome albo nietypowe. Dlatego w badaniach używa się wielu zdań i wielu osób.</div></details>
+      <li>Czy Twoje czasy rosły z poziomem cechy (poziom 0, 1, 2)? Jeśli nie, co mogło zakłócić tak krótki pomiar?
+        <details class="odp"><summary>Wskazówka</summary><div>Ile było zdań na każdy poziom i jak duże są różnice, których szukasz?</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>To zależy od Twojego wyniku. Efekt jest mały (kilkadziesiąt milisekund na poziom), a zdań na poziom jest niewiele, więc łatwo go zagłuszyć. Wystarczą chwila nieuwagi, pomyłka palca, zdanie wyjątkowo znajome albo nietypowe. Dlatego w badaniach używa się wielu zdań i wielu osób.</div></details>
       </li>
-      <li>Zdanie „Kanarek ma skórę” sprawdzamy zwykle wolniej niż „Kanarek ma pióra”. Jak to wyjaśnia model Collinsa i Quilliana, a jak wyjaśnienie Conrada?
-        <details class="odp"><summary>Wskazówka</summary><div>Gdzie w sieci zapisana jest „skóra”, a gdzie „pióra”? Jak często myślisz o skórze kanarka?</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Według Collinsa i Quilliana cecha „ma skórę” jest zapisana przy pojęciu „zwierzę”, dwa poziomy wyżej, a „ma pióra” przy „ptak”, jeden poziom wyżej. Dłuższa droga daje dłuższy czas. Według Conrada liczy się siła skojarzenia: pióra często kojarzą się z kanarkiem, a skóra prawie nigdy, więc szybciej przychodzi to, co jest częściej kojarzone.</div></details>
+      <li>Zdanie „Kanarek ma skórę” sprawdzamy zwykle wolniej niż „Kanarek ma pióra”. Jak to wyjaśnia model Collinsa i Quilliana, a jak wyjaśnienie Conrada?
+        <details class="odp"><summary>Wskazówka</summary><div>Gdzie w sieci zapisana jest „skóra”, a gdzie „pióra”? Jak często myślisz o skórze kanarka?</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Według Collinsa i Quilliana cecha „ma skórę” jest zapisana przy pojęciu „zwierzę”, dwa poziomy wyżej, a „ma pióra” przy „ptak”, jeden poziom wyżej. Dłuższa droga daje dłuższy czas. Według Conrada liczy się siła skojarzenia: pióra często kojarzą się z kanarkiem, a skóra prawie nigdy, więc szybciej przychodzi to, co jest częściej kojarzone.</div></details>
       </li>
-      <li>Pingwin jest ptakiem, ale nie lata. Gdzie w sieci zapisać ten wyjątek, żeby nie zmieniać cechy „ptak lata”? Jak długo według modelu trwałaby weryfikacja zdania „Pingwin lata”?
-        <details class="odp"><summary>Wskazówka</summary><div>W modelu szukanie idzie od pojęcia w górę i kończy się przy pierwszej znalezionej informacji.</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Wyjątek zapisuje się przy samym pojęciu „pingwin”: „nie lata”. Cecha „ptak lata” zostaje bez zmian, a informacja bliższa pojęciu ma pierwszeństwo. Weryfikacja zdania „Pingwin lata” byłaby szybka: odpowiedź „fałsz” znajduje się już na poziomie 0, bez wchodzenia wyżej.</div></details>
+      <li>Pingwin jest ptakiem, ale nie lata. Gdzie w sieci zapisać ten wyjątek, żeby nie zmieniać cechy „ptak lata”? Jak długo według modelu trwałaby weryfikacja zdania „Pingwin lata”?
+        <details class="odp"><summary>Wskazówka</summary><div>W modelu szukanie idzie od pojęcia w górę i kończy się przy pierwszej znalezionej informacji.</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Wyjątek zapisuje się przy samym pojęciu „pingwin”: „nie lata”. Cecha „ptak lata” zostaje bez zmian, a informacja bliższa pojęciu ma pierwszeństwo. Weryfikacja zdania „Pingwin lata” byłaby szybka: odpowiedź „fałsz” znajduje się już na poziomie 0, bez wchodzenia wyżej.</div></details>
       </li>
     </ol>
   </div>
-  <p class="src">A. M. Collins, M. R. Quillian, <em>Retrieval Time from Semantic Memory</em>, J. Verb. Learn. Verb. Behav. 8, 1969, s. 240–247; C. Conrad, <em>Cognitive Economy in Semantic Memory</em>, J. Exp. Psychol. 92(2), 1972, s. 149–154; L. J. Rips, E. J. Shoben, E. E. Smith, J. Verb. Learn. Verb. Behav. 12, 1973, s. 1–20.</p>
+  <p class="src">A. M. Collins, M. R. Quillian, <em>Retrieval Time from Semantic Memory</em>, J. Verb. Learn. Verb. Behav. 8, 1969, s. 240–247; C. Conrad, <em>Cognitive Economy in Semantic Memory</em>, J. Exp. Psychol. 92(2), 1972, s. 149–154; L. J. Rips, E. J. Shoben, E. E. Smith, J. Verb. Learn. Verb. Behav. 12, 1973, s. 1–20.</p>
 </section>
 
 <!-- ═══════════════════ 4. URODZINY ═══════════════════ -->
 <section id="v-urodziny" hidden>
   <h2>4. Paradoks urodzin</h2>
-  <p class="lead">Wrzucamy losowe klucze do tablicy o m miejscach, aż dwa trafią w to samo miejsce. Ile kluczy to zwykle trwa?</p>
+  <p class="lead">Wrzucamy losowe klucze do tablicy o m miejscach, aż dwa trafią w to samo miejsce. Ile kluczy to zwykle trwa?</p>
   <details class="przyp">
-    <summary>Przypomnienie: „choć jedna”, mnożenie i liczba par</summary>
+    <summary>Przypomnienie: „choć jedna”, mnożenie i liczba par</summary>
     <ul>
-      <li>Łatwiej policzyć zdarzenie przeciwne: że wszystkie klucze trafią w różne miejsca. Drugi klucz omija pierwszy z prawdopodobieństwem (m − 1)/m, trzeci omija dwa zajęte z prawdopodobieństwem (m − 2)/m i tak dalej. Prawdopodobieństwa kolejnych niezależnych losowań mnożymy.</li>
+      <li>Łatwiej policzyć zdarzenie przeciwne: że wszystkie klucze trafią w różne miejsca. Drugi klucz omija pierwszy z prawdopodobieństwem (m − 1)/m, trzeci omija dwa zajęte z prawdopodobieństwem (m − 2)/m i tak dalej. Prawdopodobieństwa kolejnych niezależnych losowań mnożymy.</li>
       <li>P(choć jedna kolizja) = 1 − P(żadnej kolizji).</li>
-      <li>n kluczy tworzy n(n − 1)/2 par: każdy z n − 1 pozostałymi, a każdą parę liczymy dwa razy. Dla 23 osób to 253 pary.</li>
+      <li>n kluczy tworzy n(n − 1)/2 par: każdy z n − 1 pozostałymi, a każdą parę liczymy dwa razy. Dla 23 osób to 253 pary.</li>
       <li>√m to pierwiastek: √365 ≈ 19,1, √1 000 000 = 1000.</li>
     </ul>
   </details>
@@ -736,34 +739,34 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
   <div class="think">
     <h3>Do przemyślenia</h3>
     <ol>
-      <li>Dlaczego intuicja podpowiada liczbę bliską 183? Z iloma osobami porównujesz swoje urodziny, a ile jest wszystkich par?
-        <details class="odp"><summary>Wskazówka</summary><div>Policz osobno: Twoje pary (Ty z każdym innym) i wszystkie pary w grupie 23 osób.</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Intuicja myśli o własnych urodzinach: żeby ktoś miał ten sam dzień, potrzeba wielu osób, bo każde porównanie to tylko 1/365 szansy. W grupie 23 osób każdy porównuje się tylko z 22 innymi, ale wszystkich par jest 253 i każda może dać kolizję. Liczba par rośnie jak n², dlatego kolizje pojawiają się tak wcześnie.</div></details>
+      <li>Dlaczego intuicja podpowiada liczbę bliską 183? Z iloma osobami porównujesz swoje urodziny, a ile jest wszystkich par?
+        <details class="odp"><summary>Wskazówka</summary><div>Policz osobno: Twoje pary (Ty z każdym innym) i wszystkie pary w grupie 23 osób.</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Intuicja myśli o własnych urodzinach: żeby ktoś miał ten sam dzień, potrzeba wielu osób, bo każde porównanie to tylko 1/365 szansy. W grupie 23 osób każdy porównuje się tylko z 22 innymi, ale wszystkich par jest 253 i każda może dać kolizję. Liczba par rośnie jak n², dlatego kolizje pojawiają się tak wcześnie.</div></details>
       </li>
-      <li>Tablica na milion miejsc i tylko 1200 kluczy (0,12% zapełnienia). Czy kolizja jest prawdopodobna?
-        <details class="odp"><summary>Wskazówka</summary><div>Porównaj 1200 z wartością 1,18 √m dla m = 1 000 000.</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Tak, nawet bardziej niż w połowie przypadków. 1,18 · √1 000 000 = 1180, a 1200 kluczy daje szansę na choć jedną kolizję ok. 51%. Niskie zapełnienie nie chroni przed kolizjami, bo liczy się liczba par, a nie odsetek zajętych miejsc.</div></details>
+      <li>Tablica na milion miejsc i tylko 1200 kluczy (0,12% zapełnienia). Czy kolizja jest prawdopodobna?
+        <details class="odp"><summary>Wskazówka</summary><div>Porównaj 1200 z wartością 1,18 √m dla m = 1 000 000.</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Tak, nawet bardziej niż w połowie przypadków. 1,18 · √1 000 000 = 1180, a 1200 kluczy daje szansę na choć jedną kolizję ok. 51%. Niskie zapełnienie nie chroni przed kolizjami, bo liczy się liczba par, a nie odsetek zajętych miejsc.</div></details>
       </li>
-      <li>Wzór podaje 50% kolizji od ok. 1,18 √m kluczy. Ile to dla m = 1 000 000? Czy da się uniknąć kolizji w tablicy z haszowaniem (ćwiczenie 5), wybierając po prostu bardzo dużą tablicę?
+      <li>Wzór podaje 50% kolizji od ok. 1,18 √m kluczy. Ile to dla m = 1 000 000? Czy da się uniknąć kolizji w tablicy z haszowaniem (ćwiczenie 5), wybierając po prostu bardzo dużą tablicę?
         <details class="odp"><summary>Wskazówka</summary><div>Jak duża musiałaby być tablica, żeby kolizja przy n kluczach była mało prawdopodobna?</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Dla m = 1 000 000 to ok. 1180 kluczy. Uniknąć kolizji się nie da: żeby była mało prawdopodobna, tablica musiałaby mieć dużo więcej niż n² miejsc, czyli zajmowałaby ogromnie dużo pamięci prawie na nic. Dlatego tablica z haszowaniem zawsze musi umieć obsłużyć kolizje, łańcuchowo albo adresowaniem otwartym.</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Dla m = 1 000 000 to ok. 1180 kluczy. Uniknąć kolizji się nie da: żeby była mało prawdopodobna, tablica musiałaby mieć dużo więcej niż n² miejsc, czyli zajmowałaby ogromnie dużo pamięci prawie na nic. Dlatego tablica z haszowaniem zawsze musi umieć obsłużyć kolizje, łańcuchowo albo adresowaniem otwartym.</div></details>
       </li>
     </ol>
   </div>
-  <p class="src">P(choć jedna kolizja) = 1 − (m/m)·((m − 1)/m)·…·((m − n + 1)/m), przy założeniu, że wszystkie miejsca są jednakowo prawdopodobne (realne urodziny nie są). T. H. Cormen i in., rozdz. 5.4.1.</p>
+  <p class="src">P(choć jedna kolizja) = 1 − (m/m)·((m − 1)/m)·…·((m − n + 1)/m), przy założeniu, że wszystkie miejsca są jednakowo prawdopodobne (realne urodziny nie są). T. H. Cormen i in., rozdz. 5.4.1.</p>
 </section>
 
 <!-- ═══════════════════ 5. HASZOWANIE ═══════════════════ -->
 <section id="v-hasz" hidden>
-  <h2>5. Tablica z haszowaniem</h2>
-  <p class="lead">h(k) = k mod m. Klucz trafia do komórki h(k); gdy jest zajęta — dopisujemy go do listy w tej komórce (łańcuchowo) albo próbujemy kolejnych komórek (adresowanie otwarte, próbkowanie liniowe).</p>
-  <aside class="pulapka" aria-label="Pułapka"><div><p class="pul-tyt">Pułapka! <span>„haszowanie jest zawsze O(1)”</span></p><p>Średnio — przy dobrej funkcji haszującej. Pesymistycznie wszystkie klucze trafiają w jedną komórkę: O(n).</p><p class="pul-zr">Wykład 9, slajd 21</p></div></aside>
-  <aside class="pulapka" aria-label="Pułapka"><div><p class="pul-tyt">Pułapka! <span>„kluczem może być wszystko”</span></p><p>Klucz nie może się zmieniać — inaczej zmieniłby się jego adres. W Pythonie <code>{[1, 2]: "a"}</code> daje <code>TypeError: unhashable type: 'list'</code>; krotka <code>(1, 2)</code> działa.</p><p class="pul-zr">Wykład 9, slajd 21</p></div></aside>
+  <h2>5. Tablica z haszowaniem</h2>
+  <p class="lead">h(k) = k mod m. Klucz trafia do komórki h(k); gdy jest zajęta — dopisujemy go do listy w tej komórce (łańcuchowo) albo próbujemy kolejnych komórek (adresowanie otwarte, próbkowanie liniowe).</p>
+  <aside class="pulapka" aria-label="Pułapka"><div><p class="pul-tyt">Pułapka! <span>„haszowanie jest zawsze O(1)”</span></p><p>Średnio — przy dobrej funkcji haszującej. Pesymistycznie wszystkie klucze trafiają w jedną komórkę: O(n).</p><p class="pul-zr">Wykład 9, slajd 21</p></div></aside>
+  <aside class="pulapka" aria-label="Pułapka"><div><p class="pul-tyt">Pułapka! <span>„kluczem może być wszystko”</span></p><p>Klucz nie może się zmieniać — inaczej zmieniłby się jego adres. W Pythonie <code>{[1, 2]: "a"}</code> daje <code>TypeError: unhashable type: 'list'</code>; krotka <code>(1, 2)</code> działa.</p><p class="pul-zr">Wykład 9, slajd 21</p></div></aside>
   <details class="przyp">
-    <summary>Przypomnienie: reszta z dzielenia</summary>
+    <summary>Przypomnienie: reszta z dzielenia</summary>
     <ul>
-      <li>k mod m to reszta z dzielenia k przez m: 17 mod 5 = 2, bo 17 = 3 · 5 + 2.</li>
-      <li>Wynik jest zawsze liczbą od 0 do m − 1, więc nadaje się na numer komórki tablicy o m miejscach. W Pythonie: <span class="mono">k % m</span>.</li>
+      <li>k mod m to reszta z dzielenia k przez m: 17 mod 5 = 2, bo 17 = 3 · 5 + 2.</li>
+      <li>Wynik jest zawsze liczbą od 0 do m − 1, więc nadaje się na numer komórki tablicy o m miejscach. W Pythonie: <span class="mono">k % m</span>.</li>
     </ul>
   </details>
 
@@ -804,39 +807,39 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
     <h3>Do przemyślenia</h3>
     <ol>
       <li>Mini-zadanie: m = 11, wstaw 22, 1, 13, 11, 24, 33 przy adresowaniu otwartym. Ile prób kosztuje 33? Policz najpierw na kartce.
-        <details class="odp"><summary>Wskazówka</summary><div>Policz h(k) = k mod 11 dla każdego klucza i zaznacz zajęte komórki po kolei.</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>22, 1 i 13 trafiają do komórek 0, 1 i 2. 11 ma h = 0 (zajęte), potem 1 i 2 (zajęte), więc ląduje w 3. 24 ma h = 2 (zajęte), potem 3 (zajęte), więc ląduje w 4. 33 ma h = 0 i sprawdza kolejno komórki 0, 1, 2, 3, 4 (zajęte) oraz 5 (wolna): 6 prób. Klucze zbijają się w jeden ciąg zajętych komórek.</div></details>
+        <details class="odp"><summary>Wskazówka</summary><div>Policz h(k) = k mod 11 dla każdego klucza i zaznacz zajęte komórki po kolei.</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>22, 1 i 13 trafiają do komórek 0, 1 i 2. 11 ma h = 0 (zajęte), potem 1 i 2 (zajęte), więc ląduje w 3. 24 ma h = 2 (zajęte), potem 3 (zajęte), więc ląduje w 4. 33 ma h = 0 i sprawdza kolejno komórki 0, 1, 2, 3, 4 (zajęte) oraz 5 (wolna): 6 prób. Klucze zbijają się w jeden ciąg zajętych komórek.</div></details>
       </li>
-      <li>„Złośliwe klucze” to wielokrotności m. Co się dzieje z czasem szukania? Na tym polega atak <em>hash flooding</em>.
+      <li>„Złośliwe klucze” to wielokrotności m. Co się dzieje z czasem szukania? Na tym polega atak <em>hash flooding</em>.
         <details class="odp"><summary>Wskazówka</summary><div>Ile wynosi k mod m dla wielokrotności m?</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Wszystkie wielokrotności m mają k mod m = 0, więc trafiają do jednej komórki. Powstaje jedna długa lista (albo jeden długi ciąg prób), a szukanie przestaje być szybkie i trwa tyle, ile jest kluczy. Atakujący, który zna funkcję haszującą, może tak dobrać dane, żeby spowolnić serwer. Dlatego np. Python przy każdym uruchomieniu losuje sposób haszowania napisów.</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Wszystkie wielokrotności m mają k mod m = 0, więc trafiają do jednej komórki. Powstaje jedna długa lista (albo jeden długi ciąg prób), a szukanie przestaje być szybkie i trwa tyle, ile jest kluczy. Atakujący, który zna funkcję haszującą, może tak dobrać dane, żeby spowolnić serwer. Dlatego np. Python przy każdym uruchomieniu losuje sposób haszowania napisów.</div></details>
       </li>
-      <li>Wypełnij tablicę z adresowaniem otwartym prawie do końca. Jak zmienia się liczba prób?
+      <li>Wypełnij tablicę z adresowaniem otwartym prawie do końca. Jak zmienia się liczba prób?
         <details class="odp"><summary>Wskazówka</summary><div>Obserwuj licznik „średnio prób” po każdych kilku wstawieniach, gdy α zbliża się do 1.</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Przy małym zapełnieniu prawie każde szukanie kończy się po 1–2 próbach. Gdy tablica jest prawie pełna, liczba prób rośnie bardzo szybko, bo zajęte komórki łączą się w długie ciągi, a nowy klucz musi przejść cały ciąg. Dlatego tablicę powiększa się, zanim się zapełni, zwykle przy α ok. 2/3.</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Przy małym zapełnieniu prawie każde szukanie kończy się po 1–2 próbach. Gdy tablica jest prawie pełna, liczba prób rośnie bardzo szybko, bo zajęte komórki łączą się w długie ciągi, a nowy klucz musi przejść cały ciąg. Dlatego tablicę powiększa się, zanim się zapełni, zwykle przy α ok. 2/3.</div></details>
       </li>
     </ol>
   </div>
-  <p class="src">Przykłady jak na slajdach W9. T. H. Cormen i in., <em>Wprowadzenie do algorytmów</em>, rozdz. 11; A. Bhargava, <em>Algorytmy</em>, rozdz. 5.</p>
+  <p class="src">Przykłady jak na slajdach W9. T. H. Cormen i in., <em>Wprowadzenie do algorytmów</em>, rozdz. 11; A. Bhargava, <em>Algorytmy</em>, rozdz. 5.</p>
 </section>
 
 
 <!-- ═══════════════════ USTAWIENIA PROWADZĄCEGO ═══════════════════ -->
 <section id="v-ustawienia" hidden>
   <h2>Dla prowadzącego: wspólne wyniki grupy</h2>
-  <p class="lead">Ćwiczenie 3 („Kanarek ma skórę?”) może wysyłać anonimowe wyniki do Formularza Google i pokazywać wyniki całej sali. Bez tej konfiguracji strona działa samodzielnie i nic nie wysyła. Można użyć tego samego formularza co w poprzednich wykładach.</p>
+  <p class="lead">Ćwiczenie 3 („Kanarek ma skórę?”) może wysyłać anonimowe wyniki do Formularza Google i pokazywać wyniki całej sali. Bez tej konfiguracji strona działa samodzielnie i nic nie wysyła. Można użyć tego samego formularza co w poprzednich wykładach.</p>
 
   <div class="card">
-    <h3>Jednorazowe przygotowanie (ok. 10 min)</h3>
+    <h3>Jednorazowe przygotowanie (ok. 10 min)</h3>
     <ol>
-      <li>Utwórz nowy Formularz Google z <strong>czterema pytaniami typu „Krótka odpowiedź”</strong> o nazwach dokładnie: <code>aplikacja</code>, <code>sesja</code>, <code>wariant</code>, <code>wynik</code>. Żadne nie powinno być wymagane.</li>
-      <li>W <strong>Ustawieniach → Odpowiedzi</strong> wyłącz zbieranie adresów e-mail i <strong>ograniczenie do użytkowników SWPS</strong>. Nie włączaj „Ogranicz do 1 odpowiedzi”. Inaczej wysyłka ze strony nie zadziała.</li>
-      <li>W zakładce <strong>Odpowiedzi</strong> kliknij „Połącz z Arkuszami” i utwórz nowy arkusz.</li>
-      <li>W arkuszu: <strong>Plik → Udostępnij → Opublikuj w internecie</strong>. Wybierz arkusz z odpowiedziami i format <strong>CSV</strong>, opublikuj i skopiuj link.</li>
-      <li>W formularzu: <strong>⋮ → Pobierz link wstępnie wypełniony</strong>. Wpisz w pola kolejno <code>APLIKACJA</code>, <code>SESJA</code>, <code>WARIANT</code>, <code>WYNIK</code>, kliknij „Pobierz link” i skopiuj go.</li>
-      <li>Wklej oba linki poniżej, nadaj nazwę sesji i kliknij „Sprawdź”.</li>
+      <li>Utwórz nowy Formularz Google z <strong>czterema pytaniami typu „Krótka odpowiedź”</strong> o nazwach dokładnie: <code>aplikacja</code>, <code>sesja</code>, <code>wariant</code>, <code>wynik</code>. Żadne nie powinno być wymagane.</li>
+      <li>W <strong>Ustawieniach → Odpowiedzi</strong> wyłącz zbieranie adresów e-mail i <strong>ograniczenie do użytkowników SWPS</strong>. Nie włączaj „Ogranicz do 1 odpowiedzi”. Inaczej wysyłka ze strony nie zadziała.</li>
+      <li>W zakładce <strong>Odpowiedzi</strong> kliknij „Połącz z Arkuszami” i utwórz nowy arkusz.</li>
+      <li>W arkuszu: <strong>Plik → Udostępnij → Opublikuj w internecie</strong>. Wybierz arkusz z odpowiedziami i format <strong>CSV</strong>, opublikuj i skopiuj link.</li>
+      <li>W formularzu: <strong>⋮ → Pobierz link wstępnie wypełniony</strong>. Wpisz w pola kolejno <code>APLIKACJA</code>, <code>SESJA</code>, <code>WARIANT</code>, <code>WYNIK</code>, kliknij „Pobierz link” i skopiuj go.</li>
+      <li>Wklej oba linki poniżej, nadaj nazwę sesji i kliknij „Sprawdź”.</li>
     </ol>
-    <p class="small muted">Wysyłane są tylko: nazwa ćwiczenia, nazwa sesji, warunek (np. P2 — cecha z poziomu 2) i mediana czasu odpowiedzi w ms — pięć wierszy na osobę. Opublikowany CSV jest publiczny, więc nie dodawaj do formularza pytań o dane osobowe.</p>
+    <p class="small muted">Wysyłane są tylko: nazwa ćwiczenia, nazwa sesji, warunek (np. P2 — cecha z poziomu 2) i mediana czasu odpowiedzi w ms — pięć wierszy na osobę. Opublikowany CSV jest publiczny, więc nie dodawaj do formularza pytań o dane osobowe.</p>
   </div>
 
   <div class="card">
@@ -870,7 +873,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 
   <div class="card" id="sLinksCard" hidden>
     <h3>Linki dla studentów (tryb grupowy)</h3>
-    <p class="small muted">Te linki włączają wysyłanie wyników i wykresy sali. Pokaż je na slajdzie (najlepiej jako kod QR). Zwykły adres strony, bez parametru <code>cfg</code>, działa bez wysyłania.</p>
+    <p class="small muted">Te linki włączają wysyłanie wyników i wykresy sali. Pokaż je na slajdzie (najlepiej jako kod QR). Zwykły adres strony, bez parametru <code>cfg</code>, działa bez wysyłania.</p>
     <div class="field"><label for="sLink0">Kanarek ma skórę?</label><div class="row"><input id="sLink0" type="text" readonly style="flex:1"><button type="button" class="btn small" data-copy="sLink0">Kopiuj</button></div></div>
   </div>
 </section>
@@ -879,7 +882,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 
 <footer>
   <div class="wrap">
-    <p>Wprowadzenie do informatyki · dr Paweł Róg · Uniwersytet SWPS. Strona działa offline. Wysyła dane wyłącznie w trybie grupowym, i to tylko anonimowe wyniki.</p>
+    <p>Wprowadzenie do informatyki · dr Paweł Róg · Uniwersytet SWPS. Strona działa offline. Wysyła dane wyłącznie w trybie grupowym, i to tylko anonimowe wyniki.</p>
     <p><a href="#ustawienia">Dla prowadzącego: wspólne wyniki grupy</a></p>
   </div>
 </footer>

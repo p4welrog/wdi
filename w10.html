@@ -71,16 +71,18 @@ code, .mono { font-family: var(--mono); }
 .top .lft { display: flex; align-items: baseline; gap: 6px 14px; flex-wrap: wrap; min-width: 0; }
 html { scroll-padding-top: 96px; }
 @media (max-width: 560px) { html { scroll-padding-top: 124px; } }
-.home { color: inherit; opacity: .85; text-decoration: none; font-size: .85rem; white-space: nowrap; }
+.home { color: inherit; opacity: .85; text-decoration: none; font-size: .86rem; white-space: nowrap; }
 .home:hover, .home:focus-visible { opacity: 1; text-decoration: underline; }
-.badge { font-size: .78rem; padding: 3px 9px; border-radius: 99px; background: rgba(255,255,255,.18); color: inherit; text-decoration: none; white-space: nowrap; }
+.badge { font-size: .86rem; padding: 3px 9px; border-radius: 99px; background: rgba(255,255,255,.18); color: inherit; text-decoration: none; white-space: nowrap; }
 .tabs { display: flex; gap: 4px; overflow-x: auto; padding-bottom: 8px; scrollbar-width: none; }
 .tabs::-webkit-scrollbar { display: none; }
 .tabs a { color: inherit; text-decoration: none; padding: 6px 12px; border-radius: 99px; white-space: nowrap; font-size: .92rem; opacity: .85; }
 .tabs a[aria-current="page"] { background: var(--head-ink); color: var(--head-bg); opacity: 1; font-weight: 600; }
 .tabs a:focus-visible { outline: 2px solid var(--head-ink); outline-offset: 2px; }
 
-main { padding-top: 22px; padding-bottom: 40px; }
+main.wrap { padding-top: 28px; padding-bottom: 40px; }
+body > footer { border-top: 1px solid var(--border); color: var(--muted); font-size: .9rem; padding: 18px 0 28px; }
+body > footer p { margin: 0 0 .4em; }
 .lead { font-size: 1.05rem; color: var(--text-2); text-wrap: pretty; }
 
 /* ───────── Karty ───────── */
@@ -92,16 +94,17 @@ main { padding-top: 22px; padding-bottom: 40px; }
 .tile .num { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-weight: 700; margin-bottom: 8px; }
 .tile h3 { margin-bottom: .3em; }
 .tile p { color: var(--text-2); margin: 0; font-size: .94rem; }
-.tile .meta { margin-top: 8px; font-size: .82rem; color: var(--muted); }
+.tile .meta { margin-top: 8px; font-size: .86rem; color: var(--muted); }
 
 .think { background: var(--amber-soft); border-left: 4px solid var(--amber); border-radius: 0 var(--radius) var(--radius) 0; padding: 12px 16px; margin: 14px 0; }
-.think h3 { color: var(--amber); font-size: .82rem; letter-spacing: .04em; text-transform: uppercase; margin-bottom: .4em; }
+.think h3 { color: var(--amber); font-size: .86rem; letter-spacing: .04em; text-transform: uppercase; margin-bottom: .4em; }
 .think ol, .think ul { margin: 0; padding-left: 1.2em; }
+.think li + li { margin-top: .7em; }
 .think details.odp { margin: 4px 0 2px; }
-.think details.odp summary { cursor: pointer; color: var(--amber); font-weight: 600; font-size: .85rem; }
+.think details.odp summary { cursor: pointer; color: var(--amber); font-weight: 600; font-size: .86rem; }
 .think details.odp > div { color: var(--text-2); font-size: .93rem; margin: .3em 0 .5em; }
 .note { background: var(--accent-soft); border-radius: var(--radius); padding: 10px 14px; font-size: .92rem; color: var(--text-2); margin: 10px 0; }
-.src { font-size: .8rem; color: var(--muted); margin-top: 18px; }
+.src { font-size: .86rem; color: var(--muted); margin-top: 18px; }
 
 /* ───────── Formularze i przyciski ───────── */
 label { font-weight: 500; }
@@ -120,33 +123,33 @@ input:focus-visible, textarea:focus-visible, select:focus-visible, button:focus-
 .seg { display: inline-flex; border: 1px solid var(--border); border-radius: 99px; padding: 3px; background: var(--surface-2); flex-wrap: wrap; }
 .seg button { font: inherit; border: 0; background: transparent; color: var(--text-2); padding: 6px 14px; border-radius: 99px; cursor: pointer; min-height: 36px; }
 .seg button[aria-pressed="true"] { background: var(--surface); color: var(--accent); font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,.12); }
-.err { color: var(--bad); font-size: .9rem; }
+.err { color: var(--bad); font-size: .90rem; }
 .ok { color: var(--good); }
 
 .stats { display: flex; flex-wrap: wrap; gap: 10px 24px; margin: 6px 0 10px; }
-.stat .k { font-size: .78rem; color: var(--muted); }
+.stat .k { font-size: .86rem; color: var(--muted); }
 .stat .v { font-size: 1.35rem; font-weight: 600; font-variant-numeric: tabular-nums; }
 
 /* Słupki poziome (HTML) */
 .hbars { display: grid; gap: 8px; }
 .hbar { display: grid; grid-template-columns: minmax(150px, 34%) 1fr; gap: 10px; align-items: center; }
-.hbar .lab { font-size: .9rem; color: var(--text-2); }
+.hbar .lab { font-size: .90rem; color: var(--text-2); }
 .hbar .track { position: relative; height: 22px; }
 .hbar .fill { position: absolute; left: 0; top: 3px; height: 16px; background: var(--s1); border-radius: 0 4px 4px 0; min-width: 2px; }
-.hbar .val { position: absolute; top: 0; font-size: .85rem; font-variant-numeric: tabular-nums; color: var(--text); white-space: nowrap; line-height: 22px; }
+.hbar .val { position: absolute; top: 0; font-size: .86rem; font-variant-numeric: tabular-nums; color: var(--text); white-space: nowrap; line-height: 22px; }
 @media (max-width: 560px) { .hbar { grid-template-columns: 1fr; gap: 2px; } }
 
 /* Tabela */
-table.t { border-collapse: collapse; width: 100%; font-size: .9rem; }
+table.t { border-collapse: collapse; width: 100%; font-size: .90rem; }
 table.t th, table.t td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--border); vertical-align: middle; }
-table.t th { color: var(--muted); font-weight: 600; font-size: .8rem; }
+table.t th { color: var(--muted); font-weight: 600; font-size: .86rem; }
 table.t td.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .scroll-x { overflow-x: auto; }
 @media (max-width: 640px) {
   table.stack thead { display: none; }
   table.stack tr { display: block; border-bottom: 1px solid var(--border); padding: 8px 0; }
   table.stack td { display: grid; grid-template-columns: 9.5em 1fr; gap: 8px; border: 0; padding: 2px 0; text-align: left !important; }
-  table.stack td::before { content: attr(data-l); color: var(--muted); font-size: .8rem; }
+  table.stack td::before { content: attr(data-l); color: var(--muted); font-size: .86rem; }
   table.stack td:first-child { font-weight: 600; grid-template-columns: 1fr; }
   table.stack td:first-child::before { content: none; }
   table.stack td:empty { display: none; }
@@ -155,7 +158,7 @@ table.t td.n { text-align: right; font-variant-numeric: tabular-nums; white-spac
 
 /* ───────── Wspólne elementy (jak w W05) ───────── */
 .dirty { color: var(--amber); font-size: .88rem; }
-.errlist { margin: 6px 0 0; padding-left: 1.2em; color: var(--bad); font-size: .9rem; }
+.errlist { margin: 6px 0 0; padding-left: 1.2em; color: var(--bad); font-size: .90rem; }
 .alert { border-radius: 8px; padding: 8px 12px; font-size: .92rem; margin: 6px 0; }
 .alert.bad { background: var(--bad-soft); color: var(--bad); }
 .alert.warn { background: var(--amber-soft); color: var(--amber); }
@@ -173,7 +176,7 @@ table.t td.n { text-align: right; font-variant-numeric: tabular-nums; white-spac
 .res td.okc { color: var(--good); font-weight: 700; }
 .res td.badc { color: var(--bad); font-weight: 700; }
 .res td.mono { font-family: var(--mono); }
-.pill { display: inline-block; font-size: .78rem; padding: 2px 9px; border-radius: 99px; background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.pill { display: inline-block; font-size: .86rem; padding: 2px 9px; border-radius: 99px; background: var(--accent-soft); color: var(--accent); font-weight: 600; }
 .pill.ok { background: var(--good-soft); color: var(--good); }
 details.ref { margin-top: 10px; }
 details.ref summary { cursor: pointer; font-weight: 600; color: var(--accent); }
@@ -204,7 +207,7 @@ input.liczba { width: 9em; font-family: var(--mono); }
 .el { font-family: var(--mono); font-weight: 700; padding: 6px 12px; border-radius: 8px; background: var(--accent-soft); color: var(--accent); text-align: center; border: 1.5px solid transparent; }
 .el.wierzch { border-color: var(--accent); }
 .el.nowy { background: var(--hl); color: var(--hl-ink); }
-.pusty { color: var(--muted); font-size: .85rem; font-style: italic; padding: 4px; }
+.pusty { color: var(--muted); font-size: .86rem; font-style: italic; padding: 4px; }
 .ops { font-size: 1rem; line-height: 1.7; background: var(--surface-2); padding: 8px 12px; border-radius: 8px; }
 
 
@@ -236,7 +239,7 @@ svg.graf .strz { fill: var(--muted); }
 .dwie { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 16px; align-items: start; }
 @media (max-width: 760px) { .dwie { grid-template-columns: minmax(0, 1fr); } }
 .struktura { display: flex; flex-wrap: wrap; gap: 4px; min-height: 44px; padding: 6px; border: 2px solid var(--border); border-radius: 8px; align-items: center; }
-.kopiec-l .el { font-size: .9rem; }
+.kopiec-l .el { font-size: .90rem; }
 
 /* ───────── W10: labirynt ───────── */
 .lab { display: grid; gap: 1px; background: var(--border); border: 2px solid var(--border); border-radius: 6px; overflow: hidden; touch-action: manipulation; max-width: 640px; }
@@ -252,8 +255,8 @@ svg.graf .strz { fill: var(--muted); }
 .zad { text-align: left; font: inherit; border: 1.5px solid var(--border); border-radius: 10px; padding: 8px 10px; background: var(--surface); color: var(--text); cursor: pointer; position: relative; min-height: 64px; }
 .zad b { display: block; }
 .zad small { color: var(--muted); }
-.zad .st { position: absolute; top: 6px; right: 8px; font: 700 .8rem var(--mono); color: var(--accent); }
-.zad .wej { position: absolute; bottom: 6px; right: 8px; font: 600 .75rem var(--mono); color: var(--muted); }
+.zad .st { position: absolute; top: 6px; right: 8px; font: 700 .86rem var(--mono); color: var(--accent); }
+.zad .wej { position: absolute; bottom: 6px; right: 8px; font: 600 .82rem var(--mono); color: var(--muted); }
 .zad small { display: block; padding-right: 3.5em; }
 .zad.zrob { background: var(--good-soft); border-color: var(--good); }
 .zad.gotowe { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
@@ -279,11 +282,11 @@ svg.graf .strz { fill: var(--muted); }
 .material a { display: grid; grid-template-columns: 34px 1fr; column-gap: 12px; align-items: center; padding: 12px 14px; border: 1px solid transparent; border-radius: 12px; background: var(--accent-soft); color: var(--text); text-decoration: none; }
 .material svg { width: 34px; height: 34px; color: var(--accent); }
 .material b { display: block; color: var(--accent); }
-.material small { display: block; font-size: .875rem; line-height: 1.4; color: var(--text-2); }
+.material small { display: block; font-size: .88rem; line-height: 1.4; color: var(--text-2); }
 .material a:hover { border-color: var(--accent); }
 .material a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 @media (max-width: 600px) { .material { grid-template-columns: 1fr; gap: 10px; } }
-svg.mp { display: block; width: 100%; min-width: 760px; height: auto; margin: 4px 0; touch-action: manipulation; }
+svg.mp { display: block; width: 100%; min-width: 900px; height: auto; margin: 4px 0; touch-action: manipulation; }
 svg.mp .kr { stroke: var(--muted); stroke-width: 1.6; fill: none; transition: opacity .15s; }
 svg.mp .kr.petla { stroke-dasharray: 6 4; }
 svg.mp .et { fill: var(--text-2); font: italic 12.5px var(--font); text-anchor: middle; dominant-baseline: central; paint-order: stroke; stroke: var(--surface); stroke-width: 5px; stroke-linejoin: round; pointer-events: none; transition: opacity .15s; }
@@ -311,13 +314,13 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 .mpleg > span:not([hidden]) { display: inline-flex; align-items: center; gap: 7px; }
 .mpleg i { width: 28px; height: 15px; border: 1.6px solid var(--accent); border-radius: 4px; background: var(--surface); }
 .mpleg i.poza { border-color: var(--muted); border-radius: 99px; background: var(--surface-2); }
-.mppoza { margin-left: 8px; font-size: .72rem; padding: 2px 9px; border-radius: 99px; background: var(--surface-2); color: var(--muted); font-weight: 600; white-space: nowrap; vertical-align: middle; }
+.mppoza { margin-left: 8px; font-size: .82rem; padding: 2px 9px; border-radius: 99px; background: var(--surface-2); color: var(--muted); font-weight: 600; white-space: nowrap; vertical-align: middle; }
 .mpinfo { min-height: 120px; }
 .mpinfo h3 { margin-bottom: .35em; }
 .mpinfo ul { margin: .3em 0 .6em; padding-left: 1.2em; }
 .mpinfo li { margin: .15em 0; }
 .mplinki { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
-.mplinki a, .mplinki span { display: inline-block; font-size: .9rem; padding: 4px 10px; border-radius: 99px; border: 1px solid var(--border); text-decoration: none; }
+.mplinki a, .mplinki span { display: inline-block; font-size: .90rem; padding: 4px 10px; border-radius: 99px; border: 1px solid var(--border); text-decoration: none; }
 .mplinki a.mod { background: var(--accent-soft); border-color: var(--accent); font-weight: 600; }
 .mplinki span { color: var(--muted); }
 .mppola { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px 14px; margin: 8px 0; }
@@ -326,7 +329,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 .mppola input { width: 100%; }
 .mppola input.dobrze { border-color: var(--good); background: var(--good-soft); }
 .mppola input.zle { border-color: var(--bad); background: var(--bad-soft); }
-.mppola .pod { font-size: .82rem; color: var(--muted); min-height: 1.2em; }
+.mppola .pod { font-size: .86rem; color: var(--muted); min-height: 1.2em; }
 .mpzdania { columns: 2 320px; column-gap: 28px; padding-left: 1.2em; margin: 6px 0 0; }
 .mpzdania li { break-inside: avoid; margin: .15em 0; }
 
@@ -438,9 +441,9 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 .pulapka .ax-postac { width: 54px; flex: none; margin-top: -2px; }
 .pulapka > div:last-child { min-width: 0; }
 .pulapka p { margin: 0; font-size: .95rem; }
-.pulapka .pul-tyt { color: var(--bad); font-weight: 700; font-size: .82rem; letter-spacing: .04em; text-transform: uppercase; margin-bottom: 2px; }
+.pulapka .pul-tyt { color: var(--bad); font-weight: 700; font-size: .86rem; letter-spacing: .04em; text-transform: uppercase; margin-bottom: 2px; }
 .pulapka .pul-tyt span { text-transform: none; letter-spacing: 0; font-weight: 600; }
-.pulapka .pul-zr { color: var(--muted); font-size: .8rem; margin-top: 4px; }
+.pulapka .pul-zr { color: var(--muted); font-size: .86rem; margin-top: 4px; }
 .pulapka code { font-family: var(--mono); font-size: .88em; background: var(--surface); border-radius: 4px; padding: 0 4px; white-space: nowrap; }
 @media (max-width: 480px) { .pulapka .ax-postac { width: 42px; } }
 </style>
@@ -472,24 +475,24 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 <!-- ═══════════════════ START ═══════════════════ -->
 <section id="v-start">
   <h1>Grafy: ćwiczenia</h1>
-  <div class="ax-powitanie"><div class="ax-postac"><svg class="akson" viewBox="-150 -185 300 340" data-stan="spoczynek" aria-hidden="true" focusable="false"><ellipse class="cien" cx="20" cy="140" rx="70" ry="7"/><g class="cialo"><g class="ogon"><path class="g" d="M50.0 60.0 C95.0 70.0 75.0 115.0 105.0 120.0" stroke-width="9.38"/><path class="impuls" pathLength="1" d="M50.0 60.0 C95.0 70.0 75.0 115.0 105.0 120.0" stroke-width="13.64"/><rect class="mielina" x="70.0" y="72.0" width="26" height="12" rx="5" transform="rotate(60 83.0 78.0)" stroke-width="4.26"/><rect class="mielina" x="79.0" y="100.0" width="26" height="12" rx="5" transform="rotate(85 92.0 106.0)" stroke-width="4.26"/><path class="g" d="M105.0 120.0 L93.0 132.0" stroke-width="6.82"/><circle class="gf" cx="93.0" cy="132.0" r="4.5"/><path class="g" d="M105.0 120.0 L110.0 132.0" stroke-width="6.82"/><circle class="gf" cx="110.0" cy="132.0" r="4.5"/><path class="g" d="M105.0 120.0 L125.0 132.0" stroke-width="6.82"/><circle class="gf" cx="125.0" cy="132.0" r="4.5"/></g><g class="m m-neutralna"><path class="g" d="M-52.0 -60.0 Q-74.0 -80.0 -62.0 -102.0" stroke-width="6.82"/><path class="g" d="M-62.0 -102.0 L-48.6 -108.7" stroke-width="5.12"/><path class="g" d="M-62.0 -102.0 L-63.7 -116.9" stroke-width="5.12"/><path class="g" d="M50.0 -62.0 Q66.0 -78.0 50.0 -94.0" stroke-width="6.82"/><path class="g" d="M50.0 -94.0 L47.4 -108.8" stroke-width="5.12"/><path class="g" d="M50.0 -94.0 L35.2 -96.6" stroke-width="5.12"/><path class="g" d="M-62.0 50.0 Q-76.0 66.0 -90.0 82.0" stroke-width="6.82"/><path class="g" d="M-90.0 82.0 L-104.6 85.6" stroke-width="5.12"/><path class="g" d="M-90.0 82.0 L-91.6 96.9" stroke-width="5.12"/></g><g class="m m-zadowolona"><path class="g" d="M-50.0 -62.0 Q-62.0 -86.0 -44.0 -106.0" stroke-width="6.82"/><path class="g" d="M-44.0 -106.0 L-29.4 -109.4" stroke-width="5.12"/><path class="g" d="M-44.0 -106.0 L-42.2 -120.9" stroke-width="5.12"/><path class="g" d="M48.0 -64.0 Q60.0 -90.0 52.0 -112.0" stroke-width="6.82"/><path class="g" d="M52.0 -112.0 L55.9 -126.5" stroke-width="5.12"/><path class="g" d="M52.0 -112.0 L39.7 -120.6" stroke-width="5.12"/><path class="g" d="M-66.0 45.0 Q-86.0 50.0 -98.0 66.0" stroke-width="6.82"/><path class="g" d="M-98.0 66.0 L-112.3 70.7" stroke-width="5.12"/><path class="g" d="M-98.0 66.0 L-98.5 81.0" stroke-width="5.12"/></g><g class="m m-zdziwiona"><path class="g" d="M-42.0 -68.0 Q-46.0 -92.0 -40.0 -116.0" stroke-width="6.82"/><path class="g" d="M-40.0 -116.0 L-28.7 -125.8" stroke-width="5.12"/><path class="g" d="M-40.0 -116.0 L-45.4 -130.0" stroke-width="5.12"/><path class="g" d="M44.0 -66.0 Q50.0 -88.0 48.0 -112.0" stroke-width="6.82"/><path class="g" d="M48.0 -112.0 L55.6 -125.0" stroke-width="5.12"/><path class="g" d="M48.0 -112.0 L38.4 -123.5" stroke-width="5.12"/><path class="g" d="M-68.0 42.0 Q-90.0 44.0 -102.0 50.0" stroke-width="6.82"/><path class="g" d="M-102.0 50.0 L-116.8 47.8" stroke-width="5.12"/><path class="g" d="M-102.0 50.0 L-109.1 63.2" stroke-width="5.12"/></g><g class="m m-ostrzegajaca"><path class="g" d="M-54.0 -58.0 Q-78.0 -70.0 -86.0 -90.0" stroke-width="6.82"/><path class="g" d="M-86.0 -90.0 L-82.6 -104.6" stroke-width="5.12"/><path class="g" d="M-86.0 -90.0 L-98.6 -98.2" stroke-width="5.12"/><path class="g" d="M46.0 -64.0 Q56.0 -80.0 42.0 -92.0" stroke-width="6.82"/><path class="g" d="M42.0 -92.0 L38.3 -106.5" stroke-width="5.12"/><path class="g" d="M42.0 -92.0 L27.1 -93.5" stroke-width="5.12"/><path class="g" d="M-60.0 52.0 Q-70.0 72.0 -76.0 92.0" stroke-width="6.82"/><path class="g" d="M-76.0 92.0 L-87.8 101.3" stroke-width="5.12"/><path class="g" d="M-76.0 92.0 L-71.3 106.2" stroke-width="5.12"/></g><g class="antena"><path class="g" d="M0.0 -76.0 C-8.0 -105.0 25.0 -112.0 18.0 -132.0" stroke-width="8.53"/><path class="g" d="M5.0 -100.0 L-16.0 -118.0" stroke-width="6.39"/><circle class="kolbka" cx="18.0" cy="-136.0" r="12.0" stroke-width="4.26"/><g class="promienie"><path class="c" d="M34.5 -145.5 L43.1 -150.5" stroke-width="5.12"/><path class="c" d="M18.0 -155.0 L18.0 -165.0" stroke-width="5.12"/><path class="c" d="M1.5 -145.5 L-7.1 -150.5" stroke-width="5.12"/></g></g><g class="m m-neutralna"><g class="ra-l"><path class="g" d="M-72.0 10.0 C-100.0 25.0 -100.0 25.0 -110.0 50.0" stroke-width="8.53"/><path class="g" d="M-110.0 50.0 L-122.6 58.2" stroke-width="5.97"/><path class="g" d="M-110.0 50.0 L-106.6 64.6" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 10.0 C100.0 20.0 100.0 20.0 112.0 45.0" stroke-width="8.53"/><path class="g" d="M112.0 45.0 L109.6 59.8" stroke-width="5.97"/><path class="g" d="M112.0 45.0 L125.1 52.4" stroke-width="5.97"/></g></g><g class="m m-zadowolona"><g class="ra-l"><path class="g" d="M-72.0 5.0 C-100.0 -10.0 -100.0 -10.0 -105.0 -45.0" stroke-width="8.53"/><path class="g" d="M-105.0 -45.0 L-98.2 -58.4" stroke-width="5.97"/><path class="g" d="M-105.0 -45.0 L-115.3 -55.9" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 5.0 C100.0 -5.0 100.0 -5.0 110.0 -35.0" stroke-width="8.53"/><path class="g" d="M110.0 -35.0 L122.0 -43.9" stroke-width="5.97"/><path class="g" d="M110.0 -35.0 L105.7 -49.4" stroke-width="5.97"/></g></g><g class="m m-zdziwiona"><g class="ra-l"><path class="g" d="M-72.0 -5.0 C-100.0 -50.0 -100.0 -50.0 -95.0 -85.0" stroke-width="8.53"/><path class="g" d="M-95.0 -85.0 L-84.7 -95.9" stroke-width="5.97"/><path class="g" d="M-95.0 -85.0 L-101.8 -98.4" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 -5.0 C100.0 -50.0 100.0 -50.0 95.0 -85.0" stroke-width="8.53"/><path class="g" d="M95.0 -85.0 L101.8 -98.4" stroke-width="5.97"/><path class="g" d="M95.0 -85.0 L84.7 -95.9" stroke-width="5.97"/></g></g><g class="m m-ostrzegajaca"><g class="ra-l"><path class="g" d="M-72.0 10.0 C-100.0 30.0 -100.0 30.0 -110.0 55.0" stroke-width="8.53"/><path class="g" d="M-110.0 55.0 L-122.6 63.2" stroke-width="5.97"/><path class="g" d="M-110.0 55.0 L-106.6 69.6" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 -5.0 C105.0 -20.0 100.0 -60.0 100.0 -95.0" stroke-width="8.53"/><g class="palec"><path class="g" d="M100.0 -95.0 L100.0 -122.0" stroke-width="7.67"/><path class="g" d="M100.0 -95.0 L114.0 -107.0" stroke-width="6.39"/></g></g></g><ellipse class="soma" cx="0" cy="0" rx="80" ry="78" stroke-width="6.39"/><g class="m m-neutralna twarz"><g class="oczy"><g class="zr"><circle class="tf" cx="-32.0" cy="-10.0" r="10.0"/><circle class="bf" cx="-28.5" cy="-14.0" r="3.0"/><circle class="tf" cx="32.0" cy="-10.0" r="10.0"/><circle class="bf" cx="35.5" cy="-14.0" r="3.0"/></g></g><path class="t" d="M-20.0 22.0 C-8.0 32.0 8.0 32.0 20.0 22.0" stroke-width="6.82"/></g><g class="m m-zadowolona twarz"><path class="t" d="M-45.0 -10.0 A13.0 13.0 0 0 1 -19.0 -10.0" stroke-width="7.67"/><path class="t" d="M19.0 -10.0 A13.0 13.0 0 0 1 45.0 -10.0" stroke-width="7.67"/><path class="t" d="M-28.0 20.0 C-12.0 45.0 12.0 45.0 28.0 20.0" stroke-width="7.67"/></g><g class="m m-zdziwiona twarz"><g class="oczy"><circle class="bialko" cx="-32.0" cy="-10.0" r="15.0" stroke-width="5.12"/><g class="zr"><circle class="tf" cx="-32.0" cy="-10.0" r="7.0"/></g><circle class="bialko" cx="32.0" cy="-10.0" r="15.0" stroke-width="5.12"/><g class="zr"><circle class="tf" cx="32.0" cy="-10.0" r="7.0"/></g></g><g class="brew"><path class="t" d="M-47.0 -37.0 A16.0 16.0 0 0 1 -16.9 -37.0" stroke-width="5.97"/></g><g class="brew"><path class="t" d="M17.0 -37.0 A16.0 16.0 0 0 1 47.1 -37.0" stroke-width="5.97"/></g><ellipse class="tf usta-o" cx="0" cy="28" rx="9" ry="12"/></g><g class="m m-ostrzegajaca twarz"><g class="oczy"><circle class="tf" cx="-32.0" cy="-10.0" r="9.0"/><circle class="tf" cx="32.0" cy="-10.0" r="9.0"/></g><path class="t" d="M-49.0 -35.0 L-18.0 -25.0" stroke-width="7.67"/><path class="t" d="M49.0 -35.0 L18.0 -25.0" stroke-width="7.67"/><path class="t" d="M-20.0 28.0 L20.0 28.0" stroke-width="7.67"/></g></g></svg></div><p class="lead">Ćwiczenia do wykładu 10, w kolejności slajdów. Działają w przeglądarce, także bez internetu, i niczego nie wysyłają, chyba że prowadzący włączy tryb grupowy.</p></div>
+  <div class="ax-powitanie"><div class="ax-postac"><svg class="akson" viewBox="-150 -185 300 340" data-stan="spoczynek" aria-hidden="true" focusable="false"><ellipse class="cien" cx="20" cy="140" rx="70" ry="7"/><g class="cialo"><g class="ogon"><path class="g" d="M50.0 60.0 C95.0 70.0 75.0 115.0 105.0 120.0" stroke-width="9.38"/><path class="impuls" pathLength="1" d="M50.0 60.0 C95.0 70.0 75.0 115.0 105.0 120.0" stroke-width="13.64"/><rect class="mielina" x="70.0" y="72.0" width="26" height="12" rx="5" transform="rotate(60 83.0 78.0)" stroke-width="4.26"/><rect class="mielina" x="79.0" y="100.0" width="26" height="12" rx="5" transform="rotate(85 92.0 106.0)" stroke-width="4.26"/><path class="g" d="M105.0 120.0 L93.0 132.0" stroke-width="6.82"/><circle class="gf" cx="93.0" cy="132.0" r="4.5"/><path class="g" d="M105.0 120.0 L110.0 132.0" stroke-width="6.82"/><circle class="gf" cx="110.0" cy="132.0" r="4.5"/><path class="g" d="M105.0 120.0 L125.0 132.0" stroke-width="6.82"/><circle class="gf" cx="125.0" cy="132.0" r="4.5"/></g><g class="m m-neutralna"><path class="g" d="M-52.0 -60.0 Q-74.0 -80.0 -62.0 -102.0" stroke-width="6.82"/><path class="g" d="M-62.0 -102.0 L-48.6 -108.7" stroke-width="5.12"/><path class="g" d="M-62.0 -102.0 L-63.7 -116.9" stroke-width="5.12"/><path class="g" d="M50.0 -62.0 Q66.0 -78.0 50.0 -94.0" stroke-width="6.82"/><path class="g" d="M50.0 -94.0 L47.4 -108.8" stroke-width="5.12"/><path class="g" d="M50.0 -94.0 L35.2 -96.6" stroke-width="5.12"/><path class="g" d="M-62.0 50.0 Q-76.0 66.0 -90.0 82.0" stroke-width="6.82"/><path class="g" d="M-90.0 82.0 L-104.6 85.6" stroke-width="5.12"/><path class="g" d="M-90.0 82.0 L-91.6 96.9" stroke-width="5.12"/></g><g class="m m-zadowolona"><path class="g" d="M-50.0 -62.0 Q-62.0 -86.0 -44.0 -106.0" stroke-width="6.82"/><path class="g" d="M-44.0 -106.0 L-29.4 -109.4" stroke-width="5.12"/><path class="g" d="M-44.0 -106.0 L-42.2 -120.9" stroke-width="5.12"/><path class="g" d="M48.0 -64.0 Q60.0 -90.0 52.0 -112.0" stroke-width="6.82"/><path class="g" d="M52.0 -112.0 L55.9 -126.5" stroke-width="5.12"/><path class="g" d="M52.0 -112.0 L39.7 -120.6" stroke-width="5.12"/><path class="g" d="M-66.0 45.0 Q-86.0 50.0 -98.0 66.0" stroke-width="6.82"/><path class="g" d="M-98.0 66.0 L-112.3 70.7" stroke-width="5.12"/><path class="g" d="M-98.0 66.0 L-98.5 81.0" stroke-width="5.12"/></g><g class="m m-zdziwiona"><path class="g" d="M-42.0 -68.0 Q-46.0 -92.0 -40.0 -116.0" stroke-width="6.82"/><path class="g" d="M-40.0 -116.0 L-28.7 -125.8" stroke-width="5.12"/><path class="g" d="M-40.0 -116.0 L-45.4 -130.0" stroke-width="5.12"/><path class="g" d="M44.0 -66.0 Q50.0 -88.0 48.0 -112.0" stroke-width="6.82"/><path class="g" d="M48.0 -112.0 L55.6 -125.0" stroke-width="5.12"/><path class="g" d="M48.0 -112.0 L38.4 -123.5" stroke-width="5.12"/><path class="g" d="M-68.0 42.0 Q-90.0 44.0 -102.0 50.0" stroke-width="6.82"/><path class="g" d="M-102.0 50.0 L-116.8 47.8" stroke-width="5.12"/><path class="g" d="M-102.0 50.0 L-109.1 63.2" stroke-width="5.12"/></g><g class="m m-ostrzegajaca"><path class="g" d="M-54.0 -58.0 Q-78.0 -70.0 -86.0 -90.0" stroke-width="6.82"/><path class="g" d="M-86.0 -90.0 L-82.6 -104.6" stroke-width="5.12"/><path class="g" d="M-86.0 -90.0 L-98.6 -98.2" stroke-width="5.12"/><path class="g" d="M46.0 -64.0 Q56.0 -80.0 42.0 -92.0" stroke-width="6.82"/><path class="g" d="M42.0 -92.0 L38.3 -106.5" stroke-width="5.12"/><path class="g" d="M42.0 -92.0 L27.1 -93.5" stroke-width="5.12"/><path class="g" d="M-60.0 52.0 Q-70.0 72.0 -76.0 92.0" stroke-width="6.82"/><path class="g" d="M-76.0 92.0 L-87.8 101.3" stroke-width="5.12"/><path class="g" d="M-76.0 92.0 L-71.3 106.2" stroke-width="5.12"/></g><g class="antena"><path class="g" d="M0.0 -76.0 C-8.0 -105.0 25.0 -112.0 18.0 -132.0" stroke-width="8.53"/><path class="g" d="M5.0 -100.0 L-16.0 -118.0" stroke-width="6.39"/><circle class="kolbka" cx="18.0" cy="-136.0" r="12.0" stroke-width="4.26"/><g class="promienie"><path class="c" d="M34.5 -145.5 L43.1 -150.5" stroke-width="5.12"/><path class="c" d="M18.0 -155.0 L18.0 -165.0" stroke-width="5.12"/><path class="c" d="M1.5 -145.5 L-7.1 -150.5" stroke-width="5.12"/></g></g><g class="m m-neutralna"><g class="ra-l"><path class="g" d="M-72.0 10.0 C-100.0 25.0 -100.0 25.0 -110.0 50.0" stroke-width="8.53"/><path class="g" d="M-110.0 50.0 L-122.6 58.2" stroke-width="5.97"/><path class="g" d="M-110.0 50.0 L-106.6 64.6" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 10.0 C100.0 20.0 100.0 20.0 112.0 45.0" stroke-width="8.53"/><path class="g" d="M112.0 45.0 L109.6 59.8" stroke-width="5.97"/><path class="g" d="M112.0 45.0 L125.1 52.4" stroke-width="5.97"/></g></g><g class="m m-zadowolona"><g class="ra-l"><path class="g" d="M-72.0 5.0 C-100.0 -10.0 -100.0 -10.0 -105.0 -45.0" stroke-width="8.53"/><path class="g" d="M-105.0 -45.0 L-98.2 -58.4" stroke-width="5.97"/><path class="g" d="M-105.0 -45.0 L-115.3 -55.9" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 5.0 C100.0 -5.0 100.0 -5.0 110.0 -35.0" stroke-width="8.53"/><path class="g" d="M110.0 -35.0 L122.0 -43.9" stroke-width="5.97"/><path class="g" d="M110.0 -35.0 L105.7 -49.4" stroke-width="5.97"/></g></g><g class="m m-zdziwiona"><g class="ra-l"><path class="g" d="M-72.0 -5.0 C-100.0 -50.0 -100.0 -50.0 -95.0 -85.0" stroke-width="8.53"/><path class="g" d="M-95.0 -85.0 L-84.7 -95.9" stroke-width="5.97"/><path class="g" d="M-95.0 -85.0 L-101.8 -98.4" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 -5.0 C100.0 -50.0 100.0 -50.0 95.0 -85.0" stroke-width="8.53"/><path class="g" d="M95.0 -85.0 L101.8 -98.4" stroke-width="5.97"/><path class="g" d="M95.0 -85.0 L84.7 -95.9" stroke-width="5.97"/></g></g><g class="m m-ostrzegajaca"><g class="ra-l"><path class="g" d="M-72.0 10.0 C-100.0 30.0 -100.0 30.0 -110.0 55.0" stroke-width="8.53"/><path class="g" d="M-110.0 55.0 L-122.6 63.2" stroke-width="5.97"/><path class="g" d="M-110.0 55.0 L-106.6 69.6" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 -5.0 C105.0 -20.0 100.0 -60.0 100.0 -95.0" stroke-width="8.53"/><g class="palec"><path class="g" d="M100.0 -95.0 L100.0 -122.0" stroke-width="7.67"/><path class="g" d="M100.0 -95.0 L114.0 -107.0" stroke-width="6.39"/></g></g></g><ellipse class="soma" cx="0" cy="0" rx="80" ry="78" stroke-width="6.39"/><g class="m m-neutralna twarz"><g class="oczy"><g class="zr"><circle class="tf" cx="-32.0" cy="-10.0" r="10.0"/><circle class="bf" cx="-28.5" cy="-14.0" r="3.0"/><circle class="tf" cx="32.0" cy="-10.0" r="10.0"/><circle class="bf" cx="35.5" cy="-14.0" r="3.0"/></g></g><path class="t" d="M-20.0 22.0 C-8.0 32.0 8.0 32.0 20.0 22.0" stroke-width="6.82"/></g><g class="m m-zadowolona twarz"><path class="t" d="M-45.0 -10.0 A13.0 13.0 0 0 1 -19.0 -10.0" stroke-width="7.67"/><path class="t" d="M19.0 -10.0 A13.0 13.0 0 0 1 45.0 -10.0" stroke-width="7.67"/><path class="t" d="M-28.0 20.0 C-12.0 45.0 12.0 45.0 28.0 20.0" stroke-width="7.67"/></g><g class="m m-zdziwiona twarz"><g class="oczy"><circle class="bialko" cx="-32.0" cy="-10.0" r="15.0" stroke-width="5.12"/><g class="zr"><circle class="tf" cx="-32.0" cy="-10.0" r="7.0"/></g><circle class="bialko" cx="32.0" cy="-10.0" r="15.0" stroke-width="5.12"/><g class="zr"><circle class="tf" cx="32.0" cy="-10.0" r="7.0"/></g></g><g class="brew"><path class="t" d="M-47.0 -37.0 A16.0 16.0 0 0 1 -16.9 -37.0" stroke-width="5.97"/></g><g class="brew"><path class="t" d="M17.0 -37.0 A16.0 16.0 0 0 1 47.1 -37.0" stroke-width="5.97"/></g><ellipse class="tf usta-o" cx="0" cy="28" rx="9" ry="12"/></g><g class="m m-ostrzegajaca twarz"><g class="oczy"><circle class="tf" cx="-32.0" cy="-10.0" r="9.0"/><circle class="tf" cx="32.0" cy="-10.0" r="9.0"/></g><path class="t" d="M-49.0 -35.0 L-18.0 -25.0" stroke-width="7.67"/><path class="t" d="M49.0 -35.0 L18.0 -25.0" stroke-width="7.67"/><path class="t" d="M-20.0 28.0 L20.0 28.0" stroke-width="7.67"/></g></g></svg></div><p class="lead">Ćwiczenia do wykładu 10, w kolejności slajdów. Działają w przeglądarce, także bez internetu, i niczego nie wysyłają, chyba że prowadzący włączy tryb grupowy.</p></div>
   <div class="material">
     <a href="#mapa"><svg aria-hidden="true"><use href="#i-mapa"/></svg><span><b>Mapa pojęć</b> <small>Co z czym się łączy, z wersją do uzupełnienia</small></span></a>
     <a href="skrypt/w10.html"><svg aria-hidden="true"><use href="#i-ksiazka"/></svg><span><b>Podręcznik, rozdział 10</b> <small>Tekst do czytania, zadania z odpowiedziami</small></span></a>
   </div>
   <div class="grid2">
-    <a class="tile" href="#przeszukiwanie"><span class="num">1</span><h3>BFS i DFS krok po kroku</h3><p>Graf z wykładu i dwa sposoby przeszukiwania. Kolejka albo stos wywołań na widoku, kolejność odwiedzin i odległości od startu.</p><div class="meta">ok. 7 min · slajdy od „Przeszukiwania wszerz” do „Mini-zadania: BFS ręcznie”</div></a>
-    <a class="tile" href="#labirynt"><span class="num">2</span><h3>Labirynt</h3><p>BFS i DFS szukają wyjścia. Jeden rozlewa się jak fala, drugi idzie korytarzem do końca. Który znajdzie najkrótszą drogę, a który odwiedzi mniej pól?</p><div class="meta">ok. 4 min · slajdy „Zastosowania BFS i DFS” i „Częste błędy”</div></a>
-    <a class="tile" href="#topo"><span class="num">3</span><h3>Plan badania</h3><p>Ułóż zadania projektu badawczego w kolejności, która szanuje zależności. Potem algorytm Kahna krok po kroku — i co się dzieje, gdy zależności tworzą cykl.</p><div class="meta">ok. 4 min · slajd „Sortowanie topologiczne”</div></a>
-    <a class="tile" href="#dijkstra"><span class="num">4</span><h3>Dijkstra krok po kroku</h3><p>Kopiec, relaksacja i ostateczne odległości. Grafy ze slajdu i z mini-zadania, a do tego kontrprzykład z ujemną wagą.</p><div class="meta">ok. 8 min · slajdy od „Algorytmu Dijkstry: idea” do „Mini-zadania: policz odległości”</div></a>
-    <a class="tile" href="#mst"><span class="num">5</span><h3>Połącz osiedla</h3><p>Wybierz krawędzie, które połączą wszystkie osiedla jak najtaniej. Trzy plansze na czas, porównanie z algorytmem Kruskala i Prima, wyniki sali.</p><div class="meta">ok. 7 min · slajdy od „Drzewa rozpinającego” do „Częstego błędu: MST to nie najkrótsze ścieżki”</div></a>
+    <a class="tile" href="#przeszukiwanie"><span class="num">1</span><h3>BFS i DFS krok po kroku</h3><p>Graf z wykładu i dwa sposoby przeszukiwania. Kolejka albo stos wywołań na widoku, kolejność odwiedzin i odległości od startu.</p><div class="meta">ok. 7 min · slajdy od „Przeszukiwania wszerz” do „Mini-zadania: BFS ręcznie”</div></a>
+    <a class="tile" href="#labirynt"><span class="num">2</span><h3>Labirynt</h3><p>BFS i DFS szukają wyjścia. Jeden rozlewa się jak fala, drugi idzie korytarzem do końca. Który znajdzie najkrótszą drogę, a który odwiedzi mniej pól?</p><div class="meta">ok. 4 min · slajdy „Zastosowania BFS i DFS” i „Częste błędy”</div></a>
+    <a class="tile" href="#topo"><span class="num">3</span><h3>Plan badania</h3><p>Ułóż zadania projektu badawczego w kolejności, która szanuje zależności. Potem algorytm Kahna krok po kroku — i co się dzieje, gdy zależności tworzą cykl.</p><div class="meta">ok. 4 min · slajd „Sortowanie topologiczne”</div></a>
+    <a class="tile" href="#dijkstra"><span class="num">4</span><h3>Dijkstra krok po kroku</h3><p>Kopiec, relaksacja i ostateczne odległości. Grafy ze slajdu i z mini-zadania, a do tego kontrprzykład z ujemną wagą.</p><div class="meta">ok. 8 min · slajdy od „Algorytmu Dijkstry: idea” do „Mini-zadania: policz odległości”</div></a>
+    <a class="tile" href="#mst"><span class="num">5</span><h3>Połącz osiedla</h3><p>Wybierz krawędzie, które połączą wszystkie osiedla jak najtaniej. Trzy plansze na czas, porównanie z algorytmem Kruskala i Prima, wyniki sali.</p><div class="meta">ok. 7 min · slajdy od „Drzewa rozpinającego” do „Częstego błędu: MST to nie najkrótsze ścieżki”</div></a>
   </div>
 </section>
 
 <!-- ═══════════════════ MAPA POJĘĆ ═══════════════════ -->
 <section id="v-mapa" hidden>
-  <h2>Mapa pojęć: wykład i rozdział&nbsp;10</h2>
-  <p class="lead">Najważniejsze pojęcia wykładu i podręcznika oraz to, jak się ze sobą łączą. Strzałkę czytaj jak zdanie: „Algorytm Dijkstry <em>wymaga</em> wag nieujemnych”. Kliknij pojęcie, żeby zobaczyć, co znaczy, z czym się łączy, na którym slajdzie i gdzie w podręczniku jest opisane oraz które ćwiczenie je trenuje.</p>
+  <h2>Mapa pojęć: wykład i rozdział&nbsp;10</h2>
+  <p class="lead">Najważniejsze pojęcia wykładu i podręcznika oraz to, jak się ze sobą łączą. Strzałkę czytaj jak zdanie: „Algorytm Dijkstry <em>wymaga</em> wag nieujemnych”. Kliknij pojęcie, żeby zobaczyć, co znaczy, z czym się łączy, na którym slajdzie i gdzie w podręczniku jest opisane oraz które ćwiczenie je trenuje.</p>
 
   <div class="card">
     <div class="row" style="justify-content: space-between">
@@ -499,7 +502,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
     <div class="mpleg"><span><i></i>z wykładu (jest też w podręczniku)</span><span id="mpLegPoza"><i class="poza"></i>tylko w podręczniku, poza wykładem</span><span class="muted">Na telefonie przesuń mapę w bok.</span></div>
     <div class="scroll-x" data-srodek><svg class="mp" id="mpSvg" viewBox="0 -250 1000 865" role="group" aria-label="Mapa pojęć wykładu 10 i rozdziału 10 podręcznika. Pojęcia są przyciskami; ta sama treść jest też poniżej jako lista zdań."></svg></div>
     <div id="mpUzup" hidden>
-      <p class="small">W 6 pustych polach brakuje pojęć. Odczytaj je z podpisanych strzałek i wpisz poniżej. Pisownia i polskie znaki nie muszą być idealne.</p>
+      <p class="small">W 6 pustych polach brakuje pojęć. Odczytaj je z podpisanych strzałek i wpisz poniżej. Pisownia i polskie znaki nie muszą być idealne.</p>
       <div class="mppola" id="mpPola"></div>
       <div class="row">
         <button type="button" class="btn" id="mpSprawdz">Sprawdź</button>
@@ -521,20 +524,20 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
   <div class="think">
     <h3>Do przemyślenia</h3>
     <ol>
-      <li>Która strzałka przypomina, że MST to nie najkrótsze ścieżki? Dorysuj w myślach strzałkę od kolejki priorytetowej (W8) do jednego z pojęć.</li>
-      <li>Które pojęcie ma najwięcej połączeń? Co to mówi o jego roli w tym wykładzie?</li>
-      <li>Zrób własną mapę na kartce z pamięci, a dopiero potem porównaj ją z tą. Czego zabrakło, a co masz ponad nią?</li>
+      <li>Która strzałka przypomina, że MST to nie najkrótsze ścieżki? Dorysuj w myślach strzałkę od kolejki priorytetowej (W8) do jednego z pojęć.</li>
+      <li>Które pojęcie ma najwięcej połączeń? Co to mówi o jego roli w tym wykładzie?</li>
+      <li>Zrób własną mapę na kartce z pamięci, a dopiero potem porównaj ją z tą. Czego zabrakło, a co masz ponad nią?</li>
     </ol>
   </div>
-  <p class="src">Mapa pojęć (concept map) według J. D. Novaka: pojęcia połączone podpisanymi relacjami. Metaanaliza J. C. Nesbit, O. O. Adesope, <em>Learning With Concept and Knowledge Maps</em>, Review of Educational Research 76(3), 2006, s. 413–448: uczenie się z map pojęć, gotowych i budowanych samodzielnie, dawało średnio lepsze zapamiętywanie niż czytanie tekstu, list czy konspektów. Numery slajdów według pliku <a href="slajdy/W10.pdf">W10.pdf</a> (slajdy wykładu).</p>
+  <p class="src">Mapa pojęć (concept map) według J. D. Novaka: pojęcia połączone podpisanymi relacjami. Metaanaliza J. C. Nesbit, O. O. Adesope, <em>Learning With Concept and Knowledge Maps</em>, Review of Educational Research 76(3), 2006, s. 413–448: uczenie się z map pojęć, gotowych i budowanych samodzielnie, dawało średnio lepsze zapamiętywanie niż czytanie tekstu, list czy konspektów. Numery slajdów według pliku <a href="slajdy/W10.pdf">W10.pdf</a> (slajdy wykładu).</p>
 </section>
 
 
 <!-- ═══════════════════ 1. BFS i DFS ═══════════════════ -->
 <section id="v-przeszukiwanie" hidden>
-  <h2>1. BFS i DFS krok po kroku</h2>
-  <p class="lead">Graf z wykładu: A–B, A–C, B–D, C–E, D–F, E–F, G–H. Sąsiadów sprawdzamy w kolejności alfabetycznej, jak na listach sąsiedztwa ze slajdu.</p>
-  <aside class="pulapka" aria-label="Pułapka"><div><p class="pul-tyt">Pułapka! <span>„BFS znajduje najkrótszą drogę”</span></p><p>Tylko w liczbie krawędzi. Jeśli krawędzie mają różne długości, ścieżka z najmniejszą liczbą krawędzi nie musi być najkrótsza. Do tego służy algorytm Dijkstry.</p><p class="pul-zr">Wykład 10, slajd 13</p></div></aside>
+  <h2>1. BFS i DFS krok po kroku</h2>
+  <p class="lead">Graf z wykładu: A–B, A–C, B–D, C–E, D–F, E–F, G–H. Sąsiadów sprawdzamy w kolejności alfabetycznej, jak na listach sąsiedztwa ze slajdu.</p>
+  <aside class="pulapka" aria-label="Pułapka"><div><p class="pul-tyt">Pułapka! <span>„BFS znajduje najkrótszą drogę”</span></p><p>Tylko w liczbie krawędzi. Jeśli krawędzie mają różne długości, ścieżka z najmniejszą liczbą krawędzi nie musi być najkrótsza. Do tego służy algorytm Dijkstry.</p><p class="pul-zr">Wykład 10, slajd 13</p></div></aside>
   <div class="card">
     <div class="row">
       <span class="small muted" id="bfAlgLab">Algorytm</span>
@@ -560,32 +563,32 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
         <p class="statusl" id="bfStatus" aria-live="polite"></p>
       </div>
     </div>
-    <p class="small muted">Liczba przy wierzchołku w BFS to odległość od startu (w krawędziach). Żółte — czekają w kolejce lub na stosie; niebieskie — odwiedzone; pomarańczowy — przetwarzany teraz.</p>
+    <p class="small muted">Liczba przy wierzchołku w BFS to odległość od startu (w krawędziach). Żółte — czekają w kolejce lub na stosie; niebieskie — odwiedzone; pomarańczowy — przetwarzany teraz.</p>
   </div>
   <div class="think">
     <h3>Do przemyślenia</h3>
     <ol>
-      <li>Mini-zadanie ze slajdu: BFS z F. Zapisz kolejność i odległości, potem sprawdź.
-        <details class="odp"><summary>Wskazówka</summary><div>BFS z F: najpierw sąsiedzi F w kolejności alfabetycznej, potem ich sąsiedzi.</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Kolejność: F, D, E, B, C, A. Odległości: F 0, D i E 1, B i C 2, A 3. G i H nie zostaną odwiedzone, bo nie są połączone z resztą grafu.</div></details>
+      <li>Mini-zadanie ze slajdu: BFS z F. Zapisz kolejność i odległości, potem sprawdź.
+        <details class="odp"><summary>Wskazówka</summary><div>BFS z F: najpierw sąsiedzi F w kolejności alfabetycznej, potem ich sąsiedzi.</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Kolejność: F, D, E, B, C, A. Odległości: F 0, D i E 1, B i C 2, A 3. G i H nie zostaną odwiedzone, bo nie są połączone z resztą grafu.</div></details>
       </li>
-      <li>DFS z A daje A, B, D, F, E, C. Dlaczego C jest na końcu, choć to sąsiad A?
-        <details class="odp"><summary>Wskazówka</summary><div>Prześledź, gdzie jest DFS, zanim wróci do A po raz drugi.</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>DFS idzie w głąb: z A do B, potem D, F, E, a z E do C, bo C to sąsiad E. Gdy DFS wraca do A, C jest już odwiedzone, więc nie wchodzi tam drugi raz. C jest na końcu, bo trafiło się do niego okrężną drogą, a nie bezpośrednio z A.</div></details>
+      <li>DFS z A daje A, B, D, F, E, C. Dlaczego C jest na końcu, choć to sąsiad A?
+        <details class="odp"><summary>Wskazówka</summary><div>Prześledź, gdzie jest DFS, zanim wróci do A po raz drugi.</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>DFS idzie w głąb: z A do B, potem D, F, E, a z E do C, bo C to sąsiad E. Gdy DFS wraca do A, C jest już odwiedzone, więc nie wchodzi tam drugi raz. C jest na końcu, bo trafiło się do niego okrężną drogą, a nie bezpośrednio z A.</div></details>
       </li>
-      <li>Startując z A, nie dojdziemy do G ani H. Jak policzyć, ile grafu ma spójnych składowych?
+      <li>Startując z A, nie dojdziemy do G ani H. Jak policzyć, ile grafu ma spójnych składowych?
         <details class="odp"><summary>Wskazówka</summary><div>Co zrobić, gdy po zakończeniu przeszukiwania zostały nieodwiedzone wierzchołki?</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Wystarczy przejść po wszystkich wierzchołkach. Gdy któryś jest jeszcze nieodwiedzony, uruchamiamy z niego BFS albo DFS i zwiększamy licznik o 1. Każde uruchomienie odwiedza całą jedną składową, więc licznik na końcu to liczba składowych. Tu wychodzą 2: {A, B, C, D, E, F} i {G, H}.</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Wystarczy przejść po wszystkich wierzchołkach. Gdy któryś jest jeszcze nieodwiedzony, uruchamiamy z niego BFS albo DFS i zwiększamy licznik o 1. Każde uruchomienie odwiedza całą jedną składową, więc licznik na końcu to liczba składowych. Tu wychodzą 2: {A, B, C, D, E, F} i {G, H}.</div></details>
       </li>
     </ol>
   </div>
-  <p class="src">A. Bhargava, <em>Algorytmy</em>, rozdz. 6; T. H. Cormen i in., <em>Wprowadzenie do algorytmów</em>, rozdz. 22.2–22.3.</p>
+  <p class="src">A. Bhargava, <em>Algorytmy</em>, rozdz. 6; T. H. Cormen i in., <em>Wprowadzenie do algorytmów</em>, rozdz. 22.2–22.3.</p>
 </section>
 
 <!-- ═══════════════════ 2. LABIRYNT ═══════════════════ -->
 <section id="v-labirynt" hidden>
   <h2>2. Labirynt</h2>
-  <p class="lead">Każde pole to wierzchołek, a sąsiednie wolne pola łączy krawędź. Start w lewym górnym rogu, wyjście w prawym dolnym. Kliknij pole, żeby postawić albo zburzyć ścianę.</p>
+  <p class="lead">Każde pole to wierzchołek, a sąsiednie wolne pola łączy krawędź. Start w lewym górnym rogu, wyjście w prawym dolnym. Kliknij pole, żeby postawić albo zburzyć ścianę.</p>
   <div class="card">
     <div class="row">
       <button type="button" class="btn" id="lbBfs">Szukaj BFS</button>
@@ -606,26 +609,26 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
     <h3>Do przemyślenia</h3>
     <ol>
       <li>Na pustej planszy uruchom oba. Który znalazł najkrótszą drogę? Który odwiedził mniej pól?
-        <details class="odp"><summary>Wskazówka</summary><div>Porównaj liczniki „odwiedzone pola” i „długość znalezionej drogi” po obu uruchomieniach.</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Na pustej planszy oba znajdują drogę najkrótszą (34 kroki), ale BFS odwiedza ok. 315 pól, a DFS tylko ok. 35. BFS rozchodzi się falą we wszystkich kierunkach, a DFS idzie prosto w jedną stronę i tu akurat od razu trafia do wyjścia.</div></details>
+        <details class="odp"><summary>Wskazówka</summary><div>Porównaj liczniki „odwiedzone pola” i „długość znalezionej drogi” po obu uruchomieniach.</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Na pustej planszy oba znajdują drogę najkrótszą (34 kroki), ale BFS odwiedza ok. 315 pól, a DFS tylko ok. 35. BFS rozchodzi się falą we wszystkich kierunkach, a DFS idzie prosto w jedną stronę i tu akurat od razu trafia do wyjścia.</div></details>
       </li>
       <li>Czy DFS może znaleźć najkrótszą drogę? Czy może odwiedzić mniej pól niż BFS? Zbuduj taki labirynt.
-        <details class="odp"><summary>Wskazówka</summary><div>Spróbuj labiryntu, w którym pierwszy kierunek wybierany przez DFS prowadzi długim objazdem.</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Tak, oba są możliwe, np. na pustej planszy DFS znajduje najkrótszą drogę i odwiedza mniej pól. Gwarancji jednak nie ma. Wystarczy labirynt, w którym kierunek wybierany przez DFS najpierw prowadzi długą, krętą drogą, a krótka droga zaczyna się w drugą stronę: DFS znajdzie długą. Tylko BFS zawsze znajduje najkrótszą drogę.</div></details>
+        <details class="odp"><summary>Wskazówka</summary><div>Spróbuj labiryntu, w którym pierwszy kierunek wybierany przez DFS prowadzi długim objazdem.</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Tak, oba są możliwe, np. na pustej planszy DFS znajduje najkrótszą drogę i odwiedza mniej pól. Gwarancji jednak nie ma. Wystarczy labirynt, w którym kierunek wybierany przez DFS najpierw prowadzi długą, krętą drogą, a krótka droga zaczyna się w drugą stronę: DFS znajdzie długą. Tylko BFS zawsze znajduje najkrótszą drogę.</div></details>
       </li>
       <li>Co by się stało, gdyby algorytm nie zapamiętywał odwiedzonych pól?
-        <details class="odp"><summary>Wskazówka</summary><div>Pomyśl o dwóch sąsiednich wolnych polach: z każdego da się przejść do drugiego.</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Algorytm chodziłby w kółko: z pola na sąsiednie i z powrotem albo dookoła pętli w labiryncie, i mógłby nigdy nie skończyć. Nawet gdyby skończył, przetwarzałby te same pola wiele razy. Zapamiętywanie odwiedzonych gwarantuje, że każde pole jest przetwarzane najwyżej raz.</div></details>
+        <details class="odp"><summary>Wskazówka</summary><div>Pomyśl o dwóch sąsiednich wolnych polach: z każdego da się przejść do drugiego.</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Algorytm chodziłby w kółko: z pola na sąsiednie i z powrotem albo dookoła pętli w labiryncie, i mógłby nigdy nie skończyć. Nawet gdyby skończył, przetwarzałby te same pola wiele razy. Zapamiętywanie odwiedzonych gwarantuje, że każde pole jest przetwarzane najwyżej raz.</div></details>
       </li>
     </ol>
   </div>
-  <p class="src">Labirynt generowany losowym DFS z kilkoma dodatkowymi przejściami, żeby istniało kilka dróg.</p>
+  <p class="src">Labirynt generowany losowym DFS z kilkoma dodatkowymi przejściami, żeby istniało kilka dróg.</p>
 </section>
 
 <!-- ═══════════════════ 3. PLAN BADANIA ═══════════════════ -->
 <section id="v-topo" hidden>
   <h2>3. Plan badania</h2>
-  <p class="lead">Zadania projektu badawczego i ich zależności ze slajdu „Sortowanie topologiczne”. Klikaj zadania w kolejności, w jakiej je wykonasz.</p>
+  <p class="lead">Zadania projektu badawczego i ich zależności ze slajdu „Sortowanie topologiczne”. Klikaj zadania w kolejności, w jakiej je wykonasz.</p>
   <div class="card">
     <div class="row">
       <button type="button" class="btn ghost small" id="tpReset">Od nowa</button>
@@ -637,7 +640,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
   </div>
   <div class="card">
     <h3>Algorytm Kahna</h3>
-    <p class="small muted">Liczba w rogu to stopień wejściowy: na ile niewykonanych zadań zadanie jeszcze czeka. Do kolejki trafiają te z zerem.</p>
+    <p class="small muted">Liczba w rogu to stopień wejściowy: na ile niewykonanych zadań zadanie jeszcze czeka. Do kolejki trafiają te z zerem.</p>
     <div class="ctrl">
       <button type="button" class="btn" id="tpKrok">Krok</button>
       <button type="button" class="btn ghost" id="tpKoniec">Do końca</button>
@@ -651,28 +654,28 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
   <div class="think">
     <h3>Do przemyślenia</h3>
     <ol>
-      <li>Ile różnych poprawnych kolejności ma ten plan? (Wskazówka: pierwsze dwa i ostatnie dwa zadania mają stałe miejsca.)
-        <details class="odp"><summary>Wskazówka</summary><div>Między hipotezami a analizą są ankieta, komisja etyczna, plan analizy i zbieranie danych. Jakie warunki muszą spełniać?</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>8 kolejności. Przegląd literatury i hipotezy są zawsze pierwsze, a analiza i raport ostatnie. W środku zbieranie danych musi być po ankiecie i zgodzie komisji, a plan analizy może być gdziekolwiek. Ankieta, komisja i zbieranie danych dają 2 kolejności (ankieta i komisja w dowolnym porządku), a plan analizy można wstawić w jedno z 4 miejsc: 2 · 4 = 8.</div></details>
+      <li>Ile różnych poprawnych kolejności ma ten plan? (Wskazówka: pierwsze dwa i ostatnie dwa zadania mają stałe miejsca.)
+        <details class="odp"><summary>Wskazówka</summary><div>Między hipotezami a analizą są ankieta, komisja etyczna, plan analizy i zbieranie danych. Jakie warunki muszą spełniać?</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>8 kolejności. Przegląd literatury i hipotezy są zawsze pierwsze, a analiza i raport ostatnie. W środku zbieranie danych musi być po ankiecie i zgodzie komisji, a plan analizy może być gdziekolwiek. Ankieta, komisja i zbieranie danych dają 2 kolejności (ankieta i komisja w dowolnym porządku), a plan analizy można wstawić w jedno z 4 miejsc: 2 · 4 = 8.</div></details>
       </li>
-      <li>Włącz cykl. Na którym zadaniu utkniesz Ty, a na którym algorytm?
-        <details class="odp"><summary>Wskazówka</summary><div>Zobacz, które zadania mają w rogu zero po zrobieniu przeglądu literatury.</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Z cyklem utkniesz zaraz po przeglądzie literatury: hipotezy czekają na analizę, a analiza (pośrednio) na hipotezy. Algorytm Kahna kończy się w tym samym miejscu: po przeglądzie literatury kolejka jest pusta, choć zostały niewykonane zadania. Tak algorytm wykrywa cykl: nie wszystkie zadania trafiły do kolejki.</div></details>
+      <li>Włącz cykl. Na którym zadaniu utkniesz Ty, a na którym algorytm?
+        <details class="odp"><summary>Wskazówka</summary><div>Zobacz, które zadania mają w rogu zero po zrobieniu przeglądu literatury.</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Z cyklem utkniesz zaraz po przeglądzie literatury: hipotezy czekają na analizę, a analiza (pośrednio) na hipotezy. Algorytm Kahna kończy się w tym samym miejscu: po przeglądzie literatury kolejka jest pusta, choć zostały niewykonane zadania. Tak algorytm wykrywa cykl: nie wszystkie zadania trafiły do kolejki.</div></details>
       </li>
-      <li>Gdy w kolejce algorytmu Kahna czeka kilka zadań naraz, wybiera jedno z nich. Czy Twoja kolejność musiała się zgadzać z kolejnością algorytmu, żeby była poprawna? Które zadania mógłby robić równocześnie zespół kilku osób?
+      <li>Gdy w kolejce algorytmu Kahna czeka kilka zadań naraz, wybiera jedno z nich. Czy Twoja kolejność musiała się zgadzać z kolejnością algorytmu, żeby była poprawna? Które zadania mógłby robić równocześnie zespół kilku osób?
         <details class="odp"><summary>Wskazówka</summary><div>Poprawność zależy tylko od tego, czy każde zadanie jest po swoich poprzednikach.</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Nie musiała. Każda kolejność, w której zadanie stoi po wszystkich swoich poprzednikach, jest poprawna, a algorytm wybiera tylko jedną z nich. Równocześnie można robić zadania, które czekają w kolejce w tym samym czasie: po hipotezach ankietę, zgodę komisji i plan analizy, a potem jeszcze plan analizy razem ze zbieraniem danych.</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Nie musiała. Każda kolejność, w której zadanie stoi po wszystkich swoich poprzednikach, jest poprawna, a algorytm wybiera tylko jedną z nich. Równocześnie można robić zadania, które czekają w kolejce w tym samym czasie: po hipotezach ankietę, zgodę komisji i plan analizy, a potem jeszcze plan analizy razem ze zbieraniem danych.</div></details>
       </li>
     </ol>
   </div>
-  <p class="src">A. B. Kahn, <em>Topological Sorting of Large Networks</em>, Comm. ACM 5(11), 1962, s. 558–562; T. H. Cormen i in., rozdz. 22.4.</p>
+  <p class="src">A. B. Kahn, <em>Topological Sorting of Large Networks</em>, Comm. ACM 5(11), 1962, s. 558–562; T. H. Cormen i in., rozdz. 22.4.</p>
 </section>
 
 <!-- ═══════════════════ 4. DIJKSTRA ═══════════════════ -->
 <section id="v-dijkstra" hidden>
   <h2>4. Dijkstra krok po kroku</h2>
-  <p class="lead">Krok = zdejmij z kopca wierzchołek o najmniejszej odległości i popraw odległości jego sąsiadów (relaksacja).</p>
-  <aside class="pulapka" aria-label="Pułapka"><div><p class="pul-tyt">Pułapka! <span>„Dijkstra działa dla każdych wag”</span></p><p>Dowód poprawności zakłada, że dokładanie krawędzi nie skraca drogi. Przy wagach ujemnych używa się algorytmu Bellmana–Forda — wolniejszego, O(V · E).</p><p class="pul-zr">Wykład 10, slajd 20</p></div></aside>
+  <p class="lead">Krok = zdejmij z kopca wierzchołek o najmniejszej odległości i popraw odległości jego sąsiadów (relaksacja).</p>
+  <aside class="pulapka" aria-label="Pułapka"><div><p class="pul-tyt">Pułapka! <span>„Dijkstra działa dla każdych wag”</span></p><p>Dowód poprawności zakłada, że dokładanie krawędzi nie skraca drogi. Przy wagach ujemnych używa się algorytmu Bellmana–Forda — wolniejszego, O(V · E).</p><p class="pul-zr">Wykład 10, slajd 20</p></div></aside>
   <div class="card">
     <div class="row">
       <span class="small muted" id="djGLab">Graf</span>
@@ -701,33 +704,33 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
   <div class="think">
     <h3>Do przemyślenia</h3>
     <ol>
-      <li>W grafie ze slajdu krawędź S–A ma wagę 4, a do A dochodzimy z odległością 3. Kiedy Dijkstra „zmienia zdanie” o A?
-        <details class="odp"><summary>Wskazówka</summary><div>Kiedy B zostaje zdjęte z kopca, co dzieje się z jego sąsiadem A?</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Najpierw A dostaje odległość 4 (bezpośrednio z S). Potem z kopca schodzi B (odległość 1) i relaksacja krawędzi B–A daje 1 + 2 = 3 < 4, więc odległość A spada do 3. Wolno ją zmienić, bo A nie zostało jeszcze zdjęte z kopca. Ostateczna staje się dopiero przy zdjęciu.</div></details>
+      <li>W grafie ze slajdu krawędź S–A ma wagę 4, a do A dochodzimy z odległością 3. Kiedy Dijkstra „zmienia zdanie” o A?
+        <details class="odp"><summary>Wskazówka</summary><div>Kiedy B zostaje zdjęte z kopca, co dzieje się z jego sąsiadem A?</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Najpierw A dostaje odległość 4 (bezpośrednio z S). Potem z kopca schodzi B (odległość 1) i relaksacja krawędzi B–A daje 1 + 2 = 3 < 4, więc odległość A spada do 3. Wolno ją zmienić, bo A nie zostało jeszcze zdjęte z kopca. Ostateczna staje się dopiero przy zdjęciu.</div></details>
       </li>
-      <li>W mini-zadaniu D i E mają tę samą odległość 20. Czy kolejność ich zdjęcia ma znaczenie dla wyniku?
+      <li>W mini-zadaniu D i E mają tę samą odległość 20. Czy kolejność ich zdjęcia ma znaczenie dla wyniku?
         <details class="odp"><summary>Wskazówka</summary><div>Po zdjęciu D sprawdź, czy relaksacja krawędzi D–E może coś poprawić.</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Nie ma. Gdy dwa wierzchołki mają tę samą najmniejszą odległość, obie są już ostateczne. Krawędź D–E ma wagę 6 > 0, więc żaden z nich nie poprawi drugiego. Inna kolejność zmienia tylko kolejność kroków, a nie odległości.</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Nie ma. Gdy dwa wierzchołki mają tę samą najmniejszą odległość, obie są już ostateczne. Krawędź D–E ma wagę 6 > 0, więc żaden z nich nie poprawi drugiego. Inna kolejność zmienia tylko kolejność kroków, a nie odległości.</div></details>
       </li>
-      <li>Przy ujemnej wadze Dijkstra ogłasza A ostatecznym za wcześnie. Które założenie dowodu przestaje działać?
+      <li>Przy ujemnej wadze Dijkstra ogłasza A ostatecznym za wcześnie. Które założenie dowodu przestaje działać?
         <details class="odp"><summary>Wskazówka</summary><div>Dlaczego przy wagach ≥ 0 żadna dłuższa droga nie może okazać się krótsza?</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Dowód zakłada, że wszystkie wagi są nieujemne: każda droga przez wierzchołek, który jeszcze nie został zdjęty, jest co najmniej tak długa jak najmniejsza odległość w kopcu. Wtedy zdjęty wierzchołek ma odległość ostateczną. Z ujemną krawędzią B → A dłuższa droga może się skrócić: A ogłoszono z odległością 2, a S → B → A ma 3 − 2 = 1.</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Dowód zakłada, że wszystkie wagi są nieujemne: każda droga przez wierzchołek, który jeszcze nie został zdjęty, jest co najmniej tak długa jak najmniejsza odległość w kopcu. Wtedy zdjęty wierzchołek ma odległość ostateczną. Z ujemną krawędzią B → A dłuższa droga może się skrócić: A ogłoszono z odległością 2, a S → B → A ma 3 − 2 = 1.</div></details>
       </li>
     </ol>
   </div>
-  <p class="src">E. W. Dijkstra, <em>A Note on Two Problems in Connexion with Graphs</em>, Numer. Math. 1, 1959, s. 269–271; A. Bhargava, <em>Algorytmy</em>, rozdz. 7. Kod jak na slajdzie „Dijkstra w Pythonie” (heapq, pomijanie nieaktualnych wpisów).</p>
+  <p class="src">E. W. Dijkstra, <em>A Note on Two Problems in Connexion with Graphs</em>, Numer. Math. 1, 1959, s. 269–271; A. Bhargava, <em>Algorytmy</em>, rozdz. 7. Kod jak na slajdzie „Dijkstra w Pythonie” (heapq, pomijanie nieaktualnych wpisów).</p>
 </section>
 
 <!-- ═══════════════════ 5. MST ═══════════════════ -->
 <section id="v-mst" hidden>
   <h2>5. Połącz osiedla</h2>
-  <p class="lead">Liczby to koszt położenia światłowodu między osiedlami. Wybierz krawędzie tak, żeby z każdego osiedla dało się dojść do każdego, a łączny koszt był jak najmniejszy.</p>
-  <aside class="pulapka" aria-label="Pułapka"><div><p class="pul-tyt">Pułapka! <span>MST to nie najkrótsze ścieżki</span></p><p>MST minimalizuje łączny koszt sieci, a nie odległość między konkretną parą wierzchołków. Do tras — Dijkstra; do budowy sieci — Kruskal lub Prim.</p><p class="pul-zr">Wykład 10, slajd 26</p></div></aside>
+  <p class="lead">Liczby to koszt położenia światłowodu między osiedlami. Wybierz krawędzie tak, żeby z każdego osiedla dało się dojść do każdego, a łączny koszt był jak najmniejszy.</p>
+  <aside class="pulapka" aria-label="Pułapka"><div><p class="pul-tyt">Pułapka! <span>MST to nie najkrótsze ścieżki</span></p><p>MST minimalizuje łączny koszt sieci, a nie odległość między konkretną parą wierzchołków. Do tras — Dijkstra; do budowy sieci — Kruskal lub Prim.</p><p class="pul-zr">Wykład 10, slajd 26</p></div></aside>
   <div class="card" id="msIntro">
     <h3>Zasady</h3>
     <ul>
-      <li>Klikaj krawędzie, żeby je wybrać lub odznaczyć. Krawędź zamykająca cykl zaświeci na czerwono — jest zbędna.</li>
-      <li>„Gotowe” działa, gdy wszystkie osiedla są połączone. Trzy plansze; mierzymy czas i to, czy sieć jest najtańsza.</li>
+      <li>Klikaj krawędzie, żeby je wybrać lub odznaczyć. Krawędź zamykająca cykl zaświeci na czerwono — jest zbędna.</li>
+      <li>„Gotowe” działa, gdy wszystkie osiedla są połączone. Trzy plansze; mierzymy czas i to, czy sieć jest najtańsza.</li>
     </ul>
     <button type="button" class="btn" id="msStart">Zaczynamy</button>
   </div>
@@ -761,40 +764,40 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
   <div class="think">
     <h3>Do przemyślenia</h3>
     <ol>
-      <li>Jaką regułą kierował się Twój wybór? Czy przypominała Kruskala (zawsze najtańsza krawędź gdziekolwiek) czy Prima (najtańsza krawędź z już zbudowanej sieci)?
-        <details class="odp"><summary>Wskazówka</summary><div>Przypomnij sobie, od której krawędzi zaczynała się Twoja sieć i jak dochodziły kolejne.</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>To zależy od Ciebie. Wiele osób zaczyna od najtańszej krawędzi na całej planszy (jak Kruskal), a inni rozbudowują sieć od jednego osiedla (jak Prim). Obie reguły dają najtańszą sieć, jeśli tylko odrzuca się krawędzie zamykające cykl.</div></details>
+      <li>Jaką regułą kierował się Twój wybór? Czy przypominała Kruskala (zawsze najtańsza krawędź gdziekolwiek) czy Prima (najtańsza krawędź z już zbudowanej sieci)?
+        <details class="odp"><summary>Wskazówka</summary><div>Przypomnij sobie, od której krawędzi zaczynała się Twoja sieć i jak dochodziły kolejne.</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>To zależy od Ciebie. Wiele osób zaczyna od najtańszej krawędzi na całej planszy (jak Kruskal), a inni rozbudowują sieć od jednego osiedla (jak Prim). Obie reguły dają najtańszą sieć, jeśli tylko odrzuca się krawędzie zamykające cykl.</div></details>
       </li>
-      <li>Na pierwszej planszy (ze slajdu) policz drogę A → F w MST i najkrótszą drogę A → F w całym grafie. Czy są równe? Czy muszą być?
-        <details class="odp"><summary>Wskazówka</summary><div>MST na pierwszej planszy: A–C, B–C, D–E, E–F, B–D. Którędy prowadzi w nim droga z A do F?</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>W MST droga A → C → B → D → E → F kosztuje 1 + 2 + 5 + 2 + 3 = 13, a najkrótsza droga w całym grafie też ma 13. Tu wyszło równo, ale nie musi. MST minimalizuje koszt całej sieci, a nie poszczególnych tras. W trójkącie z krawędziami 2, 2 i 3 MST bierze obie dwójki, więc droga między końcami krawędzi 3 ma w nim długość 4 zamiast 3.</div></details>
+      <li>Na pierwszej planszy (ze slajdu) policz drogę A → F w MST i najkrótszą drogę A → F w całym grafie. Czy są równe? Czy muszą być?
+        <details class="odp"><summary>Wskazówka</summary><div>MST na pierwszej planszy: A–C, B–C, D–E, E–F, B–D. Którędy prowadzi w nim droga z A do F?</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>W MST droga A → C → B → D → E → F kosztuje 1 + 2 + 5 + 2 + 3 = 13, a najkrótsza droga w całym grafie też ma 13. Tu wyszło równo, ale nie musi. MST minimalizuje koszt całej sieci, a nie poszczególnych tras. W trójkącie z krawędziami 2, 2 i 3 MST bierze obie dwójki, więc droga między końcami krawędzi 3 ma w nim długość 4 zamiast 3.</div></details>
       </li>
       <li>Dlaczego drzewo rozpinające dla n osiedli ma zawsze n − 1 krawędzi?
         <details class="odp"><summary>Wskazówka</summary><div>Ile krawędzi trzeba, żeby połączyć 2 osiedla, 3, 4? Co się stanie po dodaniu jeszcze jednej?</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Zaczynamy od n osobnych osiedli. Każda krawędź bez cyklu łączy dwie osobne części w jedną, więc zmniejsza liczbę części o 1. Żeby z n części została jedna, trzeba dokładnie n − 1 krawędzi. Każda kolejna krawędź łączyłaby osiedla już połączone, czyli zamykałaby cykl.</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Zaczynamy od n osobnych osiedli. Każda krawędź bez cyklu łączy dwie osobne części w jedną, więc zmniejsza liczbę części o 1. Żeby z n części została jedna, trzeba dokładnie n − 1 krawędzi. Każda kolejna krawędź łączyłaby osiedla już połączone, czyli zamykałaby cykl.</div></details>
       </li>
     </ol>
   </div>
-  <p class="src">J. B. Kruskal, Proc. Amer. Math. Soc. 7(1), 1956, s. 48–50; R. C. Prim, Bell Syst. Tech. J. 36(6), 1957, s. 1389–1401; T. H. Cormen i in., rozdz. 23. Plansza 1 — graf ze slajdów W10; na planszach 2 i 3 wagi są różne, więc najtańsza sieć jest jedna.</p>
+  <p class="src">J. B. Kruskal, Proc. Amer. Math. Soc. 7(1), 1956, s. 48–50; R. C. Prim, Bell Syst. Tech. J. 36(6), 1957, s. 1389–1401; T. H. Cormen i in., rozdz. 23. Plansza 1 — graf ze slajdów W10; na planszach 2 i 3 wagi są różne, więc najtańsza sieć jest jedna.</p>
 </section>
 
 
 <!-- ═══════════════════ USTAWIENIA PROWADZĄCEGO ═══════════════════ -->
 <section id="v-ustawienia" hidden>
   <h2>Dla prowadzącego: wspólne wyniki grupy</h2>
-  <p class="lead">Ćwiczenie 5 („Połącz osiedla”) może wysyłać anonimowe wyniki do Formularza Google i pokazywać wyniki całej sali. Bez tej konfiguracji strona działa samodzielnie i nic nie wysyła. Można użyć tego samego formularza co w poprzednich wykładach.</p>
+  <p class="lead">Ćwiczenie 5 („Połącz osiedla”) może wysyłać anonimowe wyniki do Formularza Google i pokazywać wyniki całej sali. Bez tej konfiguracji strona działa samodzielnie i nic nie wysyła. Można użyć tego samego formularza co w poprzednich wykładach.</p>
 
   <div class="card">
-    <h3>Jednorazowe przygotowanie (ok. 10 min)</h3>
+    <h3>Jednorazowe przygotowanie (ok. 10 min)</h3>
     <ol>
-      <li>Utwórz nowy Formularz Google z <strong>czterema pytaniami typu „Krótka odpowiedź”</strong> o nazwach dokładnie: <code>aplikacja</code>, <code>sesja</code>, <code>wariant</code>, <code>wynik</code>. Żadne nie powinno być wymagane.</li>
-      <li>W <strong>Ustawieniach → Odpowiedzi</strong> wyłącz zbieranie adresów e-mail i <strong>ograniczenie do użytkowników SWPS</strong>. Nie włączaj „Ogranicz do 1 odpowiedzi”. Inaczej wysyłka ze strony nie zadziała.</li>
-      <li>W zakładce <strong>Odpowiedzi</strong> kliknij „Połącz z Arkuszami” i utwórz nowy arkusz.</li>
-      <li>W arkuszu: <strong>Plik → Udostępnij → Opublikuj w internecie</strong>. Wybierz arkusz z odpowiedziami i format <strong>CSV</strong>, opublikuj i skopiuj link.</li>
-      <li>W formularzu: <strong>⋮ → Pobierz link wstępnie wypełniony</strong>. Wpisz w pola kolejno <code>APLIKACJA</code>, <code>SESJA</code>, <code>WARIANT</code>, <code>WYNIK</code>, kliknij „Pobierz link” i skopiuj go.</li>
-      <li>Wklej oba linki poniżej, nadaj nazwę sesji i kliknij „Sprawdź”.</li>
+      <li>Utwórz nowy Formularz Google z <strong>czterema pytaniami typu „Krótka odpowiedź”</strong> o nazwach dokładnie: <code>aplikacja</code>, <code>sesja</code>, <code>wariant</code>, <code>wynik</code>. Żadne nie powinno być wymagane.</li>
+      <li>W <strong>Ustawieniach → Odpowiedzi</strong> wyłącz zbieranie adresów e-mail i <strong>ograniczenie do użytkowników SWPS</strong>. Nie włączaj „Ogranicz do 1 odpowiedzi”. Inaczej wysyłka ze strony nie zadziała.</li>
+      <li>W zakładce <strong>Odpowiedzi</strong> kliknij „Połącz z Arkuszami” i utwórz nowy arkusz.</li>
+      <li>W arkuszu: <strong>Plik → Udostępnij → Opublikuj w internecie</strong>. Wybierz arkusz z odpowiedziami i format <strong>CSV</strong>, opublikuj i skopiuj link.</li>
+      <li>W formularzu: <strong>⋮ → Pobierz link wstępnie wypełniony</strong>. Wpisz w pola kolejno <code>APLIKACJA</code>, <code>SESJA</code>, <code>WARIANT</code>, <code>WYNIK</code>, kliknij „Pobierz link” i skopiuj go.</li>
+      <li>Wklej oba linki poniżej, nadaj nazwę sesji i kliknij „Sprawdź”.</li>
     </ol>
-    <p class="small muted">Wysyłane są tylko: nazwa ćwiczenia, nazwa sesji, numer planszy z informacją, czy wynik był optymalny, i czas w ms — trzy wiersze na osobę. Opublikowany CSV jest publiczny, więc nie dodawaj do formularza pytań o dane osobowe.</p>
+    <p class="small muted">Wysyłane są tylko: nazwa ćwiczenia, nazwa sesji, numer planszy z informacją, czy wynik był optymalny, i czas w ms — trzy wiersze na osobę. Opublikowany CSV jest publiczny, więc nie dodawaj do formularza pytań o dane osobowe.</p>
   </div>
 
   <div class="card">
@@ -828,7 +831,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 
   <div class="card" id="sLinksCard" hidden>
     <h3>Linki dla studentów (tryb grupowy)</h3>
-    <p class="small muted">Te linki włączają wysyłanie wyników i wykresy sali. Pokaż je na slajdzie (najlepiej jako kod QR). Zwykły adres strony, bez parametru <code>cfg</code>, działa bez wysyłania.</p>
+    <p class="small muted">Te linki włączają wysyłanie wyników i wykresy sali. Pokaż je na slajdzie (najlepiej jako kod QR). Zwykły adres strony, bez parametru <code>cfg</code>, działa bez wysyłania.</p>
     <div class="field"><label for="sLink0">Połącz osiedla</label><div class="row"><input id="sLink0" type="text" readonly style="flex:1"><button type="button" class="btn small" data-copy="sLink0">Kopiuj</button></div></div>
   </div>
 </section>
@@ -837,7 +840,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 
 <footer>
   <div class="wrap">
-    <p>Wprowadzenie do informatyki · dr Paweł Róg · Uniwersytet SWPS. Strona działa offline. Wysyła dane wyłącznie w trybie grupowym, i to tylko anonimowe wyniki.</p>
+    <p>Wprowadzenie do informatyki · dr Paweł Róg · Uniwersytet SWPS. Strona działa offline. Wysyła dane wyłącznie w trybie grupowym, i to tylko anonimowe wyniki.</p>
     <p><a href="#ustawienia">Dla prowadzącego: wspólne wyniki grupy</a></p>
   </div>
 </footer>

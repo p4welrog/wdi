@@ -71,16 +71,18 @@ code, .mono { font-family: var(--mono); }
 .top .lft { display: flex; align-items: baseline; gap: 6px 14px; flex-wrap: wrap; min-width: 0; }
 html { scroll-padding-top: 96px; }
 @media (max-width: 560px) { html { scroll-padding-top: 124px; } }
-.home { color: inherit; opacity: .85; text-decoration: none; font-size: .85rem; white-space: nowrap; }
+.home { color: inherit; opacity: .85; text-decoration: none; font-size: .86rem; white-space: nowrap; }
 .home:hover, .home:focus-visible { opacity: 1; text-decoration: underline; }
-.badge { font-size: .78rem; padding: 3px 9px; border-radius: 99px; background: rgba(255,255,255,.18); color: inherit; text-decoration: none; white-space: nowrap; }
+.badge { font-size: .86rem; padding: 3px 9px; border-radius: 99px; background: rgba(255,255,255,.18); color: inherit; text-decoration: none; white-space: nowrap; }
 .tabs { display: flex; gap: 4px; overflow-x: auto; padding-bottom: 8px; scrollbar-width: none; }
 .tabs::-webkit-scrollbar { display: none; }
 .tabs a { color: inherit; text-decoration: none; padding: 6px 12px; border-radius: 99px; white-space: nowrap; font-size: .92rem; opacity: .85; }
 .tabs a[aria-current="page"] { background: var(--head-ink); color: var(--head-bg); opacity: 1; font-weight: 600; }
 .tabs a:focus-visible { outline: 2px solid var(--head-ink); outline-offset: 2px; }
 
-main { padding-top: 22px; padding-bottom: 40px; }
+main.wrap { padding-top: 28px; padding-bottom: 40px; }
+body > footer { border-top: 1px solid var(--border); color: var(--muted); font-size: .9rem; padding: 18px 0 28px; }
+body > footer p { margin: 0 0 .4em; }
 .lead { font-size: 1.05rem; color: var(--text-2); text-wrap: pretty; }
 
 /* ───────── Karty ───────── */
@@ -92,21 +94,22 @@ main { padding-top: 22px; padding-bottom: 40px; }
 .tile .num { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-weight: 700; margin-bottom: 8px; }
 .tile h3 { margin-bottom: .3em; }
 .tile p { color: var(--text-2); margin: 0; font-size: .94rem; }
-.tile .meta { margin-top: 8px; font-size: .82rem; color: var(--muted); }
+.tile .meta { margin-top: 8px; font-size: .86rem; color: var(--muted); }
 
 .think { background: var(--amber-soft); border-left: 4px solid var(--amber); border-radius: 0 var(--radius) var(--radius) 0; padding: 12px 16px; margin: 14px 0; }
-.think h3 { color: var(--amber); font-size: .82rem; letter-spacing: .04em; text-transform: uppercase; margin-bottom: .4em; }
+.think h3 { color: var(--amber); font-size: .86rem; letter-spacing: .04em; text-transform: uppercase; margin-bottom: .4em; }
 .think ol, .think ul { margin: 0; padding-left: 1.2em; }
+.think li + li { margin-top: .7em; }
 .think details.odp { margin: 4px 0 2px; }
-.think details.odp summary { cursor: pointer; color: var(--amber); font-weight: 600; font-size: .85rem; }
+.think details.odp summary { cursor: pointer; color: var(--amber); font-weight: 600; font-size: .86rem; }
 .think details.odp > div { color: var(--text-2); font-size: .93rem; margin: .3em 0 .5em; }
 .todo { background: var(--accent-soft); border-left: 4px solid var(--accent); border-radius: 0 var(--radius) var(--radius) 0; padding: 12px 16px; margin: 14px 0; }
-.todo h3 { color: var(--accent); font-size: .82rem; letter-spacing: .04em; text-transform: uppercase; margin: 0 0 .4em; }
+.todo h3 { color: var(--accent); font-size: .86rem; letter-spacing: .04em; text-transform: uppercase; margin: 0 0 .4em; }
 .todo ol { margin: 0; padding-left: 1.2em; }
-.todo li { margin: 3px 0; }
+.todo li { margin: 5px 0; }
 .todo p { margin: .6em 0 0; color: var(--text-2); }
 .note { background: var(--accent-soft); border-radius: var(--radius); padding: 10px 14px; font-size: .92rem; color: var(--text-2); margin: 10px 0; }
-.src { font-size: .8rem; color: var(--muted); margin-top: 18px; }
+.src { font-size: .86rem; color: var(--muted); margin-top: 18px; }
 
 /* ───────── Formularze i przyciski ───────── */
 label { font-weight: 500; }
@@ -125,33 +128,33 @@ input:focus-visible, textarea:focus-visible, select:focus-visible, button:focus-
 .seg { display: inline-flex; border: 1px solid var(--border); border-radius: 99px; padding: 3px; background: var(--surface-2); flex-wrap: wrap; }
 .seg button { font: inherit; border: 0; background: transparent; color: var(--text-2); padding: 6px 14px; border-radius: 99px; cursor: pointer; min-height: 36px; }
 .seg button[aria-pressed="true"] { background: var(--surface); color: var(--accent); font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,.12); }
-.err { color: var(--bad); font-size: .9rem; }
+.err { color: var(--bad); font-size: .90rem; }
 .ok { color: var(--good); }
 
 .stats { display: flex; flex-wrap: wrap; gap: 10px 24px; margin: 6px 0 10px; }
-.stat .k { font-size: .78rem; color: var(--muted); }
+.stat .k { font-size: .86rem; color: var(--muted); }
 .stat .v { font-size: 1.35rem; font-weight: 600; font-variant-numeric: tabular-nums; }
 
 /* Słupki poziome (HTML) */
 .hbars { display: grid; gap: 8px; }
 .hbar { display: grid; grid-template-columns: minmax(150px, 34%) 1fr; gap: 10px; align-items: center; }
-.hbar .lab { font-size: .9rem; color: var(--text-2); }
+.hbar .lab { font-size: .90rem; color: var(--text-2); }
 .hbar .track { position: relative; height: 22px; }
 .hbar .fill { position: absolute; left: 0; top: 3px; height: 16px; background: var(--s1); border-radius: 0 4px 4px 0; min-width: 2px; }
-.hbar .val { position: absolute; top: 0; font-size: .85rem; font-variant-numeric: tabular-nums; color: var(--text); white-space: nowrap; line-height: 22px; }
+.hbar .val { position: absolute; top: 0; font-size: .86rem; font-variant-numeric: tabular-nums; color: var(--text); white-space: nowrap; line-height: 22px; }
 @media (max-width: 560px) { .hbar { grid-template-columns: 1fr; gap: 2px; } }
 
 /* Tabela */
-table.t { border-collapse: collapse; width: 100%; font-size: .9rem; }
+table.t { border-collapse: collapse; width: 100%; font-size: .90rem; }
 table.t th, table.t td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--border); vertical-align: middle; }
-table.t th { color: var(--muted); font-weight: 600; font-size: .8rem; }
+table.t th { color: var(--muted); font-weight: 600; font-size: .86rem; }
 table.t td.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .scroll-x { overflow-x: auto; }
 @media (max-width: 640px) {
   table.stack thead { display: none; }
   table.stack tr { display: block; border-bottom: 1px solid var(--border); padding: 8px 0; }
   table.stack td { display: grid; grid-template-columns: 9.5em 1fr; gap: 8px; border: 0; padding: 2px 0; text-align: left !important; }
-  table.stack td::before { content: attr(data-l); color: var(--muted); font-size: .8rem; }
+  table.stack td::before { content: attr(data-l); color: var(--muted); font-size: .86rem; }
   table.stack td:first-child { font-weight: 600; grid-template-columns: 1fr; }
   table.stack td:first-child::before { content: none; }
   table.stack td:empty { display: none; }
@@ -160,7 +163,7 @@ table.t td.n { text-align: right; font-variant-numeric: tabular-nums; white-spac
 
 /* ───────── Wspólne elementy (jak w W05) ───────── */
 .dirty { color: var(--amber); font-size: .88rem; }
-.errlist { margin: 6px 0 0; padding-left: 1.2em; color: var(--bad); font-size: .9rem; }
+.errlist { margin: 6px 0 0; padding-left: 1.2em; color: var(--bad); font-size: .90rem; }
 .alert { border-radius: 8px; padding: 8px 12px; font-size: .92rem; margin: 6px 0; }
 .alert.bad { background: var(--bad-soft); color: var(--bad); }
 .alert.warn { background: var(--amber-soft); color: var(--amber); }
@@ -178,7 +181,7 @@ table.t td.n { text-align: right; font-variant-numeric: tabular-nums; white-spac
 .res td.okc { color: var(--good); font-weight: 700; }
 .res td.badc { color: var(--bad); font-weight: 700; }
 .res td.mono { font-family: var(--mono); }
-.pill { display: inline-block; font-size: .78rem; padding: 2px 9px; border-radius: 99px; background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.pill { display: inline-block; font-size: .86rem; padding: 2px 9px; border-radius: 99px; background: var(--accent-soft); color: var(--accent); font-weight: 600; }
 .pill.ok { background: var(--good-soft); color: var(--good); }
 details.ref { margin-top: 10px; }
 details.ref summary { cursor: pointer; font-weight: 600; color: var(--accent); }
@@ -209,7 +212,7 @@ input.liczba { width: 9em; font-family: var(--mono); }
 .el { font-family: var(--mono); font-weight: 700; padding: 6px 12px; border-radius: 8px; background: var(--accent-soft); color: var(--accent); text-align: center; border: 1.5px solid transparent; }
 .el.wierzch { border-color: var(--accent); }
 .el.nowy { background: var(--hl); color: var(--hl-ink); }
-.pusty { color: var(--muted); font-size: .85rem; font-style: italic; padding: 4px; }
+.pusty { color: var(--muted); font-size: .86rem; font-style: italic; padding: 4px; }
 .ops { font-size: 1rem; line-height: 1.7; background: var(--surface-2); padding: 8px 12px; border-radius: 8px; }
 
 
@@ -219,7 +222,7 @@ input.liczba { width: 9em; font-family: var(--mono); }
 .btn.dobra { background: var(--good); border-color: var(--good); color: #fff; opacity: 1; }
 .btn.zla { background: var(--bad); border-color: var(--bad); color: #fff; opacity: 1; }
 kbd { font-family: var(--mono); font-size: .85em; padding: 1px 6px; border: 1px solid var(--border); border-bottom-width: 2px; border-radius: 4px; background: var(--surface-2); }
-.legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: .85rem; color: var(--text-2); margin-top: 8px; }
+.legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: .86rem; color: var(--text-2); margin-top: 8px; }
 .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
 
 /* ───────── W11: stany procesu ───────── */
@@ -242,9 +245,9 @@ svg.stany .pr.dobra .grot { fill: var(--good); }
 .gantt .gl { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 4px; font-size: .92rem; }
 .gantt .gl b { font-size: 1rem; }
 .gantt .pas { display: flex; height: 34px; border-radius: 6px; overflow: hidden; border: 1px solid var(--border); }
-.gantt .sg { display: grid; place-items: center; font-family: var(--mono); font-size: .8rem; font-weight: 700; border-right: 1px solid var(--surface); color: #1a1a1a; overflow: hidden; white-space: nowrap; }
+.gantt .sg { display: grid; place-items: center; font-family: var(--mono); font-size: .86rem; font-weight: 700; border-right: 1px solid var(--surface); color: #1a1a1a; overflow: hidden; white-space: nowrap; }
 .gantt .sg.sw { background: repeating-linear-gradient(135deg, var(--grid), var(--grid) 4px, var(--surface-2) 4px, var(--surface-2) 8px); color: var(--muted); }
-.gantt .os { position: relative; height: 16px; font-size: .68rem; color: var(--muted); font-family: var(--mono); }
+.gantt .os { position: relative; height: 16px; font-size: .76rem; color: var(--muted); font-family: var(--mono); }
 .gantt .os span { position: absolute; transform: translateX(-50%); }
 .c0 { background: #9cc3f0; } .c1 { background: #f5b48f; } .c2 { background: #a9dcbf; } .c3 { background: #e8c86e; } .c4 { background: #d1b3ec; } .c5 { background: #f0a3b4; }
 .kropka { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; margin-right: 6px; }
@@ -266,7 +269,7 @@ table.t tr.naj td { font-weight: 700; }
 
 /* ───────── W11: pamięć wirtualna ───────── */
 .adrbity { display: inline-flex; gap: 2px; margin: 10px 0 2px; font-family: var(--mono); }
-.adrbity .b { width: 20px; text-align: center; padding: 3px 0; border-radius: 4px; font-size: .85rem; color: #fff; }
+.adrbity .b { width: 20px; text-align: center; padding: 3px 0; border-radius: 4px; font-size: .86rem; color: #fff; }
 .adrbity .b.s { background: var(--s1); }
 .adrbity .b.p { background: var(--s2); }
 .adrbity .b.gr { margin-left: 6px; }
@@ -288,7 +291,7 @@ table.t tr.naj td { font-weight: 700; }
 /* ───────── W11: wirtualizacja ───────── */
 .warstwy { display: flex; flex-direction: column; gap: 4px; margin-top: 6px; }
 .warstwy .rz { display: flex; gap: 4px; }
-.warstwy .w { flex: 1; text-align: center; padding: 7px 4px; border-radius: 6px; font-size: .85rem; font-weight: 600; }
+.warstwy .w { flex: 1; text-align: center; padding: 7px 4px; border-radius: 6px; font-size: .86rem; font-weight: 600; }
 .warstwy .w.app { background: var(--accent-soft); color: var(--accent); }
 .warstwy .w.os { background: var(--good-soft); color: var(--good); }
 .warstwy .w.hv { background: var(--amber-soft); color: var(--amber); }
@@ -317,11 +320,11 @@ table.odpow td.kom:focus-visible { outline: 2px solid var(--accent); outline-off
 .material a { display: grid; grid-template-columns: 34px 1fr; column-gap: 12px; align-items: center; padding: 12px 14px; border: 1px solid transparent; border-radius: 12px; background: var(--accent-soft); color: var(--text); text-decoration: none; }
 .material svg { width: 34px; height: 34px; color: var(--accent); }
 .material b { display: block; color: var(--accent); }
-.material small { display: block; font-size: .875rem; line-height: 1.4; color: var(--text-2); }
+.material small { display: block; font-size: .88rem; line-height: 1.4; color: var(--text-2); }
 .material a:hover { border-color: var(--accent); }
 .material a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 @media (max-width: 600px) { .material { grid-template-columns: 1fr; gap: 10px; } }
-svg.mp { display: block; width: 100%; min-width: 760px; height: auto; margin: 4px 0; touch-action: manipulation; }
+svg.mp { display: block; width: 100%; min-width: 900px; height: auto; margin: 4px 0; touch-action: manipulation; }
 svg.mp .kr { stroke: var(--muted); stroke-width: 1.6; fill: none; transition: opacity .15s; }
 svg.mp .kr.petla { stroke-dasharray: 6 4; }
 svg.mp .et { fill: var(--text-2); font: italic 12.5px var(--font); text-anchor: middle; dominant-baseline: central; paint-order: stroke; stroke: var(--surface); stroke-width: 5px; stroke-linejoin: round; pointer-events: none; transition: opacity .15s; }
@@ -349,13 +352,13 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 .mpleg > span:not([hidden]) { display: inline-flex; align-items: center; gap: 7px; }
 .mpleg i { width: 28px; height: 15px; border: 1.6px solid var(--accent); border-radius: 4px; background: var(--surface); }
 .mpleg i.poza { border-color: var(--muted); border-radius: 99px; background: var(--surface-2); }
-.mppoza { margin-left: 8px; font-size: .72rem; padding: 2px 9px; border-radius: 99px; background: var(--surface-2); color: var(--muted); font-weight: 600; white-space: nowrap; vertical-align: middle; }
+.mppoza { margin-left: 8px; font-size: .82rem; padding: 2px 9px; border-radius: 99px; background: var(--surface-2); color: var(--muted); font-weight: 600; white-space: nowrap; vertical-align: middle; }
 .mpinfo { min-height: 120px; }
 .mpinfo h3 { margin-bottom: .35em; }
 .mpinfo ul { margin: .3em 0 .6em; padding-left: 1.2em; }
 .mpinfo li { margin: .15em 0; }
 .mplinki { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
-.mplinki a, .mplinki span { display: inline-block; font-size: .9rem; padding: 4px 10px; border-radius: 99px; border: 1px solid var(--border); text-decoration: none; }
+.mplinki a, .mplinki span { display: inline-block; font-size: .90rem; padding: 4px 10px; border-radius: 99px; border: 1px solid var(--border); text-decoration: none; }
 .mplinki a.mod { background: var(--accent-soft); border-color: var(--accent); font-weight: 600; }
 .mplinki span { color: var(--muted); }
 .mppola { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px 14px; margin: 8px 0; }
@@ -364,7 +367,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 .mppola input { width: 100%; }
 .mppola input.dobrze { border-color: var(--good); background: var(--good-soft); }
 .mppola input.zle { border-color: var(--bad); background: var(--bad-soft); }
-.mppola .pod { font-size: .82rem; color: var(--muted); min-height: 1.2em; }
+.mppola .pod { font-size: .86rem; color: var(--muted); min-height: 1.2em; }
 .mpzdania { columns: 2 320px; column-gap: 28px; padding-left: 1.2em; margin: 6px 0 0; }
 .mpzdania li { break-inside: avoid; margin: .15em 0; }
 
@@ -476,9 +479,9 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 .pulapka .ax-postac { width: 54px; flex: none; margin-top: -2px; }
 .pulapka > div:last-child { min-width: 0; }
 .pulapka p { margin: 0; font-size: .95rem; }
-.pulapka .pul-tyt { color: var(--bad); font-weight: 700; font-size: .82rem; letter-spacing: .04em; text-transform: uppercase; margin-bottom: 2px; }
+.pulapka .pul-tyt { color: var(--bad); font-weight: 700; font-size: .86rem; letter-spacing: .04em; text-transform: uppercase; margin-bottom: 2px; }
 .pulapka .pul-tyt span { text-transform: none; letter-spacing: 0; font-weight: 600; }
-.pulapka .pul-zr { color: var(--muted); font-size: .8rem; margin-top: 4px; }
+.pulapka .pul-zr { color: var(--muted); font-size: .86rem; margin-top: 4px; }
 .pulapka code { font-family: var(--mono); font-size: .88em; background: var(--surface); border-radius: 4px; padding: 0 4px; white-space: nowrap; }
 @media (max-width: 480px) { .pulapka .ax-postac { width: 42px; } }
 </style>
@@ -510,26 +513,26 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 
 <!-- ═══════════════════ START ═══════════════════ -->
 <section id="v-start">
-  <h1>Systemy operacyjne, architektury i wirtualizacja: ćwiczenia</h1>
-  <div class="ax-powitanie"><div class="ax-postac"><svg class="akson" viewBox="-150 -185 300 340" data-stan="spoczynek" aria-hidden="true" focusable="false"><ellipse class="cien" cx="20" cy="140" rx="70" ry="7"/><g class="cialo"><g class="ogon"><path class="g" d="M50.0 60.0 C95.0 70.0 75.0 115.0 105.0 120.0" stroke-width="9.38"/><path class="impuls" pathLength="1" d="M50.0 60.0 C95.0 70.0 75.0 115.0 105.0 120.0" stroke-width="13.64"/><rect class="mielina" x="70.0" y="72.0" width="26" height="12" rx="5" transform="rotate(60 83.0 78.0)" stroke-width="4.26"/><rect class="mielina" x="79.0" y="100.0" width="26" height="12" rx="5" transform="rotate(85 92.0 106.0)" stroke-width="4.26"/><path class="g" d="M105.0 120.0 L93.0 132.0" stroke-width="6.82"/><circle class="gf" cx="93.0" cy="132.0" r="4.5"/><path class="g" d="M105.0 120.0 L110.0 132.0" stroke-width="6.82"/><circle class="gf" cx="110.0" cy="132.0" r="4.5"/><path class="g" d="M105.0 120.0 L125.0 132.0" stroke-width="6.82"/><circle class="gf" cx="125.0" cy="132.0" r="4.5"/></g><g class="m m-neutralna"><path class="g" d="M-52.0 -60.0 Q-74.0 -80.0 -62.0 -102.0" stroke-width="6.82"/><path class="g" d="M-62.0 -102.0 L-48.6 -108.7" stroke-width="5.12"/><path class="g" d="M-62.0 -102.0 L-63.7 -116.9" stroke-width="5.12"/><path class="g" d="M50.0 -62.0 Q66.0 -78.0 50.0 -94.0" stroke-width="6.82"/><path class="g" d="M50.0 -94.0 L47.4 -108.8" stroke-width="5.12"/><path class="g" d="M50.0 -94.0 L35.2 -96.6" stroke-width="5.12"/><path class="g" d="M-62.0 50.0 Q-76.0 66.0 -90.0 82.0" stroke-width="6.82"/><path class="g" d="M-90.0 82.0 L-104.6 85.6" stroke-width="5.12"/><path class="g" d="M-90.0 82.0 L-91.6 96.9" stroke-width="5.12"/></g><g class="m m-zadowolona"><path class="g" d="M-50.0 -62.0 Q-62.0 -86.0 -44.0 -106.0" stroke-width="6.82"/><path class="g" d="M-44.0 -106.0 L-29.4 -109.4" stroke-width="5.12"/><path class="g" d="M-44.0 -106.0 L-42.2 -120.9" stroke-width="5.12"/><path class="g" d="M48.0 -64.0 Q60.0 -90.0 52.0 -112.0" stroke-width="6.82"/><path class="g" d="M52.0 -112.0 L55.9 -126.5" stroke-width="5.12"/><path class="g" d="M52.0 -112.0 L39.7 -120.6" stroke-width="5.12"/><path class="g" d="M-66.0 45.0 Q-86.0 50.0 -98.0 66.0" stroke-width="6.82"/><path class="g" d="M-98.0 66.0 L-112.3 70.7" stroke-width="5.12"/><path class="g" d="M-98.0 66.0 L-98.5 81.0" stroke-width="5.12"/></g><g class="m m-zdziwiona"><path class="g" d="M-42.0 -68.0 Q-46.0 -92.0 -40.0 -116.0" stroke-width="6.82"/><path class="g" d="M-40.0 -116.0 L-28.7 -125.8" stroke-width="5.12"/><path class="g" d="M-40.0 -116.0 L-45.4 -130.0" stroke-width="5.12"/><path class="g" d="M44.0 -66.0 Q50.0 -88.0 48.0 -112.0" stroke-width="6.82"/><path class="g" d="M48.0 -112.0 L55.6 -125.0" stroke-width="5.12"/><path class="g" d="M48.0 -112.0 L38.4 -123.5" stroke-width="5.12"/><path class="g" d="M-68.0 42.0 Q-90.0 44.0 -102.0 50.0" stroke-width="6.82"/><path class="g" d="M-102.0 50.0 L-116.8 47.8" stroke-width="5.12"/><path class="g" d="M-102.0 50.0 L-109.1 63.2" stroke-width="5.12"/></g><g class="m m-ostrzegajaca"><path class="g" d="M-54.0 -58.0 Q-78.0 -70.0 -86.0 -90.0" stroke-width="6.82"/><path class="g" d="M-86.0 -90.0 L-82.6 -104.6" stroke-width="5.12"/><path class="g" d="M-86.0 -90.0 L-98.6 -98.2" stroke-width="5.12"/><path class="g" d="M46.0 -64.0 Q56.0 -80.0 42.0 -92.0" stroke-width="6.82"/><path class="g" d="M42.0 -92.0 L38.3 -106.5" stroke-width="5.12"/><path class="g" d="M42.0 -92.0 L27.1 -93.5" stroke-width="5.12"/><path class="g" d="M-60.0 52.0 Q-70.0 72.0 -76.0 92.0" stroke-width="6.82"/><path class="g" d="M-76.0 92.0 L-87.8 101.3" stroke-width="5.12"/><path class="g" d="M-76.0 92.0 L-71.3 106.2" stroke-width="5.12"/></g><g class="antena"><path class="g" d="M0.0 -76.0 C-8.0 -105.0 25.0 -112.0 18.0 -132.0" stroke-width="8.53"/><path class="g" d="M5.0 -100.0 L-16.0 -118.0" stroke-width="6.39"/><circle class="kolbka" cx="18.0" cy="-136.0" r="12.0" stroke-width="4.26"/><g class="promienie"><path class="c" d="M34.5 -145.5 L43.1 -150.5" stroke-width="5.12"/><path class="c" d="M18.0 -155.0 L18.0 -165.0" stroke-width="5.12"/><path class="c" d="M1.5 -145.5 L-7.1 -150.5" stroke-width="5.12"/></g></g><g class="m m-neutralna"><g class="ra-l"><path class="g" d="M-72.0 10.0 C-100.0 25.0 -100.0 25.0 -110.0 50.0" stroke-width="8.53"/><path class="g" d="M-110.0 50.0 L-122.6 58.2" stroke-width="5.97"/><path class="g" d="M-110.0 50.0 L-106.6 64.6" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 10.0 C100.0 20.0 100.0 20.0 112.0 45.0" stroke-width="8.53"/><path class="g" d="M112.0 45.0 L109.6 59.8" stroke-width="5.97"/><path class="g" d="M112.0 45.0 L125.1 52.4" stroke-width="5.97"/></g></g><g class="m m-zadowolona"><g class="ra-l"><path class="g" d="M-72.0 5.0 C-100.0 -10.0 -100.0 -10.0 -105.0 -45.0" stroke-width="8.53"/><path class="g" d="M-105.0 -45.0 L-98.2 -58.4" stroke-width="5.97"/><path class="g" d="M-105.0 -45.0 L-115.3 -55.9" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 5.0 C100.0 -5.0 100.0 -5.0 110.0 -35.0" stroke-width="8.53"/><path class="g" d="M110.0 -35.0 L122.0 -43.9" stroke-width="5.97"/><path class="g" d="M110.0 -35.0 L105.7 -49.4" stroke-width="5.97"/></g></g><g class="m m-zdziwiona"><g class="ra-l"><path class="g" d="M-72.0 -5.0 C-100.0 -50.0 -100.0 -50.0 -95.0 -85.0" stroke-width="8.53"/><path class="g" d="M-95.0 -85.0 L-84.7 -95.9" stroke-width="5.97"/><path class="g" d="M-95.0 -85.0 L-101.8 -98.4" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 -5.0 C100.0 -50.0 100.0 -50.0 95.0 -85.0" stroke-width="8.53"/><path class="g" d="M95.0 -85.0 L101.8 -98.4" stroke-width="5.97"/><path class="g" d="M95.0 -85.0 L84.7 -95.9" stroke-width="5.97"/></g></g><g class="m m-ostrzegajaca"><g class="ra-l"><path class="g" d="M-72.0 10.0 C-100.0 30.0 -100.0 30.0 -110.0 55.0" stroke-width="8.53"/><path class="g" d="M-110.0 55.0 L-122.6 63.2" stroke-width="5.97"/><path class="g" d="M-110.0 55.0 L-106.6 69.6" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 -5.0 C105.0 -20.0 100.0 -60.0 100.0 -95.0" stroke-width="8.53"/><g class="palec"><path class="g" d="M100.0 -95.0 L100.0 -122.0" stroke-width="7.67"/><path class="g" d="M100.0 -95.0 L114.0 -107.0" stroke-width="6.39"/></g></g></g><ellipse class="soma" cx="0" cy="0" rx="80" ry="78" stroke-width="6.39"/><g class="m m-neutralna twarz"><g class="oczy"><g class="zr"><circle class="tf" cx="-32.0" cy="-10.0" r="10.0"/><circle class="bf" cx="-28.5" cy="-14.0" r="3.0"/><circle class="tf" cx="32.0" cy="-10.0" r="10.0"/><circle class="bf" cx="35.5" cy="-14.0" r="3.0"/></g></g><path class="t" d="M-20.0 22.0 C-8.0 32.0 8.0 32.0 20.0 22.0" stroke-width="6.82"/></g><g class="m m-zadowolona twarz"><path class="t" d="M-45.0 -10.0 A13.0 13.0 0 0 1 -19.0 -10.0" stroke-width="7.67"/><path class="t" d="M19.0 -10.0 A13.0 13.0 0 0 1 45.0 -10.0" stroke-width="7.67"/><path class="t" d="M-28.0 20.0 C-12.0 45.0 12.0 45.0 28.0 20.0" stroke-width="7.67"/></g><g class="m m-zdziwiona twarz"><g class="oczy"><circle class="bialko" cx="-32.0" cy="-10.0" r="15.0" stroke-width="5.12"/><g class="zr"><circle class="tf" cx="-32.0" cy="-10.0" r="7.0"/></g><circle class="bialko" cx="32.0" cy="-10.0" r="15.0" stroke-width="5.12"/><g class="zr"><circle class="tf" cx="32.0" cy="-10.0" r="7.0"/></g></g><g class="brew"><path class="t" d="M-47.0 -37.0 A16.0 16.0 0 0 1 -16.9 -37.0" stroke-width="5.97"/></g><g class="brew"><path class="t" d="M17.0 -37.0 A16.0 16.0 0 0 1 47.1 -37.0" stroke-width="5.97"/></g><ellipse class="tf usta-o" cx="0" cy="28" rx="9" ry="12"/></g><g class="m m-ostrzegajaca twarz"><g class="oczy"><circle class="tf" cx="-32.0" cy="-10.0" r="9.0"/><circle class="tf" cx="32.0" cy="-10.0" r="9.0"/></g><path class="t" d="M-49.0 -35.0 L-18.0 -25.0" stroke-width="7.67"/><path class="t" d="M49.0 -35.0 L18.0 -25.0" stroke-width="7.67"/><path class="t" d="M-20.0 28.0 L20.0 28.0" stroke-width="7.67"/></g></g></svg></div><p class="lead">Ćwiczenia do wykładu 11, w kolejności slajdów. Działają w przeglądarce, także bez internetu, i niczego nie wysyłają, chyba że prowadzący włączy tryb grupowy.</p></div>
+  <h1>Systemy operacyjne, architektury i wirtualizacja: ćwiczenia</h1>
+  <div class="ax-powitanie"><div class="ax-postac"><svg class="akson" viewBox="-150 -185 300 340" data-stan="spoczynek" aria-hidden="true" focusable="false"><ellipse class="cien" cx="20" cy="140" rx="70" ry="7"/><g class="cialo"><g class="ogon"><path class="g" d="M50.0 60.0 C95.0 70.0 75.0 115.0 105.0 120.0" stroke-width="9.38"/><path class="impuls" pathLength="1" d="M50.0 60.0 C95.0 70.0 75.0 115.0 105.0 120.0" stroke-width="13.64"/><rect class="mielina" x="70.0" y="72.0" width="26" height="12" rx="5" transform="rotate(60 83.0 78.0)" stroke-width="4.26"/><rect class="mielina" x="79.0" y="100.0" width="26" height="12" rx="5" transform="rotate(85 92.0 106.0)" stroke-width="4.26"/><path class="g" d="M105.0 120.0 L93.0 132.0" stroke-width="6.82"/><circle class="gf" cx="93.0" cy="132.0" r="4.5"/><path class="g" d="M105.0 120.0 L110.0 132.0" stroke-width="6.82"/><circle class="gf" cx="110.0" cy="132.0" r="4.5"/><path class="g" d="M105.0 120.0 L125.0 132.0" stroke-width="6.82"/><circle class="gf" cx="125.0" cy="132.0" r="4.5"/></g><g class="m m-neutralna"><path class="g" d="M-52.0 -60.0 Q-74.0 -80.0 -62.0 -102.0" stroke-width="6.82"/><path class="g" d="M-62.0 -102.0 L-48.6 -108.7" stroke-width="5.12"/><path class="g" d="M-62.0 -102.0 L-63.7 -116.9" stroke-width="5.12"/><path class="g" d="M50.0 -62.0 Q66.0 -78.0 50.0 -94.0" stroke-width="6.82"/><path class="g" d="M50.0 -94.0 L47.4 -108.8" stroke-width="5.12"/><path class="g" d="M50.0 -94.0 L35.2 -96.6" stroke-width="5.12"/><path class="g" d="M-62.0 50.0 Q-76.0 66.0 -90.0 82.0" stroke-width="6.82"/><path class="g" d="M-90.0 82.0 L-104.6 85.6" stroke-width="5.12"/><path class="g" d="M-90.0 82.0 L-91.6 96.9" stroke-width="5.12"/></g><g class="m m-zadowolona"><path class="g" d="M-50.0 -62.0 Q-62.0 -86.0 -44.0 -106.0" stroke-width="6.82"/><path class="g" d="M-44.0 -106.0 L-29.4 -109.4" stroke-width="5.12"/><path class="g" d="M-44.0 -106.0 L-42.2 -120.9" stroke-width="5.12"/><path class="g" d="M48.0 -64.0 Q60.0 -90.0 52.0 -112.0" stroke-width="6.82"/><path class="g" d="M52.0 -112.0 L55.9 -126.5" stroke-width="5.12"/><path class="g" d="M52.0 -112.0 L39.7 -120.6" stroke-width="5.12"/><path class="g" d="M-66.0 45.0 Q-86.0 50.0 -98.0 66.0" stroke-width="6.82"/><path class="g" d="M-98.0 66.0 L-112.3 70.7" stroke-width="5.12"/><path class="g" d="M-98.0 66.0 L-98.5 81.0" stroke-width="5.12"/></g><g class="m m-zdziwiona"><path class="g" d="M-42.0 -68.0 Q-46.0 -92.0 -40.0 -116.0" stroke-width="6.82"/><path class="g" d="M-40.0 -116.0 L-28.7 -125.8" stroke-width="5.12"/><path class="g" d="M-40.0 -116.0 L-45.4 -130.0" stroke-width="5.12"/><path class="g" d="M44.0 -66.0 Q50.0 -88.0 48.0 -112.0" stroke-width="6.82"/><path class="g" d="M48.0 -112.0 L55.6 -125.0" stroke-width="5.12"/><path class="g" d="M48.0 -112.0 L38.4 -123.5" stroke-width="5.12"/><path class="g" d="M-68.0 42.0 Q-90.0 44.0 -102.0 50.0" stroke-width="6.82"/><path class="g" d="M-102.0 50.0 L-116.8 47.8" stroke-width="5.12"/><path class="g" d="M-102.0 50.0 L-109.1 63.2" stroke-width="5.12"/></g><g class="m m-ostrzegajaca"><path class="g" d="M-54.0 -58.0 Q-78.0 -70.0 -86.0 -90.0" stroke-width="6.82"/><path class="g" d="M-86.0 -90.0 L-82.6 -104.6" stroke-width="5.12"/><path class="g" d="M-86.0 -90.0 L-98.6 -98.2" stroke-width="5.12"/><path class="g" d="M46.0 -64.0 Q56.0 -80.0 42.0 -92.0" stroke-width="6.82"/><path class="g" d="M42.0 -92.0 L38.3 -106.5" stroke-width="5.12"/><path class="g" d="M42.0 -92.0 L27.1 -93.5" stroke-width="5.12"/><path class="g" d="M-60.0 52.0 Q-70.0 72.0 -76.0 92.0" stroke-width="6.82"/><path class="g" d="M-76.0 92.0 L-87.8 101.3" stroke-width="5.12"/><path class="g" d="M-76.0 92.0 L-71.3 106.2" stroke-width="5.12"/></g><g class="antena"><path class="g" d="M0.0 -76.0 C-8.0 -105.0 25.0 -112.0 18.0 -132.0" stroke-width="8.53"/><path class="g" d="M5.0 -100.0 L-16.0 -118.0" stroke-width="6.39"/><circle class="kolbka" cx="18.0" cy="-136.0" r="12.0" stroke-width="4.26"/><g class="promienie"><path class="c" d="M34.5 -145.5 L43.1 -150.5" stroke-width="5.12"/><path class="c" d="M18.0 -155.0 L18.0 -165.0" stroke-width="5.12"/><path class="c" d="M1.5 -145.5 L-7.1 -150.5" stroke-width="5.12"/></g></g><g class="m m-neutralna"><g class="ra-l"><path class="g" d="M-72.0 10.0 C-100.0 25.0 -100.0 25.0 -110.0 50.0" stroke-width="8.53"/><path class="g" d="M-110.0 50.0 L-122.6 58.2" stroke-width="5.97"/><path class="g" d="M-110.0 50.0 L-106.6 64.6" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 10.0 C100.0 20.0 100.0 20.0 112.0 45.0" stroke-width="8.53"/><path class="g" d="M112.0 45.0 L109.6 59.8" stroke-width="5.97"/><path class="g" d="M112.0 45.0 L125.1 52.4" stroke-width="5.97"/></g></g><g class="m m-zadowolona"><g class="ra-l"><path class="g" d="M-72.0 5.0 C-100.0 -10.0 -100.0 -10.0 -105.0 -45.0" stroke-width="8.53"/><path class="g" d="M-105.0 -45.0 L-98.2 -58.4" stroke-width="5.97"/><path class="g" d="M-105.0 -45.0 L-115.3 -55.9" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 5.0 C100.0 -5.0 100.0 -5.0 110.0 -35.0" stroke-width="8.53"/><path class="g" d="M110.0 -35.0 L122.0 -43.9" stroke-width="5.97"/><path class="g" d="M110.0 -35.0 L105.7 -49.4" stroke-width="5.97"/></g></g><g class="m m-zdziwiona"><g class="ra-l"><path class="g" d="M-72.0 -5.0 C-100.0 -50.0 -100.0 -50.0 -95.0 -85.0" stroke-width="8.53"/><path class="g" d="M-95.0 -85.0 L-84.7 -95.9" stroke-width="5.97"/><path class="g" d="M-95.0 -85.0 L-101.8 -98.4" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 -5.0 C100.0 -50.0 100.0 -50.0 95.0 -85.0" stroke-width="8.53"/><path class="g" d="M95.0 -85.0 L101.8 -98.4" stroke-width="5.97"/><path class="g" d="M95.0 -85.0 L84.7 -95.9" stroke-width="5.97"/></g></g><g class="m m-ostrzegajaca"><g class="ra-l"><path class="g" d="M-72.0 10.0 C-100.0 30.0 -100.0 30.0 -110.0 55.0" stroke-width="8.53"/><path class="g" d="M-110.0 55.0 L-122.6 63.2" stroke-width="5.97"/><path class="g" d="M-110.0 55.0 L-106.6 69.6" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 -5.0 C105.0 -20.0 100.0 -60.0 100.0 -95.0" stroke-width="8.53"/><g class="palec"><path class="g" d="M100.0 -95.0 L100.0 -122.0" stroke-width="7.67"/><path class="g" d="M100.0 -95.0 L114.0 -107.0" stroke-width="6.39"/></g></g></g><ellipse class="soma" cx="0" cy="0" rx="80" ry="78" stroke-width="6.39"/><g class="m m-neutralna twarz"><g class="oczy"><g class="zr"><circle class="tf" cx="-32.0" cy="-10.0" r="10.0"/><circle class="bf" cx="-28.5" cy="-14.0" r="3.0"/><circle class="tf" cx="32.0" cy="-10.0" r="10.0"/><circle class="bf" cx="35.5" cy="-14.0" r="3.0"/></g></g><path class="t" d="M-20.0 22.0 C-8.0 32.0 8.0 32.0 20.0 22.0" stroke-width="6.82"/></g><g class="m m-zadowolona twarz"><path class="t" d="M-45.0 -10.0 A13.0 13.0 0 0 1 -19.0 -10.0" stroke-width="7.67"/><path class="t" d="M19.0 -10.0 A13.0 13.0 0 0 1 45.0 -10.0" stroke-width="7.67"/><path class="t" d="M-28.0 20.0 C-12.0 45.0 12.0 45.0 28.0 20.0" stroke-width="7.67"/></g><g class="m m-zdziwiona twarz"><g class="oczy"><circle class="bialko" cx="-32.0" cy="-10.0" r="15.0" stroke-width="5.12"/><g class="zr"><circle class="tf" cx="-32.0" cy="-10.0" r="7.0"/></g><circle class="bialko" cx="32.0" cy="-10.0" r="15.0" stroke-width="5.12"/><g class="zr"><circle class="tf" cx="32.0" cy="-10.0" r="7.0"/></g></g><g class="brew"><path class="t" d="M-47.0 -37.0 A16.0 16.0 0 0 1 -16.9 -37.0" stroke-width="5.97"/></g><g class="brew"><path class="t" d="M17.0 -37.0 A16.0 16.0 0 0 1 47.1 -37.0" stroke-width="5.97"/></g><ellipse class="tf usta-o" cx="0" cy="28" rx="9" ry="12"/></g><g class="m m-ostrzegajaca twarz"><g class="oczy"><circle class="tf" cx="-32.0" cy="-10.0" r="9.0"/><circle class="tf" cx="32.0" cy="-10.0" r="9.0"/></g><path class="t" d="M-49.0 -35.0 L-18.0 -25.0" stroke-width="7.67"/><path class="t" d="M49.0 -35.0 L18.0 -25.0" stroke-width="7.67"/><path class="t" d="M-20.0 28.0 L20.0 28.0" stroke-width="7.67"/></g></g></svg></div><p class="lead">Ćwiczenia do wykładu 11, w kolejności slajdów. Działają w przeglądarce, także bez internetu, i niczego nie wysyłają, chyba że prowadzący włączy tryb grupowy.</p></div>
   <div class="material">
     <a href="#mapa"><svg aria-hidden="true"><use href="#i-mapa"/></svg><span><b>Mapa pojęć</b> <small>Co z czym się łączy, z wersją do uzupełnienia</small></span></a>
     <a href="skrypt/w11.html"><svg aria-hidden="true"><use href="#i-ksiazka"/></svg><span><b>Podręcznik, rozdział 11</b> <small>Tekst do czytania, zadania z odpowiedziami</small></span></a>
   </div>
   <div class="grid2">
-    <a class="tile" href="#stany"><span class="num">1</span><h3>Stany procesu</h3><p>Diagram stanów procesu i dziesięć zdarzeń z życia programu: wczytanie pliku, koniec kwantu, naciśnięty klawisz. Wskaż przejście, które wykona system.</p><div class="meta">ok. 4 min · slajdy „Program a proces” i „Stany procesu”</div></a>
-    <a class="tile" href="#planista"><span class="num">2</span><h3>Planista procesora</h3><p>Zadania, cztery reguły planowania i wykresy Gantta. Średni czas oczekiwania, czas do pierwszego uruchomienia, koszt przełączania kontekstu i wybór kwantu. Ułóż kolejkę samodzielnie i zobacz, jak starzenie chroni przed zagłodzeniem.</p><div class="meta">ok. 12 min · slajdy od „Przełączania kontekstu” do „Przykładu: cztery zadania, trzy reguły”</div></a>
-    <a class="tile" href="#przelaczanie"><span class="num">3</span><h3>Przełączanie zadań u ludzi</h3><p>Krótki eksperyment: oceniaj cyfry raz według parzystości, raz według wielkości. Czy zmiana zadania kosztuje czas? Twój wynik i — w trybie grupowym — wynik sali.</p><div class="meta">ok. 5 min · slajd „Przełączanie się między zadaniami u ludzi”</div></a>
-    <a class="tile" href="#pamiec"><span class="num">4</span><h3>Pamięć wirtualna</h3><p>Adres wirtualny rozłożony na stronę i przesunięcie, tablice stron dwóch procesów, adres fizyczny. Co się stanie przy zapisie do kodu, wykonaniu danych albo odwołaniu do strony na dysku?</p><div class="meta">ok. 7 min · slajdy „Pamięć wirtualna” i „Ochrona: izolacja, uprawnienia, bit NX”</div></a>
-    <a class="tile" href="#architektury"><span class="num">5</span><h3>Gdzie to działa?</h3><p>Elementy systemu zapisów na zajęcia rozdziel między warstwy: prezentację, logikę i dane. Potem rozpoznaj klienta, serwer i sieć peer-to-peer.</p><div class="meta">ok. 5 min · slajdy od „Klient–serwer i peer-to-peer” do „Monolitu czy mikroserwisów?”</div></a>
-    <a class="tile" href="#wirtualizacja"><span class="num">6</span><h3>Maszyna wirtualna, kontener, chmura</h3><p>Warstwy maszyn wirtualnych i kontenerów obok siebie. Tabela „kto czym zarządza” w IaaS, PaaS i SaaS do uzupełnienia oraz scenariusze do rozstrzygnięcia.</p><div class="meta">ok. 8 min · slajdy od „Maszyny wirtualnej” do „Częstych błędów o chmurze”</div></a>
+    <a class="tile" href="#stany"><span class="num">1</span><h3>Stany procesu</h3><p>Diagram stanów procesu i dziesięć zdarzeń z życia programu: wczytanie pliku, koniec kwantu, naciśnięty klawisz. Wskaż przejście, które wykona system.</p><div class="meta">ok. 4 min · slajdy „Program a proces” i „Stany procesu”</div></a>
+    <a class="tile" href="#planista"><span class="num">2</span><h3>Planista procesora</h3><p>Zadania, cztery reguły planowania i wykresy Gantta. Średni czas oczekiwania, czas do pierwszego uruchomienia, koszt przełączania kontekstu i wybór kwantu. Ułóż kolejkę samodzielnie i zobacz, jak starzenie chroni przed zagłodzeniem.</p><div class="meta">ok. 12 min · slajdy od „Przełączania kontekstu” do „Przykładu: cztery zadania, trzy reguły”</div></a>
+    <a class="tile" href="#przelaczanie"><span class="num">3</span><h3>Przełączanie zadań u ludzi</h3><p>Krótki eksperyment: oceniaj cyfry raz według parzystości, raz według wielkości. Czy zmiana zadania kosztuje czas? Twój wynik i — w trybie grupowym — wynik sali.</p><div class="meta">ok. 5 min · slajd „Przełączanie się między zadaniami u ludzi”</div></a>
+    <a class="tile" href="#pamiec"><span class="num">4</span><h3>Pamięć wirtualna</h3><p>Adres wirtualny rozłożony na stronę i przesunięcie, tablice stron dwóch procesów, adres fizyczny. Co się stanie przy zapisie do kodu, wykonaniu danych albo odwołaniu do strony na dysku?</p><div class="meta">ok. 7 min · slajdy „Pamięć wirtualna” i „Ochrona: izolacja, uprawnienia, bit NX”</div></a>
+    <a class="tile" href="#architektury"><span class="num">5</span><h3>Gdzie to działa?</h3><p>Elementy systemu zapisów na zajęcia rozdziel między warstwy: prezentację, logikę i dane. Potem rozpoznaj klienta, serwer i sieć peer-to-peer.</p><div class="meta">ok. 5 min · slajdy od „Klient–serwer i peer-to-peer” do „Monolitu czy mikroserwisów?”</div></a>
+    <a class="tile" href="#wirtualizacja"><span class="num">6</span><h3>Maszyna wirtualna, kontener, chmura</h3><p>Warstwy maszyn wirtualnych i kontenerów obok siebie. Tabela „kto czym zarządza” w IaaS, PaaS i SaaS do uzupełnienia oraz scenariusze do rozstrzygnięcia.</p><div class="meta">ok. 8 min · slajdy od „Maszyny wirtualnej” do „Częstych błędów o chmurze”</div></a>
   </div>
 </section>
 
 <!-- ═══════════════════ MAPA POJĘĆ ═══════════════════ -->
 <section id="v-mapa" hidden>
-  <h2>Mapa pojęć: wykład i rozdział&nbsp;11</h2>
-  <p class="lead">Najważniejsze pojęcia wykładu i podręcznika oraz to, jak się ze sobą łączą. Strzałkę czytaj jak zdanie: „Planista <em>wybiera według</em> reguł”. Kliknij pojęcie, żeby zobaczyć, co znaczy, z czym się łączy, na którym slajdzie i gdzie w podręczniku jest opisane oraz które ćwiczenie je trenuje.</p>
+  <h2>Mapa pojęć: wykład i rozdział&nbsp;11</h2>
+  <p class="lead">Najważniejsze pojęcia wykładu i podręcznika oraz to, jak się ze sobą łączą. Strzałkę czytaj jak zdanie: „Planista <em>wybiera według</em> reguł”. Kliknij pojęcie, żeby zobaczyć, co znaczy, z czym się łączy, na którym slajdzie i gdzie w podręczniku jest opisane oraz które ćwiczenie je trenuje.</p>
 
   <div class="card">
     <div class="row" style="justify-content: space-between">
@@ -539,7 +542,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
     <div class="mpleg"><span><i></i>z wykładu (jest też w podręczniku)</span><span id="mpLegPoza"><i class="poza"></i>tylko w podręczniku, poza wykładem</span><span class="muted">Na telefonie przesuń mapę w bok.</span></div>
     <div class="scroll-x" data-srodek><svg class="mp" id="mpSvg" viewBox="0 -125 1000 865" role="group" aria-label="Mapa pojęć wykładu 11 i rozdziału 11 podręcznika. Pojęcia są przyciskami; ta sama treść jest też poniżej jako lista zdań."></svg></div>
     <div id="mpUzup" hidden>
-      <p class="small">W 6 pustych polach brakuje pojęć. Odczytaj je z podpisanych strzałek i wpisz poniżej. Pisownia i polskie znaki nie muszą być idealne.</p>
+      <p class="small">W 6 pustych polach brakuje pojęć. Odczytaj je z podpisanych strzałek i wpisz poniżej. Pisownia i polskie znaki nie muszą być idealne.</p>
       <div class="mppola" id="mpPola"></div>
       <div class="row">
         <button type="button" class="btn" id="mpSprawdz">Sprawdź</button>
@@ -561,19 +564,19 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
   <div class="think">
     <h3>Do przemyślenia</h3>
     <ol>
-      <li>Skąd planista wie, kto następny? Które pojęcie z W7–W8 (kolejka, kolejka priorytetowa) ukrywa się pod strzałką „wybiera według”?</li>
-      <li>Które pojęcie ma najwięcej połączeń? Co to mówi o jego roli w tym wykładzie?</li>
-      <li>Zrób własną mapę na kartce z pamięci, a dopiero potem porównaj ją z tą. Czego zabrakło, a co masz ponad nią?</li>
+      <li>Skąd planista wie, kto następny? Które pojęcie z W7–W8 (kolejka, kolejka priorytetowa) ukrywa się pod strzałką „wybiera według”?</li>
+      <li>Które pojęcie ma najwięcej połączeń? Co to mówi o jego roli w tym wykładzie?</li>
+      <li>Zrób własną mapę na kartce z pamięci, a dopiero potem porównaj ją z tą. Czego zabrakło, a co masz ponad nią?</li>
     </ol>
   </div>
-  <p class="src">Mapa pojęć (concept map) według J. D. Novaka: pojęcia połączone podpisanymi relacjami. Metaanaliza J. C. Nesbit, O. O. Adesope, <em>Learning With Concept and Knowledge Maps</em>, Review of Educational Research 76(3), 2006, s. 413–448: uczenie się z map pojęć, gotowych i budowanych samodzielnie, dawało średnio lepsze zapamiętywanie niż czytanie tekstu, list czy konspektów. Numery slajdów według pliku <a href="slajdy/W11.pdf">W11.pdf</a> (slajdy wykładu).</p>
+  <p class="src">Mapa pojęć (concept map) według J. D. Novaka: pojęcia połączone podpisanymi relacjami. Metaanaliza J. C. Nesbit, O. O. Adesope, <em>Learning With Concept and Knowledge Maps</em>, Review of Educational Research 76(3), 2006, s. 413–448: uczenie się z map pojęć, gotowych i budowanych samodzielnie, dawało średnio lepsze zapamiętywanie niż czytanie tekstu, list czy konspektów. Numery slajdów według pliku <a href="slajdy/W11.pdf">W11.pdf</a> (slajdy wykładu).</p>
 </section>
 
 
 <!-- ═══════════════════ 1. STANY PROCESU ═══════════════════ -->
 <section id="v-stany" hidden>
   <h2>1. Stany procesu</h2>
-  <p class="lead">Proces przechodzi między stanami: czeka w kolejce gotowych, dostaje procesor, czeka na dysk albo klawiaturę, kończy pracę. Przeczytaj zdarzenie i kliknij strzałkę przejścia, które wykona system.</p>
+  <p class="lead">Proces przechodzi między stanami: czeka w kolejce gotowych, dostaje procesor, czeka na dysk albo klawiaturę, kończy pracę. Przeczytaj zdarzenie i kliknij strzałkę przejścia, które wykona system.</p>
 
   <div class="card">
     <div class="row" style="justify-content: space-between"><span class="pill" id="snNr"></span><span class="small muted" id="snWynik"></span></div>
@@ -588,37 +591,37 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
   <div class="think">
     <h3>Do przemyślenia</h3>
     <ol>
-      <li>Dlaczego proces, któremu właśnie dotarły dane z dysku, nie wraca od razu do stanu „wykonywany”?
-        <details class="odp"><summary>Wskazówka</summary><div>Czy procesor jest wolny w chwili, gdy dane dotarły? Kto go teraz używa?</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Bo procesor jest w tym czasie zajęty innym procesem. Przyjście danych tylko kończy czekanie: proces przechodzi do stanu „gotowy” i staje w kolejce. Procesor dostanie, gdy planista go wybierze, a o tym decyduje reguła planowania, a nie samo zdarzenie.</div></details>
+      <li>Dlaczego proces, któremu właśnie dotarły dane z dysku, nie wraca od razu do stanu „wykonywany”?
+        <details class="odp"><summary>Wskazówka</summary><div>Czy procesor jest wolny w chwili, gdy dane dotarły? Kto go teraz używa?</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Bo procesor jest w tym czasie zajęty innym procesem. Przyjście danych tylko kończy czekanie: proces przechodzi do stanu „gotowy” i staje w kolejce. Procesor dostanie, gdy planista go wybierze, a o tym decyduje reguła planowania, a nie samo zdarzenie.</div></details>
       </li>
-      <li>Większość z kilkuset procesów na Twoim komputerze jest teraz w stanie oczekującym. Na co mogą czekać?
-        <details class="odp"><summary>Wskazówka</summary><div>Pomyśl o programach, które są otwarte, ale nic teraz nie liczą.</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Na naciśnięcie klawisza albo ruch myszy, na wiadomość z sieci (poczta, komunikator), na dane z dysku, na upływ czasu (budzik, przypomnienie, zaplanowane zadanie) albo na sygnał od innego procesu. Większość programów przez większość czasu na coś czeka, dlatego kilkaset procesów mieści się na kilku rdzeniach.</div></details>
+      <li>Większość z kilkuset procesów na Twoim komputerze jest teraz w stanie oczekującym. Na co mogą czekać?
+        <details class="odp"><summary>Wskazówka</summary><div>Pomyśl o programach, które są otwarte, ale nic teraz nie liczą.</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Na naciśnięcie klawisza albo ruch myszy, na wiadomość z sieci (poczta, komunikator), na dane z dysku, na upływ czasu (budzik, przypomnienie, zaplanowane zadanie) albo na sygnał od innego procesu. Większość programów przez większość czasu na coś czeka, dlatego kilkaset procesów mieści się na kilku rdzeniach.</div></details>
       </li>
-      <li>Które przejście wymusza przerwanie zegarowe, a które wywołuje sam proces?
-        <details class="odp"><summary>Wskazówka</summary><div>Które przejście dzieje się wbrew woli procesu, a które proces zgłasza sam, prosząc system o usługę?</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Przerwanie zegarowe wymusza przejście wykonywany → gotowy: kwant się skończył i system odbiera procesor. Sam proces wywołuje przejście wykonywany → oczekujący, gdy prosi system o operację, na którą trzeba poczekać (np. odczyt z dysku), oraz przejście do stanu zakończony, gdy kończy pracę.</div></details>
+      <li>Które przejście wymusza przerwanie zegarowe, a które wywołuje sam proces?
+        <details class="odp"><summary>Wskazówka</summary><div>Które przejście dzieje się wbrew woli procesu, a które proces zgłasza sam, prosząc system o usługę?</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Przerwanie zegarowe wymusza przejście wykonywany → gotowy: kwant się skończył i system odbiera procesor. Sam proces wywołuje przejście wykonywany → oczekujący, gdy prosi system o operację, na którą trzeba poczekać (np. odczyt z dysku), oraz przejście do stanu zakończony, gdy kończy pracę.</div></details>
       </li>
     </ol>
   </div>
-  <p class="src">A. Silberschatz, P. B. Galvin, G. Gagne, <em>Operating System Concepts</em>, 10th ed., Wiley 2018, rozdz. 3.1; J. G. Brookshear, D. Brylow, <em>Computer Science: An Overview</em>, 13th ed., rozdz. 3.</p>
+  <p class="src">A. Silberschatz, P. B. Galvin, G. Gagne, <em>Operating System Concepts</em>, 10th ed., Wiley 2018, rozdz. 3.1; J. G. Brookshear, D. Brylow, <em>Computer Science: An Overview</em>, 13th ed., rozdz. 3.</p>
 </section>
 
 <!-- ═══════════════════ 2. PLANISTA ═══════════════════ -->
 <section id="v-planista" hidden>
   <h2>2. Planista procesora</h2>
-  <p class="lead">Wszystkie zadania są gotowe w chwili 0, a procesor ma jeden rdzeń. Zmieniaj czasy pracy, kwant i koszt przełączenia i patrz, jak zmienia się kolejność i średni czas oczekiwania.</p>
-  <aside class="pulapka" aria-label="Pułapka"><div><p class="pul-tyt">Pułapka! <span>współbieżny ≠ równoległy</span></p><p>Współbieżnie: procesy przeplatają się na jednym rdzeniu — postępują „na zmianę”. Równolegle: naprawdę jednocześnie, na różnych rdzeniach.</p><p class="pul-zr">Wykład 11, slajd 13</p></div></aside>
+  <p class="lead">Wszystkie zadania są gotowe w chwili 0, a procesor ma jeden rdzeń. Zmieniaj czasy pracy, kwant i koszt przełączenia i patrz, jak zmienia się kolejność i średni czas oczekiwania.</p>
+  <aside class="pulapka" aria-label="Pułapka"><div><p class="pul-tyt">Pułapka! <span>współbieżny ≠ równoległy</span></p><p>Współbieżnie: procesy przeplatają się na jednym rdzeniu — postępują „na zmianę”. Równolegle: naprawdę jednocześnie, na różnych rdzeniach.</p><p class="pul-zr">Wykład 11, slajd 13</p></div></aside>
   <div class="todo">
     <h3>Co zrobić</h3>
     <ol>
-      <li>Zostaw zestaw „Slajd: P1–P4” i porównaj cztery wykresy Gantta z tabelą pod nimi. Która reguła ma najmniejszy średni czas oczekiwania?</li>
-      <li>W „Ułóż kolejkę samodzielnie” klikaj zadania w swojej kolejności i spróbuj wypaść lepiej niż SJF.</li>
-      <li>Zmieniaj kwant q i koszt przełączenia c, a potem obejrzyj tabelę „Jaki kwant wybrać?”.</li>
-      <li>Wybierz zestaw „Konwój: długie na początku” i zobacz, jak wypada FCFS. Na koniec w karcie „Zagłodzenie i starzenie” włącz i wyłącz starzenie.</li>
+      <li>Zostaw zestaw „Slajd: P1–P4” i porównaj cztery wykresy Gantta z tabelą pod nimi. Która reguła ma najmniejszy średni czas oczekiwania?</li>
+      <li>W „Ułóż kolejkę samodzielnie” klikaj zadania w swojej kolejności i spróbuj wypaść lepiej niż SJF.</li>
+      <li>Zmieniaj kwant q i koszt przełączenia c, a potem obejrzyj tabelę „Jaki kwant wybrać?”.</li>
+      <li>Wybierz zestaw „Konwój: długie na początku” i zobacz, jak wypada FCFS. Na koniec w karcie „Zagłodzenie i starzenie” włącz i wyłącz starzenie.</li>
     </ol>
-    <p><b>Na co zwrócić uwagę:</b> czas oczekiwania to chwila zakończenia minus czas pracy. Reguła najlepsza w jednej mierze (średnie czekanie) bywa słaba w innej (czas do pierwszego uruchomienia, los długich zadań).</p>
+    <p><b>Na co zwrócić uwagę:</b> czas oczekiwania to chwila zakończenia minus czas pracy. Reguła najlepsza w jednej mierze (średnie czekanie) bywa słaba w innej (czas do pierwszego uruchomienia, los długich zadań).</p>
   </div>
 
   <div class="card">
@@ -639,18 +642,18 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
     <h3>Przebieg (wykres Gantta)</h3>
     <div id="plGantt"></div>
     <div class="scroll-x"><table class="t" id="plTab"></table></div>
-    <p class="small muted">Czas oczekiwania = chwila zakończenia − czas pracy (wszystkie zadania przyszły w chwili 0). Czas do pierwszego uruchomienia mówi, jak szybko zadanie „dostaje głos”. Szare pola to przełączenia kontekstu.</p>
+    <p class="small muted">Czas oczekiwania = chwila zakończenia − czas pracy (wszystkie zadania przyszły w chwili 0). Czas do pierwszego uruchomienia mówi, jak szybko zadanie „dostaje głos”. Szare pola to przełączenia kontekstu.</p>
   </div>
 
   <div class="card">
     <h3>Jaki kwant wybrać?</h3>
-    <p class="small muted">Reguła rotacyjna dla tych samych zadań i kosztu przełączenia c, dla różnych q.</p>
+    <p class="small muted">Reguła rotacyjna dla tych samych zadań i kosztu przełączenia c, dla różnych q.</p>
     <div class="scroll-x"><table class="t" id="plKwanty"></table></div>
   </div>
 
   <div class="card">
     <h3>Ułóż kolejkę samodzielnie</h3>
-    <p class="small muted">Klikaj zadania w kolejności, w jakiej mają dostać procesor (bez wywłaszczania). Czy da się mieć mniejszy średni czas oczekiwania niż SJF?</p>
+    <p class="small muted">Klikaj zadania w kolejności, w jakiej mają dostać procesor (bez wywłaszczania). Czy da się mieć mniejszy średni czas oczekiwania niż SJF?</p>
     <div class="row" id="ukPrzyciski"></div>
     <div id="ukGantt"></div>
     <p class="fbline" id="ukFb" role="status"></p>
@@ -658,8 +661,8 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
   </div>
 
   <div class="card">
-    <h3>Zagłodzenie i starzenie</h3>
-    <p class="small muted">Długie zadanie D (6 ms, priorytet 5) czeka od chwili 0. Co jakiś czas przychodzi nowe pilne zadanie (2 ms, priorytet 1). Reguła priorytetowa bez wywłaszczania: procesor dostaje zadanie o najlepszym priorytecie, przy remisie — to, które czeka dłużej.</p>
+    <h3>Zagłodzenie i starzenie</h3>
+    <p class="small muted">Długie zadanie D (6 ms, priorytet 5) czeka od chwili 0. Co jakiś czas przychodzi nowe pilne zadanie (2 ms, priorytet 1). Reguła priorytetowa bez wywłaszczania: procesor dostaje zadanie o najlepszym priorytecie, przy remisie — to, które czeka dłużej.</p>
     <div class="row" style="gap: 18px">
       <span class="row"><label for="agK">pilne zadanie co</label><input type="range" id="agK" min="2" max="6" value="2"><span class="mono" id="agKv">2</span><span class="small muted">ms</span></span>
       <span class="row"><span class="small muted" id="agLab">starzenie:</span><span class="seg" id="agTryb" role="group" aria-labelledby="agLab"><button type="button" data-a="0" aria-pressed="true">wyłączone</button><button type="button" data-a="1" aria-pressed="false">włączone</button></span><span class="small muted">co 4 ms czekania priorytet o 1 lepszy</span></span>
@@ -672,31 +675,31 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
   <div class="think">
     <h3>Do przemyślenia</h3>
     <ol>
-      <li>W przykładzie ze slajdu SJF ma najmniejszy średni czas oczekiwania. Dlaczego w prawdziwym systemie trudno go stosować?
-        <details class="odp"><summary>Wskazówka</summary><div>Czego SJF potrzebuje wiedzieć o zadaniu, zanim je uruchomi?</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>SJF musi znać czas pracy każdego zadania z góry, a system operacyjny go nie zna, bo zależy od danych i od tego, co zrobi użytkownik. W praktyce można go tylko szacować z poprzednich przebiegów. Do tego SJF może zagłodzić długie zadania, jeśli wciąż przychodzą krótsze.</div></details>
+      <li>W przykładzie ze slajdu SJF ma najmniejszy średni czas oczekiwania. Dlaczego w prawdziwym systemie trudno go stosować?
+        <details class="odp"><summary>Wskazówka</summary><div>Czego SJF potrzebuje wiedzieć o zadaniu, zanim je uruchomi?</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>SJF musi znać czas pracy każdego zadania z góry, a system operacyjny go nie zna, bo zależy od danych i od tego, co zrobi użytkownik. W praktyce można go tylko szacować z poprzednich przebiegów. Do tego SJF może zagłodzić długie zadania, jeśli wciąż przychodzą krótsze.</div></details>
       </li>
-      <li>Ustaw q = 1, a potem koszt przełączenia c = 1. Co się dzieje z liczbą przełączeń i z czasem, w którym procesor robi coś pożytecznego?
-        <details class="odp"><summary>Wskazówka</summary><div>Porównaj kolumny „przełączenia” i „procesor pracuje” dla q = 1 przy c = 0 i c = 1.</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Przy q = 1 przełączeń jest najwięcej (w przykładzie 11 zamiast 6 przy q = 2). Dopóki przełączenie jest darmowe, to nic nie kosztuje. Przy c = 1 każde przełączenie zjada 1 ms i procesor robi coś pożytecznego tylko przez ok. 58% czasu, a średnie oczekiwanie rośnie z 5,25 do 12,5 ms. Zbyt mały kwant marnuje czas na samo przełączanie.</div></details>
+      <li>Ustaw q = 1, a potem koszt przełączenia c = 1. Co się dzieje z liczbą przełączeń i z czasem, w którym procesor robi coś pożytecznego?
+        <details class="odp"><summary>Wskazówka</summary><div>Porównaj kolumny „przełączenia” i „procesor pracuje” dla q = 1 przy c = 0 i c = 1.</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Przy q = 1 przełączeń jest najwięcej (w przykładzie 11 zamiast 6 przy q = 2). Dopóki przełączenie jest darmowe, to nic nie kosztuje. Przy c = 1 każde przełączenie zjada 1 ms i procesor robi coś pożytecznego tylko przez ok. 58% czasu, a średnie oczekiwanie rośnie z 5,25 do 12,5 ms. Zbyt mały kwant marnuje czas na samo przełączanie.</div></details>
       </li>
-      <li>Ustaw q większe od najdłuższego zadania. Z którą regułą zrównuje się wtedy reguła rotacyjna?
+      <li>Ustaw q większe od najdłuższego zadania. Z którą regułą zrównuje się wtedy reguła rotacyjna?
         <details class="odp"><summary>Wskazówka</summary><div>Ile razy zadanie zostaje przerwane, jeśli kwant jest dłuższy niż jego czas pracy?</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Z FCFS. Gdy kwant jest dłuższy od każdego zadania, żadne nie zostaje przerwane: każde dostaje procesor i kończy pracę w pierwszym kwancie, w kolejności z kolejki. Tabela „Jaki kwant wybrać?” pokazuje, że od q równego najdłuższemu zadaniu wyniki RR i FCFS są takie same.</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Z FCFS. Gdy kwant jest dłuższy od każdego zadania, żadne nie zostaje przerwane: każde dostaje procesor i kończy pracę w pierwszym kwancie, w kolejności z kolejki. Tabela „Jaki kwant wybrać?” pokazuje, że od q równego najdłuższemu zadaniu wyniki RR i FCFS są takie same.</div></details>
       </li>
-      <li>W karcie „Zagłodzenie i starzenie” ustaw pilne zadanie co 2 ms. Kiedy D dostaje procesor bez starzenia, a kiedy ze starzeniem? Co starzenie kosztuje pilne zadania? Starzenie to sprzężenie zwrotne: co jest tu skutkiem, a co przyczyną?
-        <details class="odp"><summary>Wskazówka</summary><div>Porównaj wykres dla trybu „wyłączone” i „włączone”, a potem przeczytaj opis pod wykresem.</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Bez starzenia D nie dostaje procesora wcale (w 40 ms symulacji), bo zawsze czeka jakieś pilne zadanie z lepszym priorytetem. Ze starzeniem dostaje go w chwili 16, a najdłuższe czekanie pilnego zadania rośnie z 0 do 6 ms. Przyczyną jest czas czekania D, a skutkiem poprawa jego priorytetu. Lepszy priorytet daje procesor, a to kończy czekanie, więc pętla się równoważy.</div></details>
+      <li>W karcie „Zagłodzenie i starzenie” ustaw pilne zadanie co 2 ms. Kiedy D dostaje procesor bez starzenia, a kiedy ze starzeniem? Co starzenie kosztuje pilne zadania? Starzenie to sprzężenie zwrotne: co jest tu skutkiem, a co przyczyną?
+        <details class="odp"><summary>Wskazówka</summary><div>Porównaj wykres dla trybu „wyłączone” i „włączone”, a potem przeczytaj opis pod wykresem.</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Bez starzenia D nie dostaje procesora wcale (w 40 ms symulacji), bo zawsze czeka jakieś pilne zadanie z lepszym priorytetem. Ze starzeniem dostaje go w chwili 16, a najdłuższe czekanie pilnego zadania rośnie z 0 do 6 ms. Przyczyną jest czas czekania D, a skutkiem poprawa jego priorytetu. Lepszy priorytet daje procesor, a to kończy czekanie, więc pętla się równoważy.</div></details>
       </li>
     </ol>
   </div>
-  <p class="src">A. Silberschatz, P. B. Galvin, G. Gagne, <em>Operating System Concepts</em>, 10th ed., Wiley 2018, rozdz. 5 (planowanie przydziału procesora). Przykład P1–P4 ze slajdu. Mini-zadania ze slajdu tu nie ma — zrób je na kartce.</p>
+  <p class="src">A. Silberschatz, P. B. Galvin, G. Gagne, <em>Operating System Concepts</em>, 10th ed., Wiley 2018, rozdz. 5 (planowanie przydziału procesora). Przykład P1–P4 ze slajdu. Mini-zadania ze slajdu tu nie ma — zrób je na kartce.</p>
 </section>
 
 <!-- ═══════════════════ 3. PRZEŁĄCZANIE ZADAŃ ═══════════════════ -->
 <section id="v-przelaczanie" hidden>
-  <h2>3. Przełączanie zadań u ludzi</h2>
-  <p class="lead">Na ekranie pojawia się cyfra. Napis nad nią mówi, co z nią zrobić: ocenić <b>parzystość</b> albo <b>wielkość</b> (mniejsza czy większa od 5). Mierzymy czas reakcji, gdy zadanie się powtarza, i gdy się zmienia.</p>
+  <h2>3. Przełączanie zadań u ludzi</h2>
+  <p class="lead">Na ekranie pojawia się cyfra. Napis nad nią mówi, co z nią zrobić: ocenić <b>parzystość</b> albo <b>wielkość</b> (mniejsza czy większa od 5). Mierzymy czas reakcji, gdy zadanie się powtarza, i gdy się zmienia.</p>
 
   <div class="card" id="tsIntro">
     <h3>Zasady</h3>
@@ -705,9 +708,9 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
       <div class="klawisz"><kbd>J</kbd><span><b>nieparzysta</b> · <b>większa od 5</b></span></div>
     </div>
     <ul>
-      <li>Odpowiadaj klawiszami <kbd>F</kbd> i <kbd>J</kbd> (na telefonie — przyciskami pod cyfrą), szybko, ale bez zgadywania.</li>
-      <li>Trzy części: tylko parzystość (16 prób), tylko wielkość (16 prób), a potem zadania na zmianę: dwa razy parzystość, dwa razy wielkość i tak dalej (40 prób). Na początku 8 prób na rozgrzewkę.</li>
-      <li>Całość trwa ok. 3 minut. Wynik zobaczysz na końcu.</li>
+      <li>Odpowiadaj klawiszami <kbd>F</kbd> i <kbd>J</kbd> (na telefonie — przyciskami pod cyfrą), szybko, ale bez zgadywania.</li>
+      <li>Trzy części: tylko parzystość (16 prób), tylko wielkość (16 prób), a potem zadania na zmianę: dwa razy parzystość, dwa razy wielkość i tak dalej (40 prób). Na początku 8 prób na rozgrzewkę.</li>
+      <li>Całość trwa ok. 3 minut. Wynik zobaczysz na końcu.</li>
     </ul>
     <button type="button" class="btn" id="tsStart">Zaczynamy</button>
   </div>
@@ -737,39 +740,39 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 
   <div class="card most">
     <h3>Psychologia ↔ informatyka: koszt przełączenia</h3>
-    <p>W badaniach z przełączaniem zadań (np. Rogers i Monsell, 1995) odpowiedź po <em>zmianie</em> zadania jest zwykle wolniejsza i częściej błędna niż po jego <em>powtórzeniu</em>, nawet gdy zmiana jest przewidywalna. To <em>koszt przełączenia</em>. Często wolniejsze są też powtórzenia w bloku mieszanym niż w bloku jednorodnym — to <em>koszt mieszania</em>: trzeba trzymać w gotowości dwa zestawy reguł.</p>
-    <p class="small"><b>Tylko analogia.</b> Przełączenie kontekstu w komputerze to zapis i odczyt rejestrów; u człowieka — rekonfiguracja „zestawu zadaniowego” w kontroli poznawczej. Wspólna jest tylko lekcja: przełączanie nie jest darmowe.</p>
+    <p>W badaniach z przełączaniem zadań (np. Rogers i Monsell, 1995) odpowiedź po <em>zmianie</em> zadania jest zwykle wolniejsza i częściej błędna niż po jego <em>powtórzeniu</em>, nawet gdy zmiana jest przewidywalna. To <em>koszt przełączenia</em>. Często wolniejsze są też powtórzenia w bloku mieszanym niż w bloku jednorodnym — to <em>koszt mieszania</em>: trzeba trzymać w gotowości dwa zestawy reguł.</p>
+    <p class="small"><b>Tylko analogia.</b> Przełączenie kontekstu w komputerze to zapis i odczyt rejestrów; u człowieka — rekonfiguracja „zestawu zadaniowego” w kontroli poznawczej. Wspólna jest tylko lekcja: przełączanie nie jest darmowe.</p>
   </div>
 
   <div class="think">
     <h3>Do przemyślenia</h3>
     <ol>
-      <li>Czy u Ciebie odpowiedzi po zmianie zadania były wolniejsze niż po powtórzeniu? A trafność?
-        <details class="odp"><summary>Wskazówka</summary><div>Porównaj w wyniku czasy i trafność dla prób „zmiana” i „powtórzenie” w bloku mieszanym.</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>To zależy od Twojego wyniku. U większości osób odpowiedzi po zmianie zadania są wolniejsze o kilkadziesiąt do ok. 100–200 ms, a błędów bywa trochę więcej. W krótkim pomiarze jednej osoby różnica może jednak zniknąć w szumie.</div></details>
+      <li>Czy u Ciebie odpowiedzi po zmianie zadania były wolniejsze niż po powtórzeniu? A trafność?
+        <details class="odp"><summary>Wskazówka</summary><div>Porównaj w wyniku czasy i trafność dla prób „zmiana” i „powtórzenie” w bloku mieszanym.</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>To zależy od Twojego wyniku. U większości osób odpowiedzi po zmianie zadania są wolniejsze o kilkadziesiąt do ok. 100–200 ms, a błędów bywa trochę więcej. W krótkim pomiarze jednej osoby różnica może jednak zniknąć w szumie.</div></details>
       </li>
-      <li>Zmiana była przewidywalna (zawsze co dwie próby), a napis nad cyfrą ją zapowiadał. Dlaczego mimo to koszt może nie zniknąć?
-        <details class="odp"><summary>Wskazówka</summary><div>Czy wiedza, że zmiana nadejdzie, wystarcza, żeby przygotować się do niej w pełni?</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Zapowiedź pozwala przygotować się częściowo, więc koszt maleje, gdy jest więcej czasu między napisem a cyfrą. Część kosztu zostaje jednak nawet przy długim przygotowaniu (Rogers i Monsell): nowy zestaw reguł „dopina się” dopiero przy pierwszej odpowiedzi, a stare reguły jeszcze przez chwilę przeszkadzają.</div></details>
+      <li>Zmiana była przewidywalna (zawsze co dwie próby), a napis nad cyfrą ją zapowiadał. Dlaczego mimo to koszt może nie zniknąć?
+        <details class="odp"><summary>Wskazówka</summary><div>Czy wiedza, że zmiana nadejdzie, wystarcza, żeby przygotować się do niej w pełni?</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Zapowiedź pozwala przygotować się częściowo, więc koszt maleje, gdy jest więcej czasu między napisem a cyfrą. Część kosztu zostaje jednak nawet przy długim przygotowaniu (Rogers i Monsell): nowy zestaw reguł „dopina się” dopiero przy pierwszej odpowiedzi, a stare reguły jeszcze przez chwilę przeszkadzają.</div></details>
       </li>
-      <li>Pojedynczy pomiar jednej osoby jest zaszumiony. Ile prób albo osób potrzeba, żeby wynik był wiarygodny? Porównaj z wynikiem sali.
-        <details class="odp"><summary>Wskazówka</summary><div>Ile wynosi różnica, której szukasz, a o ile wahają się pojedyncze czasy reakcji?</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Pojedyncze czasy reakcji wahają się o kilkaset milisekund, a szukana różnica to często kilkadziesiąt. Trzeba więc wielu prób (dziesiątek na warunek) i wielu osób, by średnia była stabilna. Wynik sali uśrednia wiele osób, więc zwykle pokazuje efekt wyraźniej niż wynik pojedynczej osoby.</div></details>
+      <li>Pojedynczy pomiar jednej osoby jest zaszumiony. Ile prób albo osób potrzeba, żeby wynik był wiarygodny? Porównaj z wynikiem sali.
+        <details class="odp"><summary>Wskazówka</summary><div>Ile wynosi różnica, której szukasz, a o ile wahają się pojedyncze czasy reakcji?</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Pojedyncze czasy reakcji wahają się o kilkaset milisekund, a szukana różnica to często kilkadziesiąt. Trzeba więc wielu prób (dziesiątek na warunek) i wielu osób, by średnia była stabilna. Wynik sali uśrednia wiele osób, więc zwykle pokazuje efekt wyraźniej niż wynik pojedynczej osoby.</div></details>
       </li>
-      <li>Czy pisanie notatek i jednoczesne odpisywanie na wiadomości to „wielozadaniowość”, czy szybkie przełączanie?
-        <details class="odp"><summary>Wskazówka</summary><div>Czy możesz naraz układać zdanie notatki i zdanie odpowiedzi na wiadomość?</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Raczej szybkie przełączanie. Obie czynności wymagają języka i uwagi, więc nie da się ich robić naprawdę równocześnie, tylko na przemian, jak procesy na jednym rdzeniu. Każde przełączenie kosztuje czas i zwiększa ryzyko błędu. Prawdziwa równoległość jest możliwa raczej przy czynnościach zautomatyzowanych, np. chodzeniu i rozmowie.</div></details>
+      <li>Czy pisanie notatek i jednoczesne odpisywanie na wiadomości to „wielozadaniowość”, czy szybkie przełączanie?
+        <details class="odp"><summary>Wskazówka</summary><div>Czy możesz naraz układać zdanie notatki i zdanie odpowiedzi na wiadomość?</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Raczej szybkie przełączanie. Obie czynności wymagają języka i uwagi, więc nie da się ich robić naprawdę równocześnie, tylko na przemian, jak procesy na jednym rdzeniu. Każde przełączenie kosztuje czas i zwiększa ryzyko błędu. Prawdziwa równoległość jest możliwa raczej przy czynnościach zautomatyzowanych, np. chodzeniu i rozmowie.</div></details>
       </li>
     </ol>
   </div>
-  <p class="src">R. D. Rogers, S. Monsell, <em>Costs of a predictable switch between simple cognitive tasks</em>, J. Exp. Psychol. Gen. 124(2), 1995, s. 207–231; J. S. Rubinstein, D. E. Meyer, J. E. Evans, J. Exp. Psychol. Hum. Percept. Perform. 27(4), 2001, s. 763–797; S. Monsell, <em>Task switching</em>, Trends Cogn. Sci. 7(3), 2003, s. 134–140.</p>
+  <p class="src">R. D. Rogers, S. Monsell, <em>Costs of a predictable switch between simple cognitive tasks</em>, J. Exp. Psychol. Gen. 124(2), 1995, s. 207–231; J. S. Rubinstein, D. E. Meyer, J. E. Evans, J. Exp. Psychol. Hum. Percept. Perform. 27(4), 2001, s. 763–797; S. Monsell, <em>Task switching</em>, Trends Cogn. Sci. 7(3), 2003, s. 134–140.</p>
 </section>
 
 <!-- ═══════════════════ 4. PAMIĘĆ WIRTUALNA ═══════════════════ -->
 <section id="v-pamiec" hidden>
   <h2>4. Pamięć wirtualna</h2>
-  <p class="lead">Każdy proces widzi własne adresy. Procesor (MMU) dzieli adres na <em>numer strony</em> i <em>przesunięcie</em>, szuka strony w tablicy stron procesu i składa adres fizyczny. Przy okazji sprawdza uprawnienia.</p>
-  <aside class="pulapka" aria-label="Pułapka"><div><p class="pul-tyt">Pułapka! <span>„pamięć wirtualna = plik wymiany”</span></p><p>Pamięć wirtualna to tłumaczenie adresów i izolacja procesów. Przenoszenie stron na dysk to tylko jedna z jej możliwości — działa także na komputerze bez pliku wymiany.</p><p class="pul-zr">Wykład 11, slajd 20</p></div></aside>
+  <p class="lead">Każdy proces widzi własne adresy. Procesor (MMU) dzieli adres na <em>numer strony</em> i <em>przesunięcie</em>, szuka strony w tablicy stron procesu i składa adres fizyczny. Przy okazji sprawdza uprawnienia.</p>
+  <aside class="pulapka" aria-label="Pułapka"><div><p class="pul-tyt">Pułapka! <span>„pamięć wirtualna = plik wymiany”</span></p><p>Pamięć wirtualna to tłumaczenie adresów i izolacja procesów. Przenoszenie stron na dysk to tylko jedna z jej możliwości — działa także na komputerze bez pliku wymiany.</p><p class="pul-zr">Wykład 11, slajd 20</p></div></aside>
 
   <div class="card">
     <div class="row">
@@ -793,7 +796,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
   </div>
 
   <div class="card">
-    <h3>Sprawdź się: rozbij adres (strony 4 KiB)</h3>
+    <h3>Sprawdź się: rozbij adres (strony 4 KiB)</h3>
     <p class="zad" id="pzQ"></p>
     <div class="row">
       <label for="pzS">strona (hex)</label><input id="pzS" type="text" autocomplete="off" spellcheck="false" style="font-family: var(--mono); width: 8em">
@@ -809,31 +812,31 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
   <div class="think">
     <h3>Do przemyślenia</h3>
     <ol>
-      <li>Wpisz ten sam adres dla procesu A i B. Dlaczego adresy fizyczne są różne i co to daje?
-        <details class="odp"><summary>Wskazówka</summary><div>Porównaj kolumnę „ramka w RAM” w tablicach stron procesu A i B.</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Każdy proces ma własną tablicę stron, więc ten sam numer strony wskazuje inną ramkę w RAM. Np. 0x00403A7C to w A adres fizyczny 0x00590A7C, a w B 0x01273A7C. Dzięki temu procesy nie widzą i nie psują nawzajem swojej pamięci, a każdy program może używać tych samych adresów, nie wiedząc o innych.</div></details>
+      <li>Wpisz ten sam adres dla procesu A i B. Dlaczego adresy fizyczne są różne i co to daje?
+        <details class="odp"><summary>Wskazówka</summary><div>Porównaj kolumnę „ramka w RAM” w tablicach stron procesu A i B.</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Każdy proces ma własną tablicę stron, więc ten sam numer strony wskazuje inną ramkę w RAM. Np. 0x00403A7C to w A adres fizyczny 0x00590A7C, a w B 0x01273A7C. Dzięki temu procesy nie widzą i nie psują nawzajem swojej pamięci, a każdy program może używać tych samych adresów, nie wiedząc o innych.</div></details>
       </li>
-      <li>Przy stronach 4 KiB przesunięcie to dokładnie trzy ostatnie cyfry szesnastkowe. Dlaczego? Co się zmienia przy stronach 1 KiB?
-        <details class="odp"><summary>Wskazówka</summary><div>4 KiB = 2¹² bajtów, a jedna cyfra szesnastkowa to 4 bity.</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Strona 4 KiB ma 2¹² bajtów, więc przesunięcie zajmuje 12 bitów, a to dokładnie 3 cyfry szesnastkowe. Przy stronach 1 KiB = 2¹⁰ przesunięcie ma 10 bitów, czyli 2,5 cyfry szesnastkowej. Granica nie wypada wtedy między cyframi i trzeba rozpisać adres na bity.</div></details>
+      <li>Przy stronach 4 KiB przesunięcie to dokładnie trzy ostatnie cyfry szesnastkowe. Dlaczego? Co się zmienia przy stronach 1 KiB?
+        <details class="odp"><summary>Wskazówka</summary><div>4 KiB = 2¹² bajtów, a jedna cyfra szesnastkowa to 4 bity.</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Strona 4 KiB ma 2¹² bajtów, więc przesunięcie zajmuje 12 bitów, a to dokładnie 3 cyfry szesnastkowe. Przy stronach 1 KiB = 2¹⁰ przesunięcie ma 10 bitów, czyli 2,5 cyfry szesnastkowej. Granica nie wypada wtedy między cyframi i trzeba rozpisać adres na bity.</div></details>
       </li>
-      <li>Atak z W5 wstrzykiwał rozkazy jako dane. Które pole tablicy stron mu przeszkadza?
+      <li>Atak z W5 wstrzykiwał rozkazy jako dane. Które pole tablicy stron mu przeszkadza?
         <details class="odp"><summary>Wskazówka</summary><div>Spróbuj przykładu „wykonanie danych (NX)”. Jakie uprawnienia mają strony danych?</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Pole uprawnień, a dokładnie brak prawa wykonania (x) na stronach danych i stosu, czyli rw-. Rozkazy wstrzyknięte jako dane leżą na stronie bez x, więc próba ich wykonania zostaje zatrzymana przez procesor. Tak działa ochrona NX (no-execute).</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Pole uprawnień, a dokładnie brak prawa wykonania (x) na stronach danych i stosu, czyli rw-. Rozkazy wstrzyknięte jako dane leżą na stronie bez x, więc próba ich wykonania zostaje zatrzymana przez procesor. Tak działa ochrona NX (no-execute).</div></details>
       </li>
-      <li>Strona „na dysku” nie jest błędem programu. Kto i jak naprawia tę sytuację? Dlaczego program tego nie zauważa — poza czasem?
-        <details class="odp"><summary>Wskazówka</summary><div>Co robi procesor, gdy w tablicy stron zamiast ramki jest „na dysku”?</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>To błąd strony (page fault). Procesor przerywa program i oddaje sterowanie systemowi operacyjnemu. System wczytuje stronę z dysku do wolnej ramki, wpisuje ją do tablicy stron i wznawia program od tego samego rozkazu. Program widzi tylko, że ten jeden dostęp do pamięci trwał bardzo długo.</div></details>
+      <li>Strona „na dysku” nie jest błędem programu. Kto i jak naprawia tę sytuację? Dlaczego program tego nie zauważa — poza czasem?
+        <details class="odp"><summary>Wskazówka</summary><div>Co robi procesor, gdy w tablicy stron zamiast ramki jest „na dysku”?</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>To błąd strony (page fault). Procesor przerywa program i oddaje sterowanie systemowi operacyjnemu. System wczytuje stronę z dysku do wolnej ramki, wpisuje ją do tablicy stron i wznawia program od tego samego rozkazu. Program widzi tylko, że ten jeden dostęp do pamięci trwał bardzo długo.</div></details>
       </li>
     </ol>
   </div>
-  <p class="src">A. Silberschatz, P. B. Galvin, G. Gagne, <em>Operating System Concepts</em>, 10th ed., Wiley 2018, rozdz. 9–10 (stronicowanie, pamięć wirtualna). Tablice stron na tej stronie są uproszczone (jeden poziom, przykładowe ramki).</p>
+  <p class="src">A. Silberschatz, P. B. Galvin, G. Gagne, <em>Operating System Concepts</em>, 10th ed., Wiley 2018, rozdz. 9–10 (stronicowanie, pamięć wirtualna). Tablice stron na tej stronie są uproszczone (jeden poziom, przykładowe ramki).</p>
 </section>
 
 <!-- ═══════════════════ 5. ARCHITEKTURY ═══════════════════ -->
 <section id="v-architektury" hidden>
   <h2>5. Gdzie to działa?</h2>
-  <p class="lead">System zapisów na zajęcia w architekturze trójwarstwowej: prezentacja (przeglądarka, aplikacja), logika (serwer aplikacji) i dane (baza danych). Do której warstwy należy każdy element? Potem: klient–serwer czy peer-to-peer?</p>
+  <p class="lead">System zapisów na zajęcia w architekturze trójwarstwowej: prezentacja (przeglądarka, aplikacja), logika (serwer aplikacji) i dane (baza danych). Do której warstwy należy każdy element? Potem: klient–serwer czy peer-to-peer?</p>
 
   <div class="card">
     <div class="trzywarstwy" aria-hidden="true"><div class="wa wa-p">prezentacja</div><span>⇄</span><div class="wa wa-l">logika</div><span>⇄</span><div class="wa wa-d">dane</div></div>
@@ -849,27 +852,27 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
     <h3>Do przemyślenia</h3>
     <ol>
       <li>Przycisk „Zapisz” jest wyszarzony, gdy brak miejsc. Czy to wystarczy, żeby nikt nie zapisał się ponad limit? Dlaczego?
-        <details class="odp"><summary>Wskazówka</summary><div>Czy wszystko, co dzieje się w przeglądarce, jest pod kontrolą twórców systemu?</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Nie. Przycisk to tylko warstwa prezentacji, a ją użytkownik może obejść, np. wysyłając żądanie bezpośrednio do serwera. Do tego dwie osoby mogą kliknąć „Zapisz” w tej samej chwili, gdy zostało jedno miejsce. Limit musi sprawdzać warstwa logiki albo baza danych, w jednej niepodzielnej operacji.</div></details>
+        <details class="odp"><summary>Wskazówka</summary><div>Czy wszystko, co dzieje się w przeglądarce, jest pod kontrolą twórców systemu?</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Nie. Przycisk to tylko warstwa prezentacji, a ją użytkownik może obejść, np. wysyłając żądanie bezpośrednio do serwera. Do tego dwie osoby mogą kliknąć „Zapisz” w tej samej chwili, gdy zostało jedno miejsce. Limit musi sprawdzać warstwa logiki albo baza danych, w jednej niepodzielnej operacji.</div></details>
       </li>
-      <li>Jupyter w przeglądarce i jądro Pythona działają na tym samym laptopie. Co tu jest klientem, a co serwerem?
-        <details class="odp"><summary>Wskazówka</summary><div>Klient i serwer to role w komunikacji, a nie osobne komputery.</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Przeglądarka z Jupyterem jest klientem: wysyła kod i wyświetla wyniki. Jądro Pythona jest serwerem: czeka na żądania, wykonuje kod i odsyła wynik. To, że oba działają na jednym laptopie, nie zmienia ról.</div></details>
+      <li>Jupyter w przeglądarce i jądro Pythona działają na tym samym laptopie. Co tu jest klientem, a co serwerem?
+        <details class="odp"><summary>Wskazówka</summary><div>Klient i serwer to role w komunikacji, a nie osobne komputery.</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Przeglądarka z Jupyterem jest klientem: wysyła kod i wyświetla wyniki. Jądro Pythona jest serwerem: czeka na żądania, wykonuje kod i odsyła wynik. To, że oba działają na jednym laptopie, nie zmienia ról.</div></details>
       </li>
-      <li>Zespół trzech osób buduje system zapisów dla jednego wydziału. Monolit czy mikroserwisy? A dla całego kraju i trzydziestu zespołów?
-        <details class="odp"><summary>Wskazówka</summary><div>Co kosztuje koordynacja wielu małych usług, a co jeden duży program, nad którym pracuje wiele zespołów?</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Dla trzech osób i jednego wydziału lepszy jest zwykle monolit: jeden program łatwiej zbudować, testować i wdrażać, a mikroserwisy dodałyby tylko koszt komunikacji i utrzymania. Dla całego kraju i 30 zespołów mikroserwisy pozwalają zespołom pracować i wdrażać niezależnie oraz skalować tylko te części, które są obciążone.</div></details>
+      <li>Zespół trzech osób buduje system zapisów dla jednego wydziału. Monolit czy mikroserwisy? A dla całego kraju i trzydziestu zespołów?
+        <details class="odp"><summary>Wskazówka</summary><div>Co kosztuje koordynacja wielu małych usług, a co jeden duży program, nad którym pracuje wiele zespołów?</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Dla trzech osób i jednego wydziału lepszy jest zwykle monolit: jeden program łatwiej zbudować, testować i wdrażać, a mikroserwisy dodałyby tylko koszt komunikacji i utrzymania. Dla całego kraju i 30 zespołów mikroserwisy pozwalają zespołom pracować i wdrażać niezależnie oraz skalować tylko te części, które są obciążone.</div></details>
       </li>
     </ol>
   </div>
-  <p class="src">J. F. Kurose, K. W. Ross, <em>Computer Networking: A Top-Down Approach</em>, 8th ed., Pearson 2021, rozdz. 1.2 i 2.1; J. G. Brookshear, D. Brylow, <em>Computer Science: An Overview</em>, 13th ed., rozdz. 0 (abstrakcja).</p>
+  <p class="src">J. F. Kurose, K. W. Ross, <em>Computer Networking: A Top-Down Approach</em>, 8th ed., Pearson 2021, rozdz. 1.2 i 2.1; J. G. Brookshear, D. Brylow, <em>Computer Science: An Overview</em>, 13th ed., rozdz. 0 (abstrakcja).</p>
 </section>
 
 <!-- ═══════════════════ 6. WIRTUALIZACJA ═══════════════════ -->
 <section id="v-wirtualizacja" hidden>
   <h2>6. Maszyna wirtualna, kontener, chmura</h2>
-  <p class="lead">Maszyna wirtualna udaje cały komputer i ma własny system. Kontener to proces z „własnym widokiem” plików, sieci i procesów, ale współdzieli jądro gospodarza. Chmura udostępnia jedno i drugie na żądanie.</p>
-  <aside class="pulapka" aria-label="Pułapka"><div><p class="pul-tyt">Pułapka! <span>„bezserwerowe = bez serwerów”</span></p><p>Serwery są — tylko nie Ty nimi zarządzasz; płacisz za każde wywołanie funkcji.</p><p class="pul-zr">Wykład 11, slajd 31</p></div></aside>
+  <p class="lead">Maszyna wirtualna udaje cały komputer i ma własny system. Kontener to proces z „własnym widokiem” plików, sieci i procesów, ale współdzieli jądro gospodarza. Chmura udostępnia jedno i drugie na żądanie.</p>
+  <aside class="pulapka" aria-label="Pułapka"><div><p class="pul-tyt">Pułapka! <span>„bezserwerowe = bez serwerów”</span></p><p>Serwery są — tylko nie Ty nimi zarządzasz; płacisz za każde wywołanie funkcji.</p><p class="pul-zr">Wykład 11, slajd 31</p></div></aside>
 
   <div class="card">
     <h3>Część A: warstwy obok siebie</h3>
@@ -899,7 +902,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 
   <div class="card">
     <h3>Część C: co wybierzesz?</h3>
-    <p class="small muted">Scenariusze są inne niż w zadaniu ze slajdu.</p>
+    <p class="small muted">Scenariusze są inne niż w zadaniu ze slajdu.</p>
     <div class="row" style="justify-content: space-between"><span class="pill" id="scNr"></span><span class="small muted" id="scWynik"></span></div>
     <p class="zad" id="scQ"></p>
     <div class="row odp" id="scOdp"></div>
@@ -911,38 +914,38 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
   <div class="think">
     <h3>Do przemyślenia</h3>
     <ol>
-      <li>W części A zaznacz „wymaga Windows”. Dlaczego kontener na gospodarzu z Linuksem nie pomoże, a maszyna wirtualna tak?
+      <li>W części A zaznacz „wymaga Windows”. Dlaczego kontener na gospodarzu z Linuksem nie pomoże, a maszyna wirtualna tak?
         <details class="odp"><summary>Wskazówka</summary><div>Kontener współdzieli jądro gospodarza. Jakie to jądro?</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Kontener korzysta z jądra gospodarza, a gospodarz ma jądro Linuksa, więc w kontenerze da się uruchomić tylko programy dla Linuksa. Maszyna wirtualna udaje cały komputer, więc można w niej zainstalować własny system z własnym jądrem, także Windows.</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Kontener korzysta z jądra gospodarza, a gospodarz ma jądro Linuksa, więc w kontenerze da się uruchomić tylko programy dla Linuksa. Maszyna wirtualna udaje cały komputer, więc można w niej zainstalować własny system z własnym jądrem, także Windows.</div></details>
       </li>
-      <li>Ile jąder systemu pracuje przy czterech maszynach wirtualnych, a ile przy czterech kontenerach? Co z tego wynika dla pamięci i dla izolacji?
-        <details class="odp"><summary>Wskazówka</summary><div>Policz jądra w części A dla czterech aplikacji w obu kolumnach.</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Przy czterech maszynach wirtualnych pracują 4 jądra, po jednym w każdym systemie gościa (do tego hiperwizor), a przy czterech kontenerach jedno, wspólne jądro gospodarza. Kontenery zajmują więc mniej pamięci i startują szybciej. Maszyny wirtualne są lepiej odizolowane: błąd albo atak na jądro jednej nie dotyka pozostałych, a w kontenerach jądro jest wspólne.</div></details>
+      <li>Ile jąder systemu pracuje przy czterech maszynach wirtualnych, a ile przy czterech kontenerach? Co z tego wynika dla pamięci i dla izolacji?
+        <details class="odp"><summary>Wskazówka</summary><div>Policz jądra w części A dla czterech aplikacji w obu kolumnach.</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Przy czterech maszynach wirtualnych pracują 4 jądra, po jednym w każdym systemie gościa (do tego hiperwizor), a przy czterech kontenerach jedno, wspólne jądro gospodarza. Kontenery zajmują więc mniej pamięci i startują szybciej. Maszyny wirtualne są lepiej odizolowane: błąd albo atak na jądro jednej nie dotyka pozostałych, a w kontenerach jądro jest wspólne.</div></details>
       </li>
-      <li>W tabeli „kto czym zarządza” przy SaaS zostają Ci tylko dane. Dlaczego to nadal Twoja odpowiedzialność?
-        <details class="odp"><summary>Wskazówka</summary><div>Kto decyduje, kto ma dostęp do danych i co do nich trafia?</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Bo dostawca odpowiada za działanie usługi, ale nie za to, jakie dane do niej wkładasz, komu dajesz dostęp i czy masz do tego prawo. Ty decydujesz o kontach i uprawnieniach, kopiach zapasowych, zgodzie osób, których dane dotyczą, i o przepisach (np. RODO). Wyciek przez słabe hasło albo źle udostępniony plik to nadal Twoja odpowiedzialność.</div></details>
+      <li>W tabeli „kto czym zarządza” przy SaaS zostają Ci tylko dane. Dlaczego to nadal Twoja odpowiedzialność?
+        <details class="odp"><summary>Wskazówka</summary><div>Kto decyduje, kto ma dostęp do danych i co do nich trafia?</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Bo dostawca odpowiada za działanie usługi, ale nie za to, jakie dane do niej wkładasz, komu dajesz dostęp i czy masz do tego prawo. Ty decydujesz o kontach i uprawnieniach, kopiach zapasowych, zgodzie osób, których dane dotyczą, i o przepisach (np. RODO). Wyciek przez słabe hasło albo źle udostępniony plik to nadal Twoja odpowiedzialność.</div></details>
       </li>
     </ol>
   </div>
-  <p class="src">G. J. Popek, R. P. Goldberg, Comm. ACM 17(7), 1974, s. 412–421; P. Mell, T. Grance, <em>The NIST Definition of Cloud Computing</em>, NIST SP 800-145, 2011; dokumentacja Dockera (docs.docker.com). Tabela „kto czym zarządza” jest uproszczeniem: granice zależą od konkretnej usługi.</p>
+  <p class="src">G. J. Popek, R. P. Goldberg, Comm. ACM 17(7), 1974, s. 412–421; P. Mell, T. Grance, <em>The NIST Definition of Cloud Computing</em>, NIST SP 800-145, 2011; dokumentacja Dockera (docs.docker.com). Tabela „kto czym zarządza” jest uproszczeniem: granice zależą od konkretnej usługi.</p>
 </section>
 
 <section id="v-ustawienia" hidden>
   <h2>Dla prowadzącego: wspólne wyniki grupy</h2>
-  <p class="lead">Ćwiczenie 3 („Przełączanie zadań u ludzi”) może wysyłać anonimowe wyniki do Formularza Google i pokazywać wyniki całej sali. Bez tej konfiguracji strona działa samodzielnie i nic nie wysyła. Można użyć tego samego formularza co w poprzednich wykładach.</p>
+  <p class="lead">Ćwiczenie 3 („Przełączanie zadań u ludzi”) może wysyłać anonimowe wyniki do Formularza Google i pokazywać wyniki całej sali. Bez tej konfiguracji strona działa samodzielnie i nic nie wysyła. Można użyć tego samego formularza co w poprzednich wykładach.</p>
 
   <div class="card">
-    <h3>Jednorazowe przygotowanie (ok. 10 min)</h3>
+    <h3>Jednorazowe przygotowanie (ok. 10 min)</h3>
     <ol>
-      <li>Utwórz nowy Formularz Google z <strong>czterema pytaniami typu „Krótka odpowiedź”</strong> o nazwach dokładnie: <code>aplikacja</code>, <code>sesja</code>, <code>wariant</code>, <code>wynik</code>. Żadne nie powinno być wymagane.</li>
-      <li>W <strong>Ustawieniach → Odpowiedzi</strong> wyłącz zbieranie adresów e-mail i <strong>ograniczenie do użytkowników SWPS</strong>. Nie włączaj „Ogranicz do 1 odpowiedzi”. Inaczej wysyłka ze strony nie zadziała.</li>
-      <li>W zakładce <strong>Odpowiedzi</strong> kliknij „Połącz z Arkuszami” i utwórz nowy arkusz.</li>
-      <li>W arkuszu: <strong>Plik → Udostępnij → Opublikuj w internecie</strong>. Wybierz arkusz z odpowiedziami i format <strong>CSV</strong>, opublikuj i skopiuj link.</li>
-      <li>W formularzu: <strong>⋮ → Pobierz link wstępnie wypełniony</strong>. Wpisz w pola kolejno <code>APLIKACJA</code>, <code>SESJA</code>, <code>WARIANT</code>, <code>WYNIK</code>, kliknij „Pobierz link” i skopiuj go.</li>
-      <li>Wklej oba linki poniżej, nadaj nazwę sesji i kliknij „Sprawdź”.</li>
+      <li>Utwórz nowy Formularz Google z <strong>czterema pytaniami typu „Krótka odpowiedź”</strong> o nazwach dokładnie: <code>aplikacja</code>, <code>sesja</code>, <code>wariant</code>, <code>wynik</code>. Żadne nie powinno być wymagane.</li>
+      <li>W <strong>Ustawieniach → Odpowiedzi</strong> wyłącz zbieranie adresów e-mail i <strong>ograniczenie do użytkowników SWPS</strong>. Nie włączaj „Ogranicz do 1 odpowiedzi”. Inaczej wysyłka ze strony nie zadziała.</li>
+      <li>W zakładce <strong>Odpowiedzi</strong> kliknij „Połącz z Arkuszami” i utwórz nowy arkusz.</li>
+      <li>W arkuszu: <strong>Plik → Udostępnij → Opublikuj w internecie</strong>. Wybierz arkusz z odpowiedziami i format <strong>CSV</strong>, opublikuj i skopiuj link.</li>
+      <li>W formularzu: <strong>⋮ → Pobierz link wstępnie wypełniony</strong>. Wpisz w pola kolejno <code>APLIKACJA</code>, <code>SESJA</code>, <code>WARIANT</code>, <code>WYNIK</code>, kliknij „Pobierz link” i skopiuj go.</li>
+      <li>Wklej oba linki poniżej, nadaj nazwę sesji i kliknij „Sprawdź”.</li>
     </ol>
-    <p class="small muted">Wysyłane są tylko: nazwa ćwiczenia, nazwa sesji, rodzaj próby (blok jednorodny, powtórzenie, zmiana) i mediana czasu reakcji w ms — trzy wiersze na osobę. Opublikowany CSV jest publiczny, więc nie dodawaj do formularza pytań o dane osobowe.</p>
+    <p class="small muted">Wysyłane są tylko: nazwa ćwiczenia, nazwa sesji, rodzaj próby (blok jednorodny, powtórzenie, zmiana) i mediana czasu reakcji w ms — trzy wiersze na osobę. Opublikowany CSV jest publiczny, więc nie dodawaj do formularza pytań o dane osobowe.</p>
   </div>
 
   <div class="card">
@@ -976,7 +979,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 
   <div class="card" id="sLinksCard" hidden>
     <h3>Linki dla studentów (tryb grupowy)</h3>
-    <p class="small muted">Te linki włączają wysyłanie wyników i wykresy sali. Pokaż je na slajdzie (najlepiej jako kod QR). Zwykły adres strony, bez parametru <code>cfg</code>, działa bez wysyłania.</p>
+    <p class="small muted">Te linki włączają wysyłanie wyników i wykresy sali. Pokaż je na slajdzie (najlepiej jako kod QR). Zwykły adres strony, bez parametru <code>cfg</code>, działa bez wysyłania.</p>
     <div class="field"><label for="sLink0">Przełączanie zadań u ludzi</label><div class="row"><input id="sLink0" type="text" readonly style="flex:1"><button type="button" class="btn small" data-copy="sLink0">Kopiuj</button></div></div>
   </div>
 </section>
@@ -985,7 +988,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 
 <footer>
   <div class="wrap">
-    <p>Wprowadzenie do informatyki · dr Paweł Róg · Uniwersytet SWPS. Strona działa offline. Wysyła dane wyłącznie w trybie grupowym, i to tylko anonimowe wyniki.</p>
+    <p>Wprowadzenie do informatyki · dr Paweł Róg · Uniwersytet SWPS. Strona działa offline. Wysyła dane wyłącznie w trybie grupowym, i to tylko anonimowe wyniki.</p>
     <p><a href="#ustawienia">Dla prowadzącego: wspólne wyniki grupy</a></p>
   </div>
 </footer>

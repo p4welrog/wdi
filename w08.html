@@ -71,16 +71,18 @@ code, .mono { font-family: var(--mono); }
 .top .lft { display: flex; align-items: baseline; gap: 6px 14px; flex-wrap: wrap; min-width: 0; }
 html { scroll-padding-top: 96px; }
 @media (max-width: 560px) { html { scroll-padding-top: 124px; } }
-.home { color: inherit; opacity: .85; text-decoration: none; font-size: .85rem; white-space: nowrap; }
+.home { color: inherit; opacity: .85; text-decoration: none; font-size: .86rem; white-space: nowrap; }
 .home:hover, .home:focus-visible { opacity: 1; text-decoration: underline; }
-.badge { font-size: .78rem; padding: 3px 9px; border-radius: 99px; background: rgba(255,255,255,.18); color: inherit; text-decoration: none; white-space: nowrap; }
+.badge { font-size: .86rem; padding: 3px 9px; border-radius: 99px; background: rgba(255,255,255,.18); color: inherit; text-decoration: none; white-space: nowrap; }
 .tabs { display: flex; gap: 4px; overflow-x: auto; padding-bottom: 8px; scrollbar-width: none; }
 .tabs::-webkit-scrollbar { display: none; }
 .tabs a { color: inherit; text-decoration: none; padding: 6px 12px; border-radius: 99px; white-space: nowrap; font-size: .92rem; opacity: .85; }
 .tabs a[aria-current="page"] { background: var(--head-ink); color: var(--head-bg); opacity: 1; font-weight: 600; }
 .tabs a:focus-visible { outline: 2px solid var(--head-ink); outline-offset: 2px; }
 
-main { padding-top: 22px; padding-bottom: 40px; }
+main.wrap { padding-top: 28px; padding-bottom: 40px; }
+body > footer { border-top: 1px solid var(--border); color: var(--muted); font-size: .9rem; padding: 18px 0 28px; }
+body > footer p { margin: 0 0 .4em; }
 .lead { font-size: 1.05rem; color: var(--text-2); text-wrap: pretty; }
 
 /* ───────── Karty ───────── */
@@ -92,20 +94,21 @@ main { padding-top: 22px; padding-bottom: 40px; }
 .tile .num { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-weight: 700; margin-bottom: 8px; }
 .tile h3 { margin-bottom: .3em; }
 .tile p { color: var(--text-2); margin: 0; font-size: .94rem; }
-.tile .meta { margin-top: 8px; font-size: .82rem; color: var(--muted); }
+.tile .meta { margin-top: 8px; font-size: .86rem; color: var(--muted); }
 
 .think { background: var(--amber-soft); border-left: 4px solid var(--amber); border-radius: 0 var(--radius) var(--radius) 0; padding: 12px 16px; margin: 14px 0; }
-.think h3 { color: var(--amber); font-size: .82rem; letter-spacing: .04em; text-transform: uppercase; margin-bottom: .4em; }
+.think h3 { color: var(--amber); font-size: .86rem; letter-spacing: .04em; text-transform: uppercase; margin-bottom: .4em; }
 .think ol, .think ul { margin: 0; padding-left: 1.2em; }
+.think li + li { margin-top: .7em; }
 .think details.odp { margin: 4px 0 2px; }
-.think details.odp summary { cursor: pointer; color: var(--amber); font-weight: 600; font-size: .85rem; }
+.think details.odp summary { cursor: pointer; color: var(--amber); font-weight: 600; font-size: .86rem; }
 .think details.odp > div { color: var(--text-2); font-size: .93rem; margin: .3em 0 .5em; }
 .przyp { background: var(--surface); border: 1px dashed var(--border); border-radius: var(--radius); padding: 8px 14px; margin: 10px 0; }
 .przyp summary { cursor: pointer; color: var(--accent); font-weight: 600; font-size: .92rem; }
 .przyp ul { margin: .5em 0 0; padding-left: 1.2em; color: var(--text-2); font-size: .95rem; }
 .przyp li { margin: 3px 0; }
 .note { background: var(--accent-soft); border-radius: var(--radius); padding: 10px 14px; font-size: .92rem; color: var(--text-2); margin: 10px 0; }
-.src { font-size: .8rem; color: var(--muted); margin-top: 18px; }
+.src { font-size: .86rem; color: var(--muted); margin-top: 18px; }
 
 /* ───────── Formularze i przyciski ───────── */
 label { font-weight: 500; }
@@ -124,33 +127,33 @@ input:focus-visible, textarea:focus-visible, select:focus-visible, button:focus-
 .seg { display: inline-flex; border: 1px solid var(--border); border-radius: 99px; padding: 3px; background: var(--surface-2); flex-wrap: wrap; }
 .seg button { font: inherit; border: 0; background: transparent; color: var(--text-2); padding: 6px 14px; border-radius: 99px; cursor: pointer; min-height: 36px; }
 .seg button[aria-pressed="true"] { background: var(--surface); color: var(--accent); font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,.12); }
-.err { color: var(--bad); font-size: .9rem; }
+.err { color: var(--bad); font-size: .90rem; }
 .ok { color: var(--good); }
 
 .stats { display: flex; flex-wrap: wrap; gap: 10px 24px; margin: 6px 0 10px; }
-.stat .k { font-size: .78rem; color: var(--muted); }
+.stat .k { font-size: .86rem; color: var(--muted); }
 .stat .v { font-size: 1.35rem; font-weight: 600; font-variant-numeric: tabular-nums; }
 
 /* Słupki poziome (HTML) */
 .hbars { display: grid; gap: 8px; }
 .hbar { display: grid; grid-template-columns: minmax(150px, 34%) 1fr; gap: 10px; align-items: center; }
-.hbar .lab { font-size: .9rem; color: var(--text-2); }
+.hbar .lab { font-size: .90rem; color: var(--text-2); }
 .hbar .track { position: relative; height: 22px; }
 .hbar .fill { position: absolute; left: 0; top: 3px; height: 16px; background: var(--s1); border-radius: 0 4px 4px 0; min-width: 2px; }
-.hbar .val { position: absolute; top: 0; font-size: .85rem; font-variant-numeric: tabular-nums; color: var(--text); white-space: nowrap; line-height: 22px; }
+.hbar .val { position: absolute; top: 0; font-size: .86rem; font-variant-numeric: tabular-nums; color: var(--text); white-space: nowrap; line-height: 22px; }
 @media (max-width: 560px) { .hbar { grid-template-columns: 1fr; gap: 2px; } }
 
 /* Tabela */
-table.t { border-collapse: collapse; width: 100%; font-size: .9rem; }
+table.t { border-collapse: collapse; width: 100%; font-size: .90rem; }
 table.t th, table.t td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--border); vertical-align: middle; }
-table.t th { color: var(--muted); font-weight: 600; font-size: .8rem; }
+table.t th { color: var(--muted); font-weight: 600; font-size: .86rem; }
 table.t td.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .scroll-x { overflow-x: auto; }
 @media (max-width: 640px) {
   table.stack thead { display: none; }
   table.stack tr { display: block; border-bottom: 1px solid var(--border); padding: 8px 0; }
   table.stack td { display: grid; grid-template-columns: 9.5em 1fr; gap: 8px; border: 0; padding: 2px 0; text-align: left !important; }
-  table.stack td::before { content: attr(data-l); color: var(--muted); font-size: .8rem; }
+  table.stack td::before { content: attr(data-l); color: var(--muted); font-size: .86rem; }
   table.stack td:first-child { font-weight: 600; grid-template-columns: 1fr; }
   table.stack td:first-child::before { content: none; }
   table.stack td:empty { display: none; }
@@ -159,7 +162,7 @@ table.t td.n { text-align: right; font-variant-numeric: tabular-nums; white-spac
 
 /* ───────── Wspólne elementy (jak w W05) ───────── */
 .dirty { color: var(--amber); font-size: .88rem; }
-.errlist { margin: 6px 0 0; padding-left: 1.2em; color: var(--bad); font-size: .9rem; }
+.errlist { margin: 6px 0 0; padding-left: 1.2em; color: var(--bad); font-size: .90rem; }
 .alert { border-radius: 8px; padding: 8px 12px; font-size: .92rem; margin: 6px 0; }
 .alert.bad { background: var(--bad-soft); color: var(--bad); }
 .alert.warn { background: var(--amber-soft); color: var(--amber); }
@@ -177,7 +180,7 @@ table.t td.n { text-align: right; font-variant-numeric: tabular-nums; white-spac
 .res td.okc { color: var(--good); font-weight: 700; }
 .res td.badc { color: var(--bad); font-weight: 700; }
 .res td.mono { font-family: var(--mono); }
-.pill { display: inline-block; font-size: .78rem; padding: 2px 9px; border-radius: 99px; background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.pill { display: inline-block; font-size: .86rem; padding: 2px 9px; border-radius: 99px; background: var(--accent-soft); color: var(--accent); font-weight: 600; }
 .pill.ok { background: var(--good-soft); color: var(--good); }
 details.ref { margin-top: 10px; }
 details.ref summary { cursor: pointer; font-weight: 600; color: var(--accent); }
@@ -208,14 +211,14 @@ input.liczba { width: 9em; font-family: var(--mono); }
 .el { font-family: var(--mono); font-weight: 700; padding: 6px 12px; border-radius: 8px; background: var(--accent-soft); color: var(--accent); text-align: center; border: 1.5px solid transparent; }
 .el.wierzch { border-color: var(--accent); }
 .el.nowy { background: var(--hl); color: var(--hl-ink); }
-.pusty { color: var(--muted); font-size: .85rem; font-style: italic; padding: 4px; }
+.pusty { color: var(--muted); font-size: .86rem; font-style: italic; padding: 4px; }
 .ops { font-size: 1rem; line-height: 1.7; background: var(--surface-2); padding: 8px 12px; border-radius: 8px; }
 
 
 /* ───────── W08: sortownia ───────── */
 .slupki { display: flex; align-items: flex-end; gap: 3px; height: 230px; padding: 8px 6px 0; border-bottom: 2px solid var(--border); margin-top: 8px; }
 .slupki .sl { flex: 1 1 0; min-width: 4px; background: var(--accent-soft); border: 1.5px solid var(--accent); border-bottom: 0; border-radius: 4px 4px 0 0; position: relative; display: flex; justify-content: center; align-items: flex-end; transition: height .12s; }
-.slupki .sl span { font: 600 .72rem var(--mono); color: var(--accent); padding-bottom: 2px; }
+.slupki .sl span { font: 600 .82rem var(--mono); color: var(--accent); padding-bottom: 2px; }
 .slupki .sl.cmp { background: var(--hl); border-color: var(--amber); }
 .slupki .sl.cmp span { color: var(--hl-ink); }
 .slupki .sl.zap { background: var(--s2); border-color: var(--s2); }
@@ -224,7 +227,7 @@ input.liczba { width: 9em; font-family: var(--mono); }
 .slupki .sl.fix span { color: var(--good); }
 .slupki .sl.poza { opacity: .35; }
 .slupki .sl.os { box-shadow: inset 0 0 0 2px var(--bad); }
-.legenda { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: .82rem; color: var(--text-2); margin-top: 6px; }
+.legenda { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: .86rem; color: var(--text-2); margin-top: 6px; }
 .legenda i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; margin-right: 4px; border: 1.5px solid; }
 .lg-cmp { background: var(--hl); border-color: var(--amber) !important; }
 .lg-zap { background: var(--s2); border-color: var(--s2) !important; }
@@ -236,7 +239,7 @@ input.liczba { width: 9em; font-family: var(--mono); }
 .odwazniki { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; }
 .odw { font: 700 1.3rem var(--mono); width: 64px; height: 64px; border-radius: 12px; border: 2px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; position: relative; }
 .odw[aria-pressed="true"] { border-color: var(--amber); background: var(--hl); color: var(--hl-ink); }
-.odw small { position: absolute; bottom: 3px; left: 0; right: 0; font-size: .68rem; font-weight: 600; color: var(--muted); }
+.odw small { position: absolute; bottom: 3px; left: 0; right: 0; font-size: .76rem; font-weight: 600; color: var(--muted); }
 .odw:disabled { cursor: default; opacity: 1; }
 .dziennik { font: .95rem/1.7 var(--mono); background: var(--surface-2); border-radius: 8px; padding: 6px 12px; min-height: 2.2em; }
 .pasek { height: 14px; background: var(--surface-2); border-radius: 99px; overflow: hidden; border: 1px solid var(--border); }
@@ -246,12 +249,12 @@ input.liczba { width: 9em; font-family: var(--mono); }
 /* ───────── W08: kopiec ───────── */
 .tablica { display: flex; flex-wrap: wrap; gap: 3px; margin: 8px 0; }
 .tablica .kom { min-width: 46px; text-align: center; border: 1.5px solid var(--border); border-radius: 8px; padding: 2px 4px; background: var(--surface); }
-.tablica .kom .ix { font: .7rem var(--mono); color: var(--muted); }
+.tablica .kom .ix { font: .82rem var(--mono); color: var(--muted); }
 .tablica .kom .wv { font: 700 1.05rem var(--mono); }
 .tablica .kom.hl { background: var(--hl); border-color: var(--amber); color: var(--hl-ink); }
 .tablica .kom.hl .ix { color: var(--hl-ink); }
 .tablica .kom.wyj { background: var(--good-soft); border-color: var(--good); }
-svg.drz { display: block; width: 100%; height: auto; max-width: 720px; }
+svg.drz { display: block; width: 100%; min-width: 600px; height: auto; max-width: 720px; }
 svg.drz line { stroke: var(--border); stroke-width: 1.5; }
 svg.drz circle { fill: var(--surface); stroke: var(--accent); stroke-width: 1.5; }
 svg.drz text { fill: var(--text); font: 600 13px var(--mono); text-anchor: middle; dominant-baseline: central; }
@@ -266,13 +269,13 @@ svg.drz line.sc { stroke: var(--accent); stroke-width: 3; }
 /* ───────── W08: przegródki ───────── */
 .przegrodki { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 4px; margin: 10px 0; }
 .przeg { border: 1.5px solid var(--border); border-top: 0; border-radius: 0 0 8px 8px; min-height: 120px; display: flex; flex-direction: column-reverse; gap: 3px; padding: 4px 2px; align-items: stretch; }
-.przeg-nr { text-align: center; font: 700 .9rem var(--mono); color: var(--muted); }
-.liczba-r { font: 600 .82rem var(--mono); text-align: center; border-radius: 6px; padding: 2px 0; background: var(--accent-soft); color: var(--accent); }
+.przeg-nr { text-align: center; font: 700 .90rem var(--mono); color: var(--muted); }
+.liczba-r { font: 600 .86rem var(--mono); text-align: center; border-radius: 6px; padding: 2px 0; background: var(--accent-soft); color: var(--accent); }
 .liczba-r b { color: var(--s2); }
 .liczba-r.nowa { background: var(--hl); color: var(--hl-ink); }
 .ciag { display: flex; flex-wrap: wrap; gap: 6px; }
 .ciag .liczba-r { padding: 4px 10px; font-size: 1rem; }
-@media (max-width: 560px) { .liczba-r { font-size: .68rem; } .przeg { min-height: 100px; } }
+@media (max-width: 560px) { .liczba-r { font-size: .76rem; } .przeg { min-height: 100px; } }
 
 /* ───────── W08: ranking ───────── */
 .para { display: grid; grid-template-columns: 1fr auto 1fr; gap: 14px; align-items: center; margin: 14px 0; }
@@ -296,11 +299,11 @@ svg.drz line.sc { stroke: var(--accent); stroke-width: 3; }
 .material a { display: grid; grid-template-columns: 34px 1fr; column-gap: 12px; align-items: center; padding: 12px 14px; border: 1px solid transparent; border-radius: 12px; background: var(--accent-soft); color: var(--text); text-decoration: none; }
 .material svg { width: 34px; height: 34px; color: var(--accent); }
 .material b { display: block; color: var(--accent); }
-.material small { display: block; font-size: .875rem; line-height: 1.4; color: var(--text-2); }
+.material small { display: block; font-size: .88rem; line-height: 1.4; color: var(--text-2); }
 .material a:hover { border-color: var(--accent); }
 .material a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 @media (max-width: 600px) { .material { grid-template-columns: 1fr; gap: 10px; } }
-svg.mp { display: block; width: 100%; min-width: 760px; height: auto; margin: 4px 0; touch-action: manipulation; }
+svg.mp { display: block; width: 100%; min-width: 900px; height: auto; margin: 4px 0; touch-action: manipulation; }
 svg.mp .kr { stroke: var(--muted); stroke-width: 1.6; fill: none; transition: opacity .15s; }
 svg.mp .kr.petla { stroke-dasharray: 6 4; }
 svg.mp .et { fill: var(--text-2); font: italic 12.5px var(--font); text-anchor: middle; dominant-baseline: central; paint-order: stroke; stroke: var(--surface); stroke-width: 5px; stroke-linejoin: round; pointer-events: none; transition: opacity .15s; }
@@ -328,13 +331,13 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 .mpleg > span:not([hidden]) { display: inline-flex; align-items: center; gap: 7px; }
 .mpleg i { width: 28px; height: 15px; border: 1.6px solid var(--accent); border-radius: 4px; background: var(--surface); }
 .mpleg i.poza { border-color: var(--muted); border-radius: 99px; background: var(--surface-2); }
-.mppoza { margin-left: 8px; font-size: .72rem; padding: 2px 9px; border-radius: 99px; background: var(--surface-2); color: var(--muted); font-weight: 600; white-space: nowrap; vertical-align: middle; }
+.mppoza { margin-left: 8px; font-size: .82rem; padding: 2px 9px; border-radius: 99px; background: var(--surface-2); color: var(--muted); font-weight: 600; white-space: nowrap; vertical-align: middle; }
 .mpinfo { min-height: 120px; }
 .mpinfo h3 { margin-bottom: .35em; }
 .mpinfo ul { margin: .3em 0 .6em; padding-left: 1.2em; }
 .mpinfo li { margin: .15em 0; }
 .mplinki { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
-.mplinki a, .mplinki span { display: inline-block; font-size: .9rem; padding: 4px 10px; border-radius: 99px; border: 1px solid var(--border); text-decoration: none; }
+.mplinki a, .mplinki span { display: inline-block; font-size: .90rem; padding: 4px 10px; border-radius: 99px; border: 1px solid var(--border); text-decoration: none; }
 .mplinki a.mod { background: var(--accent-soft); border-color: var(--accent); font-weight: 600; }
 .mplinki span { color: var(--muted); }
 .mppola { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px 14px; margin: 8px 0; }
@@ -343,7 +346,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 .mppola input { width: 100%; }
 .mppola input.dobrze { border-color: var(--good); background: var(--good-soft); }
 .mppola input.zle { border-color: var(--bad); background: var(--bad-soft); }
-.mppola .pod { font-size: .82rem; color: var(--muted); min-height: 1.2em; }
+.mppola .pod { font-size: .86rem; color: var(--muted); min-height: 1.2em; }
 .mpzdania { columns: 2 320px; column-gap: 28px; padding-left: 1.2em; margin: 6px 0 0; }
 .mpzdania li { break-inside: avoid; margin: .15em 0; }
 
@@ -455,9 +458,9 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 .pulapka .ax-postac { width: 54px; flex: none; margin-top: -2px; }
 .pulapka > div:last-child { min-width: 0; }
 .pulapka p { margin: 0; font-size: .95rem; }
-.pulapka .pul-tyt { color: var(--bad); font-weight: 700; font-size: .82rem; letter-spacing: .04em; text-transform: uppercase; margin-bottom: 2px; }
+.pulapka .pul-tyt { color: var(--bad); font-weight: 700; font-size: .86rem; letter-spacing: .04em; text-transform: uppercase; margin-bottom: 2px; }
 .pulapka .pul-tyt span { text-transform: none; letter-spacing: 0; font-weight: 600; }
-.pulapka .pul-zr { color: var(--muted); font-size: .8rem; margin-top: 4px; }
+.pulapka .pul-zr { color: var(--muted); font-size: .86rem; margin-top: 4px; }
 .pulapka code { font-family: var(--mono); font-size: .88em; background: var(--surface); border-radius: 4px; padding: 0 4px; white-space: nowrap; }
 @media (max-width: 480px) { .pulapka .ax-postac { width: 42px; } }
 </style>
@@ -489,24 +492,24 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 <!-- ═══════════════════ START ═══════════════════ -->
 <section id="v-start">
   <h1>Sortowanie: ćwiczenia</h1>
-  <div class="ax-powitanie"><div class="ax-postac"><svg class="akson" viewBox="-150 -185 300 340" data-stan="spoczynek" aria-hidden="true" focusable="false"><ellipse class="cien" cx="20" cy="140" rx="70" ry="7"/><g class="cialo"><g class="ogon"><path class="g" d="M50.0 60.0 C95.0 70.0 75.0 115.0 105.0 120.0" stroke-width="9.38"/><path class="impuls" pathLength="1" d="M50.0 60.0 C95.0 70.0 75.0 115.0 105.0 120.0" stroke-width="13.64"/><rect class="mielina" x="70.0" y="72.0" width="26" height="12" rx="5" transform="rotate(60 83.0 78.0)" stroke-width="4.26"/><rect class="mielina" x="79.0" y="100.0" width="26" height="12" rx="5" transform="rotate(85 92.0 106.0)" stroke-width="4.26"/><path class="g" d="M105.0 120.0 L93.0 132.0" stroke-width="6.82"/><circle class="gf" cx="93.0" cy="132.0" r="4.5"/><path class="g" d="M105.0 120.0 L110.0 132.0" stroke-width="6.82"/><circle class="gf" cx="110.0" cy="132.0" r="4.5"/><path class="g" d="M105.0 120.0 L125.0 132.0" stroke-width="6.82"/><circle class="gf" cx="125.0" cy="132.0" r="4.5"/></g><g class="m m-neutralna"><path class="g" d="M-52.0 -60.0 Q-74.0 -80.0 -62.0 -102.0" stroke-width="6.82"/><path class="g" d="M-62.0 -102.0 L-48.6 -108.7" stroke-width="5.12"/><path class="g" d="M-62.0 -102.0 L-63.7 -116.9" stroke-width="5.12"/><path class="g" d="M50.0 -62.0 Q66.0 -78.0 50.0 -94.0" stroke-width="6.82"/><path class="g" d="M50.0 -94.0 L47.4 -108.8" stroke-width="5.12"/><path class="g" d="M50.0 -94.0 L35.2 -96.6" stroke-width="5.12"/><path class="g" d="M-62.0 50.0 Q-76.0 66.0 -90.0 82.0" stroke-width="6.82"/><path class="g" d="M-90.0 82.0 L-104.6 85.6" stroke-width="5.12"/><path class="g" d="M-90.0 82.0 L-91.6 96.9" stroke-width="5.12"/></g><g class="m m-zadowolona"><path class="g" d="M-50.0 -62.0 Q-62.0 -86.0 -44.0 -106.0" stroke-width="6.82"/><path class="g" d="M-44.0 -106.0 L-29.4 -109.4" stroke-width="5.12"/><path class="g" d="M-44.0 -106.0 L-42.2 -120.9" stroke-width="5.12"/><path class="g" d="M48.0 -64.0 Q60.0 -90.0 52.0 -112.0" stroke-width="6.82"/><path class="g" d="M52.0 -112.0 L55.9 -126.5" stroke-width="5.12"/><path class="g" d="M52.0 -112.0 L39.7 -120.6" stroke-width="5.12"/><path class="g" d="M-66.0 45.0 Q-86.0 50.0 -98.0 66.0" stroke-width="6.82"/><path class="g" d="M-98.0 66.0 L-112.3 70.7" stroke-width="5.12"/><path class="g" d="M-98.0 66.0 L-98.5 81.0" stroke-width="5.12"/></g><g class="m m-zdziwiona"><path class="g" d="M-42.0 -68.0 Q-46.0 -92.0 -40.0 -116.0" stroke-width="6.82"/><path class="g" d="M-40.0 -116.0 L-28.7 -125.8" stroke-width="5.12"/><path class="g" d="M-40.0 -116.0 L-45.4 -130.0" stroke-width="5.12"/><path class="g" d="M44.0 -66.0 Q50.0 -88.0 48.0 -112.0" stroke-width="6.82"/><path class="g" d="M48.0 -112.0 L55.6 -125.0" stroke-width="5.12"/><path class="g" d="M48.0 -112.0 L38.4 -123.5" stroke-width="5.12"/><path class="g" d="M-68.0 42.0 Q-90.0 44.0 -102.0 50.0" stroke-width="6.82"/><path class="g" d="M-102.0 50.0 L-116.8 47.8" stroke-width="5.12"/><path class="g" d="M-102.0 50.0 L-109.1 63.2" stroke-width="5.12"/></g><g class="m m-ostrzegajaca"><path class="g" d="M-54.0 -58.0 Q-78.0 -70.0 -86.0 -90.0" stroke-width="6.82"/><path class="g" d="M-86.0 -90.0 L-82.6 -104.6" stroke-width="5.12"/><path class="g" d="M-86.0 -90.0 L-98.6 -98.2" stroke-width="5.12"/><path class="g" d="M46.0 -64.0 Q56.0 -80.0 42.0 -92.0" stroke-width="6.82"/><path class="g" d="M42.0 -92.0 L38.3 -106.5" stroke-width="5.12"/><path class="g" d="M42.0 -92.0 L27.1 -93.5" stroke-width="5.12"/><path class="g" d="M-60.0 52.0 Q-70.0 72.0 -76.0 92.0" stroke-width="6.82"/><path class="g" d="M-76.0 92.0 L-87.8 101.3" stroke-width="5.12"/><path class="g" d="M-76.0 92.0 L-71.3 106.2" stroke-width="5.12"/></g><g class="antena"><path class="g" d="M0.0 -76.0 C-8.0 -105.0 25.0 -112.0 18.0 -132.0" stroke-width="8.53"/><path class="g" d="M5.0 -100.0 L-16.0 -118.0" stroke-width="6.39"/><circle class="kolbka" cx="18.0" cy="-136.0" r="12.0" stroke-width="4.26"/><g class="promienie"><path class="c" d="M34.5 -145.5 L43.1 -150.5" stroke-width="5.12"/><path class="c" d="M18.0 -155.0 L18.0 -165.0" stroke-width="5.12"/><path class="c" d="M1.5 -145.5 L-7.1 -150.5" stroke-width="5.12"/></g></g><g class="m m-neutralna"><g class="ra-l"><path class="g" d="M-72.0 10.0 C-100.0 25.0 -100.0 25.0 -110.0 50.0" stroke-width="8.53"/><path class="g" d="M-110.0 50.0 L-122.6 58.2" stroke-width="5.97"/><path class="g" d="M-110.0 50.0 L-106.6 64.6" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 10.0 C100.0 20.0 100.0 20.0 112.0 45.0" stroke-width="8.53"/><path class="g" d="M112.0 45.0 L109.6 59.8" stroke-width="5.97"/><path class="g" d="M112.0 45.0 L125.1 52.4" stroke-width="5.97"/></g></g><g class="m m-zadowolona"><g class="ra-l"><path class="g" d="M-72.0 5.0 C-100.0 -10.0 -100.0 -10.0 -105.0 -45.0" stroke-width="8.53"/><path class="g" d="M-105.0 -45.0 L-98.2 -58.4" stroke-width="5.97"/><path class="g" d="M-105.0 -45.0 L-115.3 -55.9" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 5.0 C100.0 -5.0 100.0 -5.0 110.0 -35.0" stroke-width="8.53"/><path class="g" d="M110.0 -35.0 L122.0 -43.9" stroke-width="5.97"/><path class="g" d="M110.0 -35.0 L105.7 -49.4" stroke-width="5.97"/></g></g><g class="m m-zdziwiona"><g class="ra-l"><path class="g" d="M-72.0 -5.0 C-100.0 -50.0 -100.0 -50.0 -95.0 -85.0" stroke-width="8.53"/><path class="g" d="M-95.0 -85.0 L-84.7 -95.9" stroke-width="5.97"/><path class="g" d="M-95.0 -85.0 L-101.8 -98.4" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 -5.0 C100.0 -50.0 100.0 -50.0 95.0 -85.0" stroke-width="8.53"/><path class="g" d="M95.0 -85.0 L101.8 -98.4" stroke-width="5.97"/><path class="g" d="M95.0 -85.0 L84.7 -95.9" stroke-width="5.97"/></g></g><g class="m m-ostrzegajaca"><g class="ra-l"><path class="g" d="M-72.0 10.0 C-100.0 30.0 -100.0 30.0 -110.0 55.0" stroke-width="8.53"/><path class="g" d="M-110.0 55.0 L-122.6 63.2" stroke-width="5.97"/><path class="g" d="M-110.0 55.0 L-106.6 69.6" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 -5.0 C105.0 -20.0 100.0 -60.0 100.0 -95.0" stroke-width="8.53"/><g class="palec"><path class="g" d="M100.0 -95.0 L100.0 -122.0" stroke-width="7.67"/><path class="g" d="M100.0 -95.0 L114.0 -107.0" stroke-width="6.39"/></g></g></g><ellipse class="soma" cx="0" cy="0" rx="80" ry="78" stroke-width="6.39"/><g class="m m-neutralna twarz"><g class="oczy"><g class="zr"><circle class="tf" cx="-32.0" cy="-10.0" r="10.0"/><circle class="bf" cx="-28.5" cy="-14.0" r="3.0"/><circle class="tf" cx="32.0" cy="-10.0" r="10.0"/><circle class="bf" cx="35.5" cy="-14.0" r="3.0"/></g></g><path class="t" d="M-20.0 22.0 C-8.0 32.0 8.0 32.0 20.0 22.0" stroke-width="6.82"/></g><g class="m m-zadowolona twarz"><path class="t" d="M-45.0 -10.0 A13.0 13.0 0 0 1 -19.0 -10.0" stroke-width="7.67"/><path class="t" d="M19.0 -10.0 A13.0 13.0 0 0 1 45.0 -10.0" stroke-width="7.67"/><path class="t" d="M-28.0 20.0 C-12.0 45.0 12.0 45.0 28.0 20.0" stroke-width="7.67"/></g><g class="m m-zdziwiona twarz"><g class="oczy"><circle class="bialko" cx="-32.0" cy="-10.0" r="15.0" stroke-width="5.12"/><g class="zr"><circle class="tf" cx="-32.0" cy="-10.0" r="7.0"/></g><circle class="bialko" cx="32.0" cy="-10.0" r="15.0" stroke-width="5.12"/><g class="zr"><circle class="tf" cx="32.0" cy="-10.0" r="7.0"/></g></g><g class="brew"><path class="t" d="M-47.0 -37.0 A16.0 16.0 0 0 1 -16.9 -37.0" stroke-width="5.97"/></g><g class="brew"><path class="t" d="M17.0 -37.0 A16.0 16.0 0 0 1 47.1 -37.0" stroke-width="5.97"/></g><ellipse class="tf usta-o" cx="0" cy="28" rx="9" ry="12"/></g><g class="m m-ostrzegajaca twarz"><g class="oczy"><circle class="tf" cx="-32.0" cy="-10.0" r="9.0"/><circle class="tf" cx="32.0" cy="-10.0" r="9.0"/></g><path class="t" d="M-49.0 -35.0 L-18.0 -25.0" stroke-width="7.67"/><path class="t" d="M49.0 -35.0 L18.0 -25.0" stroke-width="7.67"/><path class="t" d="M-20.0 28.0 L20.0 28.0" stroke-width="7.67"/></g></g></svg></div><p class="lead">Ćwiczenia do wykładu 8, w kolejności slajdów. Działają w przeglądarce, także bez internetu, i niczego nie wysyłają, chyba że prowadzący włączy tryb grupowy.</p></div>
+  <div class="ax-powitanie"><div class="ax-postac"><svg class="akson" viewBox="-150 -185 300 340" data-stan="spoczynek" aria-hidden="true" focusable="false"><ellipse class="cien" cx="20" cy="140" rx="70" ry="7"/><g class="cialo"><g class="ogon"><path class="g" d="M50.0 60.0 C95.0 70.0 75.0 115.0 105.0 120.0" stroke-width="9.38"/><path class="impuls" pathLength="1" d="M50.0 60.0 C95.0 70.0 75.0 115.0 105.0 120.0" stroke-width="13.64"/><rect class="mielina" x="70.0" y="72.0" width="26" height="12" rx="5" transform="rotate(60 83.0 78.0)" stroke-width="4.26"/><rect class="mielina" x="79.0" y="100.0" width="26" height="12" rx="5" transform="rotate(85 92.0 106.0)" stroke-width="4.26"/><path class="g" d="M105.0 120.0 L93.0 132.0" stroke-width="6.82"/><circle class="gf" cx="93.0" cy="132.0" r="4.5"/><path class="g" d="M105.0 120.0 L110.0 132.0" stroke-width="6.82"/><circle class="gf" cx="110.0" cy="132.0" r="4.5"/><path class="g" d="M105.0 120.0 L125.0 132.0" stroke-width="6.82"/><circle class="gf" cx="125.0" cy="132.0" r="4.5"/></g><g class="m m-neutralna"><path class="g" d="M-52.0 -60.0 Q-74.0 -80.0 -62.0 -102.0" stroke-width="6.82"/><path class="g" d="M-62.0 -102.0 L-48.6 -108.7" stroke-width="5.12"/><path class="g" d="M-62.0 -102.0 L-63.7 -116.9" stroke-width="5.12"/><path class="g" d="M50.0 -62.0 Q66.0 -78.0 50.0 -94.0" stroke-width="6.82"/><path class="g" d="M50.0 -94.0 L47.4 -108.8" stroke-width="5.12"/><path class="g" d="M50.0 -94.0 L35.2 -96.6" stroke-width="5.12"/><path class="g" d="M-62.0 50.0 Q-76.0 66.0 -90.0 82.0" stroke-width="6.82"/><path class="g" d="M-90.0 82.0 L-104.6 85.6" stroke-width="5.12"/><path class="g" d="M-90.0 82.0 L-91.6 96.9" stroke-width="5.12"/></g><g class="m m-zadowolona"><path class="g" d="M-50.0 -62.0 Q-62.0 -86.0 -44.0 -106.0" stroke-width="6.82"/><path class="g" d="M-44.0 -106.0 L-29.4 -109.4" stroke-width="5.12"/><path class="g" d="M-44.0 -106.0 L-42.2 -120.9" stroke-width="5.12"/><path class="g" d="M48.0 -64.0 Q60.0 -90.0 52.0 -112.0" stroke-width="6.82"/><path class="g" d="M52.0 -112.0 L55.9 -126.5" stroke-width="5.12"/><path class="g" d="M52.0 -112.0 L39.7 -120.6" stroke-width="5.12"/><path class="g" d="M-66.0 45.0 Q-86.0 50.0 -98.0 66.0" stroke-width="6.82"/><path class="g" d="M-98.0 66.0 L-112.3 70.7" stroke-width="5.12"/><path class="g" d="M-98.0 66.0 L-98.5 81.0" stroke-width="5.12"/></g><g class="m m-zdziwiona"><path class="g" d="M-42.0 -68.0 Q-46.0 -92.0 -40.0 -116.0" stroke-width="6.82"/><path class="g" d="M-40.0 -116.0 L-28.7 -125.8" stroke-width="5.12"/><path class="g" d="M-40.0 -116.0 L-45.4 -130.0" stroke-width="5.12"/><path class="g" d="M44.0 -66.0 Q50.0 -88.0 48.0 -112.0" stroke-width="6.82"/><path class="g" d="M48.0 -112.0 L55.6 -125.0" stroke-width="5.12"/><path class="g" d="M48.0 -112.0 L38.4 -123.5" stroke-width="5.12"/><path class="g" d="M-68.0 42.0 Q-90.0 44.0 -102.0 50.0" stroke-width="6.82"/><path class="g" d="M-102.0 50.0 L-116.8 47.8" stroke-width="5.12"/><path class="g" d="M-102.0 50.0 L-109.1 63.2" stroke-width="5.12"/></g><g class="m m-ostrzegajaca"><path class="g" d="M-54.0 -58.0 Q-78.0 -70.0 -86.0 -90.0" stroke-width="6.82"/><path class="g" d="M-86.0 -90.0 L-82.6 -104.6" stroke-width="5.12"/><path class="g" d="M-86.0 -90.0 L-98.6 -98.2" stroke-width="5.12"/><path class="g" d="M46.0 -64.0 Q56.0 -80.0 42.0 -92.0" stroke-width="6.82"/><path class="g" d="M42.0 -92.0 L38.3 -106.5" stroke-width="5.12"/><path class="g" d="M42.0 -92.0 L27.1 -93.5" stroke-width="5.12"/><path class="g" d="M-60.0 52.0 Q-70.0 72.0 -76.0 92.0" stroke-width="6.82"/><path class="g" d="M-76.0 92.0 L-87.8 101.3" stroke-width="5.12"/><path class="g" d="M-76.0 92.0 L-71.3 106.2" stroke-width="5.12"/></g><g class="antena"><path class="g" d="M0.0 -76.0 C-8.0 -105.0 25.0 -112.0 18.0 -132.0" stroke-width="8.53"/><path class="g" d="M5.0 -100.0 L-16.0 -118.0" stroke-width="6.39"/><circle class="kolbka" cx="18.0" cy="-136.0" r="12.0" stroke-width="4.26"/><g class="promienie"><path class="c" d="M34.5 -145.5 L43.1 -150.5" stroke-width="5.12"/><path class="c" d="M18.0 -155.0 L18.0 -165.0" stroke-width="5.12"/><path class="c" d="M1.5 -145.5 L-7.1 -150.5" stroke-width="5.12"/></g></g><g class="m m-neutralna"><g class="ra-l"><path class="g" d="M-72.0 10.0 C-100.0 25.0 -100.0 25.0 -110.0 50.0" stroke-width="8.53"/><path class="g" d="M-110.0 50.0 L-122.6 58.2" stroke-width="5.97"/><path class="g" d="M-110.0 50.0 L-106.6 64.6" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 10.0 C100.0 20.0 100.0 20.0 112.0 45.0" stroke-width="8.53"/><path class="g" d="M112.0 45.0 L109.6 59.8" stroke-width="5.97"/><path class="g" d="M112.0 45.0 L125.1 52.4" stroke-width="5.97"/></g></g><g class="m m-zadowolona"><g class="ra-l"><path class="g" d="M-72.0 5.0 C-100.0 -10.0 -100.0 -10.0 -105.0 -45.0" stroke-width="8.53"/><path class="g" d="M-105.0 -45.0 L-98.2 -58.4" stroke-width="5.97"/><path class="g" d="M-105.0 -45.0 L-115.3 -55.9" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 5.0 C100.0 -5.0 100.0 -5.0 110.0 -35.0" stroke-width="8.53"/><path class="g" d="M110.0 -35.0 L122.0 -43.9" stroke-width="5.97"/><path class="g" d="M110.0 -35.0 L105.7 -49.4" stroke-width="5.97"/></g></g><g class="m m-zdziwiona"><g class="ra-l"><path class="g" d="M-72.0 -5.0 C-100.0 -50.0 -100.0 -50.0 -95.0 -85.0" stroke-width="8.53"/><path class="g" d="M-95.0 -85.0 L-84.7 -95.9" stroke-width="5.97"/><path class="g" d="M-95.0 -85.0 L-101.8 -98.4" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 -5.0 C100.0 -50.0 100.0 -50.0 95.0 -85.0" stroke-width="8.53"/><path class="g" d="M95.0 -85.0 L101.8 -98.4" stroke-width="5.97"/><path class="g" d="M95.0 -85.0 L84.7 -95.9" stroke-width="5.97"/></g></g><g class="m m-ostrzegajaca"><g class="ra-l"><path class="g" d="M-72.0 10.0 C-100.0 30.0 -100.0 30.0 -110.0 55.0" stroke-width="8.53"/><path class="g" d="M-110.0 55.0 L-122.6 63.2" stroke-width="5.97"/><path class="g" d="M-110.0 55.0 L-106.6 69.6" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 -5.0 C105.0 -20.0 100.0 -60.0 100.0 -95.0" stroke-width="8.53"/><g class="palec"><path class="g" d="M100.0 -95.0 L100.0 -122.0" stroke-width="7.67"/><path class="g" d="M100.0 -95.0 L114.0 -107.0" stroke-width="6.39"/></g></g></g><ellipse class="soma" cx="0" cy="0" rx="80" ry="78" stroke-width="6.39"/><g class="m m-neutralna twarz"><g class="oczy"><g class="zr"><circle class="tf" cx="-32.0" cy="-10.0" r="10.0"/><circle class="bf" cx="-28.5" cy="-14.0" r="3.0"/><circle class="tf" cx="32.0" cy="-10.0" r="10.0"/><circle class="bf" cx="35.5" cy="-14.0" r="3.0"/></g></g><path class="t" d="M-20.0 22.0 C-8.0 32.0 8.0 32.0 20.0 22.0" stroke-width="6.82"/></g><g class="m m-zadowolona twarz"><path class="t" d="M-45.0 -10.0 A13.0 13.0 0 0 1 -19.0 -10.0" stroke-width="7.67"/><path class="t" d="M19.0 -10.0 A13.0 13.0 0 0 1 45.0 -10.0" stroke-width="7.67"/><path class="t" d="M-28.0 20.0 C-12.0 45.0 12.0 45.0 28.0 20.0" stroke-width="7.67"/></g><g class="m m-zdziwiona twarz"><g class="oczy"><circle class="bialko" cx="-32.0" cy="-10.0" r="15.0" stroke-width="5.12"/><g class="zr"><circle class="tf" cx="-32.0" cy="-10.0" r="7.0"/></g><circle class="bialko" cx="32.0" cy="-10.0" r="15.0" stroke-width="5.12"/><g class="zr"><circle class="tf" cx="32.0" cy="-10.0" r="7.0"/></g></g><g class="brew"><path class="t" d="M-47.0 -37.0 A16.0 16.0 0 0 1 -16.9 -37.0" stroke-width="5.97"/></g><g class="brew"><path class="t" d="M17.0 -37.0 A16.0 16.0 0 0 1 47.1 -37.0" stroke-width="5.97"/></g><ellipse class="tf usta-o" cx="0" cy="28" rx="9" ry="12"/></g><g class="m m-ostrzegajaca twarz"><g class="oczy"><circle class="tf" cx="-32.0" cy="-10.0" r="9.0"/><circle class="tf" cx="32.0" cy="-10.0" r="9.0"/></g><path class="t" d="M-49.0 -35.0 L-18.0 -25.0" stroke-width="7.67"/><path class="t" d="M49.0 -35.0 L18.0 -25.0" stroke-width="7.67"/><path class="t" d="M-20.0 28.0 L20.0 28.0" stroke-width="7.67"/></g></g></svg></div><p class="lead">Ćwiczenia do wykładu 8, w kolejności slajdów. Działają w przeglądarce, także bez internetu, i niczego nie wysyłają, chyba że prowadzący włączy tryb grupowy.</p></div>
   <div class="material">
     <a href="#mapa"><svg aria-hidden="true"><use href="#i-mapa"/></svg><span><b>Mapa pojęć</b> <small>Co z czym się łączy, z wersją do uzupełnienia</small></span></a>
     <a href="skrypt/w08.html"><svg aria-hidden="true"><use href="#i-ksiazka"/></svg><span><b>Podręcznik, rozdział 8</b> <small>Tekst do czytania, zadania z odpowiedziami</small></span></a>
   </div>
   <div class="grid2">
-    <a class="tile" href="#sortownia"><span class="num">1</span><h3>Sortownia</h3><p>Pięć algorytmów z wykładu na tych samych danych, krok po kroku: co porównują, co przestawiają i ile ich to kosztuje. Na końcu wszystkie naraz, także dla tysiąca liczb.</p><div class="meta">ok. 10 min · slajdy od „Sortowania przez wybór” do „Ile kosztuje quicksort?”</div></a>
-    <a class="tile" href="#kopiec"><span class="num">2</span><h3>Kopiec na żywo</h3><p>Kopiec jako drzewo i jako tablica jednocześnie. Wstawiaj, wyjmuj maksimum i patrz, jak elementy przesiewają się w górę i w dół. Kolejne maksima układają się w heapsort.</p><div class="meta">ok. 6 min · slajdy od „Kolejki priorytetowej” do „Heapsort”</div></a>
-    <a class="tile" href="#ranking"><span class="num">3</span><h3>Ranking parami</h3><p>Porównaj sześć rzeczy parami, jak w metodzie Thurstone’a. Czy Twoje wybory są przechodnie? Co zrobią z nimi dwa różne algorytmy sortujące?</p><div class="meta">ok. 5 min · slajd „Ranking jak sortowanie”</div></a>
+    <a class="tile" href="#sortownia"><span class="num">1</span><h3>Sortownia</h3><p>Pięć algorytmów z wykładu na tych samych danych, krok po kroku: co porównują, co przestawiają i ile ich to kosztuje. Na końcu wszystkie naraz, także dla tysiąca liczb.</p><div class="meta">ok. 10 min · slajdy od „Sortowania przez wybór” do „Ile kosztuje quicksort?”</div></a>
+    <a class="tile" href="#kopiec"><span class="num">2</span><h3>Kopiec na żywo</h3><p>Kopiec jako drzewo i jako tablica jednocześnie. Wstawiaj, wyjmuj maksimum i patrz, jak elementy przesiewają się w górę i w dół. Kolejne maksima układają się w heapsort.</p><div class="meta">ok. 6 min · slajdy od „Kolejki priorytetowej” do „Heapsort”</div></a>
+    <a class="tile" href="#ranking"><span class="num">3</span><h3>Ranking parami</h3><p>Porównaj sześć rzeczy parami, jak w metodzie Thurstone’a. Czy Twoje wybory są przechodnie? Co zrobią z nimi dwa różne algorytmy sortujące?</p><div class="meta">ok. 5 min · slajd „Ranking jak sortowanie”</div></a>
     <a class="tile" href="#waga"><span class="num">4</span><h3>Waga szalkowa</h3><p>Ułóż ukryte odważniki od najlżejszego, ważąc je parami. Licznik pokazuje, ile kolejności jest jeszcze możliwych. Czy zejdziesz do dolnej granicy ⌈log₂ n!⌉?</p><div class="meta">ok. 6 min · slajd „Czy da się szybciej niż n log n?”</div></a>
-    <a class="tile" href="#radix"><span class="num">5</span><h3>Przegródki</h3><p>Sortowanie pozycyjne bez ani jednego porównania: rozkładaj liczby do dziesięciu przegródek cyfra po cyfrze. I zobacz, co się psuje, gdy zbieranie nie jest stabilne.</p><div class="meta">ok. 5 min · slajdy „Sortowanie pozycyjne” i „Częsty błąd: radix łamie granicę”</div></a>
+    <a class="tile" href="#radix"><span class="num">5</span><h3>Przegródki</h3><p>Sortowanie pozycyjne bez ani jednego porównania: rozkładaj liczby do dziesięciu przegródek cyfra po cyfrze. I zobacz, co się psuje, gdy zbieranie nie jest stabilne.</p><div class="meta">ok. 5 min · slajdy „Sortowanie pozycyjne” i „Częsty błąd: radix łamie granicę”</div></a>
   </div>
 </section>
 
 <!-- ═══════════════════ MAPA POJĘĆ ═══════════════════ -->
 <section id="v-mapa" hidden>
-  <h2>Mapa pojęć: wykład i rozdział&nbsp;8</h2>
-  <p class="lead">Najważniejsze pojęcia wykładu i podręcznika oraz to, jak się ze sobą łączą. Strzałkę czytaj jak zdanie: „Sortowanie pozycyjne <em>omija</em> granicę n log n”. Kliknij pojęcie, żeby zobaczyć, co znaczy, z czym się łączy, na którym slajdzie i gdzie w podręczniku jest opisane oraz które ćwiczenie je trenuje.</p>
+  <h2>Mapa pojęć: wykład i rozdział&nbsp;8</h2>
+  <p class="lead">Najważniejsze pojęcia wykładu i podręcznika oraz to, jak się ze sobą łączą. Strzałkę czytaj jak zdanie: „Sortowanie pozycyjne <em>omija</em> granicę n log n”. Kliknij pojęcie, żeby zobaczyć, co znaczy, z czym się łączy, na którym slajdzie i gdzie w podręczniku jest opisane oraz które ćwiczenie je trenuje.</p>
 
   <div class="card">
     <div class="row" style="justify-content: space-between">
@@ -516,7 +519,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
     <div class="mpleg"><span><i></i>z wykładu (jest też w podręczniku)</span><span id="mpLegPoza"><i class="poza"></i>tylko w podręczniku, poza wykładem</span><span class="muted">Na telefonie przesuń mapę w bok.</span></div>
     <div class="scroll-x" data-srodek><svg class="mp" id="mpSvg" viewBox="0 -125 1000 740" role="group" aria-label="Mapa pojęć wykładu 8 i rozdziału 8 podręcznika. Pojęcia są przyciskami; ta sama treść jest też poniżej jako lista zdań."></svg></div>
     <div id="mpUzup" hidden>
-      <p class="small">W 6 pustych polach brakuje pojęć. Odczytaj je z podpisanych strzałek i wpisz poniżej. Pisownia i polskie znaki nie muszą być idealne.</p>
+      <p class="small">W 6 pustych polach brakuje pojęć. Odczytaj je z podpisanych strzałek i wpisz poniżej. Pisownia i polskie znaki nie muszą być idealne.</p>
       <div class="mppola" id="mpPola"></div>
       <div class="row">
         <button type="button" class="btn" id="mpSprawdz">Sprawdź</button>
@@ -538,21 +541,21 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
   <div class="think">
     <h3>Do przemyślenia</h3>
     <ol>
-      <li>Dlaczego sortowanie pozycyjne „omija” granicę, a nie ją „łamie”? Wskaż na mapie, od czego ta granica zależy.</li>
-      <li>Które pojęcie ma najwięcej połączeń? Co to mówi o jego roli w tym wykładzie?</li>
-      <li>Zrób własną mapę na kartce z pamięci, a dopiero potem porównaj ją z tą. Czego zabrakło, a co masz ponad nią?</li>
+      <li>Dlaczego sortowanie pozycyjne „omija” granicę, a nie ją „łamie”? Wskaż na mapie, od czego ta granica zależy.</li>
+      <li>Które pojęcie ma najwięcej połączeń? Co to mówi o jego roli w tym wykładzie?</li>
+      <li>Zrób własną mapę na kartce z pamięci, a dopiero potem porównaj ją z tą. Czego zabrakło, a co masz ponad nią?</li>
     </ol>
   </div>
-  <p class="src">Mapa pojęć (concept map) według J. D. Novaka: pojęcia połączone podpisanymi relacjami. Metaanaliza J. C. Nesbit, O. O. Adesope, <em>Learning With Concept and Knowledge Maps</em>, Review of Educational Research 76(3), 2006, s. 413–448: uczenie się z map pojęć, gotowych i budowanych samodzielnie, dawało średnio lepsze zapamiętywanie niż czytanie tekstu, list czy konspektów. Numery slajdów według pliku <a href="slajdy/W08.pdf">W08.pdf</a> (slajdy wykładu).</p>
+  <p class="src">Mapa pojęć (concept map) według J. D. Novaka: pojęcia połączone podpisanymi relacjami. Metaanaliza J. C. Nesbit, O. O. Adesope, <em>Learning With Concept and Knowledge Maps</em>, Review of Educational Research 76(3), 2006, s. 413–448: uczenie się z map pojęć, gotowych i budowanych samodzielnie, dawało średnio lepsze zapamiętywanie niż czytanie tekstu, list czy konspektów. Numery slajdów według pliku <a href="slajdy/W08.pdf">W08.pdf</a> (slajdy wykładu).</p>
 </section>
 
 
 <!-- ═══════════════════ 1. SORTOWNIA ═══════════════════ -->
 <section id="v-sortownia" hidden>
   <h2>1. Sortownia</h2>
-  <p class="lead">Wybierz algorytm i dane. Każdy krok to jedno porównanie albo jeden zapis do tablicy, dokładnie jak w kodzie ze slajdów.</p>
-  <aside class="pulapka" aria-label="Pułapka"><div><p class="pul-tyt">Pułapka! <span>„O(n²) = bezużyteczny”</span></p><p>Dla małych lub prawie posortowanych danych wstawianie jest bardzo szybkie: koszt rośnie z liczbą inwersji. Dlatego algorytm sortujący Pythona (Timsort) krótkie fragmenty sortuje właśnie przez wstawianie.</p><p class="pul-zr">Wykład 8, slajd 11</p></div></aside>
-  <aside class="pulapka" aria-label="Pułapka"><div><p class="pul-tyt">Pułapka! <span>„quicksort zawsze n log n”</span></p><p>Z osią <code>A[0]</code> lista już posortowana to najgorszy przypadek: dla n = 1000 — 499 500 porównań, a prosta wersja rekurencyjna kończy się w Pythonie błędem <code>RecursionError</code>.</p><p class="pul-zr">Wykład 8, slajd 17</p></div></aside>
+  <p class="lead">Wybierz algorytm i dane. Każdy krok to jedno porównanie albo jeden zapis do tablicy, dokładnie jak w kodzie ze slajdów.</p>
+  <aside class="pulapka" aria-label="Pułapka"><div><p class="pul-tyt">Pułapka! <span>„O(n²) = bezużyteczny”</span></p><p>Dla małych lub prawie posortowanych danych wstawianie jest bardzo szybkie: koszt rośnie z liczbą inwersji. Dlatego algorytm sortujący Pythona (Timsort) krótkie fragmenty sortuje właśnie przez wstawianie.</p><p class="pul-zr">Wykład 8, slajd 11</p></div></aside>
+  <aside class="pulapka" aria-label="Pułapka"><div><p class="pul-tyt">Pułapka! <span>„quicksort zawsze n log n”</span></p><p>Z osią <code>A[0]</code> lista już posortowana to najgorszy przypadek: dla n = 1000 — 499 500 porównań, a prosta wersja rekurencyjna kończy się w Pythonie błędem <code>RecursionError</code>.</p><p class="pul-zr">Wykład 8, slajd 17</p></div></aside>
 
   <div class="card">
     <div class="row">
@@ -609,27 +612,27 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
   <div class="think">
     <h3>Do przemyślenia</h3>
     <ol>
-      <li>Dla danych rosnących sortowanie przez wstawianie robi n − 1 porównań, a przez wybór n(n − 1)/2. Dlaczego? Sprawdź oba.
-        <details class="odp"><summary>Wskazówka</summary><div>Na danych rosnących: kiedy sortowanie przez wstawianie przestaje porównywać nowy element? A przez wybór?</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Przez wstawianie porównuje nowy element z poprzednim i od razu widzi, że jest na miejscu: jedno porównanie na element, razem n − 1. Przez wybór nie korzysta z tego, że dane są uporządkowane. Za każdym razem przegląda całą resztę w poszukiwaniu minimum: (n − 1) + (n − 2) + … + 1 = n(n − 1)/2.</div></details>
+      <li>Dla danych rosnących sortowanie przez wstawianie robi n − 1 porównań, a przez wybór n(n − 1)/2. Dlaczego? Sprawdź oba.
+        <details class="odp"><summary>Wskazówka</summary><div>Na danych rosnących: kiedy sortowanie przez wstawianie przestaje porównywać nowy element? A przez wybór?</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Przez wstawianie porównuje nowy element z poprzednim i od razu widzi, że jest na miejscu: jedno porównanie na element, razem n − 1. Przez wybór nie korzysta z tego, że dane są uporządkowane. Za każdym razem przegląda całą resztę w poszukiwaniu minimum: (n − 1) + (n − 2) + … + 1 = n(n − 1)/2.</div></details>
       </li>
-      <li>Szybkie sortowanie z osią A[0] na danych rosnących: ile porównań? Porównaj z danymi losowymi tej samej długości.
-        <details class="odp"><summary>Wskazówka</summary><div>Oś A[0] w danych rosnących jest najmniejsza. Na ile części dzieli resztę?</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Dla n = 12 to 11 + 10 + … + 1 = 66 porównań, czyli n(n − 1)/2, tyle co sortowanie przez wybór. Oś jest zawsze najmniejsza, więc podział odcina tylko ją, a reszta trafia w całości do jednej części. Na danych losowych oś dzieli zwykle mniej więcej po równo i dla n = 12 wychodzi średnio ok. 33 porównań.</div></details>
+      <li>Szybkie sortowanie z osią A[0] na danych rosnących: ile porównań? Porównaj z danymi losowymi tej samej długości.
+        <details class="odp"><summary>Wskazówka</summary><div>Oś A[0] w danych rosnących jest najmniejsza. Na ile części dzieli resztę?</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Dla n = 12 to 11 + 10 + … + 1 = 66 porównań, czyli n(n − 1)/2, tyle co sortowanie przez wybór. Oś jest zawsze najmniejsza, więc podział odcina tylko ją, a reszta trafia w całości do jednej części. Na danych losowych oś dzieli zwykle mniej więcej po równo i dla n = 12 wychodzi średnio ok. 33 porównań.</div></details>
       </li>
       <li>Który algorytm robi najmniej zapisów? Kiedy to ważne?
-        <details class="odp"><summary>Wskazówka</summary><div>Porównaj kolumnę „zapisy do tablicy” w tabeli „Wszystkie naraz”.</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Najmniej zapisów robi sortowanie przez wybór: najwyżej n − 1 zamian, czyli 2(n − 1) zapisów (dla n = 1000 poniżej 2000, a pozostałe algorytmy robią ich ok. 10 000 lub więcej). To ważne, gdy zapis jest dużo droższy od porównania, np. w pamięci flash, która zużywa się od zapisów, albo gdy przestawia się duże, ciężkie rekordy.</div></details>
+        <details class="odp"><summary>Wskazówka</summary><div>Porównaj kolumnę „zapisy do tablicy” w tabeli „Wszystkie naraz”.</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Najmniej zapisów robi sortowanie przez wybór: najwyżej n − 1 zamian, czyli 2(n − 1) zapisów (dla n = 1000 poniżej 2000, a pozostałe algorytmy robią ich ok. 10 000 lub więcej). To ważne, gdy zapis jest dużo droższy od porównania, np. w pamięci flash, która zużywa się od zapisów, albo gdy przestawia się duże, ciężkie rekordy.</div></details>
       </li>
     </ol>
   </div>
-  <p class="src">Kod jak na slajdach W8. Sortowanie szybkie: podział w miejscu z osią A[lo] (wariant Lomuto); porównań tyle samo co w wersji z listami ze slajdu. T. H. Cormen i in., <em>Wprowadzenie do algorytmów</em>, rozdz. 2, 6, 7; A. Bhargava, <em>Algorytmy</em>, rozdz. 2 i 4.</p>
+  <p class="src">Kod jak na slajdach W8. Sortowanie szybkie: podział w miejscu z osią A[lo] (wariant Lomuto); porównań tyle samo co w wersji z listami ze slajdu. T. H. Cormen i in., <em>Wprowadzenie do algorytmów</em>, rozdz. 2, 6, 7; A. Bhargava, <em>Algorytmy</em>, rozdz. 2 i 4.</p>
 </section>
 
 <!-- ═══════════════════ 2. KOPIEC ═══════════════════ -->
 <section id="v-kopiec" hidden>
   <h2>2. Kopiec na żywo</h2>
-  <p class="lead">Kopiec typu max: każdy rodzic ≥ swoich dzieci. W tablicy dzieci elementu o indeksie i mają indeksy 2i + 1 i 2i + 2, a rodzic — (i − 1) // 2.</p>
+  <p class="lead">Kopiec typu max: każdy rodzic ≥ swoich dzieci. W tablicy dzieci elementu o indeksie i mają indeksy 2i + 1 i 2i + 2, a rodzic — (i − 1) // 2.</p>
 
   <div class="card">
     <div class="row">
@@ -648,7 +651,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
     </div>
     <p class="statusl" id="kpStatus" aria-live="polite"></p>
     <p class="err" id="kpErr" role="alert"></p>
-    <svg class="drz" id="kpDrzewo" viewBox="0 0 720 250" role="img" aria-label="Kopiec jako drzewo"></svg>
+    <div class="scroll-x" data-srodek><svg class="drz" id="kpDrzewo" viewBox="0 0 720 250" role="img" aria-label="Kopiec jako drzewo"></svg></div>
     <div class="small muted">tablica (indeks nad wartością)</div>
     <div class="tablica" id="kpTab"></div>
     <div class="small muted" style="margin-top: 10px">wyjęte maksima, kolejno</div>
@@ -659,27 +662,27 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
   <div class="think">
     <h3>Do przemyślenia</h3>
     <ol>
-      <li>Ile zamian najwyżej wykona wstawienie do kopca o 15 elementach? A o 1000?
-        <details class="odp"><summary>Wskazówka</summary><div>Nowy element trafia na koniec tablicy i wędruje w górę. Na jakiej głębokości leży jego miejsce?</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Każda zamiana podnosi element o jeden poziom, więc zamian jest najwyżej tyle, ile poziomów nad nowym miejscem. W kopcu z 15 elementami nowy dostaje indeks 15, na głębokości ⌊log₂ 16⌋ = 4: najwyżej 4 zamiany. Przy 1000 elementach: ⌊log₂ 1001⌋ = 9 zamian.</div></details>
+      <li>Ile zamian najwyżej wykona wstawienie do kopca o 15 elementach? A o 1000?
+        <details class="odp"><summary>Wskazówka</summary><div>Nowy element trafia na koniec tablicy i wędruje w górę. Na jakiej głębokości leży jego miejsce?</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Każda zamiana podnosi element o jeden poziom, więc zamian jest najwyżej tyle, ile poziomów nad nowym miejscem. W kopcu z 15 elementami nowy dostaje indeks 15, na głębokości ⌊log₂ 16⌋ = 4: najwyżej 4 zamiany. Przy 1000 elementach: ⌊log₂ 1001⌋ = 9 zamian.</div></details>
       </li>
-      <li>Wyjmij z przykładu z wykładu wszystkie elementy. W jakiej kolejności wychodzą? Tak działa heapsort.
-        <details class="odp"><summary>Wskazówka</summary><div>Po każdym „Wyjmij maksimum” zapisz, co pojawiło się w „wyjęte maksima”.</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Elementy wychodzą od największego do najmniejszego: 16, 14, 10, 9, 8, 7, 4, 3, 2, 1. Heapsort robi to samo w miejscu: wyjęte maksimum wstawia na koniec tablicy, a kopiec się kurczy, więc na końcu tablica jest posortowana rosnąco.</div></details>
+      <li>Wyjmij z przykładu z wykładu wszystkie elementy. W jakiej kolejności wychodzą? Tak działa heapsort.
+        <details class="odp"><summary>Wskazówka</summary><div>Po każdym „Wyjmij maksimum” zapisz, co pojawiło się w „wyjęte maksima”.</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Elementy wychodzą od największego do najmniejszego: 16, 14, 10, 9, 8, 7, 4, 3, 2, 1. Heapsort robi to samo w miejscu: wyjęte maksimum wstawia na koniec tablicy, a kopiec się kurczy, więc na końcu tablica jest posortowana rosnąco.</div></details>
       </li>
       <li>Czy tablica [16, 14, 10, 8, 7, 9, 3, 2, 4, 1] jest posortowana? Czy musi być, żeby była kopcem?
-        <details class="odp"><summary>Wskazówka</summary><div>Kopiec wymaga tylko, żeby rodzic był ≥ dzieci. Czy coś mówi o rodzeństwie albo kuzynach?</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Nie jest posortowana, np. 7 stoi przed 9, a 2 przed 4. Kopcem być nie musi: warunek dotyczy tylko par rodzic–dziecko (16 ≥ 14, 10; 14 ≥ 8, 7; 10 ≥ 9, 3 itd.). Dlatego kopiec da się zbudować i poprawiać tanio: utrzymuje mniej porządku niż posortowana tablica, ale wystarczająco, żeby maksimum zawsze było na początku.</div></details>
+        <details class="odp"><summary>Wskazówka</summary><div>Kopiec wymaga tylko, żeby rodzic był ≥ dzieci. Czy coś mówi o rodzeństwie albo kuzynach?</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Nie jest posortowana, np. 7 stoi przed 9, a 2 przed 4. Kopcem być nie musi: warunek dotyczy tylko par rodzic–dziecko (16 ≥ 14, 10; 14 ≥ 8, 7; 10 ≥ 9, 3 itd.). Dlatego kopiec da się zbudować i poprawiać tanio: utrzymuje mniej porządku niż posortowana tablica, ale wystarczająco, żeby maksimum zawsze było na początku.</div></details>
       </li>
     </ol>
   </div>
-  <p class="src">Przykład: T. H. Cormen i in., <em>Wprowadzenie do algorytmów</em>, rozdz. 6. W Pythonie moduł <code>heapq</code> daje kopiec typu min.</p>
+  <p class="src">Przykład: T. H. Cormen i in., <em>Wprowadzenie do algorytmów</em>, rozdz. 6. W Pythonie moduł <code>heapq</code> daje kopiec typu min.</p>
 </section>
 
 <!-- ═══════════════════ 3. RANKING ═══════════════════ -->
 <section id="v-ranking" hidden>
   <h2>3. Ranking parami</h2>
-  <p class="lead">Zobaczysz 15 par, czyli wszystkie pary z sześciu rzeczy. W każdej wybierz to, co wolisz. Nie ma złych odpowiedzi i nie trzeba się zastanawiać długo.</p>
+  <p class="lead">Zobaczysz 15 par, czyli wszystkie pary z sześciu rzeczy. W każdej wybierz to, co wolisz. Nie ma złych odpowiedzi i nie trzeba się zastanawiać długo.</p>
 
   <div class="card" id="rkIntro">
     <div class="row">
@@ -711,8 +714,8 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
         <p class="small" id="rkCykleOpis"></p>
       </div>
     </div>
-    <h3 style="margin-top: 14px">Co zrobią z tym algorytmy?</h3>
-    <p class="small muted">Oba sortują tę samą listę w tej samej kolejności początkowej i zamiast liczyć, pytają Twoje odpowiedzi.</p>
+    <h3 style="margin-top: 14px">Co zrobią z tym algorytmy?</h3>
+    <p class="small muted">Oba sortują tę samą listę w tej samej kolejności początkowej i zamiast liczyć, pytają Twoje odpowiedzi.</p>
     <div class="scroll-x"><table class="t" id="rkAlg"></table></div>
     <p class="small" id="rkAlgOpis"></p>
     <button type="button" class="btn ghost small" id="rkJeszcze">Jeszcze raz</button>
@@ -722,41 +725,41 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
   <div class="card most">
     <h3>Psychologia ↔ informatyka: porównania parami</h3>
     <ul>
-      <li>L. L. Thurstone (1927): badany ocenia pary bodźców, a skalę buduje się z tego, jak często jeden wygrywa z drugim. Pełny plan dla n bodźców to n(n − 1)/2 par.</li>
-      <li>Algorytm sortujący wymaga <strong>przechodniości</strong>: jeśli A &gt; B i B &gt; C, to A &gt; C. Wtedy wystarczy mniej porównań, a każdy poprawny algorytm daje ten sam ranking.</li>
-      <li>A. Tversky (1969) pokazał, że ludzkie preferencje bywają nieprzechodnie. Wtedy ranking zależy od algorytmu i kolejności pytań. Wynik tego ćwiczenia to pokaz, nie badanie.</li>
+      <li>L. L. Thurstone (1927): badany ocenia pary bodźców, a skalę buduje się z tego, jak często jeden wygrywa z drugim. Pełny plan dla n bodźców to n(n − 1)/2 par.</li>
+      <li>Algorytm sortujący wymaga <strong>przechodniości</strong>: jeśli A &gt; B i B &gt; C, to A &gt; C. Wtedy wystarczy mniej porównań, a każdy poprawny algorytm daje ten sam ranking.</li>
+      <li>A. Tversky (1969) pokazał, że ludzkie preferencje bywają nieprzechodnie. Wtedy ranking zależy od algorytmu i kolejności pytań. Wynik tego ćwiczenia to pokaz, nie badanie.</li>
     </ul>
   </div>
   <div class="think">
     <h3>Do przemyślenia</h3>
     <ol>
-      <li>Czy w Twoich wyborach pojawił się cykl? Przy którym zestawie (smaki lodów, wolny wieczór, wakacje) łatwiej o cykl i dlaczego?
-        <details class="odp"><summary>Wskazówka</summary><div>Cykl łatwiej się pojawia, gdy opcje są podobnie atrakcyjne, ale różnią się w kilku cechach naraz.</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>To zależy od Twoich wyborów. Cykle zdarzają się częściej, gdy opcje są podobnie atrakcyjne i różnią się w kilku cechach naraz, np. wakacje (cena, pogoda, odległość). W każdej parze decyduje wtedy inna cecha. Przy jednej wyraźnej cesze, jak smak, preferencje są zwykle przechodnie.</div></details>
+      <li>Czy w Twoich wyborach pojawił się cykl? Przy którym zestawie (smaki lodów, wolny wieczór, wakacje) łatwiej o cykl i dlaczego?
+        <details class="odp"><summary>Wskazówka</summary><div>Cykl łatwiej się pojawia, gdy opcje są podobnie atrakcyjne, ale różnią się w kilku cechach naraz.</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>To zależy od Twoich wyborów. Cykle zdarzają się częściej, gdy opcje są podobnie atrakcyjne i różnią się w kilku cechach naraz, np. wakacje (cena, pogoda, odległość). W każdej parze decyduje wtedy inna cecha. Przy jednej wyraźnej cesze, jak smak, preferencje są zwykle przechodnie.</div></details>
       </li>
-      <li>Gdy wybory są przechodnie, algorytmy nie pytają o wszystkie 15 par. Które pary mogą pominąć i skąd wiedzą, jak by brzmiała odpowiedź?
-        <details class="odp"><summary>Wskazówka</summary><div>Jeśli A > B i B > C, czy trzeba jeszcze pytać o A i C?</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Algorytm pomija pary, których wynik wynika z wcześniejszych odpowiedzi przez przechodniość: gdy A > B i B > C, to bez pytania A > C. Każde porównanie daje informację także o innych parach, dlatego sortowanie potrzebuje mniej pytań niż wszystkie 15.</div></details>
+      <li>Gdy wybory są przechodnie, algorytmy nie pytają o wszystkie 15 par. Które pary mogą pominąć i skąd wiedzą, jak by brzmiała odpowiedź?
+        <details class="odp"><summary>Wskazówka</summary><div>Jeśli A > B i B > C, czy trzeba jeszcze pytać o A i C?</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Algorytm pomija pary, których wynik wynika z wcześniejszych odpowiedzi przez przechodniość: gdy A > B i B > C, to bez pytania A > C. Każde porównanie daje informację także o innych parach, dlatego sortowanie potrzebuje mniej pytań niż wszystkie 15.</div></details>
       </li>
-      <li>Jeśli algorytmy dały różne rankingi, który z nich jest „prawdziwy”? Co to znaczy dla ankiety, w której badani mają uporządkować wiele rzeczy naraz?
-        <details class="odp"><summary>Wskazówka</summary><div>Czy przy cyklu A > B > C > A istnieje kolejność zgodna ze wszystkimi Twoimi wyborami?</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Żaden nie jest „prawdziwy”. Przy cyklu nie istnieje kolejność zgodna ze wszystkimi wyborami, więc każdy algorytm łamie któreś z nich, a który, zależy od tego, o co i w jakiej kolejności pyta. W ankiecie z porządkowaniem wielu rzeczy naraz badany musi podać jakiś ranking, więc niespójność jego preferencji staje się niewidoczna. Porównania parami pozwalają ją wykryć.</div></details>
+      <li>Jeśli algorytmy dały różne rankingi, który z nich jest „prawdziwy”? Co to znaczy dla ankiety, w której badani mają uporządkować wiele rzeczy naraz?
+        <details class="odp"><summary>Wskazówka</summary><div>Czy przy cyklu A > B > C > A istnieje kolejność zgodna ze wszystkimi Twoimi wyborami?</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Żaden nie jest „prawdziwy”. Przy cyklu nie istnieje kolejność zgodna ze wszystkimi wyborami, więc każdy algorytm łamie któreś z nich, a który, zależy od tego, o co i w jakiej kolejności pyta. W ankiecie z porządkowaniem wielu rzeczy naraz badany musi podać jakiś ranking, więc niespójność jego preferencji staje się niewidoczna. Porównania parami pozwalają ją wykryć.</div></details>
       </li>
     </ol>
   </div>
-  <p class="src">L. L. Thurstone, <em>A Law of Comparative Judgment</em>, Psychol. Rev. 34(4), 1927, s. 273–286; A. Tversky, <em>Intransitivity of Preferences</em>, Psychol. Rev. 76(1), 1969, s. 31–48; liczba cykli: M. G. Kendall, B. Babington Smith, Biometrika 31, 1940, s. 324–345.</p>
+  <p class="src">L. L. Thurstone, <em>A Law of Comparative Judgment</em>, Psychol. Rev. 34(4), 1927, s. 273–286; A. Tversky, <em>Intransitivity of Preferences</em>, Psychol. Rev. 76(1), 1969, s. 31–48; liczba cykli: M. G. Kendall, B. Babington Smith, Biometrika 31, 1940, s. 324–345.</p>
 </section>
 
 <!-- ═══════════════════ 4. WAGA ═══════════════════ -->
 <section id="v-waga" hidden>
   <h2>4. Waga szalkowa</h2>
-  <p class="lead">Odważniki mają różne, ukryte masy. Waga mówi tylko, który z dwóch jest cięższy. Ułóż je od najlżejszego do najcięższego, ważąc jak najmniej razy.</p>
+  <p class="lead">Odważniki mają różne, ukryte masy. Waga mówi tylko, który z dwóch jest cięższy. Ułóż je od najlżejszego do najcięższego, ważąc jak najmniej razy.</p>
   <details class="przyp">
-    <summary>Przypomnienie: silnia i zaokrąglenie w górę</summary>
+    <summary>Przypomnienie: silnia i zaokrąglenie w górę</summary>
     <ul>
       <li>n! (silnia) = 1 · 2 · … · n to liczba możliwych kolejności n różnych odważników: 3! = 6, 5! = 120.</li>
-      <li>Ważenie ma dwa wyniki, więc daje najwyżej 1 bit. Żeby wskazać jedną ze 120 kolejności, potrzeba log₂ 120 ≈ 6,91 bitu.</li>
-      <li>⌈x⌉ (sufit) to x zaokrąglone w górę: ⌈6,91⌉ = 7. Dla 5 odważników trzeba więc w najgorszym przypadku co najmniej 7 ważeń.</li>
+      <li>Ważenie ma dwa wyniki, więc daje najwyżej 1 bit. Żeby wskazać jedną ze 120 kolejności, potrzeba log₂ 120 ≈ 6,91 bitu.</li>
+      <li>⌈x⌉ (sufit) to x zaokrąglone w górę: ⌈6,91⌉ = 7. Dla 5 odważników trzeba więc w najgorszym przypadku co najmniej 7 ważeń.</li>
     </ul>
   </details>
 
@@ -780,7 +783,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
     </div>
     <div class="pasek" aria-hidden="true"><div id="wgPasek" style="width: 0%"></div></div>
     <h3 style="margin-top: 16px">Twoja kolejność</h3>
-    <p class="small muted">Klikaj odważniki od najlżejszego. Kliknij w kolejności ponownie, żeby usunąć.</p>
+    <p class="small muted">Klikaj odważniki od najlżejszego. Kliknij w kolejności ponownie, żeby usunąć.</p>
     <div class="kolejnosc" id="wgKol"></div>
     <div class="row" style="margin-top: 10px"><button type="button" class="btn" id="wgSprawdz" disabled>Sprawdź</button></div>
     <p class="fbline" id="wgFb" role="status"></p>
@@ -792,32 +795,32 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
     <h3>Do przemyślenia</h3>
     <ol>
       <li>Które ważenie najbardziej zmniejsza liczbę możliwych kolejności? Szukaj takiego, które dzieli je mniej więcej na pół.
-        <details class="odp"><summary>Wskazówka</summary><div>Patrz na licznik „możliwe kolejności” przed ważeniem i po nim.</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Najlepsze jest ważenie, którego oba wyniki są mniej więcej tak samo prawdopodobne. Wtedy liczba możliwych kolejności spada o połowę, a ważenie daje pełny bit informacji. Ważenie, którego wynik już znasz (np. A z C, gdy wiadomo, że A < B < C), niczego nie zmienia.</div></details>
+        <details class="odp"><summary>Wskazówka</summary><div>Patrz na licznik „możliwe kolejności” przed ważeniem i po nim.</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Najlepsze jest ważenie, którego oba wyniki są mniej więcej tak samo prawdopodobne. Wtedy liczba możliwych kolejności spada o połowę, a ważenie daje pełny bit informacji. Ważenie, którego wynik już znasz (np. A z C, gdy wiadomo, że A < B < C), niczego nie zmienia.</div></details>
       </li>
-      <li>Dla 5 odważników granica to 7 ważeń, a sortowanie przez wybór robi 10. Ile robi przez scalanie w najgorszym razie? Patrz tabela niżej.
-        <details class="odp"><summary>Wskazówka</summary><div>Odczytaj wiersz n = 5 w tabeli „Ile ważeń w najgorszym przypadku?”.</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Sortowanie przez scalanie robi dla 5 odważników w najgorszym razie 8 ważeń, czyli o jedno więcej niż granica 7. Granicę osiąga algorytm Forda–Johnsona.</div></details>
+      <li>Dla 5 odważników granica to 7 ważeń, a sortowanie przez wybór robi 10. Ile robi przez scalanie w najgorszym razie? Patrz tabela niżej.
+        <details class="odp"><summary>Wskazówka</summary><div>Odczytaj wiersz n = 5 w tabeli „Ile ważeń w najgorszym przypadku?”.</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Sortowanie przez scalanie robi dla 5 odważników w najgorszym razie 8 ważeń, czyli o jedno więcej niż granica 7. Granicę osiąga algorytm Forda–Johnsona.</div></details>
       </li>
-      <li>Jak to się łączy z grą „Zgadnij liczbę” z W1 i W6?
-        <details class="odp"><summary>Wskazówka</summary><div>Ile było możliwości w „Zgadnij liczbę” i ile pytań wystarczało?</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>To ta sama zasada. W „Zgadnij liczbę” odpowiedź „więcej/mniej” dzieli możliwe liczby, a tu ważenie dzieli możliwe kolejności. W obu przypadkach każde pytanie o dwóch wynikach daje najwyżej 1 bit, więc w najgorszym razie potrzeba co najmniej ⌈log₂ liczby możliwości⌉ pytań. Wyszukiwanie binarne z W6 osiąga tę granicę, bo dzieli zawsze na pół.</div></details>
+      <li>Jak to się łączy z grą „Zgadnij liczbę” z W1 i W6?
+        <details class="odp"><summary>Wskazówka</summary><div>Ile było możliwości w „Zgadnij liczbę” i ile pytań wystarczało?</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>To ta sama zasada. W „Zgadnij liczbę” odpowiedź „więcej/mniej” dzieli możliwe liczby, a tu ważenie dzieli możliwe kolejności. W obu przypadkach każde pytanie o dwóch wynikach daje najwyżej 1 bit, więc w najgorszym razie potrzeba co najmniej ⌈log₂ liczby możliwości⌉ pytań. Wyszukiwanie binarne z W6 osiąga tę granicę, bo dzieli zawsze na pół.</div></details>
       </li>
     </ol>
   </div>
   <div class="card">
-    <h3>Ile ważeń w najgorszym przypadku?</h3>
+    <h3>Ile ważeń w najgorszym przypadku?</h3>
     <div class="scroll-x"><table class="t" id="wgTab"></table></div>
     <p class="small muted">Sprawdzone przez przejrzenie wszystkich n! ułożeń. Dla n ≤ 11 granicę ⌈log₂ n!⌉ osiąga algorytm Forda–Johnsona (scalanie przez wstawianie).</p>
   </div>
-  <p class="src">D. E. Knuth, <em>The Art of Computer Programming</em>, t. 3, rozdz. 5.3.1 (minimalna liczba porównań); L. R. Ford, S. M. Johnson, Amer. Math. Monthly 66(5), 1959, s. 387–389.</p>
+  <p class="src">D. E. Knuth, <em>The Art of Computer Programming</em>, t. 3, rozdz. 5.3.1 (minimalna liczba porównań); L. R. Ford, S. M. Johnson, Amer. Math. Monthly 66(5), 1959, s. 387–389.</p>
 </section>
 
 <!-- ═══════════════════ 5. PRZEGRÓDKI ═══════════════════ -->
 <section id="v-radix" hidden>
   <h2>5. Przegródki</h2>
-  <p class="lead">Sortowanie pozycyjne (LSD): najpierw rozłóż wszystkie liczby według cyfry jedności, zbierz, potem według dziesiątek i tak dalej. Żadna liczba nie jest porównywana z inną.</p>
-  <aside class="pulapka" aria-label="Pułapka"><div><p class="pul-tyt">Pułapka! <span>„radix łamie granicę n log n”</span></p><p>Granica n log n dotyczy algorytmów, które o danych dowiadują się tylko przez porównania. Sortowanie pozycyjne korzysta z budowy klucza (cyfry, ograniczony zakres) — to inny model.</p><p class="pul-zr">Wykład 8, slajd 27</p></div></aside>
+  <p class="lead">Sortowanie pozycyjne (LSD): najpierw rozłóż wszystkie liczby według cyfry jedności, zbierz, potem według dziesiątek i tak dalej. Żadna liczba nie jest porównywana z inną.</p>
+  <aside class="pulapka" aria-label="Pułapka"><div><p class="pul-tyt">Pułapka! <span>„radix łamie granicę n log n”</span></p><p>Granica n log n dotyczy algorytmów, które o danych dowiadują się tylko przez porównania. Sortowanie pozycyjne korzysta z budowy klucza (cyfry, ograniczony zakres) — to inny model.</p><p class="pul-zr">Wykład 8, slajd 27</p></div></aside>
 
   <div class="card">
     <div class="row">
@@ -854,40 +857,40 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
   <div class="think">
     <h3>Do przemyślenia</h3>
     <ol>
-      <li>Przełącz zbieranie na „jak stos” i posortuj przykład. Na której cyfrze kolejność się psuje i dlaczego?
-        <details class="odp"><summary>Wskazówka</summary><div>Porównaj zawartość przegródki 0 przy ostatniej cyfrze w obu trybach zbierania.</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Przy zbieraniu jak stos liczby z tej samej przegródki wychodzą w odwrotnej kolejności. Najwyraźniej widać to przy cyfrze setek: wszystkie liczby dwucyfrowe trafiają do przegródki 0 i wychodzą jako 90, 75, 66, 45, 24, 2. Kolejność wewnątrz przegródki niesie wynik sortowania po wcześniejszych cyfrach, więc zbieranie musi być stabilne.</div></details>
+      <li>Przełącz zbieranie na „jak stos” i posortuj przykład. Na której cyfrze kolejność się psuje i dlaczego?
+        <details class="odp"><summary>Wskazówka</summary><div>Porównaj zawartość przegródki 0 przy ostatniej cyfrze w obu trybach zbierania.</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Przy zbieraniu jak stos liczby z tej samej przegródki wychodzą w odwrotnej kolejności. Najwyraźniej widać to przy cyfrze setek: wszystkie liczby dwucyfrowe trafiają do przegródki 0 i wychodzą jako 90, 75, 66, 45, 24, 2. Kolejność wewnątrz przegródki niesie wynik sortowania po wcześniejszych cyfrach, więc zbieranie musi być stabilne.</div></details>
       </li>
-      <li>Ile przeniesień potrzeba dla n liczb o d cyfrach? Kiedy to mniej niż n log₂ n porównań, a kiedy więcej?
-        <details class="odp"><summary>Wskazówka</summary><div>Ile razy każda liczba jest przenoszona w jednym przejściu (do przegródki i z powrotem)?</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>W każdym z d przejść każda z n liczb trafia do przegródki i z niej wraca: 2nd przeniesień (dla przykładu 2 · 8 · 3 = 48). To mniej niż n log₂ n, gdy liczb jest dużo, a cyfr mało, np. 1000 liczb trzycyfrowych to 6000 przeniesień wobec ok. 10 000. Gdy liczb jest mało, a są długie, radix robi więcej pracy.</div></details>
+      <li>Ile przeniesień potrzeba dla n liczb o d cyfrach? Kiedy to mniej niż n log₂ n porównań, a kiedy więcej?
+        <details class="odp"><summary>Wskazówka</summary><div>Ile razy każda liczba jest przenoszona w jednym przejściu (do przegródki i z powrotem)?</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>W każdym z d przejść każda z n liczb trafia do przegródki i z niej wraca: 2nd przeniesień (dla przykładu 2 · 8 · 3 = 48). To mniej niż n log₂ n, gdy liczb jest dużo, a cyfr mało, np. 1000 liczb trzycyfrowych to 6000 przeniesień wobec ok. 10 000. Gdy liczb jest mało, a są długie, radix robi więcej pracy.</div></details>
       </li>
       <li>Dlaczego radix nie przeczy granicy ⌈log₂ n!⌉? Czego ta granica dotyczy?
-        <details class="odp"><summary>Wskazówka</summary><div>Ile wyników ma porównanie dwóch liczb, a ile może dać odczyt jednej cyfry?</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Granica ⌈log₂ n!⌉ dotyczy tylko algorytmów, które o kolejności dowiadują się wyłącznie z porównań dwóch elementów (każde daje najwyżej 1 bit). Radix nie porównuje liczb, tylko czyta ich cyfry, a odczyt cyfry od razu wskazuje jedną z 10 przegródek. Działa jednak tylko dla kluczy, które da się rozłożyć na cyfry.</div></details>
+        <details class="odp"><summary>Wskazówka</summary><div>Ile wyników ma porównanie dwóch liczb, a ile może dać odczyt jednej cyfry?</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Granica ⌈log₂ n!⌉ dotyczy tylko algorytmów, które o kolejności dowiadują się wyłącznie z porównań dwóch elementów (każde daje najwyżej 1 bit). Radix nie porównuje liczb, tylko czyta ich cyfry, a odczyt cyfry od razu wskazuje jedną z 10 przegródek. Działa jednak tylko dla kluczy, które da się rozłożyć na cyfry.</div></details>
       </li>
     </ol>
   </div>
-  <p class="src">Przykład: T. H. Cormen i in., <em>Wprowadzenie do algorytmów</em>, rozdz. 8.3.</p>
+  <p class="src">Przykład: T. H. Cormen i in., <em>Wprowadzenie do algorytmów</em>, rozdz. 8.3.</p>
 </section>
 
 
 <!-- ═══════════════════ USTAWIENIA PROWADZĄCEGO ═══════════════════ -->
 <section id="v-ustawienia" hidden>
   <h2>Dla prowadzącego: wspólne wyniki grupy</h2>
-  <p class="lead">Ćwiczenia 3 („Ranking parami”) i 4 („Waga szalkowa”) mogą wysyłać anonimowe wyniki do Formularza Google i pokazywać wyniki całej sali. Bez tej konfiguracji strona działa samodzielnie i nic nie wysyła. Można użyć tego samego formularza co w poprzednich wykładach.</p>
+  <p class="lead">Ćwiczenia 3 („Ranking parami”) i 4 („Waga szalkowa”) mogą wysyłać anonimowe wyniki do Formularza Google i pokazywać wyniki całej sali. Bez tej konfiguracji strona działa samodzielnie i nic nie wysyła. Można użyć tego samego formularza co w poprzednich wykładach.</p>
 
   <div class="card">
-    <h3>Jednorazowe przygotowanie (ok. 10 min)</h3>
+    <h3>Jednorazowe przygotowanie (ok. 10 min)</h3>
     <ol>
-      <li>Utwórz nowy Formularz Google z <strong>czterema pytaniami typu „Krótka odpowiedź”</strong> o nazwach dokładnie: <code>aplikacja</code>, <code>sesja</code>, <code>wariant</code>, <code>wynik</code>. Żadne nie powinno być wymagane.</li>
-      <li>W <strong>Ustawieniach → Odpowiedzi</strong> wyłącz zbieranie adresów e-mail i <strong>ograniczenie do użytkowników SWPS</strong>. Nie włączaj „Ogranicz do 1 odpowiedzi”. Inaczej wysyłka ze strony nie zadziała.</li>
-      <li>W zakładce <strong>Odpowiedzi</strong> kliknij „Połącz z Arkuszami” i utwórz nowy arkusz.</li>
-      <li>W arkuszu: <strong>Plik → Udostępnij → Opublikuj w internecie</strong>. Wybierz arkusz z odpowiedziami i format <strong>CSV</strong>, opublikuj i skopiuj link.</li>
-      <li>W formularzu: <strong>⋮ → Pobierz link wstępnie wypełniony</strong>. Wpisz w pola kolejno <code>APLIKACJA</code>, <code>SESJA</code>, <code>WARIANT</code>, <code>WYNIK</code>, kliknij „Pobierz link” i skopiuj go.</li>
-      <li>Wklej oba linki poniżej, nadaj nazwę sesji i kliknij „Sprawdź”.</li>
+      <li>Utwórz nowy Formularz Google z <strong>czterema pytaniami typu „Krótka odpowiedź”</strong> o nazwach dokładnie: <code>aplikacja</code>, <code>sesja</code>, <code>wariant</code>, <code>wynik</code>. Żadne nie powinno być wymagane.</li>
+      <li>W <strong>Ustawieniach → Odpowiedzi</strong> wyłącz zbieranie adresów e-mail i <strong>ograniczenie do użytkowników SWPS</strong>. Nie włączaj „Ogranicz do 1 odpowiedzi”. Inaczej wysyłka ze strony nie zadziała.</li>
+      <li>W zakładce <strong>Odpowiedzi</strong> kliknij „Połącz z Arkuszami” i utwórz nowy arkusz.</li>
+      <li>W arkuszu: <strong>Plik → Udostępnij → Opublikuj w internecie</strong>. Wybierz arkusz z odpowiedziami i format <strong>CSV</strong>, opublikuj i skopiuj link.</li>
+      <li>W formularzu: <strong>⋮ → Pobierz link wstępnie wypełniony</strong>. Wpisz w pola kolejno <code>APLIKACJA</code>, <code>SESJA</code>, <code>WARIANT</code>, <code>WYNIK</code>, kliknij „Pobierz link” i skopiuj go.</li>
+      <li>Wklej oba linki poniżej, nadaj nazwę sesji i kliknij „Sprawdź”.</li>
     </ol>
-    <p class="small muted">Wysyłane są tylko: nazwa ćwiczenia, nazwa sesji i jedna liczba na osobę (liczba cykli w rankingu albo liczba ważeń przy 5 odważnikach, z informacją, czy kolejność była poprawna). Opublikowany CSV jest publiczny, więc nie dodawaj do formularza pytań o dane osobowe.</p>
+    <p class="small muted">Wysyłane są tylko: nazwa ćwiczenia, nazwa sesji i jedna liczba na osobę (liczba cykli w rankingu albo liczba ważeń przy 5 odważnikach, z informacją, czy kolejność była poprawna). Opublikowany CSV jest publiczny, więc nie dodawaj do formularza pytań o dane osobowe.</p>
   </div>
 
   <div class="card">
@@ -921,7 +924,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 
   <div class="card" id="sLinksCard" hidden>
     <h3>Linki dla studentów (tryb grupowy)</h3>
-    <p class="small muted">Te linki włączają wysyłanie wyników i wykresy sali. Pokaż je na slajdzie (najlepiej jako kod QR). Zwykły adres strony, bez parametru <code>cfg</code>, działa bez wysyłania.</p>
+    <p class="small muted">Te linki włączają wysyłanie wyników i wykresy sali. Pokaż je na slajdzie (najlepiej jako kod QR). Zwykły adres strony, bez parametru <code>cfg</code>, działa bez wysyłania.</p>
     <div class="field"><label for="sLink0">Ranking parami</label><div class="row"><input id="sLink0" type="text" readonly style="flex:1"><button type="button" class="btn small" data-copy="sLink0">Kopiuj</button></div></div>
     <div class="field"><label for="sLink1">Waga szalkowa</label><div class="row"><input id="sLink1" type="text" readonly style="flex:1"><button type="button" class="btn small" data-copy="sLink1">Kopiuj</button></div></div>
   </div>
@@ -931,7 +934,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 
 <footer>
   <div class="wrap">
-    <p>Wprowadzenie do informatyki · dr Paweł Róg · Uniwersytet SWPS. Strona działa offline. Wysyła dane wyłącznie w trybie grupowym, i to tylko anonimowe wyniki.</p>
+    <p>Wprowadzenie do informatyki · dr Paweł Róg · Uniwersytet SWPS. Strona działa offline. Wysyła dane wyłącznie w trybie grupowym, i to tylko anonimowe wyniki.</p>
     <p><a href="#ustawienia">Dla prowadzącego: wspólne wyniki grupy</a></p>
   </div>
 </footer>

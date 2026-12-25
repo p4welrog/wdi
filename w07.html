@@ -71,16 +71,18 @@ code, .mono { font-family: var(--mono); }
 .top .lft { display: flex; align-items: baseline; gap: 6px 14px; flex-wrap: wrap; min-width: 0; }
 html { scroll-padding-top: 96px; }
 @media (max-width: 560px) { html { scroll-padding-top: 124px; } }
-.home { color: inherit; opacity: .85; text-decoration: none; font-size: .85rem; white-space: nowrap; }
+.home { color: inherit; opacity: .85; text-decoration: none; font-size: .86rem; white-space: nowrap; }
 .home:hover, .home:focus-visible { opacity: 1; text-decoration: underline; }
-.badge { font-size: .78rem; padding: 3px 9px; border-radius: 99px; background: rgba(255,255,255,.18); color: inherit; text-decoration: none; white-space: nowrap; }
+.badge { font-size: .86rem; padding: 3px 9px; border-radius: 99px; background: rgba(255,255,255,.18); color: inherit; text-decoration: none; white-space: nowrap; }
 .tabs { display: flex; gap: 4px; overflow-x: auto; padding-bottom: 8px; scrollbar-width: none; }
 .tabs::-webkit-scrollbar { display: none; }
 .tabs a { color: inherit; text-decoration: none; padding: 6px 12px; border-radius: 99px; white-space: nowrap; font-size: .92rem; opacity: .85; }
 .tabs a[aria-current="page"] { background: var(--head-ink); color: var(--head-bg); opacity: 1; font-weight: 600; }
 .tabs a:focus-visible { outline: 2px solid var(--head-ink); outline-offset: 2px; }
 
-main { padding-top: 22px; padding-bottom: 40px; }
+main.wrap { padding-top: 28px; padding-bottom: 40px; }
+body > footer { border-top: 1px solid var(--border); color: var(--muted); font-size: .9rem; padding: 18px 0 28px; }
+body > footer p { margin: 0 0 .4em; }
 .lead { font-size: 1.05rem; color: var(--text-2); text-wrap: pretty; }
 
 /* ───────── Karty ───────── */
@@ -92,20 +94,21 @@ main { padding-top: 22px; padding-bottom: 40px; }
 .tile .num { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-weight: 700; margin-bottom: 8px; }
 .tile h3 { margin-bottom: .3em; }
 .tile p { color: var(--text-2); margin: 0; font-size: .94rem; }
-.tile .meta { margin-top: 8px; font-size: .82rem; color: var(--muted); }
+.tile .meta { margin-top: 8px; font-size: .86rem; color: var(--muted); }
 
 .think { background: var(--amber-soft); border-left: 4px solid var(--amber); border-radius: 0 var(--radius) var(--radius) 0; padding: 12px 16px; margin: 14px 0; }
-.think h3 { color: var(--amber); font-size: .82rem; letter-spacing: .04em; text-transform: uppercase; margin-bottom: .4em; }
+.think h3 { color: var(--amber); font-size: .86rem; letter-spacing: .04em; text-transform: uppercase; margin-bottom: .4em; }
 .think ol, .think ul { margin: 0; padding-left: 1.2em; }
+.think li + li { margin-top: .7em; }
 .think details.odp { margin: 4px 0 2px; }
-.think details.odp summary { cursor: pointer; color: var(--amber); font-weight: 600; font-size: .85rem; }
+.think details.odp summary { cursor: pointer; color: var(--amber); font-weight: 600; font-size: .86rem; }
 .think details.odp > div { color: var(--text-2); font-size: .93rem; margin: .3em 0 .5em; }
 .przyp { background: var(--surface); border: 1px dashed var(--border); border-radius: var(--radius); padding: 8px 14px; margin: 10px 0; }
 .przyp summary { cursor: pointer; color: var(--accent); font-weight: 600; font-size: .92rem; }
 .przyp ul { margin: .5em 0 0; padding-left: 1.2em; color: var(--text-2); font-size: .95rem; }
 .przyp li { margin: 3px 0; }
 .note { background: var(--accent-soft); border-radius: var(--radius); padding: 10px 14px; font-size: .92rem; color: var(--text-2); margin: 10px 0; }
-.src { font-size: .8rem; color: var(--muted); margin-top: 18px; }
+.src { font-size: .86rem; color: var(--muted); margin-top: 18px; }
 
 /* ───────── Formularze i przyciski ───────── */
 label { font-weight: 500; }
@@ -124,33 +127,33 @@ input:focus-visible, textarea:focus-visible, select:focus-visible, button:focus-
 .seg { display: inline-flex; border: 1px solid var(--border); border-radius: 99px; padding: 3px; background: var(--surface-2); flex-wrap: wrap; }
 .seg button { font: inherit; border: 0; background: transparent; color: var(--text-2); padding: 6px 14px; border-radius: 99px; cursor: pointer; min-height: 36px; }
 .seg button[aria-pressed="true"] { background: var(--surface); color: var(--accent); font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,.12); }
-.err { color: var(--bad); font-size: .9rem; }
+.err { color: var(--bad); font-size: .90rem; }
 .ok { color: var(--good); }
 
 .stats { display: flex; flex-wrap: wrap; gap: 10px 24px; margin: 6px 0 10px; }
-.stat .k { font-size: .78rem; color: var(--muted); }
+.stat .k { font-size: .86rem; color: var(--muted); }
 .stat .v { font-size: 1.35rem; font-weight: 600; font-variant-numeric: tabular-nums; }
 
 /* Słupki poziome (HTML) */
 .hbars { display: grid; gap: 8px; }
 .hbar { display: grid; grid-template-columns: minmax(150px, 34%) 1fr; gap: 10px; align-items: center; }
-.hbar .lab { font-size: .9rem; color: var(--text-2); }
+.hbar .lab { font-size: .90rem; color: var(--text-2); }
 .hbar .track { position: relative; height: 22px; }
 .hbar .fill { position: absolute; left: 0; top: 3px; height: 16px; background: var(--s1); border-radius: 0 4px 4px 0; min-width: 2px; }
-.hbar .val { position: absolute; top: 0; font-size: .85rem; font-variant-numeric: tabular-nums; color: var(--text); white-space: nowrap; line-height: 22px; }
+.hbar .val { position: absolute; top: 0; font-size: .86rem; font-variant-numeric: tabular-nums; color: var(--text); white-space: nowrap; line-height: 22px; }
 @media (max-width: 560px) { .hbar { grid-template-columns: 1fr; gap: 2px; } }
 
 /* Tabela */
-table.t { border-collapse: collapse; width: 100%; font-size: .9rem; }
+table.t { border-collapse: collapse; width: 100%; font-size: .90rem; }
 table.t th, table.t td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--border); vertical-align: middle; }
-table.t th { color: var(--muted); font-weight: 600; font-size: .8rem; }
+table.t th { color: var(--muted); font-weight: 600; font-size: .86rem; }
 table.t td.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .scroll-x { overflow-x: auto; }
 @media (max-width: 640px) {
   table.stack thead { display: none; }
   table.stack tr { display: block; border-bottom: 1px solid var(--border); padding: 8px 0; }
   table.stack td { display: grid; grid-template-columns: 9.5em 1fr; gap: 8px; border: 0; padding: 2px 0; text-align: left !important; }
-  table.stack td::before { content: attr(data-l); color: var(--muted); font-size: .8rem; }
+  table.stack td::before { content: attr(data-l); color: var(--muted); font-size: .86rem; }
   table.stack td:first-child { font-weight: 600; grid-template-columns: 1fr; }
   table.stack td:first-child::before { content: none; }
   table.stack td:empty { display: none; }
@@ -159,7 +162,7 @@ table.t td.n { text-align: right; font-variant-numeric: tabular-nums; white-spac
 
 /* ───────── Wspólne elementy (jak w W05) ───────── */
 .dirty { color: var(--amber); font-size: .88rem; }
-.errlist { margin: 6px 0 0; padding-left: 1.2em; color: var(--bad); font-size: .9rem; }
+.errlist { margin: 6px 0 0; padding-left: 1.2em; color: var(--bad); font-size: .90rem; }
 .alert { border-radius: 8px; padding: 8px 12px; font-size: .92rem; margin: 6px 0; }
 .alert.bad { background: var(--bad-soft); color: var(--bad); }
 .alert.warn { background: var(--amber-soft); color: var(--amber); }
@@ -177,7 +180,7 @@ table.t td.n { text-align: right; font-variant-numeric: tabular-nums; white-spac
 .res td.okc { color: var(--good); font-weight: 700; }
 .res td.badc { color: var(--bad); font-weight: 700; }
 .res td.mono { font-family: var(--mono); }
-.pill { display: inline-block; font-size: .78rem; padding: 2px 9px; border-radius: 99px; background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.pill { display: inline-block; font-size: .86rem; padding: 2px 9px; border-radius: 99px; background: var(--accent-soft); color: var(--accent); font-weight: 600; }
 .pill.ok { background: var(--good-soft); color: var(--good); }
 details.ref { margin-top: 10px; }
 details.ref summary { cursor: pointer; font-weight: 600; color: var(--accent); }
@@ -215,7 +218,7 @@ input.liczba { width: 9em; font-family: var(--mono); }
 .el { font-family: var(--mono); font-weight: 700; padding: 6px 12px; border-radius: 8px; background: var(--accent-soft); color: var(--accent); text-align: center; border: 1.5px solid transparent; }
 .el.wierzch { border-color: var(--accent); }
 .el.nowy { background: var(--hl); color: var(--hl-ink); }
-.pusty { color: var(--muted); font-size: .85rem; font-style: italic; padding: 4px; }
+.pusty { color: var(--muted); font-size: .86rem; font-style: italic; padding: 4px; }
 .ops { font-size: 1rem; line-height: 1.7; background: var(--surface-2); padding: 8px 12px; border-radius: 8px; }
 
 /* ───────── W07: nawiasy i zdania ───────── */
@@ -230,9 +233,9 @@ input.liczba { width: 9em; font-family: var(--mono); }
 /* ───────── W07: pamięć ───────── */
 .mem { display: flex; flex-wrap: wrap; gap: 4px; margin: 8px 0; }
 .kom { border: 1.5px solid var(--border); border-radius: 8px; min-width: 64px; text-align: center; padding: 3px 4px; background: var(--surface); }
-.kom .ad { font-size: .7rem; color: var(--muted); font-family: var(--mono); }
+.kom .ad { font-size: .82rem; color: var(--muted); font-family: var(--mono); }
 .kom .wa { font-family: var(--mono); font-weight: 700; font-size: 1.05rem; }
-.kom .nx { font-family: var(--mono); font-size: .75rem; color: var(--s1); }
+.kom .nx { font-family: var(--mono); font-size: .82rem; color: var(--s1); }
 .kom.wolna { opacity: .35; border-style: dashed; }
 .kom.ruch { background: var(--amber-soft); border-color: var(--amber); }
 .kom.nowa { background: var(--hl); color: var(--hl-ink); border-color: var(--amber); }
@@ -265,9 +268,9 @@ svg.drzewo .w.mem circle { fill: var(--surface-2); stroke: var(--s2); stroke-das
 .wynikduzy b { font-size: 1.4rem; }
 .dpcells { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
 .dp { border: 1.5px solid var(--border); border-radius: 8px; min-width: 48px; text-align: center; padding: 3px 4px; background: var(--surface); }
-.dp .s { font-size: .7rem; color: var(--muted); font-family: var(--mono); }
+.dp .s { font-size: .82rem; color: var(--muted); font-family: var(--mono); }
 .dp .m { font-family: var(--mono); font-weight: 700; font-size: 1.15rem; }
-.dp .c { font-size: .7rem; color: var(--s1); font-family: var(--mono); min-height: 1.1em; }
+.dp .c { font-size: .82rem; color: var(--s1); font-family: var(--mono); min-height: 1.1em; }
 .dp.puste .m { color: var(--muted); }
 .dp.teraz { background: var(--hl); border-color: var(--amber); color: var(--hl-ink); }
 .dp.teraz .s, .dp.teraz .c { color: var(--hl-ink); }
@@ -277,11 +280,11 @@ svg.drzewo .w.mem circle { fill: var(--surface-2); stroke: var(--s2); stroke-das
 /* ───────── W07: plan sali ───────── */
 .plan { position: relative; margin: 12px 0 4px; }
 .plan .os { position: relative; height: 22px; margin-left: 34px; border-bottom: 1px solid var(--border); }
-.plan .os span { position: absolute; transform: translateX(-50%); font-size: .75rem; color: var(--muted); font-family: var(--mono); }
+.plan .os span { position: absolute; transform: translateX(-50%); font-size: .82rem; color: var(--muted); font-family: var(--mono); }
 .plan .wiersz { display: flex; align-items: center; height: 34px; }
 .plan .nm { width: 34px; font-weight: 700; font-family: var(--mono); color: var(--text-2); }
 .plan .tor { position: relative; flex: 1; height: 26px; background: repeating-linear-gradient(90deg, var(--surface-2) 0 1px, transparent 1px calc(100% / var(--godz))); border-radius: 4px; }
-.plan button.zaj { position: absolute; top: 2px; height: 22px; border-radius: 6px; border: 1.5px solid var(--accent); background: var(--surface); color: var(--accent); font: 600 .78rem var(--mono); cursor: pointer; padding: 0 4px; overflow: hidden; white-space: nowrap; }
+.plan button.zaj { position: absolute; top: 2px; height: 22px; border-radius: 6px; border: 1.5px solid var(--accent); background: var(--surface); color: var(--accent); font: 600 .86rem var(--mono); cursor: pointer; padding: 0 4px; overflow: hidden; white-space: nowrap; }
 .plan button.zaj[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
 .plan button.zaj.kol { background: var(--bad); border-color: var(--bad); color: #fff; }
 
@@ -307,11 +310,11 @@ svg.drzewo .w.mem circle { fill: var(--surface-2); stroke: var(--s2); stroke-das
 .material a { display: grid; grid-template-columns: 34px 1fr; column-gap: 12px; align-items: center; padding: 12px 14px; border: 1px solid transparent; border-radius: 12px; background: var(--accent-soft); color: var(--text); text-decoration: none; }
 .material svg { width: 34px; height: 34px; color: var(--accent); }
 .material b { display: block; color: var(--accent); }
-.material small { display: block; font-size: .875rem; line-height: 1.4; color: var(--text-2); }
+.material small { display: block; font-size: .88rem; line-height: 1.4; color: var(--text-2); }
 .material a:hover { border-color: var(--accent); }
 .material a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 @media (max-width: 600px) { .material { grid-template-columns: 1fr; gap: 10px; } }
-svg.mp { display: block; width: 100%; min-width: 760px; height: auto; margin: 4px 0; touch-action: manipulation; }
+svg.mp { display: block; width: 100%; min-width: 900px; height: auto; margin: 4px 0; touch-action: manipulation; }
 svg.mp .kr { stroke: var(--muted); stroke-width: 1.6; fill: none; transition: opacity .15s; }
 svg.mp .kr.petla { stroke-dasharray: 6 4; }
 svg.mp .et { fill: var(--text-2); font: italic 12.5px var(--font); text-anchor: middle; dominant-baseline: central; paint-order: stroke; stroke: var(--surface); stroke-width: 5px; stroke-linejoin: round; pointer-events: none; transition: opacity .15s; }
@@ -339,13 +342,13 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 .mpleg > span:not([hidden]) { display: inline-flex; align-items: center; gap: 7px; }
 .mpleg i { width: 28px; height: 15px; border: 1.6px solid var(--accent); border-radius: 4px; background: var(--surface); }
 .mpleg i.poza { border-color: var(--muted); border-radius: 99px; background: var(--surface-2); }
-.mppoza { margin-left: 8px; font-size: .72rem; padding: 2px 9px; border-radius: 99px; background: var(--surface-2); color: var(--muted); font-weight: 600; white-space: nowrap; vertical-align: middle; }
+.mppoza { margin-left: 8px; font-size: .82rem; padding: 2px 9px; border-radius: 99px; background: var(--surface-2); color: var(--muted); font-weight: 600; white-space: nowrap; vertical-align: middle; }
 .mpinfo { min-height: 120px; }
 .mpinfo h3 { margin-bottom: .35em; }
 .mpinfo ul { margin: .3em 0 .6em; padding-left: 1.2em; }
 .mpinfo li { margin: .15em 0; }
 .mplinki { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
-.mplinki a, .mplinki span { display: inline-block; font-size: .9rem; padding: 4px 10px; border-radius: 99px; border: 1px solid var(--border); text-decoration: none; }
+.mplinki a, .mplinki span { display: inline-block; font-size: .90rem; padding: 4px 10px; border-radius: 99px; border: 1px solid var(--border); text-decoration: none; }
 .mplinki a.mod { background: var(--accent-soft); border-color: var(--accent); font-weight: 600; }
 .mplinki span { color: var(--muted); }
 .mppola { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px 14px; margin: 8px 0; }
@@ -354,7 +357,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 .mppola input { width: 100%; }
 .mppola input.dobrze { border-color: var(--good); background: var(--good-soft); }
 .mppola input.zle { border-color: var(--bad); background: var(--bad-soft); }
-.mppola .pod { font-size: .82rem; color: var(--muted); min-height: 1.2em; }
+.mppola .pod { font-size: .86rem; color: var(--muted); min-height: 1.2em; }
 .mpzdania { columns: 2 320px; column-gap: 28px; padding-left: 1.2em; margin: 6px 0 0; }
 .mpzdania li { break-inside: avoid; margin: .15em 0; }
 
@@ -466,9 +469,9 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 .pulapka .ax-postac { width: 54px; flex: none; margin-top: -2px; }
 .pulapka > div:last-child { min-width: 0; }
 .pulapka p { margin: 0; font-size: .95rem; }
-.pulapka .pul-tyt { color: var(--bad); font-weight: 700; font-size: .82rem; letter-spacing: .04em; text-transform: uppercase; margin-bottom: 2px; }
+.pulapka .pul-tyt { color: var(--bad); font-weight: 700; font-size: .86rem; letter-spacing: .04em; text-transform: uppercase; margin-bottom: 2px; }
 .pulapka .pul-tyt span { text-transform: none; letter-spacing: 0; font-weight: 600; }
-.pulapka .pul-zr { color: var(--muted); font-size: .8rem; margin-top: 4px; }
+.pulapka .pul-zr { color: var(--muted); font-size: .86rem; margin-top: 4px; }
 .pulapka code { font-family: var(--mono); font-size: .88em; background: var(--surface); border-radius: 4px; padding: 0 4px; white-space: nowrap; }
 @media (max-width: 480px) { .pulapka .ax-postac { width: 42px; } }
 </style>
@@ -501,27 +504,27 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 
 <!-- ═══════════════════ START ═══════════════════ -->
 <section id="v-start">
-  <h1>Struktury danych i techniki projektowania: ćwiczenia</h1>
-  <div class="ax-powitanie"><div class="ax-postac"><svg class="akson" viewBox="-150 -185 300 340" data-stan="spoczynek" aria-hidden="true" focusable="false"><ellipse class="cien" cx="20" cy="140" rx="70" ry="7"/><g class="cialo"><g class="ogon"><path class="g" d="M50.0 60.0 C95.0 70.0 75.0 115.0 105.0 120.0" stroke-width="9.38"/><path class="impuls" pathLength="1" d="M50.0 60.0 C95.0 70.0 75.0 115.0 105.0 120.0" stroke-width="13.64"/><rect class="mielina" x="70.0" y="72.0" width="26" height="12" rx="5" transform="rotate(60 83.0 78.0)" stroke-width="4.26"/><rect class="mielina" x="79.0" y="100.0" width="26" height="12" rx="5" transform="rotate(85 92.0 106.0)" stroke-width="4.26"/><path class="g" d="M105.0 120.0 L93.0 132.0" stroke-width="6.82"/><circle class="gf" cx="93.0" cy="132.0" r="4.5"/><path class="g" d="M105.0 120.0 L110.0 132.0" stroke-width="6.82"/><circle class="gf" cx="110.0" cy="132.0" r="4.5"/><path class="g" d="M105.0 120.0 L125.0 132.0" stroke-width="6.82"/><circle class="gf" cx="125.0" cy="132.0" r="4.5"/></g><g class="m m-neutralna"><path class="g" d="M-52.0 -60.0 Q-74.0 -80.0 -62.0 -102.0" stroke-width="6.82"/><path class="g" d="M-62.0 -102.0 L-48.6 -108.7" stroke-width="5.12"/><path class="g" d="M-62.0 -102.0 L-63.7 -116.9" stroke-width="5.12"/><path class="g" d="M50.0 -62.0 Q66.0 -78.0 50.0 -94.0" stroke-width="6.82"/><path class="g" d="M50.0 -94.0 L47.4 -108.8" stroke-width="5.12"/><path class="g" d="M50.0 -94.0 L35.2 -96.6" stroke-width="5.12"/><path class="g" d="M-62.0 50.0 Q-76.0 66.0 -90.0 82.0" stroke-width="6.82"/><path class="g" d="M-90.0 82.0 L-104.6 85.6" stroke-width="5.12"/><path class="g" d="M-90.0 82.0 L-91.6 96.9" stroke-width="5.12"/></g><g class="m m-zadowolona"><path class="g" d="M-50.0 -62.0 Q-62.0 -86.0 -44.0 -106.0" stroke-width="6.82"/><path class="g" d="M-44.0 -106.0 L-29.4 -109.4" stroke-width="5.12"/><path class="g" d="M-44.0 -106.0 L-42.2 -120.9" stroke-width="5.12"/><path class="g" d="M48.0 -64.0 Q60.0 -90.0 52.0 -112.0" stroke-width="6.82"/><path class="g" d="M52.0 -112.0 L55.9 -126.5" stroke-width="5.12"/><path class="g" d="M52.0 -112.0 L39.7 -120.6" stroke-width="5.12"/><path class="g" d="M-66.0 45.0 Q-86.0 50.0 -98.0 66.0" stroke-width="6.82"/><path class="g" d="M-98.0 66.0 L-112.3 70.7" stroke-width="5.12"/><path class="g" d="M-98.0 66.0 L-98.5 81.0" stroke-width="5.12"/></g><g class="m m-zdziwiona"><path class="g" d="M-42.0 -68.0 Q-46.0 -92.0 -40.0 -116.0" stroke-width="6.82"/><path class="g" d="M-40.0 -116.0 L-28.7 -125.8" stroke-width="5.12"/><path class="g" d="M-40.0 -116.0 L-45.4 -130.0" stroke-width="5.12"/><path class="g" d="M44.0 -66.0 Q50.0 -88.0 48.0 -112.0" stroke-width="6.82"/><path class="g" d="M48.0 -112.0 L55.6 -125.0" stroke-width="5.12"/><path class="g" d="M48.0 -112.0 L38.4 -123.5" stroke-width="5.12"/><path class="g" d="M-68.0 42.0 Q-90.0 44.0 -102.0 50.0" stroke-width="6.82"/><path class="g" d="M-102.0 50.0 L-116.8 47.8" stroke-width="5.12"/><path class="g" d="M-102.0 50.0 L-109.1 63.2" stroke-width="5.12"/></g><g class="m m-ostrzegajaca"><path class="g" d="M-54.0 -58.0 Q-78.0 -70.0 -86.0 -90.0" stroke-width="6.82"/><path class="g" d="M-86.0 -90.0 L-82.6 -104.6" stroke-width="5.12"/><path class="g" d="M-86.0 -90.0 L-98.6 -98.2" stroke-width="5.12"/><path class="g" d="M46.0 -64.0 Q56.0 -80.0 42.0 -92.0" stroke-width="6.82"/><path class="g" d="M42.0 -92.0 L38.3 -106.5" stroke-width="5.12"/><path class="g" d="M42.0 -92.0 L27.1 -93.5" stroke-width="5.12"/><path class="g" d="M-60.0 52.0 Q-70.0 72.0 -76.0 92.0" stroke-width="6.82"/><path class="g" d="M-76.0 92.0 L-87.8 101.3" stroke-width="5.12"/><path class="g" d="M-76.0 92.0 L-71.3 106.2" stroke-width="5.12"/></g><g class="antena"><path class="g" d="M0.0 -76.0 C-8.0 -105.0 25.0 -112.0 18.0 -132.0" stroke-width="8.53"/><path class="g" d="M5.0 -100.0 L-16.0 -118.0" stroke-width="6.39"/><circle class="kolbka" cx="18.0" cy="-136.0" r="12.0" stroke-width="4.26"/><g class="promienie"><path class="c" d="M34.5 -145.5 L43.1 -150.5" stroke-width="5.12"/><path class="c" d="M18.0 -155.0 L18.0 -165.0" stroke-width="5.12"/><path class="c" d="M1.5 -145.5 L-7.1 -150.5" stroke-width="5.12"/></g></g><g class="m m-neutralna"><g class="ra-l"><path class="g" d="M-72.0 10.0 C-100.0 25.0 -100.0 25.0 -110.0 50.0" stroke-width="8.53"/><path class="g" d="M-110.0 50.0 L-122.6 58.2" stroke-width="5.97"/><path class="g" d="M-110.0 50.0 L-106.6 64.6" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 10.0 C100.0 20.0 100.0 20.0 112.0 45.0" stroke-width="8.53"/><path class="g" d="M112.0 45.0 L109.6 59.8" stroke-width="5.97"/><path class="g" d="M112.0 45.0 L125.1 52.4" stroke-width="5.97"/></g></g><g class="m m-zadowolona"><g class="ra-l"><path class="g" d="M-72.0 5.0 C-100.0 -10.0 -100.0 -10.0 -105.0 -45.0" stroke-width="8.53"/><path class="g" d="M-105.0 -45.0 L-98.2 -58.4" stroke-width="5.97"/><path class="g" d="M-105.0 -45.0 L-115.3 -55.9" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 5.0 C100.0 -5.0 100.0 -5.0 110.0 -35.0" stroke-width="8.53"/><path class="g" d="M110.0 -35.0 L122.0 -43.9" stroke-width="5.97"/><path class="g" d="M110.0 -35.0 L105.7 -49.4" stroke-width="5.97"/></g></g><g class="m m-zdziwiona"><g class="ra-l"><path class="g" d="M-72.0 -5.0 C-100.0 -50.0 -100.0 -50.0 -95.0 -85.0" stroke-width="8.53"/><path class="g" d="M-95.0 -85.0 L-84.7 -95.9" stroke-width="5.97"/><path class="g" d="M-95.0 -85.0 L-101.8 -98.4" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 -5.0 C100.0 -50.0 100.0 -50.0 95.0 -85.0" stroke-width="8.53"/><path class="g" d="M95.0 -85.0 L101.8 -98.4" stroke-width="5.97"/><path class="g" d="M95.0 -85.0 L84.7 -95.9" stroke-width="5.97"/></g></g><g class="m m-ostrzegajaca"><g class="ra-l"><path class="g" d="M-72.0 10.0 C-100.0 30.0 -100.0 30.0 -110.0 55.0" stroke-width="8.53"/><path class="g" d="M-110.0 55.0 L-122.6 63.2" stroke-width="5.97"/><path class="g" d="M-110.0 55.0 L-106.6 69.6" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 -5.0 C105.0 -20.0 100.0 -60.0 100.0 -95.0" stroke-width="8.53"/><g class="palec"><path class="g" d="M100.0 -95.0 L100.0 -122.0" stroke-width="7.67"/><path class="g" d="M100.0 -95.0 L114.0 -107.0" stroke-width="6.39"/></g></g></g><ellipse class="soma" cx="0" cy="0" rx="80" ry="78" stroke-width="6.39"/><g class="m m-neutralna twarz"><g class="oczy"><g class="zr"><circle class="tf" cx="-32.0" cy="-10.0" r="10.0"/><circle class="bf" cx="-28.5" cy="-14.0" r="3.0"/><circle class="tf" cx="32.0" cy="-10.0" r="10.0"/><circle class="bf" cx="35.5" cy="-14.0" r="3.0"/></g></g><path class="t" d="M-20.0 22.0 C-8.0 32.0 8.0 32.0 20.0 22.0" stroke-width="6.82"/></g><g class="m m-zadowolona twarz"><path class="t" d="M-45.0 -10.0 A13.0 13.0 0 0 1 -19.0 -10.0" stroke-width="7.67"/><path class="t" d="M19.0 -10.0 A13.0 13.0 0 0 1 45.0 -10.0" stroke-width="7.67"/><path class="t" d="M-28.0 20.0 C-12.0 45.0 12.0 45.0 28.0 20.0" stroke-width="7.67"/></g><g class="m m-zdziwiona twarz"><g class="oczy"><circle class="bialko" cx="-32.0" cy="-10.0" r="15.0" stroke-width="5.12"/><g class="zr"><circle class="tf" cx="-32.0" cy="-10.0" r="7.0"/></g><circle class="bialko" cx="32.0" cy="-10.0" r="15.0" stroke-width="5.12"/><g class="zr"><circle class="tf" cx="32.0" cy="-10.0" r="7.0"/></g></g><g class="brew"><path class="t" d="M-47.0 -37.0 A16.0 16.0 0 0 1 -16.9 -37.0" stroke-width="5.97"/></g><g class="brew"><path class="t" d="M17.0 -37.0 A16.0 16.0 0 0 1 47.1 -37.0" stroke-width="5.97"/></g><ellipse class="tf usta-o" cx="0" cy="28" rx="9" ry="12"/></g><g class="m m-ostrzegajaca twarz"><g class="oczy"><circle class="tf" cx="-32.0" cy="-10.0" r="9.0"/><circle class="tf" cx="32.0" cy="-10.0" r="9.0"/></g><path class="t" d="M-49.0 -35.0 L-18.0 -25.0" stroke-width="7.67"/><path class="t" d="M49.0 -35.0 L18.0 -25.0" stroke-width="7.67"/><path class="t" d="M-20.0 28.0 L20.0 28.0" stroke-width="7.67"/></g></g></svg></div><p class="lead">Ćwiczenia do wykładu 7, w kolejności slajdów. Działają w przeglądarce, także bez internetu, i niczego nie wysyłają, chyba że prowadzący włączy tryb grupowy.</p></div>
+  <h1>Struktury danych i techniki projektowania: ćwiczenia</h1>
+  <div class="ax-powitanie"><div class="ax-postac"><svg class="akson" viewBox="-150 -185 300 340" data-stan="spoczynek" aria-hidden="true" focusable="false"><ellipse class="cien" cx="20" cy="140" rx="70" ry="7"/><g class="cialo"><g class="ogon"><path class="g" d="M50.0 60.0 C95.0 70.0 75.0 115.0 105.0 120.0" stroke-width="9.38"/><path class="impuls" pathLength="1" d="M50.0 60.0 C95.0 70.0 75.0 115.0 105.0 120.0" stroke-width="13.64"/><rect class="mielina" x="70.0" y="72.0" width="26" height="12" rx="5" transform="rotate(60 83.0 78.0)" stroke-width="4.26"/><rect class="mielina" x="79.0" y="100.0" width="26" height="12" rx="5" transform="rotate(85 92.0 106.0)" stroke-width="4.26"/><path class="g" d="M105.0 120.0 L93.0 132.0" stroke-width="6.82"/><circle class="gf" cx="93.0" cy="132.0" r="4.5"/><path class="g" d="M105.0 120.0 L110.0 132.0" stroke-width="6.82"/><circle class="gf" cx="110.0" cy="132.0" r="4.5"/><path class="g" d="M105.0 120.0 L125.0 132.0" stroke-width="6.82"/><circle class="gf" cx="125.0" cy="132.0" r="4.5"/></g><g class="m m-neutralna"><path class="g" d="M-52.0 -60.0 Q-74.0 -80.0 -62.0 -102.0" stroke-width="6.82"/><path class="g" d="M-62.0 -102.0 L-48.6 -108.7" stroke-width="5.12"/><path class="g" d="M-62.0 -102.0 L-63.7 -116.9" stroke-width="5.12"/><path class="g" d="M50.0 -62.0 Q66.0 -78.0 50.0 -94.0" stroke-width="6.82"/><path class="g" d="M50.0 -94.0 L47.4 -108.8" stroke-width="5.12"/><path class="g" d="M50.0 -94.0 L35.2 -96.6" stroke-width="5.12"/><path class="g" d="M-62.0 50.0 Q-76.0 66.0 -90.0 82.0" stroke-width="6.82"/><path class="g" d="M-90.0 82.0 L-104.6 85.6" stroke-width="5.12"/><path class="g" d="M-90.0 82.0 L-91.6 96.9" stroke-width="5.12"/></g><g class="m m-zadowolona"><path class="g" d="M-50.0 -62.0 Q-62.0 -86.0 -44.0 -106.0" stroke-width="6.82"/><path class="g" d="M-44.0 -106.0 L-29.4 -109.4" stroke-width="5.12"/><path class="g" d="M-44.0 -106.0 L-42.2 -120.9" stroke-width="5.12"/><path class="g" d="M48.0 -64.0 Q60.0 -90.0 52.0 -112.0" stroke-width="6.82"/><path class="g" d="M52.0 -112.0 L55.9 -126.5" stroke-width="5.12"/><path class="g" d="M52.0 -112.0 L39.7 -120.6" stroke-width="5.12"/><path class="g" d="M-66.0 45.0 Q-86.0 50.0 -98.0 66.0" stroke-width="6.82"/><path class="g" d="M-98.0 66.0 L-112.3 70.7" stroke-width="5.12"/><path class="g" d="M-98.0 66.0 L-98.5 81.0" stroke-width="5.12"/></g><g class="m m-zdziwiona"><path class="g" d="M-42.0 -68.0 Q-46.0 -92.0 -40.0 -116.0" stroke-width="6.82"/><path class="g" d="M-40.0 -116.0 L-28.7 -125.8" stroke-width="5.12"/><path class="g" d="M-40.0 -116.0 L-45.4 -130.0" stroke-width="5.12"/><path class="g" d="M44.0 -66.0 Q50.0 -88.0 48.0 -112.0" stroke-width="6.82"/><path class="g" d="M48.0 -112.0 L55.6 -125.0" stroke-width="5.12"/><path class="g" d="M48.0 -112.0 L38.4 -123.5" stroke-width="5.12"/><path class="g" d="M-68.0 42.0 Q-90.0 44.0 -102.0 50.0" stroke-width="6.82"/><path class="g" d="M-102.0 50.0 L-116.8 47.8" stroke-width="5.12"/><path class="g" d="M-102.0 50.0 L-109.1 63.2" stroke-width="5.12"/></g><g class="m m-ostrzegajaca"><path class="g" d="M-54.0 -58.0 Q-78.0 -70.0 -86.0 -90.0" stroke-width="6.82"/><path class="g" d="M-86.0 -90.0 L-82.6 -104.6" stroke-width="5.12"/><path class="g" d="M-86.0 -90.0 L-98.6 -98.2" stroke-width="5.12"/><path class="g" d="M46.0 -64.0 Q56.0 -80.0 42.0 -92.0" stroke-width="6.82"/><path class="g" d="M42.0 -92.0 L38.3 -106.5" stroke-width="5.12"/><path class="g" d="M42.0 -92.0 L27.1 -93.5" stroke-width="5.12"/><path class="g" d="M-60.0 52.0 Q-70.0 72.0 -76.0 92.0" stroke-width="6.82"/><path class="g" d="M-76.0 92.0 L-87.8 101.3" stroke-width="5.12"/><path class="g" d="M-76.0 92.0 L-71.3 106.2" stroke-width="5.12"/></g><g class="antena"><path class="g" d="M0.0 -76.0 C-8.0 -105.0 25.0 -112.0 18.0 -132.0" stroke-width="8.53"/><path class="g" d="M5.0 -100.0 L-16.0 -118.0" stroke-width="6.39"/><circle class="kolbka" cx="18.0" cy="-136.0" r="12.0" stroke-width="4.26"/><g class="promienie"><path class="c" d="M34.5 -145.5 L43.1 -150.5" stroke-width="5.12"/><path class="c" d="M18.0 -155.0 L18.0 -165.0" stroke-width="5.12"/><path class="c" d="M1.5 -145.5 L-7.1 -150.5" stroke-width="5.12"/></g></g><g class="m m-neutralna"><g class="ra-l"><path class="g" d="M-72.0 10.0 C-100.0 25.0 -100.0 25.0 -110.0 50.0" stroke-width="8.53"/><path class="g" d="M-110.0 50.0 L-122.6 58.2" stroke-width="5.97"/><path class="g" d="M-110.0 50.0 L-106.6 64.6" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 10.0 C100.0 20.0 100.0 20.0 112.0 45.0" stroke-width="8.53"/><path class="g" d="M112.0 45.0 L109.6 59.8" stroke-width="5.97"/><path class="g" d="M112.0 45.0 L125.1 52.4" stroke-width="5.97"/></g></g><g class="m m-zadowolona"><g class="ra-l"><path class="g" d="M-72.0 5.0 C-100.0 -10.0 -100.0 -10.0 -105.0 -45.0" stroke-width="8.53"/><path class="g" d="M-105.0 -45.0 L-98.2 -58.4" stroke-width="5.97"/><path class="g" d="M-105.0 -45.0 L-115.3 -55.9" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 5.0 C100.0 -5.0 100.0 -5.0 110.0 -35.0" stroke-width="8.53"/><path class="g" d="M110.0 -35.0 L122.0 -43.9" stroke-width="5.97"/><path class="g" d="M110.0 -35.0 L105.7 -49.4" stroke-width="5.97"/></g></g><g class="m m-zdziwiona"><g class="ra-l"><path class="g" d="M-72.0 -5.0 C-100.0 -50.0 -100.0 -50.0 -95.0 -85.0" stroke-width="8.53"/><path class="g" d="M-95.0 -85.0 L-84.7 -95.9" stroke-width="5.97"/><path class="g" d="M-95.0 -85.0 L-101.8 -98.4" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 -5.0 C100.0 -50.0 100.0 -50.0 95.0 -85.0" stroke-width="8.53"/><path class="g" d="M95.0 -85.0 L101.8 -98.4" stroke-width="5.97"/><path class="g" d="M95.0 -85.0 L84.7 -95.9" stroke-width="5.97"/></g></g><g class="m m-ostrzegajaca"><g class="ra-l"><path class="g" d="M-72.0 10.0 C-100.0 30.0 -100.0 30.0 -110.0 55.0" stroke-width="8.53"/><path class="g" d="M-110.0 55.0 L-122.6 63.2" stroke-width="5.97"/><path class="g" d="M-110.0 55.0 L-106.6 69.6" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 -5.0 C105.0 -20.0 100.0 -60.0 100.0 -95.0" stroke-width="8.53"/><g class="palec"><path class="g" d="M100.0 -95.0 L100.0 -122.0" stroke-width="7.67"/><path class="g" d="M100.0 -95.0 L114.0 -107.0" stroke-width="6.39"/></g></g></g><ellipse class="soma" cx="0" cy="0" rx="80" ry="78" stroke-width="6.39"/><g class="m m-neutralna twarz"><g class="oczy"><g class="zr"><circle class="tf" cx="-32.0" cy="-10.0" r="10.0"/><circle class="bf" cx="-28.5" cy="-14.0" r="3.0"/><circle class="tf" cx="32.0" cy="-10.0" r="10.0"/><circle class="bf" cx="35.5" cy="-14.0" r="3.0"/></g></g><path class="t" d="M-20.0 22.0 C-8.0 32.0 8.0 32.0 20.0 22.0" stroke-width="6.82"/></g><g class="m m-zadowolona twarz"><path class="t" d="M-45.0 -10.0 A13.0 13.0 0 0 1 -19.0 -10.0" stroke-width="7.67"/><path class="t" d="M19.0 -10.0 A13.0 13.0 0 0 1 45.0 -10.0" stroke-width="7.67"/><path class="t" d="M-28.0 20.0 C-12.0 45.0 12.0 45.0 28.0 20.0" stroke-width="7.67"/></g><g class="m m-zdziwiona twarz"><g class="oczy"><circle class="bialko" cx="-32.0" cy="-10.0" r="15.0" stroke-width="5.12"/><g class="zr"><circle class="tf" cx="-32.0" cy="-10.0" r="7.0"/></g><circle class="bialko" cx="32.0" cy="-10.0" r="15.0" stroke-width="5.12"/><g class="zr"><circle class="tf" cx="32.0" cy="-10.0" r="7.0"/></g></g><g class="brew"><path class="t" d="M-47.0 -37.0 A16.0 16.0 0 0 1 -16.9 -37.0" stroke-width="5.97"/></g><g class="brew"><path class="t" d="M17.0 -37.0 A16.0 16.0 0 0 1 47.1 -37.0" stroke-width="5.97"/></g><ellipse class="tf usta-o" cx="0" cy="28" rx="9" ry="12"/></g><g class="m m-ostrzegajaca twarz"><g class="oczy"><circle class="tf" cx="-32.0" cy="-10.0" r="9.0"/><circle class="tf" cx="32.0" cy="-10.0" r="9.0"/></g><path class="t" d="M-49.0 -35.0 L-18.0 -25.0" stroke-width="7.67"/><path class="t" d="M49.0 -35.0 L18.0 -25.0" stroke-width="7.67"/><path class="t" d="M-20.0 28.0 L20.0 28.0" stroke-width="7.67"/></g></g></svg></div><p class="lead">Ćwiczenia do wykładu 7, w kolejności slajdów. Działają w przeglądarce, także bez internetu, i niczego nie wysyłają, chyba że prowadzący włączy tryb grupowy.</p></div>
   <div class="material">
     <a href="#mapa"><svg aria-hidden="true"><use href="#i-mapa"/></svg><span><b>Mapa pojęć</b> <small>Co z czym się łączy, z wersją do uzupełnienia</small></span></a>
     <a href="skrypt/w07.html"><svg aria-hidden="true"><use href="#i-ksiazka"/></svg><span><b>Podręcznik, rozdział 7</b> <small>Tekst do czytania, zadania z odpowiedziami</small></span></a>
   </div>
   <div class="grid2">
-    <a class="tile" href="#struktury"><span class="num">1</span><h3>Stos czy kolejka?</h3><p>Wkładaj i wyjmuj elementy, a stos i kolejka pokażą, co z nich wychodzi. Potem sześć zagadek: przewidź wyjście albo rozpoznaj strukturę po tym, co z niej wyszło.</p><div class="meta">ok. 6 min · slajdy od „Cofnij i drukuj” do „Mini-zadania: stos czy kolejka?”</div></a>
-    <a class="tile" href="#nawiasy"><span class="num">2</span><h3>Nawiasy i zdania</h3><p>Sprawdzanie nawiasów krok po kroku ze stosem na widoku. Potem pomiar: zdania z coraz głębiej zagnieżdżonymi zdaniami podrzędnymi — trafność i czas czytania, także dla całej sali.</p><div class="meta">ok. 8 min · slajdy „Przykład: czy nawiasy są poprawne?” i „Zdania jak nawiasy”</div></a>
-    <a class="tile" href="#pamiec"><span class="num">3</span><h3>Pamięć pod lupą</h3><p>Ta sama lista liczb jako tablica i jako lista wiązana, komórka po komórce, z adresami jak w PMC. Licznik pokazuje, ile kosztuje każda operacja.</p><div class="meta">ok. 6 min · slajdy od „Częstych błędów” do „Tablicy a listy wiązanej”</div></a>
-    <a class="tile" href="#rekurencja"><span class="num">4</span><h3>Drzewo wywołań</h3><p>Rekurencyjne fib(n) jako drzewo: przejdź je krok po kroku ze stosem wywołań obok i zobacz, ile razy liczy to samo. Potem ta sama funkcja z pamięcią i szybkie potęgowanie: ile mnożeń naprawdę trzeba?</p><div class="meta">ok. 8 min · slajdy od „Rekurencji i stosu wywołań” do „Zapamiętaj, zamiast liczyć ponownie”, w tym „Przykład: szybkie potęgowanie”</div></a>
-    <a class="tile" href="#reszta"><span class="num">5</span><h3>Kasjer</h3><p>Wydawanie reszty dla dowolnych nominałów: metoda zachłanna kontra programowanie dynamiczne, tabela M(s) wypełniana komórka po komórce i poszukiwanie najmniejszego kontrprzykładu.</p><div class="meta">ok. 7 min · slajdy od „Bierz to, co teraz najlepsze” do „Mini-zadania: policz tabelę”</div></a>
-    <a class="tile" href="#plan"><span class="num">6</span><h3>Plan sali</h3><p>Ułóż w jednej sali jak najwięcej zajęć. Trzy plany, czas i porównanie z trzema regułami zachłannymi. Czy szukasz optimum, czy zadowalasz się „wystarczająco dobrym”?</p><div class="meta">ok. 7 min · slajdy „Plan sali”, „Wynik: trzy reguły zachłanne” i „Ograniczona racjonalność”</div></a>
-    <a class="tile" href="#onp"><span class="num">7</span><h3>Stacja rozrządowa i ONP</h3><p>Dla chętnych. Zapis szkolny przełożony na odwrotną notację polską krok po kroku, obliczanie ONP stosem i zadania z podpowiedziami przy typowych błędach (łączność, kolejność argumentów).</p><div class="meta">ok. 10 min · sekcja „Dla chętnych: odwrotna notacja polska”</div></a>
+    <a class="tile" href="#struktury"><span class="num">1</span><h3>Stos czy kolejka?</h3><p>Wkładaj i wyjmuj elementy, a stos i kolejka pokażą, co z nich wychodzi. Potem sześć zagadek: przewidź wyjście albo rozpoznaj strukturę po tym, co z niej wyszło.</p><div class="meta">ok. 6 min · slajdy od „Cofnij i drukuj” do „Mini-zadania: stos czy kolejka?”</div></a>
+    <a class="tile" href="#nawiasy"><span class="num">2</span><h3>Nawiasy i zdania</h3><p>Sprawdzanie nawiasów krok po kroku ze stosem na widoku. Potem pomiar: zdania z coraz głębiej zagnieżdżonymi zdaniami podrzędnymi — trafność i czas czytania, także dla całej sali.</p><div class="meta">ok. 8 min · slajdy „Przykład: czy nawiasy są poprawne?” i „Zdania jak nawiasy”</div></a>
+    <a class="tile" href="#pamiec"><span class="num">3</span><h3>Pamięć pod lupą</h3><p>Ta sama lista liczb jako tablica i jako lista wiązana, komórka po komórce, z adresami jak w PMC. Licznik pokazuje, ile kosztuje każda operacja.</p><div class="meta">ok. 6 min · slajdy od „Częstych błędów” do „Tablicy a listy wiązanej”</div></a>
+    <a class="tile" href="#rekurencja"><span class="num">4</span><h3>Drzewo wywołań</h3><p>Rekurencyjne fib(n) jako drzewo: przejdź je krok po kroku ze stosem wywołań obok i zobacz, ile razy liczy to samo. Potem ta sama funkcja z pamięcią i szybkie potęgowanie: ile mnożeń naprawdę trzeba?</p><div class="meta">ok. 8 min · slajdy od „Rekurencji i stosu wywołań” do „Zapamiętaj, zamiast liczyć ponownie”, w tym „Przykład: szybkie potęgowanie”</div></a>
+    <a class="tile" href="#reszta"><span class="num">5</span><h3>Kasjer</h3><p>Wydawanie reszty dla dowolnych nominałów: metoda zachłanna kontra programowanie dynamiczne, tabela M(s) wypełniana komórka po komórce i poszukiwanie najmniejszego kontrprzykładu.</p><div class="meta">ok. 7 min · slajdy od „Bierz to, co teraz najlepsze” do „Mini-zadania: policz tabelę”</div></a>
+    <a class="tile" href="#plan"><span class="num">6</span><h3>Plan sali</h3><p>Ułóż w jednej sali jak najwięcej zajęć. Trzy plany, czas i porównanie z trzema regułami zachłannymi. Czy szukasz optimum, czy zadowalasz się „wystarczająco dobrym”?</p><div class="meta">ok. 7 min · slajdy „Plan sali”, „Wynik: trzy reguły zachłanne” i „Ograniczona racjonalność”</div></a>
+    <a class="tile" href="#onp"><span class="num">7</span><h3>Stacja rozrządowa i ONP</h3><p>Dla chętnych. Zapis szkolny przełożony na odwrotną notację polską krok po kroku, obliczanie ONP stosem i zadania z podpowiedziami przy typowych błędach (łączność, kolejność argumentów).</p><div class="meta">ok. 10 min · sekcja „Dla chętnych: odwrotna notacja polska”</div></a>
   </div>
 </section>
 
 <!-- ═══════════════════ MAPA POJĘĆ ═══════════════════ -->
 <section id="v-mapa" hidden>
-  <h2>Mapa pojęć: wykład i rozdział&nbsp;7</h2>
-  <p class="lead">Najważniejsze pojęcia wykładu i podręcznika oraz to, jak się ze sobą łączą. Strzałkę czytaj jak zdanie: „Stos <em>sprawdza</em> nawiasy”. Kliknij pojęcie, żeby zobaczyć, co znaczy, z czym się łączy, na którym slajdzie i gdzie w podręczniku jest opisane oraz które ćwiczenie je trenuje.</p>
+  <h2>Mapa pojęć: wykład i rozdział&nbsp;7</h2>
+  <p class="lead">Najważniejsze pojęcia wykładu i podręcznika oraz to, jak się ze sobą łączą. Strzałkę czytaj jak zdanie: „Stos <em>sprawdza</em> nawiasy”. Kliknij pojęcie, żeby zobaczyć, co znaczy, z czym się łączy, na którym slajdzie i gdzie w podręczniku jest opisane oraz które ćwiczenie je trenuje.</p>
 
   <div class="card">
     <div class="row" style="justify-content: space-between">
@@ -531,7 +534,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
     <div class="mpleg"><span><i></i>z wykładu (jest też w podręczniku)</span><span id="mpLegPoza"><i class="poza"></i>tylko w podręczniku, poza wykładem</span><span class="muted">Na telefonie przesuń mapę w bok.</span></div>
     <div class="scroll-x" data-srodek><svg class="mp" id="mpSvg" viewBox="0 -125 1000 605" role="group" aria-label="Mapa pojęć wykładu 7 i rozdziału 7 podręcznika. Pojęcia są przyciskami; ta sama treść jest też poniżej jako lista zdań."></svg></div>
     <div id="mpUzup" hidden>
-      <p class="small">W 6 pustych polach brakuje pojęć. Odczytaj je z podpisanych strzałek i wpisz poniżej. Pisownia i polskie znaki nie muszą być idealne.</p>
+      <p class="small">W 6 pustych polach brakuje pojęć. Odczytaj je z podpisanych strzałek i wpisz poniżej. Pisownia i polskie znaki nie muszą być idealne.</p>
       <div class="mppola" id="mpPola"></div>
       <div class="row">
         <button type="button" class="btn" id="mpSprawdz">Sprawdź</button>
@@ -553,20 +556,20 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
   <div class="think">
     <h3>Do przemyślenia</h3>
     <ol>
-      <li>Która strzałka łączy lewą połowę mapy (struktury danych) z prawą (strategie)? Jak bez stosu działałaby rekurencja?</li>
-      <li>Które pojęcie ma najwięcej połączeń? Co to mówi o jego roli w tym wykładzie?</li>
-      <li>Zrób własną mapę na kartce z pamięci, a dopiero potem porównaj ją z tą. Czego zabrakło, a co masz ponad nią?</li>
+      <li>Która strzałka łączy lewą połowę mapy (struktury danych) z prawą (strategie)? Jak bez stosu działałaby rekurencja?</li>
+      <li>Które pojęcie ma najwięcej połączeń? Co to mówi o jego roli w tym wykładzie?</li>
+      <li>Zrób własną mapę na kartce z pamięci, a dopiero potem porównaj ją z tą. Czego zabrakło, a co masz ponad nią?</li>
     </ol>
   </div>
-  <p class="src">Mapa pojęć (concept map) według J. D. Novaka: pojęcia połączone podpisanymi relacjami. Metaanaliza J. C. Nesbit, O. O. Adesope, <em>Learning With Concept and Knowledge Maps</em>, Review of Educational Research 76(3), 2006, s. 413–448: uczenie się z map pojęć, gotowych i budowanych samodzielnie, dawało średnio lepsze zapamiętywanie niż czytanie tekstu, list czy konspektów. Numery slajdów według pliku <a href="slajdy/W07.pdf">W07.pdf</a> (slajdy wykładu).</p>
+  <p class="src">Mapa pojęć (concept map) według J. D. Novaka: pojęcia połączone podpisanymi relacjami. Metaanaliza J. C. Nesbit, O. O. Adesope, <em>Learning With Concept and Knowledge Maps</em>, Review of Educational Research 76(3), 2006, s. 413–448: uczenie się z map pojęć, gotowych i budowanych samodzielnie, dawało średnio lepsze zapamiętywanie niż czytanie tekstu, list czy konspektów. Numery slajdów według pliku <a href="slajdy/W07.pdf">W07.pdf</a> (slajdy wykładu).</p>
 </section>
 
 
 <!-- ═══════════════════ 1. STOS CZY KOLEJKA ═══════════════════ -->
 <section id="v-struktury" hidden>
   <h2>1. Stos czy kolejka?</h2>
-  <p class="lead">Te same operacje trafiają naraz do stosu (LIFO) i do kolejki (FIFO). Porównaj, co z nich wychodzi.</p>
-  <aside class="pulapka" aria-label="Pułapka"><div><p class="pul-tyt">Pułapka! <span>pusty stos lub kolejka</span></p><p><code>pop()</code> na pustej strukturze to błąd wykonania (<code>IndexError</code>). Najpierw sprawdzaj: <code>if stos:</code>.</p><p class="pul-zr">Wykład 7, slajd 10</p></div></aside>
+  <p class="lead">Te same operacje trafiają naraz do stosu (LIFO) i do kolejki (FIFO). Porównaj, co z nich wychodzi.</p>
+  <aside class="pulapka" aria-label="Pułapka"><div><p class="pul-tyt">Pułapka! <span>pusty stos lub kolejka</span></p><p><code>pop()</code> na pustej strukturze to błąd wykonania (<code>IndexError</code>). Najpierw sprawdzaj: <code>if stos:</code>.</p><p class="pul-zr">Wykład 7, slajd 10</p></div></aside>
 
   <div class="card">
     <div class="row">
@@ -604,17 +607,17 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
   <div class="think">
     <h3>Do przemyślenia</h3>
     <ol>
-      <li>Włóż 1, 2, 3, 4 i wyjmij wszystko. W jakiej kolejności wychodzą ze stosu, a w jakiej z kolejki?
-        <details class="odp"><summary>Wskazówka</summary><div>Stos oddaje najpierw to, co włożono ostatnio, a kolejka to, co włożono najdawniej.</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Ze stosu elementy wychodzą w odwrotnej kolejności: 4, 3, 2, 1. Z kolejki w tej samej, w jakiej weszły: 1, 2, 3, 4.</div></details>
+      <li>Włóż 1, 2, 3, 4 i wyjmij wszystko. W jakiej kolejności wychodzą ze stosu, a w jakiej z kolejki?
+        <details class="odp"><summary>Wskazówka</summary><div>Stos oddaje najpierw to, co włożono ostatnio, a kolejka to, co włożono najdawniej.</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Ze stosu elementy wychodzą w odwrotnej kolejności: 4, 3, 2, 1. Z kolejki w tej samej, w jakiej weszły: 1, 2, 3, 4.</div></details>
       </li>
-      <li>Czy ciąg wyjść 3, 1, 2 jest możliwy dla stosu, jeśli wkładamy po kolei 1, 2, 3 (wyjmować można w dowolnych momentach)?
-        <details class="odp"><summary>Wskazówka</summary><div>Żeby 3 wyszło pierwsze, co musi już leżeć na stosie i w jakim porządku?</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Nie jest możliwy. Żeby 3 wyszło pierwsze, trzeba najpierw włożyć 1 i 2, a wtedy 2 leży na 1. Po wyjęciu 3 na wierzchu jest 2, więc 1 nie może wyjść przed 2.</div></details>
+      <li>Czy ciąg wyjść 3, 1, 2 jest możliwy dla stosu, jeśli wkładamy po kolei 1, 2, 3 (wyjmować można w dowolnych momentach)?
+        <details class="odp"><summary>Wskazówka</summary><div>Żeby 3 wyszło pierwsze, co musi już leżeć na stosie i w jakim porządku?</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Nie jest możliwy. Żeby 3 wyszło pierwsze, trzeba najpierw włożyć 1 i 2, a wtedy 2 leży na 1. Po wyjęciu 3 na wierzchu jest 2, więc 1 nie może wyjść przed 2.</div></details>
       </li>
-      <li>Przycisk „Wstecz” w przeglądarce i kolejka do kasy w sklepie: która struktura do czego?
-        <details class="odp"><summary>Wskazówka</summary><div>Która z nich obsługuje najpierw najnowszy element, a która najstarszy?</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>„Wstecz” to stos: wraca do strony odwiedzonej ostatnio, potem do wcześniejszej. Kasa w sklepie to kolejka: pierwszy obsłużony jest ten, kto przyszedł najwcześniej.</div></details>
+      <li>Przycisk „Wstecz” w przeglądarce i kolejka do kasy w sklepie: która struktura do czego?
+        <details class="odp"><summary>Wskazówka</summary><div>Która z nich obsługuje najpierw najnowszy element, a która najstarszy?</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>„Wstecz” to stos: wraca do strony odwiedzonej ostatnio, potem do wcześniejszej. Kasa w sklepie to kolejka: pierwszy obsłużony jest ten, kto przyszedł najwcześniej.</div></details>
       </li>
     </ol>
   </div>
@@ -622,8 +625,8 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 
 <!-- ═══════════════════ 2. NAWIASY I ZDANIA ═══════════════════ -->
 <section id="v-nawiasy" hidden>
-  <h2>2. Nawiasy i zdania</h2>
-  <p class="lead">Ostatni otwarty nawias musi zamknąć się pierwszy — dlatego do sprawdzania nawiasów wystarcza stos. Ta sama struktura kryje się w zdaniach z zagnieżdżonymi zdaniami podrzędnymi.</p>
+  <h2>2. Nawiasy i zdania</h2>
+  <p class="lead">Ostatni otwarty nawias musi zamknąć się pierwszy — dlatego do sprawdzania nawiasów wystarcza stos. Ta sama struktura kryje się w zdaniach z zagnieżdżonymi zdaniami podrzędnymi.</p>
 
   <div class="card">
     <h3>Część A: sprawdzanie nawiasów krok po kroku</h3>
@@ -644,9 +647,9 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
   <div class="card" id="zdIntro">
     <h3>Część B: zdania jak nawiasy (pomiar)</h3>
     <ul>
-      <li>Zobaczysz 9 zdań o trzech osobach. Przeczytaj zdanie i kliknij „Przeczytane”.</li>
-      <li>Zdanie zniknie, a my zapytamy, kto co zrobił. Mierzymy czas czytania i trafność.</li>
-      <li>Zdania różnią się tylko budową: zdania podrzędne doczepione na końcu albo wstawione w środek (zagnieżdżone).</li>
+      <li>Zobaczysz 9 zdań o trzech osobach. Przeczytaj zdanie i kliknij „Przeczytane”.</li>
+      <li>Zdanie zniknie, a my zapytamy, kto co zrobił. Mierzymy czas czytania i trafność.</li>
+      <li>Zdania różnią się tylko budową: zdania podrzędne doczepione na końcu albo wstawione w środek (zagnieżdżone).</li>
     </ul>
     <button type="button" class="btn" id="zdStart">Zaczynamy</button>
   </div>
@@ -675,39 +678,39 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
   <div id="grupa-zdania"></div>
 
   <div class="card most">
-    <h3>Psychologia ↔ informatyka: zagnieżdżanie w języku</h3>
+    <h3>Psychologia ↔ informatyka: zagnieżdżanie w języku</h3>
     <ul>
-      <li>Żeby zrozumieć zdanie z zagnieżdżonym zdaniem podrzędnym, trzeba pamiętać wszystkie otwarte, niedokończone zdania; ostatnie otwarte zamyka się pierwsze — jak nawiasy na stosie.</li>
-      <li>Jedno zagnieżdżenie rozumiemy bez trudu, dwa sprawiają kłopot, trzy są dla większości ludzi niezrozumiałe (Miller i Chomsky 1963). W korpusach tekstów pisanych zdarzają się najwyżej trzy poziomy, w mowie dwa (Karlsson 2007).</li>
-      <li>Zdania „doczepiane na końcu” niosą tę samą treść, ale każde zdanie zamyka się od razu — wystarczy stała pamięć.</li>
-      <li>W zdaniach występują imiona, nie zawody. Przy „Listonosz, którego kierowca…” słowo „którego” łatwo wziąć za „czyj” (kierowca listonosza) — taka dwuznaczność utrudniałaby tylko zdania zagnieżdżone i zafałszowała porównanie.</li>
-      <li><strong>Model, nie mechanizm.</strong> Stos opisuje strukturę zadania; nie wynika z tego, że mózg ma stos. Wynik sali to pokaz, nie eksperyment: mała próba i tylko trzy zdania na poziom.</li>
+      <li>Żeby zrozumieć zdanie z zagnieżdżonym zdaniem podrzędnym, trzeba pamiętać wszystkie otwarte, niedokończone zdania; ostatnie otwarte zamyka się pierwsze — jak nawiasy na stosie.</li>
+      <li>Jedno zagnieżdżenie rozumiemy bez trudu, dwa sprawiają kłopot, trzy są dla większości ludzi niezrozumiałe (Miller i Chomsky 1963). W korpusach tekstów pisanych zdarzają się najwyżej trzy poziomy, w mowie dwa (Karlsson 2007).</li>
+      <li>Zdania „doczepiane na końcu” niosą tę samą treść, ale każde zdanie zamyka się od razu — wystarczy stała pamięć.</li>
+      <li>W zdaniach występują imiona, nie zawody. Przy „Listonosz, którego kierowca…” słowo „którego” łatwo wziąć za „czyj” (kierowca listonosza) — taka dwuznaczność utrudniałaby tylko zdania zagnieżdżone i zafałszowała porównanie.</li>
+      <li><strong>Model, nie mechanizm.</strong> Stos opisuje strukturę zadania; nie wynika z tego, że mózg ma stos. Wynik sali to pokaz, nie eksperyment: mała próba i tylko trzy zdania na poziom.</li>
     </ul>
   </div>
   <div class="think">
     <h3>Do przemyślenia</h3>
     <ol>
-      <li>Jak zmieniały się Twoja trafność i czas czytania wraz z głębokością zagnieżdżenia?
-        <details class="odp"><summary>Wskazówka</summary><div>Porównaj w tabeli wyników wiersze dla zdań doczepionych na końcu i zagnieżdżonych.</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>To zależy od Twojego wyniku. U większości osób jedno zagnieżdżenie prawie nie przeszkadza, a przy dwóch trafność spada i czas czytania rośnie. Zdania doczepione na końcu są zwykle łatwe niezależnie od długości, bo każde zamyka się od razu.</div></details>
+      <li>Jak zmieniały się Twoja trafność i czas czytania wraz z głębokością zagnieżdżenia?
+        <details class="odp"><summary>Wskazówka</summary><div>Porównaj w tabeli wyników wiersze dla zdań doczepionych na końcu i zagnieżdżonych.</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>To zależy od Twojego wyniku. U większości osób jedno zagnieżdżenie prawie nie przeszkadza, a przy dwóch trafność spada i czas czytania rośnie. Zdania doczepione na końcu są zwykle łatwe niezależnie od długości, bo każde zamyka się od razu.</div></details>
       </li>
-      <li>Zapisz zdanie z dwoma zagnieżdżeniami w postaci nawiasów, np. [Adam, (którego Bartek, {którego Tomek zawołał}, zobaczył), zasnął]. Gdzie leży wierzch stosu przy słowie „zawołał”?
-        <details class="odp"><summary>Wskazówka</summary><div>Wypisz nawiasy, które są już otwarte, a jeszcze niezamknięte, gdy czytasz „zawołał”.</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Przy „zawołał” otwarte są wszystkie trzy nawiasy: [ ( {. Na wierzchu stosu leży { , czyli zdanie „którego Tomek zawołał”, najgłębiej zagnieżdżone. Zamyka się pierwsze, potem ( „zobaczył”, a na końcu [ „zasnął”.</div></details>
+      <li>Zapisz zdanie z dwoma zagnieżdżeniami w postaci nawiasów, np. [Adam, (którego Bartek, {którego Tomek zawołał}, zobaczył), zasnął]. Gdzie leży wierzch stosu przy słowie „zawołał”?
+        <details class="odp"><summary>Wskazówka</summary><div>Wypisz nawiasy, które są już otwarte, a jeszcze niezamknięte, gdy czytasz „zawołał”.</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Przy „zawołał” otwarte są wszystkie trzy nawiasy: [ ( {. Na wierzchu stosu leży { , czyli zdanie „którego Tomek zawołał”, najgłębiej zagnieżdżone. Zamyka się pierwsze, potem ( „zobaczył”, a na końcu [ „zasnął”.</div></details>
       </li>
-      <li>Czy da się przerobić zdanie z dwoma zagnieżdżeniami tak, by miało tę samą treść, a nie wymagało stosu?
-        <details class="odp"><summary>Wskazówka</summary><div>Spróbuj zapisać tę samą treść kilkoma krótkimi zdaniami, z których każde kończy się od razu.</div></details>
+      <li>Czy da się przerobić zdanie z dwoma zagnieżdżeniami tak, by miało tę samą treść, a nie wymagało stosu?
+        <details class="odp"><summary>Wskazówka</summary><div>Spróbuj zapisać tę samą treść kilkoma krótkimi zdaniami, z których każde kończy się od razu.</div></details>
         <details class="odp"><summary>Odpowiedź</summary><div>Tak, np. „Tomek zawołał Bartka. Bartek zobaczył Adama. Adam zasnął.” albo „Tomek zawołał Bartka, który zobaczył Adama, który zasnął.” Treść jest ta sama, ale każde zdanie zamyka się, zanim zacznie się następne, więc nie trzeba niczego trzymać „otwartego”.</div></details>
       </li>
     </ol>
   </div>
-  <p class="src">G. A. Miller, N. Chomsky, <em>Finitary Models of Language Users</em>, w: R. D. Luce i in. (red.), <em>Handbook of Mathematical Psychology</em> II, Wiley 1963; F. Karlsson, <em>Constraints on Multiple Center-Embedding of Clauses</em>, J. Linguistics 43(2), 2007, s. 365–392.</p>
+  <p class="src">G. A. Miller, N. Chomsky, <em>Finitary Models of Language Users</em>, w: R. D. Luce i in. (red.), <em>Handbook of Mathematical Psychology</em> II, Wiley 1963; F. Karlsson, <em>Constraints on Multiple Center-Embedding of Clauses</em>, J. Linguistics 43(2), 2007, s. 365–392.</p>
 </section>
 
 <!-- ═══════════════════ 3. PAMIĘĆ POD LUPĄ ═══════════════════ -->
 <section id="v-pamiec" hidden>
   <h2>3. Pamięć pod lupą</h2>
-  <p class="lead">Pamięć to ciąg komórek z adresami (W5). Tablica trzyma elementy w sąsiednich komórkach, lista wiązana — w dowolnych, połączonych wskaźnikami. Te same operacje kosztują więc co innego.</p>
+  <p class="lead">Pamięć to ciąg komórek z adresami (W5). Tablica trzyma elementy w sąsiednich komórkach, lista wiązana — w dowolnych, połączonych wskaźnikami. Te same operacje kosztują więc co innego.</p>
 
   <div class="card">
     <div class="row">
@@ -725,7 +728,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
   </div>
 
   <div class="card">
-    <h3>Tablica <span class="small muted">(<span class="mono">list</span> w Pythonie) — elementy w kolejnych komórkach od adresu 100</span></h3>
+    <h3>Tablica <span class="small muted">(<span class="mono">list</span> w Pythonie) — elementy w kolejnych komórkach od adresu 100</span></h3>
     <div class="mem" id="pmTab"></div>
     <p class="koszt" id="pmTabKoszt"></p>
   </div>
@@ -744,39 +747,39 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
       <button type="button" class="btn ghost small" id="pmTysiacK">Eksperyment: 1000 × dopisz na koniec</button>
     </div>
     <p class="note" id="pmEksp" hidden></p>
-    <p class="small muted">Koszt w tablicy: liczba przesunięć elementów (plus jeden zapis). Koszt w liście: liczba przejść po wskaźnikach i zmian wskaźników. Lista pamięta wskaźnik do ostatniego węzła (ogon), dlatego dopisanie na koniec jest tanie. Pomijamy powiększanie tablicy, gdy brakuje miejsca — Python robi to rzadko, więc średni koszt dopisania pozostaje stały.</p>
+    <p class="small muted">Koszt w tablicy: liczba przesunięć elementów (plus jeden zapis). Koszt w liście: liczba przejść po wskaźnikach i zmian wskaźników. Lista pamięta wskaźnik do ostatniego węzła (ogon), dlatego dopisanie na koniec jest tanie. Pomijamy powiększanie tablicy, gdy brakuje miejsca — Python robi to rzadko, więc średni koszt dopisania pozostaje stały.</p>
   </div>
 
   <div class="think">
     <h3>Do przemyślenia</h3>
     <ol>
       <li>Ile przesunięć kosztuje 1000 wstawień na początek tablicy? Skąd wzór 0 + 1 + … + 999?
-        <details class="odp"><summary>Wskazówka</summary><div>Ile elementów leży już w tablicy, gdy wstawiasz k-ty element na początek?</div></details>
+        <details class="odp"><summary>Wskazówka</summary><div>Ile elementów leży już w tablicy, gdy wstawiasz k-ty element na początek?</div></details>
         <details class="odp"><summary>Odpowiedź</summary><div>Przy wstawianiu na początek trzeba przesunąć wszystkie elementy, które już są: przy pierwszym 0, przy drugim 1, …, przy tysięcznym 999. Razem 0 + 1 + … + 999 = 999 · 1000 / 2 = 499 500 przesunięć.</div></details>
       </li>
-      <li>Która struktura lepiej nadaje się na kolejkę, w której ciągle usuwamy z początku? A na tablicę, w której często czytamy element nr i?
-        <details class="odp"><summary>Wskazówka</summary><div>Porównaj licznik dla usuwania z początku i dla odczytu elementu nr i w obu strukturach.</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Na kolejkę lepsza jest lista wiązana: usunięcie z początku to tylko przestawienie wskaźnika na następny węzeł, bez przesuwania. Do czytania elementu nr i lepsza jest tablica: jego adres to adres początku + i, więc wystarczy jeden krok, a w liście trzeba przejść i wskaźników.</div></details>
+      <li>Która struktura lepiej nadaje się na kolejkę, w której ciągle usuwamy z początku? A na tablicę, w której często czytamy element nr i?
+        <details class="odp"><summary>Wskazówka</summary><div>Porównaj licznik dla usuwania z początku i dla odczytu elementu nr i w obu strukturach.</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Na kolejkę lepsza jest lista wiązana: usunięcie z początku to tylko przestawienie wskaźnika na następny węzeł, bez przesuwania. Do czytania elementu nr i lepsza jest tablica: jego adres to adres początku + i, więc wystarczy jeden krok, a w liście trzeba przejść i wskaźników.</div></details>
       </li>
-      <li>Dlaczego <span class="mono">collections.deque</span> w Pythonie usuwa z początku w czasie O(1), choć <span class="mono">list.pop(0)</span> nie?
+      <li>Dlaczego <span class="mono">collections.deque</span> w Pythonie usuwa z początku w czasie O(1), choć <span class="mono">list.pop(0)</span> nie?
         <details class="odp"><summary>Wskazówka</summary><div>Czy deque musi przesuwać elementy, żeby usunąć pierwszy?</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>deque jest zbudowana jak lista wiązana (z bloków połączonych wskaźnikami) i pamięta, gdzie jest jej początek. Usunięcie pierwszego elementu to przesunięcie tego znacznika, bez ruszania pozostałych. list jest tablicą, więc pop(0) musi przesunąć o jedno miejsce wszystkie pozostałe elementy.</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>deque jest zbudowana jak lista wiązana (z bloków połączonych wskaźnikami) i pamięta, gdzie jest jej początek. Usunięcie pierwszego elementu to przesunięcie tego znacznika, bez ruszania pozostałych. list jest tablicą, więc pop(0) musi przesunąć o jedno miejsce wszystkie pozostałe elementy.</div></details>
       </li>
     </ol>
   </div>
-  <p class="src">A. Bhargava, <em>Algorytmy. Ilustrowany przewodnik</em>, rozdz. 2; T. H. Cormen i in., <em>Wprowadzenie do algorytmów</em>, rozdział o elementarnych strukturach danych; dokumentacja Pythona, <span class="mono">collections.deque</span>.</p>
+  <p class="src">A. Bhargava, <em>Algorytmy. Ilustrowany przewodnik</em>, rozdz. 2; T. H. Cormen i in., <em>Wprowadzenie do algorytmów</em>, rozdział o elementarnych strukturach danych; dokumentacja Pythona, <span class="mono">collections.deque</span>.</p>
 </section>
 
 <!-- ═══════════════════ 4. DRZEWO WYWOŁAŃ ═══════════════════ -->
 <section id="v-rekurencja" hidden>
   <h2>4. Drzewo wywołań</h2>
-  <p class="lead">Każde wywołanie fib(k) czeka na wyniki fib(k − 1) i fib(k − 2). Przejdź drzewo krok po kroku: obok widać stos wywołań — ścieżkę od korzenia do bieżącego wywołania.</p>
-  <aside class="pulapka" aria-label="Pułapka"><div><p class="pul-tyt">Pułapka! <span>brak przypadku bazowego</span></p><p>Bez <code>if n == 0</code> funkcja wywołuje się bez końca. Python przerywa po ok. 1000 poziomach: <code>RecursionError</code>.</p><p class="pul-zr">Wykład 7, slajd 19</p></div></aside>
+  <p class="lead">Każde wywołanie fib(k) czeka na wyniki fib(k − 1) i fib(k − 2). Przejdź drzewo krok po kroku: obok widać stos wywołań — ścieżkę od korzenia do bieżącego wywołania.</p>
+  <aside class="pulapka" aria-label="Pułapka"><div><p class="pul-tyt">Pułapka! <span>brak przypadku bazowego</span></p><p>Bez <code>if n == 0</code> funkcja wywołuje się bez końca. Python przerywa po ok. 1000 poziomach: <code>RecursionError</code>.</p><p class="pul-zr">Wykład 7, slajd 19</p></div></aside>
   <details class="przyp">
-    <summary>Przypomnienie: ciąg Fibonacciego i zaokrąglenie w dół</summary>
+    <summary>Przypomnienie: ciąg Fibonacciego i zaokrąglenie w dół</summary>
     <ul>
-      <li>Ciąg Fibonacciego: F(0) = 0, F(1) = 1, a każdy następny wyraz to suma dwóch poprzednich: 0, 1, 1, 2, 3, 5, 8, 13, 21, … Funkcja <span class="mono">fib(n)</span> liczy właśnie F(n).</li>
-      <li>⌊x⌋ (podłoga) to x zaokrąglone w dół do liczby całkowitej: ⌊6,9⌋ = 6, ⌊log₂ 1000⌋ = 9. W Pythonie <span class="mono">n // 2</span> to ⌊n / 2⌋.</li>
+      <li>Ciąg Fibonacciego: F(0) = 0, F(1) = 1, a każdy następny wyraz to suma dwóch poprzednich: 0, 1, 1, 2, 3, 5, 8, 13, 21, … Funkcja <span class="mono">fib(n)</span> liczy właśnie F(n).</li>
+      <li>⌊x⌋ (podłoga) to x zaokrąglone w dół do liczby całkowitej: ⌊6,9⌋ = 6, ⌊log₂ 1000⌋ = 9. W Pythonie <span class="mono">n // 2</span> to ⌊n / 2⌋.</li>
     </ul>
   </details>
 
@@ -814,12 +817,12 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
   <div class="card">
     <h3>Liczba wywołań dla większych n</h3>
     <div class="scroll-x"><table class="t" id="rkTab"></table></div>
-    <p class="small muted">Bez pamięci: 2·F(n+1) − 1 wywołań. Z pamięcią: 2n − 1 (dla n ≥ 1), bo każde fib(k) liczone jest raz, a drugie wywołanie trafia od razu do pamięci.</p>
+    <p class="small muted">Bez pamięci: 2·F(n+1) − 1 wywołań. Z pamięcią: 2n − 1 (dla n ≥ 1), bo każde fib(k) liczone jest raz, a drugie wywołanie trafia od razu do pamięci.</p>
   </div>
 
   <div class="card">
     <h3>Szybkie potęgowanie: ile mnożeń?</h3>
-    <p class="small muted">Funkcja ze slajdu: <span class="mono">h = potega(x, n // 2)</span>, potem <span class="mono">h * h</span> (n parzyste) albo <span class="mono">x * h * h</span> (n nieparzyste). Każde wywołanie zmniejsza n o połowę, więc stos wywołań jest płytki.</p>
+    <p class="small muted">Funkcja ze slajdu: <span class="mono">h = potega(x, n // 2)</span>, potem <span class="mono">h * h</span> (n parzyste) albo <span class="mono">x * h * h</span> (n nieparzyste). Każde wywołanie zmniejsza n o połowę, więc stos wywołań jest płytki.</p>
     <div class="row">
       <label for="ptX">x =</label><input id="ptX" type="text" value="2" inputmode="numeric" style="width: 5em; font-family: var(--mono)">
       <label for="ptN">n =</label><input id="ptN" type="text" value="10" inputmode="numeric" style="width: 10em; font-family: var(--mono)">
@@ -834,17 +837,17 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
   <div class="think">
     <h3>Do przemyślenia</h3>
     <ol>
-      <li>Dla n = 5: ile razy liczone jest fib(2) bez pamięci? Znajdź te węzły w drzewie.
-        <details class="odp"><summary>Wskazówka</summary><div>Rozpisz: fib(5) wywołuje fib(4) i fib(3), a fib(4) wywołuje fib(3) i fib(2).</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>3 razy: raz bezpośrednio z fib(4) i po razie w każdym z dwóch wywołań fib(3). Ta sama praca jest wykonywana wielokrotnie i to właśnie usuwa pamięć.</div></details>
+      <li>Dla n = 5: ile razy liczone jest fib(2) bez pamięci? Znajdź te węzły w drzewie.
+        <details class="odp"><summary>Wskazówka</summary><div>Rozpisz: fib(5) wywołuje fib(4) i fib(3), a fib(4) wywołuje fib(3) i fib(2).</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>3 razy: raz bezpośrednio z fib(4) i po razie w każdym z dwóch wywołań fib(3). Ta sama praca jest wykonywana wielokrotnie i to właśnie usuwa pamięć.</div></details>
       </li>
       <li>Jaka jest największa głębokość stosu dla fib(n)? Czy zależy od tego, czy używamy pamięci?
-        <details class="odp"><summary>Wskazówka</summary><div>Która ścieżka w drzewie jest najdłuższa? Czy pamięć ją skraca?</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Największa głębokość to n: najdłuższa ścieżka to fib(n) → fib(n − 1) → … → fib(1). Nie zależy od pamięci, bo wersja z pamięcią też najpierw schodzi tą samą ścieżką aż na dół. Pamięć zmniejsza liczbę wywołań, a nie głębokość.</div></details>
+        <details class="odp"><summary>Wskazówka</summary><div>Która ścieżka w drzewie jest najdłuższa? Czy pamięć ją skraca?</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Największa głębokość to n: najdłuższa ścieżka to fib(n) → fib(n − 1) → … → fib(1). Nie zależy od pamięci, bo wersja z pamięcią też najpierw schodzi tą samą ścieżką aż na dół. Pamięć zmniejsza liczbę wywołań, a nie głębokość.</div></details>
       </li>
-      <li>Python przerywa po ok. 1000 poziomach rekurencji. Dla jakiego n wersja z pamięcią w tej postaci zgłosi <span class="mono">RecursionError</span>? Jak tego uniknąć (wersja z tabelą ze slajdu)?
+      <li>Python przerywa po ok. 1000 poziomach rekurencji. Dla jakiego n wersja z pamięcią w tej postaci zgłosi <span class="mono">RecursionError</span>? Jak tego uniknąć (wersja z tabelą ze slajdu)?
         <details class="odp"><summary>Wskazówka</summary><div>Głębokość stosu dla fib(n) to n. Czy Python ma na stosie coś jeszcze poza wywołaniami fib?</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Mniej więcej dla n ≈ 1000, a w praktyce trochę wcześniej, bo limit obejmuje też wywołania, które są na stosie przed fib. Rozwiązaniem jest wersja z tabelą: pętla liczy F(0), F(1), …, F(n) po kolei i w ogóle nie używa rekurencji, więc stos się nie pogłębia.</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Mniej więcej dla n ≈ 1000, a w praktyce trochę wcześniej, bo limit obejmuje też wywołania, które są na stosie przed fib. Rozwiązaniem jest wersja z tabelą: pętla liczy F(0), F(1), …, F(n) po kolei i w ogóle nie używa rekurencji, więc stos się nie pogłębia.</div></details>
       </li>
     </ol>
   </div>
@@ -854,7 +857,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 <section id="v-reszta" hidden>
   <h2>5. Kasjer</h2>
   <p class="lead">Metoda zachłanna bierze zawsze największą monetę, która się mieści. Programowanie dynamiczne liczy najmniejszą liczbę monet M(s) dla każdej kwoty od 0 do s. Kiedy dają różne wyniki?</p>
-  <aside class="pulapka" aria-label="Pułapka"><div><p class="pul-tyt">Pułapka! <span>„zachłanna = zawsze optymalna” albo „zawsze heurystyka”</span></p><p>Oba zdania są fałszywe. Dla niektórych problemów da się udowodnić, że wynik jest optymalny (Huffman, Dijkstra, minimalne drzewo rozpinające — W10). Dla innych to tylko heurystyka.</p><p class="pul-zr">Wykład 7, slajd 22</p></div></aside>
+  <aside class="pulapka" aria-label="Pułapka"><div><p class="pul-tyt">Pułapka! <span>„zachłanna = zawsze optymalna” albo „zawsze heurystyka”</span></p><p>Oba zdania są fałszywe. Dla niektórych problemów da się udowodnić, że wynik jest optymalny (Huffman, Dijkstra, minimalne drzewo rozpinające — W10). Dla innych to tylko heurystyka.</p><p class="pul-zr">Wykład 7, slajd 22</p></div></aside>
 
   <div class="card">
     <div class="row">
@@ -873,7 +876,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 
   <div class="card">
     <h3>Tabela M(s) krok po kroku</h3>
-    <p class="small muted">M(0) = 0, a dla s ≥ 1: M(s) = 1 + min M(s − c) po nominałach c ≤ s. Pod wartością: ostatnia moneta w najlepszym rozwiązaniu.</p>
+    <p class="small muted">M(0) = 0, a dla s ≥ 1: M(s) = 1 + min M(s − c) po nominałach c ≤ s. Pod wartością: ostatnia moneta w najlepszym rozwiązaniu.</p>
     <div class="ctrl">
       <button type="button" class="btn" id="ksKrok">Następna komórka</button>
       <button type="button" class="btn ghost" id="ksCala">Cała tabela</button>
@@ -886,34 +889,34 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
   <div class="think">
     <h3>Do przemyślenia</h3>
     <ol>
-      <li>Mini-zadanie ze slajdu: nominały 1, 5, 6, 9 i kwota 11. Najpierw policz na kartce, potem sprawdź.
-        <details class="odp"><summary>Wskazówka</summary><div>Zachłannie: zacznij od 9. W DP sprawdź, które dwie monety dają razem 11.</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Zachłannie 9 + 1 + 1, czyli 3 monety. Programowanie dynamiczne znajduje 5 + 6, czyli 2 monety. Pierwszy wybór największej monety (9) okazał się zły i metoda zachłanna nie umie się z niego wycofać.</div></details>
+      <li>Mini-zadanie ze slajdu: nominały 1, 5, 6, 9 i kwota 11. Najpierw policz na kartce, potem sprawdź.
+        <details class="odp"><summary>Wskazówka</summary><div>Zachłannie: zacznij od 9. W DP sprawdź, które dwie monety dają razem 11.</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Zachłannie 9 + 1 + 1, czyli 3 monety. Programowanie dynamiczne znajduje 5 + 6, czyli 2 monety. Pierwszy wybór największej monety (9) okazał się zły i metoda zachłanna nie umie się z niego wycofać.</div></details>
       </li>
-      <li>Dla złotówek (1, 2, 5, 10, 20, 50 gr, 1, 2, 5 zł) przycisk nie znajduje kontrprzykładu. Dodaj monetę 4 gr — co się zmienia?
-        <details class="odp"><summary>Wskazówka</summary><div>Wpisz nominały z monetą 4 gr i kliknij przycisk szukania kontrprzykładu.</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Pojawia się kontrprzykład: przy kwocie 8 gr metoda zachłanna bierze 5 + 2 + 1 (3 monety), a wystarczą 4 + 4 (2 monety). To samo dzieje się potem przy 18, 28 gr itd. Metoda zachłanna jest poprawna tylko dla niektórych zestawów nominałów, a dodanie jednej monety może to zepsuć.</div></details>
+      <li>Dla złotówek (1, 2, 5, 10, 20, 50 gr, 1, 2, 5 zł) przycisk nie znajduje kontrprzykładu. Dodaj monetę 4 gr — co się zmienia?
+        <details class="odp"><summary>Wskazówka</summary><div>Wpisz nominały z monetą 4 gr i kliknij przycisk szukania kontrprzykładu.</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Pojawia się kontrprzykład: przy kwocie 8 gr metoda zachłanna bierze 5 + 2 + 1 (3 monety), a wystarczą 4 + 4 (2 monety). To samo dzieje się potem przy 18, 28 gr itd. Metoda zachłanna jest poprawna tylko dla niektórych zestawów nominałów, a dodanie jednej monety może to zepsuć.</div></details>
       </li>
-      <li>Ile komórek ma tabela dla kwoty 1000 i 9 nominałów? Ile porównań wykona DP?
+      <li>Ile komórek ma tabela dla kwoty 1000 i 9 nominałów? Ile porównań wykona DP?
         <details class="odp"><summary>Wskazówka</summary><div>Tabela ma komórkę na każdą kwotę od 0 do s. Ile nominałów sprawdza każda komórka?</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Tabela ma 1001 komórek (kwoty od 0 do 1000). W każdej DP sprawdza co najwyżej 9 nominałów, więc razem około 9 · 1000 = 9000 porównań. Liczba kroków rośnie jak kwota razy liczba nominałów.</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Tabela ma 1001 komórek (kwoty od 0 do 1000). W każdej DP sprawdza co najwyżej 9 nominałów, więc razem około 9 · 1000 = 9000 porównań. Liczba kroków rośnie jak kwota razy liczba nominałów.</div></details>
       </li>
     </ol>
   </div>
-  <p class="src">A. Bhargava, <em>Algorytmy. Ilustrowany przewodnik</em>, rozdz. 8 i 9; T. H. Cormen i in., <em>Wprowadzenie do algorytmów</em>, rozdziały o programowaniu dynamicznym i algorytmach zachłannych.</p>
+  <p class="src">A. Bhargava, <em>Algorytmy. Ilustrowany przewodnik</em>, rozdz. 8 i 9; T. H. Cormen i in., <em>Wprowadzenie do algorytmów</em>, rozdziały o programowaniu dynamicznym i algorytmach zachłannych.</p>
 </section>
 
 <!-- ═══════════════════ 6. PLAN SALI ═══════════════════ -->
 <section id="v-plan" hidden>
   <h2>6. Plan sali</h2>
-  <p class="lead">Jedna sala, zajęcia nie mogą na siebie nachodzić (koniec o 10 i początek o 10 — można). Wybierz jak najwięcej zajęć. Trzy plany: pierwszy ze slajdu, dwa losowe.</p>
+  <p class="lead">Jedna sala, zajęcia nie mogą na siebie nachodzić (koniec o 10 i początek o 10 — można). Wybierz jak najwięcej zajęć. Trzy plany: pierwszy ze slajdu, dwa losowe.</p>
 
   <div class="card" id="plIntro">
     <h3>Zasady</h3>
     <ul>
-      <li>Klikaj zajęcia, żeby je dodać do planu albo z niego usunąć. Kolizje zaznaczymy na czerwono.</li>
-      <li>Gdy uznasz plan za dobry, kliknij „Gotowe”. Mierzymy czas i to, czy plan ma największą możliwą liczbę zajęć.</li>
-      <li>Nie mówimy z góry, ile zajęć da się zmieścić.</li>
+      <li>Klikaj zajęcia, żeby je dodać do planu albo z niego usunąć. Kolizje zaznaczymy na czerwono.</li>
+      <li>Gdy uznasz plan za dobry, kliknij „Gotowe”. Mierzymy czas i to, czy plan ma największą możliwą liczbę zajęć.</li>
+      <li>Nie mówimy z góry, ile zajęć da się zmieścić.</li>
     </ul>
     <button type="button" class="btn" id="plStart">Zaczynamy</button>
   </div>
@@ -939,38 +942,38 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
   <div class="card most">
     <h3>Psychologia ↔ informatyka: ograniczona racjonalność</h3>
     <ul>
-      <li>H. Simon: ludzie rzadko przeglądają wszystkie możliwości. Zwykle przyjmują pierwszą „wystarczająco dobrą” (<em>satisficing</em>) — z braku czasu, informacji i mocy obliczeniowej.</li>
+      <li>H. Simon: ludzie rzadko przeglądają wszystkie możliwości. Zwykle przyjmują pierwszą „wystarczająco dobrą” (<em>satisficing</em>) — z braku czasu, informacji i mocy obliczeniowej.</li>
       <li>Algorytm zachłanny robi coś podobnego: jeden lokalny wybór, bez powrotu. Dla tego problemu reguła „najwcześniejszy koniec” ma jednak dowód, że zawsze daje optimum.</li>
-      <li><strong>To tylko analogia.</strong> Algorytm zachłanny to ścisła reguła, którą można analizować dowodem; <em>satisficing</em> to opis zachowania z poziomem aspiracji. Wynik sali to pokaz, nie eksperyment.</li>
+      <li><strong>To tylko analogia.</strong> Algorytm zachłanny to ścisła reguła, którą można analizować dowodem; <em>satisficing</em> to opis zachowania z poziomem aspiracji. Wynik sali to pokaz, nie eksperyment.</li>
     </ul>
   </div>
   <div class="think">
     <h3>Do przemyślenia</h3>
     <ol>
-      <li>Jaką regułą kierował się Twój wybór? Czy przypominała którąś z trzech reguł zachłannych?
-        <details class="odp"><summary>Wskazówka</summary><div>Przypomnij sobie, od których zajęć zaczynał się Twój plan i dlaczego.</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>To zależy od Ciebie. Wiele osób zaczyna od zajęć najwcześniejszych albo najkrótszych, a potem dokłada to, co się mieści. Reguła „najwcześniejszy koniec” zostawia najwięcej czasu na resztę dnia i tylko ona zawsze daje optimum.</div></details>
+      <li>Jaką regułą kierował się Twój wybór? Czy przypominała którąś z trzech reguł zachłannych?
+        <details class="odp"><summary>Wskazówka</summary><div>Przypomnij sobie, od których zajęć zaczynał się Twój plan i dlaczego.</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>To zależy od Ciebie. Wiele osób zaczyna od zajęć najwcześniejszych albo najkrótszych, a potem dokłada to, co się mieści. Reguła „najwcześniejszy koniec” zostawia najwięcej czasu na resztę dnia i tylko ona zawsze daje optimum.</div></details>
       </li>
       <li>Po czym poznać, że już wystarczy? Czy było sprawdzone, czy da się zmieścić jeszcze jedne zajęcia?
         <details class="odp"><summary>Wskazówka</summary><div>Czy przed kliknięciem „Gotowe” sprawdzało się wszystkie możliwości, czy tylko kilka?</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Zwykle nie sprawdza się wszystkich możliwości, tylko kończy, gdy plan „wygląda dobrze” i nic oczywistego już się nie mieści. To jest właśnie satisficing. Pewność daje dopiero dowód albo przejrzenie wszystkich planów, a tych bywa bardzo dużo.</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Zwykle nie sprawdza się wszystkich możliwości, tylko kończy, gdy plan „wygląda dobrze” i nic oczywistego już się nie mieści. To jest właśnie satisficing. Pewność daje dopiero dowód albo przejrzenie wszystkich planów, a tych bywa bardzo dużo.</div></details>
       </li>
       <li>Wymyśl plan, na którym reguła „najkrótsze” zawodzi. Co musi zrobić krótkie zajęcie, żeby zaszkodzić?
-        <details class="odp"><summary>Wskazówka</summary><div>Krótkie zajęcie szkodzi, gdy koliduje z dwoma innymi, które same się nie wykluczają.</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Na przykład zajęcia 8–10 i 10–12 oraz krótkie 9:30–10:30. Reguła „najkrótsze” bierze najpierw zajęcie 9:30–10:30, a ono koliduje z oboma pozostałymi, więc w planie zostaje 1 zajęcie zamiast 2. Krótkie zajęcie szkodzi, gdy leży na granicy dwóch dłuższych.</div></details>
+        <details class="odp"><summary>Wskazówka</summary><div>Krótkie zajęcie szkodzi, gdy koliduje z dwoma innymi, które same się nie wykluczają.</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Na przykład zajęcia 8–10 i 10–12 oraz krótkie 9:30–10:30. Reguła „najkrótsze” bierze najpierw zajęcie 9:30–10:30, a ono koliduje z oboma pozostałymi, więc w planie zostaje 1 zajęcie zamiast 2. Krótkie zajęcie szkodzi, gdy leży na granicy dwóch dłuższych.</div></details>
       </li>
     </ol>
   </div>
-  <p class="src">H. A. Simon, <em>A Behavioral Model of Rational Choice</em>, Q. J. Econ. 69(1), 1955, s. 99–118; T. H. Cormen i in., <em>Wprowadzenie do algorytmów</em>, „Problem wyboru zajęć” (rozdział o algorytmach zachłannych).</p>
+  <p class="src">H. A. Simon, <em>A Behavioral Model of Rational Choice</em>, Q. J. Econ. 69(1), 1955, s. 99–118; T. H. Cormen i in., <em>Wprowadzenie do algorytmów</em>, „Problem wyboru zajęć” (rozdział o algorytmach zachłannych).</p>
 </section>
 
 <!-- ═══════════════════ 7. ONP ═══════════════════ -->
 <section id="v-onp" hidden>
-  <h2>7. Stacja rozrządowa i ONP <span class="small muted">(dla chętnych)</span></h2>
-  <p class="lead">W odwrotnej notacji polskiej (ONP) operator stoi <em>za</em> argumentami: <span class="mono">(3 + 4) * 2</span> to <span class="mono">3 4 + 2 *</span>. Nie potrzeba nawiasów ani priorytetów, a do obliczenia wystarczy stos. Algorytm stacji rozrządowej (Dijkstra, 1961) przekłada zwykły zapis na ONP — też za pomocą stosu.</p>
+  <h2>7. Stacja rozrządowa i ONP <span class="small muted">(dla chętnych)</span></h2>
+  <p class="lead">W odwrotnej notacji polskiej (ONP) operator stoi <em>za</em> argumentami: <span class="mono">(3 + 4) * 2</span> to <span class="mono">3 4 + 2 *</span>. Nie potrzeba nawiasów ani priorytetów, a do obliczenia wystarczy stos. Algorytm stacji rozrządowej (Dijkstra, 1961) przekłada zwykły zapis na ONP — też za pomocą stosu.</p>
 
   <div class="card">
-    <h3>Część A: z zapisu szkolnego do ONP</h3>
+    <h3>Część A: z zapisu szkolnego do ONP</h3>
     <div class="row">
       <input id="onWej" type="text" style="flex: 1; min-width: 14em; font-family: var(--mono)" value="3 + 4 * 2 - 1" aria-label="Wyrażenie w zapisie szkolnym" autocomplete="off" spellcheck="false">
       <button type="button" class="btn" id="onKrok">Krok</button>
@@ -978,7 +981,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
       <button type="button" class="btn ghost small" id="onReset">Od nowa</button>
     </div>
     <div class="row" style="margin-top: 6px" id="onPrzyk"></div>
-    <p class="small muted" style="margin-top: 6px">Liczby całkowite, operatory <span class="mono">+ - * / ^</span> i nawiasy. Priorytety: <span class="mono">^</span> &gt; <span class="mono">* /</span> &gt; <span class="mono">+ -</span>; <span class="mono">^</span> jest prawostronnie łączne, pozostałe lewostronnie.</p>
+    <p class="small muted" style="margin-top: 6px">Liczby całkowite, operatory <span class="mono">+ - * / ^</span> i nawiasy. Priorytety: <span class="mono">^</span> &gt; <span class="mono">* /</span> &gt; <span class="mono">+ -</span>; <span class="mono">^</span> jest prawostronnie łączne, pozostałe lewostronnie.</p>
     <p class="err" id="onErr"></p>
     <div class="small muted">wejście</div>
     <div class="znaki" id="onZnaki"></div>
@@ -1024,49 +1027,49 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
     <p class="fbline" id="spFb" role="status"></p>
     <p class="small muted" id="spHint"></p>
     <div class="stats"><div class="stat"><div class="k">poprawne</div><div class="v" id="spIleOk">0</div></div><div class="stat"><div class="k">zadania</div><div class="v" id="spIle">0</div></div></div>
-    <p class="small muted">Symbole w ONP oddzielaj spacjami, np. <span class="mono">3 4 + 2 *</span>. Mini-zadania ze slajdu tu nie ma — zrób je na kartce.</p>
+    <p class="small muted">Symbole w ONP oddzielaj spacjami, np. <span class="mono">3 4 + 2 *</span>. Mini-zadania ze slajdu tu nie ma — zrób je na kartce.</p>
   </div>
 
   <div class="think">
     <h3>Do przemyślenia</h3>
     <ol>
-      <li>Przepuść przez stację <span class="mono">8 - 3 - 2</span> i <span class="mono">2 ^ 3 ^ 2</span>. W którym kroku algorytm postępuje inaczej i dlaczego?
-        <details class="odp"><summary>Wskazówka</summary><div>Patrz na krok, w którym przychodzi drugi operator, a pierwszy leży na stosie.</div></details>
+      <li>Przepuść przez stację <span class="mono">8 - 3 - 2</span> i <span class="mono">2 ^ 3 ^ 2</span>. W którym kroku algorytm postępuje inaczej i dlaczego?
+        <details class="odp"><summary>Wskazówka</summary><div>Patrz na krok, w którym przychodzi drugi operator, a pierwszy leży na stosie.</div></details>
         <details class="odp"><summary>Odpowiedź</summary><div>Różnica jest przy drugim operatorze. Odejmowanie jest lewostronnie łączne, więc drugi „−” najpierw zdejmuje pierwszy ze stosu: wynik 8 3 − 2 −, czyli (8 − 3) − 2 = 3. Potęgowanie jest prawostronnie łączne, więc drugi „^” zostaje na stosie nad pierwszym: 2 3 2 ^ ^, czyli 2^(3^2) = 512.</div></details>
       </li>
-      <li>W części B wpisz <span class="mono">8 3 -</span> i <span class="mono">3 8 -</span>. Który element stosu jest lewym argumentem odejmowania?
-        <details class="odp"><summary>Wskazówka</summary><div>Porównaj wyniki: 5 i −5. Który element zdjęto ze stosu jako drugi?</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>8 3 − daje 5, a 3 8 − daje −5. Pierwszy zdjęty element (wierzch) to prawy argument, a drugi, leżący pod nim, to lewy. Lewy argument to więc liczba, która trafiła na stos wcześniej.</div></details>
+      <li>W części B wpisz <span class="mono">8 3 -</span> i <span class="mono">3 8 -</span>. Który element stosu jest lewym argumentem odejmowania?
+        <details class="odp"><summary>Wskazówka</summary><div>Porównaj wyniki: 5 i −5. Który element zdjęto ze stosu jako drugi?</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>8 3 − daje 5, a 3 8 − daje −5. Pierwszy zdjęty element (wierzch) to prawy argument, a drugi, leżący pod nim, to lewy. Lewy argument to więc liczba, która trafiła na stos wcześniej.</div></details>
       </li>
-      <li>Wpisz w części B błędne ONP, np. <span class="mono">3 + 4</span> albo <span class="mono">3 4 5 +</span>. Po czym algorytm poznaje, że wyrażenie jest niepoprawne?
-        <details class="odp"><summary>Wskazówka</summary><div>Ile liczb musi leżeć na stosie, gdy przychodzi operator, a ile na końcu?</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Są dwa rodzaje błędów. W 3 + 4 operator przychodzi, gdy na stosie jest tylko jedna liczba, a potrzebuje dwóch. W 3 4 5 + na końcu na stosie zostają dwie liczby (3 i 9) zamiast jednej, czyli brakuje operatora. Poprawne ONP kończy się dokładnie jedną liczbą na stosie.</div></details>
+      <li>Wpisz w części B błędne ONP, np. <span class="mono">3 + 4</span> albo <span class="mono">3 4 5 +</span>. Po czym algorytm poznaje, że wyrażenie jest niepoprawne?
+        <details class="odp"><summary>Wskazówka</summary><div>Ile liczb musi leżeć na stosie, gdy przychodzi operator, a ile na końcu?</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Są dwa rodzaje błędów. W 3 + 4 operator przychodzi, gdy na stosie jest tylko jedna liczba, a potrzebuje dwóch. W 3 4 5 + na końcu na stosie zostają dwie liczby (3 i 9) zamiast jednej, czyli brakuje operatora. Poprawne ONP kończy się dokładnie jedną liczbą na stosie.</div></details>
       </li>
-      <li>Liczby w ONP stoją w tej samej kolejności co w zapisie szkolnym, zmienia się tylko miejsce operatorów. Dlaczego?
-        <details class="odp"><summary>Wskazówka</summary><div>Co algorytm stacji rozrządowej robi z liczbą, a co z operatorem?</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Bo stacja rozrządowa każdą liczbę od razu wypisuje na wyjście, w kolejności czytania. Na stosie czekają tylko operatory i nawiasy, i to one zmieniają miejsce. Kolejność argumentów musi się zgadzać, bo np. 8 − 3 to nie to samo co 3 − 8.</div></details>
+      <li>Liczby w ONP stoją w tej samej kolejności co w zapisie szkolnym, zmienia się tylko miejsce operatorów. Dlaczego?
+        <details class="odp"><summary>Wskazówka</summary><div>Co algorytm stacji rozrządowej robi z liczbą, a co z operatorem?</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Bo stacja rozrządowa każdą liczbę od razu wypisuje na wyjście, w kolejności czytania. Na stosie czekają tylko operatory i nawiasy, i to one zmieniają miejsce. Kolejność argumentów musi się zgadzać, bo np. 8 − 3 to nie to samo co 3 − 8.</div></details>
       </li>
     </ol>
   </div>
-  <p class="src">E. W. Dijkstra, raport o translatorze ALGOL 60, Mathematisch Centrum, Amsterdam 1961; J. Łukasiewicz, <em>Elementy logiki matematycznej</em>, Warszawa 1929; dokumentacja Pythona, moduł <span class="mono">dis</span>.</p>
+  <p class="src">E. W. Dijkstra, raport o translatorze ALGOL 60, Mathematisch Centrum, Amsterdam 1961; J. Łukasiewicz, <em>Elementy logiki matematycznej</em>, Warszawa 1929; dokumentacja Pythona, moduł <span class="mono">dis</span>.</p>
 </section>
 
 <!-- ═══════════════════ USTAWIENIA PROWADZĄCEGO ═══════════════════ -->
 <section id="v-ustawienia" hidden>
   <h2>Dla prowadzącego: wspólne wyniki grupy</h2>
-  <p class="lead">Ćwiczenia 2B („Zdania jak nawiasy”) i 6 („Plan sali”) mogą wysyłać anonimowe wyniki do Formularza Google i pokazywać wyniki całej sali. Bez tej konfiguracji strona działa samodzielnie i nic nie wysyła. Można użyć tego samego formularza co w poprzednich wykładach.</p>
+  <p class="lead">Ćwiczenia 2B („Zdania jak nawiasy”) i 6 („Plan sali”) mogą wysyłać anonimowe wyniki do Formularza Google i pokazywać wyniki całej sali. Bez tej konfiguracji strona działa samodzielnie i nic nie wysyła. Można użyć tego samego formularza co w poprzednich wykładach.</p>
 
   <div class="card">
-    <h3>Jednorazowe przygotowanie (ok. 10 min)</h3>
+    <h3>Jednorazowe przygotowanie (ok. 10 min)</h3>
     <ol>
-      <li>Utwórz nowy Formularz Google z <strong>czterema pytaniami typu „Krótka odpowiedź”</strong> o nazwach dokładnie: <code>aplikacja</code>, <code>sesja</code>, <code>wariant</code>, <code>wynik</code>. Żadne nie powinno być wymagane.</li>
-      <li>W <strong>Ustawieniach → Odpowiedzi</strong> wyłącz zbieranie adresów e-mail i <strong>ograniczenie do użytkowników SWPS</strong>. Nie włączaj „Ogranicz do 1 odpowiedzi”. Inaczej wysyłka ze strony nie zadziała.</li>
-      <li>W zakładce <strong>Odpowiedzi</strong> kliknij „Połącz z Arkuszami” i utwórz nowy arkusz.</li>
-      <li>W arkuszu: <strong>Plik → Udostępnij → Opublikuj w internecie</strong>. Wybierz arkusz z odpowiedziami i format <strong>CSV</strong>, opublikuj i skopiuj link.</li>
-      <li>W formularzu: <strong>⋮ → Pobierz link wstępnie wypełniony</strong>. Wpisz w pola kolejno <code>APLIKACJA</code>, <code>SESJA</code>, <code>WARIANT</code>, <code>WYNIK</code>, kliknij „Pobierz link” i skopiuj go.</li>
-      <li>Wklej oba linki poniżej, nadaj nazwę sesji i kliknij „Sprawdź”.</li>
+      <li>Utwórz nowy Formularz Google z <strong>czterema pytaniami typu „Krótka odpowiedź”</strong> o nazwach dokładnie: <code>aplikacja</code>, <code>sesja</code>, <code>wariant</code>, <code>wynik</code>. Żadne nie powinno być wymagane.</li>
+      <li>W <strong>Ustawieniach → Odpowiedzi</strong> wyłącz zbieranie adresów e-mail i <strong>ograniczenie do użytkowników SWPS</strong>. Nie włączaj „Ogranicz do 1 odpowiedzi”. Inaczej wysyłka ze strony nie zadziała.</li>
+      <li>W zakładce <strong>Odpowiedzi</strong> kliknij „Połącz z Arkuszami” i utwórz nowy arkusz.</li>
+      <li>W arkuszu: <strong>Plik → Udostępnij → Opublikuj w internecie</strong>. Wybierz arkusz z odpowiedziami i format <strong>CSV</strong>, opublikuj i skopiuj link.</li>
+      <li>W formularzu: <strong>⋮ → Pobierz link wstępnie wypełniony</strong>. Wpisz w pola kolejno <code>APLIKACJA</code>, <code>SESJA</code>, <code>WARIANT</code>, <code>WYNIK</code>, kliknij „Pobierz link” i skopiuj go.</li>
+      <li>Wklej oba linki poniżej, nadaj nazwę sesji i kliknij „Sprawdź”.</li>
     </ol>
-    <p class="small muted">Wysyłane są tylko: nazwa ćwiczenia, nazwa sesji, wariant próby (głębokość zdania i trafność albo trafienie optimum) i czas w ms — po jednym wierszu na próbę. Opublikowany CSV jest publiczny, więc nie dodawaj do formularza pytań o dane osobowe.</p>
+    <p class="small muted">Wysyłane są tylko: nazwa ćwiczenia, nazwa sesji, wariant próby (głębokość zdania i trafność albo trafienie optimum) i czas w ms — po jednym wierszu na próbę. Opublikowany CSV jest publiczny, więc nie dodawaj do formularza pytań o dane osobowe.</p>
   </div>
 
   <div class="card">
@@ -1100,7 +1103,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 
   <div class="card" id="sLinksCard" hidden>
     <h3>Linki dla studentów (tryb grupowy)</h3>
-    <p class="small muted">Te linki włączają wysyłanie wyników i wykresy sali. Pokaż je na slajdzie (najlepiej jako kod QR). Zwykły adres strony, bez parametru <code>cfg</code>, działa bez wysyłania.</p>
+    <p class="small muted">Te linki włączają wysyłanie wyników i wykresy sali. Pokaż je na slajdzie (najlepiej jako kod QR). Zwykły adres strony, bez parametru <code>cfg</code>, działa bez wysyłania.</p>
     <div class="field"><label for="sLinkZ">Zdania jak nawiasy</label><div class="row"><input id="sLinkZ" type="text" readonly style="flex:1"><button type="button" class="btn small" data-copy="sLinkZ">Kopiuj</button></div></div>
     <div class="field"><label for="sLinkP">Plan sali</label><div class="row"><input id="sLinkP" type="text" readonly style="flex:1"><button type="button" class="btn small" data-copy="sLinkP">Kopiuj</button></div></div>
   </div>
@@ -1110,7 +1113,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 
 <footer>
   <div class="wrap">
-    <p>Wprowadzenie do informatyki · dr Paweł Róg · Uniwersytet SWPS. Strona działa offline. Wysyła dane wyłącznie w trybie grupowym, i to tylko anonimowe wyniki.</p>
+    <p>Wprowadzenie do informatyki · dr Paweł Róg · Uniwersytet SWPS. Strona działa offline. Wysyła dane wyłącznie w trybie grupowym, i to tylko anonimowe wyniki.</p>
     <p><a href="#ustawienia">Dla prowadzącego: wspólne wyniki grupy</a></p>
   </div>
 </footer>
