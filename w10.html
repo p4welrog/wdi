@@ -1613,7 +1613,7 @@ const Ustawienia = (() => {
 let biezacy = null;
 function nawiguj() {
   const ids = Object.keys(KONF.widoki);
-  const v = ids.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'start';
+  const v = ids.includes(location.hash.slice(1).split(':')[0]) ? location.hash.slice(1).split(':')[0] : 'start';
   if (biezacy && biezacy !== v) MODULY[biezacy]?.wyjscie?.();
   if (biezacy !== v) MODULY[v]?.wejscie?.();
   for (const w of ids) $('#v-' + w).hidden = w !== v;
@@ -1861,7 +1861,15 @@ nawiguj();
     q('#mpPokaz').addEventListener('click', pokaz);
     q('#mpLosuj').addEventListener('click', losuj);
     // Czcionka mogła się wczytać później: przelicz szerokości ramek przy wejściu na mapę.
-    window.addEventListener('hashchange', () => { if (location.hash === '#mapa') rysuj(); });
+    // Odsyłacz do pojęcia z zewnątrz (np. ze skryptu): wNN.html#mapa:pojecie
+    const zHasza = () => {
+      const m = location.hash.match(/^#mapa:([\w-]+)$/);
+      if (!m || !W[m[1]]) return;
+      wyb = m[1]; odswiez();
+      setTimeout(() => q('#mpInfo')?.scrollIntoView({ block: 'nearest' }), 50);
+    };
+    window.addEventListener('hashchange', () => { if (location.hash.split(':')[0] === '#mapa') { rysuj(); zHasza(); } });
+    zHasza();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(rysuj);
   }
   init();

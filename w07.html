@@ -2303,7 +2303,7 @@ const WIDOKI = ['start', 'mapa', 'struktury', 'nawiasy', 'pamiec', 'rekurencja',
 const TYTULY = { mapa: 'Mapa pojęć · W7', start: 'Wykład 7 · ćwiczenia', struktury: 'Stos czy kolejka? · W7', nawiasy: 'Nawiasy i zdania · W7', pamiec: 'Pamięć pod lupą · W7', rekurencja: 'Drzewo wywołań · W7', reszta: 'Kasjer · W7', plan: 'Plan sali · W7', onp: 'Stacja rozrządowa i ONP · W7', ustawienia: 'Ustawienia prowadzącego · W7' };
 let biezacy = null;
 function nawiguj() {
-  const v = WIDOKI.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'start';
+  const v = WIDOKI.includes(location.hash.slice(1).split(':')[0]) ? location.hash.slice(1).split(':')[0] : 'start';
   if (biezacy === 'rekurencja' && v !== 'rekurencja') Drzewo.wyjscie();
   if (biezacy === 'nawiasy' && v !== 'nawiasy') Zdania.wyjscie();
   if (v === 'nawiasy' && biezacy !== 'nawiasy') Zdania.wejscie();
@@ -2561,7 +2561,15 @@ nawiguj();
     q('#mpPokaz').addEventListener('click', pokaz);
     q('#mpLosuj').addEventListener('click', losuj);
     // Czcionka mogła się wczytać później: przelicz szerokości ramek przy wejściu na mapę.
-    window.addEventListener('hashchange', () => { if (location.hash === '#mapa') rysuj(); });
+    // Odsyłacz do pojęcia z zewnątrz (np. ze skryptu): wNN.html#mapa:pojecie
+    const zHasza = () => {
+      const m = location.hash.match(/^#mapa:([\w-]+)$/);
+      if (!m || !W[m[1]]) return;
+      wyb = m[1]; odswiez();
+      setTimeout(() => q('#mpInfo')?.scrollIntoView({ block: 'nearest' }), 50);
+    };
+    window.addEventListener('hashchange', () => { if (location.hash.split(':')[0] === '#mapa') { rysuj(); zHasza(); } });
+    zHasza();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(rysuj);
   }
   init();
