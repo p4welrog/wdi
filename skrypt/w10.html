@@ -16,7 +16,7 @@
   --s1: #2a78d6; --s2: #eb6834; --grid: #e5e7eb;
   --hl: #ffd166; --hl-ink: #1a1a1a;
   --head-bg: #1f4e79; --head-ink: #ffffff;
-  --radius: 10px; --violet: #6d5a8c; --violet-soft: #f1edf6;
+  --radius: 10px; --violet: #6d5a8c; --violet-soft: #f1edf6; --kod-tekst: #23704f; --kod-liczba: #8a560c; --kod-kom: #5f6875;
   --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --mono: ui-monospace, "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, "DejaVu Sans Mono", monospace;
   color-scheme: light;
@@ -30,7 +30,7 @@
     --amber: #e6b25c; --amber-soft: #33281a;
     --s1: #3987e5; --s2: #d95926; --grid: #2a3038;
     --hl: #e0b34a; --hl-ink: #111418;
-    --head-bg: #182a3f; --head-ink: #eceff3; --violet: #b7a6d6; --violet-soft: #29233a;
+    --head-bg: #182a3f; --head-ink: #eceff3; --violet: #b7a6d6; --violet-soft: #29233a; --kod-tekst: #6cc49a; --kod-liczba: #e6b25c; --kod-kom: #97a1ad;
     color-scheme: dark;
   }
 }
@@ -42,7 +42,7 @@
   --amber: #e6b25c; --amber-soft: #33281a;
   --s1: #3987e5; --s2: #d95926; --grid: #2a3038;
   --hl: #e0b34a; --hl-ink: #111418;
-  --head-bg: #182a3f; --head-ink: #eceff3; --violet: #b7a6d6; --violet-soft: #29233a;
+  --head-bg: #182a3f; --head-ink: #eceff3; --violet: #b7a6d6; --violet-soft: #29233a; --kod-tekst: #6cc49a; --kod-liczba: #e6b25c; --kod-kom: #97a1ad;
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
@@ -112,6 +112,8 @@ li { margin: .2em 0; }
 code { font-family: var(--mono); font-size: .88em; background: var(--surface-2); padding: 1px 4px; border-radius: 4px; overflow-wrap: anywhere; }
 pre.kod { background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; overflow-x: auto; margin: .6em 0 1em; }
 pre.kod code { background: none; padding: 0; font-size: .86rem; overflow-wrap: normal; }
+.kod .ks { color: var(--accent); font-weight: 600; } .kod .kn { color: var(--violet); } .kod .kt { color: var(--kod-tekst); }
+.kod .kl { color: var(--kod-liczba); } .kod .kk { color: var(--kod-kom); }
 .small { font-size: .86rem; }
 .muted { color: var(--muted); }
 .maly { font-size: .9em; color: var(--text-2); }
@@ -250,58 +252,58 @@ ul.moduly li { margin: .35em 0; }
 <div class="fr" id="s6"><div class="marg"><a class="sl" href="../slajdy/W10.pdf#page=6" target="_blank" rel="noopener" title="Slajd 6 w PDF">slajd 6</a></div><div class="tx"><p>Intuicja: kropki i połączenia. Miasta i drogi, osoby i znajomości, strony WWW i linki, zadania i zależności między nimi.</p></div><div class="ramka def"><div class="rl">Definicja</div><p><a class="poj" href="../w10.html#mapa:graf" title="Mapa pojęć: Graf (wierzchołki, krawędzie)"><strong>Graf</strong></a> <span class="m"><i>G</i> = (<i>V</i>, <i>E</i>)</span>: zbiór <strong>wierzchołków</strong> <span class="m"><i>V</i></span> i zbiór <strong>krawędzi</strong> <span class="m"><i>E</i></span> łączących pary wierzchołków.</p></div><div class="tx"><p>Graf może być <strong>skierowany</strong> (jak link albo relacja „obserwuje”) lub <strong>nieskierowany</strong> (jak znajomość). Jest <strong>ważony</strong>, gdy krawędzie mają wagi: odległość, koszt, czas. <a class="poj" href="../w10.html#mapa:najkr" title="Mapa pojęć: Najkrótsze ścieżki"><strong>Ścieżka</strong></a> to ciąg sąsiednich wierzchołków, a <strong>cykl</strong> to ścieżka wracająca do początku. Graf jest <strong>spójny</strong>, gdy z każdego wierzchołka da się dojść do każdego.</p></div></div>
 <h3 id="p7">Graf w Pythonie</h3>
 <div class="fr" id="s7"><div class="marg"><a class="sl" href="../slajdy/W10.pdf#page=7" target="_blank" rel="noopener" title="Slajd 7 w PDF">slajd 7</a><span class="plak">NST: do samodzielnej pracy</span></div><div class="tx"><p>Najwygodniej zapisać graf jako słownik (<a class="wref" href="w09.html" title="Podręcznik, rozdział 9">W9</a>): wierzchołek → lista sąsiadów.</p></div><pre class="kod"><code>G = {
-    "A": ["B", "C"],
-    "B": ["A", "D"],
-    "C": ["A", "E"],
-    "D": ["B", "F"],
-    "E": ["C", "F"],
-    "F": ["D", "E"],
-    "G": ["H"],
-    "H": ["G"],
+    <span class="kt">"A"</span>: [<span class="kt">"B"</span>, <span class="kt">"C"</span>],
+    <span class="kt">"B"</span>: [<span class="kt">"A"</span>, <span class="kt">"D"</span>],
+    <span class="kt">"C"</span>: [<span class="kt">"A"</span>, <span class="kt">"E"</span>],
+    <span class="kt">"D"</span>: [<span class="kt">"B"</span>, <span class="kt">"F"</span>],
+    <span class="kt">"E"</span>: [<span class="kt">"C"</span>, <span class="kt">"F"</span>],
+    <span class="kt">"F"</span>: [<span class="kt">"D"</span>, <span class="kt">"E"</span>],
+    <span class="kt">"G"</span>: [<span class="kt">"H"</span>],
+    <span class="kt">"H"</span>: [<span class="kt">"G"</span>],
 }</code></pre><figure class="rys"><img src="rys/w10-006acf6fe6.svg" alt="Rysunek ze slajdu „Graf w Pythonie: listy sąsiedztwa”" width="440" height="187" decoding="async"><figcaption><span class="nr">Rysunek 10.1.</span> Graf zapisany w kodzie powyżej jako listy sąsiedztwa</figcaption></figure><figure class="tabela"><figcaption><span class="nr">Tabela 10.1.</span> Porównanie reprezentacji grafu</figcaption><div class="tab"><table><tr><th>reprezentacja</th><th class="sr">pamięć</th><th class="sr">czy <span class="m"><i>u</i></span>–<span class="m"><i>v</i></span>?</th></tr><tr><td>listy sąsiedztwa</td><td class="sr"><span class="m"><i>O</i>(<i>V</i> + <i>E</i>)</span></td><td class="sr"><span class="m"><i>O</i>(<span class="mt">stopień</span><i>u</i>)</span></td></tr><tr><td>macierz sąsiedztwa</td><td class="sr"><span class="m"><i>O</i>(<i>V</i><sup>2</sup>)</span></td><td class="sr"><span class="m"><i>O</i>(1)</span></td></tr></table></div></figure><div class="tx"><p>Grafy z życia są zwykle <strong>rzadkie</strong>, czyli <span class="m"><i>E</i></span> jest dużo mniejsze niż <span class="m"><i>V</i><sup>2</sup></span>. Wtedy lepsze są listy sąsiedztwa.</p></div></div>
 </section>
 <section class="dzial" id="r8"><h2><span class="nr">10.2</span> Przeszukiwanie: BFS i DFS</h2>
 <h3 id="p9">Przeszukiwanie wszerz (BFS)</h3>
-<div class="fr" id="s9"><div class="marg"><a class="sl" href="../slajdy/W10.pdf#page=9" target="_blank" rel="noopener" title="Slajd 9 w PDF">slajd 9</a></div><div class="tx"><p>Intuicja: fala z kamienia wrzuconego do wody. Najpierw odwiedzasz sąsiadów, potem sąsiadów sąsiadów.</p></div><pre class="kod"><code>from collections import deque
+<div class="fr" id="s9"><div class="marg"><a class="sl" href="../slajdy/W10.pdf#page=9" target="_blank" rel="noopener" title="Slajd 9 w PDF">slajd 9</a></div><div class="tx"><p>Intuicja: fala z kamienia wrzuconego do wody. Najpierw odwiedzasz sąsiadów, potem sąsiadów sąsiadów.</p></div><pre class="kod"><code><span class="ks">from</span> collections <span class="ks">import</span> deque
 
-def bfs(G, start):
-    odl = {start: 0}
+<span class="ks">def</span> <span class="kn">bfs</span>(G, start):
+    odl = {start: <span class="kl">0</span>}
     kolejka = deque([start])
-    while kolejka:
+    <span class="ks">while</span> kolejka:
         v = kolejka.popleft()
-        for w in G[v]:
-            if w not in odl:
-                odl[w] = odl[v] + 1
+        <span class="ks">for</span> w <span class="ks">in</span> G[v]:
+            <span class="ks">if</span> w <span class="ks">not</span> <span class="ks">in</span> odl:
+                odl[w] = odl[v] + <span class="kl">1</span>
                 kolejka.append(w)
-    return odl</code></pre><figure class="tabela"><figcaption><span class="nr">Tabela 10.2.</span> Kolejka BFS z wierzchołka A</figcaption><div class="tab"><table><tr><th class="sr">zdjęty</th><th>kolejka</th></tr><tr><td class="sr">A</td><td>B, C</td></tr><tr><td class="sr">B</td><td>C, D</td></tr><tr><td class="sr">C</td><td>D, E</td></tr><tr><td class="sr">D</td><td>E, F</td></tr><tr><td class="sr">E</td><td>F</td></tr><tr><td class="sr">F</td><td>—</td></tr></table></div></figure><figure class="rys"><img src="rys/w10-0554afe881.svg" alt="Rysunek ze slajdu „Przeszukiwanie wszerz (BFS)”" width="275" height="187" decoding="async"><figcaption><span class="nr">Rysunek 10.2.</span> Odległości od A znalezione przez BFS</figcaption></figure><aside class="akson m-neutralna"><img src="rys/akson-neutralna.svg" alt="" width="44" height="44"><div><span class="rl">Akson · Pamiętasz?</span> Z <a class="wref" href="w07.html" title="Podręcznik, rozdział 7">W7</a>: kolejka FIFO (<code>deque</code>). To ona sprawia, że BFS idzie warstwami, od najbliższych.</div></aside><div class="tx"><p>Liczby przy wierzchołkach to odległości od A. Wierzchołki G i H są nieosiągalne.</p></div></div>
+    <span class="ks">return</span> odl</code></pre><figure class="tabela"><figcaption><span class="nr">Tabela 10.2.</span> Kolejka BFS z wierzchołka A</figcaption><div class="tab"><table><tr><th class="sr">zdjęty</th><th>kolejka</th></tr><tr><td class="sr">A</td><td>B, C</td></tr><tr><td class="sr">B</td><td>C, D</td></tr><tr><td class="sr">C</td><td>D, E</td></tr><tr><td class="sr">D</td><td>E, F</td></tr><tr><td class="sr">E</td><td>F</td></tr><tr><td class="sr">F</td><td>—</td></tr></table></div></figure><figure class="rys"><img src="rys/w10-0554afe881.svg" alt="Rysunek ze slajdu „Przeszukiwanie wszerz (BFS)”" width="275" height="187" decoding="async"><figcaption><span class="nr">Rysunek 10.2.</span> Odległości od A znalezione przez BFS</figcaption></figure><aside class="akson m-neutralna"><img src="rys/akson-neutralna.svg" alt="" width="44" height="44"><div><span class="rl">Akson · Pamiętasz?</span> Z <a class="wref" href="w07.html" title="Podręcznik, rozdział 7">W7</a>: kolejka FIFO (<code>deque</code>). To ona sprawia, że BFS idzie warstwami, od najbliższych.</div></aside><div class="tx"><p>Liczby przy wierzchołkach to odległości od A. Wierzchołki G i H są nieosiągalne.</p></div></div>
 <h3 id="p10">Przeszukiwanie w głąb (DFS)</h3>
-<div class="fr" id="s10"><div class="marg"><a class="sl" href="../slajdy/W10.pdf#page=10" target="_blank" rel="noopener" title="Slajd 10 w PDF">slajd 10</a></div><div class="tx"><p>Intuicja: labirynt. Idziesz jak najdalej, a gdy utkniesz, cofasz się do ostatniego rozwidlenia.</p></div><pre class="kod"><code>def dfs(G, v, odw):
+<div class="fr" id="s10"><div class="marg"><a class="sl" href="../slajdy/W10.pdf#page=10" target="_blank" rel="noopener" title="Slajd 10 w PDF">slajd 10</a></div><div class="tx"><p>Intuicja: labirynt. Idziesz jak najdalej, a gdy utkniesz, cofasz się do ostatniego rozwidlenia.</p></div><pre class="kod"><code><span class="ks">def</span> <span class="kn">dfs</span>(G, v, odw):
     odw.add(v)
-    for w in G[v]:
-        if w not in odw:
+    <span class="ks">for</span> w <span class="ks">in</span> G[v]:
+        <span class="ks">if</span> w <span class="ks">not</span> <span class="ks">in</span> odw:
             dfs(G, w, odw)
 
-odw = set()
-dfs(G, "A", odw)</code></pre><figure class="rys"><img src="rys/w10-2ba14c1e6b.svg" alt="Rysunek ze slajdu „Przeszukiwanie w głąb (DFS)”" width="440" height="187" decoding="async"><figcaption><span class="nr">Rysunek 10.3.</span> Kolejność odwiedzin DFS z wierzchołka A</figcaption></figure><div class="tx"><p>Oba algorytmy działają w czasie <span class="m"><i>O</i>(<i>V</i> + <i>E</i>)</span>, bo każdy wierzchołek i każdą krawędź rozpatrują raz. Kolejność odwiedzin DFS to <strong>A, B, D, F, E, C</strong>; grube krawędzie na rysunku pokazują drogę przeszukiwania. Cofanie się pamięta <strong>stos wywołań</strong> (<a class="wref" href="w07.html" title="Podręcznik, rozdział 7">W7</a>). Zamiast rekurencji można też użyć jawnego stosu.</p><figure class="rys ilu"><img src="rys/w10-2fe385cde3.svg" alt="To samo drzewo dwa razy. Wszerz: liczby to odległości od startu 0, 1 i 2, zaznaczone pasami. W głąb: liczby od 1 do 8 to kolejność odwiedzin." width="700" height="349" decoding="async"><figcaption><span class="nr">Rysunek 10.4.</span> To samo drzewo przeszukane na dwa sposoby: warstwami i ścieżkami.</figcaption></figure></div></div>
+odw = <span class="kn">set</span>()
+dfs(G, <span class="kt">"A"</span>, odw)</code></pre><figure class="rys"><img src="rys/w10-2ba14c1e6b.svg" alt="Rysunek ze slajdu „Przeszukiwanie w głąb (DFS)”" width="440" height="187" decoding="async"><figcaption><span class="nr">Rysunek 10.3.</span> Kolejność odwiedzin DFS z wierzchołka A</figcaption></figure><div class="tx"><p>Oba algorytmy działają w czasie <span class="m"><i>O</i>(<i>V</i> + <i>E</i>)</span>, bo każdy wierzchołek i każdą krawędź rozpatrują raz. Kolejność odwiedzin DFS to <strong>A, B, D, F, E, C</strong>; grube krawędzie na rysunku pokazują drogę przeszukiwania. Cofanie się pamięta <strong>stos wywołań</strong> (<a class="wref" href="w07.html" title="Podręcznik, rozdział 7">W7</a>). Zamiast rekurencji można też użyć jawnego stosu.</p><figure class="rys ilu"><img src="rys/w10-2fe385cde3.svg" alt="To samo drzewo dwa razy. Wszerz: liczby to odległości od startu 0, 1 i 2, zaznaczone pasami. W głąb: liczby od 1 do 8 to kolejność odwiedzin." width="700" height="349" decoding="async"><figcaption><span class="nr">Rysunek 10.4.</span> To samo drzewo przeszukane na dwa sposoby: warstwami i ścieżkami.</figcaption></figure></div></div>
 <h3 id="p11">Zastosowania</h3>
 <div class="fr" id="s11"><div class="marg"><a class="sl" href="../slajdy/W10.pdf#page=11" target="_blank" rel="noopener" title="Slajd 11 w PDF">slajd 11</a></div><div class="tx"><p>Do czego służą oba przeszukiwania?</p></div><figure class="tabela"><figcaption><span class="nr">Tabela 10.3.</span> Zadania rozwiązywane przez BFS i DFS</figcaption><div class="tab"><table><tr><th>zadanie</th><th class="sr">algorytm</th><th>przykład</th></tr><tr><td>najkrótsza ścieżka w liczbie krawędzi</td><td class="sr">BFS</td><td>ile przesiadek, ile „uścisków dłoni”</td></tr><tr><td>czy da się dojść z <span class="m"><i>u</i></span> do <span class="m"><i>v</i></span>?</td><td class="sr">BFS lub DFS</td><td>czy strona jest osiągalna z menu</td></tr><tr><td>spójne składowe</td><td class="sr">BFS lub DFS</td><td>grupy znajomych; nasz graf: 2 składowe</td></tr><tr><td>wykrywanie cykli</td><td class="sr">DFS</td><td>zależności, które się zapętlają</td></tr><tr><td>labirynt, łamigłówki</td><td class="sr">DFS</td><td>przeszukiwanie z powrotami</td></tr></table></div></figure><div class="ramka prz"><div class="rl">Przykład<span class="rn"> — spójne składowe</span></div><p>Dla każdego nieodwiedzonego wierzchołka uruchom DFS i zwiększ licznik. Nasz graf: {A, …, F} i {G, H} — 2 składowe.</p></div></div>
 <h3 id="p12">Sortowanie topologiczne</h3>
-<div class="fr" id="s12"><div class="marg"><a class="sl" href="../slajdy/W10.pdf#page=12" target="_blank" rel="noopener" title="Slajd 12 w PDF">slajd 12</a><span class="plak">NST: dla chętnych</span></div><div class="tx"><p>Wiele zadań zależy od innych: nie da się analizować danych przed ich zebraniem. Szukamy wtedy kolejności zgodnej ze wszystkimi zależnościami.</p></div><div class="ramka def"><div class="rl">Definicja</div><p>Kolejność wierzchołków grafu skierowanego <strong>bez cykli</strong>, w której każda krawędź <span class="m"><i>u</i> → <i>v</i></span> prowadzi „w przód”: <span class="m"><i>u</i></span> przed <span class="m"><i>v</i></span>.</p></div><figure class="rys"><img src="rys/w10-2784f5094d.svg" alt="Rysunek ze slajdu „Sortowanie topologiczne”" width="460" height="223" decoding="async"><figcaption><span class="nr">Rysunek 10.5.</span> Zależności między etapami badania</figcaption></figure><pre class="kod"><code>def topo(G):
-    wej = {v: 0 for v in G}
-    for v in G:
-        for w in G[v]:
-            wej[w] += 1
-    kolejka = deque(v for v in G
-                    if wej[v] == 0)
+<div class="fr" id="s12"><div class="marg"><a class="sl" href="../slajdy/W10.pdf#page=12" target="_blank" rel="noopener" title="Slajd 12 w PDF">slajd 12</a><span class="plak">NST: dla chętnych</span></div><div class="tx"><p>Wiele zadań zależy od innych: nie da się analizować danych przed ich zebraniem. Szukamy wtedy kolejności zgodnej ze wszystkimi zależnościami.</p></div><div class="ramka def"><div class="rl">Definicja</div><p>Kolejność wierzchołków grafu skierowanego <strong>bez cykli</strong>, w której każda krawędź <span class="m"><i>u</i> → <i>v</i></span> prowadzi „w przód”: <span class="m"><i>u</i></span> przed <span class="m"><i>v</i></span>.</p></div><figure class="rys"><img src="rys/w10-2784f5094d.svg" alt="Rysunek ze slajdu „Sortowanie topologiczne”" width="460" height="223" decoding="async"><figcaption><span class="nr">Rysunek 10.5.</span> Zależności między etapami badania</figcaption></figure><pre class="kod"><code><span class="ks">def</span> <span class="kn">topo</span>(G):
+    wej = {v: <span class="kl">0</span> <span class="ks">for</span> v <span class="ks">in</span> G}
+    <span class="ks">for</span> v <span class="ks">in</span> G:
+        <span class="ks">for</span> w <span class="ks">in</span> G[v]:
+            wej[w] += <span class="kl">1</span>
+    kolejka = deque(v <span class="ks">for</span> v <span class="ks">in</span> G
+                    <span class="ks">if</span> wej[v] == <span class="kl">0</span>)
     wynik = []
-    while kolejka:
+    <span class="ks">while</span> kolejka:
         v = kolejka.popleft()
         wynik.append(v)
-        for w in G[v]:
-            wej[w] -= 1
-            if wej[w] == 0:
+        <span class="ks">for</span> w <span class="ks">in</span> G[v]:
+            wej[w] -= <span class="kl">1</span>
+            <span class="ks">if</span> wej[w] == <span class="kl">0</span>:
                 kolejka.append(w)
-    return wynik</code></pre><div class="tx"><p>Algorytm liczy, ile krawędzi wchodzi do każdego wierzchołka, i zaczyna od tych, do których nie wchodzi żadna. Po zdjęciu wierzchołka zmniejsza liczniki jego następników; ten, którego licznik spadnie do zera, trafia do kolejki.</p></div><div class="cwicz"><a class="karta" href="../w10.html#topo"><span class="et">Ćwiczenie na stronie</span><strong>Plan badania →</strong><span class="op">Ułóż zadania projektu badawczego w kolejności, która szanuje zależności. Potem algorytm Kahna krok po kroku — i co się dzieje, gdy zależności tworzą cykl.</span><span class="meta">ok. 4 min · slajd „Sortowanie topologiczne”</span></a></div></div>
+    <span class="ks">return</span> wynik</code></pre><div class="tx"><p>Algorytm liczy, ile krawędzi wchodzi do każdego wierzchołka, i zaczyna od tych, do których nie wchodzi żadna. Po zdjęciu wierzchołka zmniejsza liczniki jego następników; ten, którego licznik spadnie do zera, trafia do kolejki.</p></div><div class="cwicz"><a class="karta" href="../w10.html#topo"><span class="et">Ćwiczenie na stronie</span><strong>Plan badania →</strong><span class="op">Ułóż zadania projektu badawczego w kolejności, która szanuje zależności. Potem algorytm Kahna krok po kroku — i co się dzieje, gdy zależności tworzą cykl.</span><span class="meta">ok. 4 min · slajd „Sortowanie topologiczne”</span></a></div></div>
 <h3 id="p13">Częste błędy przy przeszukiwaniu</h3>
 <div class="fr" id="s13"><div class="marg"><a class="sl" href="../slajdy/W10.pdf#page=13" target="_blank" rel="noopener" title="Slajd 13 w PDF">slajd 13</a></div><div class="tx"><p>Dwa błędy pojawiają się najczęściej.</p></div><div class="ramka uw"><div class="rl">Uwaga — częsty błąd<span class="rn"> — brak oznaczania odwiedzonych</span></div><p>Bez <code>if w not in odl</code> przeszukiwanie wraca do już odwiedzonych wierzchołków. W grafie z cyklem (A–B–D–F–E–C–A) kręci się bez końca.</p></div><div class="ramka uw"><div class="rl">Uwaga — częsty błąd<span class="rn"> — „BFS znajduje najkrótszą drogę”</span></div><p>Tylko w liczbie <strong>krawędzi</strong>. Jeśli krawędzie mają różne długości, ścieżka z najmniejszą liczbą krawędzi nie musi być najkrótsza. Do tego służy algorytm Dijkstry.</p></div><div class="cwicz"><a class="karta" href="../w10.html#labirynt"><span class="et">Ćwiczenie na stronie</span><strong>Labirynt →</strong><span class="op">BFS i DFS szukają wyjścia. Jeden rozlewa się jak fala, drugi idzie korytarzem do końca. Który znajdzie najkrótszą drogę, a który odwiedzi mniej pól?</span><span class="meta">ok. 4 min · slajdy „Zastosowania BFS i DFS” i „Częste błędy”</span></a></div></div>
 <div class="fr" id="s14"><div class="marg"><a class="sl" href="../slajdy/W10.pdf#page=14" target="_blank" rel="noopener" title="Slajd 14 w PDF">slajd 14</a></div><div class="tx"><p>Przećwicz BFS samodzielnie.</p></div><div class="ramka pyt" id="zad10-2"><div class="rl">Zadanie 10.2</div><p>Na grafie z rysunku poniżej, tym samym co w podrozdziale „Graf w Pythonie”:</p><ol><li>Uruchom BFS z wierzchołka F. Zapisz kolejność zdejmowania z kolejki.</li><li>Podaj odległość każdego wierzchołka od F.</li><li>Który wierzchołek jest najdalej od F i ile wynosi ta odległość?</li></ol><details class="odp"><summary>Odpowiedź</summary><div><p>Kolejność zdejmowania z kolejki: F, D, E, B, C, A. Odległości: D i E → 1; B i C → 2; A → 3; G i H są nieosiągalne. Najdalej od F leży A, w odległości 3.</p></div></details></div><figure class="rys"><img src="rys/w10-5babdbf358.svg" alt="Rysunek ze slajdu „Mini-zadanie: BFS ręcznie”" width="386" height="187" decoding="async"><figcaption><span class="nr">Rysunek 10.6.</span> Mini-zadanie: BFS ręcznie</figcaption></figure><div class="cwicz"><a class="karta" href="../w10.html#przeszukiwanie"><span class="et">Ćwiczenie na stronie</span><strong>BFS i DFS krok po kroku →</strong><span class="op">Graf z wykładu i dwa sposoby przeszukiwania. Kolejka albo stos wywołań na widoku, kolejność odwiedzin i odległości od startu.</span><span class="meta">ok. 7 min · slajdy od „Przeszukiwania wszerz” do „Mini-zadania: BFS ręcznie”</span></a></div></div>
@@ -309,66 +311,66 @@ dfs(G, "A", odw)</code></pre><figure class="rys"><img src="rys/w10-2ba14c1e6b.sv
 <div class="fr" id="s15"><div class="marg"><a class="sl" href="../slajdy/W10.pdf#page=15" target="_blank" rel="noopener" title="Slajd 15 w PDF">slajd 15</a></div><div class="tx"><p>Wróćmy do eksperymentu Milgrama z początku rozdziału.<sup class="przyp"><a href="#przyp1" id="odprzyp1">1</a></sup></p><figure class="rys ilu"><img src="rys/w10-8ac3818c89.svg" alt="List idzie od nadawcy przez pięciu pośredników do adresata. Drugi list utknął po drodze. Dotarły tylko 64 listy z 296." width="700" height="292" decoding="async"><figcaption><span class="nr">Rysunek 10.7.</span> Droga listu w eksperymencie. O krótkich łańcuchach wiemy tylko z listów, które dotarły.</figcaption></figure></div><div class="ramka most"><div class="rl">Psychologia ↔ informatyka<span class="rn"> — eksperyment małego świata</span></div><ul><li>Travers i Milgram (1969): udane łańcuchy miały średnio <strong>5,2 pośrednika</strong>, choć nikt nie znał całego grafu.</li><li>Dotarło tylko 64 z 296 listów (ok. 22%) — wynik dotyczy <strong>udanych</strong> ścieżek.</li><li>Wersja e-mailowa (Dodds i in. 2003, ok. 60 tys. osób): udane łańcuchy znów krótkie, większość przerwana.</li></ul></div><div class="ramka zas"><div class="rl">Zastrzeżenie<span class="rn"> — to nie BFS</span></div><p>BFS zna cały graf i daje najkrótszą ścieżkę. Uczestnicy działali <strong>zachłannie</strong>, znając tylko swoich znajomych — ich łańcuch to ograniczenie z góry na odległość.</p></div></div>
 <h3 id="pb1">Sieci w psychologii: stopień, odległość i składowe</h3>
 <div class="fr rozw" id="b1"><div class="marg"><span class="rozwl">poza wykładem</span></div><p>Grafy stały się w ostatnich latach jednym z narzędzi psychologii klinicznej. W <strong>podejściu sieciowym</strong> do psychopatologii objawy nie są skutkiem jednej ukrytej choroby, lecz wierzchołkami sieci, w której jeden objaw może podtrzymywać inny: bezsenność nasila zmęczenie, zmęczenie utrudnia koncentrację. Pojęcia z tego rozdziału mają wtedy treść psychologiczną.</p><p>Spójrz na mały, zmyślony przykład:</p><figure class="rys"><img src="rys/w10-a275ea5856.svg" alt="Rysunek z podrozdziału „Sieci w psychologii: stopień, odległość i składowe”" width="889" height="157" decoding="async"><figcaption><span class="nr">Rysunek 10.8.</span> Zmyślona sieć siedmiu objawów: krawędź oznacza, że objawy często występują razem</figcaption></figure><pre class="kod"><code>S = {
-    "bezsenność":   ["zmęczenie", "niepokój"],
-    "zmęczenie":    ["bezsenność", "koncentracja", "smutek"],
-    "koncentracja": ["zmęczenie"],
-    "smutek":       ["zmęczenie", "anhedonia"],
-    "anhedonia":    ["smutek"],
-    "niepokój":     ["bezsenność", "napięcie"],
-    "napięcie":     ["niepokój"],
+    <span class="kt">"bezsenność"</span>:   [<span class="kt">"zmęczenie"</span>, <span class="kt">"niepokój"</span>],
+    <span class="kt">"zmęczenie"</span>:    [<span class="kt">"bezsenność"</span>, <span class="kt">"koncentracja"</span>, <span class="kt">"smutek"</span>],
+    <span class="kt">"koncentracja"</span>: [<span class="kt">"zmęczenie"</span>],
+    <span class="kt">"smutek"</span>:       [<span class="kt">"zmęczenie"</span>, <span class="kt">"anhedonia"</span>],
+    <span class="kt">"anhedonia"</span>:    [<span class="kt">"smutek"</span>],
+    <span class="kt">"niepokój"</span>:     [<span class="kt">"bezsenność"</span>, <span class="kt">"napięcie"</span>],
+    <span class="kt">"napięcie"</span>:     [<span class="kt">"niepokój"</span>],
 }
-stopnie = {v: len(S[v]) for v in S}   # zmęczenie: 3
-print(bfs(S, "bezsenność"))
-# {'bezsenność': 0, 'zmęczenie': 1, 'niepokój': 1, 'koncentracja': 2,
-#  'smutek': 2, 'napięcie': 2, 'anhedonia': 3}</code></pre><p><strong>Stopień</strong> wierzchołka to liczba jego sąsiadów. Tu najwyższy stopień, 3, ma zmęczenie: objaw połączony z największą liczbą innych bywa nazywany centralnym. <strong>Odległość</strong> z BFS mówi, przez ile ogniw biegnie najkrótsza droga wpływu: od bezsenności do anhedonii trzy kroki. <strong>Spójne składowe</strong> pokazują, czy sieć rozpada się na osobne grupy. Ta sieć jest spójna, ale gdy usuniesz bezsenność, rozpadnie się na dwie składowe: objawy depresyjne i lękowe. Wierzchołek, którego usunięcie rozspaja graf, nazywa się <strong>punktem artykulacji</strong>. W psychologii mówi się o <strong>objawach pomostowych</strong>: bezsenność łączy tu objawy depresyjne z lękowymi. Takie objawy uważa się za ważne kandydatki do interwencji, bo łączą zaburzenia, które zwykle opisuje się osobno.</p><div class="ramka zas"><div class="rl">Zastrzeżenie<span class="rn"> — przykład, nie dane</span></div><p>Sieć powyżej jest zmyślona i służy tylko do pokazania pojęć. W prawdziwych badaniach krawędzie szacuje się statystycznie z danych wielu osób, np. jako korelacje cząstkowe, i mają one wagi i niepewność. To, że objaw ma wysoki stopień, nie dowodzi, że jest przyczyną innych: krawędź opisuje związek dwóch objawów po uwzględnieniu pozostałych, a nie kierunek wpływu.</p></div><p class="small"><sup class="przyp"><a href="#przyp2" id="odprzyp2">2</a></sup></p></div>
+stopnie = {v: <span class="kn">len</span>(S[v]) <span class="ks">for</span> v <span class="ks">in</span> S}   <span class="kk"># zmęczenie: 3</span>
+<span class="kn">print</span>(bfs(S, <span class="kt">"bezsenność"</span>))
+<span class="kk"># {'bezsenność': 0, 'zmęczenie': 1, 'niepokój': 1, 'koncentracja': 2,</span>
+<span class="kk">#  'smutek': 2, 'napięcie': 2, 'anhedonia': 3}</span></code></pre><p><strong>Stopień</strong> wierzchołka to liczba jego sąsiadów. Tu najwyższy stopień, 3, ma zmęczenie: objaw połączony z największą liczbą innych bywa nazywany centralnym. <strong>Odległość</strong> z BFS mówi, przez ile ogniw biegnie najkrótsza droga wpływu: od bezsenności do anhedonii trzy kroki. <strong>Spójne składowe</strong> pokazują, czy sieć rozpada się na osobne grupy. Ta sieć jest spójna, ale gdy usuniesz bezsenność, rozpadnie się na dwie składowe: objawy depresyjne i lękowe. Wierzchołek, którego usunięcie rozspaja graf, nazywa się <strong>punktem artykulacji</strong>. W psychologii mówi się o <strong>objawach pomostowych</strong>: bezsenność łączy tu objawy depresyjne z lękowymi. Takie objawy uważa się za ważne kandydatki do interwencji, bo łączą zaburzenia, które zwykle opisuje się osobno.</p><div class="ramka zas"><div class="rl">Zastrzeżenie<span class="rn"> — przykład, nie dane</span></div><p>Sieć powyżej jest zmyślona i służy tylko do pokazania pojęć. W prawdziwych badaniach krawędzie szacuje się statystycznie z danych wielu osób, np. jako korelacje cząstkowe, i mają one wagi i niepewność. To, że objaw ma wysoki stopień, nie dowodzi, że jest przyczyną innych: krawędź opisuje związek dwóch objawów po uwzględnieniu pozostałych, a nie kierunek wpływu.</p></div><p class="small"><sup class="przyp"><a href="#przyp2" id="odprzyp2">2</a></sup></p></div>
 </section>
 <section class="dzial" id="r16"><h2><span class="nr">10.3</span> Najkrótsze ścieżki: algorytm Dijkstry</h2>
 <h3 id="p17">Algorytm Dijkstry</h3>
 <div class="fr" id="s17"><div class="marg"><a class="sl" href="../slajdy/W10.pdf#page=17" target="_blank" rel="noopener" title="Slajd 17 w PDF">slajd 17</a></div><div class="tx"><p>Intuicja: to BFS, w którym fala rozchodzi się <strong>z prędkością</strong>. Wierzchołki zdejmujesz w kolejności rosnącej odległości od startu. Odległość zdjętego wierzchołka jest już <strong>ostateczna</strong>. Potem dla każdego sąsiada sprawdzasz, czy droga przez zdjęty wierzchołek jest krótsza od dotychczasowej, i jeśli tak, poprawiasz ją; ten krok nazywa się <strong>relaksacja</strong>.</p></div><div class="ramka def"><div class="rl">Definicja<span class="rn"> — założenie</span></div><p>Wszystkie wagi są <a class="poj" href="../w10.html#mapa:wagi" title="Mapa pojęć: Wagi nieujemne"><strong>nieujemne</strong></a>.</p></div><div class="tx"><p>To algorytm zachłanny w sensie z <a class="wref" href="w07.html" title="Podręcznik, rozdział 7">W7</a>, ale z dowodem, że daje optimum. Kolejka priorytetowa to kopiec z <a class="wref" href="w08.html" title="Podręcznik, rozdział 8">W8</a>.<sup class="przyp"><a href="#przyp3" id="odprzyp3">3</a></sup></p></div></div>
 <h3 id="p18">Dijkstra w Pythonie</h3>
-<div class="fr" id="s18"><div class="marg"><a class="sl" href="../slajdy/W10.pdf#page=18" target="_blank" rel="noopener" title="Slajd 18 w PDF">slajd 18</a></div><div class="tx"><p>W tej implementacji <code>G[v]</code> to lista par (sąsiad, waga).</p></div><pre class="kod"><code>import heapq
+<div class="fr" id="s18"><div class="marg"><a class="sl" href="../slajdy/W10.pdf#page=18" target="_blank" rel="noopener" title="Slajd 18 w PDF">slajd 18</a></div><div class="tx"><p>W tej implementacji <code>G[v]</code> to lista par (sąsiad, waga).</p></div><pre class="kod"><code><span class="ks">import</span> heapq
 
-def dijkstra(G, start):
-    odl = {start: 0}
-    gotowe = set()
-    kopiec = [(0, start)]
-    while kopiec:
+<span class="ks">def</span> <span class="kn">dijkstra</span>(G, start):
+    odl = {start: <span class="kl">0</span>}
+    gotowe = <span class="kn">set</span>()
+    kopiec = [(<span class="kl">0</span>, start)]
+    <span class="ks">while</span> kopiec:
         d, v = heapq.heappop(kopiec)
-        if v in gotowe:
-            continue
+        <span class="ks">if</span> v <span class="ks">in</span> gotowe:
+            <span class="ks">continue</span>
         gotowe.add(v)
-        for w, waga in G[v]:
-            if w not in odl or d + waga &lt; odl[w]:
+        <span class="ks">for</span> w, waga <span class="ks">in</span> G[v]:
+            <span class="ks">if</span> w <span class="ks">not</span> <span class="ks">in</span> odl <span class="ks">or</span> d + waga &lt; odl[w]:
                 odl[w] = d + waga
                 heapq.heappush(kopiec, (odl[w], w))
-    return odl</code></pre><div class="tx"><p>Ten sam wierzchołek może trafić do kopca kilka razy; nieaktualne wpisy pomijamy instrukcją <code>continue</code>. Koszt z kopcem wynosi <span class="m"><i>O</i>((<i>V</i> + <i>E</i>) <span class="mt">log</span> <i>V</i>)</span>.</p></div></div>
+    <span class="ks">return</span> odl</code></pre><div class="tx"><p>Ten sam wierzchołek może trafić do kopca kilka razy; nieaktualne wpisy pomijamy instrukcją <code>continue</code>. Koszt z kopcem wynosi <span class="m"><i>O</i>((<i>V</i> + <i>E</i>) <span class="mt">log</span> <i>V</i>)</span>.</p></div></div>
 <h3 id="p19">Śledzenie algorytmu</h3>
 <div class="fr" id="s19"><div class="marg"><a class="sl" href="../slajdy/W10.pdf#page=19" target="_blank" rel="noopener" title="Slajd 19 w PDF">slajd 19</a></div><div class="tx"><p>Prześledźmy algorytm na małym grafie nieskierowanym z wagami.</p></div><figure class="rys"><img src="rys/w10-9a95fcfc15.svg" alt="Rysunek ze slajdu „Śledzenie Dijkstry”" width="386" height="194" decoding="async"><figcaption><span class="nr">Rysunek 10.9.</span> Graf nieskierowany z wagami i najkrótsze ścieżki z S</figcaption></figure><figure class="tabela"><figcaption><span class="nr">Tabela 10.4.</span> Przebieg algorytmu Dijkstry</figcaption><div class="tab"><table><tr><th class="sr">zdejmujemy</th><th class="sr">ostatecznie</th><th>poprawki sąsiadów</th></tr><tr><td class="sr">S</td><td class="sr">0</td><td>A = 4, B = 1</td></tr><tr><td class="sr">B</td><td class="sr">1</td><td>A = 3 (zamiast 4), C = 6</td></tr><tr><td class="sr">A</td><td class="sr">3</td><td>C = 4 (zamiast 6)</td></tr><tr><td class="sr">C</td><td class="sr">4</td><td>D = 7</td></tr><tr><td class="sr">D</td><td class="sr">7</td><td>—</td></tr></table></div></figure><div class="tx"><p>Grube krawędzie to najkrótsze ścieżki z S, a czerwone liczby to odległości. Najkrótsza droga do D prowadzi przez S → B → A → C → D.</p></div></div>
 <h3 id="p20">Ujemna waga</h3>
 <div class="fr" id="s20"><div class="marg"><a class="sl" href="../slajdy/W10.pdf#page=20" target="_blank" rel="noopener" title="Slajd 20 w PDF">slajd 20</a></div><div class="tx"><p>Założenie o nieujemnych wagach jest konieczne. Zobacz kontrprzykład.</p></div><figure class="rys"><img src="rys/w10-1e5085baa3.svg" alt="Rysunek ze slajdu „Kontrprzykład: ujemna waga”" width="440" height="162" decoding="async"><figcaption><span class="nr">Rysunek 10.10.</span> Graf skierowany z ujemną wagą</figcaption></figure><div class="ramka uw"><div class="rl">Uwaga — częsty błąd<span class="rn"> — „Dijkstra działa dla każdych wag”</span></div><p>Dowód poprawności zakłada, że dokładanie krawędzi nie skraca drogi. Przy wagach ujemnych używa się algorytmu Bellmana–Forda — wolniejszego, <span class="m"><i>O</i>(<i>V</i> · <i>E</i>)</span>.</p></div><div class="tx"><p>Dijkstra zdejmuje A z odległością 2 i uznaje ją za ostateczną. Tymczasem droga S → B → A ma długość <span class="m">3 + ( − 2) = 1</span>.</p></div><div class="cwicz"><a class="karta" href="../w10.html#dijkstra"><span class="et">Ćwiczenie na stronie</span><strong>Dijkstra krok po kroku →</strong><span class="op">Kopiec, relaksacja i ostateczne odległości. Grafy ze slajdu i z mini-zadania, a do tego kontrprzykład z ujemną wagą.</span><span class="meta">ok. 8 min · slajdy od „Algorytmu Dijkstry: idea” do „Mini-zadania: policz odległości”</span></a></div></div>
 <div class="fr" id="s21"><div class="marg"><a class="sl" href="../slajdy/W10.pdf#page=21" target="_blank" rel="noopener" title="Slajd 21 w PDF">slajd 21</a><span class="plak">NST: do samodzielnej pracy</span></div><div class="tx"><p>Przećwicz algorytm Dijkstry na grafie nieskierowanym, startując z A.</p></div><figure class="rys"><img src="rys/w10-61e72d15c0.svg" alt="Rysunek ze slajdu „Mini-zadanie: policz odległości”" width="440" height="247" decoding="async"><figcaption><span class="nr">Rysunek 10.11.</span> Graf do zadania</figcaption></figure><div class="ramka pyt" id="zad10-3"><div class="rl">Zadanie 10.3</div><ol><li>W jakiej kolejności Dijkstra zdejmuje wierzchołki?</li><li>Podaj najkrótszą odległość od A do każdego wierzchołka.</li><li>Jaką trasą najkrócej z A do E?</li></ol><details class="odp"><summary>Odpowiedź</summary><div><p>Kolejność zdejmowania: A (0), B (7), C (9), F (11), D (20), E (20). D i E mają tę samą odległość, więc ich kolejność zależy od implementacji. Najkrótsza trasa do E to A → C → F → E (9 + 2 + 9 = 20). Do F lepiej iść przez C (11) niż wprost (14).</p></div></details></div></div>
 <h3 id="pb2">Którędy jechać i dlaczego Dijkstra się nie myli</h3>
-<div class="fr rozw" id="b2"><div class="marg"><span class="rozwl">poza wykładem</span></div><p>Funkcja <code>dijkstra</code> z tego rozdziału zwraca tylko odległości. Nawigacja potrzebuje też trasy. Wystarczy przy każdej poprawie odległości zapamiętać, skąd przyszła lepsza droga, czyli <strong>poprzednika</strong> wierzchołka. Trasę odczytuje się potem od końca, idąc po poprzednikach aż do startu:</p><pre class="kod"><code>def dijkstra_z_trasa(G, start):
-    odl, poprz = {start: 0}, {start: None}
-    gotowe, kopiec = set(), [(0, start)]
-    while kopiec:
+<div class="fr rozw" id="b2"><div class="marg"><span class="rozwl">poza wykładem</span></div><p>Funkcja <code>dijkstra</code> z tego rozdziału zwraca tylko odległości. Nawigacja potrzebuje też trasy. Wystarczy przy każdej poprawie odległości zapamiętać, skąd przyszła lepsza droga, czyli <strong>poprzednika</strong> wierzchołka. Trasę odczytuje się potem od końca, idąc po poprzednikach aż do startu:</p><pre class="kod"><code><span class="ks">def</span> <span class="kn">dijkstra_z_trasa</span>(G, start):
+    odl, poprz = {start: <span class="kl">0</span>}, {start: <span class="ks">None</span>}
+    gotowe, kopiec = <span class="kn">set</span>(), [(<span class="kl">0</span>, start)]
+    <span class="ks">while</span> kopiec:
         d, v = heapq.heappop(kopiec)
-        if v in gotowe:
-            continue
+        <span class="ks">if</span> v <span class="ks">in</span> gotowe:
+            <span class="ks">continue</span>
         gotowe.add(v)
-        for w, waga in G[v]:
-            if w not in odl or d + waga &lt; odl[w]:
+        <span class="ks">for</span> w, waga <span class="ks">in</span> G[v]:
+            <span class="ks">if</span> w <span class="ks">not</span> <span class="ks">in</span> odl <span class="ks">or</span> d + waga &lt; odl[w]:
                 odl[w] = d + waga
-                poprz[w] = v                 # lepsza droga przez v
+                poprz[w] = v                 <span class="kk"># lepsza droga przez v</span>
                 heapq.heappush(kopiec, (odl[w], w))
-    return odl, poprz
+    <span class="ks">return</span> odl, poprz
 
-def trasa(poprz, cel):
+<span class="ks">def</span> <span class="kn">trasa</span>(poprz, cel):
     t = []
-    while cel is not None:
+    <span class="ks">while</span> cel <span class="ks">is</span> <span class="ks">not</span> <span class="ks">None</span>:
         t.append(cel)
         cel = poprz[cel]
-    return t[::-1]</code></pre><p>Dla grafu z podrozdziału „Śledzenie algorytmu” poprzednikami są: B dla A, S dla B, A dla C i C dla D. Funkcja <code>trasa(poprz, "D")</code> zwraca więc <code>['S', 'B', 'A', 'C', 'D']</code>. Poprzedniki tworzą drzewo najkrótszych ścieżek: na rysunku to grube krawędzie.</p><p><strong>Dlaczego zachłanny wybór jest tu poprawny?</strong> Oto szkic uzasadnienia. Dijkstra zdejmuje wierzchołek <span class="m"><i>v</i></span> o najmniejszej odległości <span class="m"><i>d</i></span> spośród niegotowych i ogłasza ją ostateczną. Przypuśćmy, że istnieje krótsza droga do <span class="m"><i>v</i></span>. Musi ona kiedyś opuścić zbiór wierzchołków gotowych, wchodząc do jakiegoś niegotowego wierzchołka <span class="m"><i>u</i></span>. Poprzednik <span class="m"><i>u</i></span> na tej drodze jest gotowy, więc algorytm już poprawił odległość <span class="m"><i>u</i></span> przez niego. Długość drogi do <span class="m"><i>u</i></span> jest więc co najmniej równa bieżącej odległości <span class="m"><i>u</i></span>, a ta jest co najmniej <span class="m"><i>d</i></span>, bo inaczej algorytm zdjąłby <span class="m"><i>u</i></span> przed <span class="m"><i>v</i></span>. Reszta drogi od <span class="m"><i>u</i></span> do <span class="m"><i>v</i></span> ma długość co najmniej 0, bo wagi są nieujemne. Cała droga ma więc długość co najmniej <span class="m"><i>d</i></span>, czyli nie jest krótsza. To rozumowanie wymaga nieujemnych wag i dokładnie dlatego kontrprzykład z ujemną wagą je łamie.</p><p>Algorytm Dijkstry działa w routerach (rozdział 12, protokół OSPF) i w nawigacji. W nawigacji używa się zwykle jego odmiany A*, która dokłada do odległości oszacowanie, ile jeszcze zostało do celu, np. odległość w linii prostej. Dzięki temu algorytm nie rozlewa się równo we wszystkich kierunkach, tylko idzie w stronę celu.</p><p class="small"><sup class="przyp"><a href="#przyp4" id="odprzyp4">4</a></sup></p></div>
+    <span class="ks">return</span> t[::-<span class="kl">1</span>]</code></pre><p>Dla grafu z podrozdziału „Śledzenie algorytmu” poprzednikami są: B dla A, S dla B, A dla C i C dla D. Funkcja <code>trasa(poprz, "D")</code> zwraca więc <code>['S', 'B', 'A', 'C', 'D']</code>. Poprzedniki tworzą drzewo najkrótszych ścieżek: na rysunku to grube krawędzie.</p><p><strong>Dlaczego zachłanny wybór jest tu poprawny?</strong> Oto szkic uzasadnienia. Dijkstra zdejmuje wierzchołek <span class="m"><i>v</i></span> o najmniejszej odległości <span class="m"><i>d</i></span> spośród niegotowych i ogłasza ją ostateczną. Przypuśćmy, że istnieje krótsza droga do <span class="m"><i>v</i></span>. Musi ona kiedyś opuścić zbiór wierzchołków gotowych, wchodząc do jakiegoś niegotowego wierzchołka <span class="m"><i>u</i></span>. Poprzednik <span class="m"><i>u</i></span> na tej drodze jest gotowy, więc algorytm już poprawił odległość <span class="m"><i>u</i></span> przez niego. Długość drogi do <span class="m"><i>u</i></span> jest więc co najmniej równa bieżącej odległości <span class="m"><i>u</i></span>, a ta jest co najmniej <span class="m"><i>d</i></span>, bo inaczej algorytm zdjąłby <span class="m"><i>u</i></span> przed <span class="m"><i>v</i></span>. Reszta drogi od <span class="m"><i>u</i></span> do <span class="m"><i>v</i></span> ma długość co najmniej 0, bo wagi są nieujemne. Cała droga ma więc długość co najmniej <span class="m"><i>d</i></span>, czyli nie jest krótsza. To rozumowanie wymaga nieujemnych wag i dokładnie dlatego kontrprzykład z ujemną wagą je łamie.</p><p>Algorytm Dijkstry działa w routerach (rozdział 12, protokół OSPF) i w nawigacji. W nawigacji używa się zwykle jego odmiany A*, która dokłada do odległości oszacowanie, ile jeszcze zostało do celu, np. odległość w linii prostej. Dzięki temu algorytm nie rozlewa się równo we wszystkich kierunkach, tylko idzie w stronę celu.</p><p class="small"><sup class="przyp"><a href="#przyp4" id="odprzyp4">4</a></sup></p></div>
 </section>
 <section class="dzial" id="r22"><h2><span class="nr">10.4</span> Minimalne drzewo rozpinające</h2>
 <h3 id="p23">Drzewo rozpinające</h3>
@@ -376,21 +378,21 @@ def trasa(poprz, cel):
 <h3 id="p24">Algorytm Kruskala</h3>
 <div class="fr" id="s24"><div class="marg"><a class="sl" href="../slajdy/W10.pdf#page=24" target="_blank" rel="noopener" title="Slajd 24 w PDF">slajd 24</a></div><div class="tx"><p>Algorytm Kruskala przegląda krawędzie od najlżejszej i bierze każdą, która <strong>nie tworzy cyklu</strong> z już wybranymi.</p></div><figure class="rys"><img src="rys/w10-5d48208bec.svg" alt="Rysunek ze slajdu „Algorytm Kruskala”" width="440" height="156" decoding="async"><figcaption><span class="nr">Rysunek 10.13.</span> Minimalne drzewo rozpinające wybrane przez Kruskala</figcaption></figure><figure class="tabela"><figcaption><span class="nr">Tabela 10.5.</span> Kolejne decyzje algorytmu Kruskala</figcaption><div class="tab"><table><tr><th>krawędź</th><th class="sr">waga</th><th>decyzja</th></tr><tr><td>A–C</td><td class="sr">1</td><td>bierz</td></tr><tr><td>B–C</td><td class="sr">2</td><td>bierz</td></tr><tr><td>D–E</td><td class="sr">2</td><td>bierz</td></tr><tr><td>E–F</td><td class="sr">3</td><td>bierz</td></tr><tr><td>A–B</td><td class="sr">4</td><td>cykl A–B–C</td></tr><tr><td>B–D</td><td class="sr">5</td><td>bierz — koniec (5 krawędzi)</td></tr></table></div></figure><div class="tx"><p>Koszt wynosi <span class="m"><i>O</i>(<i>E</i> <span class="mt">log</span> <i>E</i>)</span>, bo dominuje sortowanie krawędzi. Suma wag MST w przykładzie: <strong>13</strong>.<sup class="przyp"><a href="#przyp5" id="odprzyp5">5</a></sup></p></div></div>
 <h3 id="pb3">Kruskal w Pythonie: zbiory rozłączne</h3>
-<div class="fr rozw" id="b3"><div class="marg"><span class="rozwl">poza wykładem</span></div><p>Najtrudniejszy krok algorytmu Kruskala to pytanie „czy ta krawędź tworzy cykl?”. Krawędź <span class="m"><i>u</i></span>–<span class="m"><i>v</i></span> tworzy cykl wtedy i tylko wtedy, gdy <span class="m"><i>u</i></span> i <span class="m"><i>v</i></span> są już połączone wybranymi krawędziami, czyli leżą w tym samym „kawałku” lasu. Do śledzenia kawałków służy struktura <strong>zbiorów rozłącznych</strong> (<em>union–find</em>). Każdy kawałek ma przedstawiciela, a każdy wierzchołek pamięta, kto jest jego szefem. Przedstawiciel to ten, kto jest szefem samego siebie.</p><pre class="kod"><code>def kruskal(wierzcholki, krawedzie):
-    szef = {v: v for v in wierzcholki}
+<div class="fr rozw" id="b3"><div class="marg"><span class="rozwl">poza wykładem</span></div><p>Najtrudniejszy krok algorytmu Kruskala to pytanie „czy ta krawędź tworzy cykl?”. Krawędź <span class="m"><i>u</i></span>–<span class="m"><i>v</i></span> tworzy cykl wtedy i tylko wtedy, gdy <span class="m"><i>u</i></span> i <span class="m"><i>v</i></span> są już połączone wybranymi krawędziami, czyli leżą w tym samym „kawałku” lasu. Do śledzenia kawałków służy struktura <strong>zbiorów rozłącznych</strong> (<em>union–find</em>). Każdy kawałek ma przedstawiciela, a każdy wierzchołek pamięta, kto jest jego szefem. Przedstawiciel to ten, kto jest szefem samego siebie.</p><pre class="kod"><code><span class="ks">def</span> <span class="kn">kruskal</span>(wierzcholki, krawedzie):
+    szef = {v: v <span class="ks">for</span> v <span class="ks">in</span> wierzcholki}
 
-    def znajdz(v):                 # przedstawiciel kawałka
-        while szef[v] != v:
+    <span class="ks">def</span> <span class="kn">znajdz</span>(v):                 <span class="kk"># przedstawiciel kawałka</span>
+        <span class="ks">while</span> szef[v] != v:
             v = szef[v]
-        return v
+        <span class="ks">return</span> v
 
     drzewo = []
-    for u, v, waga in sorted(krawedzie, key=lambda k: k[2]):
+    <span class="ks">for</span> u, v, waga <span class="ks">in</span> <span class="kn">sorted</span>(krawedzie, key=<span class="ks">lambda</span> k: k[<span class="kl">2</span>]):
         a, b = znajdz(u), znajdz(v)
-        if a != b:                 # różne kawałki: brak cyklu
-            szef[a] = b            # połącz kawałki
+        <span class="ks">if</span> a != b:                 <span class="kk"># różne kawałki: brak cyklu</span>
+            szef[a] = b            <span class="kk"># połącz kawałki</span>
             drzewo.append((u, v, waga))
-    return drzewo</code></pre><p>Dla grafu z podrozdziału „Algorytm Kruskala” funkcja zwraca krawędzie A–C, B–C, D–E, E–F, B–D o sumie wag 13, tak jak w tabeli. Krawędź A–B odpada, bo w chwili jej rozpatrywania <code>znajdz("A")</code> i <code>znajdz("B")</code> dają tego samego przedstawiciela.</p><div class="ramka zas"><div class="rl">Zastrzeżenie<span class="rn"> — uproszczenie</span></div><p>W tej prostej wersji łańcuch szefów może się wydłużać i <code>znajdz</code> może kosztować <span class="m"><i>O</i>(<i>V</i>)</span>. Pełna wersja dodaje dwie sztuczki: podpina mniejszy kawałek pod większy i skraca ścieżkę, przepinając odwiedzone wierzchołki bezpośrednio do przedstawiciela. Wtedy operacje są praktycznie stałe, a koszt algorytmu wyznacza sortowanie krawędzi, <span class="m"><i>O</i>(<i>E</i> <span class="mt">log</span> <i>E</i>)</span>.</p></div><p class="small"><sup class="przyp"><a href="#przyp6" id="odprzyp6">6</a></sup></p></div>
+    <span class="ks">return</span> drzewo</code></pre><p>Dla grafu z podrozdziału „Algorytm Kruskala” funkcja zwraca krawędzie A–C, B–C, D–E, E–F, B–D o sumie wag 13, tak jak w tabeli. Krawędź A–B odpada, bo w chwili jej rozpatrywania <code>znajdz("A")</code> i <code>znajdz("B")</code> dają tego samego przedstawiciela.</p><div class="ramka zas"><div class="rl">Zastrzeżenie<span class="rn"> — uproszczenie</span></div><p>W tej prostej wersji łańcuch szefów może się wydłużać i <code>znajdz</code> może kosztować <span class="m"><i>O</i>(<i>V</i>)</span>. Pełna wersja dodaje dwie sztuczki: podpina mniejszy kawałek pod większy i skraca ścieżkę, przepinając odwiedzone wierzchołki bezpośrednio do przedstawiciela. Wtedy operacje są praktycznie stałe, a koszt algorytmu wyznacza sortowanie krawędzi, <span class="m"><i>O</i>(<i>E</i> <span class="mt">log</span> <i>E</i>)</span>.</p></div><p class="small"><sup class="przyp"><a href="#przyp6" id="odprzyp6">6</a></sup></p></div>
 <h3 id="p25">Algorytm Prima</h3>
 <div class="fr" id="s25"><div class="marg"><a class="sl" href="../slajdy/W10.pdf#page=25" target="_blank" rel="noopener" title="Slajd 25 w PDF">slajd 25</a><span class="plak">NST: dla chętnych</span></div><div class="tx"><p>Intuicja: drzewo rośnie od jednego wierzchołka. W każdym kroku dołączasz <strong>najtańszą</strong> krawędź, która wychodzi z drzewa do nowego wierzchołka. Potrzebna jest kolejka priorytetowa krawędzi (kopiec), jak u Dijkstry, ale kluczem jest <strong>waga krawędzi</strong>, a nie odległość od startu.</p></div><figure class="tabela"><figcaption><span class="nr">Tabela 10.6.</span> Kolejne kroki algorytmu Prima od A</figcaption><div class="tab"><table><tr><th class="sr">krok</th><th>dołączamy</th></tr><tr><td class="sr">1</td><td>A–C (1)</td></tr><tr><td class="sr">2</td><td>C–B (2)</td></tr><tr><td class="sr">3</td><td>B–D (5)</td></tr><tr><td class="sr">4</td><td>D–E (2)</td></tr><tr><td class="sr">5</td><td>E–F (3)</td></tr></table></div></figure><div class="tx"><p>Prim wybiera te same krawędzie co Kruskal; suma wynosi <strong>13</strong>.</p></div></div>
 <h3 id="p26">MST to nie najkrótsze ścieżki</h3>
