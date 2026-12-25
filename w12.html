@@ -207,9 +207,16 @@ details.ref summary { cursor: pointer; font-weight: 600; color: var(--accent); }
 /* ───────── W07: elementy wspólne z W06 ───────── */
 .sk-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; }
 @media (max-width: 720px) { .sk-grid { grid-template-columns: minmax(0, 1fr); } }
-pre.kod { font-family: var(--mono); font-size: .92rem; line-height: 1.55; background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: 10px 0; margin: 0 0 10px; overflow-x: auto; }
-pre.kod span { display: block; padding: 0 12px; white-space: pre; }
-pre.kod span.cur { background: var(--hl); color: var(--hl-ink); }
+pre.kod { font-family: var(--mono); font-size: .95rem; line-height: 1.55; background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: 10px 0; margin: 0 0 10px; overflow-x: auto; }
+pre.kod > span { display: block; padding: 0 12px; white-space: pre; }
+pre.kod > span.cur { background: var(--hl); color: var(--hl-ink); }
+/* ───────── Kolory składni Pythona: te same co w podręczniku (skrypt/) ───────── */
+pre.kod { --violet: #6d5a8c; --kod-tekst: #23704f; --kod-liczba: #8a560c; --kod-kom: #5f6875; font-variant-ligatures: none; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) pre.kod { --violet: #b7a6d6; --kod-tekst: #6cc49a; --kod-liczba: #e6b25c; --kod-kom: #97a1ad; } }
+:root[data-theme="dark"] pre.kod { --violet: #b7a6d6; --kod-tekst: #6cc49a; --kod-liczba: #e6b25c; --kod-kom: #97a1ad; }
+.kod .ks { color: var(--accent); font-weight: 600; } .kod .kn { color: var(--violet); } .kod .kt { color: var(--kod-tekst); }
+.kod .kl { color: var(--kod-liczba); } .kod .kk { color: var(--kod-kom); }
+.kod > .cur [class^="k"] { color: inherit; }
 input.liczba { width: 9em; font-family: var(--mono); }
 .prpyt { font-size: 1.15rem; font-weight: 600; margin: 8px 0 10px; }
 .opbtn { min-width: 6em; }
@@ -651,7 +658,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
   <div class="card">
     <h3>Rozkład dwumianowy w trzech zdaniach</h3>
     <p class="small">Każdy z N użytkowników niezależnie nadaje z prawdopodobieństwem p. Liczba nadających naraz X ma rozkład dwumianowy: P(X = k) = C(N, k) · pᵏ · (1 − p)ᴺ⁻ᵏ. Łącze jest przeciążone, gdy X przekracza ⌊R / r⌋.</p>
-    <pre class="kod"><span>from math import comb</span><span>N, p, M = 35, 0.1, 10      # M = ⌊R / r⌋</span><span>sum(comb(N, k) * p**k * (1 - p)**(N - k) for k in range(M + 1, N + 1))</span></pre>
+    <pre class="kod"><span><span class="ks">from</span> math <span class="ks">import</span> comb</span><span>N, p, M = <span class="kl">35</span>, <span class="kl">0.1</span>, <span class="kl">10</span>      <span class="kk"># M = ⌊R / r⌋</span></span><span><span class="kn">sum</span>(comb(N, k) * p**k * (<span class="kl">1</span> - p)**(N - k) <span class="ks">for</span> k <span class="ks">in</span> <span class="kn">range</span>(M + <span class="kl">1</span>, N + <span class="kl">1</span>))</span></pre>
   </div>
 
   <div class="think">
@@ -1335,6 +1342,26 @@ const el = (tag, attrs = {}, ...kids) => {
   for (const k of kids) e.append(k);
   return e;
 };
+// Kolory składni Pythona, te same klasy co w podręczniku: ks słowo kluczowe, kn nazwa wbudowana lub definiowana, kt tekst, kl liczba, kk komentarz.
+const koloruj = (() => {
+  const SLOWA = new Set('False None True and as assert async await break class continue def del elif else except finally for from global if import in is lambda nonlocal not or pass raise return try while with yield'.split(' '));
+  const WBUD = new Set('abs all any bin bool bytes chr dict enumerate filter float hex input int isinstance len list map max min next object open ord pow print range repr reversed round set sorted str sum super tuple type zip'.split(' '));
+  const WZOR = /(#[^\n]*)|((?:\b[rRbBfFuU]{1,2})?(?:"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'))|([\p{L}_][\p{L}\p{N}_]*)|(0[xXbBoO][\da-fA-F_]+|(?:\d[\d_]*(?:\.[\d_]*)?|\.\d[\d_]*)(?:[eE][+-]?\d+)?)/gu;
+  return (kod) => {
+    const out = []; let i = 0, poprz = '';
+    for (const m of kod.matchAll(WZOR)) {
+      const t = m[0], pole = kod[m.index - 1] === '.';
+      let k = m[1] ? 'kk' : m[2] ? 'kt' : m[4] ? 'kl' : '';
+      if (m[3] && !pole) k = SLOWA.has(t) ? 'ks' : poprz === 'def' || poprz === 'class' || (WBUD.has(t) && !/^\s*=(?!=)/.test(kod.slice(m.index + t.length))) ? 'kn' : '';
+      poprz = t;
+      if (!k) continue;
+      out.push(kod.slice(i, m.index), el('span', { class: k, text: t }));
+      i = m.index + t.length;
+    }
+    out.push(kod.slice(i));
+    return out;
+  };
+})();
 const SVGNS = 'http://www.w3.org/2000/svg';
 const sv = (tag, attrs = {}, txt) => {
   const e = document.createElementNS(SVGNS, tag);
@@ -2291,7 +2318,7 @@ const Diagnoza = (() => {
     KROKI.forEach((k, n) => {
       if (n > 0 && !stan[n - 1]) return;
       const box = el('div', { class: 'dgkrok' }, el('p', { class: 'zad', text: k.q }));
-      if (k.kod) box.append(el('pre', { class: 'kod' }, ...k.kod.map((l) => el('span', { text: l || ' ' }))));
+      if (k.kod) box.append(el('pre', { class: 'kod' }, ...k.kod.map((l) => el('span', {}, ...koloruj(l || ' ')))));
       const odp = el('div', { class: 'dgodp' }); const fb = el('p', { class: 'fbline', role: 'status' });
       k.o.forEach(([t, ok, f, pul = t === 'łącze internetowe uczelni'], i) => {
         const b = el('button', { type: 'button', class: 'btn ghost', text: t });

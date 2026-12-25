@@ -234,6 +234,12 @@ table.t th.n { text-align: right; }
 .group .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--good); display: inline-block; }
 /* ───────── W04: czy to się zatrzyma? ───────── */
 pre.kod { font-family: var(--mono); font-size: 1.05rem; line-height: 1.5; background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; margin: 10px 0; overflow-x: auto; }
+/* ───────── Kolory składni Pythona: te same co w podręczniku (skrypt/) ───────── */
+pre.kod { --violet: #6d5a8c; --kod-tekst: #23704f; --kod-liczba: #8a560c; --kod-kom: #5f6875; font-variant-ligatures: none; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) pre.kod { --violet: #b7a6d6; --kod-tekst: #6cc49a; --kod-liczba: #e6b25c; --kod-kom: #97a1ad; } }
+:root[data-theme="dark"] pre.kod { --violet: #b7a6d6; --kod-tekst: #6cc49a; --kod-liczba: #e6b25c; --kod-kom: #97a1ad; }
+.kod .ks { color: var(--accent); font-weight: 600; } .kod .kn { color: var(--violet); } .kod .kt { color: var(--kod-tekst); }
+.kod .kl { color: var(--kod-liczba); } .kod .kk { color: var(--kod-kom); }
 kbd { font-family: var(--mono); font-size: .85em; border: 1px solid var(--border); border-bottom-width: 2px; border-radius: 4px; padding: 0 5px; background: var(--surface-2); }
 .odp { margin: 8px 0; }
 .fbline { font-weight: 600; font-size: 1.1rem; margin: 10px 0 4px; }
@@ -1203,6 +1209,26 @@ const el = (tag, attrs = {}, ...kids) => {
   for (const k of kids) e.append(k);
   return e;
 };
+// Kolory składni Pythona, te same klasy co w podręczniku: ks słowo kluczowe, kn nazwa wbudowana lub definiowana, kt tekst, kl liczba, kk komentarz.
+const koloruj = (() => {
+  const SLOWA = new Set('False None True and as assert async await break class continue def del elif else except finally for from global if import in is lambda nonlocal not or pass raise return try while with yield'.split(' '));
+  const WBUD = new Set('abs all any bin bool bytes chr dict enumerate filter float hex input int isinstance len list map max min next object open ord pow print range repr reversed round set sorted str sum super tuple type zip'.split(' '));
+  const WZOR = /(#[^\n]*)|((?:\b[rRbBfFuU]{1,2})?(?:"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'))|([\p{L}_][\p{L}\p{N}_]*)|(0[xXbBoO][\da-fA-F_]+|(?:\d[\d_]*(?:\.[\d_]*)?|\.\d[\d_]*)(?:[eE][+-]?\d+)?)/gu;
+  return (kod) => {
+    const out = []; let i = 0, poprz = '';
+    for (const m of kod.matchAll(WZOR)) {
+      const t = m[0], pole = kod[m.index - 1] === '.';
+      let k = m[1] ? 'kk' : m[2] ? 'kt' : m[4] ? 'kl' : '';
+      if (m[3] && !pole) k = SLOWA.has(t) ? 'ks' : poprz === 'def' || poprz === 'class' || (WBUD.has(t) && !/^\s*=(?!=)/.test(kod.slice(m.index + t.length))) ? 'kn' : '';
+      poprz = t;
+      if (!k) continue;
+      out.push(kod.slice(i, m.index), el('span', { class: k, text: t }));
+      i = m.index + t.length;
+    }
+    out.push(kod.slice(i));
+    return out;
+  };
+})();
 const pamiec = {
   czytaj(k) { try { return JSON.parse(localStorage.getItem('wdi-w04-' + k)); } catch (e) { return null; } },
   zapisz(k, v) { try { localStorage.setItem('wdi-w04-' + k, JSON.stringify(v)); } catch (e) { /* tryb prywatny */ } },
@@ -2116,7 +2142,7 @@ const Stop = (() => {
   function pokaz() {
     const p = PROGRAMY_STOP[idx];
     $('#hsNr').textContent = `Program ${idx + 1} z ${PROGRAMY_STOP.length}`;
-    $('#hsKod').textContent = p.kod;
+    $('#hsKod').replaceChildren(...koloruj(p.kod));
     $('#hsUwaga').textContent = p.uwaga || '';
     $('#hsUwaga').hidden = !p.uwaga;
     $('#hsFb').hidden = true;
@@ -2343,7 +2369,7 @@ const Przekora = (() => {
 
   function rysujPrzekore() {
     $('#pkNazwa').textContent = nazwaD();
-    $('#pkKod').textContent = kodPrzekory();
+    $('#pkKod').replaceChildren(...koloruj(kodPrzekory()));
     $('#pkWyw').textContent = `przekora_${latki + 1}(przekora_${latki + 1})`;
     const k = kroki();
     $('#pkKroki').replaceChildren(...k.slice(0, krok).map((t, i) => el('li', { class: i === 2 ? 'zle' : '', text: t })));
