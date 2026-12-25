@@ -136,6 +136,19 @@ pre.kod:has(.ps) { background: none; border: 0; padding: 0; }
 .ps .wn { margin-left: 14px; background: var(--bg); border-radius: 7px 0 0 7px; padding: 4px 0 4px 4px; }
 .ps .petla { --b: #f2b24c; } .ps .war { --b: #c6b3ea; } .ps .instr { --b: #a9cdf0; } .ps .zwr { --b: #9fd9b9; }
 @media print { .ps { print-color-adjust: exact; -webkit-print-color-adjust: exact; } }
+/* przełącznik zapisów algorytmu: Tekst / Klocki / Python */
+.ps .fun { --b: #f3b6c0; }
+.zapisy { margin: 1.3em 0 1.6em; }
+.zapisy pre.kod { margin: 0; } .pst b { font-weight: 800; }
+.zapisy .zt { font-weight: 700; margin: .9em 0 .35em; } .zapisy .zn { margin: .6em 0 0; font-size: .95rem; } .zn code { white-space: nowrap; }
+.zapisy .zak:not([hidden]) { display: inline-flex; gap: 4px; padding: 4px; margin-bottom: 10px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; }
+.zak button { font: inherit; font-size: 1rem; font-weight: 600; color: var(--text-2); background: none; border: 0; border-radius: 8px; min-height: 44px; padding: 0 18px; cursor: pointer; }
+.zak button[aria-selected="true"] { background: var(--accent); color: var(--accent-ink); }
+.zak button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 640px) { .ps { width: fit-content; max-width: 100%; white-space: pre-wrap; } .ps .in { width: fit-content; } }
+@media screen { .zapisy.js .zt, .zapisy.js .zapis:not(.akt) { display: none; } }
+.zapisy.jeden:not(.js) .zapis:not(:last-child), .zapisy.jeden:not(.js) .zt { display: none; }
+@media print { .zapisy .zak:not([hidden]), .zapisy.jeden .zapis:not(:last-child), .zapisy.jeden .zt { display: none; } .zapis { break-inside: avoid; } }
 .kod .ks { color: var(--accent); font-weight: 600; } .kod .kn { color: var(--violet); } .kod .kt { color: var(--kod-tekst); }
 .kod .kl { color: var(--kod-liczba); } .kod .kk { color: var(--kod-kom); }
 .small { font-size: .92rem; }
@@ -328,7 +341,26 @@ pre.kod { padding: 16px 18px; margin: 1.3em 0 1.6em; border-radius: 12px; }
 </section>
 <section class="dzial" id="r8"><h2><span class="nr">10.2</span> Przeszukiwanie: BFS i DFS</h2>
 <h3 id="p9">Przeszukiwanie wszerz (BFS)</h3>
-<div class="fr" id="s9"><div class="marg"><a class="sl" href="../slajdy/W10.pdf#page=9" target="_blank" rel="noopener" title="Slajd 9 w PDF">slajd 9</a></div><div class="tx"><p>Intuicja: fala z kamienia wrzuconego do wody. Najpierw odwiedzasz sąsiadów, potem sąsiadów sąsiadów.</p></div><pre class="kod"><code><span class="ks">from</span> collections <span class="ks">import</span> deque
+<div class="fr" id="s9"><div class="marg"><a class="sl" href="../slajdy/W10.pdf#page=9" target="_blank" rel="noopener" title="Slajd 9 w PDF">slajd 9</a></div><div class="tx"><p>Intuicja: fala z kamienia wrzuconego do wody. Najpierw odwiedzasz sąsiadów, potem sąsiadów sąsiadów.</p></div><div class="zapisy jeden" data-start="python"><div class="zak" role="tablist" aria-label="Zapis algorytmu" hidden><button type="button" role="tab" id="zz1-tekst" aria-controls="zp1-tekst">Tekst</button><button type="button" role="tab" id="zz1-klocki" aria-controls="zp1-klocki">Klocki</button><button type="button" role="tab" id="zz1-python" aria-controls="zp1-python">Python</button></div><div class="zapis" id="zp1-tekst"><p class="zt">Tekst</p><pre class="kod pst"><code><b>funkcja</b> bfs(G, start):
+    odl[start] ← 0
+    kolejka ← kolejka z jednym elementem start
+    <b>dopóki</b> kolejka nie jest pusta:
+        v ← weź pierwszy element kolejki
+        <b>dla każdego</b> w na liście G[v]:
+            <b>jeśli</b> odl[w] jest nieznana:
+                odl[w] ← odl[v] + 1
+                wstaw w na koniec kolejki
+    <b>zwróć</b> odl</code></pre><p class="zn"><b>x ← 5</b>: przypisz x wartość 5 (w Pythonie <code>x = 5</code>).</p></div><div class="zapis" id="zp1-klocki"><p class="zt">Klocki</p><pre class="kod"><code><span class="ps"><span class="ob fun"><span class="gl"><b>funkcja</b> bfs(G, start):
+</span><span class="wn"><span class="in instr"><span class="wc">    </span>odl[start] ← 0
+</span><span class="in instr"><span class="wc">    </span>kolejka ← kolejka z jednym elementem start
+</span><span class="ob petla"><span class="gl"><span class="wc">    </span><b>dopóki</b> kolejka nie jest pusta:
+</span><span class="wn"><span class="in instr"><span class="wc">        </span>v ← weź pierwszy element kolejki
+</span><span class="ob petla"><span class="gl"><span class="wc">        </span><b>dla każdego</b> w na liście G[v]:
+</span><span class="wn"><span class="ob war"><span class="gl"><span class="wc">            </span><b>jeśli</b> odl[w] jest nieznana:
+</span><span class="wn"><span class="in instr"><span class="wc">                </span>odl[w] ← odl[v] + 1
+</span><span class="in instr"><span class="wc">                </span>wstaw w na koniec kolejki
+</span></span></span></span></span></span></span><span class="in zwr"><span class="wc">    </span><b>zwróć</b> odl
+</span></span></span></span></code></pre><p class="zn"><b>x ← 5</b>: przypisz x wartość 5 (w Pythonie <code>x = 5</code>).</p></div><div class="zapis" id="zp1-python"><p class="zt">Python</p><pre class="kod"><code><span class="ks">from</span> collections <span class="ks">import</span> deque
 
 <span class="ks">def</span> <span class="kn">bfs</span>(G, start):
     odl = {start: <span class="kl">0</span>}
@@ -339,16 +371,29 @@ pre.kod { padding: 16px 18px; margin: 1.3em 0 1.6em; border-radius: 12px; }
             <span class="ks">if</span> w <span class="ks">not</span> <span class="ks">in</span> odl:
                 odl[w] = odl[v] + <span class="kl">1</span>
                 kolejka.append(w)
-    <span class="ks">return</span> odl</code></pre><figure class="tabela"><figcaption><span class="nr">Tabela 10.2.</span> Kolejka BFS z wierzchołka A</figcaption><div class="tab"><table><tr><th class="sr">zdjęty</th><th>kolejka</th></tr><tr><td class="sr">A</td><td>B, C</td></tr><tr><td class="sr">B</td><td>C, D</td></tr><tr><td class="sr">C</td><td>D, E</td></tr><tr><td class="sr">D</td><td>E, F</td></tr><tr><td class="sr">E</td><td>F</td></tr><tr><td class="sr">F</td><td>—</td></tr></table></div></figure><figure class="rys"><img src="rys/w10-0554afe881.svg" alt="Rysunek ze slajdu „Przeszukiwanie wszerz (BFS)”" width="275" height="187" decoding="async"><figcaption><span class="nr">Rysunek 10.2.</span> Odległości od A znalezione przez BFS</figcaption></figure><aside class="akson m-neutralna"><img src="rys/akson-neutralna.svg" alt="" width="44" height="44"><div><span class="rl">Akson · Pamiętasz?</span> Z <a class="wref" href="w07.html" title="Podręcznik, rozdział 7">W7</a>: kolejka FIFO (<code>deque</code>). To ona sprawia, że BFS idzie warstwami, od najbliższych.</div></aside><div class="tx"><p>Liczby przy wierzchołkach to odległości od A. Wierzchołki G i H są nieosiągalne.</p></div></div>
+    <span class="ks">return</span> odl</code></pre></div></div><figure class="tabela"><figcaption><span class="nr">Tabela 10.2.</span> Kolejka BFS z wierzchołka A</figcaption><div class="tab"><table><tr><th class="sr">zdjęty</th><th>kolejka</th></tr><tr><td class="sr">A</td><td>B, C</td></tr><tr><td class="sr">B</td><td>C, D</td></tr><tr><td class="sr">C</td><td>D, E</td></tr><tr><td class="sr">D</td><td>E, F</td></tr><tr><td class="sr">E</td><td>F</td></tr><tr><td class="sr">F</td><td>—</td></tr></table></div></figure><figure class="rys"><img src="rys/w10-0554afe881.svg" alt="Rysunek ze slajdu „Przeszukiwanie wszerz (BFS)”" width="275" height="187" decoding="async"><figcaption><span class="nr">Rysunek 10.2.</span> Odległości od A znalezione przez BFS</figcaption></figure><aside class="akson m-neutralna"><img src="rys/akson-neutralna.svg" alt="" width="44" height="44"><div><span class="rl">Akson · Pamiętasz?</span> Z <a class="wref" href="w07.html" title="Podręcznik, rozdział 7">W7</a>: kolejka FIFO (<code>deque</code>). To ona sprawia, że BFS idzie warstwami, od najbliższych.</div></aside><div class="tx"><p>Liczby przy wierzchołkach to odległości od A. Wierzchołki G i H są nieosiągalne.</p></div></div>
 <h3 id="p10">Przeszukiwanie w głąb (DFS)</h3>
-<div class="fr" id="s10"><div class="marg"><a class="sl" href="../slajdy/W10.pdf#page=10" target="_blank" rel="noopener" title="Slajd 10 w PDF">slajd 10</a></div><div class="tx"><p>Intuicja: labirynt. Idziesz jak najdalej, a gdy utkniesz, cofasz się do ostatniego rozwidlenia.</p></div><pre class="kod"><code><span class="ks">def</span> <span class="kn">dfs</span>(G, v, odw):
+<div class="fr" id="s10"><div class="marg"><a class="sl" href="../slajdy/W10.pdf#page=10" target="_blank" rel="noopener" title="Slajd 10 w PDF">slajd 10</a></div><div class="tx"><p>Intuicja: labirynt. Idziesz jak najdalej, a gdy utkniesz, cofasz się do ostatniego rozwidlenia.</p></div><div class="zapisy jeden" data-start="python"><div class="zak" role="tablist" aria-label="Zapis algorytmu" hidden><button type="button" role="tab" id="zz2-tekst" aria-controls="zp2-tekst">Tekst</button><button type="button" role="tab" id="zz2-klocki" aria-controls="zp2-klocki">Klocki</button><button type="button" role="tab" id="zz2-python" aria-controls="zp2-python">Python</button></div><div class="zapis" id="zp2-tekst"><p class="zt">Tekst</p><pre class="kod pst"><code><b>funkcja</b> dfs(G, v, odw):
+    dodaj v do zbioru odw
+    <b>dla każdego</b> w na liście G[v]:
+        <b>jeśli</b> w nie należy do odw:
+            dfs(G, w, odw)
+odw ← pusty zbiór
+dfs(G, "A", odw)</code></pre></div><div class="zapis" id="zp2-klocki"><p class="zt">Klocki</p><pre class="kod"><code><span class="ps"><span class="ob fun"><span class="gl"><b>funkcja</b> dfs(G, v, odw):
+</span><span class="wn"><span class="in instr"><span class="wc">    </span>dodaj v do zbioru odw
+</span><span class="ob petla"><span class="gl"><span class="wc">    </span><b>dla każdego</b> w na liście G[v]:
+</span><span class="wn"><span class="ob war"><span class="gl"><span class="wc">        </span><b>jeśli</b> w nie należy do odw:
+</span><span class="wn"><span class="in instr"><span class="wc">            </span>dfs(G, w, odw)
+</span></span></span></span></span></span></span><span class="in instr">odw ← pusty zbiór
+</span><span class="in instr">dfs(G, "A", odw)
+</span></span></code></pre></div><div class="zapis" id="zp2-python"><p class="zt">Python</p><pre class="kod"><code><span class="ks">def</span> <span class="kn">dfs</span>(G, v, odw):
     odw.add(v)
     <span class="ks">for</span> w <span class="ks">in</span> G[v]:
         <span class="ks">if</span> w <span class="ks">not</span> <span class="ks">in</span> odw:
             dfs(G, w, odw)
 
 odw = <span class="kn">set</span>()
-dfs(G, <span class="kt">"A"</span>, odw)</code></pre><figure class="rys"><img src="rys/w10-2ba14c1e6b.svg" alt="Rysunek ze slajdu „Przeszukiwanie w głąb (DFS)”" width="440" height="187" decoding="async"><figcaption><span class="nr">Rysunek 10.3.</span> Kolejność odwiedzin DFS z wierzchołka A</figcaption></figure><div class="tx"><p>Oba algorytmy działają w czasie <span class="m"><i>O</i>(<i>V</i> + <i>E</i>)</span>, bo każdy wierzchołek i każdą krawędź rozpatrują raz. Kolejność odwiedzin DFS to <strong>A, B, D, F, E, C</strong>; grube krawędzie na rysunku pokazują drogę przeszukiwania. Cofanie się pamięta <strong>stos wywołań</strong> (<a class="wref" href="w07.html" title="Podręcznik, rozdział 7">W7</a>). Zamiast rekurencji można też użyć jawnego stosu.</p><figure class="rys ilu"><img src="rys/w10-b7950902f4.svg" alt="To samo drzewo dwa razy. Wszerz: liczby to odległości od startu 0, 1 i 2, zaznaczone pasami. W głąb: liczby od 1 do 8 to kolejność odwiedzin." width="700" height="349" decoding="async"><figcaption><span class="nr">Rysunek 10.4.</span> To samo drzewo przeszukane na dwa sposoby: warstwami i ścieżkami.</figcaption></figure></div></div>
+dfs(G, <span class="kt">"A"</span>, odw)</code></pre></div></div><figure class="rys"><img src="rys/w10-2ba14c1e6b.svg" alt="Rysunek ze slajdu „Przeszukiwanie w głąb (DFS)”" width="440" height="187" decoding="async"><figcaption><span class="nr">Rysunek 10.3.</span> Kolejność odwiedzin DFS z wierzchołka A</figcaption></figure><div class="tx"><p>Oba algorytmy działają w czasie <span class="m"><i>O</i>(<i>V</i> + <i>E</i>)</span>, bo każdy wierzchołek i każdą krawędź rozpatrują raz. Kolejność odwiedzin DFS to <strong>A, B, D, F, E, C</strong>; grube krawędzie na rysunku pokazują drogę przeszukiwania. Cofanie się pamięta <strong>stos wywołań</strong> (<a class="wref" href="w07.html" title="Podręcznik, rozdział 7">W7</a>). Zamiast rekurencji można też użyć jawnego stosu.</p><figure class="rys ilu"><img src="rys/w10-b7950902f4.svg" alt="To samo drzewo dwa razy. Wszerz: liczby to odległości od startu 0, 1 i 2, zaznaczone pasami. W głąb: liczby od 1 do 8 to kolejność odwiedzin." width="700" height="349" decoding="async"><figcaption><span class="nr">Rysunek 10.4.</span> To samo drzewo przeszukane na dwa sposoby: warstwami i ścieżkami.</figcaption></figure></div></div>
 <h3 id="p11">Zastosowania</h3>
 <div class="fr" id="s11"><div class="marg"><a class="sl" href="../slajdy/W10.pdf#page=11" target="_blank" rel="noopener" title="Slajd 11 w PDF">slajd 11</a></div><div class="tx"><p>Do czego służą oba przeszukiwania?</p></div><figure class="tabela"><figcaption><span class="nr">Tabela 10.3.</span> Zadania rozwiązywane przez BFS i DFS</figcaption><div class="tab"><table><tr><th>zadanie</th><th class="sr">algorytm</th><th>przykład</th></tr><tr><td>najkrótsza ścieżka w liczbie krawędzi</td><td class="sr">BFS</td><td>ile przesiadek, ile „uścisków dłoni”</td></tr><tr><td>czy da się dojść z <span class="m"><i>u</i></span> do <span class="m"><i>v</i></span>?</td><td class="sr">BFS lub DFS</td><td>czy strona jest osiągalna z menu</td></tr><tr><td>spójne składowe</td><td class="sr">BFS lub DFS</td><td>grupy znajomych; nasz graf: 2 składowe</td></tr><tr><td>wykrywanie cykli</td><td class="sr">DFS</td><td>zależności, które się zapętlają</td></tr><tr><td>labirynt, łamigłówki</td><td class="sr">DFS</td><td>przeszukiwanie z powrotami</td></tr></table></div></figure><div class="ramka prz"><div class="rl">Przykład<span class="rn"> — spójne składowe</span></div><p>Dla każdego nieodwiedzonego wierzchołka uruchom DFS i zwiększ licznik. Nasz graf: {A, …, F} i {G, H} — 2 składowe.</p></div></div>
 <h3 id="p12">Sortowanie topologiczne</h3>
@@ -412,7 +457,34 @@ polec(<span class="kt">"Ala"</span>)     <span class="kk"># Counter({'Echo': 2, 
 <h3 id="p17">Algorytm Dijkstry</h3>
 <div class="fr" id="s17"><div class="marg"><a class="sl" href="../slajdy/W10.pdf#page=17" target="_blank" rel="noopener" title="Slajd 17 w PDF">slajd 17</a></div><div class="tx"><p>Intuicja: to BFS, w którym fala rozchodzi się <strong>z prędkością</strong>. Wierzchołki zdejmujesz w kolejności rosnącej odległości od startu. Odległość zdjętego wierzchołka jest już <strong>ostateczna</strong>. Potem dla każdego sąsiada sprawdzasz, czy droga przez zdjęty wierzchołek jest krótsza od dotychczasowej, i jeśli tak, poprawiasz ją; ten krok nazywa się <strong>relaksacja</strong>.</p></div><div class="ramka def"><div class="rl">Definicja<span class="rn"> — założenie</span></div><p>Wszystkie wagi są <a class="poj" href="../w10.html#mapa:wagi" title="Mapa pojęć: Wagi nieujemne"><strong>nieujemne</strong></a>.</p></div><div class="tx"><p>To algorytm zachłanny w sensie z <a class="wref" href="w07.html" title="Podręcznik, rozdział 7">W7</a>, ale z dowodem, że daje optimum. Kolejka priorytetowa to kopiec z <a class="wref" href="w08.html" title="Podręcznik, rozdział 8">W8</a>.<sup class="przyp"><a href="#przyp5" id="odprzyp5">5</a></sup></p></div></div>
 <h3 id="p18">Dijkstra w Pythonie</h3>
-<div class="fr" id="s18"><div class="marg"><a class="sl" href="../slajdy/W10.pdf#page=18" target="_blank" rel="noopener" title="Slajd 18 w PDF">slajd 18</a></div><div class="tx"><p>W tej implementacji <code>G[v]</code> to lista par (sąsiad, waga).</p></div><pre class="kod"><code><span class="ks">import</span> heapq
+<div class="fr" id="s18"><div class="marg"><a class="sl" href="../slajdy/W10.pdf#page=18" target="_blank" rel="noopener" title="Slajd 18 w PDF">slajd 18</a></div><div class="tx"><p>W tej implementacji <code>G[v]</code> to lista par (sąsiad, waga).</p></div><div class="zapisy jeden" data-start="python"><div class="zak" role="tablist" aria-label="Zapis algorytmu" hidden><button type="button" role="tab" id="zz3-tekst" aria-controls="zp3-tekst">Tekst</button><button type="button" role="tab" id="zz3-klocki" aria-controls="zp3-klocki">Klocki</button><button type="button" role="tab" id="zz3-python" aria-controls="zp3-python">Python</button></div><div class="zapis" id="zp3-tekst"><p class="zt">Tekst</p><pre class="kod pst"><code><b>funkcja</b> dijkstra(G, start):
+    odl[start] ← 0
+    gotowe ← pusty zbiór
+    kopiec ← kopiec z jedną parą (0, start)
+    <b>dopóki</b> kopiec nie jest pusty:
+        (d, v) ← weź z kopca parę o najmniejszym d
+        <b>jeśli</b> v należy do gotowe:
+            przejdź do następnego obiegu
+        dodaj v do zbioru gotowe
+        <b>dla każdej</b> pary (w, waga) na liście G[v]:
+            <b>jeśli</b> odl[w] jest nieznana lub d + waga &lt; odl[w]:
+                odl[w] ← d + waga
+                wstaw parę (odl[w], w) do kopca
+    <b>zwróć</b> odl</code></pre></div><div class="zapis" id="zp3-klocki"><p class="zt">Klocki</p><pre class="kod"><code><span class="ps"><span class="ob fun"><span class="gl"><b>funkcja</b> dijkstra(G, start):
+</span><span class="wn"><span class="in instr"><span class="wc">    </span>odl[start] ← 0
+</span><span class="in instr"><span class="wc">    </span>gotowe ← pusty zbiór
+</span><span class="in instr"><span class="wc">    </span>kopiec ← kopiec z jedną parą (0, start)
+</span><span class="ob petla"><span class="gl"><span class="wc">    </span><b>dopóki</b> kopiec nie jest pusty:
+</span><span class="wn"><span class="in instr"><span class="wc">        </span>(d, v) ← weź z kopca parę o najmniejszym d
+</span><span class="ob war"><span class="gl"><span class="wc">        </span><b>jeśli</b> v należy do gotowe:
+</span><span class="wn"><span class="in instr"><span class="wc">            </span>przejdź do następnego obiegu
+</span></span></span><span class="in instr"><span class="wc">        </span>dodaj v do zbioru gotowe
+</span><span class="ob petla"><span class="gl"><span class="wc">        </span><b>dla każdej</b> pary (w, waga) na liście G[v]:
+</span><span class="wn"><span class="ob war"><span class="gl"><span class="wc">            </span><b>jeśli</b> odl[w] jest nieznana lub d + waga &lt; odl[w]:
+</span><span class="wn"><span class="in instr"><span class="wc">                </span>odl[w] ← d + waga
+</span><span class="in instr"><span class="wc">                </span>wstaw parę (odl[w], w) do kopca
+</span></span></span></span></span></span></span><span class="in zwr"><span class="wc">    </span><b>zwróć</b> odl
+</span></span></span></span></code></pre></div><div class="zapis" id="zp3-python"><p class="zt">Python</p><pre class="kod"><code><span class="ks">import</span> heapq
 
 <span class="ks">def</span> <span class="kn">dijkstra</span>(G, start):
     odl = {start: <span class="kl">0</span>}
@@ -427,7 +499,7 @@ polec(<span class="kt">"Ala"</span>)     <span class="kk"># Counter({'Echo': 2, 
             <span class="ks">if</span> w <span class="ks">not</span> <span class="ks">in</span> odl <span class="ks">or</span> d + waga &lt; odl[w]:
                 odl[w] = d + waga
                 heapq.heappush(kopiec, (odl[w], w))
-    <span class="ks">return</span> odl</code></pre><div class="tx"><p>Ten sam wierzchołek może trafić do kopca kilka razy; nieaktualne wpisy pomijamy instrukcją <code>continue</code>. Koszt z kopcem wynosi <span class="m"><i>O</i>((<i>V</i> + <i>E</i>) <span class="mt">log</span> <i>V</i>)</span>.</p></div></div>
+    <span class="ks">return</span> odl</code></pre></div></div><div class="tx"><p>Ten sam wierzchołek może trafić do kopca kilka razy; nieaktualne wpisy pomijamy instrukcją <code>continue</code>. Koszt z kopcem wynosi <span class="m"><i>O</i>((<i>V</i> + <i>E</i>) <span class="mt">log</span> <i>V</i>)</span>.</p></div></div>
 <h3 id="p19">Śledzenie algorytmu</h3>
 <div class="fr" id="s19"><div class="marg"><a class="sl" href="../slajdy/W10.pdf#page=19" target="_blank" rel="noopener" title="Slajd 19 w PDF">slajd 19</a></div><div class="tx"><p>Prześledźmy algorytm na małym grafie nieskierowanym z wagami.</p></div><figure class="rys"><img src="rys/w10-9a95fcfc15.svg" alt="Rysunek ze slajdu „Śledzenie Dijkstry”" width="386" height="193" decoding="async"><figcaption><span class="nr">Rysunek 10.10.</span> Graf nieskierowany z wagami i najkrótsze ścieżki z S</figcaption></figure><figure class="tabela"><figcaption><span class="nr">Tabela 10.4.</span> Przebieg algorytmu Dijkstry</figcaption><div class="tab"><table><tr><th class="sr">zdejmujemy</th><th class="sr">ostatecznie</th><th>poprawki sąsiadów</th></tr><tr><td class="sr">S</td><td class="sr">0</td><td>A = 4, B = 1</td></tr><tr><td class="sr">B</td><td class="sr">1</td><td>A = 3 (zamiast 4), C = 6</td></tr><tr><td class="sr">A</td><td class="sr">3</td><td>C = 4 (zamiast 6)</td></tr><tr><td class="sr">C</td><td class="sr">4</td><td>D = 7</td></tr><tr><td class="sr">D</td><td class="sr">7</td><td>—</td></tr></table></div></figure><div class="tx"><p>Grube krawędzie to najkrótsze ścieżki z S, a czerwone liczby to odległości. Najkrótsza droga do D prowadzi przez S → B → A → C → D.</p></div></div>
 <h3 id="p20">Ujemna waga</h3>
@@ -597,6 +669,27 @@ polec(<span class="kt">"Ala"</span>)     <span class="kk"># Counter({'Echo': 2, 
   matchMedia('(min-width: 1320px)').addEventListener('change', () => ustaw(false));
   zaznacz();
 })();
+</script>
+<script>
+// Przełącznik zapisów algorytmu: karty (role=tab), strzałki, Home i End
+for (const z of document.querySelectorAll('.zapisy')) {
+  const karty = [...z.querySelectorAll('[role=tab]')], pola = karty.map(k => document.getElementById(k.getAttribute('aria-controls')));
+  const wybierz = (i, fokus) => {
+    karty.forEach((k, j) => { k.setAttribute('aria-selected', String(i === j)); k.tabIndex = i === j ? 0 : -1; pola[j].classList.toggle('akt', i === j); });
+    if (fokus) karty[i].focus();
+  };
+  karty.forEach((k, i) => {
+    pola[i].setAttribute('role', 'tabpanel'); pola[i].setAttribute('aria-labelledby', k.id);
+    k.addEventListener('click', () => wybierz(i));
+    k.addEventListener('keydown', e => {
+      const n = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: karty.length - 1 }[e.key];
+      if (n === undefined) return;
+      e.preventDefault(); wybierz((n + karty.length) % karty.length, true);
+    });
+  });
+  z.querySelector('.zak').hidden = false; z.classList.add('js');
+  wybierz(Math.max(0, karty.findIndex(k => k.id.endsWith('-' + z.dataset.start))));
+}
 </script>
 </body>
 </html>

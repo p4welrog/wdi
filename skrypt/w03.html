@@ -136,6 +136,19 @@ pre.kod:has(.ps) { background: none; border: 0; padding: 0; }
 .ps .wn { margin-left: 14px; background: var(--bg); border-radius: 7px 0 0 7px; padding: 4px 0 4px 4px; }
 .ps .petla { --b: #f2b24c; } .ps .war { --b: #c6b3ea; } .ps .instr { --b: #a9cdf0; } .ps .zwr { --b: #9fd9b9; }
 @media print { .ps { print-color-adjust: exact; -webkit-print-color-adjust: exact; } }
+/* przełącznik zapisów algorytmu: Tekst / Klocki / Python */
+.ps .fun { --b: #f3b6c0; }
+.zapisy { margin: 1.3em 0 1.6em; }
+.zapisy pre.kod { margin: 0; } .pst b { font-weight: 800; }
+.zapisy .zt { font-weight: 700; margin: .9em 0 .35em; } .zapisy .zn { margin: .6em 0 0; font-size: .95rem; } .zn code { white-space: nowrap; }
+.zapisy .zak:not([hidden]) { display: inline-flex; gap: 4px; padding: 4px; margin-bottom: 10px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; }
+.zak button { font: inherit; font-size: 1rem; font-weight: 600; color: var(--text-2); background: none; border: 0; border-radius: 8px; min-height: 44px; padding: 0 18px; cursor: pointer; }
+.zak button[aria-selected="true"] { background: var(--accent); color: var(--accent-ink); }
+.zak button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 640px) { .ps { width: fit-content; max-width: 100%; white-space: pre-wrap; } .ps .in { width: fit-content; } }
+@media screen { .zapisy.js .zt, .zapisy.js .zapis:not(.akt) { display: none; } }
+.zapisy.jeden:not(.js) .zapis:not(:last-child), .zapisy.jeden:not(.js) .zt { display: none; }
+@media print { .zapisy .zak:not([hidden]), .zapisy.jeden .zapis:not(:last-child), .zapisy.jeden .zt { display: none; } .zapis { break-inside: avoid; } }
 .kod .ks { color: var(--accent); font-weight: 600; } .kod .kn { color: var(--violet); } .kod .kt { color: var(--kod-tekst); }
 .kod .kl { color: var(--kod-liczba); } .kod .kk { color: var(--kod-kom); }
 .small { font-size: .92rem; }
@@ -320,7 +333,22 @@ pre.kod { padding: 16px 18px; margin: 1.3em 0 1.6em; border-radius: 12px; }
 </section>
 <section class="dzial" id="r8"><h2><span class="nr">3.2</span> Zamiana systemów</h2>
 <h3 id="p9">Z dziesiętnego na dwójkowy</h3>
-<div class="fr" id="s9"><div class="marg"><a class="sl" href="../slajdy/W03.pdf#page=9" target="_blank" rel="noopener" title="Slajd 9 w PDF">slajd 9</a></div><div class="tx"><p>Żeby zamienić liczbę dziesiętną na dwójkową, dziel ją przez 2 i zapisuj reszty. Reszty czytasz <strong>od dołu</strong>: <span class="m">53<sub>10</sub> = 110101<sub>2</sub></span>.</p></div><figure class="tabela"><figcaption><span class="nr">Tabela 3.1.</span> Zamiana 53 na zapis dwójkowy przez kolejne dzielenie przez 2</figcaption><div class="tab"><table><tr><th class="sr">liczba</th><th class="sr"><img class="mimg" src="rys/w03-92c472a6aa.svg" alt="div 2" style="height:0.832em;vertical-align:-0.069em"></th><th class="sr">reszta</th></tr><tr><td class="sr">53</td><td class="sr">26</td><td class="sr"><strong>1</strong></td></tr><tr><td class="sr">26</td><td class="sr">13</td><td class="sr"><strong>0</strong></td></tr><tr><td class="sr">13</td><td class="sr">6</td><td class="sr"><strong>1</strong></td></tr><tr><td class="sr">6</td><td class="sr">3</td><td class="sr"><strong>0</strong></td></tr><tr><td class="sr">3</td><td class="sr">1</td><td class="sr"><strong>1</strong></td></tr><tr><td class="sr">1</td><td class="sr">0</td><td class="sr"><strong>1</strong></td></tr></table></div></figure><pre class="kod"><code><span class="ks">def</span> <span class="kn">na_dwojkowy</span>(n):
+<div class="fr" id="s9"><div class="marg"><a class="sl" href="../slajdy/W03.pdf#page=9" target="_blank" rel="noopener" title="Slajd 9 w PDF">slajd 9</a></div><div class="tx"><p>Żeby zamienić liczbę dziesiętną na dwójkową, dziel ją przez 2 i zapisuj reszty. Reszty czytasz <strong>od dołu</strong>: <span class="m">53<sub>10</sub> = 110101<sub>2</sub></span>.</p></div><figure class="tabela"><figcaption><span class="nr">Tabela 3.1.</span> Zamiana 53 na zapis dwójkowy przez kolejne dzielenie przez 2</figcaption><div class="tab"><table><tr><th class="sr">liczba</th><th class="sr"><img class="mimg" src="rys/w03-92c472a6aa.svg" alt="div 2" style="height:0.832em;vertical-align:-0.069em"></th><th class="sr">reszta</th></tr><tr><td class="sr">53</td><td class="sr">26</td><td class="sr"><strong>1</strong></td></tr><tr><td class="sr">26</td><td class="sr">13</td><td class="sr"><strong>0</strong></td></tr><tr><td class="sr">13</td><td class="sr">6</td><td class="sr"><strong>1</strong></td></tr><tr><td class="sr">6</td><td class="sr">3</td><td class="sr"><strong>0</strong></td></tr><tr><td class="sr">3</td><td class="sr">1</td><td class="sr"><strong>1</strong></td></tr><tr><td class="sr">1</td><td class="sr">0</td><td class="sr"><strong>1</strong></td></tr></table></div></figure><div class="zapisy jeden" data-start="python"><div class="zak" role="tablist" aria-label="Zapis algorytmu" hidden><button type="button" role="tab" id="zz1-tekst" aria-controls="zp1-tekst">Tekst</button><button type="button" role="tab" id="zz1-klocki" aria-controls="zp1-klocki">Klocki</button><button type="button" role="tab" id="zz1-python" aria-controls="zp1-python">Python</button></div><div class="zapis" id="zp1-tekst"><p class="zt">Tekst</p><pre class="kod pst"><code><b>funkcja</b> na_dwojkowy(n):
+    cyfry ← pusty napis
+    <b>dopóki</b> n &gt; 0:
+        dopisz n mod 2 na początek napisu cyfry
+        n ← ⌊n / 2⌋
+    <b>jeśli</b> cyfry to pusty napis:
+        <b>zwróć</b> "0"
+    <b>zwróć</b> cyfry</code></pre><p class="zn"><b>x ← 5</b>: przypisz x wartość 5 (w Pythonie <code>x = 5</code>); <b>⌊n / 2⌋</b>: wynik dzielenia zaokrąglony w dół (<code>n // 2</code>); <b>n mod 2</b>: reszta z dzielenia (<code>n % 2</code>).</p></div><div class="zapis" id="zp1-klocki"><p class="zt">Klocki</p><pre class="kod"><code><span class="ps"><span class="ob fun"><span class="gl"><b>funkcja</b> na_dwojkowy(n):
+</span><span class="wn"><span class="in instr"><span class="wc">    </span>cyfry ← pusty napis
+</span><span class="ob petla"><span class="gl"><span class="wc">    </span><b>dopóki</b> n &gt; 0:
+</span><span class="wn"><span class="in instr"><span class="wc">        </span>dopisz n mod 2 na początek napisu cyfry
+</span><span class="in instr"><span class="wc">        </span>n ← ⌊n / 2⌋
+</span></span></span><span class="ob war"><span class="gl"><span class="wc">    </span><b>jeśli</b> cyfry to pusty napis:
+</span><span class="wn"><span class="in zwr"><span class="wc">        </span><b>zwróć</b> "0"
+</span></span></span><span class="in zwr"><span class="wc">    </span><b>zwróć</b> cyfry
+</span></span></span></span></code></pre><p class="zn"><b>x ← 5</b>: przypisz x wartość 5 (w Pythonie <code>x = 5</code>); <b>⌊n / 2⌋</b>: wynik dzielenia zaokrąglony w dół (<code>n // 2</code>); <b>n mod 2</b>: reszta z dzielenia (<code>n % 2</code>).</p></div><div class="zapis" id="zp1-python"><p class="zt">Python</p><pre class="kod"><code><span class="ks">def</span> <span class="kn">na_dwojkowy</span>(n):
     cyfry = <span class="kt">""</span>
     <span class="ks">while</span> n &gt; <span class="kl">0</span>:
         cyfry = <span class="kn">str</span>(n % <span class="kl">2</span>) + cyfry
@@ -328,16 +356,25 @@ pre.kod { padding: 16px 18px; margin: 1.3em 0 1.6em; border-radius: 12px; }
     <span class="ks">return</span> cyfry <span class="ks">or</span> <span class="kt">"0"</span>
 
 na_dwojkowy(<span class="kl">53</span>)  <span class="kk"># '110101'</span>
-<span class="kn">bin</span>(<span class="kl">53</span>)          <span class="kk"># '0b110101'</span></code></pre><div class="tx"><p>Dlaczego to działa? Reszta z dzielenia przez 2 to ostatnia cyfra dwójkowa. Dzielenie całkowite „ucina” ją i przesuwa pozostałe cyfry w prawo, więc kolejna reszta jest następną cyfrą. Ten sam algorytm działa dla każdej podstawy <span class="m"><i>p</i></span>: dzielisz przez <span class="m"><i>p</i></span>.</p></div></div>
+<span class="kn">bin</span>(<span class="kl">53</span>)          <span class="kk"># '0b110101'</span></code></pre></div></div><div class="tx"><p>Dlaczego to działa? Reszta z dzielenia przez 2 to ostatnia cyfra dwójkowa. Dzielenie całkowite „ucina” ją i przesuwa pozostałe cyfry w prawo, więc kolejna reszta jest następną cyfrą. Ten sam algorytm działa dla każdej podstawy <span class="m"><i>p</i></span>: dzielisz przez <span class="m"><i>p</i></span>.</p></div></div>
 <h3 id="p10">Schemat Hornera</h3>
-<div class="fr" id="s10"><div class="marg"><a class="sl" href="../slajdy/W03.pdf#page=10" target="_blank" rel="noopener" title="Slajd 10 w PDF">slajd 10</a></div><div class="tx"><p>W drugą stronę możesz liczyć wprost ze wzoru, ale szybciej jest „wyciągnąć <span class="m"><i>p</i></span> przed nawias”: <div class="mblok"><i>c</i><sub>4</sub><i>p</i><sup>4</sup> + <i>c</i><sub>3</sub><i>p</i><sup>3</sup> + <i>c</i><sub>2</sub><i>p</i><sup>2</sup> + <i>c</i><sub>1</sub><i>p</i> + <i>c</i><sub>0</sub> = (((<i>c</i><sub>4</sub><i>p</i> + <i>c</i><sub>3</sub>)<i>p</i> + <i>c</i><sub>2</sub>)<i>p</i> + <i>c</i><sub>1</sub>)<i>p</i> + <i>c</i><sub>0</sub></div> Czytasz cyfry od lewej i za każdym razem mnożysz dotychczasowy wynik przez <span class="m"><i>p</i></span> i dodajesz kolejną cyfrę.</p></div><div class="ramka prz"><div class="rl">Przykład</div><p><span class="m">110101<sub>2</sub></span>: <br><span class="m">1 → 1 · 2 + 1 = 3 → 6 → 13 → 26 → 53</span></p></div><pre class="kod"><code><span class="ks">def</span> <span class="kn">horner</span>(cyfry, p):
+<div class="fr" id="s10"><div class="marg"><a class="sl" href="../slajdy/W03.pdf#page=10" target="_blank" rel="noopener" title="Slajd 10 w PDF">slajd 10</a></div><div class="tx"><p>W drugą stronę możesz liczyć wprost ze wzoru, ale szybciej jest „wyciągnąć <span class="m"><i>p</i></span> przed nawias”: <div class="mblok"><i>c</i><sub>4</sub><i>p</i><sup>4</sup> + <i>c</i><sub>3</sub><i>p</i><sup>3</sup> + <i>c</i><sub>2</sub><i>p</i><sup>2</sup> + <i>c</i><sub>1</sub><i>p</i> + <i>c</i><sub>0</sub> = (((<i>c</i><sub>4</sub><i>p</i> + <i>c</i><sub>3</sub>)<i>p</i> + <i>c</i><sub>2</sub>)<i>p</i> + <i>c</i><sub>1</sub>)<i>p</i> + <i>c</i><sub>0</sub></div> Czytasz cyfry od lewej i za każdym razem mnożysz dotychczasowy wynik przez <span class="m"><i>p</i></span> i dodajesz kolejną cyfrę.</p></div><div class="ramka prz"><div class="rl">Przykład</div><p><span class="m">110101<sub>2</sub></span>: <br><span class="m">1 → 1 · 2 + 1 = 3 → 6 → 13 → 26 → 53</span></p></div><div class="zapisy jeden" data-start="python"><div class="zak" role="tablist" aria-label="Zapis algorytmu" hidden><button type="button" role="tab" id="zz2-tekst" aria-controls="zp2-tekst">Tekst</button><button type="button" role="tab" id="zz2-klocki" aria-controls="zp2-klocki">Klocki</button><button type="button" role="tab" id="zz2-python" aria-controls="zp2-python">Python</button></div><div class="zapis" id="zp2-tekst"><p class="zt">Tekst</p><pre class="kod pst"><code><b>funkcja</b> horner(cyfry, p):
+    wynik ← 0
+    <b>dla każdego</b> znaku c w napisie cyfry:
+        wynik ← wynik · p + wartość cyfry c
+    <b>zwróć</b> wynik</code></pre></div><div class="zapis" id="zp2-klocki"><p class="zt">Klocki</p><pre class="kod"><code><span class="ps"><span class="ob fun"><span class="gl"><b>funkcja</b> horner(cyfry, p):
+</span><span class="wn"><span class="in instr"><span class="wc">    </span>wynik ← 0
+</span><span class="ob petla"><span class="gl"><span class="wc">    </span><b>dla każdego</b> znaku c w napisie cyfry:
+</span><span class="wn"><span class="in instr"><span class="wc">        </span>wynik ← wynik · p + wartość cyfry c
+</span></span></span><span class="in zwr"><span class="wc">    </span><b>zwróć</b> wynik
+</span></span></span></span></code></pre></div><div class="zapis" id="zp2-python"><p class="zt">Python</p><pre class="kod"><code><span class="ks">def</span> <span class="kn">horner</span>(cyfry, p):
     wynik = <span class="kl">0</span>
     <span class="ks">for</span> c <span class="ks">in</span> cyfry:
         wynik = wynik * p + <span class="kn">int</span>(c, p)
     <span class="ks">return</span> wynik
 
 horner(<span class="kt">"110101"</span>, <span class="kl">2</span>)  <span class="kk"># 53</span>
-<span class="kn">int</span>(<span class="kt">"110101"</span>, <span class="kl">2</span>)     <span class="kk"># 53</span></code></pre><div class="tx"><p>Dla <span class="m"><i>n</i></span> cyfr schemat Hornera wymaga <span class="m"><i>n</i> − 1</span> mnożeń (pierwsze, <span class="m">0 · <i>p</i></span>, pomijamy). Gdyby liczyć każdą potęgę od zera, mnożeń byłoby <span class="m"><i>n</i>(<i>n</i> − 1)/2</span>. Wbudowana funkcja <code>int("110101", 2)</code> daje ten sam wynik.</p></div></div>
+<span class="kn">int</span>(<span class="kt">"110101"</span>, <span class="kl">2</span>)     <span class="kk"># 53</span></code></pre></div></div><div class="tx"><p>Dla <span class="m"><i>n</i></span> cyfr schemat Hornera wymaga <span class="m"><i>n</i> − 1</span> mnożeń (pierwsze, <span class="m">0 · <i>p</i></span>, pomijamy). Gdyby liczyć każdą potęgę od zera, mnożeń byłoby <span class="m"><i>n</i>(<i>n</i> − 1)/2</span>. Wbudowana funkcja <code>int("110101", 2)</code> daje ten sam wynik.</p></div></div>
 <h3 id="p11">Ósemkowy i szesnastkowy</h3>
 <div class="fr" id="s11"><div class="marg"><a class="sl" href="../slajdy/W03.pdf#page=11" target="_blank" rel="noopener" title="Slajd 11 w PDF">slajd 11</a></div><div class="tx"><p>Systemy ósemkowy i szesnastkowy mają szczególny związek z dwójkowym. Ponieważ <span class="m">8 = 2<sup>3</sup></span>, jedna cyfra ósemkowa to dokładnie 3 bity. Ponieważ <span class="m">16 = 2<sup>4</sup></span>, jedna cyfra szesnastkowa to 4 bity; cyfry powyżej 9 oznacza się literami A=10, …, F=15. Zamiana polega więc tylko na grupowaniu bitów: <figure class="rys"><img src="rys/w03-5cacb29e4c.svg" alt="Rysunek ze slajdu „Ósemkowy i szesnastkowy: grupowanie bitów”" width="889" height="42" decoding="async"></figure></p></div><figure class="tabela"><figcaption><span class="nr">Tabela 3.2.</span> Grupowanie bitów po 4 od prawej i odpowiadające im cyfry szesnastkowe</figcaption><div class="tab"><table><tr><th class="sr">bity</th><th class="sr"><code>11</code></th><th class="sr"><code>1010</code></th><th class="sr"><code>1000</code></th><th class="sr"><code>1010</code></th><th class="sr"><code>1011</code></th><th class="sr"><code>1101</code></th><th class="sr"><code>0101</code></th><th class="sr"><code>0101</code></th></tr><tr><td class="sr">hex</td><td class="sr">3</td><td class="sr">A</td><td class="sr">8</td><td class="sr">A</td><td class="sr">B</td><td class="sr">D</td><td class="sr">5</td><td class="sr">5</td></tr></table></div></figure><div class="ramka uw"><div class="rl">Uwaga — częsty błąd</div><p>Grupujemy <strong>od prawej</strong> (od najmniej znaczącego bitu). Grupowanie od lewej daje tu błędne <code>EA2AF55</code> — zgubione dwa bity.</p></div><div class="cwicz"><a class="karta" href="../w03.html#pozycyjny"><span class="et">Ćwiczenie na stronie</span><strong>Jedna liczba, cztery zapisy →</strong><span class="op">Ta sama liczba w systemach 2, 8, 10 i 16. Klikaj bity, patrz na wagi pozycji, przejdź krok po kroku dzielenie przez podstawę i schemat Hornera, a potem sprawdź się w zadaniach.</span><span class="meta">ok. 8 min · slajdy od „Ta sama liczba, różne zapisy” do „Ósemkowy i szesnastkowy”</span></a></div></div>
 <h3 id="p12">Szesnastkowy a kawałki Millera</h3>
@@ -583,6 +620,27 @@ glos + gitara    <span class="kk"># array([-25536], dtype=int16)</span></code></
   matchMedia('(min-width: 1320px)').addEventListener('change', () => ustaw(false));
   zaznacz();
 })();
+</script>
+<script>
+// Przełącznik zapisów algorytmu: karty (role=tab), strzałki, Home i End
+for (const z of document.querySelectorAll('.zapisy')) {
+  const karty = [...z.querySelectorAll('[role=tab]')], pola = karty.map(k => document.getElementById(k.getAttribute('aria-controls')));
+  const wybierz = (i, fokus) => {
+    karty.forEach((k, j) => { k.setAttribute('aria-selected', String(i === j)); k.tabIndex = i === j ? 0 : -1; pola[j].classList.toggle('akt', i === j); });
+    if (fokus) karty[i].focus();
+  };
+  karty.forEach((k, i) => {
+    pola[i].setAttribute('role', 'tabpanel'); pola[i].setAttribute('aria-labelledby', k.id);
+    k.addEventListener('click', () => wybierz(i));
+    k.addEventListener('keydown', e => {
+      const n = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: karty.length - 1 }[e.key];
+      if (n === undefined) return;
+      e.preventDefault(); wybierz((n + karty.length) % karty.length, true);
+    });
+  });
+  z.querySelector('.zak').hidden = false; z.classList.add('js');
+  wybierz(Math.max(0, karty.findIndex(k => k.id.endsWith('-' + z.dataset.start))));
+}
 </script>
 </body>
 </html>

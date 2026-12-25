@@ -136,6 +136,19 @@ pre.kod:has(.ps) { background: none; border: 0; padding: 0; }
 .ps .wn { margin-left: 14px; background: var(--bg); border-radius: 7px 0 0 7px; padding: 4px 0 4px 4px; }
 .ps .petla { --b: #f2b24c; } .ps .war { --b: #c6b3ea; } .ps .instr { --b: #a9cdf0; } .ps .zwr { --b: #9fd9b9; }
 @media print { .ps { print-color-adjust: exact; -webkit-print-color-adjust: exact; } }
+/* przełącznik zapisów algorytmu: Tekst / Klocki / Python */
+.ps .fun { --b: #f3b6c0; }
+.zapisy { margin: 1.3em 0 1.6em; }
+.zapisy pre.kod { margin: 0; } .pst b { font-weight: 800; }
+.zapisy .zt { font-weight: 700; margin: .9em 0 .35em; } .zapisy .zn { margin: .6em 0 0; font-size: .95rem; } .zn code { white-space: nowrap; }
+.zapisy .zak:not([hidden]) { display: inline-flex; gap: 4px; padding: 4px; margin-bottom: 10px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; }
+.zak button { font: inherit; font-size: 1rem; font-weight: 600; color: var(--text-2); background: none; border: 0; border-radius: 8px; min-height: 44px; padding: 0 18px; cursor: pointer; }
+.zak button[aria-selected="true"] { background: var(--accent); color: var(--accent-ink); }
+.zak button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 640px) { .ps { width: fit-content; max-width: 100%; white-space: pre-wrap; } .ps .in { width: fit-content; } }
+@media screen { .zapisy.js .zt, .zapisy.js .zapis:not(.akt) { display: none; } }
+.zapisy.jeden:not(.js) .zapis:not(:last-child), .zapisy.jeden:not(.js) .zt { display: none; }
+@media print { .zapisy .zak:not([hidden]), .zapisy.jeden .zapis:not(:last-child), .zapisy.jeden .zt { display: none; } .zapis { break-inside: avoid; } }
 .kod .ks { color: var(--accent); font-weight: 600; } .kod .kn { color: var(--violet); } .kod .kt { color: var(--kod-tekst); }
 .kod .kl { color: var(--kod-liczba); } .kod .kk { color: var(--kod-kom); }
 .small { font-size: .92rem; }
@@ -326,23 +339,55 @@ alfabet = <span class="kn">sorted</span>(wyniki)                       <span cla
 </section>
 <section class="dzial" id="r7"><h2><span class="nr">8.2</span> Proste algorytmy: wybór i wstawianie</h2>
 <h3 id="p8">Sortowanie przez wybór</h3>
-<div class="fr" id="s8"><div class="marg"><a class="sl" href="../slajdy/W08.pdf#page=8" target="_blank" rel="noopener" title="Slajd 8 w PDF">slajd 8</a><span class="plak">NST: dla chętnych</span></div><div class="tx"><p>Najprostszy pomysł: znajdź najmniejszy element i postaw go na początku, a potem powtórz to dla reszty listy.</p></div><pre class="kod"><code><span class="ks">def</span> <span class="kn">przez_wybor</span>(A):
+<div class="fr" id="s8"><div class="marg"><a class="sl" href="../slajdy/W08.pdf#page=8" target="_blank" rel="noopener" title="Slajd 8 w PDF">slajd 8</a><span class="plak">NST: dla chętnych</span></div><div class="tx"><p>Najprostszy pomysł: znajdź najmniejszy element i postaw go na początku, a potem powtórz to dla reszty listy.</p></div><div class="zapisy jeden" data-start="python"><div class="zak" role="tablist" aria-label="Zapis algorytmu" hidden><button type="button" role="tab" id="zz1-tekst" aria-controls="zp1-tekst">Tekst</button><button type="button" role="tab" id="zz1-klocki" aria-controls="zp1-klocki">Klocki</button><button type="button" role="tab" id="zz1-python" aria-controls="zp1-python">Python</button></div><div class="zapis" id="zp1-tekst"><p class="zt">Tekst</p><pre class="kod pst"><code><b>funkcja</b> przez_wybor(A):
+    n ← długość A
+    <b>dla</b> i od 0 do n − 2:
+        m ← i
+        <b>dla</b> j od i + 1 do n − 1:
+            <b>jeśli</b> A[j] &lt; A[m]:
+                m ← j
+        <b>zamień</b> miejscami A[i] oraz A[m]</code></pre><p class="zn"><b>x ← 5</b>: przypisz x wartość 5 (w Pythonie <code>x = 5</code>).</p></div><div class="zapis" id="zp1-klocki"><p class="zt">Klocki</p><pre class="kod"><code><span class="ps"><span class="ob fun"><span class="gl"><b>funkcja</b> przez_wybor(A):
+</span><span class="wn"><span class="in instr"><span class="wc">    </span>n ← długość A
+</span><span class="ob petla"><span class="gl"><span class="wc">    </span><b>dla</b> i od 0 do n − 2:
+</span><span class="wn"><span class="in instr"><span class="wc">        </span>m ← i
+</span><span class="ob petla"><span class="gl"><span class="wc">        </span><b>dla</b> j od i + 1 do n − 1:
+</span><span class="wn"><span class="ob war"><span class="gl"><span class="wc">            </span><b>jeśli</b> A[j] &lt; A[m]:
+</span><span class="wn"><span class="in instr"><span class="wc">                </span>m ← j
+</span></span></span></span></span><span class="in instr"><span class="wc">        </span><b>zamień</b> miejscami A[i] oraz A[m]
+</span></span></span></span></span></span></code></pre><p class="zn"><b>x ← 5</b>: przypisz x wartość 5 (w Pythonie <code>x = 5</code>).</p></div><div class="zapis" id="zp1-python"><p class="zt">Python</p><pre class="kod"><code><span class="ks">def</span> <span class="kn">przez_wybor</span>(A):
     n = <span class="kn">len</span>(A)
     <span class="ks">for</span> i <span class="ks">in</span> <span class="kn">range</span>(n - <span class="kl">1</span>):
         m = i
         <span class="ks">for</span> j <span class="ks">in</span> <span class="kn">range</span>(i + <span class="kl">1</span>, n):
             <span class="ks">if</span> A[j] &lt; A[m]:
                 m = j
-        A[i], A[m] = A[m], A[i]</code></pre><div class="ramka prz"><div class="rl">Przykład</div><p><span class="m"><i>n</i> = 1000</span>: <span class="m">499 500</span> porównań, nawet gdy lista jest już posortowana.</p></div><div class="tx"><p>Porównań jest <strong>zawsze</strong> <img class="mimg" src="rys/w08-3b82220cd3.svg" alt="(n-1) + (n-2) + … + 1 = n(n-1)/2" style="height:1.561em;vertical-align:-0.427em">, niezależnie od danych, a zamian najwyżej <span class="m"><i>n</i> − 1</span>. Złożoność to <span class="m"><i>O</i>(<i>n</i><sup>2</sup>)</span>; algorytm działa w miejscu, ale nie jest stabilny.</p></div></div>
+        A[i], A[m] = A[m], A[i]</code></pre></div></div><div class="ramka prz"><div class="rl">Przykład</div><p><span class="m"><i>n</i> = 1000</span>: <span class="m">499 500</span> porównań, nawet gdy lista jest już posortowana.</p></div><div class="tx"><p>Porównań jest <strong>zawsze</strong> <img class="mimg" src="rys/w08-3b82220cd3.svg" alt="(n-1) + (n-2) + … + 1 = n(n-1)/2" style="height:1.561em;vertical-align:-0.427em">, niezależnie od danych, a zamian najwyżej <span class="m"><i>n</i> − 1</span>. Złożoność to <span class="m"><i>O</i>(<i>n</i><sup>2</sup>)</span>; algorytm działa w miejscu, ale nie jest stabilny.</p></div></div>
 <h3 id="p9">Sortowanie przez wstawianie</h3>
-<div class="fr" id="s9"><div class="marg"><a class="sl" href="../slajdy/W08.pdf#page=9" target="_blank" rel="noopener" title="Slajd 9 w PDF">slajd 9</a></div><div class="tx"><p>Drugi pomysł to sposób, w jaki wiele osób układa karty w dłoni: każdą nową kartę wsuwasz na właściwe miejsce wśród już ułożonych.</p><figure class="rys ilu"><img src="rys/w08-251ce4e417.svg" alt="W dłoni karty 3, 5, 8, 9. Karta 7 trafia między 5 a 8. Na stole czekają jeszcze 2 i 6." width="700" height="292" decoding="async"><figcaption><span class="nr">Rysunek 8.1.</span> Wstawianie karty 7. Karty w dłoni są posortowane przed tym krokiem i po nim.</figcaption></figure></div><pre class="kod"><code><span class="ks">def</span> <span class="kn">przez_wstawianie</span>(A):
+<div class="fr" id="s9"><div class="marg"><a class="sl" href="../slajdy/W08.pdf#page=9" target="_blank" rel="noopener" title="Slajd 9 w PDF">slajd 9</a></div><div class="tx"><p>Drugi pomysł to sposób, w jaki wiele osób układa karty w dłoni: każdą nową kartę wsuwasz na właściwe miejsce wśród już ułożonych.</p><figure class="rys ilu"><img src="rys/w08-251ce4e417.svg" alt="W dłoni karty 3, 5, 8, 9. Karta 7 trafia między 5 a 8. Na stole czekają jeszcze 2 i 6." width="700" height="292" decoding="async"><figcaption><span class="nr">Rysunek 8.1.</span> Wstawianie karty 7. Karty w dłoni są posortowane przed tym krokiem i po nim.</figcaption></figure></div><div class="zapisy jeden" data-start="python"><div class="zak" role="tablist" aria-label="Zapis algorytmu" hidden><button type="button" role="tab" id="zz2-tekst" aria-controls="zp2-tekst">Tekst</button><button type="button" role="tab" id="zz2-klocki" aria-controls="zp2-klocki">Klocki</button><button type="button" role="tab" id="zz2-python" aria-controls="zp2-python">Python</button></div><div class="zapis" id="zp2-tekst"><p class="zt">Tekst</p><pre class="kod pst"><code><b>funkcja</b> przez_wstawianie(A):
+    n ← długość A
+    <b>dla</b> i od 1 do n − 1:
+        klucz ← A[i]
+        j ← i − 1
+        <b>dopóki</b> j ≥ 0 oraz A[j] &gt; klucz:
+            A[j + 1] ← A[j]
+            j ← j − 1
+        A[j + 1] ← klucz</code></pre></div><div class="zapis" id="zp2-klocki"><p class="zt">Klocki</p><pre class="kod"><code><span class="ps"><span class="ob fun"><span class="gl"><b>funkcja</b> przez_wstawianie(A):
+</span><span class="wn"><span class="in instr"><span class="wc">    </span>n ← długość A
+</span><span class="ob petla"><span class="gl"><span class="wc">    </span><b>dla</b> i od 1 do n − 1:
+</span><span class="wn"><span class="in instr"><span class="wc">        </span>klucz ← A[i]
+</span><span class="in instr"><span class="wc">        </span>j ← i − 1
+</span><span class="ob petla"><span class="gl"><span class="wc">        </span><b>dopóki</b> j ≥ 0 oraz A[j] &gt; klucz:
+</span><span class="wn"><span class="in instr"><span class="wc">            </span>A[j + 1] ← A[j]
+</span><span class="in instr"><span class="wc">            </span>j ← j − 1
+</span></span></span><span class="in instr"><span class="wc">        </span>A[j + 1] ← klucz
+</span></span></span></span></span></span></code></pre></div><div class="zapis" id="zp2-python"><p class="zt">Python</p><pre class="kod"><code><span class="ks">def</span> <span class="kn">przez_wstawianie</span>(A):
     <span class="ks">for</span> i <span class="ks">in</span> <span class="kn">range</span>(<span class="kl">1</span>, <span class="kn">len</span>(A)):
         klucz = A[i]
         j = i - <span class="kl">1</span>
         <span class="ks">while</span> j &gt;= <span class="kl">0</span> <span class="ks">and</span> A[j] &gt; klucz:
             A[j + <span class="kl">1</span>] = A[j]
             j -= <span class="kl">1</span>
-        A[j + <span class="kl">1</span>] = klucz</code></pre><div class="ramka def"><div class="rl">Twierdzenie<span class="rn"> — niezmiennik pętli</span></div><p>Przed obiegiem dla <span class="m"><i>i</i></span> fragment <code>A[0..i-1]</code> jest posortowany (to jego pierwotne elementy).</p></div><div class="tx"><p>Na końcu <span class="m"><i>i</i> = <i>n</i></span>, więc posortowana jest cała lista. To ten sam schemat dowodu co dla algorytmu Euklidesa w <a class="wref" href="w06.html" title="Podręcznik, rozdział 6">W6</a>.</p></div></div>
+        A[j + <span class="kl">1</span>] = klucz</code></pre></div></div><div class="ramka def"><div class="rl">Twierdzenie<span class="rn"> — niezmiennik pętli</span></div><p>Przed obiegiem dla <span class="m"><i>i</i></span> fragment <code>A[0..i-1]</code> jest posortowany (to jego pierwotne elementy).</p></div><div class="tx"><p>Na końcu <span class="m"><i>i</i> = <i>n</i></span>, więc posortowana jest cała lista. To ten sam schemat dowodu co dla algorytmu Euklidesa w <a class="wref" href="w06.html" title="Podręcznik, rozdział 6">W6</a>.</p></div></div>
 <h3 id="p10">Śledzenie sortowania przez wstawianie</h3>
 <div class="fr" id="s10"><div class="marg"><a class="sl" href="../slajdy/W08.pdf#page=10" target="_blank" rel="noopener" title="Slajd 10 w PDF">slajd 10</a></div><div class="tx"><p>Prześledźmy algorytm na liście <code>[5, 2, 4, 6, 1, 3]</code>.</p></div><figure class="tabela"><figcaption><span class="nr">Tabela 8.1.</span> Kolejne obiegi sortowania przez wstawianie</figcaption><div class="tab"><table><tr><th class="sr"><span class="m"><i>i</i></span></th><th class="sr">klucz</th><th>lista po obiegu</th><th class="sr">przesunięcia</th></tr><tr><td class="sr">1</td><td class="sr">2</td><td><code>[2, 5, 4, 6, 1, 3]</code></td><td class="sr">1</td></tr><tr><td class="sr">2</td><td class="sr">4</td><td><code>[2, 4, 5, 6, 1, 3]</code></td><td class="sr">1</td></tr><tr><td class="sr">3</td><td class="sr">6</td><td><code>[2, 4, 5, 6, 1, 3]</code></td><td class="sr">0</td></tr><tr><td class="sr">4</td><td class="sr">1</td><td><code>[1, 2, 4, 5, 6, 3]</code></td><td class="sr">4</td></tr><tr><td class="sr">5</td><td class="sr">3</td><td><code>[1, 2, 3, 4, 5, 6]</code></td><td class="sr">3</td></tr></table></div></figure><div class="tx"><p>Razem algorytm wykonał 9 przesunięć i 12 porównań. Przesunięć jest dokładnie tyle, ile <strong>inwersji</strong>, czyli par elementów w złej kolejności.</p></div></div>
 <h3 id="p11">Koszt wstawiania</h3>
@@ -350,7 +395,46 @@ alfabet = <span class="kn">sorted</span>(wyniki)                       <span cla
 </section>
 <section class="dzial" id="r12"><h2><span class="nr">8.3</span> Dziel i zwyciężaj: scalanie i szybkie</h2>
 <h3 id="p13">Sortowanie przez scalanie</h3>
-<div class="fr" id="s13"><div class="marg"><a class="sl" href="../slajdy/W08.pdf#page=13" target="_blank" rel="noopener" title="Slajd 13 w PDF">slajd 13</a></div><div class="tx"><p>Szybsze algorytmy korzystają z techniki dziel i zwyciężaj z <a class="wref" href="w07.html" title="Podręcznik, rozdział 7">W7</a>. Sortowanie przez scalanie ma trzy kroki: <strong>podziel</strong> listę na dwie połowy, <strong>posortuj</strong> każdą rekurencyjnie i <strong>scal</strong> dwie posortowane listy w jedną. Przypadek bazowy to lista z 0 lub 1 elementem, która jest już posortowana.</p><figure class="rys ilu"><img src="rys/w08-ee10518e11.svg" alt="Lista A z kartami 7 i 9 oraz lista B z kartami 4, 6 i 8. Wynik to na razie 1, 2, 3. Następna będzie karta 4, bo jest mniejsza od 7." width="700" height="298" decoding="async"><figcaption><span class="nr">Rysunek 8.2.</span> Scalanie w połowie drogi. Obie listy są posortowane, więc najmniejsza karta zawsze leży z przodu.</figcaption></figure></div><pre class="kod"><code><span class="ks">def</span> <span class="kn">scal</span>(L, P):
+<div class="fr" id="s13"><div class="marg"><a class="sl" href="../slajdy/W08.pdf#page=13" target="_blank" rel="noopener" title="Slajd 13 w PDF">slajd 13</a></div><div class="tx"><p>Szybsze algorytmy korzystają z techniki dziel i zwyciężaj z <a class="wref" href="w07.html" title="Podręcznik, rozdział 7">W7</a>. Sortowanie przez scalanie ma trzy kroki: <strong>podziel</strong> listę na dwie połowy, <strong>posortuj</strong> każdą rekurencyjnie i <strong>scal</strong> dwie posortowane listy w jedną. Przypadek bazowy to lista z 0 lub 1 elementem, która jest już posortowana.</p><figure class="rys ilu"><img src="rys/w08-ee10518e11.svg" alt="Lista A z kartami 7 i 9 oraz lista B z kartami 4, 6 i 8. Wynik to na razie 1, 2, 3. Następna będzie karta 4, bo jest mniejsza od 7." width="700" height="298" decoding="async"><figcaption><span class="nr">Rysunek 8.2.</span> Scalanie w połowie drogi. Obie listy są posortowane, więc najmniejsza karta zawsze leży z przodu.</figcaption></figure></div><div class="zapisy jeden" data-start="python"><div class="zak" role="tablist" aria-label="Zapis algorytmu" hidden><button type="button" role="tab" id="zz3-tekst" aria-controls="zp3-tekst">Tekst</button><button type="button" role="tab" id="zz3-klocki" aria-controls="zp3-klocki">Klocki</button><button type="button" role="tab" id="zz3-python" aria-controls="zp3-python">Python</button></div><div class="zapis" id="zp3-tekst"><p class="zt">Tekst</p><pre class="kod pst"><code><b>funkcja</b> scal(L, P):
+    wynik ← pusta lista
+    i ← 0
+    j ← 0
+    <b>dopóki</b> i &lt; długość L oraz j &lt; długość P:
+        <b>jeśli</b> L[i] ≤ P[j]:
+            dopisz L[i] na koniec listy wynik
+            i ← i + 1
+        <b>w przeciwnym razie</b>:
+            dopisz P[j] na koniec listy wynik
+            j ← j + 1
+    dopisz resztę L (od i) i resztę P (od j)
+    <b>zwróć</b> wynik
+<b>funkcja</b> przez_scalanie(A):
+    <b>jeśli</b> długość A ≤ 1:
+        <b>zwróć</b> A
+    s ← ⌊długość A / 2⌋
+    L ← przez_scalanie(pierwsze s elementów A)
+    P ← przez_scalanie(pozostałe elementy A)
+    <b>zwróć</b> scal(L, P)</code></pre><p class="zn"><b>⌊n / 2⌋</b>: wynik dzielenia zaokrąglony w dół (<code>n // 2</code>).</p></div><div class="zapis" id="zp3-klocki"><p class="zt">Klocki</p><pre class="kod"><code><span class="ps"><span class="ob fun"><span class="gl"><b>funkcja</b> scal(L, P):
+</span><span class="wn"><span class="in instr"><span class="wc">    </span>wynik ← pusta lista
+</span><span class="in instr"><span class="wc">    </span>i ← 0
+</span><span class="in instr"><span class="wc">    </span>j ← 0
+</span><span class="ob petla"><span class="gl"><span class="wc">    </span><b>dopóki</b> i &lt; długość L oraz j &lt; długość P:
+</span><span class="wn"><span class="ob war"><span class="gl"><span class="wc">        </span><b>jeśli</b> L[i] ≤ P[j]:
+</span><span class="wn"><span class="in instr"><span class="wc">            </span>dopisz L[i] na koniec listy wynik
+</span><span class="in instr"><span class="wc">            </span>i ← i + 1
+</span></span><span class="gl"><span class="wc">        </span><b>w przeciwnym razie</b>:
+</span><span class="wn"><span class="in instr"><span class="wc">            </span>dopisz P[j] na koniec listy wynik
+</span><span class="in instr"><span class="wc">            </span>j ← j + 1
+</span></span></span></span></span><span class="in instr"><span class="wc">    </span>dopisz resztę L (od i) i resztę P (od j)
+</span><span class="in zwr"><span class="wc">    </span><b>zwróć</b> wynik
+</span></span></span><span class="ob fun"><span class="gl"><b>funkcja</b> przez_scalanie(A):
+</span><span class="wn"><span class="ob war"><span class="gl"><span class="wc">    </span><b>jeśli</b> długość A ≤ 1:
+</span><span class="wn"><span class="in zwr"><span class="wc">        </span><b>zwróć</b> A
+</span></span></span><span class="in instr"><span class="wc">    </span>s ← ⌊długość A / 2⌋
+</span><span class="in instr"><span class="wc">    </span>L ← przez_scalanie(pierwsze s elementów A)
+</span><span class="in instr"><span class="wc">    </span>P ← przez_scalanie(pozostałe elementy A)
+</span><span class="in zwr"><span class="wc">    </span><b>zwróć</b> scal(L, P)
+</span></span></span></span></code></pre><p class="zn"><b>⌊n / 2⌋</b>: wynik dzielenia zaokrąglony w dół (<code>n // 2</code>).</p></div><div class="zapis" id="zp3-python"><p class="zt">Python</p><pre class="kod"><code><span class="ks">def</span> <span class="kn">scal</span>(L, P):
     wynik, i, j = [], <span class="kl">0</span>, <span class="kl">0</span>
     <span class="ks">while</span> i &lt; <span class="kn">len</span>(L) <span class="ks">and</span> j &lt; <span class="kn">len</span>(P):
         <span class="ks">if</span> L[i] &lt;= P[j]:
@@ -364,7 +448,7 @@ alfabet = <span class="kn">sorted</span>(wyniki)                       <span cla
         <span class="ks">return</span> A
     s = <span class="kn">len</span>(A) // <span class="kl">2</span>
     <span class="ks">return</span> scal(przez_scalanie(A[:s]),
-                przez_scalanie(A[s:]))</code></pre></div>
+                przez_scalanie(A[s:]))</code></pre></div></div></div>
 <h3 id="p14">Dlaczego n log n?</h3>
 <div class="fr" id="s14"><div class="marg"><a class="sl" href="../slajdy/W08.pdf#page=14" target="_blank" rel="noopener" title="Slajd 14 w PDF">slajd 14</a></div><div class="tx"><p>Policzmy koszt scalania poziom po poziomie.</p></div><figure class="tabela"><figcaption><span class="nr">Tabela 8.3.</span> Poziomy rekurencji sortowania przez scalanie</figcaption><div class="tab"><table><tr><th class="sr">poziom</th><th class="sr">listy</th><th class="sr">praca scalania</th></tr><tr><td class="sr">0</td><td class="sr">1 × <span class="m"><i>n</i></span></td><td class="sr">ok. <span class="m"><i>n</i></span></td></tr><tr><td class="sr">1</td><td class="sr">2 × <span class="m"><i>n</i>/2</span></td><td class="sr">ok. <span class="m"><i>n</i></span></td></tr><tr><td class="sr">2</td><td class="sr">4 × <span class="m"><i>n</i>/4</span></td><td class="sr">ok. <span class="m"><i>n</i></span></td></tr><tr><td class="sr">⋮</td><td class="sr">⋮</td><td class="sr">⋮</td></tr><tr><td class="sr"><span class="m"><span class="mt">log</span> <sub>2</sub><i>n</i></span></td><td class="sr"><span class="m"><i>n</i></span> × 1</td><td class="sr">—</td></tr></table></div></figure><div class="teza"><span class="m"><i>n</i> · <span class="mt">log</span> <sub>2</sub><i>n</i></span> — zawsze, także w najgorszym przypadku</div><div class="tx"><p>Na każdym poziomie scalamy łącznie <span class="m"><i>n</i></span> elementów, a poziomów jest ok. <span class="m"><span class="mt">log</span> <sub>2</sub><i>n</i></span>, bo listy połowimy, tak jak w <a class="wref" href="w06.html" title="Podręcznik, rozdział 6">W6</a>. Ceną jest dodatkowa pamięć <span class="m"><i>O</i>(<i>n</i>)</span> na scalane listy.</p></div></div>
 <div class="fr" id="s15"><div class="marg"><a class="sl" href="../slajdy/W08.pdf#page=15" target="_blank" rel="noopener" title="Slajd 15 w PDF">slajd 15</a></div><div class="tx"><p>Sprawdź, czy rozumiesz scalanie.</p></div><div class="ramka pyt" id="zad8-2"><div class="rl">Zadanie 8.2</div><p>Scal krok po kroku <code>[2, 5, 8]</code> i <code>[1, 3, 9, 10]</code>.</p><ol><li>Jaki jest wynik?</li><li>Ile porównań wykonała pętla <code>while</code>?</li><li>Dlaczego nie trzeba porównywać elementów 9 i 10 z niczym?</li></ol><details class="odp"><summary>Odpowiedź</summary><div><ol><li><code>[1, 2, 3, 5, 8, 9, 10]</code>.</li><li>5 porównań: 2 z 1, 2 z 3, 5 z 3, 5 z 9 i 8 z 9.</li><li>Po wyczerpaniu pierwszej listy pętla się kończy, a resztę drugiej listy (9 i 10) dopisuje się bez porównań, bo jest już posortowana.</li></ol></div></details></div></div>
@@ -570,6 +654,27 @@ czasy = [<span class="kl">512</span>, <span class="kl">430</span>, <span class="
   matchMedia('(min-width: 1320px)').addEventListener('change', () => ustaw(false));
   zaznacz();
 })();
+</script>
+<script>
+// Przełącznik zapisów algorytmu: karty (role=tab), strzałki, Home i End
+for (const z of document.querySelectorAll('.zapisy')) {
+  const karty = [...z.querySelectorAll('[role=tab]')], pola = karty.map(k => document.getElementById(k.getAttribute('aria-controls')));
+  const wybierz = (i, fokus) => {
+    karty.forEach((k, j) => { k.setAttribute('aria-selected', String(i === j)); k.tabIndex = i === j ? 0 : -1; pola[j].classList.toggle('akt', i === j); });
+    if (fokus) karty[i].focus();
+  };
+  karty.forEach((k, i) => {
+    pola[i].setAttribute('role', 'tabpanel'); pola[i].setAttribute('aria-labelledby', k.id);
+    k.addEventListener('click', () => wybierz(i));
+    k.addEventListener('keydown', e => {
+      const n = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: karty.length - 1 }[e.key];
+      if (n === undefined) return;
+      e.preventDefault(); wybierz((n + karty.length) % karty.length, true);
+    });
+  });
+  z.querySelector('.zak').hidden = false; z.classList.add('js');
+  wybierz(Math.max(0, karty.findIndex(k => k.id.endsWith('-' + z.dataset.start))));
+}
 </script>
 </body>
 </html>
