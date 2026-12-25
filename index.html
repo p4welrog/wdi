@@ -24,6 +24,19 @@ main { padding: 24px 0 40px; }
 .lec ul { margin: 0; padding-left: 1.2em; }
 .lec li { margin: 4px 0; }
 a { color: var(--accent); }
+.lec .dzial { margin: 18px 0 8px; font-size: 1rem; }
+/* karta wykładu: materiały do nauki (mapa, podręcznik) osobno od ćwiczeń */
+.lec .material { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+.lec .material a { display: grid; grid-template-columns: 34px 1fr; column-gap: 12px; align-items: center; padding: 12px 14px; border: 1px solid transparent; border-radius: 12px; background: var(--accent-soft); color: var(--text); text-decoration: none; }
+.lec .material svg { width: 34px; height: 34px; color: var(--accent); }
+.lec .material b { display: block; color: var(--accent); }
+.lec .material small { display: block; font-size: .875rem; line-height: 1.4; color: var(--text-2); }
+.lec ul.cwiczenia { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 0; list-style: none; }
+.lec .cwiczenia li { margin: 0; display: grid; }
+.lec .cwiczenia a { display: flex; align-items: center; min-height: 44px; padding: 8px 14px; border: 1px solid var(--border); border-radius: 12px; line-height: 1.35; text-decoration: none; }
+.lec .material a:hover, .lec .cwiczenia a:hover { border-color: var(--accent); }
+.lec .material a:focus-visible, .lec .cwiczenia a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 600px) { .lec .material, .lec ul.cwiczenia { grid-template-columns: 1fr; } }
 .soon { color: var(--muted); }
 .dl { display: inline-block; margin-top: 10px; font-size: .9rem; }
 .jak { border-left: 4px solid var(--accent); }
@@ -144,6 +157,10 @@ header .akson:is([data-stan="spoczynek"], [data-stan="mysli"]) { --ax-c: #8fb7e0
     </div>
   </div>
 </header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-mapa" viewBox="0 0 34 34"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M12 11.5 22 9M10.5 14.5 15 23M24 12.5 19.5 23"/><circle cx="8.5" cy="11" r="4"/><circle cx="25.5" cy="8.5" r="4"/><circle cx="17" cy="26.5" r="4"/></g></symbol>
+  <symbol id="i-ksiazka" viewBox="0 0 34 34"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M17 9C13.5 6.5 9 6 4 6.5V26c5-.5 9.5 0 13 2.5 3.5-2.500 8-3 13-2.500V6.500C25 6 20.500 6.500 17 9ZM17 9v19.500"/></g></symbol>
+</svg>
 <main class="wrap">
   <section class="lec" id="podrecznik">
     <h2><a href="skrypt/index.html">Podręcznik do wykładu</a></h2>
@@ -166,9 +183,12 @@ header .akson:is([data-stan="spoczynek"], [data-stan="mysli"]) { --ax-c: #8fb7e0
   <section class="lec">
     <h2><a href="w01.html">Wykład 1. Czym jest informatyka?</a></h2>
     <div class="meta">Informacja jako wybór, algorytm, gałęzie informatyki</div>
-    <ul>
-      <li><a href="skrypt/w01.html">Skrypt: rozdział 1 w formie podręcznika, z zadaniami i odpowiedziami</a></li>
-      <li><a href="w01.html#mapa">Mapa pojęć wykładu: co z czym się łączy, z wersją do uzupełnienia</a></li>
+    <div class="material">
+      <a href="w01.html#mapa"><svg aria-hidden="true"><use href="#i-mapa"/></svg><span><b>Mapa pojęć</b> <small>Co z czym się łączy, z wersją do uzupełnienia</small></span></a>
+      <a href="skrypt/w01.html"><svg aria-hidden="true"><use href="#i-ksiazka"/></svg><span><b>Podręcznik, rozdział 1</b> <small>Tekst do czytania, zadania z odpowiedziami</small></span></a>
+    </div>
+    <h3 class="dzial">Ćwiczenia</h3>
+    <ul class="cwiczenia">
       <li><a href="w01.html#bauby">Jak napisać książkę, mrugając okiem?</a></li>
       <li><a href="w01.html#zgadnij">Zgadnij liczbę</a></li>
       <li><a href="w01.html#kompresja">Ile miejsca zajmuje informacja?</a></li>
@@ -180,9 +200,12 @@ header .akson:is([data-stan="spoczynek"], [data-stan="mysli"]) { --ax-c: #8fb7e0
   <section class="lec">
     <h2><a href="w02.html">Wykład 2. Teoria informacji i kodowanie</a></h2>
     <div class="meta">Entropia, prawo Hicka–Hymana, kody prefiksowe, redundancja, kod genetyczny, Huffman</div>
-    <ul>
-      <li><a href="skrypt/w02.html">Skrypt: rozdział 2 w formie podręcznika, z zadaniami i odpowiedziami</a></li>
-      <li><a href="w02.html#mapa">Mapa pojęć wykładu: co z czym się łączy, z wersją do uzupełnienia</a></li>
+    <div class="material">
+      <a href="w02.html#mapa"><svg aria-hidden="true"><use href="#i-mapa"/></svg><span><b>Mapa pojęć</b> <small>Co z czym się łączy, z wersją do uzupełnienia</small></span></a>
+      <a href="skrypt/w02.html"><svg aria-hidden="true"><use href="#i-ksiazka"/></svg><span><b>Podręcznik, rozdział 2</b> <small>Tekst do czytania, zadania z odpowiedziami</small></span></a>
+    </div>
+    <h3 class="dzial">Ćwiczenia</h3>
+    <ul class="cwiczenia">
       <li><a href="w02.html#entropia">Piaskownica entropii</a></li>
       <li><a href="w02.html#hick">Prawo Hicka–Hymana: zmierz swój czas reakcji</a></li>
       <li><a href="w02.html#pracownia">Pracownia kodów</a></li>
@@ -196,9 +219,12 @@ header .akson:is([data-stan="spoczynek"], [data-stan="mysli"]) { --ax-c: #8fb7e0
   <section class="lec">
     <h2><a href="w03.html">Wykład 3. Systemy liczbowe i reprezentacja liczb</a></h2>
     <div class="meta">Zapis pozycyjny, zamiana systemów, U2, liczby zmiennoprzecinkowe, IEEE 754 i kodowanie tekstu</div>
-    <ul>
-      <li><a href="skrypt/w03.html">Skrypt: rozdział 3 w formie podręcznika, z zadaniami i odpowiedziami</a></li>
-      <li><a href="w03.html#mapa">Mapa pojęć wykładu: co z czym się łączy, z wersją do uzupełnienia</a></li>
+    <div class="material">
+      <a href="w03.html#mapa"><svg aria-hidden="true"><use href="#i-mapa"/></svg><span><b>Mapa pojęć</b> <small>Co z czym się łączy, z wersją do uzupełnienia</small></span></a>
+      <a href="skrypt/w03.html"><svg aria-hidden="true"><use href="#i-ksiazka"/></svg><span><b>Podręcznik, rozdział 3</b> <small>Tekst do czytania, zadania z odpowiedziami</small></span></a>
+    </div>
+    <h3 class="dzial">Ćwiczenia</h3>
+    <ul class="cwiczenia">
       <li><a href="w03.html#pozycyjny">Jedna liczba, cztery zapisy: systemy 2, 8, 10 i 16</a></li>
       <li><a href="w03.html#grupy">Grupuj od prawej: ósemkowy, szesnastkowy, kolory i chmod</a></li>
       <li><a href="w03.html#u2">Licznik U2: przeniesienie a nadmiar; jedno słowo, cztery liczby</a></li>
@@ -211,9 +237,12 @@ header .akson:is([data-stan="spoczynek"], [data-stan="mysli"]) { --ax-c: #8fb7e0
   <section class="lec">
     <h2><a href="w04.html">Wykład 4. Maszyna Turinga i granice obliczalności</a></h2>
     <div class="meta">Tablica sterująca, diagram postępu, pracowity bóbr, problem stopu</div>
-    <ul>
-      <li><a href="skrypt/w04.html">Skrypt: rozdział 4 w formie podręcznika, z zadaniami i odpowiedziami</a></li>
-      <li><a href="w04.html#mapa">Mapa pojęć wykładu: co z czym się łączy, z wersją do uzupełnienia</a></li>
+    <div class="material">
+      <a href="w04.html#mapa"><svg aria-hidden="true"><use href="#i-mapa"/></svg><span><b>Mapa pojęć</b> <small>Co z czym się łączy, z wersją do uzupełnienia</small></span></a>
+      <a href="skrypt/w04.html"><svg aria-hidden="true"><use href="#i-ksiazka"/></svg><span><b>Podręcznik, rozdział 4</b> <small>Tekst do czytania, zadania z odpowiedziami</small></span></a>
+    </div>
+    <h3 class="dzial">Ćwiczenia</h3>
+    <ul class="cwiczenia">
       <li><a href="w04.html#warsztat">Warsztat maszyny Turinga: uruchom, popraw, zbuduj własną</a></li>
       <li><a href="w04.html#wyscig">Wyścig bobrów: najwięcej jedynek, najwięcej kroków — i stop</a></li>
       <li><a href="w04.html#stop">Czy to się zatrzyma? Dwanaście programów na czas</a></li>
@@ -226,9 +255,12 @@ header .akson:is([data-stan="spoczynek"], [data-stan="mysli"]) { --ax-c: #8fb7e0
   <section class="lec">
     <h2><a href="w05.html">Wykład 5. Architektura von Neumanna i procesor</a></h2>
     <div class="meta">Program w pamięci, cykl pobierz–dekoduj–wykonaj, PMC, tryby adresowania</div>
-    <ul>
-      <li><a href="skrypt/w05.html">Skrypt: rozdział 5 w formie podręcznika, z zadaniami i odpowiedziami</a></li>
-      <li><a href="w05.html#mapa">Mapa pojęć wykładu: co z czym się łączy, z wersją do uzupełnienia</a></li>
+    <div class="material">
+      <a href="w05.html#mapa"><svg aria-hidden="true"><use href="#i-mapa"/></svg><span><b>Mapa pojęć</b> <small>Co z czym się łączy, z wersją do uzupełnienia</small></span></a>
+      <a href="skrypt/w05.html"><svg aria-hidden="true"><use href="#i-ksiazka"/></svg><span><b>Podręcznik, rozdział 5</b> <small>Tekst do czytania, zadania z odpowiedziami</small></span></a>
+    </div>
+    <h3 class="dzial">Ćwiczenia</h3>
+    <ul class="cwiczenia">
       <li><a href="w05.html#pmc">Symulator PMC: rejestry, pamięć i cykl rozkazu faza po fazie</a></li>
       <li><a href="w05.html#rentgen">Rentgen słowa: jedno słowo, pięć znaczeń</a></li>
       <li><a href="w05.html#operand">Skąd operand? Tryby adresowania w 10 pytaniach</a></li>
@@ -241,9 +273,12 @@ header .akson:is([data-stan="spoczynek"], [data-stan="mysli"]) { --ax-c: #8fb7e0
   <section class="lec">
     <h2><a href="w06.html">Wykład 6. Algorytmy: zapis, poprawność, złożoność</a></h2>
     <div class="meta">Schemat blokowy i kod, specyfikacja i testy, notacja O, wyszukiwanie liniowe i binarne</div>
-    <ul>
-      <li><a href="skrypt/w06.html">Skrypt: rozdział 6 w formie podręcznika, z zadaniami i odpowiedziami</a></li>
-      <li><a href="w06.html#mapa">Mapa pojęć wykładu: co z czym się łączy, z wersją do uzupełnienia</a></li>
+    <div class="material">
+      <a href="w06.html#mapa"><svg aria-hidden="true"><use href="#i-mapa"/></svg><span><b>Mapa pojęć</b> <small>Co z czym się łączy, z wersją do uzupełnienia</small></span></a>
+      <a href="skrypt/w06.html"><svg aria-hidden="true"><use href="#i-ksiazka"/></svg><span><b>Podręcznik, rozdział 6</b> <small>Tekst do czytania, zadania z odpowiedziami</small></span></a>
+    </div>
+    <h3 class="dzial">Ćwiczenia</h3>
+    <ul class="cwiczenia">
       <li><a href="w06.html#schemat">Schemat i kod: algorytm NWD krok po kroku w dwóch zapisach</a></li>
       <li><a href="w06.html#testy">Łowca błędów: dane testowe, które obalą funkcję</a></li>
       <li><a href="w06.html#wzrost">Wyścig wzrostu: log n, n, n log n, n², 2ⁿ i licznik kroków NWD</a></li>
@@ -255,9 +290,12 @@ header .akson:is([data-stan="spoczynek"], [data-stan="mysli"]) { --ax-c: #8fb7e0
   <section class="lec">
     <h2><a href="w07.html">Wykład 7. Struktury danych i techniki projektowania</a></h2>
     <div class="meta">Stos, kolejka, lista wiązana, rekurencja, metoda zachłanna, programowanie dynamiczne</div>
-    <ul>
-      <li><a href="skrypt/w07.html">Skrypt: rozdział 7 w formie podręcznika, z zadaniami i odpowiedziami</a></li>
-      <li><a href="w07.html#mapa">Mapa pojęć wykładu: co z czym się łączy, z wersją do uzupełnienia</a></li>
+    <div class="material">
+      <a href="w07.html#mapa"><svg aria-hidden="true"><use href="#i-mapa"/></svg><span><b>Mapa pojęć</b> <small>Co z czym się łączy, z wersją do uzupełnienia</small></span></a>
+      <a href="skrypt/w07.html"><svg aria-hidden="true"><use href="#i-ksiazka"/></svg><span><b>Podręcznik, rozdział 7</b> <small>Tekst do czytania, zadania z odpowiedziami</small></span></a>
+    </div>
+    <h3 class="dzial">Ćwiczenia</h3>
+    <ul class="cwiczenia">
       <li><a href="w07.html#struktury">Stos czy kolejka? Wkładaj, wyjmuj i rozwiąż zagadki</a></li>
       <li><a href="w07.html#nawiasy">Nawiasy i zdania: stos krok po kroku i zdania zagnieżdżone</a></li>
       <li><a href="w07.html#pamiec">Pamięć pod lupą: tablica a lista wiązana, komórka po komórce</a></li>
@@ -271,9 +309,12 @@ header .akson:is([data-stan="spoczynek"], [data-stan="mysli"]) { --ax-c: #8fb7e0
   <section class="lec">
     <h2><a href="w08.html">Wykład 8. Sortowanie</a></h2>
     <div class="meta">Wybór, wstawianie, scalanie, quicksort, kopiec i heapsort, dolna granica, sortowanie pozycyjne</div>
-    <ul>
-      <li><a href="skrypt/w08.html">Skrypt: rozdział 8 w formie podręcznika, z zadaniami i odpowiedziami</a></li>
-      <li><a href="w08.html#mapa">Mapa pojęć wykładu: co z czym się łączy, z wersją do uzupełnienia</a></li>
+    <div class="material">
+      <a href="w08.html#mapa"><svg aria-hidden="true"><use href="#i-mapa"/></svg><span><b>Mapa pojęć</b> <small>Co z czym się łączy, z wersją do uzupełnienia</small></span></a>
+      <a href="skrypt/w08.html"><svg aria-hidden="true"><use href="#i-ksiazka"/></svg><span><b>Podręcznik, rozdział 8</b> <small>Tekst do czytania, zadania z odpowiedziami</small></span></a>
+    </div>
+    <h3 class="dzial">Ćwiczenia</h3>
+    <ul class="cwiczenia">
       <li><a href="w08.html#sortownia">Sortownia: pięć algorytmów krok po kroku, porównania i zapisy</a></li>
       <li><a href="w08.html#kopiec">Kopiec na żywo: drzewo i tablica, przesiewanie w górę i w dół</a></li>
       <li><a href="w08.html#ranking">Ranking parami: czy Twoje wybory są przechodnie?</a></li>
@@ -285,9 +326,12 @@ header .akson:is([data-stan="spoczynek"], [data-stan="mysli"]) { --ax-c: #8fb7e0
   <section class="lec">
     <h2><a href="w09.html">Wykład 9. Słowniki: drzewa BST i haszowanie</a></h2>
     <div class="meta">Szukanie, wstawianie i usuwanie w BST, wysokość drzewa, kolizje, łańcuchy i adresowanie otwarte</div>
-    <ul>
-      <li><a href="skrypt/w09.html">Skrypt: rozdział 9 w formie podręcznika, z zadaniami i odpowiedziami</a></li>
-      <li><a href="w09.html#mapa">Mapa pojęć wykładu: co z czym się łączy, z wersją do uzupełnienia</a></li>
+    <div class="material">
+      <a href="w09.html#mapa"><svg aria-hidden="true"><use href="#i-mapa"/></svg><span><b>Mapa pojęć</b> <small>Co z czym się łączy, z wersją do uzupełnienia</small></span></a>
+      <a href="skrypt/w09.html"><svg aria-hidden="true"><use href="#i-ksiazka"/></svg><span><b>Podręcznik, rozdział 9</b> <small>Tekst do czytania, zadania z odpowiedziami</small></span></a>
+    </div>
+    <h3 class="dzial">Ćwiczenia</h3>
+    <ul class="cwiczenia">
       <li><a href="w09.html#bst">Ogród BST: wstawianie, szukanie, usuwanie i przejście w porządku</a></li>
       <li><a href="w09.html#kolejnosc">Kolejność ma znaczenie: wysokość losowych drzew BST</a></li>
       <li><a href="w09.html#siec">Kanarek ma skórę? Czas weryfikacji zdań w sieci semantycznej</a></li>
@@ -299,9 +343,12 @@ header .akson:is([data-stan="spoczynek"], [data-stan="mysli"]) { --ax-c: #8fb7e0
   <section class="lec">
     <h2><a href="w10.html">Wykład 10. Grafy</a></h2>
     <div class="meta">BFS i DFS, sortowanie topologiczne, algorytm Dijkstry, minimalne drzewo rozpinające</div>
-    <ul>
-      <li><a href="skrypt/w10.html">Skrypt: rozdział 10 w formie podręcznika, z zadaniami i odpowiedziami</a></li>
-      <li><a href="w10.html#mapa">Mapa pojęć wykładu: co z czym się łączy, z wersją do uzupełnienia</a></li>
+    <div class="material">
+      <a href="w10.html#mapa"><svg aria-hidden="true"><use href="#i-mapa"/></svg><span><b>Mapa pojęć</b> <small>Co z czym się łączy, z wersją do uzupełnienia</small></span></a>
+      <a href="skrypt/w10.html"><svg aria-hidden="true"><use href="#i-ksiazka"/></svg><span><b>Podręcznik, rozdział 10</b> <small>Tekst do czytania, zadania z odpowiedziami</small></span></a>
+    </div>
+    <h3 class="dzial">Ćwiczenia</h3>
+    <ul class="cwiczenia">
       <li><a href="w10.html#przeszukiwanie">BFS i DFS krok po kroku: kolejka, stos wywołań, odległości</a></li>
       <li><a href="w10.html#labirynt">Labirynt: fala BFS kontra korytarze DFS</a></li>
       <li><a href="w10.html#topo">Plan badania: sortowanie topologiczne i algorytm Kahna</a></li>
@@ -313,9 +360,12 @@ header .akson:is([data-stan="spoczynek"], [data-stan="mysli"]) { --ax-c: #8fb7e0
   <section class="lec">
     <h2><a href="w11.html">Wykład 11. Systemy operacyjne, architektury systemów i wirtualizacja</a></h2>
     <div class="meta">Stany procesu, planowanie procesora, pamięć wirtualna, architektury, maszyny wirtualne, kontenery i chmura</div>
-    <ul>
-      <li><a href="skrypt/w11.html">Skrypt: rozdział 11 w formie podręcznika, z zadaniami i odpowiedziami</a></li>
-      <li><a href="w11.html#mapa">Mapa pojęć wykładu: co z czym się łączy, z wersją do uzupełnienia</a></li>
+    <div class="material">
+      <a href="w11.html#mapa"><svg aria-hidden="true"><use href="#i-mapa"/></svg><span><b>Mapa pojęć</b> <small>Co z czym się łączy, z wersją do uzupełnienia</small></span></a>
+      <a href="skrypt/w11.html"><svg aria-hidden="true"><use href="#i-ksiazka"/></svg><span><b>Podręcznik, rozdział 11</b> <small>Tekst do czytania, zadania z odpowiedziami</small></span></a>
+    </div>
+    <h3 class="dzial">Ćwiczenia</h3>
+    <ul class="cwiczenia">
       <li><a href="w11.html#stany">Stany procesu: dziesięć zdarzeń z życia programu</a></li>
       <li><a href="w11.html#planista">Planista procesora: FCFS, SJF, rotacyjna i priorytetowa na wykresach Gantta, zagłodzenie i starzenie</a></li>
       <li><a href="w11.html#przelaczanie">Przełączanie zadań u ludzi: zmierz koszt przełączenia</a></li>
@@ -328,9 +378,12 @@ header .akson:is([data-stan="spoczynek"], [data-stan="mysli"]) { --ax-c: #8fb7e0
   <section class="lec">
     <h2><a href="w12.html">Wykład 12. Sieci komputerowe</a></h2>
     <div class="meta">Przełączanie pakietów, warstwy i enkapsulacja, trasowanie, DNS, TCP i UDP, opóźnienia</div>
-    <ul>
-      <li><a href="skrypt/w12.html">Skrypt: rozdział 12 w formie podręcznika, z zadaniami i odpowiedziami</a></li>
-      <li><a href="w12.html#mapa">Mapa pojęć wykładu: co z czym się łączy, z wersją do uzupełnienia</a></li>
+    <div class="material">
+      <a href="w12.html#mapa"><svg aria-hidden="true"><use href="#i-mapa"/></svg><span><b>Mapa pojęć</b> <small>Co z czym się łączy, z wersją do uzupełnienia</small></span></a>
+      <a href="skrypt/w12.html"><svg aria-hidden="true"><use href="#i-ksiazka"/></svg><span><b>Podręcznik, rozdział 12</b> <small>Tekst do czytania, zadania z odpowiedziami</small></span></a>
+    </div>
+    <h3 class="dzial">Ćwiczenia</h3>
+    <ul class="cwiczenia">
       <li><a href="w12.html#pakiety">Obwody czy pakiety? Rozkład dwumianowy i dzielone łącze</a></li>
       <li><a href="w12.html#warstwy">Koperta w kopercie: enkapsulacja krok po kroku i warstwy protokołów</a></li>
       <li><a href="w12.html#adres">Adres IP i port: 32 bity adresu, ile adresów daje n bitów, który port</a></li>

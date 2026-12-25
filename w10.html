@@ -1861,7 +1861,7 @@ nawiguj();
     q('#mpPokaz').addEventListener('click', pokaz);
     q('#mpLosuj').addEventListener('click', losuj);
     // Czcionka mogła się wczytać później: przelicz szerokości ramek przy wejściu na mapę.
-    // Odsyłacz do pojęcia z zewnątrz (np. ze skryptu): wNN.html#mapa:pojecie
+    // Odsyłacz do pojęcia z zewnątrz (np. z podręcznika): wNN.html#mapa:pojecie
     const zHasza = () => {
       const m = location.hash.match(/^#mapa:([\w-]+)$/);
       if (!m || !W[m[1]]) return;
