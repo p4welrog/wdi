@@ -83,7 +83,7 @@ a { color: var(--accent); }
 .dalej:hover, .dalej:focus-visible { text-decoration: underline; }
 .dalej strong { margin-right: .35em; }
 @media (max-width: 640px) {
-  .js .top .brand, .js .top .mat, .top .dl { display: none; }
+  .js .top .brand, .js .top .mat { display: none; }
   .js .top .bar { flex-wrap: nowrap; justify-content: space-between; }
   .js .top .wtr { margin-left: auto; }
   .top .ks a { padding-left: 5px; padding-right: 5px; }
@@ -195,9 +195,22 @@ a.wref { text-decoration: none; border-bottom: 1px dotted var(--accent); font-we
 sup.przyp a { text-decoration: none; font-weight: 600; padding: 0 1px; }
 ol.przypisy { font-size: .88rem; color: var(--text-2); }
 ul.moduly li { margin: .35em 0; }
-.stopka { margin-top: 36px; font-size: .9rem; color: var(--muted); border-top: 1px solid var(--border); padding-top: 12px; }
+.stopka { margin-top: 48px; font-size: .88rem; color: var(--muted); }
+.stopka p { margin: 0 0 .35em; }
+.skoki { display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; margin: 0 0 20px; }
+.skoki a { display: flex; flex-direction: column; justify-content: center; min-height: 60px; padding: 8px 14px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); font-size: 1rem; font-weight: 600; line-height: 1.35; text-decoration: none; }
+.skoki a:hover, .skoki a:focus-visible { border-color: var(--accent); background: var(--accent-soft); }
+.skoki .et { font-size: .8rem; font-weight: 400; color: var(--muted); }
+.skoki .pop { grid-column: 1; }
+.skoki .sp { grid-column: 2; text-align: center; }
+.skoki .nast { grid-column: 3; text-align: right; }
+@media (max-width: 480px) { .skoki { gap: 8px; } .skoki a { padding: 8px 10px; font-size: .92rem; } }
+@media (max-width: 360px) {
+  .top .bar { gap: 0 6px; } .top .ks { gap: 0; } .top .bar a, .top .wtr { font-size: .84rem; }
+  .skoki { grid-template-columns: 1fr 1fr; } .skoki .sp { grid-area: 2 / 1 / 3 / 3; min-height: 44px; } .skoki .nast { grid-column: 2; }
+}
 @media (max-width: 560px) { body { font-size: 16.5px; } h1 { font-size: 1.55rem; } h2 { font-size: 1.3rem; } }
-@media print { .top, .bok, .dalej, .spis, .cwicz, .marg { display: none; } body { background: #fff; } details.odp { display: none; } }
+@media print { .top, .bok, .dalej, .skoki, .spis, .cwicz, .marg { display: none; } body { background: #fff; } details.odp { display: none; } }
 </style>
 </head>
 <body>
@@ -205,7 +218,7 @@ ul.moduly li { margin: .35em 0; }
 <header class="top">
   <div class="wrap bar">
     <a class="brand" href="#top">Rozdział 4</a>
-    <nav class="ks" aria-label="Rozdziały książki"><a href="w03.html" aria-label="Poprzedni: rozdział 3">← 3</a><a href="index.html">Spis<span class="dl"> książki</span></a><a href="w05.html" aria-label="Następny: rozdział 5">5 →</a></nav>
+    <nav class="ks" aria-label="Rozdziały książki"><a href="w03.html" aria-label="Poprzedni: rozdział 3">← 3</a><a href="index.html">Spis treści</a><a href="w05.html" aria-label="Następny: rozdział 5">5 →</a></nav>
     <a class="wtr" href="#spis">W tym rozdziale</a>
     <nav class="mat" aria-label="Materiały do wykładu 4">
       <a href="../w04.html">Ćwiczenia</a>
@@ -220,11 +233,11 @@ ul.moduly li { margin: .35em 0; }
 <p class="pod">Co w ogóle da się obliczyć?</p>
 <div class="jak">
 <p>Rozdział obejmuje treść wykładu 4. Numery slajdów przy akapitach otwierają slajdy w PDF. Pogrubione pojęcia prowadzą do <a href="../w04.html#mapa">mapy pojęć</a>, a „W3”, „W7” itd. do innych wykładów.</p>
-<p>Odpowiedzi do zadań są zwinięte: spróbuj najpierw samodzielnie. Fragmenty oznaczone „NST: do samodzielnej pracy” są na zajęciach niestacjonarnych pomijane, ale obowiązują. Przedmowa i spis wszystkich rozdziałów: <a href="index.html">spis treści książki</a>.</p>
+<p>Odpowiedzi do zadań są zwinięte: spróbuj najpierw samodzielnie. Fragmenty oznaczone „NST: do samodzielnej pracy” są na zajęciach niestacjonarnych pomijane, ale obowiązują. Przedmowa i spis wszystkich rozdziałów: <a href="index.html">spis treści</a>.</p>
 </div>
 <nav id="spis" aria-label="Spis treści rozdziału">
 <details class="spis">
-<summary>Spis treści</summary>
+<summary>W tym rozdziale</summary>
 <ol><li><a href="#p4">Czego się nauczysz</a></li><li><a href="#r5"><span class="nr">4.1</span> Skąd wzięła się maszyna Turinga</a><ol><li><a href="#p6">Pytanie Hilberta</a></li><li><a href="#p7">Alan Turing</a></li></ol></li><li><a href="#r8"><span class="nr">4.2</span> Maszyna Turinga: intuicja i definicja</a><ol><li><a href="#p9">Rachmistrz z kartką</a></li><li><a href="#p10">Jeden krok maszyny</a></li><li><a href="#p11">Definicja formalna</a></li><li><a href="#p12">Determinizm i niedeterminizm</a></li><li><a href="#p13">Warianty maszyny</a></li><li><a href="#p14">Trzy zapisy sterowania</a></li><li><a href="#p15">Dodawanie 1 w systemie dwójkowym</a></li><li><a href="#p16">Diagram postępu</a></li><li><a href="#pb1">Maszyna Turinga w Pythonie</a></li></ol></li><li><a href="#r18"><span class="nr">4.3</span> Pracowity bóbr</a><ol><li><a href="#p19">Pracowity bóbr</a></li><li><a href="#p21">Kandydat dla trzech stanów</a></li><li><a href="#p22">Przebieg pracowitego bobra</a></li><li><a href="#p23">Znane wartości</a></li><li><a href="#p24">Notacja strzałkowa Knutha</a></li><li><a href="#p25">Dlaczego bóbr jest ważny</a></li></ol></li><li><a href="#r26"><span class="nr">4.4</span> Granice obliczalności</a><ol><li><a href="#p27">Uniwersalna maszyna Turinga</a></li><li><a href="#p28">Teza Churcha–Turinga</a></li><li><a href="#p29">Skróty myślowe</a></li><li><a href="#p30">Problem stopu</a></li><li><a href="#p31">Nierozstrzygalny to nie beznadziejny ani trudny</a></li><li><a href="#pb2">Argument przekątniowy i redukcje</a></li><li><a href="#p32">Inne problemy nierozstrzygalne</a></li><li><a href="#pb3">Problem Collatza: nieznane, a nie nierozstrzygalne</a></li><li><a href="#p33">Czy umysł jest maszyną Turinga?</a></li></ol></li><li><a href="#d34">Podsumowanie</a></li><li><a href="#db4">Zadania do rozdziału</a><ol><li><a href="#pb4">Sprawdź się</a></li></ol></li><li><a href="#cwiczenia">Ćwiczenia na stronie</a></li><li><a href="#literatura">Literatura</a></li><li><a href="#r37"><span class="nr">4.5</span> Dla chętnych: języki formalne</a><ol><li><a href="#p38">Alfabet, słowo, język</a></li><li><a href="#p39">Gramatyka</a></li><li><a href="#p40">Hierarchia Chomsky'ego</a></li><li><a href="#p41">Ile pamięci potrzeba?</a></li></ol></li><li><a href="#przypisy">Przypisy</a></li></ol>
 </details>
 </nav>
@@ -367,7 +380,11 @@ re.fullmatch(w, "abcabc")  # None</code></pre><div class="ramka def"><div class=
 <section class="dzial" id="przypisy"><h2>Przypisy</h2>
 <ol class="przypisy"><li id="przyp1">A. M. Turing, <em>On Computable Numbers…</em>, Proc. London Math. Soc. s2-42 (1936); A. Church, Amer. J. Math. 58 (1936). <a href="#odprzyp1" aria-label="Wróć do tekstu">↩</a></li><li id="przyp2">A. Hodges, <em>Alan Turing: The Enigma</em>, Burnett Books 1983. <a href="#odprzyp2" aria-label="Wróć do tekstu">↩</a></li><li id="przyp3">T. Radó, <em>On Non-Computable Functions</em>, Bell System Tech. J. 41(3), 1962, s. 877–884. <a href="#odprzyp3" aria-label="Wróć do tekstu">↩</a></li><li id="przyp4">Radó 1962; S. Lin, T. Radó, J. ACM 12 (1965) — n = 3; A. Brady, Math. Comp. 40 (1983) — n = 4; The bbchallenge Collaboration, <em>Determination of the fifth Busy Beaver value</em>, arXiv:2509.12337 (2025); n = 6: wiki.bbchallenge.org/wiki/BB(6), dostęp 23.10.2026. <a href="#odprzyp4" aria-label="Wróć do tekstu">↩</a></li><li id="przyp5">D. E. Knuth, <em>Mathematics and Computer Science: Coping with Finiteness</em>, Science 194 (1976), s. 1235–1242. <a href="#odprzyp5" aria-label="Wróć do tekstu">↩</a></li><li id="przyp6">Turing 1936, §6–7. <a href="#odprzyp6" aria-label="Wróć do tekstu">↩</a></li><li id="przyp7">B. J. Copeland, <em>The Church-Turing Thesis</em>, Stanford Encyclopedia of Philosophy (2024). <a href="#odprzyp7" aria-label="Wróć do tekstu">↩</a></li><li id="przyp8">J. C. Lagarias, <em>The 3x + 1 Problem and its Generalizations</em>, Amer. Math. Monthly 92 (1985); D. Barina, <em>Convergence verification of the Collatz problem</em>, J. Supercomputing 77 (2021). <a href="#odprzyp8" aria-label="Wróć do tekstu">↩</a></li><li id="przyp9">H. Putnam, <em>Psychological Predicates</em> (1967); J. Fodor, <em>The Language of Thought</em> (1975); J. Searle, Behav. Brain Sci. 3 (1980); Copeland, SEP (2024). <a href="#odprzyp9" aria-label="Wróć do tekstu">↩</a></li><li id="przyp10">N. Chomsky, <em>Three Models for the Description of Language</em>, IRE Trans. Inf. Theory 2(3), 1956; M. Sipser, <em>Introduction to the Theory of Computation</em>, rozdz. 1–2. <a href="#odprzyp10" aria-label="Wróć do tekstu">↩</a></li></ol>
 </section>
-<p class="stopka">Rozdział wygenerowany z pliku wykładu 4 (ten sam plik, z którego powstają slajdy). Błąd albo niejasność? Zgłoś je prowadzącemu.<br><a href="w03.html">← Rozdział 3</a> · <a href="index.html">Spis treści książki</a> · <a href="w05.html">Rozdział 5 →</a><br><a href="../w03.html">← Ćwiczenia do wykładu 3</a> · <a href="../w04.html">Ćwiczenia do wykładu 4</a> · <a href="../w05.html">Ćwiczenia do wykładu 5 →</a><br><a href="../index.html">Strona przedmiotu: wszystkie wykłady</a></p>
+<footer class="stopka">
+<nav class="skoki" aria-label="Przejście między rozdziałami"><a class="pop" href="w03.html"><span class="et">← Poprzedni</span>Rozdział 3</a><a class="sp" href="index.html">Spis treści</a><a class="nast" href="w05.html"><span class="et">Następny →</span>Rozdział 5</a></nav>
+<p><a href="../w04.html">Ćwiczenia do wykładu 4</a> · <a href="../index.html">Strona przedmiotu</a></p>
+<p>Błąd albo niejasność w tekście? Zgłoś je prowadzącemu.</p>
+</footer>
 </main>
 <script>
 (() => {

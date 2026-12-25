@@ -83,7 +83,7 @@ a { color: var(--accent); }
 .dalej:hover, .dalej:focus-visible { text-decoration: underline; }
 .dalej strong { margin-right: .35em; }
 @media (max-width: 640px) {
-  .js .top .brand, .js .top .mat, .top .dl { display: none; }
+  .js .top .brand, .js .top .mat { display: none; }
   .js .top .bar { flex-wrap: nowrap; justify-content: space-between; }
   .js .top .wtr { margin-left: auto; }
   .top .ks a { padding-left: 5px; padding-right: 5px; }
@@ -195,9 +195,22 @@ a.wref { text-decoration: none; border-bottom: 1px dotted var(--accent); font-we
 sup.przyp a { text-decoration: none; font-weight: 600; padding: 0 1px; }
 ol.przypisy { font-size: .88rem; color: var(--text-2); }
 ul.moduly li { margin: .35em 0; }
-.stopka { margin-top: 36px; font-size: .9rem; color: var(--muted); border-top: 1px solid var(--border); padding-top: 12px; }
+.stopka { margin-top: 48px; font-size: .88rem; color: var(--muted); }
+.stopka p { margin: 0 0 .35em; }
+.skoki { display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; margin: 0 0 20px; }
+.skoki a { display: flex; flex-direction: column; justify-content: center; min-height: 60px; padding: 8px 14px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); font-size: 1rem; font-weight: 600; line-height: 1.35; text-decoration: none; }
+.skoki a:hover, .skoki a:focus-visible { border-color: var(--accent); background: var(--accent-soft); }
+.skoki .et { font-size: .8rem; font-weight: 400; color: var(--muted); }
+.skoki .pop { grid-column: 1; }
+.skoki .sp { grid-column: 2; text-align: center; }
+.skoki .nast { grid-column: 3; text-align: right; }
+@media (max-width: 480px) { .skoki { gap: 8px; } .skoki a { padding: 8px 10px; font-size: .92rem; } }
+@media (max-width: 360px) {
+  .top .bar { gap: 0 6px; } .top .ks { gap: 0; } .top .bar a, .top .wtr { font-size: .84rem; }
+  .skoki { grid-template-columns: 1fr 1fr; } .skoki .sp { grid-area: 2 / 1 / 3 / 3; min-height: 44px; } .skoki .nast { grid-column: 2; }
+}
 @media (max-width: 560px) { body { font-size: 16.5px; } h1 { font-size: 1.55rem; } h2 { font-size: 1.3rem; } }
-@media print { .top, .bok, .dalej, .spis, .cwicz, .marg { display: none; } body { background: #fff; } details.odp { display: none; } }
+@media print { .top, .bok, .dalej, .skoki, .spis, .cwicz, .marg { display: none; } body { background: #fff; } details.odp { display: none; } }
 </style>
 </head>
 <body>
@@ -205,7 +218,7 @@ ul.moduly li { margin: .35em 0; }
 <header class="top">
   <div class="wrap bar">
     <a class="brand" href="#top">Rozdział 6</a>
-    <nav class="ks" aria-label="Rozdziały książki"><a href="w05.html" aria-label="Poprzedni: rozdział 5">← 5</a><a href="index.html">Spis<span class="dl"> książki</span></a><a href="w07.html" aria-label="Następny: rozdział 7">7 →</a></nav>
+    <nav class="ks" aria-label="Rozdziały książki"><a href="w05.html" aria-label="Poprzedni: rozdział 5">← 5</a><a href="index.html">Spis treści</a><a href="w07.html" aria-label="Następny: rozdział 7">7 →</a></nav>
     <a class="wtr" href="#spis">W tym rozdziale</a>
     <nav class="mat" aria-label="Materiały do wykładu 6">
       <a href="../w06.html">Ćwiczenia</a>
@@ -220,11 +233,11 @@ ul.moduly li { margin: .35em 0; }
 <p class="pod">Od przepisu do wyszukiwania binarnego</p>
 <div class="jak">
 <p>Rozdział obejmuje treść wykładu 6. Numery slajdów przy akapitach otwierają slajdy w PDF. Pogrubione pojęcia prowadzą do <a href="../w06.html#mapa">mapy pojęć</a>, a „W3”, „W7” itd. do innych wykładów.</p>
-<p>Odpowiedzi do zadań są zwinięte: spróbuj najpierw samodzielnie. Fragmenty oznaczone „NST: do samodzielnej pracy” są na zajęciach niestacjonarnych pomijane, ale obowiązują. Przedmowa i spis wszystkich rozdziałów: <a href="index.html">spis treści książki</a>.</p>
+<p>Odpowiedzi do zadań są zwinięte: spróbuj najpierw samodzielnie. Fragmenty oznaczone „NST: do samodzielnej pracy” są na zajęciach niestacjonarnych pomijane, ale obowiązują. Przedmowa i spis wszystkich rozdziałów: <a href="index.html">spis treści</a>.</p>
 </div>
 <nav id="spis" aria-label="Spis treści rozdziału">
 <details class="spis">
-<summary>Spis treści</summary>
+<summary>W tym rozdziale</summary>
 <ol><li><a href="#p4">Czego się nauczysz</a></li><li><a href="#r5"><span class="nr">6.1</span> Algorytm i jego zapis</a><ol><li><a href="#p6">Cechy algorytmu</a></li><li><a href="#p7">Największy wspólny dzielnik</a></li><li><a href="#p8">Trzy zapisy jednego algorytmu</a></li><li><a href="#p9">Schemat blokowy</a></li><li><a href="#p10">Reszta zamiast odejmowań</a></li><li><a href="#p11">Przypisanie</a></li></ol></li><li><a href="#r12"><span class="nr">6.2</span> Strukturalność</a><ol><li><a href="#p13">Trzy klocki</a></li><li><a href="#p14">Skoki</a></li><li><a href="#p15">Struktura a czytanie kodu</a></li></ol></li><li><a href="#r16"><span class="nr">6.3</span> Poprawność</a><ol><li><a href="#p17">Specyfikacja</a></li><li><a href="#p19">Częściowa i całkowita poprawność</a></li><li><a href="#p20">Dowód dla algorytmu Euklidesa</a></li><li><a href="#p21">Testowanie a dowód</a></li></ol></li><li><a href="#r22"><span class="nr">6.4</span> Złożoność</a><ol><li><a href="#p23">Koszt algorytmu</a></li><li><a href="#p24">Odejmowanie czy reszta?</a></li><li><a href="#p25">Notacja O</a></li><li><a href="#p26">Tempo wzrostu</a></li><li><a href="#p27">Częste błędy przy notacji O</a></li><li><a href="#pb1">O, Ω i Θ oraz test podwajania</a></li></ol></li><li><a href="#r29"><span class="nr">6.5</span> Wyszukiwanie</a><ol><li><a href="#p30">Wyszukiwanie liniowe</a></li><li><a href="#pb2">Wyszukiwanie w pamięci człowieka: eksperyment Sternberga</a></li><li><a href="#p31">Wyszukiwanie binarne</a></li><li><a href="#p32">Śledzenie wyszukiwania</a></li><li><a href="#p33">Ile obiegów pętli?</a></li><li><a href="#p34">Częste błędy w wyszukiwaniu binarnym</a></li><li><a href="#p35">Sortować czy nie?</a></li><li><a href="#pb3">Wyszukiwanie w Pythonie</a></li></ol></li><li><a href="#d36">Podsumowanie</a></li><li><a href="#db4">Zadania do rozdziału</a><ol><li><a href="#pb4">Sprawdź się</a></li></ol></li><li><a href="#cwiczenia">Ćwiczenia na stronie</a></li><li><a href="#literatura">Literatura</a></li><li><a href="#przypisy">Przypisy</a></li></ol>
 </details>
 </nav>
@@ -380,7 +393,11 @@ print(x in S)                       # True: tablica haszująca</code></pre><ul><
 <section class="dzial" id="przypisy"><h2>Przypisy</h2>
 <ol class="przypisy"><li id="przyp1">D. E. Knuth, <em>The Art of Computer Programming</em>, t. 1, wyd. 3, §1.1. <a href="#odprzyp1" aria-label="Wróć do tekstu">↩</a></li><li id="przyp2">symbole wg normy ISO 5807:1985. <a href="#odprzyp2" aria-label="Wróć do tekstu">↩</a></li><li id="przyp3">C. Böhm, G. Jacopini, Comm. ACM 9(5), 1966, s. 366–371. <a href="#odprzyp3" aria-label="Wróć do tekstu">↩</a></li><li id="przyp4">E. W. Dijkstra, Comm. ACM 11(3), 1968, s. 147–148; D. E. Knuth, <em>Structured Programming with go to Statements</em>, Computing Surveys 6(4), 1974. <a href="#odprzyp4" aria-label="Wróć do tekstu">↩</a></li><li id="przyp5">Dijkstra 1968; N. Cowan, Behav. Brain Sci. 24 (2001), s. 87–114; G. A. Miller, Psychol. Rev. 63 (1956), s. 81–97. <a href="#odprzyp5" aria-label="Wróć do tekstu">↩</a></li><li id="przyp6">E. W. Dijkstra, <em>Notes on Structured Programming</em> (EWD249), 1970. <a href="#odprzyp6" aria-label="Wróć do tekstu">↩</a></li><li id="przyp7">S. Sternberg, <em>High-speed scanning in human memory</em>, Science 153 (1966), s. 652–654; J. T. Townsend, <em>Serial vs. parallel processing</em>, Psychological Science 1 (1990). <a href="#odprzyp7" aria-label="Wróć do tekstu">↩</a></li><li id="przyp8">Knuth, TAOCP t. 3, wyd. 2, §6.2.1, s. 422; J. Bloch, <em>Nearly All Binary Searches and Mergesorts are Broken</em>, Google Research Blog, 2006. <a href="#odprzyp8" aria-label="Wróć do tekstu">↩</a></li></ol>
 </section>
-<p class="stopka">Rozdział wygenerowany z pliku wykładu 6 (ten sam plik, z którego powstają slajdy). Błąd albo niejasność? Zgłoś je prowadzącemu.<br><a href="w05.html">← Rozdział 5</a> · <a href="index.html">Spis treści książki</a> · <a href="w07.html">Rozdział 7 →</a><br><a href="../w05.html">← Ćwiczenia do wykładu 5</a> · <a href="../w06.html">Ćwiczenia do wykładu 6</a> · <a href="../w07.html">Ćwiczenia do wykładu 7 →</a><br><a href="../index.html">Strona przedmiotu: wszystkie wykłady</a></p>
+<footer class="stopka">
+<nav class="skoki" aria-label="Przejście między rozdziałami"><a class="pop" href="w05.html"><span class="et">← Poprzedni</span>Rozdział 5</a><a class="sp" href="index.html">Spis treści</a><a class="nast" href="w07.html"><span class="et">Następny →</span>Rozdział 7</a></nav>
+<p><a href="../w06.html">Ćwiczenia do wykładu 6</a> · <a href="../index.html">Strona przedmiotu</a></p>
+<p>Błąd albo niejasność w tekście? Zgłoś je prowadzącemu.</p>
+</footer>
 </main>
 <script>
 (() => {

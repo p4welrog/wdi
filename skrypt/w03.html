@@ -83,7 +83,7 @@ a { color: var(--accent); }
 .dalej:hover, .dalej:focus-visible { text-decoration: underline; }
 .dalej strong { margin-right: .35em; }
 @media (max-width: 640px) {
-  .js .top .brand, .js .top .mat, .top .dl { display: none; }
+  .js .top .brand, .js .top .mat { display: none; }
   .js .top .bar { flex-wrap: nowrap; justify-content: space-between; }
   .js .top .wtr { margin-left: auto; }
   .top .ks a { padding-left: 5px; padding-right: 5px; }
@@ -195,9 +195,22 @@ a.wref { text-decoration: none; border-bottom: 1px dotted var(--accent); font-we
 sup.przyp a { text-decoration: none; font-weight: 600; padding: 0 1px; }
 ol.przypisy { font-size: .88rem; color: var(--text-2); }
 ul.moduly li { margin: .35em 0; }
-.stopka { margin-top: 36px; font-size: .9rem; color: var(--muted); border-top: 1px solid var(--border); padding-top: 12px; }
+.stopka { margin-top: 48px; font-size: .88rem; color: var(--muted); }
+.stopka p { margin: 0 0 .35em; }
+.skoki { display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; margin: 0 0 20px; }
+.skoki a { display: flex; flex-direction: column; justify-content: center; min-height: 60px; padding: 8px 14px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); font-size: 1rem; font-weight: 600; line-height: 1.35; text-decoration: none; }
+.skoki a:hover, .skoki a:focus-visible { border-color: var(--accent); background: var(--accent-soft); }
+.skoki .et { font-size: .8rem; font-weight: 400; color: var(--muted); }
+.skoki .pop { grid-column: 1; }
+.skoki .sp { grid-column: 2; text-align: center; }
+.skoki .nast { grid-column: 3; text-align: right; }
+@media (max-width: 480px) { .skoki { gap: 8px; } .skoki a { padding: 8px 10px; font-size: .92rem; } }
+@media (max-width: 360px) {
+  .top .bar { gap: 0 6px; } .top .ks { gap: 0; } .top .bar a, .top .wtr { font-size: .84rem; }
+  .skoki { grid-template-columns: 1fr 1fr; } .skoki .sp { grid-area: 2 / 1 / 3 / 3; min-height: 44px; } .skoki .nast { grid-column: 2; }
+}
 @media (max-width: 560px) { body { font-size: 16.5px; } h1 { font-size: 1.55rem; } h2 { font-size: 1.3rem; } }
-@media print { .top, .bok, .dalej, .spis, .cwicz, .marg { display: none; } body { background: #fff; } details.odp { display: none; } }
+@media print { .top, .bok, .dalej, .skoki, .spis, .cwicz, .marg { display: none; } body { background: #fff; } details.odp { display: none; } }
 </style>
 </head>
 <body>
@@ -205,7 +218,7 @@ ul.moduly li { margin: .35em 0; }
 <header class="top">
   <div class="wrap bar">
     <a class="brand" href="#top">Rozdział 3</a>
-    <nav class="ks" aria-label="Rozdziały książki"><a href="w02.html" aria-label="Poprzedni: rozdział 2">← 2</a><a href="index.html">Spis<span class="dl"> książki</span></a><a href="w04.html" aria-label="Następny: rozdział 4">4 →</a></nav>
+    <nav class="ks" aria-label="Rozdziały książki"><a href="w02.html" aria-label="Poprzedni: rozdział 2">← 2</a><a href="index.html">Spis treści</a><a href="w04.html" aria-label="Następny: rozdział 4">4 →</a></nav>
     <a class="wtr" href="#spis">W tym rozdziale</a>
     <nav class="mat" aria-label="Materiały do wykładu 3">
       <a href="../w03.html">Ćwiczenia</a>
@@ -220,11 +233,11 @@ ul.moduly li { margin: .35em 0; }
 <p class="pod">Jak komputer zapisuje liczby i tekst — i dlaczego czasem się myli</p>
 <div class="jak">
 <p>Rozdział obejmuje treść wykładu 3. Numery slajdów przy akapitach otwierają slajdy w PDF. Pogrubione pojęcia prowadzą do <a href="../w03.html#mapa">mapy pojęć</a>, a „W3”, „W7” itd. do innych wykładów.</p>
-<p>Odpowiedzi do zadań są zwinięte: spróbuj najpierw samodzielnie. Fragmenty oznaczone „NST: do samodzielnej pracy” są na zajęciach niestacjonarnych pomijane, ale obowiązują. Przedmowa i spis wszystkich rozdziałów: <a href="index.html">spis treści książki</a>.</p>
+<p>Odpowiedzi do zadań są zwinięte: spróbuj najpierw samodzielnie. Fragmenty oznaczone „NST: do samodzielnej pracy” są na zajęciach niestacjonarnych pomijane, ale obowiązują. Przedmowa i spis wszystkich rozdziałów: <a href="index.html">spis treści</a>.</p>
 </div>
 <nav id="spis" aria-label="Spis treści rozdziału">
 <details class="spis">
-<summary>Spis treści</summary>
+<summary>W tym rozdziale</summary>
 <ol><li><a href="#p4">Czego się nauczysz</a></li><li><a href="#r5"><span class="nr">3.1</span> Zapis pozycyjny</a><ol><li><a href="#p6">Ta sama liczba, różne zapisy</a></li><li><a href="#p7">Dlaczego dwójkowo?</a></li></ol></li><li><a href="#r8"><span class="nr">3.2</span> Zamiana systemów</a><ol><li><a href="#p9">Z dziesiętnego na dwójkowy</a></li><li><a href="#p10">Schemat Hornera</a></li><li><a href="#p11">Ósemkowy i szesnastkowy</a></li><li><a href="#p12">Szesnastkowy a kawałki Millera</a></li><li><a href="#pb1">Arytmetyka dwójkowa</a></li></ol></li><li><a href="#r14"><span class="nr">3.3</span> Liczby całkowite ze znakiem</a><ol><li><a href="#p15">Znak i moduł</a></li><li><a href="#p16">Kod U2</a></li><li><a href="#p17">Negacja i dodawanie w U2</a></li><li><a href="#p18">Nadmiar</a></li><li><a href="#p19">Cztery kody liczb całkowitych</a></li></ol></li><li><a href="#r22"><span class="nr">3.4</span> Liczby niecałkowite</a><ol><li><a href="#p23">Ułamki dwójkowe</a></li><li><a href="#p24">Zapis stałoprzecinkowy</a></li><li><a href="#p25">Gdy 0,1 s kosztuje pół kilometra</a></li><li><a href="#p26">Zmienny przecinek</a></li><li><a href="#p27">Format zabawkowy na 8 bitach</a></li><li><a href="#p28">Luki między liczbami</a></li><li><a href="#p29">Logarytmiczna oś liczb w głowie</a></li><li><a href="#p30">Standard IEEE 754</a></li><li><a href="#p31">Odczyt i zapis w IEEE 754</a></li><li><a href="#p32">Wartości specjalne</a></li><li><a href="#p33">Rozwiązanie zagadki: 0.1 + 0.2</a></li><li><a href="#pb2">Liczby zmiennoprzecinkowe w analizie danych</a></li></ol></li><li><a href="#r35"><span class="nr">3.5</span> Tekst: znak to też liczba</a><ol><li><a href="#p36">ASCII</a></li><li><a href="#p37">Ósmy bit</a></li><li><a href="#p38">Unicode</a></li><li><a href="#p39">UTF-8</a></li><li><a href="#p40">Częste błędy przy tekście</a></li><li><a href="#pb3">Kodowanie w plikach z danymi</a></li></ol></li><li><a href="#d42">Podsumowanie</a></li><li><a href="#db4">Zadania do rozdziału</a><ol><li><a href="#pb4">Sprawdź się</a></li></ol></li><li><a href="#cwiczenia">Ćwiczenia na stronie</a></li><li><a href="#literatura">Literatura</a></li><li><a href="#przypisy">Przypisy</a></li></ol>
 </details>
 </nav>
@@ -391,7 +404,11 @@ with open("dane.csv", encoding="utf-8-sig") as f:
 <section class="dzial" id="przypisy"><h2>Przypisy</h2>
 <ol class="przypisy"><li id="przyp1">J.-L. Lions i in., <em>ARIANE 5 Flight 501 Failure. Report by the Inquiry Board</em>, ESA 1996. <a href="#odprzyp1" aria-label="Wróć do tekstu">↩</a></li><li id="przyp2">Kawa, Lembas 2017, rozdz. 3; historia podstaw (60 — Babilon, 20 — Majowie): G. Ifrah, <em>The Universal History of Numbers</em>, 2000. <a href="#odprzyp2" aria-label="Wróć do tekstu">↩</a></li><li id="przyp3">G. A. Miller, <em>The Magical Number Seven, Plus or Minus Two</em>, Psychol. Rev. 63 (1956), s. 93–95. <a href="#odprzyp3" aria-label="Wróć do tekstu">↩</a></li><li id="przyp4">GAO, <em>Patriot Missile Defense: Software Problem Led to System Failure at Dhahran</em>, GAO/IMTEC-92-26, 1992; R. Skeel, SIAM News 25(4), 1992. <a href="#odprzyp4" aria-label="Wróć do tekstu">↩</a></li><li id="przyp5">S. Dehaene, Trends Cogn. Sci. 7 (2003) 145–147; R. S. Siegler, J. E. Opfer, Psychol. Sci. 14 (2003) 237–243; H. Barth, A. Paladino, Dev. Sci. 14 (2011) 125–135. <a href="#odprzyp5" aria-label="Wróć do tekstu">↩</a></li><li id="przyp6">Microsoft, „Excel specifications and limits”: precyzja liczb 15 cyfr. Python 3.12, „What’s New”: sumowanie z kompensacją w <code>sum()</code>. <a href="#odprzyp6" aria-label="Wróć do tekstu">↩</a></li><li id="przyp7">ASA X3.4-1963; rewizja USAS X3.4-1967 (dodane małe litery); Brookshear, Brylow, rozdz. 1. <a href="#odprzyp7" aria-label="Wróć do tekstu">↩</a></li><li id="przyp8">The Unicode Standard, Version 18.0 (2026); liczba znaków wg komunikatu Unicode Consortium. <a href="#odprzyp8" aria-label="Wróć do tekstu">↩</a></li><li id="przyp9">F. Yergeau, <em>UTF-8, a transformation format of ISO 10646</em>, RFC 3629, 2003; W3Techs, „Usage statistics of character encodings for websites”, 31.08.2026. <a href="#odprzyp9" aria-label="Wróć do tekstu">↩</a></li></ol>
 </section>
-<p class="stopka">Rozdział wygenerowany z pliku wykładu 3 (ten sam plik, z którego powstają slajdy). Błąd albo niejasność? Zgłoś je prowadzącemu.<br><a href="w02.html">← Rozdział 2</a> · <a href="index.html">Spis treści książki</a> · <a href="w04.html">Rozdział 4 →</a><br><a href="../w02.html">← Ćwiczenia do wykładu 2</a> · <a href="../w03.html">Ćwiczenia do wykładu 3</a> · <a href="../w04.html">Ćwiczenia do wykładu 4 →</a><br><a href="../index.html">Strona przedmiotu: wszystkie wykłady</a></p>
+<footer class="stopka">
+<nav class="skoki" aria-label="Przejście między rozdziałami"><a class="pop" href="w02.html"><span class="et">← Poprzedni</span>Rozdział 2</a><a class="sp" href="index.html">Spis treści</a><a class="nast" href="w04.html"><span class="et">Następny →</span>Rozdział 4</a></nav>
+<p><a href="../w03.html">Ćwiczenia do wykładu 3</a> · <a href="../index.html">Strona przedmiotu</a></p>
+<p>Błąd albo niejasność w tekście? Zgłoś je prowadzącemu.</p>
+</footer>
 </main>
 <script>
 (() => {

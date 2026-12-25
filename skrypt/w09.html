@@ -83,7 +83,7 @@ a { color: var(--accent); }
 .dalej:hover, .dalej:focus-visible { text-decoration: underline; }
 .dalej strong { margin-right: .35em; }
 @media (max-width: 640px) {
-  .js .top .brand, .js .top .mat, .top .dl { display: none; }
+  .js .top .brand, .js .top .mat { display: none; }
   .js .top .bar { flex-wrap: nowrap; justify-content: space-between; }
   .js .top .wtr { margin-left: auto; }
   .top .ks a { padding-left: 5px; padding-right: 5px; }
@@ -195,9 +195,22 @@ a.wref { text-decoration: none; border-bottom: 1px dotted var(--accent); font-we
 sup.przyp a { text-decoration: none; font-weight: 600; padding: 0 1px; }
 ol.przypisy { font-size: .88rem; color: var(--text-2); }
 ul.moduly li { margin: .35em 0; }
-.stopka { margin-top: 36px; font-size: .9rem; color: var(--muted); border-top: 1px solid var(--border); padding-top: 12px; }
+.stopka { margin-top: 48px; font-size: .88rem; color: var(--muted); }
+.stopka p { margin: 0 0 .35em; }
+.skoki { display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; margin: 0 0 20px; }
+.skoki a { display: flex; flex-direction: column; justify-content: center; min-height: 60px; padding: 8px 14px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); font-size: 1rem; font-weight: 600; line-height: 1.35; text-decoration: none; }
+.skoki a:hover, .skoki a:focus-visible { border-color: var(--accent); background: var(--accent-soft); }
+.skoki .et { font-size: .8rem; font-weight: 400; color: var(--muted); }
+.skoki .pop { grid-column: 1; }
+.skoki .sp { grid-column: 2; text-align: center; }
+.skoki .nast { grid-column: 3; text-align: right; }
+@media (max-width: 480px) { .skoki { gap: 8px; } .skoki a { padding: 8px 10px; font-size: .92rem; } }
+@media (max-width: 360px) {
+  .top .bar { gap: 0 6px; } .top .ks { gap: 0; } .top .bar a, .top .wtr { font-size: .84rem; }
+  .skoki { grid-template-columns: 1fr 1fr; } .skoki .sp { grid-area: 2 / 1 / 3 / 3; min-height: 44px; } .skoki .nast { grid-column: 2; }
+}
 @media (max-width: 560px) { body { font-size: 16.5px; } h1 { font-size: 1.55rem; } h2 { font-size: 1.3rem; } }
-@media print { .top, .bok, .dalej, .spis, .cwicz, .marg { display: none; } body { background: #fff; } details.odp { display: none; } }
+@media print { .top, .bok, .dalej, .skoki, .spis, .cwicz, .marg { display: none; } body { background: #fff; } details.odp { display: none; } }
 </style>
 </head>
 <body>
@@ -205,7 +218,7 @@ ul.moduly li { margin: .35em 0; }
 <header class="top">
   <div class="wrap bar">
     <a class="brand" href="#top">Rozdział 9</a>
-    <nav class="ks" aria-label="Rozdziały książki"><a href="w08.html" aria-label="Poprzedni: rozdział 8">← 8</a><a href="index.html">Spis<span class="dl"> książki</span></a><a href="w10.html" aria-label="Następny: rozdział 10">10 →</a></nav>
+    <nav class="ks" aria-label="Rozdziały książki"><a href="w08.html" aria-label="Poprzedni: rozdział 8">← 8</a><a href="index.html">Spis treści</a><a href="w10.html" aria-label="Następny: rozdział 10">10 →</a></nav>
     <a class="wtr" href="#spis">W tym rozdziale</a>
     <nav class="mat" aria-label="Materiały do wykładu 9">
       <a href="../w09.html">Ćwiczenia</a>
@@ -220,11 +233,11 @@ ul.moduly li { margin: .35em 0; }
 <p class="pod">Jak znaleźć klucz szybciej niż w log n?</p>
 <div class="jak">
 <p>Rozdział obejmuje treść wykładu 9. Numery slajdów przy akapitach otwierają slajdy w PDF. Pogrubione pojęcia prowadzą do <a href="../w09.html#mapa">mapy pojęć</a>, a „W3”, „W7” itd. do innych wykładów.</p>
-<p>Odpowiedzi do zadań są zwinięte: spróbuj najpierw samodzielnie. Fragmenty oznaczone „NST: do samodzielnej pracy” są na zajęciach niestacjonarnych pomijane, ale obowiązują. Przedmowa i spis wszystkich rozdziałów: <a href="index.html">spis treści książki</a>.</p>
+<p>Odpowiedzi do zadań są zwinięte: spróbuj najpierw samodzielnie. Fragmenty oznaczone „NST: do samodzielnej pracy” są na zajęciach niestacjonarnych pomijane, ale obowiązują. Przedmowa i spis wszystkich rozdziałów: <a href="index.html">spis treści</a>.</p>
 </div>
 <nav id="spis" aria-label="Spis treści rozdziału">
 <details class="spis">
-<summary>Spis treści</summary>
+<summary>W tym rozdziale</summary>
 <ol><li><a href="#p4">Czego się nauczysz</a></li><li><a href="#r5"><span class="nr">9.1</span> Słownik jako typ danych</a><ol><li><a href="#p6">Słownik</a></li><li><a href="#p7">Znane implementacje</a></li><li><a href="#pb1">Słowniki w pracy z danymi</a></li></ol></li><li><a href="#r8"><span class="nr">9.2</span> Drzewa poszukiwań binarnych (BST)</a><ol><li><a href="#p9">Drzewo BST</a></li><li><a href="#p10">Szukanie i wstawianie</a></li><li><a href="#p11">Przejście w porządku</a></li><li><a href="#p12">Kolejność wstawiania</a></li><li><a href="#p13">Usuwanie</a></li><li><a href="#p15">Pamięć jako drzewo?</a></li><li><a href="#pb2">Drzewa zrównoważone: rotacja i AVL</a></li></ol></li><li><a href="#r16"><span class="nr">9.3</span> Haszowanie</a><ol><li><a href="#p17">Adres obliczony z klucza</a></li><li><a href="#p18">Kolizje</a></li><li><a href="#p19">Dwa sposoby na kolizje</a></li><li><a href="#p20">Koszt szukania</a></li><li><a href="#p21">Częste błędy przy haszowaniu</a></li><li><a href="#pb3">Dobra funkcja haszująca i koszt próbkowania liniowego</a></li><li><a href="#p23">BST czy haszowanie?</a></li></ol></li><li><a href="#d24">Podsumowanie</a></li><li><a href="#db4">Zadania do rozdziału</a><ol><li><a href="#pb4">Sprawdź się</a></li></ol></li><li><a href="#cwiczenia">Ćwiczenia na stronie</a></li><li><a href="#literatura">Literatura</a></li><li><a href="#przypisy">Przypisy</a></li></ol>
 </details>
 </nav>
@@ -341,7 +354,11 @@ for slowo in ["kot", "tok", "kto"]:
 <section class="dzial" id="przypisy"><h2>Przypisy</h2>
 <ol class="przypisy"><li id="przyp1">Dokumentacja Pythona 3.13: moduł <code>collections</code> (<code>Counter</code>, <code>defaultdict</code>), typ <code>dict</code>. Przykłady sprawdzone w Pythonie 3.13. <a href="#odprzyp1" aria-label="Wróć do tekstu">↩</a></li><li id="przyp2">A. M. Collins, M. R. Quillian, J. Verb. Learn. Verb. Behav. 8 (1969), s. 240–247; L. J. Rips, E. J. Shoben, E. E. Smith, J. Verb. Learn. Verb. Behav. 12 (1973), s. 1–20. <a href="#odprzyp2" aria-label="Wróć do tekstu">↩</a></li><li id="przyp3">G. M. Adelson-Velsky, E. M. Landis, <em>An algorithm for the organization of information</em>, Doklady Akademii Nauk SSSR 146 (1962); Cormen i in., <em>Wprowadzenie do algorytmów</em>, rozdz. 13 (rotacje, drzewa czerwono-czarne). Wartości <span class="m"><i>N</i>(<i>h</i>)</span> i symulacja policzone w Pythonie 3.13. <a href="#odprzyp3" aria-label="Wróć do tekstu">↩</a></li><li id="przyp4">S. A. Crosby, D. S. Wallach, <em>Denial of Service via Algorithmic Complexity Attacks</em>, USENIX Security 2003; dokumentacja Pythona, <code>object.__hash__</code>. <a href="#odprzyp4" aria-label="Wróć do tekstu">↩</a></li><li id="przyp5">D. E. Knuth, <em>The Art of Computer Programming</em>, t. 3, rozdz. 6.4 (analiza próbkowania liniowego); dokumentacja Pythona, <code>object.__hash__</code>, PEP 456 (SipHash); kod źródłowy CPython 3.13, <code>Objects/dictobject.c</code>. Wyniki funkcji i symulacja policzone w Pythonie 3.13. <a href="#odprzyp5" aria-label="Wróć do tekstu">↩</a></li></ol>
 </section>
-<p class="stopka">Rozdział wygenerowany z pliku wykładu 9 (ten sam plik, z którego powstają slajdy). Błąd albo niejasność? Zgłoś je prowadzącemu.<br><a href="w08.html">← Rozdział 8</a> · <a href="index.html">Spis treści książki</a> · <a href="w10.html">Rozdział 10 →</a><br><a href="../w08.html">← Ćwiczenia do wykładu 8</a> · <a href="../w09.html">Ćwiczenia do wykładu 9</a> · <a href="../w10.html">Ćwiczenia do wykładu 10 →</a><br><a href="../index.html">Strona przedmiotu: wszystkie wykłady</a></p>
+<footer class="stopka">
+<nav class="skoki" aria-label="Przejście między rozdziałami"><a class="pop" href="w08.html"><span class="et">← Poprzedni</span>Rozdział 8</a><a class="sp" href="index.html">Spis treści</a><a class="nast" href="w10.html"><span class="et">Następny →</span>Rozdział 10</a></nav>
+<p><a href="../w09.html">Ćwiczenia do wykładu 9</a> · <a href="../index.html">Strona przedmiotu</a></p>
+<p>Błąd albo niejasność w tekście? Zgłoś je prowadzącemu.</p>
+</footer>
 </main>
 <script>
 (() => {
