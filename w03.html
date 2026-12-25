@@ -362,6 +362,19 @@ table.t th.n { text-align: right; }
 #v-dzwiek .miernik { height: 10px; border-radius: 5px; background: var(--grid); overflow: hidden; margin: 8px 0; }
 #v-dzwiek .miernik i { display: block; height: 100%; width: 0; background: var(--bad); }
 #v-dzwiek #dzTab td { font-family: var(--mono); font-variant-ligatures: none; }
+#v-dzwiek canvas.spek { display: block; width: 100%; height: 190px; border-radius: 6px; cursor: crosshair; }
+#v-dzwiek #dzPor h4 { margin-top: 14px; }
+/* ───────── 9. Mora ───────── */
+#v-mora .zakres { margin: 6px 0; } #v-mora .zakres input { min-height: 40px; } #v-mora .zakres label { min-width: 9.5em; } #v-mora .zakres output { min-width: 4em; text-align: right; font-variant-numeric: tabular-nums; }
+@media (max-width: 560px) { #v-mora .zakres { flex-wrap: wrap; gap: 0 10px; } #v-mora .zakres label { flex: 1 0 100%; } }
+#v-mora .para { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 12px 0 6px; }
+@media (max-width: 620px) { #v-mora .para { grid-template-columns: minmax(0, 1fr); } }
+#v-mora figure { margin: 0; } #v-mora figcaption { font-size: .9rem; color: var(--text-2); margin-top: 4px; }
+#v-mora canvas { display: block; width: 100%; aspect-ratio: 1; border-radius: 6px; border: 1px solid var(--border); }
+#v-mora #moSiatki { aspect-ratio: 4 / 1; }
+#v-mora h4 { margin: 18px 0 4px; font-size: .98rem; }
+#v-mora .wykres svg { display: block; width: 100%; height: auto; } #v-mora .wykres text { fill: var(--text-2); font: 13px var(--font); }
+#v-mora .btn[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
 /* ───────── 8. Ile bitów słyszysz? ───────── */
 #v-prog .zakres input { min-height: 40px; } #v-prog .zakres output { min-width: 3.4em; text-align: right; font-variant-numeric: tabular-nums; }
 #v-prog .prpas { display: flex; align-items: center; gap: 10px; margin: 8px 0; }
@@ -570,6 +583,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
     <a href="#tekst">6. Rentgen tekstu</a>
     <a href="#dzwiek">7. Dźwięk w liczbach</a>
     <a href="#prog">8. Ile bitów słyszysz?</a>
+    <a href="#mora">9. Mora</a>
   </nav>
 </header>
 
@@ -596,6 +610,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
     <a class="tile" href="#tekst"><span class="num">6</span><h3>Rentgen tekstu</h3><p>Napis rozłożony na punkty kodowe Unicode i bajty UTF-8, ręczne kodowanie znaków w UTF-8, fabryka „krzaczków” i detektyw pomylonych kodowań.</p><div class="meta">ok. 10 min · slajdy od „ASCII: 128 znaków, 7 bitów” do „Mini-zadania: bajty i litery”</div></a>
     <a class="tile" href="#dzwiek"><span class="num">7</span><h3>Dźwięk w liczbach</h3><p>Nagraj głos albo użyj gotowej melodii. Zmieniaj liczbę próbek i bitów, słuchaj, co ginie, i sprawdź, kiedy wysoki ton udaje niski.</p><div class="meta">ok. 10 min · przydadzą się słuchawki, mikrofon niekonieczny · slajd „Dlaczego komputer liczy dwójkowo?”, podręcznik: „Droga piosenki”</div></a>
     <a class="tile" href="#prog"><span class="num">8</span><h3>Ile bitów słyszysz?</h3><p>Ślepy test: który z dwóch dźwięków zapisano na mniejszej liczbie bitów? Strona sama dobiera trudność i szacuje Twój próg. Jest też wersja dla oka.</p><div class="meta">ok. 5 min · najlepiej w słuchawkach · slajd „Dlaczego komputer liczy dwójkowo?”, podręcznik: „Droga piosenki”</div></a>
+    <a class="tile" href="#mora"><span class="num">9</span><h3>Mora w obrazie i dźwięku</h3><p>Prążki na koszuli zmieniają się na zdjęciu w szerokie pasy. To samo zjawisko w dźwięku daje fałszywy ton. Zobacz, posłuchaj i znajdź granicę.</p><div class="meta">ok. 6 min · dla chętnych · podręcznik: „Droga piosenki: od fali do próbek”</div></a>
   </div>
 </section>
 
@@ -1213,6 +1228,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
       <li>Zostaw 16 bitów i zmniejszaj częstotliwość próbkowania. Czego ubywa?</li>
       <li>Wróć do 48 kHz i zmniejszaj liczbę bitów. Co się pojawia?</li>
       <li>Wybierz „Ton”, 8 kHz, ustaw 5000 Hz i wyłącz filtr. Porównaj ton z wynikiem.</li>
+      <li>Na dole obejrzyj spektrogram i kliknij „Przykład: po 128 000 b/s”. Ta sama liczba bitów, a co ginie w A i w B?</li>
     </ol>
     <p><b>Na co zwrócić uwagę:</b> za rzadkie pomiary i za mało bitów psują dźwięk na dwa różne sposoby. To samo widać na wykresach, więc ćwiczenie da się zrobić także bez słuchania.</p>
   </div>
@@ -1270,6 +1286,30 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
       <div class="scroll-x"><table class="t" id="dzTab"></table></div>
       <p class="small muted" style="margin-top:8px">Numer przedziału to liczba w kodzie U2, tak jak w ćwiczeniu <a href="#u2">3. Licznik U2</a>. Przy odtwarzaniu każdy numer zamienia się na środek swojego przedziału, więc błąd to najwyżej pół odstępu między poziomami.</p>
     </details>
+  </div>
+
+  <div class="card">
+    <h3>Obraz całego nagrania</h3>
+    <p class="small">To <b>spektrogram</b>: czas biegnie w prawo, częstotliwość rośnie w górę, a mocniejszy kolor to silniejsza składowa. Kliknij w obraz, żeby obejrzeć to miejsce na wykresie fali.</p>
+    <h4>Oryginał</h4>
+    <canvas class="spek" id="dzSpO" role="img" aria-label="Spektrogram oryginału"></canvas>
+    <h4 id="dzSpWT">Wynik</h4>
+    <canvas class="spek" id="dzSpW" role="img" aria-label="Spektrogram wyniku"></canvas>
+    <p class="small muted" style="margin-top: 8px">Linia przerywana to połowa częstotliwości próbkowania: ponad nią w wyniku nic nie ma. W nagraniu głosu samogłoski widać jako poziome prążki, a „s” i „sz” jako rozmyte plamy wysoko.</p>
+  </div>
+
+  <div class="card" id="dzPor">
+    <h3>Porównaj dwa ustawienia</h3>
+    <p class="small">Zapamiętaj bieżące ustawienie jako A, a potem zmień próbkowanie, bity albo filtr. Ustawienie B to zawsze to, co wybrano wyżej.</p>
+    <div class="row"><button type="button" class="btn" id="dzPam">Zapamiętaj jako A</button><button type="button" class="btn ghost" id="dzPrz">Przykład: po 128 000 b/s</button></div>
+    <div id="dzPorW" hidden>
+      <div class="scroll-x" style="margin-top: 12px"><table class="t" id="dzPorT"></table></div>
+      <div class="row" id="dzPorG" style="margin-top: 10px"><button type="button" class="btn ghost" data-g="a" aria-pressed="false">▶ Posłuchaj A</button><button type="button" class="btn ghost" data-g="wynik" aria-pressed="false">▶ Posłuchaj B</button></div>
+      <h4 id="dzSpAT">A</h4>
+      <canvas class="spek" id="dzSpA" role="img" aria-label="Spektrogram ustawienia A"></canvas>
+      <h4 id="dzSpBT">B</h4>
+      <canvas class="spek" id="dzSpB" role="img" aria-label="Spektrogram ustawienia B"></canvas>
+    </div>
   </div>
 
   <div class="card">
@@ -1373,6 +1413,74 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
     </ol>
   </div>
   <p class="src">H. Levitt, <em>Transformed Up-Down Methods in Psychoacoustics</em>, Journal of the Acoustical Society of America 49(2B), 1971, s. 467–477 (schemat 2 w górę, 1 w dół). Więcej w podręczniku: <a href="skrypt/w03.html#pb4">Droga piosenki: poziomy i szum</a>.</p>
+</section>
+
+<section id="v-mora" hidden>
+  <h2>9. Mora: fałszywe pasy i fałszywe tony <span class="small muted">(dla chętnych)</span></h2>
+  <p class="lead">Koszula w drobne prążki dostaje na nagraniu szerokie, pływające pasy, których nie ma na materiale. To mora. Powstaje tak samo jak fałszywy ton w dźwięku: ktoś zapisał wzór zbyt małą liczbą próbek.</p>
+  <div class="todo">
+    <h3>Co zrobić</h3>
+    <ol>
+      <li>Zwiększaj liczbę prążków od 10 w górę. Przy jakiej liczbie zapis przestaje przypominać oryginał?</li>
+      <li>Ustaw 60 prążków i 64 piksele. Policz szerokie pasy i posłuchaj tego samego w dźwięku.</li>
+      <li>Włącz filtr. Co znika, a co zostaje? Potem zajrzyj do dudnień na dole.</li>
+    </ol>
+    <p><b>Na co zwrócić uwagę:</b> granica jest ta sama co dla dźwięku. Na każdy prążek muszą przypadać więcej niż dwie próbki.</p>
+  </div>
+
+  <div class="card">
+    <h3>Obraz: koszula w prążki</h3>
+    <div class="zakres"><label for="moF">Prążków na obrazie</label><input id="moF" type="range" min="4" max="80" value="20"><output id="moFv" for="moF"></output></div>
+    <div class="zakres"><label for="moK">Przechylenie</label><input id="moK" type="range" min="0" max="45" value="0"><output id="moKv" for="moK"></output></div>
+    <div class="row" style="margin-top: 8px"><span class="small muted" id="moNL">Pikseli w wierszu</span><div class="seg" id="moN" role="group" aria-labelledby="moNL"><button type="button" data-n="32" aria-pressed="false">32</button><button type="button" data-n="64" aria-pressed="true">64</button><button type="button" data-n="128" aria-pressed="false">128</button></div>
+      <label class="small"><input type="checkbox" id="moFil"> filtr przed zapisem</label></div>
+    <div class="para">
+      <figure><canvas id="moOrg" role="img" aria-label="Oryginalny wzór w prążki"></canvas><figcaption>Materiał: tak wygląda naprawdę</figcaption></figure>
+      <figure><canvas id="moZap" role="img" aria-label="Ten sam wzór zapisany małą liczbą pikseli"></canvas><figcaption id="moPod"></figcaption></figure>
+    </div>
+    <p class="note" id="moOpis" role="status"></p>
+    <h4>To samo w dźwięku</h4>
+    <p class="small" id="moDzOp"></p>
+    <div class="row" id="moGraj"><button type="button" class="btn ghost" data-g="org" aria-pressed="false">▶ Ton przed zapisem</button><button type="button" class="btn ghost" data-g="zap" aria-pressed="false">▶ Ton po zapisie</button></div>
+    <div class="zakres"><label for="moVol">Głośność</label><input id="moVol" type="range" min="0" max="100" value="40"><output id="moVolv" for="moVol">40%</output></div>
+    <p class="small muted">Dla głosu i melodii zrobisz to w ćwiczeniu <a href="#dzwiek">7. Dźwięk w liczbach</a>: wybierz „Ton” i wyłącz filtr.</p>
+  </div>
+
+  <div class="card">
+    <h3>Dudnienia: pasy bez żadnego zapisu</h3>
+    <p>Podobne pasy powstają także wtedy, gdy nakładają się dwa prawie równe wzory. Dwie firanki dają szerokie cienie, a dwa prawie równe tony dają falującą głośność, czyli <b>dudnienia</b>. Tu niczego nie próbkujemy: oba wzory naprawdę istnieją.</p>
+    <div class="zakres"><label for="moD">Różnica</label><input id="moD" type="range" min="0" max="15" value="3"><output id="moDv" for="moD"></output></div>
+    <h4 id="moSiT"></h4>
+    <canvas id="moSiatki" role="img" aria-label="Dwie nałożone siatki o prawie równej liczbie prążków"></canvas>
+    <h4 id="moDuT"></h4>
+    <div class="wykres" id="moDud"></div>
+    <div class="row" style="margin-top: 8px"><button type="button" class="btn ghost" id="moDudG" aria-pressed="false">▶ Posłuchaj obu tonów naraz</button></div>
+    <p class="small" id="moDuOp"></p>
+  </div>
+
+  <div class="card">
+    <h3>Psychologia ↔ informatyka: czy oko też ma filtr?</h3>
+    <p>Siatkówka zbiera światło skończoną liczbą czopków, więc też pobiera próbki. Zwykle nie widzimy jednak mory, bo soczewka i rogówka lekko rozmywają obraz, zanim do niej dotrze: usuwają wzory zbyt drobne dla czopków. David Williams ominął ten naturalny filtr. W 1985 r. wytworzył bardzo drobne prążki wprost na siatkówce za pomocą lasera, a badani zobaczyli zamiast nich grubsze, faliste wzory, których tam nie było.</p>
+  </div>
+
+  <div class="think">
+    <h3>Do przemyślenia</h3>
+    <ol>
+      <li>Zdjęcie z morą już powstało, a filtr przed zapisem był wyłączony. Czy program graficzny może odzyskać prawdziwe prążki?
+        <details class="odp"><summary>Wskazówka</summary><div>Porównaj zapis dla 60 i dla 4 prążków przy 64 pikselach i bez przechylenia.</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Nie z samego zdjęcia. Przy 64 pikselach 60 prążków i 4 prążki dają takie same pasy, najwyżej przesunięte, więc piksele nie mówią, który był na koszuli. Program może rozmyć pasy albo zgadnąć, jak wygląda materiał, ale to będzie domysł. Dlatego filtr musi działać przed zapisem.</div></details>
+      </li>
+      <li>Dlaczego dawniej proszono gości telewizji, żeby nie zakładali ubrań w drobną kratkę, choć obraz miał setki linii?
+        <details class="odp"><summary>Wskazówka</summary><div>Co się dzieje z liczbą pikseli na prążek, gdy kamera oddala się od osoby?</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Liczy się liczba pikseli przypadająca na jeden prążek, a nie na cały obraz. Osoba pokazana z daleka zajmuje mały kawałek kadru, więc na jeden prążek przypada mniej niż dwa piksele. Gdy ktoś się rusza, zmienia się położenie prążków względem pikseli i pasy zaczynają pływać, co mocno przyciąga wzrok.</div></details>
+      </li>
+      <li>Fałszywy ton z próbkowania i dudnienia brzmią jak coś, czego nikt nie zagrał. Czym różnią się ich przyczyny?
+        <details class="odp"><summary>Wskazówka</summary><div>Którego z nich można się pozbyć, zapisując więcej próbek?</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Fałszywy ton jest błędem zapisu: powstaje, gdy próbek jest za mało, i znika, gdy jest ich dość. Dudnienia nie są błędem. Dwie fale raz się wzmacniają, a raz znoszą, więc głośność naprawdę faluje, także w powietrzu i bez komputera. Wierne nagranie musi je zachować. Osoby grające na gitarze stroją nią instrument: gdy dudnienia zwalniają i znikają, struny brzmią równo.</div></details>
+      </li>
+    </ol>
+  </div>
+  <p class="src">D. R. Williams, Aliasing in human foveal vision, Vision Research 25(2), 1985, s. 195–205; C. E. Shannon, <em>A Mathematical Theory of Communication</em>, 1948. Więcej w podręczniku: <a href="skrypt/w03.html#pb3">Droga piosenki: od fali do próbek</a>.</p>
 </section>
 
 </main>
@@ -2825,7 +2933,7 @@ const Dzwiek = (() => {
   /* ── Odtwarzanie ── */
   function stop() {
     if (gra) { const g = gra; gra = null; g.stop(); }
-    for (const p of $$('#dzGraj button')) { p.setAttribute('aria-pressed', 'false'); p.textContent = p.textContent.replace('■', '▶'); }
+    for (const p of $$('#dzGraj button, #dzPorG button')) { p.setAttribute('aria-pressed', 'false'); p.textContent = p.textContent.replace('■', '▶'); }
   }
   function kontekst() {
     const AC = window.AudioContext || window.webkitAudioContext;
@@ -2851,7 +2959,7 @@ const Dzwiek = (() => {
     if (!kontekst()) { $('#dzOpis').textContent = 'Ta przeglądarka nie odtwarza dźwięku ze strony. Porównaj wykresy poniżej.'; return; }
     const rx = Math.max(1e-6, rms(x)), skala = Math.min(1, .16 / rx);   // podobna głośność każdego źródła
     let y, sk = skala;
-    if (co === 'orig') y = x; else if (co === 'wynik') y = wyn.y;
+    if (co === 'orig') y = x; else if (co === 'wynik') y = wyn.y; else if (co === 'a') y = A.wyn.y;
     else { y = new Float32Array(x.length); for (let i = 0; i < y.length; i++) y[i] = wyn.y[i] - x[i]; let sr = 0; for (const v of y) sr += v; sr /= y.length; for (let i = 0; i < y.length; i++) y[i] -= sr; const e = rms(y); sk = e < 1e-7 ? 0 : skala * Math.min(200, Math.max(1, rx / e), .95 / (skala * szczyt(y))); }
     gra = { co, ...odtworz(y, sk, +$('#dzVol').value, stop) };
     guzik.setAttribute('aria-pressed', 'true'); guzik.textContent = guzik.textContent.replace('▶', '■');
@@ -2948,6 +3056,61 @@ const Dzwiek = (() => {
     host.replaceChildren(svg);
   }
 
+  /* ── Spektrogram: moc w dB dla kolejnych okien, jedna skala dla wszystkich obrazów ── */
+  const NS = 1024, spekO = { y: null, t: null };
+  function spektrogram(y, kol) {
+    const t = new Float32Array(kol * NS / 2), re = new Float64Array(NS), im = new Float64Array(NS), kr = Math.max(0, y.length - NS) / Math.max(1, kol - 1);
+    for (let k = 0; k < kol; k++) {
+      const o = Math.round(k * kr); im.fill(0);
+      for (let i = 0; i < NS; i++) re[i] = (y[o + i] || 0) * (.5 - .5 * Math.cos(2 * Math.PI * i / NS));
+      fft(re, im); for (let i = 0; i < NS / 2; i++) t[k * NS / 2 + i] = 10 * Math.log10((re[i] ** 2 + im[i] ** 2) / (NS / 4) ** 2 + 1e-12);
+    }
+    return t;
+  }
+  const barwa = (n) => { const c = document.createElement('canvas').getContext('2d'); c.fillStyle = getComputedStyle(document.documentElement).getPropertyValue(n).trim(); c.fillRect(0, 0, 1, 1); return c.getImageData(0, 0, 1, 1).data; };
+  function rysSpek(cv, y, ny) {
+    const W = Math.max(280, cv.clientWidth || 860), H = 190, L = 48, D = 22, dpr = Math.min(2, window.devicePixelRatio || 1), kol = Math.round((W - L) / 2), FM = zrodlo === 'ton' ? 8000 : 16000;
+    cv.width = W * dpr; cv.height = H * dpr; const c = cv.getContext('2d'); c.scale(dpr, dpr);
+    let t; if (y === x && spekO.y === x && spekO.kol === kol) t = spekO.t; else { t = spektrogram(y, kol); if (y === x) Object.assign(spekO, { y, t, kol }); }
+    if (spekO.y === x && spekO.top === undefined || y === x) { let m = -200; for (const v of spekO.t) if (v > m) m = v; spekO.top = m; }
+    const h2 = H - D, im = new ImageData(kol, h2), k0 = barwa('--surface-2'), k1 = barwa('--s1'), k2 = barwa('--text');
+    for (let k = 0; k < kol; k++) for (let r = 0; r < h2; r++) {
+      const od = Math.floor((h2 - 1 - r) / h2 * FM / FS * NS), do_ = Math.max(od + 1, Math.floor((h2 - r) / h2 * FM / FS * NS)); let m = -200;
+      for (let i = od; i < do_; i++) m = Math.max(m, t[k * NS / 2 + i]);
+      const s = Math.max(0, Math.min(1, 1 + (m - spekO.top) / 75)), [p, q, u] = s < .6 ? [k0, k1, s / .6] : [k1, k2, (s - .6) / .4], a = 4 * (r * kol + k);
+      for (let z = 0; z < 3; z++) im.data[a + z] = p[z] + (q[z] - p[z]) * u; im.data[a + 3] = 255;
+    }
+    const tm = document.createElement('canvas'); tm.width = kol; tm.height = h2; tm.getContext('2d').putImageData(im, 0, 0);
+    c.imageSmoothingEnabled = false; c.drawImage(tm, L, 0, W - L, h2);
+    const st = getComputedStyle(document.documentElement); c.fillStyle = st.getPropertyValue('--text-2'); c.font = '13px ' + getComputedStyle(document.body).fontFamily;
+    c.textAlign = 'right'; for (let f = 0; f <= FM; f += FM / 4) c.fillText(f === FM ? `${f / 1000} kHz` : String(f / 1000), L - 5, Math.max(11, h2 - f / FM * h2 + (f ? 4 : 0)));
+    c.textAlign = 'left'; c.fillText('0 s', L, H - 5); c.textAlign = 'right'; c.fillText(nf(y.length / FS, 1) + ' s', W - 2, H - 5);
+    if (ny && ny <= FM) { c.strokeStyle = st.getPropertyValue('--s2'); c.setLineDash([6, 4]); c.lineWidth = 2; c.beginPath(); const Y = h2 - ny / FM * h2; c.moveTo(L, Y); c.lineTo(W, Y); c.stroke(); }
+  }
+  const nazwaUst = (u) => `${nf(FS / u.M / 1000)} kHz, bity: ${u.b}${u.M > 1 && !u.filtr ? ', bez filtra' : ''}`;
+  let spZegar = null;
+  function spektrogramy() {
+    clearTimeout(spZegar); spZegar = setTimeout(() => {
+      if (!x || $('#v-dzwiek').hidden) return;
+      const B = { M, b, filtr: $('#dzFiltr').checked }, ny = (u) => u.M > 1 ? FS / u.M / 2 : 0;
+      rysSpek($('#dzSpO'), x, ny(B)); rysSpek($('#dzSpW'), wyn.y, ny(B)); $('#dzSpWT').textContent = `Wynik: ${nazwaUst(B)}`;
+      if (A) { rysSpek($('#dzSpA'), A.wyn.y, ny(A)); rysSpek($('#dzSpB'), wyn.y, ny(B)); }
+    }, 60);
+  }
+
+  /* ── Porównanie: A zapamiętane, B bieżące ── */
+  let A = null;
+  function porownaj() {
+    $('#dzPorW').hidden = !A || !x; $('#dzPam').disabled = $('#dzPrz').disabled = !x; if (!A || !x) return;
+    if (A.x !== x) { A.wyn = przetworz(x, A.M, A.b, A.filtr); A.x = x; }
+    const B = { M, b, filtr: $('#dzFiltr').checked, wyn }, w = (n, f) => h('tr', {}, h('th', { scope: 'row', text: n }), h('td', { text: f(A) }), h('td', { text: f(B) }));
+    $('#dzPorT').replaceChildren(h('thead', {}, h('tr', {}, h('th', { text: '' }), h('th', { text: 'A' }), h('th', { text: 'B (bieżące)' }))), h('tbody', {},
+      w('Próbki na sekundę', (u) => nf(FS / u.M)), w('Bity na próbkę', (u) => String(u.b)), w('Filtr', (u) => u.M === 1 ? 'niepotrzebny' : u.filtr ? 'tak' : 'nie'),
+      w('Bity na sekundę', (u) => nf(FS / u.M * u.b)), w('Znikają częstotliwości', (u) => u.M === 1 ? 'żadne słyszalne' : u.filtr ? `od ${nf(FS / u.M / 2)} Hz` : 'żadne: wracają jako fałszywe niższe'), w('Odstęp od szumu kwantyzacji', (u) => u.wyn.snr == null ? '–' : nf(u.wyn.snr) + ' dB')));
+    $('#dzSpAT').textContent = `A: ${nazwaUst(A)}`; $('#dzSpBT').textContent = `B: ${nazwaUst(B)}`;
+  }
+  function zapamietaj() { stop(); A = { M, b, filtr: $('#dzFiltr').checked, x, wyn }; porownaj(); spektrogramy(); }
+
   /* ── Opis słowny: to samo, co słychać ── */
   function opisz() {
     const ny = FS / M / 2, f = +$('#dzF').value, fil = $('#dzFiltr').checked, cz = [];
@@ -2973,11 +3136,12 @@ const Dzwiek = (() => {
     for (const g of $$('#dzB button')) g.setAttribute('aria-pressed', String(+g.dataset.b === b));
     $('#dzFv').textContent = nf(+$('#dzF').value) + ' Hz'; $('#dzVolv').textContent = $('#dzVol').value + '%';
     $('#dzBps').textContent = nf(FS / M * b);
+    $('#dzSpO').closest('.card').hidden = $('#dzPor').hidden = !x;
     if (!x) { for (const e of ['#dzFala', '#dzWidmo', '#dzTab']) $(e).replaceChildren(); $('#dzRozm').textContent = $('#dzSnr').textContent = '–'; $('#dzFala').append(h('p', { class: 'muted', text: 'Wykresy pojawią się po nagraniu.' })); return; }
     wyn = przetworz(x, M, b, $('#dzFiltr').checked);
     $('#dzRozm').textContent = nf(wyn.q.length * b / 8 / 1000, 1) + ' kB';
     $('#dzSnr').textContent = wyn.snr == null ? '–' : nf(wyn.snr) + ' dB';
-    opisz(); fala(); rysWidmo();
+    opisz(); fala(); rysWidmo(); porownaj(); spektrogramy();
   }
   function noweZrodlo() {
     x = zrodlo === 'melodia' ? melodia() : zrodlo === 'ton' ? ton(+$('#dzF').value) : nagranie;
@@ -3010,6 +3174,12 @@ const Dzwiek = (() => {
     for (const g of $$('#dzB button')) g.addEventListener('click', () => { b = +g.dataset.b; licz(); });
     for (const g of $$('#dzOkno button')) g.addEventListener('click', () => { okno = +g.dataset.o; for (const q of $$('#dzOkno button')) q.setAttribute('aria-pressed', String(q === g)); if (x) fala(); });
     for (const g of $$('#dzGraj button')) g.addEventListener('click', () => graj(g.dataset.g, g));
+    for (const g of $$('#dzPorG button')) g.addEventListener('click', () => graj(g.dataset.g, g));
+    $('#dzPam').addEventListener('click', zapamietaj);
+    $('#dzPrz').addEventListener('click', () => { $('#dzFiltr').checked = true; M = 6; b = 16; licz(); zapamietaj(); M = 3; b = 8; licz(); });
+    for (const e of ['#dzSpO', '#dzSpW', '#dzSpA', '#dzSpB']) $(e).addEventListener('click', (ev) => { const r = ev.currentTarget.getBoundingClientRect(), u = (ev.clientX - r.left - 48) / (r.width - 48); if (u >= 0 && x) { $('#dzMiejsce').value = Math.round(1000 * u); fala(); $('#dzFala').scrollIntoView({ block: 'center' }); } });
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', spektrogramy);
+    let tr; window.addEventListener('resize', () => { clearTimeout(tr); tr = setTimeout(() => { if (x && !$('#v-dzwiek').hidden) spektrogramy(); }, 200); });
     $('#dzFiltr').addEventListener('change', licz);
     let t = null; $('#dzF').addEventListener('input', () => { $('#dzFv').textContent = nf(+$('#dzF').value) + ' Hz'; clearTimeout(t); t = setTimeout(noweZrodlo, 90); });
     $('#dzMiejsce').addEventListener('input', () => { if (x) fala(); });
@@ -3117,9 +3287,74 @@ const Prog = (() => {
   return { init, wyjscie, wejscie: rysuj, _t: { stan: () => T, prog } };
 })();
 
+/* ═════════════════════ 9. Mora ═════════════════════ */
+const Mora = (() => {
+  let n = 64, gra = null;
+  const nf = (v, d = 0) => v.toLocaleString('pl-PL', { maximumFractionDigits: d }), KROT = 50;   // 1 prążek na obraz = 50 Hz
+  const prazkow = (k) => `${nf(k, 1)} ${Number.isInteger(k) ? (k === 1 ? 'pas' : k % 10 >= 2 && k % 10 <= 4 && (k % 100 < 12 || k % 100 > 14) ? 'pasy' : 'pasów') : 'pasa'}`;
+  const zwin = (f) => f - n * Math.round(f / n);            // częstotliwość po próbkowaniu, od −n/2 do n/2
+  const stan = () => { const f = +$('#moF').value, k = +$('#moK').value * Math.PI / 180, fx = f * Math.cos(k), fy = f * Math.sin(k); return { f, k, fx, fy, gx: zwin(fx), gy: zwin(fy), fil: $('#moFil').checked }; };
+  /** Rysuje w siatce m × m pikseli wzór o podanych częstotliwościach; faza liczona w środku piksela. */
+  function wzor(cv, m, fx, fy, amp) {
+    cv.width = cv.height = m; const c = cv.getContext('2d'), im = c.createImageData(m, m);
+    for (let y = 0; y < m; y++) for (let x = 0; x < m; x++) { const v = 128 + 112 * amp * Math.cos(2 * Math.PI * (fx * (x + .5) + fy * (y + .5)) / m), a = 4 * (y * m + x); im.data[a] = v * .55 + 90; im.data[a + 1] = v * .75 + 55; im.data[a + 2] = v * .6 + 95; im.data[a + 3] = 255; }
+    c.putImageData(im, 0, 0);
+  }
+  const rachunek = (f) => { const w = Math.round(f / n), d = f - w * n, wn = w === 1 ? `${n}` : `${w} · ${n}`; return d < 0 ? ` To ${wn} − ${f} = ${-d}.` : ` To ${f} − ${wn} = ${d}.`; };
+  function obraz() {
+    const s = stan(), za = Math.abs(s.fx) >= n / 2 || Math.abs(s.fy) >= n / 2, amp = s.fil && za ? 0 : 1, ile = Math.hypot(s.gx, s.gy);
+    $('#moFv').textContent = s.f; $('#moKv').textContent = $('#moK').value + '°';
+    const org = $('#moOrg'), W = Math.round((org.clientWidth || 400) * Math.min(3, window.devicePixelRatio || 1)); wzor(org, Math.max(320, W), s.fx, s.fy, 1);
+    const m = document.createElement('canvas'); wzor(m, n, s.fx, s.fy, amp);          // zapis: jedna próbka na piksel
+    const zap = $('#moZap'), P = n * Math.max(2, Math.ceil(W / n)); zap.width = zap.height = P; const c = zap.getContext('2d'); c.imageSmoothingEnabled = false; c.drawImage(m, 0, 0, P, P);
+    $('#moPod').textContent = `Zapis: ${n} × ${n} pikseli`;
+    const gran = Math.abs(s.f - n / 2) < 1e-9 && s.k === 0;
+    $('#moOpis').textContent = gran ? `Dokładnie dwa piksele na prążek. To przypadek graniczny: wynik zależy od tego, w które miejsce prążka trafi piksel${s.fil ? ', dlatego filtr już go usuwa' : ''}.`
+      : !za ? `Na prążek przypada ${nf(n / s.f, 1)} piksela. To więcej niż dwa, więc zapis oddaje prawdziwe prążki, choć widać kwadraciki.`
+      : s.fil ? 'Prążki są za drobne na tyle pikseli, więc filtr je usunął. Zostaje gładki, uśredniony kolor. Szczegółu nie ma, ale nie ma też fałszywego wzoru.'
+      : ile < .05 ? 'Każdy piksel trafia w to samo miejsce prążka, więc zapis pokazuje jednolity kolor.'
+      : `Na prążek przypada tylko ${nf(n / s.f, 1)} piksela. Zapis pokazuje ${prazkow(Math.round(ile * 10) / 10)}, a na materiale jest ich ${s.f}.` + (s.k === 0 ? rachunek(s.f) : ' Pasy biegną też w innym kierunku niż prążki.');
+    // dźwięk: te same liczby razy 50, bez przechylenia
+    const f = s.f * KROT, fs = n * KROT, g = Math.abs(zwin(s.f)) * KROT;
+    $('#moDzOp').textContent = `Pomnóż obie liczby przez ${KROT}: ton ${nf(f)} Hz zapisany ${nf(fs)} próbkami na sekundę. ` + (s.f === n / 2 ? 'Leży dokładnie na granicy, więc przy odtwarzaniu znika.' : s.f < n / 2 ? 'Mieści się poniżej połowy, więc po zapisie brzmi tak samo.' : s.fil ? 'Jest za wysoki, więc filtr go usuwa i zostaje cisza.' : g ? `Po zapisie słychać ${nf(g)} Hz, czyli fałszywy, niższy ton.` : 'Każda próbka wypada w tym samym miejscu fali, więc zostaje cisza.');
+    $('#moGraj [data-g="zap"]').disabled = s.f === n / 2 || (s.f > n / 2 && (s.fil || !g));
+    return { f, g };
+  }
+  function dudnienia() {
+    const d = +$('#moD').value, cv = $('#moSiatki'), dpr = Math.min(3, window.devicePixelRatio || 1), W = Math.round((cv.clientWidth || 860) * dpr), H = Math.round(W / 4); cv.width = W; cv.height = H;
+    const c = cv.getContext('2d'), im = c.createImageData(W, H), ile = 50, S1 = (x, q) => .5 + .5 * Math.cos(2 * Math.PI * q * x / W);
+    for (let x = 0; x < W; x++) { const a = S1(x, ile), b = S1(x, ile + d); for (let y = 0; y < H; y++) { const v = 255 * (y < H / 4 ? a : y >= 3 * H / 4 ? b : a * b), i = 4 * (y * W + x); im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 255; } }
+    c.putImageData(im, 0, 0);
+    $('#moDv').textContent = d; $('#moSiT').textContent = `Siatki: ${ile} i ${ile + d} prążków, w środku obie naraz`; $('#moDuT').textContent = `Tony: 440 i ${440 + d} Hz, jedna sekunda`;
+    const S = Dzwiek.S, w = Math.max(280, $('#moDud').clientWidth || 860), hh = 120, svg = S('svg', { viewBox: `0 0 ${w} ${hh}`, role: 'img', 'aria-label': `Głośność sumy dwóch tonów w ciągu sekundy: ${d} razy rośnie i maleje` });
+    let g = '', dl = ''; for (let i = 0; i <= 400; i++) { const e = Math.abs(Math.cos(Math.PI * d * i / 400)) * 44, X = (4 + (w - 8) * i / 400).toFixed(1); g += `${i ? 'L' : 'M'}${X} ${(50 - e).toFixed(1)}`; dl = `L${X} ${(50 + e).toFixed(1)}` + dl; }
+    svg.append(S('path', { d: g + dl + 'Z', fill: 'var(--s1)' }), S('text', { x: 4, y: hh - 6 }, '0 s'), S('text', { x: w - 4, y: hh - 6, 'text-anchor': 'end' }, '1 s')); $('#moDud').replaceChildren(svg);
+    $('#moDuOp').textContent = d === 0 ? 'Wzory są równe: ani pasów, ani falowania.' : `Szerokich pasów jest ${d} i głośność faluje ${d} ${d === 1 ? 'raz' : 'razy'} na sekundę: tyle, ile wynosi różnica.` + (d >= 12 ? ' Przy tak szybkim falowaniu słychać już raczej szorstkość niż osobne uderzenia.' : '');
+  }
+  function cisza() { if (gra) { gra.stop(); gra = null; } for (const g of [...$$('#moGraj button'), $('#moDudG')]) { g.setAttribute('aria-pressed', 'false'); g.textContent = g.textContent.replace('■', '▶'); } }
+  function graj(co, guzik) {
+    const bylo = gra && gra.co === co; cisza(); if (bylo) return;
+    const FS = Dzwiek.FS, { f, g } = obraz(), tony = co === 'dud' ? [440, 440 + +$('#moD').value] : [co === 'org' ? f : g], y = new Float32Array((co === 'dud' ? 4 : 1.6) * FS);
+    for (let i = 0; i < y.length; i++) for (const t of tony) y[i] += .3 / tony.length * Math.sin(2 * Math.PI * t * i / FS);
+    const o = Dzwiek.odtworz(y, 1, +$('#moVol').value, () => { gra = null; cisza(); });
+    if (!o) { $('#moDzOp').textContent = 'Ta przeglądarka nie odtwarza dźwięku ze strony. Obrazy pokazują to samo.'; return; }
+    gra = { ...o, co }; guzik.setAttribute('aria-pressed', 'true'); guzik.textContent = guzik.textContent.replace('▶', '■');
+  }
+  function init() {
+    for (const e of ['#moF', '#moK']) $(e).addEventListener('input', () => { cisza(); obraz(); });
+    $('#moFil').addEventListener('change', () => { cisza(); obraz(); }); $('#moD').addEventListener('input', () => { cisza(); dudnienia(); });
+    for (const g of $$('#moN button')) g.addEventListener('click', () => { n = +g.dataset.n; for (const q of $$('#moN button')) q.setAttribute('aria-pressed', String(q === g)); cisza(); obraz(); });
+    for (const g of $$('#moGraj button')) g.addEventListener('click', () => graj(g.dataset.g, g)); $('#moDudG').addEventListener('click', () => graj('dud', $('#moDudG')));
+    $('#moVol').addEventListener('input', () => { $('#moVolv').textContent = $('#moVol').value + '%'; if (gra) gra.glos(+$('#moVol').value); });
+    let t; window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => { if (!$('#v-mora').hidden) { obraz(); dudnienia(); } }, 150); });
+    document.addEventListener('visibilitychange', () => { if (document.hidden) cisza(); });
+  }
+  return { init, wejscie: () => { obraz(); dudnienia(); }, wyjscie: cisza };
+})();
+
 /* ═════════════════════ Nawigacja ═════════════════════ */
-const WIDOKI = ['start', 'mapa', 'pozycyjny', 'grupy', 'u2', 'os', 'ieee', 'tekst', 'dzwiek', 'prog'];
-const MODULY = { u2: U2, os: Os, dzwiek: Dzwiek, prog: Prog };
+const WIDOKI = ['start', 'mapa', 'pozycyjny', 'grupy', 'u2', 'os', 'ieee', 'tekst', 'dzwiek', 'prog', 'mora'];
+const MODULY = { u2: U2, os: Os, dzwiek: Dzwiek, prog: Prog, mora: Mora };
 let biezacy = null;
 function nawiguj() {
   const v = WIDOKI.includes(location.hash.slice(1).split(':')[0]) ? location.hash.slice(1).split(':')[0] : 'start';
@@ -3129,9 +3364,9 @@ function nawiguj() {
   if (MODULY[v] && MODULY[v].wejscie) MODULY[v].wejscie();
   if (biezacy !== null) window.scrollTo(0, 0);
   biezacy = v;
-  document.title = { mapa: 'Mapa pojęć · W3', start: 'Wykład 3 · ćwiczenia', pozycyjny: 'Jedna liczba, cztery zapisy · W3', grupy: 'Grupuj od prawej · W3', u2: 'Licznik U2 · W3', os: 'Mikroskop na oś liczb · W3', ieee: 'Rentgen IEEE 754 · W3', tekst: 'Rentgen tekstu · W3', dzwiek: 'Dźwięk w liczbach · W3', prog: 'Ile bitów słyszysz? · W3' }[v];
+  document.title = { mapa: 'Mapa pojęć · W3', start: 'Wykład 3 · ćwiczenia', pozycyjny: 'Jedna liczba, cztery zapisy · W3', grupy: 'Grupuj od prawej · W3', u2: 'Licznik U2 · W3', os: 'Mikroskop na oś liczb · W3', ieee: 'Rentgen IEEE 754 · W3', tekst: 'Rentgen tekstu · W3', dzwiek: 'Dźwięk w liczbach · W3', prog: 'Ile bitów słyszysz? · W3', mora: 'Mora w obrazie i dźwięku · W3' }[v];
 }
-Pozycyjny.init(); Grupy.init(); U2.init(); JednoSlowo.init(); Os.init(); IEEE.init(); Tekst.init(); Dzwiek.init(); Prog.init();
+Pozycyjny.init(); Grupy.init(); U2.init(); JednoSlowo.init(); Os.init(); IEEE.init(); Tekst.init(); Dzwiek.init(); Prog.init(); Mora.init();
 let resizeT = null, szer = window.innerWidth;
 window.addEventListener('resize', () => { clearTimeout(resizeT); resizeT = setTimeout(() => { if (biezacy === 'os') Os.wejscie(); if (window.innerWidth !== szer) { szer = window.innerWidth; if (biezacy === 'dzwiek') Dzwiek.wejscie(); if (biezacy === 'prog') Prog.wejscie(); } }, 150); });
 window.addEventListener('hashchange', nawiguj);
