@@ -1863,7 +1863,7 @@ const WIDOKI = ['start', 'mapa', 'schemat', 'testy', 'wzrost', 'binarne', 'slown
 const TYTULY = { mapa: 'Mapa pojęć · W6', start: 'Wykład 6 · ćwiczenia', schemat: 'Schemat i kod · W6', testy: 'Łowca błędów · W6', wzrost: 'Wyścig wzrostu · W6', binarne: 'Binarne krok po kroku · W6', slownik: 'Słownik w głowie · W6', ustawienia: 'Ustawienia prowadzącego · W6' };
 let biezacy = null;
 function nawiguj() {
-  const v = WIDOKI.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'start';
+  const v = WIDOKI.includes(location.hash.slice(1).split(':')[0]) ? location.hash.slice(1).split(':')[0] : 'start';
   if (biezacy === 'schemat' && v !== 'schemat') Schemat.wyjscie();
   if (biezacy === 'slownik' && v !== 'slownik') Slownik.wyjscie();
   if (v === 'slownik' && biezacy !== 'slownik') Slownik.wejscie();
@@ -2115,7 +2115,15 @@ nawiguj();
     q('#mpPokaz').addEventListener('click', pokaz);
     q('#mpLosuj').addEventListener('click', losuj);
     // Czcionka mogła się wczytać później: przelicz szerokości ramek przy wejściu na mapę.
-    window.addEventListener('hashchange', () => { if (location.hash === '#mapa') rysuj(); });
+    // Odsyłacz do pojęcia z zewnątrz (np. ze skryptu): wNN.html#mapa:pojecie
+    const zHasza = () => {
+      const m = location.hash.match(/^#mapa:([\w-]+)$/);
+      if (!m || !W[m[1]]) return;
+      wyb = m[1]; odswiez();
+      setTimeout(() => q('#mpInfo')?.scrollIntoView({ block: 'nearest' }), 50);
+    };
+    window.addEventListener('hashchange', () => { if (location.hash.split(':')[0] === '#mapa') { rysuj(); zHasza(); } });
+    zHasza();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(rysuj);
   }
   init();
