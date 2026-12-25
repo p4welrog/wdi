@@ -656,7 +656,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 <section id="v-warstwy" hidden>
   <h2>2. Koperta w kopercie</h2>
   <p class="lead">Laptop wysyła wiadomość do serwera przez jeden router. Każda warstwa dokleja swój nagłówek, a odbiorca zdejmuje je w odwrotnej kolejności — jak ze stosu. Przechodź krok po kroku.</p>
-  <aside class="pulapka" aria-label="Pułapka"><div><p class="pul-tyt">Pułapka! <span>„Internet działa według 7 warstw OSI”</span></p><p>Internet działa według stosu TCP/IP. Szyfrowanie czy kodowanie znaków (W3), które OSI przypisuje warstwie prezentacji, w Internecie realizują aplikacje i biblioteki (np. TLS).</p><p class="pul-zr">Wykład 12, slajd 10</p></div></aside>
+  <aside class="pulapka" aria-label="Pułapka"><div><p class="pul-tyt">Pułapka! <span>„Internet działa według 7 warstw OSI”</span></p><p>Internet działa według stosu TCP/IP. Szyfrowanie czy kodowanie znaków (W3), które OSI przypisuje warstwie prezentacji, w Internecie realizują aplikacje i biblioteki (np. TLS).</p><p class="pul-zr">Wykład 12, slajd 13</p></div></aside>
 
   <div class="card">
     <div class="row">
@@ -822,7 +822,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 <section id="v-dns" hidden>
   <h2>5. DNS i transport</h2>
   <p class="lead">Twój komputer pyta lokalny serwer DNS. Ten, jeśli nie zna odpowiedzi, schodzi po drzewie nazw: serwer główny → serwery domeny najwyższego poziomu → … → serwer domeny. Odpowiedzi zapamiętuje na czas TTL.</p>
-  <aside class="pulapka" aria-label="Pułapka"><div><p class="pul-tyt">Pułapka! <span>„kłódka = strona godna zaufania”</span></p><p>Kłódka oznacza szyfrowane połączenie z serwerem tej domeny. Nie mówi, czy właściciel domeny jest uczciwy.</p><p class="pul-zr">Wykład 12, slajd 15</p></div></aside>
+  <aside class="pulapka" aria-label="Pułapka"><div><p class="pul-tyt">Pułapka! <span>„kłódka = strona godna zaufania”</span></p><p>Kłódka oznacza szyfrowane połączenie z serwerem tej domeny. Nie mówi, czy właściciel domeny jest uczciwy.</p><p class="pul-zr">Wykład 12, slajd 19</p></div></aside>
 
   <div class="card">
     <h3>Część A: zapytaj o nazwę</h3>
@@ -876,7 +876,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 <section id="v-opoznienie" hidden>
   <h2>6. Kalkulator opóźnień</h2>
   <p class="lead">Transmisja d<sub>trans</sub> = L / R zależy od rozmiaru danych i przepustowości, a nie od odległości. Propagacja d<sub>prop</sub> = s / v zależy od odległości, a nie od rozmiaru. Pomijamy kolejki i przetwarzanie.</p>
-  <aside class="pulapka" aria-label="Pułapka"><div><p class="pul-tyt">Pułapka! <span>„przepustowość = szybkość”</span></p><p>Szybsze łącze skraca transmisję, ale nie propagację. Krótkie wiadomości ogranicza odległość, duże pliki — przepustowość.</p><p class="pul-zr">Wykład 12, slajd 18</p></div></aside>
+  <aside class="pulapka" aria-label="Pułapka"><div><p class="pul-tyt">Pułapka! <span>„przepustowość = szybkość”</span></p><p>Szybsze łącze skraca transmisję, ale nie propagację. Krótkie wiadomości ogranicza odległość, duże pliki — przepustowość.</p><p class="pul-zr">Wykład 12, slajd 23</p></div></aside>
   <details class="przyp">
     <summary>Przypomnienie: jednostki</summary>
     <ul>
@@ -2303,27 +2303,27 @@ const Diagnoza = (() => {
 const Mapa = (() => {
   // Gdzie leżą slajdy w PDF. null: numery slajdów są tylko tekstem; np. 'slajdy/W12.pdf': linki z #page=N.
   const SLAJDY_PDF = 'slajdy/W12.pdf';
-  const SLAJDY = { 5: 'Internet: sieć sieci', 7: 'Przełączanie obwodów a przełączanie pakietów', 9: 'Po co warstwy?', 10: 'Stos protokołów Internetu (TCP/IP)', 11: 'Enkapsulacja: koperta w kopercie', 12: 'Model OSI a TCP/IP', 14: 'Adres IP i port', 15: 'Trasowanie: Dijkstra w każdym routerze', 16: 'DNS: książka adresowa Internetu', 17: 'TCP i UDP: dwa sposoby transportu', 18: 'HTTP i HTTPS', 19: 'Ułóż kroki w kolejności', 21: 'Cztery składniki opóźnienia', 22: 'Przykład: Warszawa – Nowy Jork', 23: 'Ile czekania zniesie człowiek?', 25: 'Gdy łącze jest prawie pełne', 26: 'TCP: sprzężenie zwrotne zamiast korka' };
+  const SLAJDY = { 6: 'Internet: sieć sieci', 8: 'Przełączanie obwodów a przełączanie pakietów', 10: 'Po co warstwy?', 11: 'Stos protokołów Internetu (TCP/IP)', 12: 'Enkapsulacja: koperta w kopercie', 13: 'Model OSI a TCP/IP', 15: 'Adres IP i port', 16: 'Trasowanie: Dijkstra w każdym routerze', 17: 'DNS: książka adresowa Internetu', 18: 'TCP i UDP: dwa sposoby transportu', 19: 'HTTP i HTTPS', 20: 'Ułóż kroki w kolejności', 22: 'Cztery składniki opóźnienia', 23: 'Przykład: Warszawa – Nowy Jork', 24: 'Ile czekania zniesie człowiek?', 26: 'Gdy łącze jest prawie pełne', 27: 'TCP: sprzężenie zwrotne zamiast korka' };
   const MOD = { pakiety: 'Obwody czy pakiety?', warstwy: 'Koperta w kopercie', adres: 'Adres IP i port', trasowanie: 'Trasowanie', dns: 'DNS i transport', opoznienie: 'Kalkulator opóźnień', otwarcie: 'Otwarcie strony', czekanie: 'Ile czekania zniesiesz?', korek: 'Korek w sieci' };
   // x, y — środek; l — wiersze napisu; r — rdzenie akceptowanych odpowiedzi (bez polskich znaków)
   const W = {
-    internet: { x: 470, y: 42, l: ['Internet', '(sieć sieci)'], r: ['internet', 'siec sieci'], slajdy: [5], mod: [], def: 'Tysiące sieci operatorów połączonych ze sobą. Na brzegu są hosty (laptopy, telefony, serwery), w środku łącza i przełączniki pakietów, czyli routery.' },
-    warstwy: { x: 150, y: 150, l: ['Warstwy', '(stos TCP/IP)'], r: ['warstw', 'stos', 'tcp ip', 'osi'], slajdy: [9, 10, 12], mod: ['warstwy'], def: 'Każda warstwa świadczy usługę wyższej i korzysta z usługi niższej: aplikacji, transportowa, sieciowa, łącza danych, fizyczna. Model OSI ma 7 warstw, ale Internet działa według stosu TCP/IP.' },
-    pakiety: { x: 470, y: 150, l: ['Przełączanie', 'pakietów'], r: ['pakiet', 'komutacj'], slajdy: [7], mod: ['pakiety'], def: 'Dane dzielimy na pakiety, które zajmują łącze tylko wtedy, gdy trzeba. Łącze obsłuży więcej osób niż przy rezerwowaniu kanałów (obwodach), ale bez gwarancji, więc pojawiają się kolejki.' },
-    lacze: { x: 860, y: 42, l: ['Łącze', '(przepustowość R)'], r: ['lacz', 'przepustow'], slajdy: [5, 21], mod: ['opoznienie'], def: 'Skrętka, światłowód albo fale radiowe. Przepustowość R (w b/s) mówi, ile bitów na sekundę łącze wypycha.' },
-    enkaps: { x: 110, y: 290, l: ['Enkapsulacja', '(nagłówki)'], r: ['enkapsul', 'kapsulk', 'naglow'], slajdy: [11], mod: ['warstwy'], def: 'Schodząc w dół stosu, każda warstwa dokleja swój nagłówek: transportowa numer portu, sieciowa adres IP, łącza adres sprzętowy sąsiada. Odbiorca zdejmuje nagłówki w odwrotnej kolejności, jak ze stosu (W7).' },
-    http: { x: 330, y: 290, l: ['HTTP(S)'], r: ['http'], slajdy: [18, 19], mod: ['otwarcie', 'dns'], def: 'Przeglądarka wysyła żądanie (np. GET), serwer odsyła odpowiedź z kodem (200, 404, 500). HTTPS to HTTP szyfrowane przez TLS.' },
-    router: { x: 600, y: 290, l: ['Router'], r: ['router', 'ruter', 'przelacznik pakiet'], slajdy: [5, 15], mod: ['trasowanie'], def: 'Odbiera cały pakiet, patrzy na adres docelowy i wysyła go łączem wybranym z tablicy przekazywania.' },
-    trasowanie: { x: 690, y: 150, l: ['Trasowanie', '(Dijkstra)'], r: ['trasowan', 'routing', 'dijkstr', 'ospf'], slajdy: [15], mod: ['trasowanie'], def: 'Wyliczanie tablic przekazywania. W protokole OSPF każdy router zna mapę sieci i liczy najkrótsze ścieżki algorytmem Dijkstry (W10).' },
-    kolejka: { x: 830, y: 290, l: ['Kolejka', 'w routerze'], r: ['kolejk', 'bufor'], slajdy: [25], mod: ['korek'], def: 'Pakiety czekają w routerze, gdy przychodzą szybciej, niż łącze je wysyła. Gdy obciążenie łącza zbliża się do 100%, czekanie rośnie gwałtownie, a pełny bufor gubi pakiety.' },
-    dns: { x: 240, y: 430, l: ['DNS'], r: ['dns', 'system nazw', 'domain name'], slajdy: [16], mod: ['dns'], def: 'Zamienia nazwę (np. swps.edu.pl) na adres IP, pytając kolejne serwery w drzewie nazw. Odpowiedź trafia do pamięci podręcznej, więc drugie pytanie jest szybkie.' },
-    tcp: { x: 430, y: 430, l: ['TCP'], r: ['tcp'], slajdy: [17], mod: ['dns'], def: 'Nawiązuje połączenie i gwarantuje dostarczenie, kolejność i brak duplikatów. Przy przeciążeniu zwalnia nadawanie.' },
-    sprzezenie: { x: 650, y: 430, l: ['Sprzężenie zwrotne', '(AIMD w TCP)'], r: ['sprzezen', 'aimd', 'przeciazen', 'feedback'], slajdy: [26], mod: ['korek'], def: 'Nadawca TCP bez strat przyspiesza o 1 segment na RTT, a po stracie zwalnia o połowę (AIMD). Bez żadnej centrali nadawcy dzielą łącze i nie zatykają sieci.' },
-    opoznienie: { x: 890, y: 430, l: ['Opóźnienie'], r: ['opozni', 'latencj', 'czas przesl'], slajdy: [21, 22], mod: ['opoznienie', 'otwarcie'], def: 'd = d_przetw + d_kolejka + d_trans + d_prop. Transmisja L/R zależy od łącza, propagacja od odległości. Szybsze łącze nie skróci propagacji.' },
-    ip: { x: 110, y: 560, l: ['Adres IP'], r: ['ip', 'adres'], slajdy: [14], mod: ['adres'], def: 'Adres komputera w sieci. IPv4 ma 32 bity (ok. 4,3 mld adresów), IPv6 ma 128 bitów.' },
-    udp: { x: 330, y: 560, l: ['UDP'], r: ['udp'], slajdy: [17], mod: ['dns'], def: 'Wysyła od razu, bez gwarancji i bez regulacji tempa. Dobry tam, gdzie spóźniony pakiet jest bezużyteczny: DNS, rozmowy głosowe i wideo, gry.' },
-    port: { x: 520, y: 560, l: ['Port'], r: ['port'], slajdy: [14], mod: ['adres'], def: 'Liczba 16-bitowa, która wskazuje program w komputerze, np. 443 to HTTPS, 53 to DNS. Adres IP to budynek, port to numer mieszkania.' },
-    progi: { x: 890, y: 560, l: ['Progi 0,1 s, 1 s, 10 s'], r: ['prog', 'percepcj', 'uwag', 'cierpliw'], slajdy: [23], mod: ['czekanie'], def: 'Ok. 0,1 s odbieramy jako natychmiast, ok. 1 s zauważamy, ale nie tracimy toku myśli, ok. 10 s to granica uwagi. To reguły orientacyjne (Miller 1968; Card i in. 1991).' },
+    internet: { x: 470, y: 42, l: ['Internet', '(sieć sieci)'], r: ['internet', 'siec sieci'], slajdy: [6], mod: [], def: 'Tysiące sieci operatorów połączonych ze sobą. Na brzegu są hosty (laptopy, telefony, serwery), w środku łącza i przełączniki pakietów, czyli routery.' },
+    warstwy: { x: 150, y: 150, l: ['Warstwy', '(stos TCP/IP)'], r: ['warstw', 'stos', 'tcp ip', 'osi'], slajdy: [10, 11, 13], mod: ['warstwy'], def: 'Każda warstwa świadczy usługę wyższej i korzysta z usługi niższej: aplikacji, transportowa, sieciowa, łącza danych, fizyczna. Model OSI ma 7 warstw, ale Internet działa według stosu TCP/IP.' },
+    pakiety: { x: 470, y: 150, l: ['Przełączanie', 'pakietów'], r: ['pakiet', 'komutacj'], slajdy: [8], mod: ['pakiety'], def: 'Dane dzielimy na pakiety, które zajmują łącze tylko wtedy, gdy trzeba. Łącze obsłuży więcej osób niż przy rezerwowaniu kanałów (obwodach), ale bez gwarancji, więc pojawiają się kolejki.' },
+    lacze: { x: 860, y: 42, l: ['Łącze', '(przepustowość R)'], r: ['lacz', 'przepustow'], slajdy: [6, 22], mod: ['opoznienie'], def: 'Skrętka, światłowód albo fale radiowe. Przepustowość R (w b/s) mówi, ile bitów na sekundę łącze wypycha.' },
+    enkaps: { x: 110, y: 290, l: ['Enkapsulacja', '(nagłówki)'], r: ['enkapsul', 'kapsulk', 'naglow'], slajdy: [12], mod: ['warstwy'], def: 'Schodząc w dół stosu, każda warstwa dokleja swój nagłówek: transportowa numer portu, sieciowa adres IP, łącza adres sprzętowy sąsiada. Odbiorca zdejmuje nagłówki w odwrotnej kolejności, jak ze stosu (W7).' },
+    http: { x: 330, y: 290, l: ['HTTP(S)'], r: ['http'], slajdy: [19, 20], mod: ['otwarcie', 'dns'], def: 'Przeglądarka wysyła żądanie (np. GET), serwer odsyła odpowiedź z kodem (200, 404, 500). HTTPS to HTTP szyfrowane przez TLS.' },
+    router: { x: 600, y: 290, l: ['Router'], r: ['router', 'ruter', 'przelacznik pakiet'], slajdy: [6, 16], mod: ['trasowanie'], def: 'Odbiera cały pakiet, patrzy na adres docelowy i wysyła go łączem wybranym z tablicy przekazywania.' },
+    trasowanie: { x: 690, y: 150, l: ['Trasowanie', '(Dijkstra)'], r: ['trasowan', 'routing', 'dijkstr', 'ospf'], slajdy: [16], mod: ['trasowanie'], def: 'Wyliczanie tablic przekazywania. W protokole OSPF każdy router zna mapę sieci i liczy najkrótsze ścieżki algorytmem Dijkstry (W10).' },
+    kolejka: { x: 830, y: 290, l: ['Kolejka', 'w routerze'], r: ['kolejk', 'bufor'], slajdy: [26], mod: ['korek'], def: 'Pakiety czekają w routerze, gdy przychodzą szybciej, niż łącze je wysyła. Gdy obciążenie łącza zbliża się do 100%, czekanie rośnie gwałtownie, a pełny bufor gubi pakiety.' },
+    dns: { x: 240, y: 430, l: ['DNS'], r: ['dns', 'system nazw', 'domain name'], slajdy: [17], mod: ['dns'], def: 'Zamienia nazwę (np. swps.edu.pl) na adres IP, pytając kolejne serwery w drzewie nazw. Odpowiedź trafia do pamięci podręcznej, więc drugie pytanie jest szybkie.' },
+    tcp: { x: 430, y: 430, l: ['TCP'], r: ['tcp'], slajdy: [18], mod: ['dns'], def: 'Nawiązuje połączenie i gwarantuje dostarczenie, kolejność i brak duplikatów. Przy przeciążeniu zwalnia nadawanie.' },
+    sprzezenie: { x: 650, y: 430, l: ['Sprzężenie zwrotne', '(AIMD w TCP)'], r: ['sprzezen', 'aimd', 'przeciazen', 'feedback'], slajdy: [27], mod: ['korek'], def: 'Nadawca TCP bez strat przyspiesza o 1 segment na RTT, a po stracie zwalnia o połowę (AIMD). Bez żadnej centrali nadawcy dzielą łącze i nie zatykają sieci.' },
+    opoznienie: { x: 890, y: 430, l: ['Opóźnienie'], r: ['opozni', 'latencj', 'czas przesl'], slajdy: [22, 23], mod: ['opoznienie', 'otwarcie'], def: 'd = d_przetw + d_kolejka + d_trans + d_prop. Transmisja L/R zależy od łącza, propagacja od odległości. Szybsze łącze nie skróci propagacji.' },
+    ip: { x: 110, y: 560, l: ['Adres IP'], r: ['ip', 'adres'], slajdy: [15], mod: ['adres'], def: 'Adres komputera w sieci. IPv4 ma 32 bity (ok. 4,3 mld adresów), IPv6 ma 128 bitów.' },
+    udp: { x: 330, y: 560, l: ['UDP'], r: ['udp'], slajdy: [18], mod: ['dns'], def: 'Wysyła od razu, bez gwarancji i bez regulacji tempa. Dobry tam, gdzie spóźniony pakiet jest bezużyteczny: DNS, rozmowy głosowe i wideo, gry.' },
+    port: { x: 520, y: 560, l: ['Port'], r: ['port'], slajdy: [15], mod: ['adres'], def: 'Liczba 16-bitowa, która wskazuje program w komputerze, np. 443 to HTTPS, 53 to DNS. Adres IP to budynek, port to numer mieszkania.' },
+    progi: { x: 890, y: 560, l: ['Progi 0,1 s, 1 s, 10 s'], r: ['prog', 'percepcj', 'uwag', 'cierpliw'], slajdy: [24], mod: ['czekanie'], def: 'Ok. 0,1 s odbieramy jako natychmiast, ok. 1 s zauważamy, ale nie tracimy toku myśli, ok. 10 s to granica uwagi. To reguły orientacyjne (Miller 1968; Card i in. 1991).' },
   };
   // od, do, podpis, opcje: k — krzywizna (px w bok), e — przesunięcie podpisu [dx, dy], p — krawędź pętli
   const K = [
