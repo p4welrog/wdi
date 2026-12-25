@@ -302,6 +302,8 @@ svg.mp .grot.a { fill: var(--accent); }
 svg.mp .w { cursor: pointer; outline: none; }
 svg.mp .w rect { fill: var(--surface); stroke: var(--accent); stroke-width: 1.6; transition: opacity .15s; }
 svg.mp .w text { fill: var(--text); font: 600 14px var(--font); text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+svg.mp .w.poza rect { fill: var(--surface-2); stroke: var(--muted); stroke-width: 1.4; }
+svg.mp .w.poza text { fill: var(--text-2); }
 svg.mp .w:hover rect { fill: var(--accent-soft); }
 svg.mp .w:focus-visible rect { stroke-width: 3.5; }
 svg.mp .w.wyb rect { fill: var(--accent); }
@@ -315,6 +317,11 @@ svg.mp .w.zle text { fill: var(--bad); }
 svg.mp.fokus .kr:not(.akt), svg.mp.fokus .et:not(.akt), svg.mp.fokus .w:not(.akt) rect { opacity: .22; }
 svg.mp .kr.akt { stroke: var(--accent); stroke-width: 2.6; }
 svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
+.mpleg { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 12px 0 6px; font-size: .88rem; color: var(--text-2); }
+.mpleg > span:not([hidden]) { display: inline-flex; align-items: center; gap: 7px; }
+.mpleg i { width: 28px; height: 15px; border: 1.6px solid var(--accent); border-radius: 4px; background: var(--surface); }
+.mpleg i.poza { border-color: var(--muted); border-radius: 99px; background: var(--surface-2); }
+.mppoza { margin-left: 8px; font-size: .72rem; padding: 2px 9px; border-radius: 99px; background: var(--surface-2); color: var(--muted); font-weight: 600; white-space: nowrap; vertical-align: middle; }
 .mpinfo { min-height: 120px; }
 .mpinfo h3 { margin-bottom: .35em; }
 .mpinfo ul { margin: .3em 0 .6em; padding-left: 1.2em; }
@@ -472,7 +479,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 <section id="v-start">
   <h1>Sortowanie: ćwiczenia</h1>
   <div class="ax-powitanie"><div class="ax-postac"><svg class="akson" viewBox="-150 -185 300 340" data-stan="spoczynek" aria-hidden="true" focusable="false"><ellipse class="cien" cx="20" cy="140" rx="70" ry="7"/><g class="cialo"><g class="ogon"><path class="g" d="M50.0 60.0 C95.0 70.0 75.0 115.0 105.0 120.0" stroke-width="9.38"/><path class="impuls" pathLength="1" d="M50.0 60.0 C95.0 70.0 75.0 115.0 105.0 120.0" stroke-width="13.64"/><rect class="mielina" x="70.0" y="72.0" width="26" height="12" rx="5" transform="rotate(60 83.0 78.0)" stroke-width="4.26"/><rect class="mielina" x="79.0" y="100.0" width="26" height="12" rx="5" transform="rotate(85 92.0 106.0)" stroke-width="4.26"/><path class="g" d="M105.0 120.0 L93.0 132.0" stroke-width="6.82"/><circle class="gf" cx="93.0" cy="132.0" r="4.5"/><path class="g" d="M105.0 120.0 L110.0 132.0" stroke-width="6.82"/><circle class="gf" cx="110.0" cy="132.0" r="4.5"/><path class="g" d="M105.0 120.0 L125.0 132.0" stroke-width="6.82"/><circle class="gf" cx="125.0" cy="132.0" r="4.5"/></g><g class="m m-neutralna"><path class="g" d="M-52.0 -60.0 Q-74.0 -80.0 -62.0 -102.0" stroke-width="6.82"/><path class="g" d="M-62.0 -102.0 L-48.6 -108.7" stroke-width="5.12"/><path class="g" d="M-62.0 -102.0 L-63.7 -116.9" stroke-width="5.12"/><path class="g" d="M50.0 -62.0 Q66.0 -78.0 50.0 -94.0" stroke-width="6.82"/><path class="g" d="M50.0 -94.0 L47.4 -108.8" stroke-width="5.12"/><path class="g" d="M50.0 -94.0 L35.2 -96.6" stroke-width="5.12"/><path class="g" d="M-62.0 50.0 Q-76.0 66.0 -90.0 82.0" stroke-width="6.82"/><path class="g" d="M-90.0 82.0 L-104.6 85.6" stroke-width="5.12"/><path class="g" d="M-90.0 82.0 L-91.6 96.9" stroke-width="5.12"/></g><g class="m m-zadowolona"><path class="g" d="M-50.0 -62.0 Q-62.0 -86.0 -44.0 -106.0" stroke-width="6.82"/><path class="g" d="M-44.0 -106.0 L-29.4 -109.4" stroke-width="5.12"/><path class="g" d="M-44.0 -106.0 L-42.2 -120.9" stroke-width="5.12"/><path class="g" d="M48.0 -64.0 Q60.0 -90.0 52.0 -112.0" stroke-width="6.82"/><path class="g" d="M52.0 -112.0 L55.9 -126.5" stroke-width="5.12"/><path class="g" d="M52.0 -112.0 L39.7 -120.6" stroke-width="5.12"/><path class="g" d="M-66.0 45.0 Q-86.0 50.0 -98.0 66.0" stroke-width="6.82"/><path class="g" d="M-98.0 66.0 L-112.3 70.7" stroke-width="5.12"/><path class="g" d="M-98.0 66.0 L-98.5 81.0" stroke-width="5.12"/></g><g class="m m-zdziwiona"><path class="g" d="M-42.0 -68.0 Q-46.0 -92.0 -40.0 -116.0" stroke-width="6.82"/><path class="g" d="M-40.0 -116.0 L-28.7 -125.8" stroke-width="5.12"/><path class="g" d="M-40.0 -116.0 L-45.4 -130.0" stroke-width="5.12"/><path class="g" d="M44.0 -66.0 Q50.0 -88.0 48.0 -112.0" stroke-width="6.82"/><path class="g" d="M48.0 -112.0 L55.6 -125.0" stroke-width="5.12"/><path class="g" d="M48.0 -112.0 L38.4 -123.5" stroke-width="5.12"/><path class="g" d="M-68.0 42.0 Q-90.0 44.0 -102.0 50.0" stroke-width="6.82"/><path class="g" d="M-102.0 50.0 L-116.8 47.8" stroke-width="5.12"/><path class="g" d="M-102.0 50.0 L-109.1 63.2" stroke-width="5.12"/></g><g class="m m-ostrzegajaca"><path class="g" d="M-54.0 -58.0 Q-78.0 -70.0 -86.0 -90.0" stroke-width="6.82"/><path class="g" d="M-86.0 -90.0 L-82.6 -104.6" stroke-width="5.12"/><path class="g" d="M-86.0 -90.0 L-98.6 -98.2" stroke-width="5.12"/><path class="g" d="M46.0 -64.0 Q56.0 -80.0 42.0 -92.0" stroke-width="6.82"/><path class="g" d="M42.0 -92.0 L38.3 -106.5" stroke-width="5.12"/><path class="g" d="M42.0 -92.0 L27.1 -93.5" stroke-width="5.12"/><path class="g" d="M-60.0 52.0 Q-70.0 72.0 -76.0 92.0" stroke-width="6.82"/><path class="g" d="M-76.0 92.0 L-87.8 101.3" stroke-width="5.12"/><path class="g" d="M-76.0 92.0 L-71.3 106.2" stroke-width="5.12"/></g><g class="antena"><path class="g" d="M0.0 -76.0 C-8.0 -105.0 25.0 -112.0 18.0 -132.0" stroke-width="8.53"/><path class="g" d="M5.0 -100.0 L-16.0 -118.0" stroke-width="6.39"/><circle class="kolbka" cx="18.0" cy="-136.0" r="12.0" stroke-width="4.26"/><g class="promienie"><path class="c" d="M34.5 -145.5 L43.1 -150.5" stroke-width="5.12"/><path class="c" d="M18.0 -155.0 L18.0 -165.0" stroke-width="5.12"/><path class="c" d="M1.5 -145.5 L-7.1 -150.5" stroke-width="5.12"/></g></g><g class="m m-neutralna"><g class="ra-l"><path class="g" d="M-72.0 10.0 C-100.0 25.0 -100.0 25.0 -110.0 50.0" stroke-width="8.53"/><path class="g" d="M-110.0 50.0 L-122.6 58.2" stroke-width="5.97"/><path class="g" d="M-110.0 50.0 L-106.6 64.6" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 10.0 C100.0 20.0 100.0 20.0 112.0 45.0" stroke-width="8.53"/><path class="g" d="M112.0 45.0 L109.6 59.8" stroke-width="5.97"/><path class="g" d="M112.0 45.0 L125.1 52.4" stroke-width="5.97"/></g></g><g class="m m-zadowolona"><g class="ra-l"><path class="g" d="M-72.0 5.0 C-100.0 -10.0 -100.0 -10.0 -105.0 -45.0" stroke-width="8.53"/><path class="g" d="M-105.0 -45.0 L-98.2 -58.4" stroke-width="5.97"/><path class="g" d="M-105.0 -45.0 L-115.3 -55.9" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 5.0 C100.0 -5.0 100.0 -5.0 110.0 -35.0" stroke-width="8.53"/><path class="g" d="M110.0 -35.0 L122.0 -43.9" stroke-width="5.97"/><path class="g" d="M110.0 -35.0 L105.7 -49.4" stroke-width="5.97"/></g></g><g class="m m-zdziwiona"><g class="ra-l"><path class="g" d="M-72.0 -5.0 C-100.0 -50.0 -100.0 -50.0 -95.0 -85.0" stroke-width="8.53"/><path class="g" d="M-95.0 -85.0 L-84.7 -95.9" stroke-width="5.97"/><path class="g" d="M-95.0 -85.0 L-101.8 -98.4" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 -5.0 C100.0 -50.0 100.0 -50.0 95.0 -85.0" stroke-width="8.53"/><path class="g" d="M95.0 -85.0 L101.8 -98.4" stroke-width="5.97"/><path class="g" d="M95.0 -85.0 L84.7 -95.9" stroke-width="5.97"/></g></g><g class="m m-ostrzegajaca"><g class="ra-l"><path class="g" d="M-72.0 10.0 C-100.0 30.0 -100.0 30.0 -110.0 55.0" stroke-width="8.53"/><path class="g" d="M-110.0 55.0 L-122.6 63.2" stroke-width="5.97"/><path class="g" d="M-110.0 55.0 L-106.6 69.6" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 -5.0 C105.0 -20.0 100.0 -60.0 100.0 -95.0" stroke-width="8.53"/><g class="palec"><path class="g" d="M100.0 -95.0 L100.0 -122.0" stroke-width="7.67"/><path class="g" d="M100.0 -95.0 L114.0 -107.0" stroke-width="6.39"/></g></g></g><ellipse class="soma" cx="0" cy="0" rx="80" ry="78" stroke-width="6.39"/><g class="m m-neutralna twarz"><g class="oczy"><g class="zr"><circle class="tf" cx="-32.0" cy="-10.0" r="10.0"/><circle class="bf" cx="-28.5" cy="-14.0" r="3.0"/><circle class="tf" cx="32.0" cy="-10.0" r="10.0"/><circle class="bf" cx="35.5" cy="-14.0" r="3.0"/></g></g><path class="t" d="M-20.0 22.0 C-8.0 32.0 8.0 32.0 20.0 22.0" stroke-width="6.82"/></g><g class="m m-zadowolona twarz"><path class="t" d="M-45.0 -10.0 A13.0 13.0 0 0 1 -19.0 -10.0" stroke-width="7.67"/><path class="t" d="M19.0 -10.0 A13.0 13.0 0 0 1 45.0 -10.0" stroke-width="7.67"/><path class="t" d="M-28.0 20.0 C-12.0 45.0 12.0 45.0 28.0 20.0" stroke-width="7.67"/></g><g class="m m-zdziwiona twarz"><g class="oczy"><circle class="bialko" cx="-32.0" cy="-10.0" r="15.0" stroke-width="5.12"/><g class="zr"><circle class="tf" cx="-32.0" cy="-10.0" r="7.0"/></g><circle class="bialko" cx="32.0" cy="-10.0" r="15.0" stroke-width="5.12"/><g class="zr"><circle class="tf" cx="32.0" cy="-10.0" r="7.0"/></g></g><g class="brew"><path class="t" d="M-47.0 -37.0 A16.0 16.0 0 0 1 -16.9 -37.0" stroke-width="5.97"/></g><g class="brew"><path class="t" d="M17.0 -37.0 A16.0 16.0 0 0 1 47.1 -37.0" stroke-width="5.97"/></g><ellipse class="tf usta-o" cx="0" cy="28" rx="9" ry="12"/></g><g class="m m-ostrzegajaca twarz"><g class="oczy"><circle class="tf" cx="-32.0" cy="-10.0" r="9.0"/><circle class="tf" cx="32.0" cy="-10.0" r="9.0"/></g><path class="t" d="M-49.0 -35.0 L-18.0 -25.0" stroke-width="7.67"/><path class="t" d="M49.0 -35.0 L18.0 -25.0" stroke-width="7.67"/><path class="t" d="M-20.0 28.0 L20.0 28.0" stroke-width="7.67"/></g></g></svg></div><p class="lead">Ćwiczenia do wykładu 8, w kolejności slajdów. Działają w przeglądarce, także bez internetu, i niczego nie wysyłają, chyba że prowadzący włączy tryb grupowy.</p></div>
-  <a class="tile mapa-tile" href="#mapa"><span class="num">★</span><h3>Mapa pojęć wykładu</h3><p>Wszystkie pojęcia wykładu na jednej mapie: co z czym się łączy, na którym slajdzie było i które ćwiczenie to trenuje. Na powtórkę: tryb „Uzupełnij” z pustymi polami.</p><div class="meta">ok. 5–10 min · cały wykład: na początek powtórki i na koniec</div></a>
+  <a class="tile mapa-tile" href="#mapa"><span class="num">★</span><h3>Mapa pojęć</h3><p>Pojęcia wykładu i podręcznika na jednej mapie: co z czym się łączy, na którym slajdzie i gdzie w podręczniku jest opisane oraz które ćwiczenie to trenuje. Na powtórkę: tryb „Uzupełnij” z pustymi polami.</p><div class="meta">ok. 5–10 min · cały wykład: na początek powtórki i na koniec</div></a>
   <div class="grid2">
     <a class="tile" href="#sortownia"><span class="num">1</span><h3>Sortownia</h3><p>Pięć algorytmów z wykładu na tych samych danych, krok po kroku: co porównują, co przestawiają i ile ich to kosztuje. Na końcu wszystkie naraz, także dla tysiąca liczb.</p><div class="meta">ok. 10 min · slajdy od „Sortowania przez wybór” do „Ile kosztuje quicksort?”</div></a>
     <a class="tile" href="#kopiec"><span class="num">2</span><h3>Kopiec na żywo</h3><p>Kopiec jako drzewo i jako tablica jednocześnie. Wstawiaj, wyjmuj maksimum i patrz, jak elementy przesiewają się w górę i w dół. Kolejne maksima układają się w heapsort.</p><div class="meta">ok. 6 min · slajdy od „Kolejki priorytetowej” do „Heapsort”</div></a>
@@ -484,15 +491,16 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 
 <!-- ═══════════════════ MAPA POJĘĆ ═══════════════════ -->
 <section id="v-mapa" hidden>
-  <h2>Mapa pojęć wykładu 8</h2>
-  <p class="lead">Najważniejsze pojęcia wykładu i to, jak się ze sobą łączą. Strzałkę czytaj jak zdanie: „Sortowanie pozycyjne <em>omija</em> granicę n log n”. Kliknij pojęcie, żeby zobaczyć, co znaczy, z czym się łączy, na którym slajdzie było i które ćwiczenie je trenuje.</p>
+  <h2>Mapa pojęć: wykład i rozdział&nbsp;8</h2>
+  <p class="lead">Najważniejsze pojęcia wykładu i podręcznika oraz to, jak się ze sobą łączą. Strzałkę czytaj jak zdanie: „Sortowanie pozycyjne <em>omija</em> granicę n log n”. Kliknij pojęcie, żeby zobaczyć, co znaczy, z czym się łączy, na którym slajdzie i gdzie w podręczniku jest opisane oraz które ćwiczenie je trenuje.</p>
 
   <div class="card">
     <div class="row" style="justify-content: space-between">
       <span class="seg" id="mpTryb" role="group" aria-label="Tryb mapy"><button type="button" data-w="poznaj" aria-pressed="true">Poznaj</button><button type="button" data-w="uzupelnij" aria-pressed="false">Uzupełnij</button></span>
-      <span class="small muted">Na telefonie przesuń mapę w bok.</span>
+      <span class="seg" id="mpZakres" role="group" aria-label="Zakres mapy"><button type="button" data-w="calosc" aria-pressed="true">Wykład i podręcznik</button><button type="button" data-w="wyklad" aria-pressed="false">Tylko wykład</button></span>
     </div>
-    <div class="scroll-x" data-srodek><svg class="mp" id="mpSvg" viewBox="0 0 1000 480" role="group" aria-label="Mapa pojęć wykładu 8. Pojęcia są przyciskami; ta sama treść jest też poniżej jako lista zdań."></svg></div>
+    <div class="mpleg"><span><i></i>z wykładu (jest też w podręczniku)</span><span id="mpLegPoza"><i class="poza"></i>tylko w podręczniku, poza wykładem</span><span class="muted">Na telefonie przesuń mapę w bok.</span></div>
+    <div class="scroll-x" data-srodek><svg class="mp" id="mpSvg" viewBox="0 -125 1000 740" role="group" aria-label="Mapa pojęć wykładu 8 i rozdziału 8 podręcznika. Pojęcia są przyciskami; ta sama treść jest też poniżej jako lista zdań."></svg></div>
     <div id="mpUzup" hidden>
       <p class="small">W 6 pustych polach brakuje pojęć. Odczytaj je z podpisanych strzałek i wpisz poniżej. Pisownia i polskie znaki nie muszą być idealne.</p>
       <div class="mppola" id="mpPola"></div>
@@ -1816,12 +1824,15 @@ nawiguj();
   const NS = 'http://www.w3.org/2000/svg';
   const ms = (tag, attrs = {}, txt) => { const e = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); if (txt !== undefined) e.textContent = txt; return e; };
   const mieszaj = (t) => { for (let i = t.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [t[i], t[j]] = [t[j], t[i]]; } return t; };
-  const norm = (s) => String(s).toLowerCase().replace(/ł/g, 'l').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+  const norm = (s) => String(s).toLowerCase().replace(/ł/g, 'l').replace(/ω/g, 'omega').replace(/θ/g, 'theta').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
   const W = D.W, K = D.K;
   const nazwa = (id) => W[id].l.join(' ').replace(/\s*\(.*\)$/, '');
   const pelna = (id) => W[id].l.join(' ');
-  let tryb = 'poznaj', wyb = null, puste = [...D.puste], sprawdzone = {};
+  let tryb = 'poznaj', zakres = 'calosc', wyb = null, puste = [...D.puste], sprawdzone = {};
   const wezly = {}, kraw = [];
+
+  // poza: true = pojęcie tylko z podręcznika; zakres „wyklad” je ukrywa
+  const widac = (id) => zakres === 'calosc' || !W[id].poza;
 
   function zmierz(lines) {
     const c = zmierz.c || (zmierz.c = document.createElement('canvas').getContext('2d'));
@@ -1838,6 +1849,8 @@ nawiguj();
   function rysuj() {
     const svg = q('#mpSvg');
     svg.replaceChildren();
+    if (D.widok) svg.setAttribute('viewBox', D.widok[zakres]);
+    for (const id of Object.keys(wezly)) delete wezly[id];
     const defs = ms('defs');
     for (const [id, kl] of [['mpGrot', 'grot'], ['mpGrotA', 'grot a']]) {
       const m = ms('marker', { id, viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: 'auto-start-reverse' });
@@ -1849,6 +1862,7 @@ nawiguj();
     svg.append(gK, gE, gW);
     kraw.length = 0;
     for (const [a, b, pod, o = {}] of K) {
+      if (!widac(a) || !widac(b)) continue;
       const A = W[a], B = W[b], ra = ramka(a), rb = ramka(b);
       const mx = (A.x + B.x) / 2, my = (A.y + B.y) / 2, dx = B.x - A.x, dy = B.y - A.y, d = Math.hypot(dx, dy);
       const k = o.k || 0, cx = mx - dy / d * k, cy = my + dx / d * k;
@@ -1863,10 +1877,10 @@ nawiguj();
       gK.append(path); gE.append(et);
       kraw.push({ a, b, pod: pod.replace(/\n/g, ' '), path, et });
     }
-    for (const id of Object.keys(W)) {
+    for (const id of Object.keys(W).filter(widac)) {
       const r = ramka(id), n = W[id];
-      const g = ms('g', { class: 'w', tabindex: '0', role: 'button', 'data-id': id });
-      g.append(ms('rect', { x: r.x0.toFixed(1), y: r.y0.toFixed(1), width: r.w.toFixed(1), height: r.h, rx: 9 }));
+      const g = ms('g', { class: 'w' + (n.poza ? ' poza' : ''), tabindex: '0', role: 'button', 'data-id': id });
+      g.append(ms('rect', { x: r.x0.toFixed(1), y: r.y0.toFixed(1), width: r.w.toFixed(1), height: r.h, rx: n.poza ? r.h / 2 : 9 }));
       const lines = n.l.length > 1 ? [n.y - 9, n.y + 10] : [n.y];
       const teksty = lines.map((y, i) => { const t = ms('text', { x: n.x, y }, n.l[i]); g.append(t); return t; });
       g.addEventListener('click', () => klik(id));
@@ -1903,7 +1917,7 @@ nawiguj();
       g.classList.toggle('zle', pust && st === 'zle');
       if (ukryte(id)) teksty.forEach((t, i) => { t.textContent = i === 0 ? (teksty.length > 1 ? '?' : `? (${puste.indexOf(id) + 1})`) : `(${puste.indexOf(id) + 1})`; });
       else teksty.forEach((t, i) => { t.textContent = n.l[i]; });
-      g.setAttribute('aria-label', ukryte(id) ? `Puste pole ${puste.indexOf(id) + 1}` : pelna(id));
+      g.setAttribute('aria-label', ukryte(id) ? `Puste pole ${puste.indexOf(id) + 1}` : pelna(id) + (n.poza ? ' (podręcznik, poza wykładem)' : ''));
       g.setAttribute('aria-pressed', id === wyb ? 'true' : 'false');
     }
     info();
@@ -1916,7 +1930,7 @@ nawiguj();
       host.replaceChildren(mk('h3', { text: tryb === 'uzupelnij' ? 'Uzupełnij mapę' : 'Kliknij pojęcie na mapie' }),
         mk('p', { class: 'small muted', text: tryb === 'uzupelnij'
           ? 'Kliknij puste pole, żeby zobaczyć jego połączenia, a potem wpisz brakujące pojęcie. Przydatne wskazówki dają też ćwiczenia z tego wykładu.'
-          : 'Zobaczysz krótką definicję, połączenia z innymi pojęciami, slajd z wykładu i ćwiczenie na tej stronie. Na koniec spróbuj trybu „Uzupełnij”.' }));
+          : 'Zobaczysz krótką definicję, połączenia z innymi pojęciami, slajd z wykładu, miejsce w podręczniku i ćwiczenie na tej stronie. Na koniec spróbuj trybu „Uzupełnij”.' }));
       return;
     }
     const n = W[wyb], ukr = ukryte(wyb);
@@ -1925,9 +1939,10 @@ nawiguj();
     if (!ukr) {
       for (const m of n.mod) linki.append(mk('a', { class: 'mod', href: m.includes('.html') ? m : '#' + m, text: `Ćwiczenie: ${D.mod[m]} →` }));
       for (const s of n.slajdy) linki.append(slajdLink(s));
+      for (const s of n.ks || []) linki.append(mk('a', { class: 'ksz', href: `${D.ksiazka}#${s}`, text: `podręcznik: „${D.ksT[s]}”` }));
     }
     host.replaceChildren(
-      mk('h3', { text: ukr ? `Puste pole ${puste.indexOf(wyb) + 1}` : pelna(wyb) }),
+      mk('h3', { text: ukr ? `Puste pole ${puste.indexOf(wyb) + 1}` : pelna(wyb) }, ...(n.poza ? [mk('span', { class: 'mppoza', text: 'poza wykładem' })] : [])),
       ukr ? mk('p', { class: 'small muted', text: 'Co pasuje do wszystkich tych zdań naraz?' }) : mk('p', { text: n.def }),
       mk('p', { class: 'small', style: 'margin: 0', html: '<strong>Połączenia:</strong>' }),
       mk('ul', { class: 'small' }, ...rel),
@@ -1953,8 +1968,9 @@ nawiguj();
   function trafione(id, txt) {
     const t = norm(txt);
     if (!t) return false;
-    return W[id].r.some((r) => r.length <= 3 ? t.split(' ').includes(r) : t.includes(r));
+    return [...W[id].r, ...(W[id].rw || [])].some((r) => r.length <= 3 ? t.split(' ').includes(r) : t.includes(r));
   }
+  const podp = (id) => W[id].poza ? `podręcznik, „${D.ksT[W[id].ks[0]]}”` : W[id].slajdy.map((s) => 'slajd ' + s).join(', ');
   function sprawdz() {
     let ok = 0;
     for (const id of puste) {
@@ -1963,7 +1979,7 @@ nawiguj();
       const dobrze = trafione(id, inp.value);
       sprawdzone[id] = inp.value.trim() ? (dobrze ? 'dobrze' : 'zle') : undefined;
       inp.classList.toggle('dobrze', dobrze); inp.classList.toggle('zle', !dobrze && !!inp.value.trim());
-      pod.textContent = dobrze ? `Dobrze: ${pelna(id)}.` : (inp.value.trim() ? `Jeszcze nie. Podpowiedź: ${W[id].slajdy.map((s) => 'slajd ' + s).join(', ')}.` : '');
+      pod.textContent = dobrze ? `Dobrze: ${pelna(id)}.` : (inp.value.trim() ? `Jeszcze nie. Podpowiedź: ${podp(id)}.` : '');
       if (dobrze) ok++;
     }
     const w = q('#mpWynik');
@@ -1984,8 +2000,16 @@ nawiguj();
     odswiez();
   }
   function losuj() {
-    puste = mieszaj(Object.keys(W).filter((id) => id !== D.korzen)).slice(0, D.puste.length);
+    puste = mieszaj(Object.keys(W).filter((id) => id !== D.korzen && widac(id))).slice(0, D.puste.length);
     wyb = null; pola(); odswiez();
+  }
+  function ustawZakres(z) {
+    zakres = z;
+    for (const c of qq('#mpZakres button')) c.setAttribute('aria-pressed', c.dataset.w === z ? 'true' : 'false');
+    q('#mpLegPoza').hidden = z !== 'calosc';
+    if (wyb && !widac(wyb)) wyb = null;
+    if (!puste.every(widac)) { puste = [...D.puste]; pola(); }
+    rysuj();
   }
   function ustawTryb(t) {
     tryb = t; wyb = null;
@@ -2001,6 +2025,7 @@ nawiguj();
       for (const c of qq('button', q('#mpTryb'))) c.setAttribute('aria-pressed', c === b ? 'true' : 'false');
       ustawTryb(b.dataset.w);
     });
+    for (const b of qq('#mpZakres button')) b.addEventListener('click', () => ustawZakres(b.dataset.w));
     q('#mpSprawdz').addEventListener('click', sprawdz);
     q('#mpPokaz').addEventListener('click', pokaz);
     q('#mpLosuj').addEventListener('click', losuj);
@@ -2009,6 +2034,7 @@ nawiguj();
     const zHasza = () => {
       const m = location.hash.match(/^#mapa:([\w-]+)$/);
       if (!m || !W[m[1]]) return;
+      if (!widac(m[1])) ustawZakres('calosc');
       wyb = m[1]; odswiez();
       setTimeout(() => q('#mpInfo')?.scrollIntoView({ block: 'nearest' }), 50);
     };
@@ -2017,7 +2043,7 @@ nawiguj();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(rysuj);
   }
   init();
-})({"pdf": "slajdy/W08.pdf", "slajdy": {"6": "Problem sortowania", "8": "Sortowanie przez wybór (selection sort)", "9": "Sortowanie przez wstawianie (insertion sort)", "10": "Śledzenie: wstawianie na [5, 2, 4, 6, 1, 3", "11": "Ile kosztuje wstawianie?", "13": "Sortowanie przez scalanie (merge sort)", "14": "Dlaczego n log n?", "15": "Mini-zadanie: scal dwie listy", "16": "Sortowanie szybkie (quicksort)", "17": "Ile kosztuje quicksort?", "19": "Kolejka priorytetowa", "20": "Kopiec binarny", "21": "Operacje na kopcu", "22": "Heapsort", "23": "Ranking jak sortowanie", "25": "Czy da się szybciej niż n log n?", "26": "Sortowanie pozycyjne (radix sort)", "27": "Częsty błąd: „radix łamie granicę n log n”"}, "mod": {"kopiec": "Kopiec na żywo", "radix": "Przegródki", "ranking": "Ranking parami", "sortownia": "Sortownia", "waga": "Waga szalkowa"}, "korzen": "sortowanie", "puste": ["wstawianie", "scalanie", "kopiec", "granica", "radix", "prawie"], "W": {"sortowanie": {"x": 500, "y": 45, "l": ["Sortowanie"], "r": ["sortowan"], "slajdy": [6], "mod": ["sortownia"], "def": "Ułożenie elementów w kolejności według klucza. Algorytmy różnią się czasem, pamięcią, stabilnością i zachowaniem na danych prawie posortowanych."}, "ranking": {"x": 110, "y": 45, "l": ["Ranking", "(porównania parami)"], "r": ["ranking", "parami", "thurstone"], "slajdy": [23], "mod": ["ranking"], "def": "Metoda porównań parami (Thurstone 1927). Algorytm sortujący wystarczy, o ile preferencje są przechodnie; ludzkie bywają nieprzechodnie (Tversky 1969)."}, "wybor": {"x": 110, "y": 170, "l": ["Przez wybór", "O(n²)"], "r": ["wybor", "selection"], "slajdy": [8], "mod": ["sortownia"], "def": "Szukaj najmniejszego elementu w nieposortowanej części i przestaw go na początek. Zawsze ok. n²/2 porównań."}, "wstawianie": {"x": 300, "y": 170, "l": ["Przez wstawianie", "O(n²)"], "r": ["wstawian", "insertion"], "slajdy": [9, 10, 11], "mod": ["sortownia"], "def": "Wstawiaj kolejne elementy na właściwe miejsce w posortowanej części, jak karty w ręce. Najgorzej O(n²), dla danych prawie posortowanych prawie O(n)."}, "scalanie": {"x": 500, "y": 170, "l": ["Przez scalanie", "O(n log n)"], "r": ["scalan", "merge"], "slajdy": [13, 14, 15], "mod": ["sortownia"], "def": "Podziel listę na pół, posortuj połowy rekurencyjnie i scal. Zawsze O(n log n), ale potrzebuje dodatkowej pamięci."}, "quicksort": {"x": 700, "y": 170, "l": ["Quicksort", "średnio O(n log n)"], "r": ["quick", "szybki", "szybkie"], "slajdy": [16, 17], "mod": ["sortownia"], "def": "Wybierz element osiowy, rozdziel na mniejsze i większe, posortuj części. Średnio bardzo szybki, w najgorszym przypadku O(n²)."}, "radix": {"x": 900, "y": 170, "l": ["Sortowanie pozycyjne", "(radix)"], "r": ["pozycyjn", "radix", "przegrod"], "slajdy": [26, 27], "mod": ["radix"], "def": "Rozkłada klucze do przegródek cyfra po cyfrze, bez porównywania elementów. Czas zależy od liczby cyfr i rozmiaru alfabetu."}, "prawie": {"x": 300, "y": 300, "l": ["Dane prawie", "posortowane"], "r": ["prawie posort", "prawie"], "slajdy": [11], "mod": ["sortownia"], "def": "Tylko kilka elementów nie na miejscu. Wstawianie robi wtedy mało przesunięć, więc działa niemal liniowo."}, "dziel": {"x": 600, "y": 300, "l": ["Dziel i zwyciężaj", "(W7)"], "r": ["dziel", "zwyciez"], "slajdy": [13, 16], "mod": ["sortownia"], "def": "Strategia z W7: podział na mniejsze podproblemy rozwiązywane rekurencyjnie. Scalanie dzieli „łatwo”, a scala z wysiłkiem; quicksort odwrotnie."}, "granica": {"x": 890, "y": 300, "l": ["Granica", "≈ n log₂ n porównań"], "r": ["granic", "n log n", "dolna"], "slajdy": [25, 27], "mod": ["waga"], "def": "Sortowanie wyłącznie przez porównania potrzebuje w najgorszym przypadku co najmniej ⌈log₂ n!⌉ ≈ n log₂ n porównań: tyle pytań tak/nie wskazuje jedną z n! kolejności."}, "kolejka": {"x": 110, "y": 300, "l": ["Kolejka", "priorytetowa"], "r": ["kolejka priorytet", "priorytet"], "slajdy": [19], "mod": ["kopiec"], "def": "Wstaw element; wyjmij element o najwyższym priorytecie. Przyda się w W10 (Dijkstra) i W11 (planista procesora)."}, "kopiec": {"x": 110, "y": 430, "l": ["Kopiec binarny"], "r": ["kopiec", "kopc", "heap"], "slajdy": [20, 21], "mod": ["kopiec"], "def": "Drzewo zapisane w tablicy: rodzic nie mniejszy niż dzieci. Wstawianie i wyjmowanie maksimum w czasie O(log n)."}, "heapsort": {"x": 330, "y": 430, "l": ["Heapsort", "O(n log n)"], "r": ["heapsort", "przez kopcowanie", "kopcow"], "slajdy": [22], "mod": ["kopiec"], "def": "Zbuduj kopiec z tablicy i wyjmuj maksimum n razy. O(n log n) i w miejscu, bez dodatkowej pamięci."}}, "K": [["sortowanie", "wybor", "proste:", {"e": [-20, -6]}], ["sortowanie", "wstawianie", "proste:", {"e": [-8, 0]}], ["sortowanie", "scalanie", "szybkie:"], ["sortowanie", "quicksort", "szybkie:", {"e": [8, 0]}], ["sortowanie", "radix", "bez porównań:", {"e": [24, -6]}], ["ranking", "wybor", "pełny plan\npar jak"], ["wstawianie", "prawie", "szybkie dla"], ["scalanie", "dziel", "stosuje", {"e": [-26, 0]}], ["quicksort", "dziel", "też stosuje", {"e": [34, 0]}], ["kopiec", "kolejka", "realizuje"], ["kopiec", "heapsort", "napędza"], ["heapsort", "granica", "osiąga", {"t": 0.62, "e": [0, 12]}], ["radix", "granica", "omija"]]});
+})({"pdf": "slajdy/W08.pdf", "slajdy": {"6": "Problem sortowania", "8": "Sortowanie przez wybór (selection sort)", "9": "Sortowanie przez wstawianie (insertion sort)", "10": "Śledzenie: wstawianie na [5, 2, 4, 6, 1, 3", "11": "Ile kosztuje wstawianie?", "13": "Sortowanie przez scalanie (merge sort)", "14": "Dlaczego n log n?", "15": "Mini-zadanie: scal dwie listy", "16": "Sortowanie szybkie (quicksort)", "17": "Ile kosztuje quicksort?", "19": "Kolejka priorytetowa", "20": "Kopiec binarny", "21": "Operacje na kopcu", "22": "Heapsort", "23": "Ranking jak sortowanie", "25": "Czy da się szybciej niż n log n?", "26": "Sortowanie pozycyjne (radix sort)", "27": "Częsty błąd: „radix łamie granicę n log n”"}, "mod": {"kopiec": "Kopiec na żywo", "radix": "Przegródki", "ranking": "Ranking parami", "sortownia": "Sortownia", "waga": "Waga szalkowa"}, "korzen": "sortowanie", "puste": ["wstawianie", "scalanie", "kopiec", "granica", "radix", "prawie"], "W": {"sortowanie": {"x": 500, "y": 45, "l": ["Sortowanie"], "r": ["sortowan"], "slajdy": [6], "mod": ["sortownia"], "def": "Ułożenie elementów w kolejności według klucza. Algorytmy różnią się czasem, pamięcią, stabilnością i zachowaniem na danych prawie posortowanych.", "ks": ["p6", "pb1"]}, "ranking": {"x": 110, "y": 45, "l": ["Ranking", "(porównania parami)"], "r": ["ranking", "parami", "thurstone"], "slajdy": [23], "mod": ["ranking"], "def": "Metoda porównań parami (Thurstone 1927). Algorytm sortujący wystarczy, o ile preferencje są przechodnie; ludzkie bywają nieprzechodnie (Tversky 1969).", "ks": ["p23"]}, "wybor": {"x": 110, "y": 170, "l": ["Przez wybór", "O(n²)"], "r": ["wybor", "selection"], "slajdy": [8], "mod": ["sortownia"], "def": "Szukaj najmniejszego elementu w nieposortowanej części i przestaw go na początek. Zawsze ok. n²/2 porównań.", "ks": ["p8"]}, "wstawianie": {"x": 300, "y": 170, "l": ["Przez wstawianie", "O(n²)"], "r": ["wstawian", "insertion"], "slajdy": [9, 10, 11], "mod": ["sortownia"], "def": "Wstawiaj kolejne elementy na właściwe miejsce w posortowanej części, jak karty w ręce. Najgorzej O(n²), dla danych prawie posortowanych prawie O(n).", "ks": ["p9"]}, "scalanie": {"x": 500, "y": 170, "l": ["Przez scalanie", "O(n log n)"], "r": ["scalan", "merge"], "slajdy": [13, 14, 15], "mod": ["sortownia"], "def": "Podziel listę na pół, posortuj połowy rekurencyjnie i scal. Zawsze O(n log n), ale potrzebuje dodatkowej pamięci.", "ks": ["p13"]}, "quicksort": {"x": 700, "y": 170, "l": ["Quicksort", "średnio O(n log n)"], "r": ["quick", "szybki", "szybkie"], "slajdy": [16, 17], "mod": ["sortownia"], "def": "Wybierz element osiowy, rozdziel na mniejsze i większe, posortuj części. Średnio bardzo szybki, w najgorszym przypadku O(n²).", "ks": ["p16", "pb2"]}, "radix": {"x": 900, "y": 170, "l": ["Sortowanie pozycyjne", "(radix)"], "r": ["pozycyjn", "radix", "przegrod"], "slajdy": [26, 27], "mod": ["radix"], "def": "Rozkłada klucze do przegródek cyfra po cyfrze, bez porównywania elementów. Czas zależy od liczby cyfr i rozmiaru alfabetu.", "ks": ["p26"]}, "prawie": {"x": 300, "y": 300, "l": ["Dane prawie", "posortowane"], "r": ["prawie posort", "prawie"], "slajdy": [11], "mod": ["sortownia"], "def": "Tylko kilka elementów nie na miejscu. Wstawianie robi wtedy mało przesunięć, więc działa niemal liniowo.", "ks": ["p11"]}, "dziel": {"x": 600, "y": 300, "l": ["Dziel i zwyciężaj", "(W7)"], "r": ["dziel", "zwyciez"], "slajdy": [13, 16], "mod": ["sortownia"], "def": "Strategia z W7: podział na mniejsze podproblemy rozwiązywane rekurencyjnie. Scalanie dzieli „łatwo”, a scala z wysiłkiem; quicksort odwrotnie.", "ks": ["p13"]}, "granica": {"x": 890, "y": 300, "l": ["Granica", "≈ n log₂ n porównań"], "r": ["granic", "n log n", "dolna"], "slajdy": [25, 27], "mod": ["waga"], "def": "Sortowanie wyłącznie przez porównania potrzebuje w najgorszym przypadku co najmniej ⌈log₂ n!⌉ ≈ n log₂ n porównań: tyle pytań tak/nie wskazuje jedną z n! kolejności.", "ks": ["p25"]}, "kolejka": {"x": 110, "y": 300, "l": ["Kolejka", "priorytetowa"], "r": ["kolejka priorytet", "priorytet"], "slajdy": [19], "mod": ["kopiec"], "def": "Wstaw element; wyjmij element o najwyższym priorytecie. Przyda się w W10 (Dijkstra) i W11 (planista procesora).", "ks": ["p19"]}, "kopiec": {"x": 110, "y": 430, "l": ["Kopiec binarny"], "r": ["kopiec", "kopc", "heap"], "slajdy": [20, 21], "mod": ["kopiec"], "def": "Drzewo zapisane w tablicy: rodzic nie mniejszy niż dzieci. Wstawianie i wyjmowanie maksimum w czasie O(log n).", "ks": ["p20"]}, "heapsort": {"x": 330, "y": 430, "l": ["Heapsort", "O(n log n)"], "r": ["heapsort", "przez kopcowanie", "kopcow"], "slajdy": [22], "mod": ["kopiec"], "def": "Zbuduj kopiec z tablicy i wyjmuj maksimum n razy. O(n log n) i w miejscu, bez dodatkowej pamięci.", "ks": ["p22"]}, "stabil": {"x": 160, "y": -80, "l": ["Sortowanie stabilne"], "r": ["stabiln"], "ks": ["p6", "pb1"], "slajdy": [6], "mod": [], "def": "Elementy o równych kluczach zachowują wzajemną kolejność. Dzięki temu możesz sortować najpierw według mniej ważnego klucza, potem według ważniejszego."}, "timsort": {"x": 500, "y": -80, "l": ["Timsort", "(sorted w Pythonie)"], "r": ["timsort"], "ks": ["p11", "pb1"], "slajdy": [11], "mod": [], "def": "Algorytm funkcji sorted i metody sort. Łączy scalanie z wstawianiem i jest stabilny. Uwaga: sort_values w pandas domyślnie stabilny nie jest."}, "os": {"x": 740, "y": 430, "l": ["Losowa oś, podział", "w miejscu (Lomuto)"], "r": ["losowa os", "lomuto"], "rw": ["losow"], "ks": ["p17", "pb2"], "slajdy": [16, 17], "mod": [], "def": "Podział Lomuto przerzuca mniejsze elementy na początek tej samej tablicy. Losowa oś sprawia, że koszt nie zależy od kolejności danych; nie pomaga, gdy wszystkie są równe."}, "qselect": {"x": 740, "y": 565, "l": ["Szybki wybór", "(quickselect)"], "r": ["szybkiego wybor", "szybki wybor", "quickselect"], "ks": ["pb3"], "slajdy": [], "mod": [], "def": "Dzieli listę jak quicksort, ale dalej szuka tylko w części, w której leży szukany element. Średnio O(n).", "poza": true}, "mediana": {"x": 410, "y": 565, "l": ["Mediana", "i k-ty element"], "r": ["mediana", "k ty element"], "ks": ["pb3"], "slajdy": [], "mod": [], "def": "Mediana to środkowy element posortowanej listy, a k-ty element stałby na miejscu k. Na medianę słabo wpływają pojedyncze bardzo długie czasy reakcji.", "poza": true}}, "K": [["sortowanie", "wybor", "proste:", {"e": [-20, -6]}], ["sortowanie", "wstawianie", "proste:", {"e": [-8, 0]}], ["sortowanie", "scalanie", "szybkie:"], ["sortowanie", "quicksort", "szybkie:", {"e": [8, 0]}], ["sortowanie", "radix", "bez porównań:", {"e": [24, -6]}], ["ranking", "wybor", "pełny plan\npar jak"], ["wstawianie", "prawie", "szybkie dla"], ["scalanie", "dziel", "stosuje", {"e": [-26, 0]}], ["quicksort", "dziel", "też stosuje", {"e": [34, 0]}], ["kopiec", "kolejka", "realizuje"], ["kopiec", "heapsort", "napędza"], ["heapsort", "granica", "osiąga", {"t": 0.62, "e": [0, 12]}], ["radix", "granica", "omija"], ["sortowanie", "timsort", "w Pythonie robi"], ["timsort", "stabil", "to"], ["quicksort", "os", "przyspiesza", {"t": 0.3, "e": [44, 0]}], ["qselect", "os", "też stosuje"], ["qselect", "mediana", "znajduje"]], "ksiazka": "skrypt/w08.html", "ksT": {"p6": "Problem sortowania", "pb1": "Sortowanie w Pythonie i w tabelach danych", "p23": "Ranking jak sortowanie", "p8": "Sortowanie przez wybór", "p9": "Sortowanie przez wstawianie", "p13": "Sortowanie przez scalanie", "p16": "Sortowanie szybkie", "pb2": "Quicksort w miejscu: podział Lomuto i losowa oś", "p26": "Sortowanie pozycyjne", "p11": "Koszt wstawiania", "p25": "Granica n log n", "p19": "Kolejka priorytetowa", "p20": "Kopiec binarny", "p22": "Sortowanie przez kopcowanie", "p17": "Koszt sortowania szybkiego", "pb3": "Mediana, k-ty element i najlepsze wyniki"}, "widok": {"calosc": "0 -125 1000 740", "wyklad": "0 -125 1000 605"}});
 </script>
 </body>
 </html>
