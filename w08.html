@@ -498,7 +498,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
     <a href="skrypt/w08.html"><svg aria-hidden="true"><use href="#i-ksiazka"/></svg><span><b>Podręcznik, rozdział 8</b> <small>Tekst do czytania, zadania z odpowiedziami</small></span></a>
   </div>
   <div class="grid2">
-    <a class="tile" href="#sortownia"><span class="num">1</span><h3>Sortownia</h3><p>Pięć algorytmów z wykładu na tych samych danych, krok po kroku: co porównują, co przestawiają i ile ich to kosztuje. Na końcu wszystkie naraz, także dla tysiąca liczb.</p><div class="meta">ok. 10 min · slajdy od „Sortowania przez wybór” do „Ile kosztuje quicksort?”</div></a>
+    <a class="tile" href="#sortownia"><span class="num">1</span><h3>Sortownia</h3><p>Pięć algorytmów z wykładu na tych samych danych, krok po kroku: co porównują, co przestawiają i ile ich to kosztuje. Możesz też posłuchać, jak sortują. Na końcu wszystkie naraz, także dla tysiąca liczb.</p><div class="meta">ok. 10 min · slajdy od „Sortowania przez wybór” do „Ile kosztuje quicksort?”</div></a>
     <a class="tile" href="#kopiec"><span class="num">2</span><h3>Kopiec na żywo</h3><p>Kopiec jako drzewo i jako tablica jednocześnie. Wstawiaj, wyjmuj maksimum i patrz, jak elementy przesiewają się w górę i w dół. Kolejne maksima układają się w heapsort.</p><div class="meta">ok. 6 min · slajdy od „Kolejki priorytetowej” do „Heapsort”</div></a>
     <a class="tile" href="#ranking"><span class="num">3</span><h3>Ranking parami</h3><p>Porównaj sześć rzeczy parami, jak w metodzie Thurstone’a. Czy Twoje wybory są przechodnie? Co zrobią z nimi dwa różne algorytmy sortujące?</p><div class="meta">ok. 5 min · slajd „Ranking jak sortowanie”</div></a>
     <a class="tile" href="#waga"><span class="num">4</span><h3>Waga szalkowa</h3><p>Ułóż ukryte odważniki od najlżejszego, ważąc je parami. Licznik pokazuje, ile kolejności jest jeszcze możliwych. Czy zejdziesz do dolnej granicy ⌈log₂ n!⌉?</p><div class="meta">ok. 6 min · slajd „Czy da się szybciej niż n log n?”</div></a>
@@ -585,6 +585,11 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
       <button type="button" class="btn ghost small" id="soNowe">Nowe dane</button>
       <span class="speed"><label for="soTempo">tempo</label><input type="range" id="soTempo" min="1" max="10" value="5"></span>
     </div>
+    <div class="ctrl">
+      <label style="font-weight:400"><input type="checkbox" id="soDzwiek"> dźwięk</label>
+      <span class="speed" id="soVolBox" hidden><label for="soVol">głośność</label><input type="range" id="soVol" min="0" max="100" value="50"></span>
+    </div>
+    <p class="small muted" id="soDzOpis" hidden>Wyższy słupek to wyższy ton. Porównanie to dwa krótkie, miękkie tony, jeden po drugim, a zapis ma ostrzejsze brzmienie. Na końcu usłyszysz całą posortowaną tablicę. W słuchawkach zacznij cicho.</p>
     <div class="slupki" id="soSlupki" aria-hidden="true"></div>
     <div class="legenda"><span><i class="lg-cmp"></i>porównywane</span><span><i class="lg-zap"></i>zapis do tablicy</span><span><i class="lg-fix"></i>na swoim miejscu</span><span id="soLgOs"><i class="lg-os"></i>element osiowy</span></div>
     <p class="statusl" id="soStatus" aria-live="polite"></p>
@@ -623,6 +628,10 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
       <li>Który algorytm robi najmniej zapisów? Kiedy to ważne?
         <details class="odp"><summary>Wskazówka</summary><div>Porównaj kolumnę „zapisy do tablicy” w tabeli „Wszystkie naraz”.</div></details>
         <details class="odp"><summary>Odpowiedź</summary><div>Najmniej zapisów robi sortowanie przez wybór: najwyżej n − 1 zamian, czyli 2(n − 1) zapisów (dla n = 1000 poniżej 2000, a pozostałe algorytmy robią ich ok. 10 000 lub więcej). To ważne, gdy zapis jest dużo droższy od porównania, np. w pamięci flash, która zużywa się od zapisów, albo gdy przestawia się duże, ciężkie rekordy.</div></details>
+      </li>
+      <li>Włącz dźwięk, ustaw szybkie tempo i zamknij oczy. Po czym odróżnisz sortowanie przez wybór od sortowania przez scalanie? Bez dźwięku: obserwuj, które słupki są podświetlane.
+        <details class="odp"><summary>Wskazówka</summary><div>Jak długie są przebiegi po tablicy i jak często słychać zapis?</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Sortowanie przez wybór to długie serie porównań, w których wraca ten sam ton (dotychczasowe minimum), a zapis trafia się rzadko. Każda seria jest krótsza od poprzedniej. Scalanie to krótkie, rosnące melodie: najpierw z dwóch dźwięków, potem z coraz większej ich liczby, bo zapisuje kolejne scalone fragmenty od najmniejszego elementu do największego.</div></details>
       </li>
     </ol>
   </div>
@@ -1186,7 +1195,7 @@ function zdarzenia(alg, A0, Q = false) {
       E.push({ t: 'info', txt: (Q ? '' : `klucz = A[${i}] = ${k}. Wsuwamy go do posortowanego fragmentu A[0..${i - 1}].`), i, lo: 0, hi: i });
       for (;;) {
         if (j < 0) break;
-        cmp(j, i, (Q ? '' : `A[${j}] = ${A[j]} > klucz = ${k}? ${A[j] > k ? 'Tak — przesuwamy w prawo.' : 'Nie — klucz wstawiamy za nim.'}`), { lo: 0, hi: i });
+        cmp(j, i, (Q ? '' : `A[${j}] = ${A[j]} > klucz = ${k}? ${A[j] > k ? 'Tak — przesuwamy w prawo.' : 'Nie — klucz wstawiamy za nim.'}`), { lo: 0, hi: i, w: [A[j], k] });
         if (!(A[j] > k)) break;
         set(j + 1, A[j], (Q ? '' : `A[${j + 1}] ← A[${j}] = ${A[j]}`), { lo: 0, hi: i });
         j--;
@@ -1203,7 +1212,7 @@ function zdarzenia(alg, A0, Q = false) {
       E.push({ t: 'info', txt: (Q ? '' : `Scalamy L = [${L.join(', ')}] i P = [${P.join(', ')}].`), lo, hi });
       let i = 0, j = 0, k = lo;
       while (i < L.length && j < P.length) {
-        cmp(k, -1, (Q ? '' : `L[${i}] = ${L[i]} ≤ P[${j}] = ${P[j]}? ${L[i] <= P[j] ? 'Tak — bierzemy z L.' : 'Nie — bierzemy z P.'}`), { lo, hi });
+        cmp(k, -1, (Q ? '' : `L[${i}] = ${L[i]} ≤ P[${j}] = ${P[j]}? ${L[i] <= P[j] ? 'Tak — bierzemy z L.' : 'Nie — bierzemy z P.'}`), { lo, hi, w: [L[i], P[j]] });
         if (L[i] <= P[j]) set(k++, L[i++], (Q ? '' : `A[${k - 1}] ← ${L[i - 1]}`), { lo, hi });
         else set(k++, P[j++], (Q ? '' : `A[${k - 1}] ← ${P[j - 1]}`), { lo, hi });
       }
@@ -1268,8 +1277,37 @@ function dane(rodzaj, n) {
 /* ═════════════════════ Ćwiczenie 1: Sortownia ═════════════════════ */
 const Sortownia = (() => {
   let alg = 'wstawianie', rodzaj = 'losowe', n = 12, A0 = [], E = [], p = 0, A = [], fixy = new Set(), timer = null, c = 0, z = 0;
+  /* Dźwięk: wartość → wysokość tonu, dwie oktawy (220–880 Hz) w równych odstępach muzycznych */
+  let ctx = null, szyna = null;
+  const wys = (v) => 220 * 2 ** (2 * (v - 1) / Math.max(1, n - 1));
+  const glosno = () => (Number($('#soVol').value) / 100) ** 2 * .5;
+  function wlaczDzwiek() {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return false;
+    try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch { /* tylko Safari */ }
+    if (!ctx) ctx = new AC();
+    ctx.resume(); return true;
+  }
+  function ucisz() { if (szyna) { szyna.gain.setTargetAtTime(0, ctx.currentTime, .01); const s = szyna; setTimeout(() => s.disconnect(), 120); szyna = null; } }
+  function nuty(lista, dl, ostry) {
+    if (!$('#soDzwiek').checked || !ctx || !lista.length) return;
+    if (!szyna) { szyna = ctx.createGain(); szyna.gain.value = glosno(); szyna.connect(ctx.destination); }
+    const t0 = ctx.currentTime + .005, d = dl / lista.length;
+    lista.forEach((v, i) => {
+      const o = ctx.createOscillator(), g = ctx.createGain(), t = t0 + i * d;
+      o.type = ostry ? 'triangle' : 'sine'; o.frequency.value = wys(v);
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(ostry ? .5 : .3, t + Math.min(.008, d / 4)); g.gain.linearRampToValueAtTime(0, t + d * .95);
+      o.connect(g).connect(szyna); o.start(t); o.stop(t + d);
+    });
+  }
+  const dlKroku = () => Math.min(.22, .8 / Number($('#soTempo').value));
+  function zagraj(e) {
+    if (e.t === 'cmp') nuty(e.w || [A[e.i], A[e.j]], dlKroku(), false);
+    else if (e.t === 'set') nuty([e.v], dlKroku() * .7, true);
+    else if (e.t === 'swap') nuty([A[e.i], A[e.j]], dlKroku(), true);
+  }
   function przygotuj(noweDane) {
-    stop();
+    stop(); ucisz();
     if (noweDane) A0 = dane(rodzaj, n);
     E = zdarzenia(alg, A0).E; p = 0; A = [...A0]; fixy = new Set(); c = 0; z = 0;
     $('#soKw').textContent = liczba(n * (n - 1) / 2);
@@ -1305,16 +1343,16 @@ const Sortownia = (() => {
       if (e.t === 'swap') { [A[e.i], A[e.j]] = [A[e.j], A[e.i]]; z += 2; }
       $('#soStatus').textContent = e.txt;
       while (p < E.length && E[p].t === 'fix') fixy.add(E[p++].i);
-      rysuj(e); return true;
+      rysuj(e); zagraj(e); return true;
     }
     koniec(); return false;
   }
   function koniec() {
     stop();
     $('#soStatus').textContent = `Posortowane: [${A.join(', ')}]. Porównań: ${liczba(c)}, zapisów: ${liczba(z)}.`;
-    rysuj(null);
+    rysuj(null); nuty(A, Math.max(.8, Math.min(2, n * .06)), false);
   }
-  function doKonca() { stop(); while (p < E.length) { const e = E[p++]; if (e.t === 'fix') fixy.add(e.i); else if (e.t === 'cmp') c++; else if (e.t === 'set') { A[e.i] = e.v; z++; } else if (e.t === 'swap') { [A[e.i], A[e.j]] = [A[e.j], A[e.i]]; z += 2; } } koniec(); }
+  function doKonca() { stop(); ucisz(); while (p < E.length) { const e = E[p++]; if (e.t === 'fix') fixy.add(e.i); else if (e.t === 'cmp') c++; else if (e.t === 'set') { A[e.i] = e.v; z++; } else if (e.t === 'swap') { [A[e.i], A[e.j]] = [A[e.j], A[e.i]]; z += 2; } } koniec(); }
   function stop() { clearInterval(timer); timer = null; $('#soGraj').textContent = 'Uruchom'; }
   function graj() {
     if (timer) { stop(); return; }
@@ -1351,12 +1389,18 @@ const Sortownia = (() => {
     $('#soKoniec').addEventListener('click', doKonca);
     $('#soNowe').addEventListener('click', () => przygotuj(true));
     $('#soTempo').addEventListener('input', () => { if (timer) { stop(); graj(); } });
+    $('#soDzwiek').addEventListener('change', () => {
+      const t = $('#soDzwiek').checked && wlaczDzwiek(); $('#soDzwiek').checked = t; $('#soVolBox').hidden = $('#soDzOpis').hidden = !t; if (!t) ucisz();
+    });
+    $('#soVol').addEventListener('input', () => { if (szyna) szyna.gain.setTargetAtTime(glosno(), ctx.currentTime, .02); });
+    document.addEventListener('visibilitychange', () => { if (document.hidden) { stop(); ucisz(); } });
     $('#soPorTe').addEventListener('click', porownajTe);
     $('#soPor100').addEventListener('click', () => porownajDuze(100));
     $('#soPor1000').addEventListener('click', () => porownajDuze(1000));
+    $('#soDzwiek').checked = false;
     przygotuj(true); porownajTe();
   }
-  return { init, wyjscie: stop };
+  return { init, wyjscie: () => { stop(); ucisz(); } };
 })();
 
 /* ═════════════════════ Ćwiczenie 2: Kopiec ═════════════════════ */
