@@ -170,7 +170,8 @@ sub, sup { font-size: .72em; }
 figure.rys > div, figure.rys > img { background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 6px; }
 figure.rys { overflow-x: auto; }
 figure.rys img { display: block; max-width: 100%; height: auto; margin: 0 auto; }
-@media (max-width: 560px) { figure.rys img { max-width: none; width: 540px; } .m { white-space: normal; } }
+figure.rys.ilu img { width: 100%; }
+@media (max-width: 560px) { figure.rys:not(.ilu) img { max-width: none; width: 540px; } .m { white-space: normal; } }
 img.mimg { vertical-align: baseline; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) img.mimg { filter: invert(1) hue-rotate(180deg); } }
 :root[data-theme="dark"] img.mimg { filter: invert(1) hue-rotate(180deg); }
