@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Podręcznik do wykładu · Wprowadzenie do informatyki</title>
+<meta name="description" content="Podręcznik do przedmiotu Wprowadzenie do informatyki (SWPS): dwanaście rozdziałów z rysunkami, kodem w Pythonie, zadaniami i odpowiedziami.">
+<!-- Plik generowany: python3 _narzedzia/skrypt_spis.py (folder WdI). Nie edytować ręcznie. -->
+<style>
+:root {
+  --bg: #f6f7f9; --surface: #ffffff; --surface-2: #f3f5f8; --border: #dfe3e8;
+  --text: #1a1a1a; --text-2: #4b5563; --muted: #6b7280;
+  --accent: #1f4e79; --accent-ink: #ffffff; --accent-soft: #e8eef5;
+  --bad: #b3403d; --bad-soft: #fbeceb; --good: #2e7d5b; --good-soft: #e7f3ed;
+  --amber: #9a6413; --amber-soft: #fbf3e4;
+  --s1: #2a78d6; --s2: #eb6834; --grid: #e5e7eb;
+  --hl: #ffd166; --hl-ink: #1a1a1a;
+  --head-bg: #1f4e79; --head-ink: #ffffff;
+  --radius: 10px; --violet: #6d5a8c; --violet-soft: #f1edf6;
+  --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, "DejaVu Sans Mono", monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111418; --surface: #16191d; --surface-2: #1d2228; --border: #2c333b;
+    --text: #eceff3; --text-2: #b8c0ca; --muted: #8b95a1;
+    --accent: #7fb0e0; --accent-ink: #0b1520; --accent-soft: #1c2a39;
+    --bad: #f08a87; --bad-soft: #3a1f1f; --good: #6cc49a; --good-soft: #17302a;
+    --amber: #e6b25c; --amber-soft: #33281a;
+    --s1: #3987e5; --s2: #d95926; --grid: #2a3038;
+    --hl: #e0b34a; --hl-ink: #111418;
+    --head-bg: #182a3f; --head-ink: #eceff3; --violet: #b7a6d6; --violet-soft: #29233a;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111418; --surface: #16191d; --surface-2: #1d2228; --border: #2c333b;
+  --text: #eceff3; --text-2: #b8c0ca; --muted: #8b95a1;
+  --accent: #7fb0e0; --accent-ink: #0b1520; --accent-soft: #1c2a39;
+  --bad: #f08a87; --bad-soft: #3a1f1f; --good: #6cc49a; --good-soft: #17302a;
+  --amber: #e6b25c; --amber-soft: #33281a;
+  --s1: #3987e5; --s2: #d95926; --grid: #2a3038;
+  --hl: #e0b34a; --hl-ink: #111418;
+  --head-bg: #182a3f; --head-ink: #eceff3; --violet: #b7a6d6; --violet-soft: #29233a;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 64px; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 17.5px/1.65 var(--font); }
+a { color: var(--accent); }
+.wrap { max-width: 760px; margin: 0 auto; padding: 0 18px; }
+.top { background: var(--head-bg); color: var(--head-ink); position: sticky; top: 0; z-index: 20; }
+.top .bar { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; padding-top: 9px; padding-bottom: 9px; max-width: 1000px; }
+.top a { color: inherit; text-decoration: none; font-size: .88rem; opacity: .85; white-space: nowrap; }
+.top a:hover, .top a:focus-visible { opacity: 1; text-decoration: underline; }
+.top .brand { font-weight: 600; font-size: .95rem; opacity: 1; margin-right: auto; white-space: normal; }
+main { padding-top: 28px; padding-bottom: 48px; }
+.kicker { font-size: .85rem; color: var(--muted); letter-spacing: .04em; text-transform: uppercase; margin: 0; }
+h1 { font-size: 2rem; line-height: 1.2; margin: .15em 0 .2em; }
+h1 .nr { color: var(--accent); }
+.pod { color: var(--text-2); font-size: 1.12rem; margin: 0 0 1.2em; }
+h2 { font-size: 1.45rem; line-height: 1.3; margin: 2.3em 0 .7em; padding-bottom: .25em; border-bottom: 2px solid var(--accent); }
+h2 .nr, h3 .nr { color: var(--accent); margin-right: .25em; }
+h3 { font-size: 1.15rem; margin: 1.8em 0 .5em; }
+h4 { margin: 1em 0 .3em; font-size: 1rem; }
+p { margin: 0 0 .85em; text-wrap: pretty; }
+ul, ol { margin: 0 0 .85em; padding-left: 1.4em; }
+li { margin: .2em 0; }
+code { font-family: var(--mono); font-size: .88em; background: var(--surface-2); padding: 1px 4px; border-radius: 4px; overflow-wrap: anywhere; }
+pre.kod { background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; overflow-x: auto; margin: .6em 0 1em; }
+pre.kod code { background: none; padding: 0; font-size: .86rem; overflow-wrap: normal; }
+.small { font-size: .86rem; }
+.muted { color: var(--muted); }
+.maly { font-size: .9em; color: var(--text-2); }
+.spis { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 10px 16px; margin: 16px 0 8px; }
+.spis summary { cursor: pointer; font-weight: 600; color: var(--accent); }
+.spis > ol { margin: .5em 0 .2em; list-style: none; padding-left: 0; }
+.spis ol ol { font-size: .93rem; margin: .1em 0 .4em; list-style: none; padding-left: 1.6em; }
+.jak { border-left: 3px solid var(--border); padding: 2px 0 2px 14px; font-size: .92rem; color: var(--text-2); margin: 1em 0; }
+.jak p { margin: 0 0 .4em; } .jak p:last-child { margin: 0; }
+/* fragment tekstu odpowiadający jednemu slajdowi; numer slajdu na marginesie */
+.fr { position: relative; }
+.marg { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px 8px; margin: 0 0 .2em; }
+.sl { font-size: .76rem; color: var(--muted); text-decoration: none; white-space: nowrap; border-bottom: 1px dotted var(--muted); }
+.sl:hover, .sl:focus-visible { color: var(--accent); border-color: var(--accent); }
+.rozwl { font-size: .72rem; padding: 1px 8px; border-radius: 99px; background: var(--surface-2); color: var(--muted); font-weight: 600; white-space: nowrap; }
+.plak { font-size: .72rem; padding: 1px 8px; border-radius: 99px; background: var(--violet-soft); color: var(--violet); font-weight: 600; white-space: nowrap; }
+@media (min-width: 1080px) {
+  .marg { position: absolute; right: calc(100% + 20px); top: .35em; width: 150px; flex-direction: column; align-items: flex-end; margin: 0; }
+  .marg .plak { white-space: normal; text-align: right; }
+}
+.ramka { border-left: 4px solid var(--rk); background: var(--rk-soft); border-radius: 0 8px 8px 0; padding: 8px 14px; margin: .9em 0 1.1em; }
+.ramka > :last-child { margin-bottom: 0; }
+.ramka .rl, .akson .rl { color: var(--rk); font-size: .76rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; margin-bottom: .25em; }
+.ramka .rl { display: block; }
+.ramka .rl .rn { text-transform: none; letter-spacing: 0; font-size: .82rem; }
+.ramka.def { --rk: var(--accent); --rk-soft: var(--accent-soft); }
+.ramka.prz { --rk: var(--muted); --rk-soft: var(--surface-2); }
+.ramka.uw { --rk: var(--bad); --rk-soft: var(--bad-soft); }
+.ramka.zas { --rk: var(--violet); --rk-soft: var(--violet-soft); }
+.ramka.most { --rk: var(--good); --rk-soft: var(--good-soft); }
+.ramka.pyt { --rk: var(--amber); --rk-soft: var(--amber-soft); }
+details.odp { margin: .5em 0 .1em; }
+details.odp summary { cursor: pointer; color: var(--amber); font-weight: 600; font-size: .9rem; }
+details.odp > div { color: var(--text-2); font-size: .95rem; margin: .35em 0 .2em; }
+details.odp > div > :last-child { margin-bottom: 0; }
+.teza { text-align: center; font-size: 1.15rem; background: var(--surface-2); border-radius: 8px; padding: 10px; margin: .6em 0 1em; overflow-x: auto; }
+figure { margin: 1em 0 1.2em; }
+figure, .tab, .fr > *, .akson > div { min-width: 0; max-width: 100%; }
+figcaption { font-size: .86rem; color: var(--text-2); margin-top: .4em; }
+figcaption .nr { font-weight: 700; color: var(--text); }
+figure.tabela figcaption { margin: 0 0 .4em; }
+.tab { overflow-x: auto; }
+table { border-collapse: collapse; font-size: .93rem; min-width: 60%; }
+th, td { text-align: left; padding: 5px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { color: var(--accent); border-bottom: 2px solid var(--accent); background: var(--surface-2); }
+td.pr, th.pr { text-align: right; } td.sr, th.sr { text-align: center; }
+td.gl { background: var(--accent); color: #fff; font-weight: 700; border-radius: 4px; }
+.m { white-space: nowrap; }
+.m i, .mblok i { font-family: "Cambria Math", "STIX Two Math", "Times New Roman", serif; font-size: 1.08em; }
+.mt { font-style: normal; }
+.mblok { text-align: center; margin: .5em 0 .8em; overflow-x: auto; }
+.frac { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; margin: 0 .15em; }
+.frac > span:first-child { border-bottom: 1px solid currentColor; padding: 0 .2em; }
+.frac > span:last-child { padding: 0 .2em; }
+sub, sup { font-size: .72em; }
+figure.rys > div, figure.rys > img { background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 6px; }
+figure.rys { overflow-x: auto; }
+figure.rys img { display: block; max-width: 100%; height: auto; margin: 0 auto; }
+@media (max-width: 560px) { figure.rys img { max-width: none; width: 540px; } .m { white-space: normal; } }
+img.mimg { vertical-align: middle; background: #fff; border-radius: 3px; }
+.akson { --rk: var(--accent); display: flex; gap: 12px; align-items: flex-start; font-size: .93rem; color: var(--text-2); margin: 1em 0; }
+.akson > img { flex: none; width: 44px; height: auto; }
+.legmin { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: .5em 0 .2em; }
+.legmin .lm { display: inline-flex; align-items: center; gap: 6px; font-size: .85rem; }
+.legmin .lm img { width: 40px; height: auto; }
+.lm.m-neutralna b { color: var(--accent); } .lm.m-zadowolona b { color: var(--good); } .lm.m-zdziwiona b { color: var(--amber); } .lm.m-ostrzegajaca b { color: var(--bad); }
+.akson.m-zadowolona { --rk: var(--good); } .akson.m-zdziwiona { --rk: var(--amber); } .akson.m-ostrzegajaca { --rk: var(--bad); }
+.akson > div { border: 1px solid var(--border); background: var(--surface); border-radius: 4px 12px 12px 12px; padding: 7px 12px; }
+.cwicz { display: grid; gap: 8px; margin: .8em 0 1em; }
+.karta { display: block; text-decoration: none; color: inherit; border: 1px solid var(--accent); background: var(--accent-soft); border-radius: 8px; padding: 8px 13px; }
+.karta:hover, .karta:focus-visible { border-width: 2px; padding: 7px 12px; }
+.karta .et { display: block; font-size: .72rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--accent); }
+.karta strong { display: block; color: var(--accent); }
+.karta .op { display: block; font-size: .9rem; color: var(--text-2); }
+.karta .meta { display: block; font-size: .78rem; color: var(--muted); margin-top: 2px; }
+a.poj { text-decoration: none; border-bottom: 1px dotted var(--accent); }
+a.poj strong { color: var(--accent); }
+a.wref { text-decoration: none; border-bottom: 1px dotted var(--accent); font-weight: 600; }
+sup.przyp a { text-decoration: none; font-weight: 600; padding: 0 1px; }
+ol.przypisy { font-size: .88rem; color: var(--text-2); }
+ul.moduly li { margin: .35em 0; }
+.stopka { margin-top: 36px; font-size: .9rem; color: var(--muted); border-top: 1px solid var(--border); padding-top: 12px; }
+@media (max-width: 560px) { body { font-size: 16.5px; } h1 { font-size: 1.55rem; } h2 { font-size: 1.3rem; } }
+@media print { .top, .spis, .cwicz, .marg { display: none; } body { background: #fff; } details.odp { display: none; } }
+.przedmowa { margin: 1.2em 0 1.6em; }
+.przedmowa h3 { margin-top: 1em; }
+.znak { font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); border: 1px solid var(--border); border-radius: 6px; padding: 0 6px; white-space: nowrap; }
+.rozdz { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 16px; margin: 0 0 12px; }
+.rozdz h3 { margin: 0; font-size: 1.12rem; }
+.rozdz h3 a { color: var(--text); text-decoration: none; }
+.rozdz h3 a:hover { text-decoration: underline; }
+.rozdz h3 .nr { color: var(--accent); margin-right: .3em; }
+.rozdz .pod { font-size: .95rem; margin: .15em 0 .4em; }
+.rozdz .meta { font-size: .85rem; color: var(--muted); margin: 0 0 .3em; }
+.rozdz details summary { cursor: pointer; color: var(--accent); font-size: .92rem; }
+.rozdz details ol { list-style: none; padding-left: 0; margin: .4em 0 .2em; font-size: .93rem; }
+.rozdz details ol ol { padding-left: 1.6em; margin: .1em 0 .3em; }
+.rozdz details li { margin: .12em 0; }
+.rozdz .pw { margin-left: .4em; }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="#top">Skrypt · spis treści</a>
+    <a href="../index.html">Wszystkie wykłady</a>
+  </div>
+</header>
+<main class="wrap" id="top">
+<p class="kicker">Wprowadzenie do informatyki</p>
+<h1>Podręcznik do wykładu</h1>
+<p class="pod">Od informacji i jej kodowania, przez maszynę i algorytmy, do systemów operacyjnych i sieci</p>
+<section class="przedmowa">
+<h2>Przedmowa</h2>
+<p>Ta książka towarzyszy wykładowi „Wprowadzenie do informatyki” na kierunku Psychologia i informatyka. Każdy z dwunastu rozdziałów odpowiada jednemu wykładowi i powstaje z tego samego pliku co slajdy, więc treść książki i wykładu się nie rozjeżdża. Książkę da się jednak czytać bez slajdów: każdy rozdział zaczyna się od wstępu, prowadzi myśl ciągłym tekstem i kończy podsumowaniem.</p>
+<p>Rozdziały są dłuższe niż wykład. Podrozdziały oznaczone <span class="znak">poza wykładem</span> rozwijają temat: pokazują kod w Pythonie, uzasadniają, dlaczego algorytm działa, albo łączą informatykę z psychologią. Nie trzeba ich czytać przy pierwszej lekturze, ale pomagają zrozumieć, skąd biorą się wnioski z wykładu.</p>
+<h3>Jak czytać</h3>
+<ul>
+<li>Zadania w tekście i w dziale „Zadania do rozdziału” mają odpowiedzi zwinięte pod przyciskiem. Spróbuj najpierw samodzielnie, najlepiej na kartce albo w notatniku Jupyter.</li>
+<li>Zadania na końcu rozdziału są ułożone od prostych do trudniejszych. Większość wyników sprawdzisz w Pythonie funkcjami z rozdziału.</li>
+<li>Numer slajdu przy akapicie otwiera ten slajd w PDF. Pogrubione pojęcia prowadzą do mapy pojęć wykładu, a skróty „W3”, „W7” do innych wykładów.</li>
+<li>Ramki mają stałe znaczenie: „Uwaga — częsty błąd” opisuje błędną intuicję, „Zastrzeżenie” mówi, gdzie kończy się analogia albo uproszczenie, a „Psychologia ↔ informatyka” łączy temat z badaniami psychologicznymi.</li>
+<li>Fragmenty oznaczone „NST: do samodzielnej pracy” są pomijane na zajęciach niestacjonarnych, ale obowiązują. Fragmenty „dla chętnych” poszerzają materiał.</li>
+<li>Każdy rozdział kończy lista ćwiczeń interaktywnych na stronie przedmiotu. Najlepiej robić je zaraz po przeczytaniu fragmentu, którego dotyczą.</li>
+</ul>
+<p>Liczby w książce są przeliczone w kodzie, a uproszczenia są zaznaczone. Jeśli mimo to znajdziesz błąd albo niejasność, zgłoś je prowadzącemu.</p>
+</section>
+<h2>Spis treści</h2>
+<section class="rozdz" id="r01">
+<h3><a href="w01.html"><span class="nr">1.</span>Czym jest informatyka?</a></h3>
+<p class="pod">Informacja, algorytm i gałęzie dyscypliny</p>
+<p class="meta">Wykład 1 · podrozdziały poza wykładem: 3 · zadania z odpowiedziami: 15</p>
+<details><summary>Podrozdziały</summary>
+<ol><li><a href="w01.html#p3">Czego się nauczysz</a></li><li><a href="w01.html#r4"><span class="nr">1.1</span> Czym jest informacja?</a><ol><li><a href="w01.html#p5">Informacja usuwa niepewność</a></li><li><a href="w01.html#p6">Komunikat jako wybór</a></li><li><a href="w01.html#p7">Gra w 20 pytań</a></li><li><a href="w01.html#p9">Dane, informacja i znaczenie</a></li><li><a href="w01.html#p10">Ujęcie obiektywne i subiektywne</a></li><li><a href="w01.html#p11">Cechy informacji</a></li><li><a href="w01.html#p12">Bity a „kawałki” w pamięci krótkotrwałej</a></li></ol></li><li><a href="w01.html#r13"><span class="nr">1.2</span> Czym jest informatyka?</a><ol><li><a href="w01.html#p15">Co robi informatyk?</a></li><li><a href="w01.html#p16">Definicja informatyki</a></li><li><a href="w01.html#p17">Problem, algorytm, program, komputer</a></li><li><a href="w01.html#pb1">Program krok po kroku</a><span class="znak pw">poza wykładem</span></li><li><a href="w01.html#p18">Informatyka to nie tylko komputery</a></li><li><a href="w01.html#pb2">Myślenie komputacyjne</a><span class="znak pw">poza wykładem</span></li><li><a href="w01.html#p19">Trzy paradygmaty</a></li><li><a href="w01.html#pb3">Krótka historia: kto wykonuje algorytm?</a><span class="znak pw">poza wykładem</span></li></ol></li><li><a href="w01.html#r20"><span class="nr">1.3</span> Gałęzie informatyki</a><ol><li><a href="w01.html#p21">Dziewięć obszarów według ACM</a></li><li><a href="w01.html#p22">Siedem dyscyplin studiów</a></li><li><a href="w01.html#p23">Podziały są konwencjami</a></li><li><a href="w01.html#p24">Kurs na mapie informatyki</a></li><li><a href="w01.html#p25">Informatyka a nauki o umyśle</a></li></ol></li><li><a href="w01.html#d27">Podsumowanie</a></li><li><a href="w01.html#db4">Zadania do rozdziału</a><ol><li><a href="w01.html#pb4">Sprawdź się</a></li></ol></li><li><a href="w01.html#cwiczenia">Ćwiczenia na stronie</a></li><li><a href="w01.html#literatura">Literatura</a></li><li><a href="w01.html#przypisy">Przypisy</a></li></ol>
+</details>
+</section>
+<section class="rozdz" id="r02">
+<h3><a href="w02.html"><span class="nr">2.</span>Teoria informacji i kodowanie</a></h3>
+<p class="pod">Ile informacji niesie wiadomość i jak zapisać ją najkrócej</p>
+<p class="meta">Wykład 2 · podrozdziały poza wykładem: 3 · zadania z odpowiedziami: 15</p>
+<details><summary>Podrozdziały</summary>
+<ol><li><a href="w02.html#p3">Czego się nauczysz</a></li><li><a href="w02.html#r4"><span class="nr">2.1</span> Ilość informacji</a><ol><li><a href="w02.html#p5">Rzadkie zdarzenie niesie więcej</a></li><li><a href="w02.html#p6">Informacja własna</a></li><li><a href="w02.html#p7">Przykłady</a></li><li><a href="w02.html#p8">Jednostka to umowa</a></li><li><a href="w02.html#p9">Dwa znaczenia słowa „bit”</a></li><li><a href="w02.html#p10">Bajt i przedrostki</a></li></ol></li><li><a href="w02.html#r11"><span class="nr">2.2</span> Entropia źródła</a><ol><li><a href="w02.html#p12">Entropia jako średnie zaskoczenie</a></li><li><a href="w02.html#p13">Dwa źródła po 8 komunikatów</a></li><li><a href="w02.html#p14">Moneta niesymetryczna</a></li><li><a href="w02.html#p15">Czego entropia nie mierzy</a></li><li><a href="w02.html#p16">Prawo Hicka–Hymana</a></li><li><a href="w02.html#p17">Ile bitów potrafimy rozróżnić?</a></li></ol></li><li><a href="w02.html#r18"><span class="nr">2.3</span> Kodowanie</a><ol><li><a href="w02.html#p19">Kod i średnia długość kodu</a></li><li><a href="w02.html#p20">Kody prefiksowe</a></li><li><a href="w02.html#p21">Granice kodowania</a></li><li><a href="w02.html#p22">Redundancja</a></li><li><a href="w02.html#pb1">Entropia i redundancja języka</a><span class="znak pw">poza wykładem</span></li><li><a href="w02.html#p23">Kod genetyczny</a></li><li><a href="w02.html#p24">Długość słowa a prawdopodobieństwo</a></li></ol></li><li><a href="w02.html#r26"><span class="nr">2.4</span> Jak znaleźć dobry kod?</a><ol><li><a href="w02.html#p27">Metoda Shannona–Fano</a></li><li><a href="w02.html#p28">Shannon–Fano na przykładzie</a></li><li><a href="w02.html#p29">Algorytm Huffmana</a></li><li><a href="w02.html#p30">Huffman na tym samym przykładzie</a></li><li><a href="w02.html#p31">Huffman w Pythonie</a></li><li><a href="w02.html#pb2">Odczyt kodu krok po kroku</a><span class="znak pw">poza wykładem</span></li><li><a href="w02.html#p32">Porównanie metod</a></li><li><a href="w02.html#p33">Granice algorytmu Huffmana</a></li><li><a href="w02.html#pb3">Kompresja w praktyce: bezstratna i stratna</a><span class="znak pw">poza wykładem</span></li></ol></li><li><a href="w02.html#d35">Podsumowanie</a></li><li><a href="w02.html#db4">Zadania do rozdziału</a><ol><li><a href="w02.html#pb4">Sprawdź się</a></li></ol></li><li><a href="w02.html#cwiczenia">Ćwiczenia na stronie</a></li><li><a href="w02.html#literatura">Literatura</a></li><li><a href="w02.html#przypisy">Przypisy</a></li></ol>
+</details>
+</section>
+<section class="rozdz" id="r03">
+<h3><a href="w03.html"><span class="nr">3.</span>Systemy liczbowe i reprezentacja liczb</a></h3>
+<p class="pod">Jak komputer zapisuje liczby i tekst — i dlaczego czasem się myli</p>
+<p class="meta">Wykład 3 · podrozdziały poza wykładem: 3 · zadania z odpowiedziami: 17</p>
+<details><summary>Podrozdziały</summary>
+<ol><li><a href="w03.html#p4">Czego się nauczysz</a></li><li><a href="w03.html#r5"><span class="nr">3.1</span> Zapis pozycyjny</a><ol><li><a href="w03.html#p6">Ta sama liczba, różne zapisy</a></li><li><a href="w03.html#p7">Dlaczego dwójkowo?</a></li></ol></li><li><a href="w03.html#r8"><span class="nr">3.2</span> Zamiana systemów</a><ol><li><a href="w03.html#p9">Z dziesiętnego na dwójkowy</a></li><li><a href="w03.html#p10">Schemat Hornera</a></li><li><a href="w03.html#p11">Ósemkowy i szesnastkowy</a></li><li><a href="w03.html#p12">Szesnastkowy a kawałki Millera</a></li><li><a href="w03.html#pb1">Arytmetyka dwójkowa</a><span class="znak pw">poza wykładem</span></li></ol></li><li><a href="w03.html#r14"><span class="nr">3.3</span> Liczby całkowite ze znakiem</a><ol><li><a href="w03.html#p15">Znak i moduł</a></li><li><a href="w03.html#p16">Kod U2</a></li><li><a href="w03.html#p17">Negacja i dodawanie w U2</a></li><li><a href="w03.html#p18">Nadmiar</a></li><li><a href="w03.html#p19">Cztery kody liczb całkowitych</a></li></ol></li><li><a href="w03.html#r22"><span class="nr">3.4</span> Liczby niecałkowite</a><ol><li><a href="w03.html#p23">Ułamki dwójkowe</a></li><li><a href="w03.html#p24">Zapis stałoprzecinkowy</a></li><li><a href="w03.html#p25">Gdy 0,1 s kosztuje pół kilometra</a></li><li><a href="w03.html#p26">Zmienny przecinek</a></li><li><a href="w03.html#p27">Format zabawkowy na 8 bitach</a></li><li><a href="w03.html#p28">Luki między liczbami</a></li><li><a href="w03.html#p29">Logarytmiczna oś liczb w głowie</a></li><li><a href="w03.html#p30">Standard IEEE 754</a></li><li><a href="w03.html#p31">Odczyt i zapis w IEEE 754</a></li><li><a href="w03.html#p32">Wartości specjalne</a></li><li><a href="w03.html#p33">Rozwiązanie zagadki: 0.1 + 0.2</a></li><li><a href="w03.html#pb2">Liczby zmiennoprzecinkowe w analizie danych</a><span class="znak pw">poza wykładem</span></li></ol></li><li><a href="w03.html#r35"><span class="nr">3.5</span> Tekst: znak to też liczba</a><ol><li><a href="w03.html#p36">ASCII</a></li><li><a href="w03.html#p37">Ósmy bit</a></li><li><a href="w03.html#p38">Unicode</a></li><li><a href="w03.html#p39">UTF-8</a></li><li><a href="w03.html#p40">Częste błędy przy tekście</a></li><li><a href="w03.html#pb3">Kodowanie w plikach z danymi</a><span class="znak pw">poza wykładem</span></li></ol></li><li><a href="w03.html#d42">Podsumowanie</a></li><li><a href="w03.html#db4">Zadania do rozdziału</a><ol><li><a href="w03.html#pb4">Sprawdź się</a></li></ol></li><li><a href="w03.html#cwiczenia">Ćwiczenia na stronie</a></li><li><a href="w03.html#literatura">Literatura</a></li><li><a href="w03.html#przypisy">Przypisy</a></li></ol>
+</details>
+</section>
+<section class="rozdz" id="r04">
+<h3><a href="w04.html"><span class="nr">4.</span>Maszyna Turinga i granice obliczalności</a></h3>
+<p class="pod">Co w ogóle da się obliczyć?</p>
+<p class="meta">Wykład 4 · podrozdziały poza wykładem: 3 · zadania z odpowiedziami: 18</p>
+<details><summary>Podrozdziały</summary>
+<ol><li><a href="w04.html#p4">Czego się nauczysz</a></li><li><a href="w04.html#r5"><span class="nr">4.1</span> Skąd wzięła się maszyna Turinga</a><ol><li><a href="w04.html#p6">Pytanie Hilberta</a></li><li><a href="w04.html#p7">Alan Turing</a></li></ol></li><li><a href="w04.html#r8"><span class="nr">4.2</span> Maszyna Turinga: intuicja i definicja</a><ol><li><a href="w04.html#p9">Rachmistrz z kartką</a></li><li><a href="w04.html#p10">Jeden krok maszyny</a></li><li><a href="w04.html#p11">Definicja formalna</a></li><li><a href="w04.html#p12">Determinizm i niedeterminizm</a></li><li><a href="w04.html#p13">Warianty maszyny</a></li><li><a href="w04.html#p14">Trzy zapisy sterowania</a></li><li><a href="w04.html#p15">Dodawanie 1 w systemie dwójkowym</a></li><li><a href="w04.html#p16">Diagram postępu</a></li><li><a href="w04.html#pb1">Maszyna Turinga w Pythonie</a><span class="znak pw">poza wykładem</span></li></ol></li><li><a href="w04.html#r18"><span class="nr">4.3</span> Pracowity bóbr</a><ol><li><a href="w04.html#p19">Pracowity bóbr</a></li><li><a href="w04.html#p21">Kandydat dla trzech stanów</a></li><li><a href="w04.html#p22">Przebieg pracowitego bobra</a></li><li><a href="w04.html#p23">Znane wartości</a></li><li><a href="w04.html#p24">Notacja strzałkowa Knutha</a></li><li><a href="w04.html#p25">Dlaczego bóbr jest ważny</a></li></ol></li><li><a href="w04.html#r26"><span class="nr">4.4</span> Granice obliczalności</a><ol><li><a href="w04.html#p27">Uniwersalna maszyna Turinga</a></li><li><a href="w04.html#p28">Teza Churcha–Turinga</a></li><li><a href="w04.html#p29">Skróty myślowe</a></li><li><a href="w04.html#p30">Problem stopu</a></li><li><a href="w04.html#p31">Nierozstrzygalny to nie beznadziejny ani trudny</a></li><li><a href="w04.html#pb2">Argument przekątniowy i redukcje</a><span class="znak pw">poza wykładem</span></li><li><a href="w04.html#p32">Inne problemy nierozstrzygalne</a></li><li><a href="w04.html#pb3">Problem Collatza: nieznane, a nie nierozstrzygalne</a><span class="znak pw">poza wykładem</span></li><li><a href="w04.html#p33">Czy umysł jest maszyną Turinga?</a></li></ol></li><li><a href="w04.html#d34">Podsumowanie</a></li><li><a href="w04.html#db4">Zadania do rozdziału</a><ol><li><a href="w04.html#pb4">Sprawdź się</a></li></ol></li><li><a href="w04.html#cwiczenia">Ćwiczenia na stronie</a></li><li><a href="w04.html#literatura">Literatura</a></li><li><a href="w04.html#r37"><span class="nr">4.5</span> Dla chętnych: języki formalne</a><ol><li><a href="w04.html#p38">Alfabet, słowo, język</a></li><li><a href="w04.html#p39">Gramatyka</a></li><li><a href="w04.html#p40">Hierarchia Chomsky'ego</a></li><li><a href="w04.html#p41">Ile pamięci potrzeba?</a></li></ol></li><li><a href="w04.html#przypisy">Przypisy</a></li></ol>
+</details>
+</section>
+<section class="rozdz" id="r05">
+<h3><a href="w05.html"><span class="nr">5.</span>Architektura von Neumanna i procesor</a></h3>
+<p class="pod">Od idei „program to dane” do rejestrów z tranzystorów</p>
+<p class="meta">Wykład 5 · podrozdziały poza wykładem: 3 · zadania z odpowiedziami: 15</p>
+<details><summary>Podrozdziały</summary>
+<ol><li><a href="w05.html#p4">Czego się nauczysz</a></li><li><a href="w05.html#r5"><span class="nr">5.1</span> Komputer z programem w pamięci</a><ol><li><a href="w05.html#p6">Od maszyny uniwersalnej do EDVAC</a></li><li><a href="w05.html#p7">Składowe architektury</a></li><li><a href="w05.html#p8">Zasady działania</a></li><li><a href="w05.html#p9">Wąskie gardło i architektura harwardzka</a></li><li><a href="w05.html#p10">Dane mogą stać się programem</a></li><li><a href="w05.html#pb1">Dlaczego pamięć podręczna działa</a><span class="znak pw">poza wykładem</span></li></ol></li><li><a href="w05.html#r11"><span class="nr">5.2</span> Przykładowa Maszyna Cyfrowa (PMC)</a><ol><li><a href="w05.html#p12">Model dydaktyczny PMC</a></li><li><a href="w05.html#p13">Słowo jako dane</a></li><li><a href="w05.html#p14">Słowo jako rozkaz</a></li><li><a href="w05.html#p15">Lista rozkazów</a></li><li><a href="w05.html#p16">Tryby adresowania</a></li><li><a href="w05.html#p17">Cykl pracy</a></li><li><a href="w05.html#p18">Pierwszy program</a></li><li><a href="w05.html#p19">Śledzenie wykonania</a></li><li><a href="w05.html#p21">PMC a prawdziwe procesory</a></li><li><a href="w05.html#pb2">PMC w Pythonie</a><span class="znak pw">poza wykładem</span></li><li><a href="w05.html#pb3">Od Pythona do rozkazów maszynowych</a><span class="znak pw">poza wykładem</span></li></ol></li><li><a href="w05.html#r22"><span class="nr">5.3</span> Od tranzystora do rejestru</a><ol><li><a href="w05.html#p23">Piętra abstrakcji</a></li><li><a href="w05.html#p24">Tranzystor i bramka NAND</a></li><li><a href="w05.html#p25">Pamięć jednego bitu i rejestr</a></li><li><a href="w05.html#p26">Skala i prawo Moore'a</a></li><li><a href="w05.html#p27">Trzy poziomy opisu</a></li></ol></li><li><a href="w05.html#d28">Podsumowanie</a></li><li><a href="w05.html#db4">Zadania do rozdziału</a><ol><li><a href="w05.html#pb4">Sprawdź się</a></li></ol></li><li><a href="w05.html#cwiczenia">Ćwiczenia na stronie</a></li><li><a href="w05.html#literatura">Literatura</a></li><li><a href="w05.html#przypisy">Przypisy</a></li></ol>
+</details>
+</section>
+<section class="rozdz" id="r06">
+<h3><a href="w06.html"><span class="nr">6.</span>Algorytmy: zapis, poprawność, złożoność</a></h3>
+<p class="pod">Od przepisu do wyszukiwania binarnego</p>
+<p class="meta">Wykład 6 · podrozdziały poza wykładem: 3 · zadania z odpowiedziami: 14</p>
+<details><summary>Podrozdziały</summary>
+<ol><li><a href="w06.html#p4">Czego się nauczysz</a></li><li><a href="w06.html#r5"><span class="nr">6.1</span> Algorytm i jego zapis</a><ol><li><a href="w06.html#p6">Cechy algorytmu</a></li><li><a href="w06.html#p7">Największy wspólny dzielnik</a></li><li><a href="w06.html#p8">Trzy zapisy jednego algorytmu</a></li><li><a href="w06.html#p9">Schemat blokowy</a></li><li><a href="w06.html#p10">Reszta zamiast odejmowań</a></li><li><a href="w06.html#p11">Przypisanie</a></li></ol></li><li><a href="w06.html#r12"><span class="nr">6.2</span> Strukturalność</a><ol><li><a href="w06.html#p13">Trzy klocki</a></li><li><a href="w06.html#p14">Skoki</a></li><li><a href="w06.html#p15">Struktura a czytanie kodu</a></li></ol></li><li><a href="w06.html#r16"><span class="nr">6.3</span> Poprawność</a><ol><li><a href="w06.html#p17">Specyfikacja</a></li><li><a href="w06.html#p19">Częściowa i całkowita poprawność</a></li><li><a href="w06.html#p20">Dowód dla algorytmu Euklidesa</a></li><li><a href="w06.html#p21">Testowanie a dowód</a></li></ol></li><li><a href="w06.html#r22"><span class="nr">6.4</span> Złożoność</a><ol><li><a href="w06.html#p23">Koszt algorytmu</a></li><li><a href="w06.html#p24">Odejmowanie czy reszta?</a></li><li><a href="w06.html#p25">Notacja O</a></li><li><a href="w06.html#p26">Tempo wzrostu</a></li><li><a href="w06.html#p27">Częste błędy przy notacji O</a></li><li><a href="w06.html#pb1">O, Ω i Θ oraz test podwajania</a><span class="znak pw">poza wykładem</span></li></ol></li><li><a href="w06.html#r29"><span class="nr">6.5</span> Wyszukiwanie</a><ol><li><a href="w06.html#p30">Wyszukiwanie liniowe</a></li><li><a href="w06.html#pb2">Wyszukiwanie w pamięci człowieka: eksperyment Sternberga</a><span class="znak pw">poza wykładem</span></li><li><a href="w06.html#p31">Wyszukiwanie binarne</a></li><li><a href="w06.html#p32">Śledzenie wyszukiwania</a></li><li><a href="w06.html#p33">Ile obiegów pętli?</a></li><li><a href="w06.html#p34">Częste błędy w wyszukiwaniu binarnym</a></li><li><a href="w06.html#p35">Sortować czy nie?</a></li><li><a href="w06.html#pb3">Wyszukiwanie w Pythonie</a><span class="znak pw">poza wykładem</span></li></ol></li><li><a href="w06.html#d36">Podsumowanie</a></li><li><a href="w06.html#db4">Zadania do rozdziału</a><ol><li><a href="w06.html#pb4">Sprawdź się</a></li></ol></li><li><a href="w06.html#cwiczenia">Ćwiczenia na stronie</a></li><li><a href="w06.html#literatura">Literatura</a></li><li><a href="w06.html#przypisy">Przypisy</a></li></ol>
+</details>
+</section>
+<section class="rozdz" id="r07">
+<h3><a href="w07.html"><span class="nr">7.</span>Struktury danych i techniki projektowania</a></h3>
+<p class="pod">Stos, kolejka, lista · dziel i zwyciężaj · zachłanność · programowanie dynamiczne</p>
+<p class="meta">Wykład 7 · podrozdziały poza wykładem: 3 · zadania z odpowiedziami: 15</p>
+<details><summary>Podrozdziały</summary>
+<ol><li><a href="w07.html#p4">Czego się nauczysz</a></li><li><a href="w07.html#r5"><span class="nr">7.1</span> Struktury danych</a><ol><li><a href="w07.html#p6">Struktura danych</a></li><li><a href="w07.html#p7">Stos</a></li><li><a href="w07.html#p8">Czy nawiasy są poprawne?</a></li><li><a href="w07.html#p9">Kolejka</a></li><li><a href="w07.html#p10">Częste błędy przy stosie i kolejce</a></li><li><a href="w07.html#p12">Lista wiązana</a></li><li><a href="w07.html#p13">Tablica a lista wiązana</a></li><li><a href="w07.html#pb1">Tablica dynamiczna i koszt zamortyzowany</a><span class="znak pw">poza wykładem</span></li><li><a href="w07.html#p14">Zdania jak nawiasy</a></li></ol></li><li><a href="w07.html#r15"><span class="nr">7.2</span> Dziel i zwyciężaj</a><ol><li><a href="w07.html#p16">Dziel i zwyciężaj</a></li><li><a href="w07.html#p17">Rekurencja i stos wywołań</a></li><li><a href="w07.html#p18">Szybkie potęgowanie</a></li><li><a href="w07.html#p19">Częste błędy w rekurencji</a></li><li><a href="w07.html#pb2">Ile kosztuje dziel i zwyciężaj: drzewo rekurencji</a><span class="znak pw">poza wykładem</span></li></ol></li><li><a href="w07.html#r20"><span class="nr">7.3</span> Metoda zachłanna</a><ol><li><a href="w07.html#p21">Metoda zachłanna</a></li><li><a href="w07.html#p22">Kontrprzykład</a></li><li><a href="w07.html#p23">Plan sali</a></li><li><a href="w07.html#p24">Trzy reguły zachłanne</a></li><li><a href="w07.html#p25">Ograniczona racjonalność</a></li></ol></li><li><a href="w07.html#r26"><span class="nr">7.4</span> Programowanie dynamiczne</a><ol><li><a href="w07.html#p27">Zapamiętaj, zamiast liczyć ponownie</a></li><li><a href="w07.html#p28">Programowanie dynamiczne</a></li><li><a href="w07.html#p29">Reszta dla dowolnych nominałów</a></li><li><a href="w07.html#p30">Częste błędy przy programowaniu dynamicznym</a></li><li><a href="w07.html#pb3">Problem plecakowy</a><span class="znak pw">poza wykładem</span></li><li><a href="w07.html#p32">Trzy techniki</a></li></ol></li><li><a href="w07.html#d33">Podsumowanie</a></li><li><a href="w07.html#db4">Zadania do rozdziału</a><ol><li><a href="w07.html#pb4">Sprawdź się</a></li></ol></li><li><a href="w07.html#cwiczenia">Ćwiczenia na stronie</a></li><li><a href="w07.html#literatura">Literatura</a></li><li><a href="w07.html#r36"><span class="nr">7.5</span> Dla chętnych: odwrotna notacja polska</a><ol><li><a href="w07.html#p37">Notacja polska</a></li><li><a href="w07.html#p38">Obliczanie ONP</a></li><li><a href="w07.html#p39">Algorytm stacji rozrządowej</a></li><li><a href="w07.html#p40">Stacja rozrządowa w Pythonie</a></li><li><a href="w07.html#p41">Łączność i minus</a></li></ol></li><li><a href="w07.html#przypisy">Przypisy</a></li></ol>
+</details>
+</section>
+<section class="rozdz" id="r08">
+<h3><a href="w08.html"><span class="nr">8.</span>Sortowanie</a></h3>
+<p class="pod">Od kart w dłoni do granicy n log n</p>
+<p class="meta">Wykład 8 · podrozdziały poza wykładem: 3 · zadania z odpowiedziami: 13</p>
+<details><summary>Podrozdziały</summary>
+<ol><li><a href="w08.html#p4">Czego się nauczysz</a></li><li><a href="w08.html#r5"><span class="nr">8.1</span> Problem sortowania</a><ol><li><a href="w08.html#p6">Problem sortowania</a></li><li><a href="w08.html#pb1">Sortowanie w Pythonie i w tabelach danych</a><span class="znak pw">poza wykładem</span></li></ol></li><li><a href="w08.html#r7"><span class="nr">8.2</span> Proste algorytmy: wybór i wstawianie</a><ol><li><a href="w08.html#p8">Sortowanie przez wybór</a></li><li><a href="w08.html#p9">Sortowanie przez wstawianie</a></li><li><a href="w08.html#p10">Śledzenie sortowania przez wstawianie</a></li><li><a href="w08.html#p11">Koszt wstawiania</a></li></ol></li><li><a href="w08.html#r12"><span class="nr">8.3</span> Dziel i zwyciężaj: scalanie i szybkie</a><ol><li><a href="w08.html#p13">Sortowanie przez scalanie</a></li><li><a href="w08.html#p14">Dlaczego n log n?</a></li><li><a href="w08.html#p16">Sortowanie szybkie</a></li><li><a href="w08.html#p17">Koszt sortowania szybkiego</a></li><li><a href="w08.html#pb2">Quicksort w miejscu: podział Lomuto i losowa oś</a><span class="znak pw">poza wykładem</span></li></ol></li><li><a href="w08.html#r18"><span class="nr">8.4</span> Kopiec i heapsort</a><ol><li><a href="w08.html#p19">Kolejka priorytetowa</a></li><li><a href="w08.html#p20">Kopiec binarny</a></li><li><a href="w08.html#p21">Operacje na kopcu</a></li><li><a href="w08.html#p22">Sortowanie przez kopcowanie</a></li><li><a href="w08.html#p23">Ranking jak sortowanie</a></li><li><a href="w08.html#pb3">Mediana, k-ty element i najlepsze wyniki</a><span class="znak pw">poza wykładem</span></li></ol></li><li><a href="w08.html#r24"><span class="nr">8.5</span> Granica i sortowanie pozycyjne</a><ol><li><a href="w08.html#p25">Granica n log n</a></li><li><a href="w08.html#p26">Sortowanie pozycyjne</a></li><li><a href="w08.html#p27">Czy sortowanie pozycyjne łamie granicę?</a></li><li><a href="w08.html#p28">Porównanie algorytmów</a></li></ol></li><li><a href="w08.html#d30">Podsumowanie</a></li><li><a href="w08.html#db4">Zadania do rozdziału</a><ol><li><a href="w08.html#pb4">Sprawdź się</a></li></ol></li><li><a href="w08.html#cwiczenia">Ćwiczenia na stronie</a></li><li><a href="w08.html#literatura">Literatura</a></li><li><a href="w08.html#przypisy">Przypisy</a></li></ol>
+</details>
+</section>
+<section class="rozdz" id="r09">
+<h3><a href="w09.html"><span class="nr">9.</span>Słowniki: drzewa BST i haszowanie</a></h3>
+<p class="pod">Jak znaleźć klucz szybciej niż w log n?</p>
+<p class="meta">Wykład 9 · podrozdziały poza wykładem: 3 · zadania z odpowiedziami: 13</p>
+<details><summary>Podrozdziały</summary>
+<ol><li><a href="w09.html#p4">Czego się nauczysz</a></li><li><a href="w09.html#r5"><span class="nr">9.1</span> Słownik jako typ danych</a><ol><li><a href="w09.html#p6">Słownik</a></li><li><a href="w09.html#p7">Znane implementacje</a></li><li><a href="w09.html#pb1">Słowniki w pracy z danymi</a><span class="znak pw">poza wykładem</span></li></ol></li><li><a href="w09.html#r8"><span class="nr">9.2</span> Drzewa poszukiwań binarnych (BST)</a><ol><li><a href="w09.html#p9">Drzewo BST</a></li><li><a href="w09.html#p10">Szukanie i wstawianie</a></li><li><a href="w09.html#p11">Przejście w porządku</a></li><li><a href="w09.html#p12">Kolejność wstawiania</a></li><li><a href="w09.html#p13">Usuwanie</a></li><li><a href="w09.html#p15">Pamięć jako drzewo?</a></li><li><a href="w09.html#pb2">Drzewa zrównoważone: rotacja i AVL</a><span class="znak pw">poza wykładem</span></li></ol></li><li><a href="w09.html#r16"><span class="nr">9.3</span> Haszowanie</a><ol><li><a href="w09.html#p17">Adres obliczony z klucza</a></li><li><a href="w09.html#p18">Kolizje</a></li><li><a href="w09.html#p19">Dwa sposoby na kolizje</a></li><li><a href="w09.html#p20">Koszt szukania</a></li><li><a href="w09.html#p21">Częste błędy przy haszowaniu</a></li><li><a href="w09.html#pb3">Dobra funkcja haszująca i koszt próbkowania liniowego</a><span class="znak pw">poza wykładem</span></li><li><a href="w09.html#p23">BST czy haszowanie?</a></li></ol></li><li><a href="w09.html#d24">Podsumowanie</a></li><li><a href="w09.html#db4">Zadania do rozdziału</a><ol><li><a href="w09.html#pb4">Sprawdź się</a></li></ol></li><li><a href="w09.html#cwiczenia">Ćwiczenia na stronie</a></li><li><a href="w09.html#literatura">Literatura</a></li><li><a href="w09.html#przypisy">Przypisy</a></li></ol>
+</details>
+</section>
+<section class="rozdz" id="r10">
+<h3><a href="w10.html"><span class="nr">10.</span>Grafy: przeszukiwanie, najkrótsze ścieżki, drzewa rozpinające</a></h3>
+<p class="pod">BFS, DFS, algorytm Dijkstry, Kruskal i Prim</p>
+<p class="meta">Wykład 10 · podrozdziały poza wykładem: 3 · zadania z odpowiedziami: 13</p>
+<details><summary>Podrozdziały</summary>
+<ol><li><a href="w10.html#p4">Czego się nauczysz</a></li><li><a href="w10.html#r5"><span class="nr">10.1</span> Grafy</a><ol><li><a href="w10.html#p6">Graf</a></li><li><a href="w10.html#p7">Graf w Pythonie</a></li></ol></li><li><a href="w10.html#r8"><span class="nr">10.2</span> Przeszukiwanie: BFS i DFS</a><ol><li><a href="w10.html#p9">Przeszukiwanie wszerz (BFS)</a></li><li><a href="w10.html#p10">Przeszukiwanie w głąb (DFS)</a></li><li><a href="w10.html#p11">Zastosowania</a></li><li><a href="w10.html#p12">Sortowanie topologiczne</a></li><li><a href="w10.html#p13">Częste błędy przy przeszukiwaniu</a></li><li><a href="w10.html#p15">Sześć stopni oddalenia</a></li><li><a href="w10.html#pb1">Sieci w psychologii: stopień, odległość i składowe</a><span class="znak pw">poza wykładem</span></li></ol></li><li><a href="w10.html#r16"><span class="nr">10.3</span> Najkrótsze ścieżki: algorytm Dijkstry</a><ol><li><a href="w10.html#p17">Algorytm Dijkstry</a></li><li><a href="w10.html#p18">Dijkstra w Pythonie</a></li><li><a href="w10.html#p19">Śledzenie algorytmu</a></li><li><a href="w10.html#p20">Ujemna waga</a></li><li><a href="w10.html#pb2">Którędy jechać i dlaczego Dijkstra się nie myli</a><span class="znak pw">poza wykładem</span></li></ol></li><li><a href="w10.html#r22"><span class="nr">10.4</span> Minimalne drzewo rozpinające</a><ol><li><a href="w10.html#p23">Drzewo rozpinające</a></li><li><a href="w10.html#p24">Algorytm Kruskala</a></li><li><a href="w10.html#pb3">Kruskal w Pythonie: zbiory rozłączne</a><span class="znak pw">poza wykładem</span></li><li><a href="w10.html#p25">Algorytm Prima</a></li><li><a href="w10.html#p26">MST to nie najkrótsze ścieżki</a></li><li><a href="w10.html#p27">Łatwe i trudne problemy</a></li></ol></li><li><a href="w10.html#d28">Podsumowanie</a></li><li><a href="w10.html#db4">Zadania do rozdziału</a><ol><li><a href="w10.html#pb4">Sprawdź się</a></li></ol></li><li><a href="w10.html#cwiczenia">Ćwiczenia na stronie</a></li><li><a href="w10.html#literatura">Literatura</a></li><li><a href="w10.html#przypisy">Przypisy</a></li></ol>
+</details>
+</section>
+<section class="rozdz" id="r11">
+<h3><a href="w11.html"><span class="nr">11.</span>Systemy operacyjne, architektury systemów i wirtualizacja</a></h3>
+<p class="pod">Kto dzieli procesor, pamięć i serwery między programy</p>
+<p class="meta">Wykład 11 · podrozdziały poza wykładem: 3 · zadania z odpowiedziami: 13</p>
+<details><summary>Podrozdziały</summary>
+<ol><li><a href="w11.html#p4">Czego się nauczysz</a></li><li><a href="w11.html#r5"><span class="nr">11.1</span> Po co system operacyjny?</a><ol><li><a href="w11.html#p6">System operacyjny jako pośrednik</a></li><li><a href="w11.html#p7">Wywołanie systemowe</a></li><li><a href="w11.html#p8">Rodzaje systemów</a></li><li><a href="w11.html#p9">Częste błędy o systemach</a></li></ol></li><li><a href="w11.html#r10"><span class="nr">11.2</span> Procesy i planowanie</a><ol><li><a href="w11.html#p11">Program a proces</a></li><li><a href="w11.html#p12">Stany procesu</a></li><li><a href="w11.html#p13">Przełączanie kontekstu</a></li><li><a href="w11.html#p14">Planista</a></li><li><a href="w11.html#p15">Przykład planowania</a></li><li><a href="w11.html#p16">Przełączanie zadań u ludzi</a></li><li><a href="w11.html#pb1">Planowanie w praktyce: wywłaszczanie, zagłodzenie i starzenie</a><span class="znak pw">poza wykładem</span></li></ol></li><li><a href="w11.html#r18"><span class="nr">11.3</span> Pamięć i ochrona</a><ol><li><a href="w11.html#p19">Pamięć wirtualna</a></li><li><a href="w11.html#p20">Ochrona</a></li><li><a href="w11.html#pb2">Pamięć wirtualna od środka: tablica stron i brak strony</a><span class="znak pw">poza wykładem</span></li></ol></li><li><a href="w11.html#r21"><span class="nr">11.4</span> Architektury systemów informatycznych</a><ol><li><a href="w11.html#p22">Klient–serwer i P2P</a></li><li><a href="w11.html#p23">Architektura trójwarstwowa</a></li><li><a href="w11.html#p24">Monolit czy mikroserwisy?</a></li></ol></li><li><a href="w11.html#r25"><span class="nr">11.5</span> Wirtualizacja i chmura</a><ol><li><a href="w11.html#p26">Maszyna wirtualna</a></li><li><a href="w11.html#p27">Kontener</a></li><li><a href="w11.html#p28">Maszyna wirtualna a kontener</a></li><li><a href="w11.html#p30">Chmura obliczeniowa</a></li><li><a href="w11.html#p31">Częste błędy o chmurze</a></li><li><a href="w11.html#pb3">Studium przypadku: badanie psychologiczne online</a><span class="znak pw">poza wykładem</span></li></ol></li><li><a href="w11.html#d32">Podsumowanie</a></li><li><a href="w11.html#db4">Zadania do rozdziału</a><ol><li><a href="w11.html#pb4">Sprawdź się</a></li></ol></li><li><a href="w11.html#cwiczenia">Ćwiczenia na stronie</a></li><li><a href="w11.html#literatura">Literatura</a></li><li><a href="w11.html#przypisy">Przypisy</a></li></ol>
+</details>
+</section>
+<section class="rozdz" id="r12">
+<h3><a href="w12.html"><span class="nr">12.</span>Sieci komputerowe</a></h3>
+<p class="pod">Co się dzieje między naciśnięciem Enter a pojawieniem się strony</p>
+<p class="meta">Wykład 12 · podrozdziały poza wykładem: 3 · zadania z odpowiedziami: 13</p>
+<details><summary>Podrozdziały</summary>
+<ol><li><a href="w12.html#p4">Czego się nauczysz</a></li><li><a href="w12.html#r5"><span class="nr">12.1</span> Czym jest sieć?</a><ol><li><a href="w12.html#p6">Internet: sieć sieci</a></li><li><a href="w12.html#p7">Rodzaje sieci</a></li><li><a href="w12.html#p8">Obwody czy pakiety?</a></li></ol></li><li><a href="w12.html#r9"><span class="nr">12.2</span> Architektura warstwowa</a><ol><li><a href="w12.html#p10">Po co warstwy?</a></li><li><a href="w12.html#p11">Stos protokołów Internetu</a></li><li><a href="w12.html#p12">Enkapsulacja: koperta w kopercie</a></li><li><a href="w12.html#p13">Model OSI</a></li></ol></li><li><a href="w12.html#r14"><span class="nr">12.3</span> Od nazwy do strony</a><ol><li><a href="w12.html#p15">Adres IP i port</a></li><li><a href="w12.html#p16">Trasowanie: jak router wybiera drogę</a></li><li><a href="w12.html#p17">DNS: od nazwy do adresu</a></li><li><a href="w12.html#p18">TCP i UDP</a></li><li><a href="w12.html#p19">HTTP i HTTPS</a></li><li><a href="w12.html#pb1">Sieć z poziomu Pythona: gniazda</a><span class="znak pw">poza wykładem</span></li><li><a href="w12.html#pb2">Bezpieczeństwo: co chroni szyfrowanie, a czego nie</a><span class="znak pw">poza wykładem</span></li></ol></li><li><a href="w12.html#r21"><span class="nr">12.4</span> Opóźnienie i przepustowość</a><ol><li><a href="w12.html#p22">Cztery składniki opóźnienia</a></li><li><a href="w12.html#p23">Przykład: Warszawa – Nowy Jork</a></li><li><a href="w12.html#p24">Ile czekania zniesie człowiek?</a></li><li><a href="w12.html#p26">Gdy łącze jest prawie pełne</a></li><li><a href="w12.html#p27">TCP: sprzężenie zwrotne zamiast korka</a></li><li><a href="w12.html#pb3">Ile danych w drodze: okno TCP i iloczyn przepustowości i opóźnienia</a><span class="znak pw">poza wykładem</span></li></ol></li><li><a href="w12.html#d28">Podsumowanie</a></li><li><a href="w12.html#db4">Zadania do rozdziału</a><ol><li><a href="w12.html#pb4">Sprawdź się</a></li></ol></li><li><a href="w12.html#cwiczenia">Ćwiczenia na stronie</a></li><li><a href="w12.html#literatura">Literatura</a></li><li><a href="w12.html#przypisy">Przypisy</a></li></ol>
+</details>
+</section>
+<p class="stopka">Strona wygenerowana z rozdziałów książki. Każdy rozdział powstaje z pliku wykładu, z którego powstają też slajdy.</p>
+</main>
+</body>
+</html>
