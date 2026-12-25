@@ -111,7 +111,18 @@ ul, ol { margin: 0 0 .85em; padding-left: 1.4em; }
 li { margin: .2em 0; }
 code { font-family: var(--mono); font-size: .88em; background: var(--surface-2); padding: 1px 4px; border-radius: 4px; overflow-wrap: anywhere; }
 pre.kod { background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; overflow-x: auto; margin: .6em 0 1em; }
-pre.kod code { background: none; padding: 0; font-size: .86rem; overflow-wrap: normal; }
+pre.kod code { background: none; padding: 0; font-size: .86rem; overflow-wrap: normal; font-variant-ligatures: none; }
+pre.kod:has(.ps) { background: none; border: 0; padding: 0; }
+.ps { display: block; width: max-content; font-size: 1rem; color: #1a1a1a; line-height: 1.45; }
+.ps .wc { font-size: 0; } .ps b { font-weight: 800; font-size: 1.06em; }
+.ps .in, .ps .ob, .ps .gl, .ps .wn { display: block; }
+.ps .in { width: max-content; background: var(--b); border-radius: 6px; padding: 5px 14px 5px 12px; box-shadow: inset 0 -2px 0 rgba(0,0,0,.13); }
+.ps .ob { background: var(--b); border-radius: 8px; padding-bottom: 12px; box-shadow: inset 0 -2px 0 rgba(0,0,0,.13); }
+.ps .in + .in, .ps .in + .ob, .ps .ob + .in, .ps .ob + .ob { margin-top: 3px; }
+.ps .gl { padding: 6px 14px 6px 12px; }
+.ps .wn { margin-left: 14px; background: var(--bg); border-radius: 7px 0 0 7px; padding: 4px 0 4px 4px; }
+.ps .petla { --b: #f2b24c; } .ps .war { --b: #c6b3ea; } .ps .instr { --b: #a9cdf0; } .ps .zwr { --b: #9fd9b9; }
+@media print { .ps { print-color-adjust: exact; -webkit-print-color-adjust: exact; } }
 .kod .ks { color: var(--accent); font-weight: 600; } .kod .kn { color: var(--violet); } .kod .kt { color: var(--kod-tekst); }
 .kod .kl { color: var(--kod-liczba); } .kod .kk { color: var(--kod-kom); }
 .small { font-size: .86rem; }
@@ -253,12 +264,13 @@ ul.moduly li { margin: .35em 0; }
 <h3 id="p7">Największy wspólny dzielnik</h3>
 <div class="fr" id="s7"><div class="marg"><a class="sl" href="../slajdy/W06.pdf#page=7" target="_blank" rel="noopener" title="Slajd 7 w PDF">slajd 7</a></div><div class="tx"><p>Przykładem w tym rozdziale będzie problem największego wspólnego dzielnika (NWD). <strong>Dane:</strong> liczby całkowite <span class="m"><i>a</i>, <i>b</i> ≥ 0</span>, nie obie równe 0. <strong>Wynik:</strong> największa liczba <span class="m"><i>d</i></span>, która dzieli <span class="m"><i>a</i></span> i <span class="m"><i>b</i></span>.</p></div><div class="ramka prz"><div class="rl">Przykład<span class="rn"> — metoda szkolna</span></div><p><span class="m">4200 = 2<sup>3</sup> · 3 · 5<sup>2</sup> · 7</span> <br>      <span class="m">7524 = 2<sup>2</sup> · 3<sup>2</sup> · 11 · 19</span> <br>      <span class="m"><span class="mt">NWD</span> = 2<sup>2</sup> · 3 = 12</span></p></div><div class="ramka zas"><div class="rl">Zastrzeżenie<span class="rn"> — dobry dla człowieka ≠ dobry dla komputera</span></div><p>Rozkład dużych liczb na czynniki pierwsze jest bardzo kosztowny — na tym opiera się bezpieczeństwo szyfru RSA.</p></div><div class="tx"><p><a class="poj" href="../w06.html#mapa:euklides" title="Mapa pojęć: NWD (algorytm Euklidesa)"><strong>Pomysł Euklidesa</strong></a> (ok. 300 p.n.e.) jest inny: zamiast rozkładać liczby, odejmuj. Dla <span class="m"><i>a</i> &gt; <i>b</i></span> zachodzi <span class="m"><span class="mt">NWD</span>(<i>a</i>, <i>b</i>) = <span class="mt">NWD</span>(<i>a</i> − <i>b</i>, <i>b</i>)</span>, bo każdy wspólny dzielnik <span class="m"><i>a</i></span> i <span class="m"><i>b</i></span> dzieli też <span class="m"><i>a</i> − <i>b</i></span>.</p></div></div>
 <h3 id="p8">Trzy zapisy jednego algorytmu</h3>
-<div class="fr" id="s8"><div class="marg"><a class="sl" href="../slajdy/W06.pdf#page=8" target="_blank" rel="noopener" title="Slajd 8 w PDF">slajd 8</a></div><div class="tx"><p>Ten sam algorytm można zapisać na kilka sposobów. <strong>Lista kroków</strong> to zwykły tekst: (1) wczytaj <span class="m"><i>a</i></span>, <span class="m"><i>b</i></span>; (2) jeśli <span class="m"><i>a</i> = <i>b</i></span>, wypisz <span class="m"><i>a</i></span> i zakończ; (3) jeśli <span class="m"><i>a</i> &gt; <i>b</i></span>, to <span class="m"><i>a</i> ← <i>a</i> − <i>b</i></span>, w przeciwnym razie <span class="m"><i>b</i> ← <i>b</i> − <i>a</i></span>; (4) wróć do kroku 2. Poniżej ten sam algorytm jako <a class="poj" href="../w06.html#mapa:zapis" title="Mapa pojęć: Zapisy: pseudokod, schemat blokowy, Python"><strong>pseudokod</strong></a> i w <strong>Pythonie</strong>.</p></div><pre class="kod"><code><span class="ks">dopóki</span> a ≠ b:
-    <span class="ks">jeśli</span> a &gt; b:
-        a ← a − b
-    <span class="ks">w przeciwnym razie</span>:
-        b ← b − a
-<span class="ks">zwróć</span> a</code></pre><pre class="kod"><code><span class="ks">def</span> <span class="kn">nwd</span>(a, b):
+<div class="fr" id="s8"><div class="marg"><a class="sl" href="../slajdy/W06.pdf#page=8" target="_blank" rel="noopener" title="Slajd 8 w PDF">slajd 8</a></div><div class="tx"><p>Ten sam algorytm można zapisać na kilka sposobów. <strong>Lista kroków</strong> to zwykły tekst: (1) wczytaj <span class="m"><i>a</i></span>, <span class="m"><i>b</i></span>; (2) jeśli <span class="m"><i>a</i> = <i>b</i></span>, wypisz <span class="m"><i>a</i></span> i zakończ; (3) jeśli <span class="m"><i>a</i> &gt; <i>b</i></span>, to <span class="m"><i>a</i> ← <i>a</i> − <i>b</i></span>, w przeciwnym razie <span class="m"><i>b</i> ← <i>b</i> − <i>a</i></span>; (4) wróć do kroku 2. Poniżej ten sam algorytm jako <a class="poj" href="../w06.html#mapa:zapis" title="Mapa pojęć: Zapisy: pseudokod, schemat blokowy, Python"><strong>pseudokod</strong></a> i w <strong>Pythonie</strong>.</p></div><pre class="kod"><code><span class="ps"><span class="ob petla"><span class="gl"><b>dopóki</b> a ≠ b:
+</span><span class="wn"><span class="ob war"><span class="gl"><span class="wc">    </span><b>jeśli</b> a &gt; b:
+</span><span class="wn"><span class="in instr"><span class="wc">        </span>a ← a − b
+</span></span><span class="gl"><span class="wc">    </span><b>w przeciwnym razie</b>:
+</span><span class="wn"><span class="in instr"><span class="wc">        </span>b ← b − a
+</span></span></span></span></span><span class="in zwr"><b>zwróć</b> a
+</span></span></code></pre><pre class="kod"><code><span class="ks">def</span> <span class="kn">nwd</span>(a, b):
     <span class="ks">while</span> a != b:
         <span class="ks">if</span> a &gt; b:
             a = a - b
