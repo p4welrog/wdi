@@ -52,11 +52,49 @@ body { margin: 0; background: var(--bg); color: var(--text); font: 17.5px/1.65 v
 a { color: var(--accent); }
 .wrap { max-width: 760px; margin: 0 auto; padding: 0 18px; }
 .top { background: var(--head-bg); color: var(--head-ink); position: sticky; top: 0; z-index: 20; }
-.top .bar { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; padding-top: 9px; padding-bottom: 9px; max-width: 1000px; }
-.top a { color: inherit; text-decoration: none; font-size: .88rem; opacity: .85; white-space: nowrap; }
-.top a:hover, .top a:focus-visible { opacity: 1; text-decoration: underline; }
-.top .brand { font-weight: 600; font-size: .95rem; opacity: 1; margin-right: auto; white-space: normal; }
-main { padding-top: 28px; padding-bottom: 48px; }
+.top .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0 14px; max-width: 1000px; }
+.top a, .top button { color: inherit; text-decoration: none; font: inherit; font-size: .88rem; line-height: 1.4; white-space: nowrap; padding: 11px 2px; }
+/* fokus w przyklejonym pasku nie może przewijać strony: znosi scroll-padding z html */
+.top .bar a, .top .wtr { scroll-margin-top: -100px; }
+.top a:hover, .top a:focus-visible { text-decoration: underline; }
+.top a:focus-visible, .top button:focus-visible { outline: 2px solid var(--head-ink); outline-offset: -3px; }
+.top .brand { font-weight: 600; font-size: .95rem; margin-right: auto; white-space: normal; }
+.top .ks { display: flex; gap: 14px; }
+.top .wtr { font-weight: 600; background: none; border: 0; cursor: pointer; }
+.top .wtr::after { content: "▾"; margin-left: .35em; }
+.top .wtr[aria-expanded="true"]::after { content: "▴"; }
+.top .mat { display: flex; gap: 14px; margin-left: auto; }
+/* spis rozdziału: rozwijany z paska (.panel) i stały z prawej na szerokim ekranie (.bok); oba wypełnia skrypt na końcu strony */
+.panel { position: absolute; left: 0; right: 0; top: 100%; background: var(--surface); color: var(--text); border-bottom: 1px solid var(--border); box-shadow: 0 8px 20px rgba(0, 0, 0, .18); max-height: calc(100vh - 100%); max-height: calc(100dvh - 60px); overflow-y: auto; overscroll-behavior: contain; }
+.panel[hidden], .bok { display: none; }
+.panel .wrap { padding-top: 8px; padding-bottom: 14px; }
+.panel ol, .bok ol { list-style: none; margin: 0; padding: 0; }
+.panel ol ol, .bok ol ol { padding-left: 1em; }
+.panel li, .bok li { margin: 0; }
+.panel a, .bok a { display: block; color: var(--text-2); text-decoration: none; white-space: normal; border-left: 3px solid transparent; opacity: 1; }
+.panel a { font-size: .95rem; padding: 9px 10px; }
+.bok a { font-size: .8rem; line-height: 1.35; padding: 4px 8px; }
+.panel > .wrap > ol > li > a, .bok > ol > li > a { font-weight: 600; color: var(--text); }
+.panel a:hover, .bok a:hover { color: var(--accent); text-decoration: underline; }
+.panel a:focus-visible, .bok a:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.panel a[aria-current], .bok a[aria-current] { color: var(--accent); border-left-color: var(--accent); background: var(--accent-soft); font-weight: 600; }
+.panel .mat2 { display: none; }
+@media (max-width: 640px) {
+  .js .top .brand, .js .top .mat, .top .dl { display: none; }
+  .js .top .bar { flex-wrap: nowrap; justify-content: space-between; }
+  .js .top .wtr { margin-left: auto; }
+  .top .ks a { padding-left: 5px; padding-right: 5px; }
+  .top .ks { gap: 8px; margin-left: -5px; }
+  .panel .mat2 { display: flex; flex-wrap: wrap; gap: 0 6px; position: sticky; top: 0; background: var(--surface); border-bottom: 1px solid var(--border); margin-bottom: 6px; }
+  .panel .wrap { padding-top: 0; }
+  .panel .mat2 a { color: var(--accent); }
+}
+@media (min-width: 1320px) {
+  .js .top .wtr { display: none; }
+  .bok { display: block; position: fixed; top: 72px; left: calc(50% + 404px); width: min(270px, calc(50vw - 424px)); max-height: calc(100vh - 96px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+  .bok .tyt { font-size: .76rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); margin: 0 0 .4em; padding-left: 11px; }
+}
+main.wrap { padding-top: 28px; padding-bottom: 48px; }
 .kicker { font-size: .85rem; color: var(--muted); letter-spacing: .04em; text-transform: uppercase; margin: 0; }
 h1 { font-size: 2rem; line-height: 1.2; margin: .15em 0 .2em; }
 h1 .nr { color: var(--accent); }
@@ -156,17 +194,21 @@ ol.przypisy { font-size: .88rem; color: var(--text-2); }
 ul.moduly li { margin: .35em 0; }
 .stopka { margin-top: 36px; font-size: .9rem; color: var(--muted); border-top: 1px solid var(--border); padding-top: 12px; }
 @media (max-width: 560px) { body { font-size: 16.5px; } h1 { font-size: 1.55rem; } h2 { font-size: 1.3rem; } }
-@media print { .top, .spis, .cwicz, .marg { display: none; } body { background: #fff; } details.odp { display: none; } }
+@media print { .top, .bok, .spis, .cwicz, .marg { display: none; } body { background: #fff; } details.odp { display: none; } }
 </style>
 </head>
 <body>
+<script>document.documentElement.classList.add('js');</script>
 <header class="top">
   <div class="wrap bar">
-    <a class="brand" href="#top">Skrypt · rozdział 4</a>
-    <a href="../index.html">Wszystkie wykłady</a>
-    <a href="../w04.html">Ćwiczenia</a>
-    <a href="../w04.html#mapa">Mapa pojęć</a>
-    <a href="../slajdy/W04.pdf" target="_blank" rel="noopener">Slajdy (PDF)</a>
+    <a class="brand" href="#top">Rozdział 4</a>
+    <nav class="ks" aria-label="Rozdziały książki"><a href="w03.html" aria-label="Poprzedni: rozdział 3">← 3</a><a href="index.html">Spis<span class="dl"> książki</span></a><a href="w05.html" aria-label="Następny: rozdział 5">5 →</a></nav>
+    <a class="wtr" href="#spis">W tym rozdziale</a>
+    <nav class="mat" aria-label="Materiały do wykładu 4">
+      <a href="../w04.html">Ćwiczenia</a>
+      <a href="../w04.html#mapa">Mapa pojęć</a>
+      <a href="../slajdy/W04.pdf" target="_blank" rel="noopener">Slajdy (PDF)</a>
+    </nav>
   </div>
 </header>
 <main class="wrap" id="top">
@@ -177,10 +219,12 @@ ul.moduly li { margin: .35em 0; }
 <p>Rozdział obejmuje treść wykładu 4. Numery slajdów przy akapitach otwierają slajdy w PDF. Pogrubione pojęcia prowadzą do <a href="../w04.html#mapa">mapy pojęć</a>, a „W3”, „W7” itd. do innych wykładów.</p>
 <p>Odpowiedzi do zadań są zwinięte: spróbuj najpierw samodzielnie. Fragmenty oznaczone „NST: do samodzielnej pracy” są na zajęciach niestacjonarnych pomijane, ale obowiązują. Przedmowa i spis wszystkich rozdziałów: <a href="index.html">spis treści książki</a>.</p>
 </div>
+<nav id="spis" aria-label="Spis treści rozdziału">
 <details class="spis">
 <summary>Spis treści</summary>
 <ol><li><a href="#p4">Czego się nauczysz</a></li><li><a href="#r5"><span class="nr">4.1</span> Skąd wzięła się maszyna Turinga</a><ol><li><a href="#p6">Pytanie Hilberta</a></li><li><a href="#p7">Alan Turing</a></li></ol></li><li><a href="#r8"><span class="nr">4.2</span> Maszyna Turinga: intuicja i definicja</a><ol><li><a href="#p9">Rachmistrz z kartką</a></li><li><a href="#p10">Jeden krok maszyny</a></li><li><a href="#p11">Definicja formalna</a></li><li><a href="#p12">Determinizm i niedeterminizm</a></li><li><a href="#p13">Warianty maszyny</a></li><li><a href="#p14">Trzy zapisy sterowania</a></li><li><a href="#p15">Dodawanie 1 w systemie dwójkowym</a></li><li><a href="#p16">Diagram postępu</a></li><li><a href="#pb1">Maszyna Turinga w Pythonie</a></li></ol></li><li><a href="#r18"><span class="nr">4.3</span> Pracowity bóbr</a><ol><li><a href="#p19">Pracowity bóbr</a></li><li><a href="#p21">Kandydat dla trzech stanów</a></li><li><a href="#p22">Przebieg pracowitego bobra</a></li><li><a href="#p23">Znane wartości</a></li><li><a href="#p24">Notacja strzałkowa Knutha</a></li><li><a href="#p25">Dlaczego bóbr jest ważny</a></li></ol></li><li><a href="#r26"><span class="nr">4.4</span> Granice obliczalności</a><ol><li><a href="#p27">Uniwersalna maszyna Turinga</a></li><li><a href="#p28">Teza Churcha–Turinga</a></li><li><a href="#p29">Skróty myślowe</a></li><li><a href="#p30">Problem stopu</a></li><li><a href="#p31">Nierozstrzygalny to nie beznadziejny ani trudny</a></li><li><a href="#pb2">Argument przekątniowy i redukcje</a></li><li><a href="#p32">Inne problemy nierozstrzygalne</a></li><li><a href="#pb3">Problem Collatza: nieznane, a nie nierozstrzygalne</a></li><li><a href="#p33">Czy umysł jest maszyną Turinga?</a></li></ol></li><li><a href="#d34">Podsumowanie</a></li><li><a href="#db4">Zadania do rozdziału</a><ol><li><a href="#pb4">Sprawdź się</a></li></ol></li><li><a href="#cwiczenia">Ćwiczenia na stronie</a></li><li><a href="#literatura">Literatura</a></li><li><a href="#r37"><span class="nr">4.5</span> Dla chętnych: języki formalne</a><ol><li><a href="#p38">Alfabet, słowo, język</a></li><li><a href="#p39">Gramatyka</a></li><li><a href="#p40">Hierarchia Chomsky'ego</a></li><li><a href="#p41">Ile pamięci potrzeba?</a></li></ol></li><li><a href="#przypisy">Przypisy</a></li></ol>
 </details>
+</nav>
 <div class="fr" id="s3"><div class="marg"><a class="sl" href="../slajdy/W04.pdf#page=3" target="_blank" rel="noopener" title="Slajd 3 w PDF">slajd 3</a></div><div class="tx"><p>Rozdziały 1–3 pokazały, jak mierzyć i zapisywać informację. Ten rozdział stawia następne pytanie: co da się z informacją zrobić za pomocą algorytmu, a czego nie da się zrobić nigdy, niezależnie od szybkości komputera. Odpowiedź dał w 1936 roku Alan Turing, zanim zbudowano pierwszy komputer elektroniczny. Jego model, maszyna Turinga, jest bardzo prosty: taśma, głowica i tabelka reguł. A jednak wykona każdy algorytm, który da się wykonać na laptopie.</p><p>Dla psychologii to coś więcej niż historia informatyki. Pytanie, czy myślenie jest obliczaniem, leży u podstaw psychologii poznawczej i kognitywistyki, a maszyna Turinga jest w tym sporze punktem odniesienia. Wrócisz do niego na końcu części 4.4.</p><p>Rozdział ma cztery części i dodatek. W 4.1 poznasz pytanie, na które odpowiadał Turing. W 4.2 zbudujesz maszynę Turinga i wykonasz ją ręcznie, a potem w Pythonie. W 4.3 zobaczysz, ile potrafi zrobić maszyna o kilku stanach. W 4.4 dojdziesz do granic: uniwersalnej maszyny, tezy Churcha–Turinga i problemu stopu. Dodatek 4.5 na końcu rozdziału, przeznaczony dla chętnych, pokazuje, jak języki formalne porządkują problemy według potrzebnej pamięci.</p></div><div class="tx"><p>Wyobraź sobie prowadzącego ćwiczenia z Pythona, który chce programu sprawdzającego rozwiązania studentów, zanim je uruchomi. Taki program odpowiadałby na jedno pytanie:</p></div><div class="teza">Czy ten program na tych danych <strong>kiedykolwiek się zatrzyma</strong>?</div><div class="ramka pyt" id="zad4-1"><div class="rl">Zadanie 4.1</div><p>Czy taki program da się napisać?</p><ol><li>Tak, wystarczy dość szybki komputer.</li><li>Tak, ale tylko dla krótkich programów.</li><li>Nie, w ogólności to niemożliwe.</li><li>To zależy od języka programowania.</li></ol><details class="odp"><summary>Odpowiedź</summary><div><p>Poprawna jest odpowiedź 3: w ogólności takiego programu nie da się napisać, niezależnie od szybkości komputera i od języka programowania. Dowód poznasz w podrozdziale „Problem stopu”. Limit czasu nie rozwiązuje problemu: mówi tylko „program nie skończył się w 10 s”, a nie „nigdy się nie skończy”.</p></div></details></div><div class="tx"><p>Wtedy prowadzący nigdy nie czekałby w nieskończoność na zapętlony kod. Ten rozdział prowadzi do odpowiedzi na to pytanie, a po drodze pokazuje, czym w ogóle jest algorytm.</p></div></div>
 <h3 id="p4">Czego się nauczysz</h3>
 <div class="fr" id="s4"><div class="marg"><a class="sl" href="../slajdy/W04.pdf#page=4" target="_blank" rel="noopener" title="Slajd 4 w PDF">slajd 4</a></div><div class="tx"><p>Po przeczytaniu tego rozdziału potrafisz:</p></div><ol><li>opisać maszynę Turinga (taśma, głowica, stany, sterowanie) i podać jej definicję formalną;</li><li>wykonać „ręcznie” kilka kroków maszyny i zapisać diagram postępu obliczeń;</li><li>wyjaśnić, czym jest uniwersalna maszyna Turinga i teza Churcha–Turinga;</li><li>uzasadnić intuicyjnie, dlaczego problem stopu jest nierozstrzygalny;</li><li>odróżnić problem <a class="poj" href="../w04.html#mapa:nierozstrz" title="Mapa pojęć: Nierozstrzygalność"><strong>nierozstrzygalny</strong></a> od problemu <strong>trudnego</strong> i od wartości <strong>jeszcze nieznanej</strong>.</li></ol></div>
@@ -320,7 +364,78 @@ re.fullmatch(w, "abcabc")  # None</code></pre><div class="ramka def"><div class=
 <section class="dzial" id="przypisy"><h2>Przypisy</h2>
 <ol class="przypisy"><li id="przyp1">A. M. Turing, <em>On Computable Numbers…</em>, Proc. London Math. Soc. s2-42 (1936); A. Church, Amer. J. Math. 58 (1936). <a href="#odprzyp1" aria-label="Wróć do tekstu">↩</a></li><li id="przyp2">A. Hodges, <em>Alan Turing: The Enigma</em>, Burnett Books 1983. <a href="#odprzyp2" aria-label="Wróć do tekstu">↩</a></li><li id="przyp3">T. Radó, <em>On Non-Computable Functions</em>, Bell System Tech. J. 41(3), 1962, s. 877–884. <a href="#odprzyp3" aria-label="Wróć do tekstu">↩</a></li><li id="przyp4">Radó 1962; S. Lin, T. Radó, J. ACM 12 (1965) — n = 3; A. Brady, Math. Comp. 40 (1983) — n = 4; The bbchallenge Collaboration, <em>Determination of the fifth Busy Beaver value</em>, arXiv:2509.12337 (2025); n = 6: wiki.bbchallenge.org/wiki/BB(6), dostęp 23.10.2026. <a href="#odprzyp4" aria-label="Wróć do tekstu">↩</a></li><li id="przyp5">D. E. Knuth, <em>Mathematics and Computer Science: Coping with Finiteness</em>, Science 194 (1976), s. 1235–1242. <a href="#odprzyp5" aria-label="Wróć do tekstu">↩</a></li><li id="przyp6">Turing 1936, §6–7. <a href="#odprzyp6" aria-label="Wróć do tekstu">↩</a></li><li id="przyp7">B. J. Copeland, <em>The Church-Turing Thesis</em>, Stanford Encyclopedia of Philosophy (2024). <a href="#odprzyp7" aria-label="Wróć do tekstu">↩</a></li><li id="przyp8">J. C. Lagarias, <em>The 3x + 1 Problem and its Generalizations</em>, Amer. Math. Monthly 92 (1985); D. Barina, <em>Convergence verification of the Collatz problem</em>, J. Supercomputing 77 (2021). <a href="#odprzyp8" aria-label="Wróć do tekstu">↩</a></li><li id="przyp9">H. Putnam, <em>Psychological Predicates</em> (1967); J. Fodor, <em>The Language of Thought</em> (1975); J. Searle, Behav. Brain Sci. 3 (1980); Copeland, SEP (2024). <a href="#odprzyp9" aria-label="Wróć do tekstu">↩</a></li><li id="przyp10">N. Chomsky, <em>Three Models for the Description of Language</em>, IRE Trans. Inf. Theory 2(3), 1956; M. Sipser, <em>Introduction to the Theory of Computation</em>, rozdz. 1–2. <a href="#odprzyp10" aria-label="Wróć do tekstu">↩</a></li></ol>
 </section>
-<p class="stopka">Rozdział wygenerowany z pliku wykładu 4 (ten sam plik, z którego powstają slajdy). Błąd albo niejasność? Zgłoś je prowadzącemu.<br><a href="w03.html">← Rozdział 3</a> · <a href="index.html">Spis treści książki</a> · <a href="w05.html">Rozdział 5 →</a><br><a href="../w03.html">← Ćwiczenia do wykładu 3</a> · <a href="../w04.html">Ćwiczenia do wykładu 4</a> · <a href="../w05.html">Ćwiczenia do wykładu 5 →</a></p>
+<p class="stopka">Rozdział wygenerowany z pliku wykładu 4 (ten sam plik, z którego powstają slajdy). Błąd albo niejasność? Zgłoś je prowadzącemu.<br><a href="w03.html">← Rozdział 3</a> · <a href="index.html">Spis treści książki</a> · <a href="w05.html">Rozdział 5 →</a><br><a href="../w03.html">← Ćwiczenia do wykładu 3</a> · <a href="../w04.html">Ćwiczenia do wykładu 4</a> · <a href="../w05.html">Ćwiczenia do wykładu 5 →</a><br><a href="../index.html">Strona przedmiotu: wszystkie wykłady</a></p>
 </main>
+<script>
+(() => {
+  const zrodlo = document.querySelector('.spis > ol'), top = document.querySelector('.top');
+  const link = document.querySelector('.wtr');
+  if (!zrodlo || !top || !link) return;
+
+  // panel rozwijany z paska
+  const guzik = document.createElement('button');
+  guzik.type = 'button'; guzik.className = 'wtr'; guzik.textContent = link.textContent;
+  guzik.setAttribute('aria-expanded', 'false'); guzik.setAttribute('aria-controls', 'panel');
+  link.replaceWith(guzik);
+  const panel = document.createElement('nav');
+  panel.id = 'panel'; panel.className = 'panel'; panel.hidden = true;
+  panel.setAttribute('aria-label', 'W tym rozdziale');
+  const srodek = document.createElement('div'); srodek.className = 'wrap';
+  const mat = document.createElement('div'); mat.className = 'mat2';
+  document.querySelectorAll('.top .mat a').forEach(a => mat.append(a.cloneNode(true)));
+  srodek.append(mat, zrodlo.cloneNode(true)); panel.append(srodek); guzik.after(panel);
+
+  // spis z boku (widoczny od 1320 px)
+  const bok = document.createElement('nav');
+  bok.className = 'bok'; bok.setAttribute('aria-label', 'Spis rozdziału z boku');
+  const tyt = document.createElement('p'); tyt.className = 'tyt'; tyt.textContent = 'W tym rozdziale';
+  bok.append(tyt, zrodlo.cloneNode(true)); top.after(bok);
+
+  const pozycje = [...zrodlo.querySelectorAll('a')].map(a => {
+    const id = a.getAttribute('href').slice(1);
+    const linki = [panel, bok].map(m => m.querySelector('ol a[href="#' + id + '"]'));
+    return { el: document.getElementById(id), linki };
+  }).filter(p => p.el);
+  let teraz = null;
+
+  // przewija tylko sam spis, nigdy stronę
+  const pokaz = (menu, a) => {
+    if (!a || !menu.clientHeight) return;
+    const m = menu.getBoundingClientRect(), r = a.getBoundingClientRect();
+    if (r.top < m.top + 30 || r.bottom > m.bottom - 30) menu.scrollTop += r.top - m.top - menu.clientHeight / 2;
+  };
+  const zaznacz = () => {
+    const prog = top.offsetHeight + 60;
+    let i = -1;
+    pozycje.forEach((p, k) => { if (p.el.getBoundingClientRect().top <= prog) i = k; });
+    // na samym dole krótkie działy nie dojadą pod pasek: wybrany w spisie ma pierwszeństwo, potem ostatni
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) {
+      const wybrany = pozycje.findIndex(p => '#' + p.el.id === location.hash);
+      i = wybrany > i ? wybrany : pozycje.length - 1;
+    }
+    const nowy = i < 0 ? null : pozycje[i];
+    if (nowy === teraz) return;
+    if (teraz) teraz.linki.forEach(a => a.removeAttribute('aria-current'));
+    teraz = nowy;
+    if (teraz) { teraz.linki.forEach(a => a.setAttribute('aria-current', 'location')); pokaz(bok, teraz.linki[1]); }
+  };
+  let czeka = false;
+  const zaplanuj = () => { if (!czeka) { czeka = true; requestAnimationFrame(() => { czeka = false; zaznacz(); }); } };
+  addEventListener('scroll', zaplanuj, { passive: true });
+  addEventListener('resize', zaplanuj);
+  addEventListener('hashchange', zaplanuj);
+
+  const ustaw = otwarty => {
+    panel.hidden = !otwarty; guzik.setAttribute('aria-expanded', String(otwarty));
+    if (otwarty) { zaznacz(); if (teraz) pokaz(panel, teraz.linki[0]); }
+  };
+  guzik.addEventListener('click', () => ustaw(panel.hidden));
+  panel.addEventListener('click', e => { if (e.target.closest('a')) ustaw(false); });
+  document.addEventListener('click', e => { if (!panel.hidden && !panel.contains(e.target) && !guzik.contains(e.target)) ustaw(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden) { ustaw(false); guzik.focus({ preventScroll: true }); } });
+  matchMedia('(min-width: 1320px)').addEventListener('change', () => ustaw(false));
+  zaznacz();
+})();
+</script>
 </body>
 </html>

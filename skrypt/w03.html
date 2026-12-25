@@ -52,11 +52,49 @@ body { margin: 0; background: var(--bg); color: var(--text); font: 17.5px/1.65 v
 a { color: var(--accent); }
 .wrap { max-width: 760px; margin: 0 auto; padding: 0 18px; }
 .top { background: var(--head-bg); color: var(--head-ink); position: sticky; top: 0; z-index: 20; }
-.top .bar { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; padding-top: 9px; padding-bottom: 9px; max-width: 1000px; }
-.top a { color: inherit; text-decoration: none; font-size: .88rem; opacity: .85; white-space: nowrap; }
-.top a:hover, .top a:focus-visible { opacity: 1; text-decoration: underline; }
-.top .brand { font-weight: 600; font-size: .95rem; opacity: 1; margin-right: auto; white-space: normal; }
-main { padding-top: 28px; padding-bottom: 48px; }
+.top .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0 14px; max-width: 1000px; }
+.top a, .top button { color: inherit; text-decoration: none; font: inherit; font-size: .88rem; line-height: 1.4; white-space: nowrap; padding: 11px 2px; }
+/* fokus w przyklejonym pasku nie może przewijać strony: znosi scroll-padding z html */
+.top .bar a, .top .wtr { scroll-margin-top: -100px; }
+.top a:hover, .top a:focus-visible { text-decoration: underline; }
+.top a:focus-visible, .top button:focus-visible { outline: 2px solid var(--head-ink); outline-offset: -3px; }
+.top .brand { font-weight: 600; font-size: .95rem; margin-right: auto; white-space: normal; }
+.top .ks { display: flex; gap: 14px; }
+.top .wtr { font-weight: 600; background: none; border: 0; cursor: pointer; }
+.top .wtr::after { content: "▾"; margin-left: .35em; }
+.top .wtr[aria-expanded="true"]::after { content: "▴"; }
+.top .mat { display: flex; gap: 14px; margin-left: auto; }
+/* spis rozdziału: rozwijany z paska (.panel) i stały z prawej na szerokim ekranie (.bok); oba wypełnia skrypt na końcu strony */
+.panel { position: absolute; left: 0; right: 0; top: 100%; background: var(--surface); color: var(--text); border-bottom: 1px solid var(--border); box-shadow: 0 8px 20px rgba(0, 0, 0, .18); max-height: calc(100vh - 100%); max-height: calc(100dvh - 60px); overflow-y: auto; overscroll-behavior: contain; }
+.panel[hidden], .bok { display: none; }
+.panel .wrap { padding-top: 8px; padding-bottom: 14px; }
+.panel ol, .bok ol { list-style: none; margin: 0; padding: 0; }
+.panel ol ol, .bok ol ol { padding-left: 1em; }
+.panel li, .bok li { margin: 0; }
+.panel a, .bok a { display: block; color: var(--text-2); text-decoration: none; white-space: normal; border-left: 3px solid transparent; opacity: 1; }
+.panel a { font-size: .95rem; padding: 9px 10px; }
+.bok a { font-size: .8rem; line-height: 1.35; padding: 4px 8px; }
+.panel > .wrap > ol > li > a, .bok > ol > li > a { font-weight: 600; color: var(--text); }
+.panel a:hover, .bok a:hover { color: var(--accent); text-decoration: underline; }
+.panel a:focus-visible, .bok a:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.panel a[aria-current], .bok a[aria-current] { color: var(--accent); border-left-color: var(--accent); background: var(--accent-soft); font-weight: 600; }
+.panel .mat2 { display: none; }
+@media (max-width: 640px) {
+  .js .top .brand, .js .top .mat, .top .dl { display: none; }
+  .js .top .bar { flex-wrap: nowrap; justify-content: space-between; }
+  .js .top .wtr { margin-left: auto; }
+  .top .ks a { padding-left: 5px; padding-right: 5px; }
+  .top .ks { gap: 8px; margin-left: -5px; }
+  .panel .mat2 { display: flex; flex-wrap: wrap; gap: 0 6px; position: sticky; top: 0; background: var(--surface); border-bottom: 1px solid var(--border); margin-bottom: 6px; }
+  .panel .wrap { padding-top: 0; }
+  .panel .mat2 a { color: var(--accent); }
+}
+@media (min-width: 1320px) {
+  .js .top .wtr { display: none; }
+  .bok { display: block; position: fixed; top: 72px; left: calc(50% + 404px); width: min(270px, calc(50vw - 424px)); max-height: calc(100vh - 96px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+  .bok .tyt { font-size: .76rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); margin: 0 0 .4em; padding-left: 11px; }
+}
+main.wrap { padding-top: 28px; padding-bottom: 48px; }
 .kicker { font-size: .85rem; color: var(--muted); letter-spacing: .04em; text-transform: uppercase; margin: 0; }
 h1 { font-size: 2rem; line-height: 1.2; margin: .15em 0 .2em; }
 h1 .nr { color: var(--accent); }
@@ -156,17 +194,21 @@ ol.przypisy { font-size: .88rem; color: var(--text-2); }
 ul.moduly li { margin: .35em 0; }
 .stopka { margin-top: 36px; font-size: .9rem; color: var(--muted); border-top: 1px solid var(--border); padding-top: 12px; }
 @media (max-width: 560px) { body { font-size: 16.5px; } h1 { font-size: 1.55rem; } h2 { font-size: 1.3rem; } }
-@media print { .top, .spis, .cwicz, .marg { display: none; } body { background: #fff; } details.odp { display: none; } }
+@media print { .top, .bok, .spis, .cwicz, .marg { display: none; } body { background: #fff; } details.odp { display: none; } }
 </style>
 </head>
 <body>
+<script>document.documentElement.classList.add('js');</script>
 <header class="top">
   <div class="wrap bar">
-    <a class="brand" href="#top">Skrypt · rozdział 3</a>
-    <a href="../index.html">Wszystkie wykłady</a>
-    <a href="../w03.html">Ćwiczenia</a>
-    <a href="../w03.html#mapa">Mapa pojęć</a>
-    <a href="../slajdy/W03.pdf" target="_blank" rel="noopener">Slajdy (PDF)</a>
+    <a class="brand" href="#top">Rozdział 3</a>
+    <nav class="ks" aria-label="Rozdziały książki"><a href="w02.html" aria-label="Poprzedni: rozdział 2">← 2</a><a href="index.html">Spis<span class="dl"> książki</span></a><a href="w04.html" aria-label="Następny: rozdział 4">4 →</a></nav>
+    <a class="wtr" href="#spis">W tym rozdziale</a>
+    <nav class="mat" aria-label="Materiały do wykładu 3">
+      <a href="../w03.html">Ćwiczenia</a>
+      <a href="../w03.html#mapa">Mapa pojęć</a>
+      <a href="../slajdy/W03.pdf" target="_blank" rel="noopener">Slajdy (PDF)</a>
+    </nav>
   </div>
 </header>
 <main class="wrap" id="top">
@@ -177,10 +219,12 @@ ul.moduly li { margin: .35em 0; }
 <p>Rozdział obejmuje treść wykładu 3. Numery slajdów przy akapitach otwierają slajdy w PDF. Pogrubione pojęcia prowadzą do <a href="../w03.html#mapa">mapy pojęć</a>, a „W3”, „W7” itd. do innych wykładów.</p>
 <p>Odpowiedzi do zadań są zwinięte: spróbuj najpierw samodzielnie. Fragmenty oznaczone „NST: do samodzielnej pracy” są na zajęciach niestacjonarnych pomijane, ale obowiązują. Przedmowa i spis wszystkich rozdziałów: <a href="index.html">spis treści książki</a>.</p>
 </div>
+<nav id="spis" aria-label="Spis treści rozdziału">
 <details class="spis">
 <summary>Spis treści</summary>
 <ol><li><a href="#p4">Czego się nauczysz</a></li><li><a href="#r5"><span class="nr">3.1</span> Zapis pozycyjny</a><ol><li><a href="#p6">Ta sama liczba, różne zapisy</a></li><li><a href="#p7">Dlaczego dwójkowo?</a></li></ol></li><li><a href="#r8"><span class="nr">3.2</span> Zamiana systemów</a><ol><li><a href="#p9">Z dziesiętnego na dwójkowy</a></li><li><a href="#p10">Schemat Hornera</a></li><li><a href="#p11">Ósemkowy i szesnastkowy</a></li><li><a href="#p12">Szesnastkowy a kawałki Millera</a></li><li><a href="#pb1">Arytmetyka dwójkowa</a></li></ol></li><li><a href="#r14"><span class="nr">3.3</span> Liczby całkowite ze znakiem</a><ol><li><a href="#p15">Znak i moduł</a></li><li><a href="#p16">Kod U2</a></li><li><a href="#p17">Negacja i dodawanie w U2</a></li><li><a href="#p18">Nadmiar</a></li><li><a href="#p19">Cztery kody liczb całkowitych</a></li></ol></li><li><a href="#r22"><span class="nr">3.4</span> Liczby niecałkowite</a><ol><li><a href="#p23">Ułamki dwójkowe</a></li><li><a href="#p24">Zapis stałoprzecinkowy</a></li><li><a href="#p25">Gdy 0,1 s kosztuje pół kilometra</a></li><li><a href="#p26">Zmienny przecinek</a></li><li><a href="#p27">Format zabawkowy na 8 bitach</a></li><li><a href="#p28">Luki między liczbami</a></li><li><a href="#p29">Logarytmiczna oś liczb w głowie</a></li><li><a href="#p30">Standard IEEE 754</a></li><li><a href="#p31">Odczyt i zapis w IEEE 754</a></li><li><a href="#p32">Wartości specjalne</a></li><li><a href="#p33">Rozwiązanie zagadki: 0.1 + 0.2</a></li><li><a href="#pb2">Liczby zmiennoprzecinkowe w analizie danych</a></li></ol></li><li><a href="#r35"><span class="nr">3.5</span> Tekst: znak to też liczba</a><ol><li><a href="#p36">ASCII</a></li><li><a href="#p37">Ósmy bit</a></li><li><a href="#p38">Unicode</a></li><li><a href="#p39">UTF-8</a></li><li><a href="#p40">Częste błędy przy tekście</a></li><li><a href="#pb3">Kodowanie w plikach z danymi</a></li></ol></li><li><a href="#d42">Podsumowanie</a></li><li><a href="#db4">Zadania do rozdziału</a><ol><li><a href="#pb4">Sprawdź się</a></li></ol></li><li><a href="#cwiczenia">Ćwiczenia na stronie</a></li><li><a href="#literatura">Literatura</a></li><li><a href="#przypisy">Przypisy</a></li></ol>
 </details>
+</nav>
 <div class="fr" id="s3"><div class="marg"><a class="sl" href="../slajdy/W03.pdf#page=3" target="_blank" rel="noopener" title="Slajd 3 w PDF">slajd 3</a></div><div class="tx"><p>W rozdziale 2 mierzyliśmy informację w bitach, ale nie pytaliśmy, co te bity znaczą. Ten sam ciąg zer i jedynek może być liczbą całkowitą, ułamkiem albo literą: wszystko zależy od umowy, według której go czytasz. Ten rozdział opisuje najważniejsze z tych umów.</p><p>Nie jest to wiedza tylko dla konstruktorów procesorów. Gdy liczysz średni czas reakcji z tysięcy prób, filtrujesz wyniki ankiety w arkuszu albo otwierasz plik z odpowiedziami po polsku, korzystasz właśnie z tych umów, a ich ograniczenia potrafią po cichu zmienić wynik. Większość takich niespodzianek da się przewidzieć, jeśli wiesz, jak liczba wygląda w środku komputera.</p><p>Rozdział ma pięć części. W 3.1 zobaczysz, czym jest zapis pozycyjny i dlaczego komputer liczy dwójkowo. W 3.2 nauczysz się zamieniać liczby między systemami i liczyć w systemie dwójkowym. W 3.3 zapiszesz liczby ujemne w kodzie U2 i poznasz nadmiar. W 3.4 przejdziesz do ułamków: od zapisu stałoprzecinkowego do standardu IEEE 754 i jego skutków w analizie danych. W 3.5 zobaczysz, jak tekst staje się bajtami i dlaczego czasem zamienia się w „krzaczki”.</p></div><div class="tx"><p>Zacznij od dwóch zagadek. Pierwsza to jeden wiersz w Pythonie, druga to katastrofa rakiety Ariane 5 w 1996 roku.</p></div><pre class="kod"><code>&gt;&gt;&gt; 0.1 + 0.2 == 0.3
 ???</code></pre><div class="ramka pyt" id="zad3-1"><div class="rl">Zadanie 3.1</div><p><code>True</code> czy <code>False</code>? A jeśli <code>False</code> — czy to błąd Pythona?</p><details class="odp"><summary>Odpowiedź</summary><div><p><code>False</code>, i nie jest to błąd Pythona. Wyjaśnienie znajdziesz w podrozdziale „Rozwiązanie zagadki: 0.1 + 0.2”.</p></div></details></div><div class="ramka prz"><div class="rl">Przykład<span class="rn"> — Ariane 5, lot 501, 4.06.1996</span></div><p>Ok. 37 s po starcie oprogramowanie zamieniło liczbę 64-bitową zmiennoprzecinkową na 16-bitową całkowitą ze znakiem. Wartość nie zmieściła się w zakresie → wyjątek → utrata rakiety.</p></div><div class="tx"><p>Oba zjawiska wynikają z tego samego: komputer ma <a class="poj" href="../w03.html#mapa:slowo" title="Mapa pojęć: Słowo (ciąg bitów)"><strong>skończenie wiele bitów</strong></a> na liczbę. Ten rozdział pokazuje, jak w tych bitach zapisuje się liczby całkowite, ułamki i tekst oraz gdzie kończą się możliwości takiego zapisu.<sup class="przyp"><a href="#przyp1" id="odprzyp1">1</a></sup></p></div></div>
 <h3 id="p4">Czego się nauczysz</h3>
@@ -344,7 +388,78 @@ with open("dane.csv", encoding="utf-8-sig") as f:
 <section class="dzial" id="przypisy"><h2>Przypisy</h2>
 <ol class="przypisy"><li id="przyp1">J.-L. Lions i in., <em>ARIANE 5 Flight 501 Failure. Report by the Inquiry Board</em>, ESA 1996. <a href="#odprzyp1" aria-label="Wróć do tekstu">↩</a></li><li id="przyp2">Kawa, Lembas 2017, rozdz. 3; historia podstaw (60 — Babilon, 20 — Majowie): G. Ifrah, <em>The Universal History of Numbers</em>, 2000. <a href="#odprzyp2" aria-label="Wróć do tekstu">↩</a></li><li id="przyp3">G. A. Miller, <em>The Magical Number Seven, Plus or Minus Two</em>, Psychol. Rev. 63 (1956), s. 93–95. <a href="#odprzyp3" aria-label="Wróć do tekstu">↩</a></li><li id="przyp4">GAO, <em>Patriot Missile Defense: Software Problem Led to System Failure at Dhahran</em>, GAO/IMTEC-92-26, 1992; R. Skeel, SIAM News 25(4), 1992. <a href="#odprzyp4" aria-label="Wróć do tekstu">↩</a></li><li id="przyp5">S. Dehaene, Trends Cogn. Sci. 7 (2003) 145–147; R. S. Siegler, J. E. Opfer, Psychol. Sci. 14 (2003) 237–243; H. Barth, A. Paladino, Dev. Sci. 14 (2011) 125–135. <a href="#odprzyp5" aria-label="Wróć do tekstu">↩</a></li><li id="przyp6">Microsoft, „Excel specifications and limits”: precyzja liczb 15 cyfr. Python 3.12, „What’s New”: sumowanie z kompensacją w <code>sum()</code>. <a href="#odprzyp6" aria-label="Wróć do tekstu">↩</a></li><li id="przyp7">ASA X3.4-1963; rewizja USAS X3.4-1967 (dodane małe litery); Brookshear, Brylow, rozdz. 1. <a href="#odprzyp7" aria-label="Wróć do tekstu">↩</a></li><li id="przyp8">The Unicode Standard, Version 18.0 (2026); liczba znaków wg komunikatu Unicode Consortium. <a href="#odprzyp8" aria-label="Wróć do tekstu">↩</a></li><li id="przyp9">F. Yergeau, <em>UTF-8, a transformation format of ISO 10646</em>, RFC 3629, 2003; W3Techs, „Usage statistics of character encodings for websites”, 31.08.2026. <a href="#odprzyp9" aria-label="Wróć do tekstu">↩</a></li></ol>
 </section>
-<p class="stopka">Rozdział wygenerowany z pliku wykładu 3 (ten sam plik, z którego powstają slajdy). Błąd albo niejasność? Zgłoś je prowadzącemu.<br><a href="w02.html">← Rozdział 2</a> · <a href="index.html">Spis treści książki</a> · <a href="w04.html">Rozdział 4 →</a><br><a href="../w02.html">← Ćwiczenia do wykładu 2</a> · <a href="../w03.html">Ćwiczenia do wykładu 3</a> · <a href="../w04.html">Ćwiczenia do wykładu 4 →</a></p>
+<p class="stopka">Rozdział wygenerowany z pliku wykładu 3 (ten sam plik, z którego powstają slajdy). Błąd albo niejasność? Zgłoś je prowadzącemu.<br><a href="w02.html">← Rozdział 2</a> · <a href="index.html">Spis treści książki</a> · <a href="w04.html">Rozdział 4 →</a><br><a href="../w02.html">← Ćwiczenia do wykładu 2</a> · <a href="../w03.html">Ćwiczenia do wykładu 3</a> · <a href="../w04.html">Ćwiczenia do wykładu 4 →</a><br><a href="../index.html">Strona przedmiotu: wszystkie wykłady</a></p>
 </main>
+<script>
+(() => {
+  const zrodlo = document.querySelector('.spis > ol'), top = document.querySelector('.top');
+  const link = document.querySelector('.wtr');
+  if (!zrodlo || !top || !link) return;
+
+  // panel rozwijany z paska
+  const guzik = document.createElement('button');
+  guzik.type = 'button'; guzik.className = 'wtr'; guzik.textContent = link.textContent;
+  guzik.setAttribute('aria-expanded', 'false'); guzik.setAttribute('aria-controls', 'panel');
+  link.replaceWith(guzik);
+  const panel = document.createElement('nav');
+  panel.id = 'panel'; panel.className = 'panel'; panel.hidden = true;
+  panel.setAttribute('aria-label', 'W tym rozdziale');
+  const srodek = document.createElement('div'); srodek.className = 'wrap';
+  const mat = document.createElement('div'); mat.className = 'mat2';
+  document.querySelectorAll('.top .mat a').forEach(a => mat.append(a.cloneNode(true)));
+  srodek.append(mat, zrodlo.cloneNode(true)); panel.append(srodek); guzik.after(panel);
+
+  // spis z boku (widoczny od 1320 px)
+  const bok = document.createElement('nav');
+  bok.className = 'bok'; bok.setAttribute('aria-label', 'Spis rozdziału z boku');
+  const tyt = document.createElement('p'); tyt.className = 'tyt'; tyt.textContent = 'W tym rozdziale';
+  bok.append(tyt, zrodlo.cloneNode(true)); top.after(bok);
+
+  const pozycje = [...zrodlo.querySelectorAll('a')].map(a => {
+    const id = a.getAttribute('href').slice(1);
+    const linki = [panel, bok].map(m => m.querySelector('ol a[href="#' + id + '"]'));
+    return { el: document.getElementById(id), linki };
+  }).filter(p => p.el);
+  let teraz = null;
+
+  // przewija tylko sam spis, nigdy stronę
+  const pokaz = (menu, a) => {
+    if (!a || !menu.clientHeight) return;
+    const m = menu.getBoundingClientRect(), r = a.getBoundingClientRect();
+    if (r.top < m.top + 30 || r.bottom > m.bottom - 30) menu.scrollTop += r.top - m.top - menu.clientHeight / 2;
+  };
+  const zaznacz = () => {
+    const prog = top.offsetHeight + 60;
+    let i = -1;
+    pozycje.forEach((p, k) => { if (p.el.getBoundingClientRect().top <= prog) i = k; });
+    // na samym dole krótkie działy nie dojadą pod pasek: wybrany w spisie ma pierwszeństwo, potem ostatni
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) {
+      const wybrany = pozycje.findIndex(p => '#' + p.el.id === location.hash);
+      i = wybrany > i ? wybrany : pozycje.length - 1;
+    }
+    const nowy = i < 0 ? null : pozycje[i];
+    if (nowy === teraz) return;
+    if (teraz) teraz.linki.forEach(a => a.removeAttribute('aria-current'));
+    teraz = nowy;
+    if (teraz) { teraz.linki.forEach(a => a.setAttribute('aria-current', 'location')); pokaz(bok, teraz.linki[1]); }
+  };
+  let czeka = false;
+  const zaplanuj = () => { if (!czeka) { czeka = true; requestAnimationFrame(() => { czeka = false; zaznacz(); }); } };
+  addEventListener('scroll', zaplanuj, { passive: true });
+  addEventListener('resize', zaplanuj);
+  addEventListener('hashchange', zaplanuj);
+
+  const ustaw = otwarty => {
+    panel.hidden = !otwarty; guzik.setAttribute('aria-expanded', String(otwarty));
+    if (otwarty) { zaznacz(); if (teraz) pokaz(panel, teraz.linki[0]); }
+  };
+  guzik.addEventListener('click', () => ustaw(panel.hidden));
+  panel.addEventListener('click', e => { if (e.target.closest('a')) ustaw(false); });
+  document.addEventListener('click', e => { if (!panel.hidden && !panel.contains(e.target) && !guzik.contains(e.target)) ustaw(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden) { ustaw(false); guzik.focus({ preventScroll: true }); } });
+  matchMedia('(min-width: 1320px)').addEventListener('change', () => ustaw(false));
+  zaznacz();
+})();
+</script>
 </body>
 </html>

@@ -52,11 +52,49 @@ body { margin: 0; background: var(--bg); color: var(--text); font: 17.5px/1.65 v
 a { color: var(--accent); }
 .wrap { max-width: 760px; margin: 0 auto; padding: 0 18px; }
 .top { background: var(--head-bg); color: var(--head-ink); position: sticky; top: 0; z-index: 20; }
-.top .bar { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; padding-top: 9px; padding-bottom: 9px; max-width: 1000px; }
-.top a { color: inherit; text-decoration: none; font-size: .88rem; opacity: .85; white-space: nowrap; }
-.top a:hover, .top a:focus-visible { opacity: 1; text-decoration: underline; }
-.top .brand { font-weight: 600; font-size: .95rem; opacity: 1; margin-right: auto; white-space: normal; }
-main { padding-top: 28px; padding-bottom: 48px; }
+.top .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0 14px; max-width: 1000px; }
+.top a, .top button { color: inherit; text-decoration: none; font: inherit; font-size: .88rem; line-height: 1.4; white-space: nowrap; padding: 11px 2px; }
+/* fokus w przyklejonym pasku nie może przewijać strony: znosi scroll-padding z html */
+.top .bar a, .top .wtr { scroll-margin-top: -100px; }
+.top a:hover, .top a:focus-visible { text-decoration: underline; }
+.top a:focus-visible, .top button:focus-visible { outline: 2px solid var(--head-ink); outline-offset: -3px; }
+.top .brand { font-weight: 600; font-size: .95rem; margin-right: auto; white-space: normal; }
+.top .ks { display: flex; gap: 14px; }
+.top .wtr { font-weight: 600; background: none; border: 0; cursor: pointer; }
+.top .wtr::after { content: "▾"; margin-left: .35em; }
+.top .wtr[aria-expanded="true"]::after { content: "▴"; }
+.top .mat { display: flex; gap: 14px; margin-left: auto; }
+/* spis rozdziału: rozwijany z paska (.panel) i stały z prawej na szerokim ekranie (.bok); oba wypełnia skrypt na końcu strony */
+.panel { position: absolute; left: 0; right: 0; top: 100%; background: var(--surface); color: var(--text); border-bottom: 1px solid var(--border); box-shadow: 0 8px 20px rgba(0, 0, 0, .18); max-height: calc(100vh - 100%); max-height: calc(100dvh - 60px); overflow-y: auto; overscroll-behavior: contain; }
+.panel[hidden], .bok { display: none; }
+.panel .wrap { padding-top: 8px; padding-bottom: 14px; }
+.panel ol, .bok ol { list-style: none; margin: 0; padding: 0; }
+.panel ol ol, .bok ol ol { padding-left: 1em; }
+.panel li, .bok li { margin: 0; }
+.panel a, .bok a { display: block; color: var(--text-2); text-decoration: none; white-space: normal; border-left: 3px solid transparent; opacity: 1; }
+.panel a { font-size: .95rem; padding: 9px 10px; }
+.bok a { font-size: .8rem; line-height: 1.35; padding: 4px 8px; }
+.panel > .wrap > ol > li > a, .bok > ol > li > a { font-weight: 600; color: var(--text); }
+.panel a:hover, .bok a:hover { color: var(--accent); text-decoration: underline; }
+.panel a:focus-visible, .bok a:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.panel a[aria-current], .bok a[aria-current] { color: var(--accent); border-left-color: var(--accent); background: var(--accent-soft); font-weight: 600; }
+.panel .mat2 { display: none; }
+@media (max-width: 640px) {
+  .js .top .brand, .js .top .mat, .top .dl { display: none; }
+  .js .top .bar { flex-wrap: nowrap; justify-content: space-between; }
+  .js .top .wtr { margin-left: auto; }
+  .top .ks a { padding-left: 5px; padding-right: 5px; }
+  .top .ks { gap: 8px; margin-left: -5px; }
+  .panel .mat2 { display: flex; flex-wrap: wrap; gap: 0 6px; position: sticky; top: 0; background: var(--surface); border-bottom: 1px solid var(--border); margin-bottom: 6px; }
+  .panel .wrap { padding-top: 0; }
+  .panel .mat2 a { color: var(--accent); }
+}
+@media (min-width: 1320px) {
+  .js .top .wtr { display: none; }
+  .bok { display: block; position: fixed; top: 72px; left: calc(50% + 404px); width: min(270px, calc(50vw - 424px)); max-height: calc(100vh - 96px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+  .bok .tyt { font-size: .76rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); margin: 0 0 .4em; padding-left: 11px; }
+}
+main.wrap { padding-top: 28px; padding-bottom: 48px; }
 .kicker { font-size: .85rem; color: var(--muted); letter-spacing: .04em; text-transform: uppercase; margin: 0; }
 h1 { font-size: 2rem; line-height: 1.2; margin: .15em 0 .2em; }
 h1 .nr { color: var(--accent); }
@@ -156,17 +194,21 @@ ol.przypisy { font-size: .88rem; color: var(--text-2); }
 ul.moduly li { margin: .35em 0; }
 .stopka { margin-top: 36px; font-size: .9rem; color: var(--muted); border-top: 1px solid var(--border); padding-top: 12px; }
 @media (max-width: 560px) { body { font-size: 16.5px; } h1 { font-size: 1.55rem; } h2 { font-size: 1.3rem; } }
-@media print { .top, .spis, .cwicz, .marg { display: none; } body { background: #fff; } details.odp { display: none; } }
+@media print { .top, .bok, .spis, .cwicz, .marg { display: none; } body { background: #fff; } details.odp { display: none; } }
 </style>
 </head>
 <body>
+<script>document.documentElement.classList.add('js');</script>
 <header class="top">
   <div class="wrap bar">
-    <a class="brand" href="#top">Skrypt · rozdział 12</a>
-    <a href="../index.html">Wszystkie wykłady</a>
-    <a href="../w12.html">Ćwiczenia</a>
-    <a href="../w12.html#mapa">Mapa pojęć</a>
-    <a href="../slajdy/W12.pdf" target="_blank" rel="noopener">Slajdy (PDF)</a>
+    <a class="brand" href="#top">Rozdział 12</a>
+    <nav class="ks" aria-label="Rozdziały książki"><a href="w11.html" aria-label="Poprzedni: rozdział 11">← 11</a><a href="index.html">Spis<span class="dl"> książki</span></a></nav>
+    <a class="wtr" href="#spis">W tym rozdziale</a>
+    <nav class="mat" aria-label="Materiały do wykładu 12">
+      <a href="../w12.html">Ćwiczenia</a>
+      <a href="../w12.html#mapa">Mapa pojęć</a>
+      <a href="../slajdy/W12.pdf" target="_blank" rel="noopener">Slajdy (PDF)</a>
+    </nav>
   </div>
 </header>
 <main class="wrap" id="top">
@@ -177,10 +219,12 @@ ul.moduly li { margin: .35em 0; }
 <p>Rozdział obejmuje treść wykładu 12. Numery slajdów przy akapitach otwierają slajdy w PDF. Pogrubione pojęcia prowadzą do <a href="../w12.html#mapa">mapy pojęć</a>, a „W3”, „W7” itd. do innych wykładów.</p>
 <p>Odpowiedzi do zadań są zwinięte: spróbuj najpierw samodzielnie. Fragmenty oznaczone „NST: do samodzielnej pracy” są na zajęciach niestacjonarnych pomijane, ale obowiązują. Przedmowa i spis wszystkich rozdziałów: <a href="index.html">spis treści książki</a>.</p>
 </div>
+<nav id="spis" aria-label="Spis treści rozdziału">
 <details class="spis">
 <summary>Spis treści</summary>
 <ol><li><a href="#p4">Czego się nauczysz</a></li><li><a href="#r5"><span class="nr">12.1</span> Czym jest sieć?</a><ol><li><a href="#p6">Internet: sieć sieci</a></li><li><a href="#p7">Rodzaje sieci</a></li><li><a href="#p8">Obwody czy pakiety?</a></li></ol></li><li><a href="#r9"><span class="nr">12.2</span> Architektura warstwowa</a><ol><li><a href="#p10">Po co warstwy?</a></li><li><a href="#p11">Stos protokołów Internetu</a></li><li><a href="#p12">Enkapsulacja: koperta w kopercie</a></li><li><a href="#p13">Model OSI</a></li></ol></li><li><a href="#r14"><span class="nr">12.3</span> Od nazwy do strony</a><ol><li><a href="#p15">Adres IP i port</a></li><li><a href="#p16">Trasowanie: jak router wybiera drogę</a></li><li><a href="#p17">DNS: od nazwy do adresu</a></li><li><a href="#p18">TCP i UDP</a></li><li><a href="#p19">HTTP i HTTPS</a></li><li><a href="#pb1">Sieć z poziomu Pythona: gniazda</a></li><li><a href="#pb2">Bezpieczeństwo: co chroni szyfrowanie, a czego nie</a></li></ol></li><li><a href="#r21"><span class="nr">12.4</span> Opóźnienie i przepustowość</a><ol><li><a href="#p22">Cztery składniki opóźnienia</a></li><li><a href="#p23">Przykład: Warszawa – Nowy Jork</a></li><li><a href="#p24">Ile czekania zniesie człowiek?</a></li><li><a href="#p26">Gdy łącze jest prawie pełne</a></li><li><a href="#p27">TCP: sprzężenie zwrotne zamiast korka</a></li><li><a href="#pb3">Ile danych w drodze: okno TCP i iloczyn przepustowości i opóźnienia</a></li></ol></li><li><a href="#d28">Podsumowanie</a></li><li><a href="#db4">Zadania do rozdziału</a><ol><li><a href="#pb4">Sprawdź się</a></li></ol></li><li><a href="#cwiczenia">Ćwiczenia na stronie</a></li><li><a href="#literatura">Literatura</a></li><li><a href="#przypisy">Przypisy</a></li></ol>
 </details>
+</nav>
 <div class="fr" id="s3"><div class="marg"><a class="sl" href="../slajdy/W12.pdf#page=3" target="_blank" rel="noopener" title="Slajd 3 w PDF">slajd 3</a></div><div class="tx"><p>Wpisujesz w przeglądarce <code>swps.edu.pl</code> i naciskasz Enter. Zwykle po ułamku sekundy widzisz stronę, choć serwer może stać w innym mieście albo na innym kontynencie. Ten rozdział śledzi właśnie tę jedną codzienną czynność. Po drodze zobaczysz, jak zbudowany jest Internet, jak dane są pakowane w kolejne „koperty”, jak komputer znajduje adres serwera i trasę do niego oraz skąd bierze się opóźnienie.</p><p>Drogę pakietów możesz podejrzeć na własnym komputerze: <pre class="kod"><code>traceroute swps.edu.pl   # macOS, Linux
 tracert swps.edu.pl      # Windows</code></pre> Polecenie wypisuje kolejne urządzenia na trasie i czas dotarcia do każdego z nich. Uruchom je dla serwera w Polsce i dla serwera za oceanem, np. dużej strony w USA, i zapisz liczbę przeskoków oraz czasy: wrócimy do nich w części o opóźnieniach. Najpierw jednak spróbuj zgadnąć wynik.</p></div><div class="ramka pyt" id="zad12-1"><div class="rl">Zadanie 12.1</div><p>Przez ile routerów przechodzi zapytanie do serwera w innym kraju?</p><ol><li>1–2</li><li>kilka–kilkanaście</li><li>ok. stu</li><li>kilka tysięcy</li></ol><details class="odp"><summary>Odpowiedź</summary><div><p>Zwykle kilka–kilkanaście, ale wynik zależy od trasy, więc najlepiej sprawdzić go na własnym komputerze. Gwiazdki w wyniku <code>traceroute</code> nie oznaczają błędu: nie każdy router odpowiada na pakiety diagnostyczne.</p></div></details></div></div>
 <h3 id="p4">Czego się nauczysz</h3>
@@ -273,7 +317,78 @@ with urlopen("https://www.swps.edu.pl") as odp:
 <section class="dzial" id="przypisy"><h2>Przypisy</h2>
 <ol class="przypisy"><li id="przyp1">J. F. Kurose, K. W. Ross, <em>Computer Networking: A Top-Down Approach</em>, 8th ed., rozdz. 1.1 i 1.3. <a href="#odprzyp1" aria-label="Wróć do tekstu">↩</a></li><li id="przyp2">Kurose, Ross, rozdz. 1.3. <a href="#odprzyp2" aria-label="Wróć do tekstu">↩</a></li><li id="przyp3">Kurose, Ross, rozdz. 1.5. <a href="#odprzyp3" aria-label="Wróć do tekstu">↩</a></li><li id="przyp4">Kurose, Ross, rozdz. 1.5.2. <a href="#odprzyp4" aria-label="Wróć do tekstu">↩</a></li><li id="przyp5">Kurose, Ross, rozdz. 4.1, 5.2.1 i 5.3; E. W. Dijkstra, Numer. Math. 1 (1959). <a href="#odprzyp5" aria-label="Wróć do tekstu">↩</a></li><li id="przyp6">P. Mockapetris, RFC 1034 i 1035, 1987; Kurose, Ross, rozdz. 2.4. <a href="#odprzyp6" aria-label="Wróć do tekstu">↩</a></li><li id="przyp7">Kurose, Ross, rozdz. 1.5.1 i 3; RFC 9293 (TCP), RFC 768 (UDP). <a href="#odprzyp7" aria-label="Wróć do tekstu">↩</a></li><li id="przyp8">Dokumentacja Pythona 3.13, moduły <code>socket</code> i <code>urllib.request</code>; Kurose, Ross, rozdz. 2.7 (programowanie gniazd). Przykład z gniazdami uruchomiony w Pythonie 3.13. <a href="#odprzyp8" aria-label="Wróć do tekstu">↩</a></li><li id="przyp9">E. Rescorla, RFC 8446 (TLS 1.3), 2018; Kurose, Ross, rozdz. 8; R. Dhamija, J. D. Tygar, M. Hearst, <em>Why phishing works</em>, CHI 2006, s. 581–590. <a href="#odprzyp9" aria-label="Wróć do tekstu">↩</a></li><li id="przyp10">Kurose, Ross, rozdz. 1.4.1. <a href="#odprzyp10" aria-label="Wróć do tekstu">↩</a></li><li id="przyp11">R. B. Miller, <em>Response Time in Man-Computer Conversational Transactions</em>, AFIPS FJCC 33, 1968, s. 267–277; S. K. Card, G. G. Robertson, J. D. Mackinlay, <em>The Information Visualizer</em>, CHI 1991. <a href="#odprzyp11" aria-label="Wróć do tekstu">↩</a></li><li id="przyp12">Kurose, Ross, rozdz. 3.6–3.7; V. Jacobson, <em>Congestion Avoidance and Control</em>, SIGCOMM 1988. <a href="#odprzyp12" aria-label="Wróć do tekstu">↩</a></li><li id="przyp13">Kurose, Ross, rozdz. 3.5–3.7 (okno, przepustowość TCP); RFC 7323 (skalowanie okna TCP). Liczby przeliczone w Pythonie 3.13. <a href="#odprzyp13" aria-label="Wróć do tekstu">↩</a></li></ol>
 </section>
-<p class="stopka">Rozdział wygenerowany z pliku wykładu 12 (ten sam plik, z którego powstają slajdy). Błąd albo niejasność? Zgłoś je prowadzącemu.<br><a href="w11.html">← Rozdział 11</a> · <a href="index.html">Spis treści książki</a><br><a href="../w11.html">← Ćwiczenia do wykładu 11</a> · <a href="../w12.html">Ćwiczenia do wykładu 12</a></p>
+<p class="stopka">Rozdział wygenerowany z pliku wykładu 12 (ten sam plik, z którego powstają slajdy). Błąd albo niejasność? Zgłoś je prowadzącemu.<br><a href="w11.html">← Rozdział 11</a> · <a href="index.html">Spis treści książki</a><br><a href="../w11.html">← Ćwiczenia do wykładu 11</a> · <a href="../w12.html">Ćwiczenia do wykładu 12</a><br><a href="../index.html">Strona przedmiotu: wszystkie wykłady</a></p>
 </main>
+<script>
+(() => {
+  const zrodlo = document.querySelector('.spis > ol'), top = document.querySelector('.top');
+  const link = document.querySelector('.wtr');
+  if (!zrodlo || !top || !link) return;
+
+  // panel rozwijany z paska
+  const guzik = document.createElement('button');
+  guzik.type = 'button'; guzik.className = 'wtr'; guzik.textContent = link.textContent;
+  guzik.setAttribute('aria-expanded', 'false'); guzik.setAttribute('aria-controls', 'panel');
+  link.replaceWith(guzik);
+  const panel = document.createElement('nav');
+  panel.id = 'panel'; panel.className = 'panel'; panel.hidden = true;
+  panel.setAttribute('aria-label', 'W tym rozdziale');
+  const srodek = document.createElement('div'); srodek.className = 'wrap';
+  const mat = document.createElement('div'); mat.className = 'mat2';
+  document.querySelectorAll('.top .mat a').forEach(a => mat.append(a.cloneNode(true)));
+  srodek.append(mat, zrodlo.cloneNode(true)); panel.append(srodek); guzik.after(panel);
+
+  // spis z boku (widoczny od 1320 px)
+  const bok = document.createElement('nav');
+  bok.className = 'bok'; bok.setAttribute('aria-label', 'Spis rozdziału z boku');
+  const tyt = document.createElement('p'); tyt.className = 'tyt'; tyt.textContent = 'W tym rozdziale';
+  bok.append(tyt, zrodlo.cloneNode(true)); top.after(bok);
+
+  const pozycje = [...zrodlo.querySelectorAll('a')].map(a => {
+    const id = a.getAttribute('href').slice(1);
+    const linki = [panel, bok].map(m => m.querySelector('ol a[href="#' + id + '"]'));
+    return { el: document.getElementById(id), linki };
+  }).filter(p => p.el);
+  let teraz = null;
+
+  // przewija tylko sam spis, nigdy stronę
+  const pokaz = (menu, a) => {
+    if (!a || !menu.clientHeight) return;
+    const m = menu.getBoundingClientRect(), r = a.getBoundingClientRect();
+    if (r.top < m.top + 30 || r.bottom > m.bottom - 30) menu.scrollTop += r.top - m.top - menu.clientHeight / 2;
+  };
+  const zaznacz = () => {
+    const prog = top.offsetHeight + 60;
+    let i = -1;
+    pozycje.forEach((p, k) => { if (p.el.getBoundingClientRect().top <= prog) i = k; });
+    // na samym dole krótkie działy nie dojadą pod pasek: wybrany w spisie ma pierwszeństwo, potem ostatni
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) {
+      const wybrany = pozycje.findIndex(p => '#' + p.el.id === location.hash);
+      i = wybrany > i ? wybrany : pozycje.length - 1;
+    }
+    const nowy = i < 0 ? null : pozycje[i];
+    if (nowy === teraz) return;
+    if (teraz) teraz.linki.forEach(a => a.removeAttribute('aria-current'));
+    teraz = nowy;
+    if (teraz) { teraz.linki.forEach(a => a.setAttribute('aria-current', 'location')); pokaz(bok, teraz.linki[1]); }
+  };
+  let czeka = false;
+  const zaplanuj = () => { if (!czeka) { czeka = true; requestAnimationFrame(() => { czeka = false; zaznacz(); }); } };
+  addEventListener('scroll', zaplanuj, { passive: true });
+  addEventListener('resize', zaplanuj);
+  addEventListener('hashchange', zaplanuj);
+
+  const ustaw = otwarty => {
+    panel.hidden = !otwarty; guzik.setAttribute('aria-expanded', String(otwarty));
+    if (otwarty) { zaznacz(); if (teraz) pokaz(panel, teraz.linki[0]); }
+  };
+  guzik.addEventListener('click', () => ustaw(panel.hidden));
+  panel.addEventListener('click', e => { if (e.target.closest('a')) ustaw(false); });
+  document.addEventListener('click', e => { if (!panel.hidden && !panel.contains(e.target) && !guzik.contains(e.target)) ustaw(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden) { ustaw(false); guzik.focus({ preventScroll: true }); } });
+  matchMedia('(min-width: 1320px)').addEventListener('change', () => ustaw(false));
+  zaznacz();
+})();
+</script>
 </body>
 </html>

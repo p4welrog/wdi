@@ -52,11 +52,49 @@ body { margin: 0; background: var(--bg); color: var(--text); font: 17.5px/1.65 v
 a { color: var(--accent); }
 .wrap { max-width: 760px; margin: 0 auto; padding: 0 18px; }
 .top { background: var(--head-bg); color: var(--head-ink); position: sticky; top: 0; z-index: 20; }
-.top .bar { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; padding-top: 9px; padding-bottom: 9px; max-width: 1000px; }
-.top a { color: inherit; text-decoration: none; font-size: .88rem; opacity: .85; white-space: nowrap; }
-.top a:hover, .top a:focus-visible { opacity: 1; text-decoration: underline; }
-.top .brand { font-weight: 600; font-size: .95rem; opacity: 1; margin-right: auto; white-space: normal; }
-main { padding-top: 28px; padding-bottom: 48px; }
+.top .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0 14px; max-width: 1000px; }
+.top a, .top button { color: inherit; text-decoration: none; font: inherit; font-size: .88rem; line-height: 1.4; white-space: nowrap; padding: 11px 2px; }
+/* fokus w przyklejonym pasku nie może przewijać strony: znosi scroll-padding z html */
+.top .bar a, .top .wtr { scroll-margin-top: -100px; }
+.top a:hover, .top a:focus-visible { text-decoration: underline; }
+.top a:focus-visible, .top button:focus-visible { outline: 2px solid var(--head-ink); outline-offset: -3px; }
+.top .brand { font-weight: 600; font-size: .95rem; margin-right: auto; white-space: normal; }
+.top .ks { display: flex; gap: 14px; }
+.top .wtr { font-weight: 600; background: none; border: 0; cursor: pointer; }
+.top .wtr::after { content: "▾"; margin-left: .35em; }
+.top .wtr[aria-expanded="true"]::after { content: "▴"; }
+.top .mat { display: flex; gap: 14px; margin-left: auto; }
+/* spis rozdziału: rozwijany z paska (.panel) i stały z prawej na szerokim ekranie (.bok); oba wypełnia skrypt na końcu strony */
+.panel { position: absolute; left: 0; right: 0; top: 100%; background: var(--surface); color: var(--text); border-bottom: 1px solid var(--border); box-shadow: 0 8px 20px rgba(0, 0, 0, .18); max-height: calc(100vh - 100%); max-height: calc(100dvh - 60px); overflow-y: auto; overscroll-behavior: contain; }
+.panel[hidden], .bok { display: none; }
+.panel .wrap { padding-top: 8px; padding-bottom: 14px; }
+.panel ol, .bok ol { list-style: none; margin: 0; padding: 0; }
+.panel ol ol, .bok ol ol { padding-left: 1em; }
+.panel li, .bok li { margin: 0; }
+.panel a, .bok a { display: block; color: var(--text-2); text-decoration: none; white-space: normal; border-left: 3px solid transparent; opacity: 1; }
+.panel a { font-size: .95rem; padding: 9px 10px; }
+.bok a { font-size: .8rem; line-height: 1.35; padding: 4px 8px; }
+.panel > .wrap > ol > li > a, .bok > ol > li > a { font-weight: 600; color: var(--text); }
+.panel a:hover, .bok a:hover { color: var(--accent); text-decoration: underline; }
+.panel a:focus-visible, .bok a:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.panel a[aria-current], .bok a[aria-current] { color: var(--accent); border-left-color: var(--accent); background: var(--accent-soft); font-weight: 600; }
+.panel .mat2 { display: none; }
+@media (max-width: 640px) {
+  .js .top .brand, .js .top .mat, .top .dl { display: none; }
+  .js .top .bar { flex-wrap: nowrap; justify-content: space-between; }
+  .js .top .wtr { margin-left: auto; }
+  .top .ks a { padding-left: 5px; padding-right: 5px; }
+  .top .ks { gap: 8px; margin-left: -5px; }
+  .panel .mat2 { display: flex; flex-wrap: wrap; gap: 0 6px; position: sticky; top: 0; background: var(--surface); border-bottom: 1px solid var(--border); margin-bottom: 6px; }
+  .panel .wrap { padding-top: 0; }
+  .panel .mat2 a { color: var(--accent); }
+}
+@media (min-width: 1320px) {
+  .js .top .wtr { display: none; }
+  .bok { display: block; position: fixed; top: 72px; left: calc(50% + 404px); width: min(270px, calc(50vw - 424px)); max-height: calc(100vh - 96px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+  .bok .tyt { font-size: .76rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); margin: 0 0 .4em; padding-left: 11px; }
+}
+main.wrap { padding-top: 28px; padding-bottom: 48px; }
 .kicker { font-size: .85rem; color: var(--muted); letter-spacing: .04em; text-transform: uppercase; margin: 0; }
 h1 { font-size: 2rem; line-height: 1.2; margin: .15em 0 .2em; }
 h1 .nr { color: var(--accent); }
@@ -156,17 +194,21 @@ ol.przypisy { font-size: .88rem; color: var(--text-2); }
 ul.moduly li { margin: .35em 0; }
 .stopka { margin-top: 36px; font-size: .9rem; color: var(--muted); border-top: 1px solid var(--border); padding-top: 12px; }
 @media (max-width: 560px) { body { font-size: 16.5px; } h1 { font-size: 1.55rem; } h2 { font-size: 1.3rem; } }
-@media print { .top, .spis, .cwicz, .marg { display: none; } body { background: #fff; } details.odp { display: none; } }
+@media print { .top, .bok, .spis, .cwicz, .marg { display: none; } body { background: #fff; } details.odp { display: none; } }
 </style>
 </head>
 <body>
+<script>document.documentElement.classList.add('js');</script>
 <header class="top">
   <div class="wrap bar">
-    <a class="brand" href="#top">Skrypt · rozdział 1</a>
-    <a href="../index.html">Wszystkie wykłady</a>
-    <a href="../w01.html">Ćwiczenia</a>
-    <a href="../w01.html#mapa">Mapa pojęć</a>
-    <a href="../slajdy/W01.pdf" target="_blank" rel="noopener">Slajdy (PDF)</a>
+    <a class="brand" href="#top">Rozdział 1</a>
+    <nav class="ks" aria-label="Rozdziały książki"><a href="index.html">Spis<span class="dl"> książki</span></a><a href="w02.html" aria-label="Następny: rozdział 2">2 →</a></nav>
+    <a class="wtr" href="#spis">W tym rozdziale</a>
+    <nav class="mat" aria-label="Materiały do wykładu 1">
+      <a href="../w01.html">Ćwiczenia</a>
+      <a href="../w01.html#mapa">Mapa pojęć</a>
+      <a href="../slajdy/W01.pdf" target="_blank" rel="noopener">Slajdy (PDF)</a>
+    </nav>
   </div>
 </header>
 <main class="wrap" id="top">
@@ -177,10 +219,12 @@ ul.moduly li { margin: .35em 0; }
 <p>Rozdział obejmuje treść wykładu 1. Numery slajdów przy akapitach otwierają slajdy w PDF. Pogrubione pojęcia prowadzą do <a href="../w01.html#mapa">mapy pojęć</a>, a „W3”, „W7” itd. do innych wykładów.</p>
 <p>Odpowiedzi do zadań są zwinięte: spróbuj najpierw samodzielnie. Fragmenty oznaczone „NST: do samodzielnej pracy” są na zajęciach niestacjonarnych pomijane, ale obowiązują. Przedmowa i spis wszystkich rozdziałów: <a href="index.html">spis treści książki</a>.</p>
 </div>
+<nav id="spis" aria-label="Spis treści rozdziału">
 <details class="spis">
 <summary>Spis treści</summary>
 <ol><li><a href="#p3">Czego się nauczysz</a></li><li><a href="#r4"><span class="nr">1.1</span> Czym jest informacja?</a><ol><li><a href="#p5">Informacja usuwa niepewność</a></li><li><a href="#p6">Komunikat jako wybór</a></li><li><a href="#p7">Gra w 20 pytań</a></li><li><a href="#p9">Dane, informacja i znaczenie</a></li><li><a href="#p10">Ujęcie obiektywne i subiektywne</a></li><li><a href="#p11">Cechy informacji</a></li><li><a href="#p12">Bity a „kawałki” w pamięci krótkotrwałej</a></li></ol></li><li><a href="#r13"><span class="nr">1.2</span> Czym jest informatyka?</a><ol><li><a href="#p15">Co robi informatyk?</a></li><li><a href="#p16">Definicja informatyki</a></li><li><a href="#p17">Problem, algorytm, program, komputer</a></li><li><a href="#pb1">Program krok po kroku</a></li><li><a href="#p18">Informatyka to nie tylko komputery</a></li><li><a href="#pb2">Myślenie komputacyjne</a></li><li><a href="#p19">Trzy paradygmaty</a></li><li><a href="#pb3">Krótka historia: kto wykonuje algorytm?</a></li></ol></li><li><a href="#r20"><span class="nr">1.3</span> Gałęzie informatyki</a><ol><li><a href="#p21">Dziewięć obszarów według ACM</a></li><li><a href="#p22">Siedem dyscyplin studiów</a></li><li><a href="#p23">Podziały są konwencjami</a></li><li><a href="#p24">Kurs na mapie informatyki</a></li><li><a href="#p25">Informatyka a nauki o umyśle</a></li></ol></li><li><a href="#d27">Podsumowanie</a></li><li><a href="#db4">Zadania do rozdziału</a><ol><li><a href="#pb4">Sprawdź się</a></li></ol></li><li><a href="#cwiczenia">Ćwiczenia na stronie</a></li><li><a href="#literatura">Literatura</a></li><li><a href="#przypisy">Przypisy</a></li></ol>
 </details>
+</nav>
 <div class="fr" id="s2"><div class="marg"><a class="sl" href="../slajdy/W01.pdf#page=2" target="_blank" rel="noopener" title="Slajd 2 w PDF">slajd 2</a></div><div class="tx"><p>Ten rozdział otwiera książkę do przedmiotu „Wprowadzenie do informatyki”. Zanim zaczniesz liczyć bity, zamieniać systemy liczbowe i analizować algorytmy, warto ustalić, czym właściwie zajmuje się ta dziedzina. Odpowiedź może zaskoczyć: komputer jest w niej narzędziem, a nie tematem. Tematem są informacja i sposoby jej przetwarzania, czyli algorytmy. Jedno i drugie znasz z psychologii, choć pod innymi nazwami: spostrzeganie, uwaga i pamięć to także przetwarzanie informacji, a strategia rozwiązywania zadania jest bardzo bliska algorytmowi.</p><p>Rozdział ma trzy części. Najpierw ustalisz, czym jest informacja i jak ją zmierzyć najprostszym sposobem: liczbą pytań tak/nie. Potem zobaczysz, jak definiuje informatykę jej największe stowarzyszenie naukowe, czym różnią się problem, algorytm i program oraz jak informatycy podchodzą do rozwiązywania problemów. Na końcu poznasz mapę gałęzi informatyki i miejsce, które zajmuje na niej ten kurs.</p></div><div class="tx"><p>Jean-Dominique Bauby był redaktorem naczelnym magazynu „Elle”. Po udarze znalazł się w stanie nazywanym <strong>zespołem zamknięcia</strong>: zachował pełną świadomość, ale mógł poruszać tylko jedną powieką. Mimo to napisał książkę <em>Motyl i skafander</em> (1997). Pomocnik czytał mu kolejne litery, a Bauby mrugał, gdy padła właściwa. Tak, litera po literze, powstała cała książka.</p><p>Ta historia dobrze otwiera kurs informatyki, bo stawia typowo informatyczne pytanie: jak przekazać informację możliwie szybko, gdy kanał jest bardzo wąski? Zanim przeczytasz dalej, spróbuj samodzielnie odpowiedzieć na pytanie poniżej.<sup class="przyp"><a href="#przyp1" id="odprzyp1">1</a></sup></p></div><div class="ramka pyt" id="zad1-1"><div class="rl">Zadanie 1.1</div><p><strong>Jak przyspieszyć tę komunikację?</strong> Zaproponuj co najmniej jeden pomysł, który nie wymaga żadnej technologii.</p><details class="odp"><summary>Odpowiedź</summary><div><p>Nie ma jednej dobrej odpowiedzi; liczy się sposób myślenia. Typowe pomysły:</p><ol><li>czytać litery od najczęstszych, a nie w kolejności alfabetu (tak właśnie robił pomocnik Baubiego; we francuskim najczęstsze są E, S, A, R…);</li><li>pytać o grupy liter („czy w pierwszej połowie alfabetu?”), czyli za każdym razem dzielić możliwości na pół;</li><li>zgadywać słowo z kontekstu, tak jak podpowiedzi w klawiaturze telefonu.</li></ol><p>Każdy z tych pomysłów jest algorytmem, a pytanie „który jest szybszy?” jest pytaniem informatyki, choć nie ma tu żadnego komputera. Do pierwszego pomysłu wrócimy w <a class="wref" href="w02.html" title="Skrypt, wykład 2">W2</a>, przy kodach o zmiennej długości.</p></div></details></div><div class="cwicz"><a class="karta" href="../w01.html#bauby"><span class="et">Ćwiczenie na stronie</span><strong>Jak napisać książkę, mrugając okiem? →</strong><span class="op">Porównaj strategie przekazywania liter jednym mrugnięciem.</span><span class="meta">ok. 5 min · slajd „Jak napisać książkę…”</span></a></div></div>
 <h3 id="p3">Czego się nauczysz</h3>
 <div class="fr" id="s3"><div class="marg"><a class="sl" href="../slajdy/W01.pdf#page=3" target="_blank" rel="noopener" title="Slajd 3 w PDF">slajd 3</a></div><div class="tx"><p>Po przeczytaniu tego rozdziału potrafisz:</p></div><ol><li>wyjaśnić, czym jest informacja jako <a class="poj" href="../w01.html#mapa:niepewnosc" title="Mapa pojęć: Niepewność (N możliwości)"><strong>wybór ze zbioru możliwości</strong></a>, i odróżnić ją od danych i od znaczenia;</li><li>policzyć, ile pytań tak/nie wystarcza, by wskazać jedną z <span class="m"><i>N</i></span> możliwości;</li><li>rozróżnić <a class="poj" href="../w01.html#mapa:problem" title="Mapa pojęć: Problem"><strong>problem</strong></a>, <a class="poj" href="../w01.html#mapa:algorytm" title="Mapa pojęć: Algorytm"><strong>algorytm</strong></a>, <a class="poj" href="../w01.html#mapa:program" title="Mapa pojęć: Program"><strong>program</strong></a> i <a class="poj" href="../w01.html#mapa:komputer" title="Mapa pojęć: Komputer"><strong>komputer</strong></a>;</li><li>podać definicję informatyki według ACM (Denning i in., 1989) i jej trzy paradygmaty;</li><li>wymienić główne gałęzie informatyki i umieścić w nich tematy tego kursu.</li></ol><aside class="akson m-neutralna"><img src="rys/akson-neutralna.svg" alt="" width="44" height="44"><div><span class="rl">Akson</span> <p>Cześć, jestem <strong>Akson</strong> — neuron, bo ten kurs łączy psychologię z informatyką. Czasem coś podpowiem, a moja mina mówi, co to jest:</p><span class="legmin"><span class="lm m-neutralna"><img src="rys/akson-neutralna.svg" alt="" width="40" height="40"><b>powiązanie, pytanie</b></span><span class="lm m-zadowolona"><img src="rys/akson-zadowolona.svg" alt="" width="40" height="40"><b>do zapamiętania</b></span><span class="lm m-zdziwiona"><img src="rys/akson-zdziwiona.svg" alt="" width="40" height="40"><b>ciekawostka</b></span><span class="lm m-ostrzegajaca"><img src="rys/akson-ostrzegajaca.svg" alt="" width="40" height="40"><b>pułapka</b></span></span></div></aside></div>
@@ -263,7 +307,78 @@ print(zgadnij(lambda m: x &lt;= m))
 <section class="dzial" id="przypisy"><h2>Przypisy</h2>
 <ol class="przypisy"><li id="przyp1">P. Curzon, P. W. McOwan, <em>The Power of Computational Thinking</em>, World Scientific 2017, rozdz. 2. <a href="#odprzyp1" aria-label="Wróć do tekstu">↩</a></li><li id="przyp2">C. E. Shannon, <em>A Mathematical Theory of Communication</em>, Bell Syst. Tech. J. 27 (1948), s. 379. <a href="#odprzyp2" aria-label="Wróć do tekstu">↩</a></li><li id="przyp3">G. A. Miller, <em>Psychological Review</em> 63(2) (1956), s. 81–97, zwł. s. 91–94 (dane Hayesa i Pollacka; eksperyment S. Smitha). <a href="#odprzyp3" aria-label="Wróć do tekstu">↩</a></li><li id="przyp4">P. J. Denning i in., <em>Computing as a Discipline</em>, Communications of the ACM 32(1), 1989, s. 9–23; definicja s. 12. <a href="#odprzyp4" aria-label="Wróć do tekstu">↩</a></li><li id="przyp5">J. G. Brookshear, D. Brylow, <em>Computer Science: An Overview</em>, 13th ed., rozdz. 0.1. <a href="#odprzyp5" aria-label="Wróć do tekstu">↩</a></li><li id="przyp6">M. Fellows, I. Parberry, <em>Computing Research News</em>, 1993 (często przypisywane E. W. Dijkstrze); Denning i in. 1989, s. 11. <a href="#odprzyp6" aria-label="Wróć do tekstu">↩</a></li><li id="przyp7">J. M. Wing, <em>Computational Thinking</em>, Communications of the ACM 49(3), 2006, s. 33–35; P. Curzon, P. W. McOwan, <em>The Power of Computational Thinking</em>, World Scientific 2017, rozdz. 2. <a href="#odprzyp7" aria-label="Wróć do tekstu">↩</a></li><li id="przyp8">Denning i in. 1989, s. 10 („Paradigms for the Discipline”). <a href="#odprzyp8" aria-label="Wróć do tekstu">↩</a></li><li id="przyp9">J. G. Brookshear, D. Brylow, <em>Computer Science: An Overview</em>, 13th ed., Pearson 2019, rozdz. 0.2 („The History of Computing”). <a href="#odprzyp9" aria-label="Wróć do tekstu">↩</a></li><li id="przyp10">Denning i in. 1989, s. 12. <a href="#odprzyp10" aria-label="Wróć do tekstu">↩</a></li><li id="przyp11">ACM, IEEE-CS, <em>Computing Curricula 2020 (CC2020)</em>, 2020, rozdz. 2. <a href="#odprzyp11" aria-label="Wróć do tekstu">↩</a></li><li id="przyp12">Denning i in. 1989, s. 11; ACM, <em>CC2020</em> (2020). <a href="#odprzyp12" aria-label="Wróć do tekstu">↩</a></li><li id="przyp13">Denning i in. 1989, s. 22 (obszar „Human-computer communication”). <a href="#odprzyp13" aria-label="Wróć do tekstu">↩</a></li></ol>
 </section>
-<p class="stopka">Rozdział wygenerowany z pliku wykładu 1 (ten sam plik, z którego powstają slajdy). Błąd albo niejasność? Zgłoś je prowadzącemu.<br><a href="index.html">Spis treści książki</a> · <a href="w02.html">Rozdział 2 →</a><br><a href="../w01.html">Ćwiczenia do wykładu 1</a> · <a href="../w02.html">Ćwiczenia do wykładu 2 →</a></p>
+<p class="stopka">Rozdział wygenerowany z pliku wykładu 1 (ten sam plik, z którego powstają slajdy). Błąd albo niejasność? Zgłoś je prowadzącemu.<br><a href="index.html">Spis treści książki</a> · <a href="w02.html">Rozdział 2 →</a><br><a href="../w01.html">Ćwiczenia do wykładu 1</a> · <a href="../w02.html">Ćwiczenia do wykładu 2 →</a><br><a href="../index.html">Strona przedmiotu: wszystkie wykłady</a></p>
 </main>
+<script>
+(() => {
+  const zrodlo = document.querySelector('.spis > ol'), top = document.querySelector('.top');
+  const link = document.querySelector('.wtr');
+  if (!zrodlo || !top || !link) return;
+
+  // panel rozwijany z paska
+  const guzik = document.createElement('button');
+  guzik.type = 'button'; guzik.className = 'wtr'; guzik.textContent = link.textContent;
+  guzik.setAttribute('aria-expanded', 'false'); guzik.setAttribute('aria-controls', 'panel');
+  link.replaceWith(guzik);
+  const panel = document.createElement('nav');
+  panel.id = 'panel'; panel.className = 'panel'; panel.hidden = true;
+  panel.setAttribute('aria-label', 'W tym rozdziale');
+  const srodek = document.createElement('div'); srodek.className = 'wrap';
+  const mat = document.createElement('div'); mat.className = 'mat2';
+  document.querySelectorAll('.top .mat a').forEach(a => mat.append(a.cloneNode(true)));
+  srodek.append(mat, zrodlo.cloneNode(true)); panel.append(srodek); guzik.after(panel);
+
+  // spis z boku (widoczny od 1320 px)
+  const bok = document.createElement('nav');
+  bok.className = 'bok'; bok.setAttribute('aria-label', 'Spis rozdziału z boku');
+  const tyt = document.createElement('p'); tyt.className = 'tyt'; tyt.textContent = 'W tym rozdziale';
+  bok.append(tyt, zrodlo.cloneNode(true)); top.after(bok);
+
+  const pozycje = [...zrodlo.querySelectorAll('a')].map(a => {
+    const id = a.getAttribute('href').slice(1);
+    const linki = [panel, bok].map(m => m.querySelector('ol a[href="#' + id + '"]'));
+    return { el: document.getElementById(id), linki };
+  }).filter(p => p.el);
+  let teraz = null;
+
+  // przewija tylko sam spis, nigdy stronę
+  const pokaz = (menu, a) => {
+    if (!a || !menu.clientHeight) return;
+    const m = menu.getBoundingClientRect(), r = a.getBoundingClientRect();
+    if (r.top < m.top + 30 || r.bottom > m.bottom - 30) menu.scrollTop += r.top - m.top - menu.clientHeight / 2;
+  };
+  const zaznacz = () => {
+    const prog = top.offsetHeight + 60;
+    let i = -1;
+    pozycje.forEach((p, k) => { if (p.el.getBoundingClientRect().top <= prog) i = k; });
+    // na samym dole krótkie działy nie dojadą pod pasek: wybrany w spisie ma pierwszeństwo, potem ostatni
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) {
+      const wybrany = pozycje.findIndex(p => '#' + p.el.id === location.hash);
+      i = wybrany > i ? wybrany : pozycje.length - 1;
+    }
+    const nowy = i < 0 ? null : pozycje[i];
+    if (nowy === teraz) return;
+    if (teraz) teraz.linki.forEach(a => a.removeAttribute('aria-current'));
+    teraz = nowy;
+    if (teraz) { teraz.linki.forEach(a => a.setAttribute('aria-current', 'location')); pokaz(bok, teraz.linki[1]); }
+  };
+  let czeka = false;
+  const zaplanuj = () => { if (!czeka) { czeka = true; requestAnimationFrame(() => { czeka = false; zaznacz(); }); } };
+  addEventListener('scroll', zaplanuj, { passive: true });
+  addEventListener('resize', zaplanuj);
+  addEventListener('hashchange', zaplanuj);
+
+  const ustaw = otwarty => {
+    panel.hidden = !otwarty; guzik.setAttribute('aria-expanded', String(otwarty));
+    if (otwarty) { zaznacz(); if (teraz) pokaz(panel, teraz.linki[0]); }
+  };
+  guzik.addEventListener('click', () => ustaw(panel.hidden));
+  panel.addEventListener('click', e => { if (e.target.closest('a')) ustaw(false); });
+  document.addEventListener('click', e => { if (!panel.hidden && !panel.contains(e.target) && !guzik.contains(e.target)) ustaw(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden) { ustaw(false); guzik.focus({ preventScroll: true }); } });
+  matchMedia('(min-width: 1320px)').addEventListener('change', () => ustaw(false));
+  zaznacz();
+})();
+</script>
 </body>
 </html>
