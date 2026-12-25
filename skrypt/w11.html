@@ -83,7 +83,7 @@ a { color: var(--accent); }
 .dalej:hover, .dalej:focus-visible { text-decoration: underline; }
 .dalej strong { margin-right: .35em; }
 @media (max-width: 640px) {
-  .js .top .brand, .js .top .mat, .top .dl { display: none; }
+  .js .top .brand, .js .top .mat { display: none; }
   .js .top .bar { flex-wrap: nowrap; justify-content: space-between; }
   .js .top .wtr { margin-left: auto; }
   .top .ks a { padding-left: 5px; padding-right: 5px; }
@@ -196,9 +196,22 @@ a.wref { text-decoration: none; border-bottom: 1px dotted var(--accent); font-we
 sup.przyp a { text-decoration: none; font-weight: 600; padding: 0 1px; }
 ol.przypisy { font-size: .88rem; color: var(--text-2); }
 ul.moduly li { margin: .35em 0; }
-.stopka { margin-top: 36px; font-size: .9rem; color: var(--muted); border-top: 1px solid var(--border); padding-top: 12px; }
+.stopka { margin-top: 48px; font-size: .88rem; color: var(--muted); }
+.stopka p { margin: 0 0 .35em; }
+.skoki { display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; margin: 0 0 20px; }
+.skoki a { display: flex; flex-direction: column; justify-content: center; min-height: 60px; padding: 8px 14px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); font-size: 1rem; font-weight: 600; line-height: 1.35; text-decoration: none; }
+.skoki a:hover, .skoki a:focus-visible { border-color: var(--accent); background: var(--accent-soft); }
+.skoki .et { font-size: .8rem; font-weight: 400; color: var(--muted); }
+.skoki .pop { grid-column: 1; }
+.skoki .sp { grid-column: 2; text-align: center; }
+.skoki .nast { grid-column: 3; text-align: right; }
+@media (max-width: 480px) { .skoki { gap: 8px; } .skoki a { padding: 8px 10px; font-size: .92rem; } }
+@media (max-width: 360px) {
+  .top .bar { gap: 0 6px; } .top .ks { gap: 0; } .top .bar a, .top .wtr { font-size: .84rem; }
+  .skoki { grid-template-columns: 1fr 1fr; } .skoki .sp { grid-area: 2 / 1 / 3 / 3; min-height: 44px; } .skoki .nast { grid-column: 2; }
+}
 @media (max-width: 560px) { body { font-size: 16.5px; } h1 { font-size: 1.55rem; } h2 { font-size: 1.3rem; } }
-@media print { .top, .bok, .dalej, .spis, .cwicz, .marg { display: none; } body { background: #fff; } details.odp { display: none; } }
+@media print { .top, .bok, .dalej, .skoki, .spis, .cwicz, .marg { display: none; } body { background: #fff; } details.odp { display: none; } }
 </style>
 </head>
 <body>
@@ -206,7 +219,7 @@ ul.moduly li { margin: .35em 0; }
 <header class="top">
   <div class="wrap bar">
     <a class="brand" href="#top">Rozdział 11</a>
-    <nav class="ks" aria-label="Rozdziały książki"><a href="w10.html" aria-label="Poprzedni: rozdział 10">← 10</a><a href="index.html">Spis<span class="dl"> książki</span></a><a href="w12.html" aria-label="Następny: rozdział 12">12 →</a></nav>
+    <nav class="ks" aria-label="Rozdziały książki"><a href="w10.html" aria-label="Poprzedni: rozdział 10">← 10</a><a href="index.html">Spis treści</a><a href="w12.html" aria-label="Następny: rozdział 12">12 →</a></nav>
     <a class="wtr" href="#spis">W tym rozdziale</a>
     <nav class="mat" aria-label="Materiały do wykładu 11">
       <a href="../w11.html">Ćwiczenia</a>
@@ -221,11 +234,11 @@ ul.moduly li { margin: .35em 0; }
 <p class="pod">Kto dzieli procesor, pamięć i serwery między programy</p>
 <div class="jak">
 <p>Rozdział obejmuje treść wykładu 11. Numery slajdów przy akapitach otwierają slajdy w PDF. Pogrubione pojęcia prowadzą do <a href="../w11.html#mapa">mapy pojęć</a>, a „W3”, „W7” itd. do innych wykładów.</p>
-<p>Odpowiedzi do zadań są zwinięte: spróbuj najpierw samodzielnie. Fragmenty oznaczone „NST: do samodzielnej pracy” są na zajęciach niestacjonarnych pomijane, ale obowiązują. Przedmowa i spis wszystkich rozdziałów: <a href="index.html">spis treści książki</a>.</p>
+<p>Odpowiedzi do zadań są zwinięte: spróbuj najpierw samodzielnie. Fragmenty oznaczone „NST: do samodzielnej pracy” są na zajęciach niestacjonarnych pomijane, ale obowiązują. Przedmowa i spis wszystkich rozdziałów: <a href="index.html">spis treści</a>.</p>
 </div>
 <nav id="spis" aria-label="Spis treści rozdziału">
 <details class="spis">
-<summary>Spis treści</summary>
+<summary>W tym rozdziale</summary>
 <ol><li><a href="#p4">Czego się nauczysz</a></li><li><a href="#r5"><span class="nr">11.1</span> Po co system operacyjny?</a><ol><li><a href="#p6">System operacyjny jako pośrednik</a></li><li><a href="#p7">Wywołanie systemowe</a></li><li><a href="#p8">Rodzaje systemów</a></li><li><a href="#p9">Częste błędy o systemach</a></li></ol></li><li><a href="#r10"><span class="nr">11.2</span> Procesy i planowanie</a><ol><li><a href="#p11">Program a proces</a></li><li><a href="#p12">Stany procesu</a></li><li><a href="#p13">Przełączanie kontekstu</a></li><li><a href="#p14">Planista</a></li><li><a href="#p15">Przykład planowania</a></li><li><a href="#p16">Przełączanie zadań u ludzi</a></li><li><a href="#pb1">Planowanie w praktyce: wywłaszczanie, zagłodzenie i starzenie</a></li></ol></li><li><a href="#r18"><span class="nr">11.3</span> Pamięć i ochrona</a><ol><li><a href="#p19">Pamięć wirtualna</a></li><li><a href="#p20">Ochrona</a></li><li><a href="#pb2">Pamięć wirtualna od środka: tablica stron i brak strony</a></li></ol></li><li><a href="#r21"><span class="nr">11.4</span> Architektury systemów informatycznych</a><ol><li><a href="#p22">Klient–serwer i P2P</a></li><li><a href="#p23">Architektura trójwarstwowa</a></li><li><a href="#p24">Monolit czy mikroserwisy?</a></li></ol></li><li><a href="#r25"><span class="nr">11.5</span> Wirtualizacja i chmura</a><ol><li><a href="#p26">Maszyna wirtualna</a></li><li><a href="#p27">Kontener</a></li><li><a href="#p28">Maszyna wirtualna a kontener</a></li><li><a href="#p30">Chmura obliczeniowa</a></li><li><a href="#p31">Częste błędy o chmurze</a></li><li><a href="#pb3">Studium przypadku: badanie psychologiczne online</a></li></ol></li><li><a href="#d32">Podsumowanie</a></li><li><a href="#db4">Zadania do rozdziału</a><ol><li><a href="#pb4">Sprawdź się</a></li></ol></li><li><a href="#cwiczenia">Ćwiczenia na stronie</a></li><li><a href="#literatura">Literatura</a></li><li><a href="#przypisy">Przypisy</a></li></ol>
 </details>
 </nav>
@@ -309,7 +322,11 @@ os.getpid()   # numer bieżącego procesu</code></pre><div class="ramka prz"><di
 <section class="dzial" id="przypisy"><h2>Przypisy</h2>
 <ol class="przypisy"><li id="przyp1">J. S. Rubinstein, D. E. Meyer, J. E. Evans, J. Exp. Psychol. Hum. Percept. Perform. 27(4), 2001, s. 763–797; S. Monsell, Trends Cogn. Sci. 7(3), 2003, s. 134–140. <a href="#odprzyp1" aria-label="Wróć do tekstu">↩</a></li><li id="przyp2">Silberschatz, Galvin, Gagne, <em>Operating System Concepts</em>, rozdz. 5 (wywłaszczanie, SRTF, kolejki wielopoziomowe); dokumentacja jądra Linux, „EEVDF Scheduler”. Przebiegi policzone w Pythonie 3.13. <a href="#odprzyp2" aria-label="Wróć do tekstu">↩</a></li><li id="przyp3">Silberschatz, Galvin, Gagne, <em>Operating System Concepts</em>, rozdz. 9–10 (stronicowanie, TLB, brak strony, szamotanie). Adresy przeliczone w Pythonie 3.13. <a href="#odprzyp3" aria-label="Wróć do tekstu">↩</a></li><li id="przyp4">J. F. Kurose, K. W. Ross, <em>Computer Networking</em>, rozdz. 1.2 i 2.1. <a href="#odprzyp4" aria-label="Wróć do tekstu">↩</a></li><li id="przyp5">G. J. Popek, R. P. Goldberg, <em>Formal Requirements for Virtualizable Third Generation Architectures</em>, Comm. ACM 17(7), 1974, s. 412–421. <a href="#odprzyp5" aria-label="Wróć do tekstu">↩</a></li><li id="przyp6">P. Mell, T. Grance, <em>The NIST Definition of Cloud Computing</em>, NIST SP 800-145, 2011; Kurose, Ross, rozdz. 1.2 (ramka o centrach danych). <a href="#odprzyp6" aria-label="Wróć do tekstu">↩</a></li><li id="przyp7">J. R. de Leeuw, <em>jsPsych: A JavaScript library for creating behavioral experiments in a Web browser</em>, Behavior Research Methods 47 (2015), s. 1–12; D. Bridges i in., <em>The timing mega-study: comparing a range of experiment generators, both lab-based and online</em>, PeerJ 8 (2020), e9414. <a href="#odprzyp7" aria-label="Wróć do tekstu">↩</a></li></ol>
 </section>
-<p class="stopka">Rozdział wygenerowany z pliku wykładu 11 (ten sam plik, z którego powstają slajdy). Błąd albo niejasność? Zgłoś je prowadzącemu.<br><a href="w10.html">← Rozdział 10</a> · <a href="index.html">Spis treści książki</a> · <a href="w12.html">Rozdział 12 →</a><br><a href="../w10.html">← Ćwiczenia do wykładu 10</a> · <a href="../w11.html">Ćwiczenia do wykładu 11</a> · <a href="../w12.html">Ćwiczenia do wykładu 12 →</a><br><a href="../index.html">Strona przedmiotu: wszystkie wykłady</a></p>
+<footer class="stopka">
+<nav class="skoki" aria-label="Przejście między rozdziałami"><a class="pop" href="w10.html"><span class="et">← Poprzedni</span>Rozdział 10</a><a class="sp" href="index.html">Spis treści</a><a class="nast" href="w12.html"><span class="et">Następny →</span>Rozdział 12</a></nav>
+<p><a href="../w11.html">Ćwiczenia do wykładu 11</a> · <a href="../index.html">Strona przedmiotu</a></p>
+<p>Błąd albo niejasność w tekście? Zgłoś je prowadzącemu.</p>
+</footer>
 </main>
 <script>
 (() => {
