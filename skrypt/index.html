@@ -47,6 +47,7 @@
 }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: 64px; }
+@media (max-width: 640px) { html { scroll-padding-top: 82px; } }
 body { margin: 0; background: var(--bg); color: var(--text); font: 17.5px/1.65 var(--font); }
 a { color: var(--accent); }
 .wrap { max-width: 760px; margin: 0 auto; padding: 0 18px; }
@@ -129,7 +130,9 @@ figure.rys > div, figure.rys > img { background: #fff; border: 1px solid var(--b
 figure.rys { overflow-x: auto; }
 figure.rys img { display: block; max-width: 100%; height: auto; margin: 0 auto; }
 @media (max-width: 560px) { figure.rys img { max-width: none; width: 540px; } .m { white-space: normal; } }
-img.mimg { vertical-align: middle; background: #fff; border-radius: 3px; }
+img.mimg { vertical-align: baseline; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) img.mimg { filter: invert(1) hue-rotate(180deg); } }
+:root[data-theme="dark"] img.mimg { filter: invert(1) hue-rotate(180deg); }
 .akson { --rk: var(--accent); display: flex; gap: 12px; align-items: flex-start; font-size: .93rem; color: var(--text-2); margin: 1em 0; }
 .akson > img { flex: none; width: 44px; height: auto; }
 .legmin { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: .5em 0 .2em; }
