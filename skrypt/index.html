@@ -238,6 +238,42 @@ ul.moduly li { margin: .35em 0; }
 }
 @media (max-width: 560px) { body { font-size: 16.5px; } h1 { font-size: 1.55rem; } h2 { font-size: 1.3rem; } }
 @media print { .top, .bok, .dalej, .skoki, .spis, .cwicz, .marg { display: none; } body { background: #fff; } details.odp { display: none; } }
+/* szata książkowa */
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) { --bg: #fff; --surface-2: #f2f5f9; } }
+:root[data-theme="light"] { --bg: #fff; --surface-2: #f2f5f9; }
+body { font-size: 18.5px; line-height: 1.7; }
+.bok { z-index: 1; }
+p { margin-bottom: 1em; }
+li { margin: .4em 0; }
+main.wrap { padding-top: 0; }
+/* otwarcie rozdziału */
+.otw { position: relative; margin: 0 0 2em; padding: 3.2rem 0 1.6rem; border-image: linear-gradient(var(--accent-soft), var(--bg)) fill 0 / 0 / 0 50vw; }
+.otw .numer { display: block; font-size: 6.2rem; font-weight: 800; line-height: .85; letter-spacing: -.04em; color: var(--accent); margin: .35rem 0 1.1rem -.05em; }
+.otw h1 { font-size: 2.5rem; line-height: 1.15; margin: 0 0 .35em; text-wrap: balance; }
+.otw .pod { font-size: 1.3rem; line-height: 1.45; margin: 0; }
+/* działy i podrozdziały */
+h2 { font-size: 1.75rem; margin: 3.4em 0 1em; padding: .9em 0 0; border-bottom: 0; border-top: 3px solid var(--accent); text-wrap: balance; }
+h2 .nr { margin-right: .45em; font-weight: 800; }
+h3 { font-size: 1.3rem; margin: 2.3em 0 .6em; text-wrap: balance; }
+h2 + .fr h3, h2 + h3 { margin-top: 1.2em; }
+/* ramki: więcej powietrza w środku i dookoła */
+.ramka { padding: 16px 22px 18px; margin: 1.7em 0; border-radius: 0 12px 12px 0; }
+.ramka .rl { margin-bottom: .5em; }
+.ramka.pyt { background: none; border: 1.5px solid var(--rk); border-radius: 12px; padding: 16px 22px; }
+.ramka.pyt .rl { font-size: .92rem; }
+details.odp { margin-top: .9em; }
+/* teza jak cytat wydobyty z tekstu */
+.teza { background: none; border-radius: 0; font-size: 1.4rem; line-height: 1.45; font-weight: 600; color: var(--accent); padding: .9em 1em; margin: 1.6em 0; border-top: 2px solid var(--accent); border-bottom: 2px solid var(--accent); text-wrap: balance; }
+figure { margin: 2em 0; }
+figcaption { margin-top: .7em; }
+th, td { padding: 9px 14px; }
+.akson { margin: 1.7em 0; font-size: 1rem; gap: 16px; }
+.akson > img { width: 64px; }
+.akson > div { padding: 12px 18px; }
+.cwicz { margin: 1.7em 0; gap: 12px; } .karta { padding: 14px 20px; border-radius: 12px; } .karta:hover, .karta:focus-visible { padding: 13px 19px; }
+.teza code { background: none; color: inherit; }
+pre.kod { padding: 16px 18px; margin: 1.3em 0 1.6em; border-radius: 12px; }
+@media (max-width: 560px) { body { font-size: 17.5px; line-height: 1.65; } .otw { padding: 1.8rem 0 1.2rem; } .otw .numer { font-size: 4.4rem; } .otw h1 { font-size: 1.85rem; } .otw .pod { font-size: 1.12rem; } h2 { font-size: 1.45rem; margin-top: 2.6em; } h3 { font-size: 1.2rem; } .ramka, .ramka.pyt { padding: 13px 16px 14px; } .teza { font-size: 1.2rem; } .akson > img { width: 52px; } }
 .przedmowa { margin: 1.2em 0 1.6em; }
 .przedmowa h3 { margin-top: 1em; }
 .znak { font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); border: 1px solid var(--border); border-radius: 6px; padding: 0 6px; white-space: nowrap; }
@@ -263,9 +299,10 @@ ul.moduly li { margin: .35em 0; }
   </div>
 </header>
 <main class="wrap" id="top">
-<p class="kicker">Wprowadzenie do informatyki</p>
+<div class="otw"><p class="kicker">Wprowadzenie do informatyki</p>
 <h1>Podręcznik do wykładu</h1>
 <p class="pod">Od informacji i jej kodowania, przez maszynę i algorytmy, do systemów operacyjnych i sieci</p>
+</div>
 <section class="przedmowa">
 <h2>Przedmowa</h2>
 <p>Ta książka towarzyszy wykładowi „Wprowadzenie do informatyki” na kierunku Psychologia i informatyka. Każdy z dwunastu rozdziałów odpowiada jednemu wykładowi i powstaje z tego samego pliku co slajdy, więc treść książki i wykładu się nie rozjeżdża. Książkę da się jednak czytać bez slajdów: każdy rozdział zaczyna się od wstępu, prowadzi myśl ciągłym tekstem i kończy podsumowaniem.</p>
