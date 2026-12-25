@@ -79,6 +79,9 @@ a { color: var(--accent); }
 .panel a:focus-visible, .bok a:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 .panel a[aria-current], .bok a[aria-current] { color: var(--accent); border-left-color: var(--accent); background: var(--accent-soft); font-weight: 600; }
 .panel .mat2 { display: none; }
+.dalej { display: block; background: var(--accent-soft); border: 1px solid var(--accent); border-radius: 8px; padding: 9px 14px; margin: 0 0 1.2em; color: var(--accent); text-decoration: none; }
+.dalej:hover, .dalej:focus-visible { text-decoration: underline; }
+.dalej strong { margin-right: .35em; }
 @media (max-width: 640px) {
   .js .top .brand, .js .top .mat, .top .dl { display: none; }
   .js .top .bar { flex-wrap: nowrap; justify-content: space-between; }
@@ -194,7 +197,7 @@ ol.przypisy { font-size: .88rem; color: var(--text-2); }
 ul.moduly li { margin: .35em 0; }
 .stopka { margin-top: 36px; font-size: .9rem; color: var(--muted); border-top: 1px solid var(--border); padding-top: 12px; }
 @media (max-width: 560px) { body { font-size: 16.5px; } h1 { font-size: 1.55rem; } h2 { font-size: 1.3rem; } }
-@media print { .top, .bok, .spis, .cwicz, .marg { display: none; } body { background: #fff; } details.odp { display: none; } }
+@media print { .top, .bok, .dalej, .spis, .cwicz, .marg { display: none; } body { background: #fff; } details.odp { display: none; } }
 </style>
 </head>
 <body>
@@ -376,6 +379,26 @@ RETURN_VALUE</code></pre><p>To ten sam rachunek co program PMC z tego rozdziału
   }).filter(p => p.el);
   let teraz = null;
 
+  // „Czytaj dalej”: ostatni podrozdział, w którym czytelnik spędził chwilę; tylko w pamięci tej przeglądarki
+  const KLUCZ = 'wdi-ksiazka', NR = location.pathname.match(/w(\d\d)\.html$/)?.[1];
+  const wczytaj = () => { try { return JSON.parse(localStorage.getItem(KLUCZ)) || {}; } catch { return {}; } };
+  const zapisz = id => { try { const z = wczytaj(); localStorage.setItem(KLUCZ, JSON.stringify({ ostatni: NR, miejsca: { ...z.miejsca, [NR]: id } })); } catch { /* pamięć niedostępna */ } };
+  let zegar = 0;
+  const zapamietaj = () => {
+    clearTimeout(zegar);
+    if (!NR || !teraz || ['literatura', 'przypisy'].includes(teraz.el.id)) return;
+    const id = teraz.el.id;
+    zegar = setTimeout(() => zapisz(id), 3000);
+  };
+  const miejsce = pozycje.find((p, k) => k > 0 && p.el.id === wczytaj().miejsca?.[NR]);
+  if (miejsce && !location.hash) {
+    const a = document.createElement('a'), b = document.createElement('strong');
+    const dzial = miejsce.linki[1].parentElement.parentElement.closest('li')?.querySelector('.nr')?.textContent;
+    a.className = 'dalej'; a.href = '#' + miejsce.el.id; b.textContent = 'Czytaj dalej od: ';
+    a.append(b, (dzial ? dzial + ' · ' : '') + miejsce.linki[1].textContent);
+    document.querySelector('.pod').after(a);
+  }
+
   // przewija tylko sam spis, nigdy stronę
   const pokaz = (menu, a) => {
     if (!a || !menu.clientHeight) return;
@@ -396,6 +419,7 @@ RETURN_VALUE</code></pre><p>To ten sam rachunek co program PMC z tego rozdziału
     if (teraz) teraz.linki.forEach(a => a.removeAttribute('aria-current'));
     teraz = nowy;
     if (teraz) { teraz.linki.forEach(a => a.setAttribute('aria-current', 'location')); pokaz(bok, teraz.linki[1]); }
+    zapamietaj();
   };
   let czeka = false;
   const zaplanuj = () => { if (!czeka) { czeka = true; requestAnimationFrame(() => { czeka = false; zaznacz(); }); } };

@@ -79,6 +79,9 @@ a { color: var(--accent); }
 .panel a:focus-visible, .bok a:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 .panel a[aria-current], .bok a[aria-current] { color: var(--accent); border-left-color: var(--accent); background: var(--accent-soft); font-weight: 600; }
 .panel .mat2 { display: none; }
+.dalej { display: block; background: var(--accent-soft); border: 1px solid var(--accent); border-radius: 8px; padding: 9px 14px; margin: 0 0 1.2em; color: var(--accent); text-decoration: none; }
+.dalej:hover, .dalej:focus-visible { text-decoration: underline; }
+.dalej strong { margin-right: .35em; }
 @media (max-width: 640px) {
   .js .top .brand, .js .top .mat, .top .dl { display: none; }
   .js .top .bar { flex-wrap: nowrap; justify-content: space-between; }
@@ -194,7 +197,7 @@ ol.przypisy { font-size: .88rem; color: var(--text-2); }
 ul.moduly li { margin: .35em 0; }
 .stopka { margin-top: 36px; font-size: .9rem; color: var(--muted); border-top: 1px solid var(--border); padding-top: 12px; }
 @media (max-width: 560px) { body { font-size: 16.5px; } h1 { font-size: 1.55rem; } h2 { font-size: 1.3rem; } }
-@media print { .top, .bok, .spis, .cwicz, .marg { display: none; } body { background: #fff; } details.odp { display: none; } }
+@media print { .top, .bok, .dalej, .spis, .cwicz, .marg { display: none; } body { background: #fff; } details.odp { display: none; } }
 .przedmowa { margin: 1.2em 0 1.6em; }
 .przedmowa h3 { margin-top: 1em; }
 .znak { font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); border: 1px solid var(--border); border-radius: 6px; padding: 0 6px; white-space: nowrap; }
@@ -337,5 +340,19 @@ ul.moduly li { margin: .35em 0; }
 </section>
 <p class="stopka">Strona wygenerowana z rozdziałów książki. Każdy rozdział powstaje z pliku wykładu, z którego powstają też slajdy.</p>
 </main>
+<script>
+(() => {
+  let z;
+  try { z = JSON.parse(localStorage.getItem('wdi-ksiazka')); } catch { return; }
+  const nr = z?.ostatni, cel = 'w' + nr + '.html#' + z?.miejsca?.[nr];
+  const wpis = [...document.querySelectorAll('.rozdz details a')].find(a => a.getAttribute('href') === cel);
+  if (!wpis) return;
+  const a = document.createElement('a'), b = document.createElement('strong');
+  const dzial = wpis.parentElement.parentElement.closest('li')?.querySelector('.nr')?.textContent;
+  a.className = 'dalej'; a.href = cel; b.textContent = 'Czytaj dalej: ';
+  a.append(b, (dzial || 'rozdział ' + Number(nr)) + ' · ' + wpis.textContent);
+  document.querySelector('.pod').after(a);
+})();
+</script>
 </body>
 </html>
