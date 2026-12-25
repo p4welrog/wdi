@@ -131,7 +131,11 @@ figure.rys img { display: block; max-width: 100%; height: auto; margin: 0 auto; 
 @media (max-width: 560px) { figure.rys img { max-width: none; width: 540px; } .m { white-space: normal; } }
 img.mimg { vertical-align: middle; background: #fff; border-radius: 3px; }
 .akson { --rk: var(--accent); display: flex; gap: 12px; align-items: flex-start; font-size: .93rem; color: var(--text-2); margin: 1em 0; }
-.akson img { flex: none; width: 44px; height: auto; }
+.akson > img { flex: none; width: 44px; height: auto; }
+.legmin { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: .5em 0 .2em; }
+.legmin .lm { display: inline-flex; align-items: center; gap: 6px; font-size: .85rem; }
+.legmin .lm img { width: 40px; height: auto; }
+.lm.m-neutralna b { color: var(--accent); } .lm.m-zadowolona b { color: var(--good); } .lm.m-zdziwiona b { color: var(--amber); } .lm.m-ostrzegajaca b { color: var(--bad); }
 .akson.m-zadowolona { --rk: var(--good); } .akson.m-zdziwiona { --rk: var(--amber); } .akson.m-ostrzegajaca { --rk: var(--bad); }
 .akson > div { border: 1px solid var(--border); background: var(--surface); border-radius: 4px 12px 12px 12px; padding: 7px 12px; }
 .cwicz { display: grid; gap: 8px; margin: .8em 0 1em; }
