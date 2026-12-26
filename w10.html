@@ -477,6 +477,17 @@ svg.mapa-tsp .w.start circle:not(.pole) { fill: var(--accent); }
 svg.mapa-tsp .w.start text { fill: var(--surface); }
 svg.mapa-tsp .w:focus { outline: none; }
 svg.mapa-tsp .w:focus-visible circle:not(.pole) { stroke: var(--s2); stroke-width: 5; }
+
+/* ───────── W10: model Schellinga ───────── */
+.shpl { display: block; width: min(100%, 440px); height: auto; margin: 12px auto 4px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.shpl .tlo { fill: transparent; }
+.shO { fill: var(--s1); } .shX { fill: var(--s2); }
+.shO.zly, .shX.zly { stroke: var(--text); stroke-width: 2.6; }
+.shpl .kr { stroke: var(--text); stroke-width: 2; pointer-events: none; }
+.shpl .ram { fill: none; stroke: var(--text); stroke-width: 3; pointer-events: none; }
+.shleg { display: flex; flex-wrap: wrap; gap: 4px 18px; justify-content: center; } .shleg svg { vertical-align: -3px; }
+#shWykres svg { display: block; width: 100%; max-width: 640px; height: auto; }
+#shWykres text { font-family: var(--font); font-size: 15px; fill: var(--text); }
 </style>
 </head>
 <body>
@@ -496,6 +507,7 @@ svg.mapa-tsp .w:focus-visible circle:not(.pole) { stroke: var(--s2); stroke-widt
     <a href="#mst">5. Połącz osiedla</a>
     <a href="#stopnie">6. Sześć stopni</a>
     <a href="#komiwojazer">7. Komiwojażer</a>
+    <a href="#schelling">8. Model Schellinga</a>
   </nav>
 </header>
 
@@ -521,6 +533,7 @@ svg.mapa-tsp .w:focus-visible circle:not(.pole) { stroke: var(--s2); stroke-widt
     <a class="tile" href="#mst"><span class="num">5</span><h3>Połącz osiedla</h3><p>Wybierz krawędzie, które połączą wszystkie osiedla jak najtaniej. Trzy plansze na czas, porównanie z algorytmem Kruskala i Prima, wyniki sali.</p><div class="meta">ok. 7 min · slajdy od „Drzewa rozpinającego” do „Częstego błędu: MST to nie najkrótsze ścieżki”</div></a>
     <a class="tile" href="#stopnie"><span class="num">6</span><h3>Sześć stopni oddalenia</h3><p>Krąg sześćdziesięciu osób, w którym każdy zna tylko sąsiadów. Dodawaj losowe znajomości i patrz, jak szybko maleje liczba pośredników. Potem to samo dla tysiąca osób.</p><div class="meta">ok. 6 min · slajd „Sześć stopni oddalenia”</div></a>
     <a class="tile" href="#komiwojazer"><span class="num">7</span><h3>Komiwojażer</h3><p>Ułóż trasę przez wszystkie miasta i porównaj ją z regułą najbliższego sąsiada, z trasą najlepszą i z drzewem rozpinającym. Dlaczego tu nie ma szybkiego algorytmu?</p><div class="meta">ok. 7 min · slajd „Łatwe i trudne: MST a komiwojażer” (dla chętnych)</div></a>
+    <a class="tile" href="#schelling"><span class="num">8</span><h3>Model Schellinga</h3><p>Dla chętnych. Każdy chce mieć obok siebie tylko trochę podobnych sąsiadów. Zmieniaj próg i patrz, jaki podział powstaje, choć nikt go nie planował.</p><div class="meta">ok. 7 min · podręcznik: „Model Schellinga, czyli podział, którego nikt nie planował”</div></a>
   </div>
 </section>
 
@@ -953,6 +966,77 @@ svg.mapa-tsp .w:focus-visible circle:not(.pole) { stroke: var(--s2); stroke-widt
 </section>
 
 
+<!-- ═══════════════════ 8. MODEL SCHELLINGA ═══════════════════ -->
+<section id="v-schelling" hidden>
+  <h2>8. Model Schellinga (dla chętnych)</h2>
+  <p class="lead">Na planszy mieszkają koła i kwadraty, wymieszane losowo. Każdy chce tylko, żeby wśród najbliższych sąsiadów było trochę podobnych do niego. Kto ma ich za mało, przenosi się na wolne pole. Co z tego wyniknie dla całej planszy?</p>
+  <div class="todo">
+    <h3>Co zrobić</h3>
+    <ol>
+      <li>Wytypuj wynik przy progu 30%, a potem uruchom model.</li>
+      <li>Zmieniaj próg. Znajdź taki, przy którym plansza nigdy się nie uspokoi.</li>
+      <li>Dodaj drugie życzenie, „chcę też innych sąsiadów”, i zobacz, co się zmieni.</li>
+    </ol>
+    <p><b>Na co zwrócić uwagę:</b> porównuj to, czego chce każdy z osobna, z tym, co powstaje razem.</p>
+  </div>
+  <div class="card">
+    <div class="ctrl"><span class="small muted" id="shTypLab">Przy progu 30% podobnych sąsiadów będzie średnio</span>
+      <div class="seg" id="shTyp" role="group" aria-labelledby="shTypLab">
+        <button type="button" data-w="30" aria-pressed="false">ok. 30%</button>
+        <button type="button" data-w="50" aria-pressed="false">ok. 50%</button>
+        <button type="button" data-w="75" aria-pressed="false">ok. 75%</button>
+      </div></div>
+    <div class="ctrl"><label class="speed" for="shProg">Każdy chce podobnych co najmniej: <b id="shProgV"></b></label><input type="range" id="shProg" min="0" max="80" step="5" value="30" style="width: min(100%, 280px)"></div>
+    <div class="ctrl"><label class="speed"><input type="checkbox" id="shInni"> Chcę też innych sąsiadów: podobnych najwyżej 75%</label></div>
+    <div class="ctrl">
+      <button type="button" class="btn" id="shGraj">Uruchom</button>
+      <button type="button" class="btn ghost" id="shKrok">Jedna przeprowadzka</button>
+      <button type="button" class="btn ghost" id="shNowa">Wymieszaj od nowa</button>
+    </div>
+    <svg class="shpl" id="shSvg" viewBox="0 0 400 400" role="img" tabindex="0" aria-describedby="shPole"></svg>
+    <p class="small shleg"><span><svg width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="7" class="shO"/></svg> koła</span> <span><svg width="16" height="16" aria-hidden="true"><rect x="1" y="1" width="14" height="14" class="shX"/></svg> kwadraty</span> <span><svg width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="6" class="shO zly"/></svg> chce się przenieść (obwódka)</span></p>
+    <p class="statusl" id="shPole" aria-live="polite"></p>
+    <div class="stats">
+      <div class="stat"><div class="k">średnio podobnych sąsiadów</div><div class="v" id="shSr"></div></div>
+      <div class="stat"><div class="k">chce się przenieść</div><div class="v" id="shZli"></div></div>
+      <div class="stat"><div class="k">nie ma innych obok</div><div class="v" id="shSam"></div></div>
+      <div class="stat"><div class="k">osobne dzielnice</div><div class="v" id="shDz"></div></div>
+      <div class="stat"><div class="k">przeprowadzki</div><div class="v" id="shRuchy"></div></div>
+    </div>
+    <p class="fbline" id="shFb" role="status"></p>
+    <p class="small" id="shWyj"></p>
+  </div>
+  <div class="card">
+    <h3>Wszystkie progi naraz</h3>
+    <p>Przeglądarka uruchomi model po pięć razy dla każdego progu od 0% do 70% i narysuje średnie.</p>
+    <button type="button" class="btn" id="shWsz">Policz</button>
+    <div id="shWykres" style="margin-top: 12px"></div>
+    <p class="small" id="shWszOp" aria-live="polite"></p>
+  </div>
+  <div class="card">
+    <h3>Psychologia ↔ informatyka: program jako teoria</h3>
+    <p>Thomas Schelling przesuwał monety ręcznie, a wyniki opisał w artykule z 1971 r. Podobny model wcześniej zbudował psycholog społeczny James Sakoda. Program zapisuje założenie o jednostce i pokazuje, co wynika z niego dla grupy. Nie dowodzi, że tak powstały podziały w konkretnym mieście. Pomija ceny mieszkań, przepisy, dyskryminację i historię. Pokazuje tylko, że do podziału mogą wystarczyć łagodne preferencje, więc z samego podziału nie da się odczytać, czego chcieli ludzie.</p>
+  </div>
+  <div class="think">
+    <h3>Do przemyślenia</h3>
+    <ol>
+      <li>Dlaczego jedna przeprowadzka potrafi wywołać następne?
+        <details class="odp"><summary>Wskazówka</summary><div>Czyje sąsiedztwo zmienia się, gdy ktoś odchodzi, a czyje, gdy przychodzi?</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Odejście zmienia sąsiedztwo maksymalnie ośmiu polom, a przyjście kolejnym ośmiu. Ktoś, kto miał dokładnie tylu podobnych, ilu chciał, może właśnie stracić jednego i też ruszyć w drogę. W grafie zmiana przenosi się więc po krawędziach, podobnie jak fala w BFS.</div></details>
+      </li>
+      <li>Przy wysokim progu każdy bardzo chce mieszkać wśród swoich, a plansza pozostaje wymieszana. Jak to możliwe?
+        <details class="odp"><summary>Wskazówka</summary><div>Ile jest wolnych pól, na których ktoś z takim wymaganiem byłby zadowolony?</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Na wymieszanej planszy prawie nie ma pól, które spełniają tak ostre wymaganie. Wszyscy ciągle się przenoszą i nikt nie zostaje na tyle długo, żeby wokół niego powstała dzielnica. Z wymieszania też nie wolno więc wnioskować, że wszystkim się ono podoba.</div></details>
+      </li>
+      <li>Jakie dane przekonałyby Cię, że model dobrze opisuje prawdziwe miasto?
+        <details class="odp"><summary>Wskazówka</summary><div>Podobny obraz końcowy to za mało. Co jeszcze model zakłada?</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Trzeba sprawdzić założenia, a nie tylko wynik: czy ludzie naprawdę wyprowadzają się z powodu składu sąsiedztwa, przy jakim składzie to robią i czy mogą swobodnie wybrać nowe miejsce. Potem trzeba porównać model z innymi wyjaśnieniami, np. z cenami mieszkań. Jeśli one też dają taki obraz, to sam obraz niczego nie rozstrzyga.</div></details>
+      </li>
+    </ol>
+  </div>
+  <p class="src">Podręcznik, rozdział 10, podrozdział „Model Schellinga, czyli podział, którego nikt nie planował”. T. C. Schelling, <em>Dynamic models of segregation</em>, J. Math. Sociology 1(2), 1971, s. 143–186; J. M. Sakoda, <em>The checkerboard model of social interaction</em>, tamże 1(1), s. 119–132. Plansza ma 400 pól, w tym 40 wolnych. Przenosi się losowo wybrana niezadowolona osoba, na losowe wolne pole. U Schellinga plansza i wybór nowego pola były inne, więc liczby też się różnią. „Dzielnica” to spójna składowa grafu sąsiedztwa złożona z pól jednej grupy.</p>
+</section>
+
 <!-- ═══════════════════ USTAWIENIA PROWADZĄCEGO ═══════════════════ -->
 <section id="v-ustawienia" hidden>
   <h2>Dla prowadzącego: wspólne wyniki grupy</h2>
@@ -1083,7 +1167,7 @@ document.addEventListener('DOMContentLoaded', () => {
 </script>
 <script>
 'use strict';
-const KONF = {"wyk": "W10", "key": "wdi-w10-grupa", "widoki": {"mapa": "Mapa pojęć · W10", "start": "Wykład 10 · ćwiczenia", "przeszukiwanie": "BFS i DFS krok po kroku · W10", "labirynt": "Labirynt · W10", "topo": "Plan badania · W10", "dijkstra": "Dijkstra krok po kroku · W10", "mst": "Połącz osiedla · W10", "stopnie": "Sześć stopni oddalenia · W10", "komiwojazer": "Komiwojażer · W10", "ustawienia": "Ustawienia prowadzącego · W10"}, "linki": [{"id": "sLink0", "hash": "mst", "label": "Połącz osiedla"}]};
+const KONF = {"wyk": "W10", "key": "wdi-w10-grupa", "widoki": {"mapa": "Mapa pojęć · W10", "start": "Wykład 10 · ćwiczenia", "przeszukiwanie": "BFS i DFS krok po kroku · W10", "labirynt": "Labirynt · W10", "topo": "Plan badania · W10", "dijkstra": "Dijkstra krok po kroku · W10", "mst": "Połącz osiedla · W10", "stopnie": "Sześć stopni oddalenia · W10", "komiwojazer": "Komiwojażer · W10", "schelling": "Model Schellinga · W10", "ustawienia": "Ustawienia prowadzącego · W10"}, "linki": [{"id": "sLink0", "hash": "mst", "label": "Połącz osiedla"}]};
 /* ═════════════════════ Narzędzia ═════════════════════ */
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -1923,7 +2007,122 @@ const Komiwojazer = (() => {
   return { init };
 })();
 
-const MODULY = { przeszukiwanie: Przeszukiwanie, labirynt: Labirynt, topo: Topo, dijkstra: Dijkstra, mst: MST, stopnie: Stopnie, komiwojazer: Komiwojazer };
+/* ═════════════════════ 8. Model Schellinga ═════════════════════ */
+const Schelling = (() => {
+  const N = 20, POLA = N * N, PUSTE = 40, B = 20, LIMIT = 20000, EPS = 1e-9;
+  /* Graf sąsiedztwa: lista sąsiadów każdego pola (bokiem lub rogiem) */
+  const G = Array.from({ length: POLA }, (_, p) => {
+    const w = Math.floor(p / N), k = p % N, t = [];
+    for (let i = w - 1; i <= w + 1; i++) for (let j = k - 1; j <= k + 1; j++) if ((i !== w || j !== k) && i >= 0 && j >= 0 && i < N && j < N) t.push(i * N + j);
+    return t;
+  });
+  /* Rdzeń bez DOM. kto[p]: 0 wolne, 1 koło, 2 kwadrat */
+  function plansza() { const m = (POLA - PUSTE) / 2; return { kto: tasuj([...Array(m).fill(1), ...Array(m).fill(2), ...Array(PUSTE).fill(0)]), ruchy: 0 }; }
+  function licz(kto, p) { let o = 0, n = 0; for (const q of G[p]) if (kto[q]) { n++; if (kto[q] === kto[p]) o++; } return [o, n]; }
+  function zly(kto, p, prog, gora) { if (!kto[p]) return false; const [o, n] = licz(kto, p); if (!n) return false; const u = o / n; return u < prog - EPS || u > gora + EPS; }
+  function wszyscyZli(kto, prog, gora) { const z = new Set(); for (let p = 0; p < POLA; p++) if (zly(kto, p, prog, gora)) z.add(p); return z; }
+  function ruch(S, zli, prog, gora) {
+    if (!zli.size) return null;
+    let nr = Math.floor(Math.random() * zli.size), p; for (p of zli) if (nr-- === 0) break;
+    const wolne = []; for (let q = 0; q < POLA; q++) if (!S.kto[q]) wolne.push(q);
+    const q = wybierz(wolne); S.kto[q] = S.kto[p]; S.kto[p] = 0; S.ruchy++;
+    for (const x of [p, q, ...G[p], ...G[q]]) if (zly(S.kto, x, prog, gora)) zli.add(x); else zli.delete(x);
+    return [p, q];
+  }
+  function miary(kto) {
+    let s = 0, n = 0, sami = 0;
+    for (let p = 0; p < POLA; p++) if (kto[p]) { const [o, m] = licz(kto, p); if (m) { s += o / m; n++; if (o === m) sami++; } }
+    const byl = new Set(); let dz = 0;
+    for (let p = 0; p < POLA; p++) if (kto[p] && !byl.has(p)) { dz++; const Q = [p]; byl.add(p); while (Q.length) for (const b of G[Q.shift()]) if (!byl.has(b) && kto[b] === kto[p]) { byl.add(b); Q.push(b); } }
+    return { sr: s / n, sami: sami / n, dz };
+  }
+
+  let S, zli, prog = 0.3, gora = 1, gra = 0, wyb = null, typ = null, ksz = [], bylo = [], wszystko = null;
+  const pc = (x) => `${Math.round(100 * x)}%`;
+  function pole(p) {
+    const w = Math.floor(p / N) * B, k = (p % N) * B, t = S.kto[p], stan = t * 2 + (zli.has(p) ? 1 : 0); if (bylo[p] === stan) return; bylo[p] = stan;
+    const e = ksz[p]; if (!t) { e.setAttribute('d', ''); return; }
+    e.setAttribute('d', t === 1 ? `M${k + 2} ${w + 10}a8 8 0 1 0 16 0a8 8 0 1 0 -16 0` : `M${k + 3} ${w + 3}h14v14h-14z`);
+    e.setAttribute('class', (t === 1 ? 'shO' : 'shX') + (zli.has(p) ? ' zly' : ''));
+  }
+  function rysuj() {
+    for (let p = 0; p < POLA; p++) pole(p);
+    const m = miary(S.kto), osob = POLA - PUSTE;
+    $('#shSr').textContent = pc(m.sr); $('#shZli').textContent = `${zli.size} z ${osob}`; $('#shSam').textContent = pc(m.sami); $('#shDz').textContent = m.dz; $('#shRuchy').textContent = liczba(S.ruchy);
+    $('#shSvg').setAttribute('aria-label', `Plansza 20 na 20. Średnio podobnych sąsiadów: ${pc(m.sr)}, osobne dzielnice: ${m.dz}`);
+    $('#shGraj').textContent = gra ? 'Zatrzymaj' : 'Uruchom'; $('#shKrok').disabled = !!gra; $('#shGraj').disabled = !gra && !zli.size;
+    zaznacz(); return m;
+  }
+  function zaznacz() {
+    const g = $('#shSvg .zazn'); g.replaceChildren(); const e = $('#shPole');
+    if (wyb === null) { e.textContent = 'Kliknij pole, żeby zobaczyć jego sąsiadów w grafie.'; return; }
+    const xy = (p) => [(p % N) * B + 10, Math.floor(p / N) * B + 10], [x, y] = xy(wyb);
+    for (const q of G[wyb]) { const [a, b] = xy(q); g.append(sv('line', { x1: x, y1: y, x2: a, y2: b, class: 'kr' })); }
+    g.append(sv('rect', { x: x - 10, y: y - 10, width: 20, height: 20, class: 'ram' }));
+    const st = G[wyb].length, t = S.kto[wyb]; if (!t) { e.textContent = `Wolne pole, stopień ${st}.`; return; }
+    const [o, n] = licz(S.kto, wyb), nz = t === 1 ? 'Koło' : 'Kwadrat';
+    e.textContent = n ? `${nz}: pole stopnia ${st}, podobnych ${o} z ${n} (${pc(o / n)}). ${!zli.has(wyb) ? 'Zostaje.' : o / n < prog ? 'Za mało, chce się przenieść.' : 'Za dużo podobnych, chce się przenieść.'}` : `${nz}: brak sąsiadów. Zostaje.`;
+  }
+  function napis(k, t, w = '') { const f = $('#shFb'); f.className = 'fbline ' + k; f.textContent = t; $('#shWyj').textContent = w; }
+  function koniec(m) {
+    const chce = pc(prog), jest = pc(m.sr);
+    if (zli.size) return napis('zle', 'Plansza się nie uspokaja.', `Po ${liczba(S.ruchy)} przeprowadzkach nadal ${zli.size} z ${liczba(POLA - PUSTE)} osób chce się przenieść. Program przerwano, bo sam mógłby się nie skończyć.`);
+    if (!S.ruchy) return napis('', 'Wszyscy są zadowoleni od razu.', 'Przy takim progu nikt nie ma powodu się przenosić.');
+    if (gora < 1) return napis('', `Każdy ma podobnych od ${chce} do 75%, a średnio wychodzi ${jest}.`, 'Jedno dodatkowe życzenie i podział nie powstaje. Nie jest to jednak ogólna recepta: wynik zależy od progów i od reguły przenoszenia się.');
+    const w = `Każdy chciał co najmniej ${chce} podobnych. Wyszło średnio ${jest}, a ${pc(m.sami)} osób nie ma obok nikogo innego.`;
+    if (prog === 0.3 && typ) { const ok = Math.abs(m.sr * 100 - typ) <= 10 || (typ === 75 && m.sr > 0.65); napis(ok ? 'dobrze' : 'zle', ok ? 'Dobry typ!' : `Twój typ to ok. ${typ}%, a wyszło ${jest}.`, w); } else napis('', `Chcieli co najmniej ${chce}, wyszło ${jest}.`, w);
+  }
+  function stop() { cancelAnimationFrame(gra); gra = 0; }
+  function klatka() {
+    const ile = matchMedia('(prefers-reduced-motion: reduce)').matches ? LIMIT : 1 + Math.floor(S.ruchy / 60);
+    for (let i = 0; i < ile && zli.size && S.ruchy < LIMIT; i++) ruch(S, zli, prog, gora);
+    if (!zli.size || S.ruchy >= LIMIT) { stop(); koniec(rysuj()); } else { gra = requestAnimationFrame(klatka); rysuj(); }
+  }
+  function graj() { if (gra) { stop(); rysuj(); return; } if (S.ruchy >= LIMIT) S.ruchy = 0; wyb = null; napis('', ''); gra = requestAnimationFrame(klatka); rysuj(); }
+  function nowa() { stop(); S = plansza(); zli = wszyscyZli(S.kto, prog, gora); wyb = null; napis('', ''); rysuj(); }
+  function zasady() { stop(); prog = +$('#shProg').value / 100; gora = $('#shInni').checked ? 0.75 : 1; $('#shProgV').textContent = pc(prog); zli = wszyscyZli(S.kto, prog, gora); napis('', ''); rysuj(); }
+
+  async function wszystkie() {
+    const b = $('#shWsz'); b.disabled = true; const w = [];
+    for (let k = 0; k <= 7; k++) {
+      const t = []; $('#shWszOp').textContent = `Liczę próg ${10 * k}%…`;
+      for (let i = 0; i < 5; i++) { await new Promise((r) => setTimeout(r)); const s = plansza(), z = wszyscyZli(s.kto, k / 10, 1); while (z.size && s.ruchy < LIMIT) ruch(s, z, k / 10, 1); t.push(miary(s.kto).sr); }
+      w.push(t.reduce((x, y) => x + y) / t.length);
+    }
+    wszystko = w; b.disabled = false; b.textContent = 'Policz jeszcze raz'; wykres();
+    $('#shWszOp').textContent = `Niebieska linia to wynik modelu, szara to samo życzenie. Przy progu 20% wychodzi ${pc(w[2])}, przy 30% już ${pc(w[3])}, a przy 50% ${pc(w[5])}. Odstęp między liniami to coś, o co nikt nie prosił.`;
+  }
+  function wykres() {
+    const W = Math.max(280, Math.min(640, $('#shWykres').clientWidth || 640)), X = (v) => 50 + v * (W - 70) / 0.7, Y = (v) => 240 - v * 215;
+    const g = sv('svg', { viewBox: `0 0 ${W} 295`, role: 'img', 'aria-label': wszystko.map((v, k) => `próg ${10 * k}%: ${pc(v)}`).join('; ') });
+    for (let v = 0; v <= 1.001; v += 0.25) g.append(sv('line', { x1: X(0), x2: X(0.7), y1: Y(v), y2: Y(v), stroke: 'var(--grid)' }), sv('text', { x: 42, y: Y(v) + 5, 'text-anchor': 'end' }, pc(v)));
+    wszystko.forEach((_, k) => g.append(sv('text', { x: X(k / 10), y: 262, 'text-anchor': 'middle' }, 10 * k)));
+    g.append(sv('text', { x: X(0.35), y: 288, 'text-anchor': 'middle' }, 'próg w procentach'));
+    g.append(sv('line', { x1: X(0), y1: Y(0), x2: X(0.7), y2: Y(0.7), stroke: 'var(--muted)', 'stroke-width': 2, 'stroke-dasharray': '6 5' }), sv('polyline', { points: wszystko.map((v, k) => `${X(k / 10)},${Y(v)}`).join(' '), fill: 'none', stroke: 'var(--s1)', 'stroke-width': 3 }));
+    wszystko.forEach((v, k) => g.append(sv('circle', { cx: X(k / 10), cy: Y(v), r: 5, fill: 'var(--s1)' })));
+    g.append(sv('text', { x: X(0.02), y: Y(0.86), 'font-weight': 700 }, 'co wychodzi'), sv('text', { x: X(0.7), y: Y(0.1), 'text-anchor': 'end', 'font-weight': 700 }, 'czego każdy chce'));
+    $('#shWykres').replaceChildren(g);
+  }
+
+  function init() {
+    const svg = $('#shSvg'); svg.append(sv('rect', { width: 400, height: 400, class: 'tlo' }));
+    for (let p = 0; p < POLA; p++) svg.append(ksz[p] = sv('path')); svg.append(sv('g', { class: 'zazn' }));
+    svg.addEventListener('click', (e) => { const r = svg.getBoundingClientRect(), k = Math.floor((e.clientX - r.left) / r.width * N), w = Math.floor((e.clientY - r.top) / r.height * N); if (k < 0 || w < 0 || k >= N || w >= N) return; const p = w * N + k; wyb = wyb === p ? null : p; zaznacz(); });
+    svg.addEventListener('keydown', (e) => {
+      const d = { ArrowLeft: [0, -1], ArrowRight: [0, 1], ArrowUp: [-1, 0], ArrowDown: [1, 0] }[e.key]; if (!d) return; e.preventDefault();
+      const p = wyb ?? 210, w = Math.max(0, Math.min(N - 1, Math.floor(p / N) + d[0])), k = Math.max(0, Math.min(N - 1, p % N + d[1])); wyb = w * N + k; zaznacz();
+    });
+    seg($('#shTyp'), (w) => { typ = +w; });
+    $('#shProg').addEventListener('input', zasady); $('#shInni').addEventListener('change', zasady);
+    $('#shGraj').addEventListener('click', graj); $('#shNowa').addEventListener('click', nowa);
+    $('#shKrok').addEventListener('click', () => { const r = ruch(S, zli, prog, gora); if (r) wyb = r[1]; const m = rysuj(); if (!zli.size) koniec(m); });
+    $('#shWsz').addEventListener('click', wszystkie);
+    nowa(); zasady();
+  }
+  return { init, wyjscie: () => { stop(); rysuj(); }, _t: { G, plansza, wszyscyZli, ruch, miary, LIMIT, gra: () => gra } };
+})();
+
+const MODULY = { przeszukiwanie: Przeszukiwanie, labirynt: Labirynt, topo: Topo, dijkstra: Dijkstra, mst: MST, stopnie: Stopnie, komiwojazer: Komiwojazer, schelling: Schelling };
 
 /* ═════════════════════ Ustawienia prowadzącego ═════════════════════ */
 const Ustawienia = (() => {
