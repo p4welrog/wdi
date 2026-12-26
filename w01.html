@@ -418,6 +418,24 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 .pulapka .pul-zr { color: var(--muted); font-size: .86rem; margin-top: 4px; }
 .pulapka code { font-family: var(--mono); font-size: .88em; background: var(--surface); border-radius: 4px; padding: 0 4px; white-space: nowrap; }
 @media (max-width: 480px) { .pulapka .ax-postac { width: 42px; } }
+
+/* ───────── W1: śmieci na wejściu ───────── */
+.todo { background: var(--accent-soft); border-left: 4px solid var(--accent); border-radius: 0 var(--radius) var(--radius) 0; padding: 12px 16px; margin: 14px 0; }
+.todo h3 { color: var(--accent); font-size: .86rem; letter-spacing: .04em; text-transform: uppercase; margin-bottom: .4em; }
+.todo ol { margin: 0 0 .5em; padding-left: 1.3em; } .todo p { margin: 0; font-size: .93rem; }
+.smgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(92px, 1fr)); gap: 8px; margin: 10px 0; }
+@media (min-width: 640px) { .smgrid { grid-template-columns: repeat(5, 1fr); } }
+.smgrid label { font-size: .86rem; font-weight: 500; color: var(--text-2); display: grid; gap: 3px; }
+.smgrid input { width: 100%; font-variant-numeric: tabular-nums; font-size: 1rem; }
+.smgrid .zm input { border-color: var(--s2); border-width: 2px; }
+.smgrid .zl input { border-color: var(--bad); border-width: 2px; background: var(--bad-soft); }
+.smgrid .zn { font-size: .82rem; min-height: 1.3em; color: var(--muted); } .smgrid .zl .zn { color: var(--bad); font-weight: 600; }
+.smctrl { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin: 10px 0; }
+.smfb { min-height: 1.5em; margin: 8px 0; } .smfb.dobrze { color: var(--good); font-weight: 600; }
+#smWykres svg { display: block; width: 100%; height: auto; } #smWykres text { font: 13px var(--font); fill: var(--text-2); }
+#smWykres .os { stroke: var(--grid); } #smWykres .praw { stroke: var(--text); stroke-width: 2; stroke-dasharray: 5 4; }
+#smWykres .los { stroke: var(--s1); fill: var(--s1); } #smWykres .och { stroke: var(--s2); fill: var(--s2); }
+#smWykres .los, #smWykres .och { stroke-width: 2.5; }
 </style>
 </head>
 <body>
@@ -435,6 +453,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
     <a href="#kompresja">3. Kompresja</a>
     <a href="#kawalki">4. Bity i kawałki</a>
     <a href="#galezie">5. Gałęzie</a>
+    <a href="#smieci">6. Śmieci na wejściu</a>
   </nav>
 </header>
 
@@ -458,6 +477,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
     <a class="tile" href="#kompresja"><span class="num">3</span><h3>Ile miejsca zajmuje informacja?</h3><p>Skompresuj milion zer, losowy szum i fragment poematu. Długość zapisu to nie to samo co informacja.</p><div class="meta">ok. 3 min · slajd „Informacja = liczba bajtów?”</div></a>
     <a class="tile" href="#kawalki"><span class="num">4</span><h3>Bity i kawałki</h3><p>Zmierz, ile cyfr dwójkowych zapamiętasz, a potem spróbuj sztuczki z przekodowaniem.</p><div class="meta">ok. 6 min · slajd „Bity a kawałki” (Miller 1956)</div></a>
     <a class="tile" href="#galezie"><span class="num">5</span><h3>Do której gałęzi to należy?</h3><p>Dziesięć prawdziwych problemów. Przypisz każdy do obszarów informatyki i porównaj się z salą.</p><div class="meta">ok. 6 min · slajdy „Dziewięć obszarów według ACM” i „Zadanie: przyporządkuj problem”</div></a>
+    <a class="tile" href="#smieci"><span class="num">6</span><h3>Śmieci na wejściu</h3><p>Dla chętnych. Zepsuj dane tak, żeby bezbłędny program podał zły wynik, i sprawdź, czy pomoże 100 000 odpowiedzi.</p><div class="meta">ok. 7 min · podręcznik: „Śmieci na wejściu, śmieci na wyjściu”</div></a>
   </div>
 </section>
 
@@ -776,6 +796,84 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
   </div>
   <p class="src">Obszary: P. J. Denning i in., <em>Computing as a Discipline</em>, Communications of the ACM 32(1), 1989, s. 12; dyscypliny: ACM, IEEE-CS, <em>Computing Curricula 2020</em>, rozdz. 2. Przypisania „głównych” obszarów to propozycja prowadzącego do dyskusji, a nie jedyna poprawna odpowiedź.</p>
 </section>
+
+<!-- ═══════════════════ 6. ŚMIECI NA WEJŚCIU ═══════════════════ -->
+<section id="v-smieci" hidden>
+  <h2>6. Śmieci na wejściu (dla chętnych)</h2>
+  <p class="lead">Program liczy średnią bezbłędnie. Twoim zadaniem jest sprawić, żeby mimo to podał zły wynik. Potem sprawdzisz, czy pomaga bardzo duża liczba danych.</p>
+  <div class="todo">
+    <h3>Co zrobić</h3>
+    <ol>
+      <li>Zepsuj odpowiedzi w ankiecie i porównaj średnią z medianą.</li>
+      <li>Oszukaj kontrolę danych: przesuń średnią o godzinę tak, żeby nic nie zauważyła.</li>
+      <li>Wytypuj, co jest bliżej prawdy: 100 wylosowanych osób czy 100 000 ochotników, i sprawdź.</li>
+    </ol>
+    <p><b>Na co zwrócić uwagę:</b> które złe wyniki od razu wyglądają podejrzanie, a które nie.</p>
+  </div>
+
+  <div class="card">
+    <h3>Ile godzin śpisz?</h3>
+    <p>Dziesięć prawdziwych odpowiedzi. Zmień dowolną liczbę albo użyj gotowego błędu.</p>
+    <div class="smgrid" id="smDane"></div>
+    <div class="smctrl" id="smBledy" role="group" aria-label="Gotowe błędy"></div>
+    <div class="smctrl"><span class="small muted" id="smKonLab">Kontrola danych</span>
+      <div class="seg" id="smKon" role="group" aria-labelledby="smKonLab">
+        <button type="button" data-k="0" aria-pressed="true">wyłączona</button>
+        <button type="button" data-k="1" aria-pressed="false">od 0 do 24 h</button>
+        <button type="button" data-k="2" aria-pressed="false">od 3 do 14 h</button>
+      </div></div>
+    <div class="stats">
+      <div class="stat"><div class="k">średnia</div><div class="v" id="smSr"></div></div>
+      <div class="stat"><div class="k">mediana</div><div class="v" id="smMe"></div></div>
+      <div class="stat"><div class="k">prawdziwa średnia</div><div class="v">7,4 h</div></div>
+      <div class="stat"><div class="k">zmienione odpowiedzi</div><div class="v" id="smIle"></div></div>
+    </div>
+    <p class="smfb" id="smFb" role="status"></p>
+  </div>
+
+  <div class="card">
+    <h3>Mała próba losowa czy tłum ochotników?</h3>
+    <p>W pewnym mieście pracę w grupie lubi dokładnie 40% osób. W symulacji to wiadomo, w prawdziwym badaniu nie. Jedna ankieta pyta 100 wylosowanych osób i wszystkie odpowiadają. Druga wisi w internecie i odpowiada na nią, kto chce.</p>
+    <div class="smctrl"><span class="small muted" id="smTypLab">Bliżej prawdy będzie zwykle</span>
+      <div class="seg" id="smTyp" role="group" aria-labelledby="smTypLab">
+        <button type="button" data-w="los" aria-pressed="false">100 wylosowanych</button>
+        <button type="button" data-w="och" aria-pressed="false">100 000 ochotników</button>
+      </div></div>
+    <div class="smctrl"><span class="small muted" id="smNLab">Liczba ochotników</span>
+      <div class="seg" id="smN" role="group" aria-labelledby="smNLab">
+        <button type="button" data-n="100" aria-pressed="false">100</button>
+        <button type="button" data-n="1000" aria-pressed="false">1000</button>
+        <button type="button" data-n="10000" aria-pressed="false">10 000</button>
+        <button type="button" data-n="100000" aria-pressed="true">100 000</button>
+      </div></div>
+    <div class="smctrl"><label for="smCh">Kto lubi pracę w grupie, odpowiada na ankietę w internecie <b id="smChV"></b></label><input type="range" id="smCh" min="1" max="3" step="0.25" value="2" style="width: min(100%, 260px)"></div>
+    <div class="smctrl"><button type="button" class="btn" id="smGo">Przeprowadź obie ankiety</button><button type="button" class="btn ghost" id="smGo10">Powtórz 10 razy</button><button type="button" class="btn ghost" id="smCzysc">Wyczyść</button></div>
+    <div id="smWykres"></div>
+    <div class="legend"><span><i style="background: var(--s1)"></i>100 wylosowanych</span><span><i style="background: var(--s2)"></i><span id="smLegN"></span></span></div>
+    <p class="small muted">Punkt to wynik ankiety, kreska to jej margines błędu (95%). Przy 100 000 odpowiedzi jest tak krótka, że chowa się za punktem. Liczy się go tak, jakby każdą próbę wylosowano. Linia przerywana to prawda. Wykres pokazuje do 10 ostatnich powtórzeń.</p>
+    <p class="smfb" id="smFb2" role="status"></p>
+  </div>
+
+  <div class="think">
+    <h3>Do przemyślenia</h3>
+    <ol>
+      <li>Dlaczego nie ustawić kontroli jeszcze ostrzej, np. od 6 do 9 godzin?
+        <details class="odp"><summary>Wskazówka</summary><div>Kto naprawdę śpi 5 godzin? Co stanie się z taką odpowiedzią?</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Zbyt ostra kontrola odrzuca też prawdziwe, tylko nietypowe odpowiedzi, a wtedy sama psuje dane. Dlatego kontrola powinna wskazywać wartości do sprawdzenia, a nie usuwać je po cichu.</div></details>
+      </li>
+      <li>Margines błędu przy 100 000 ochotników jest bardzo mały, a wynik zły. Co ten margines właściwie mierzy?
+        <details class="odp"><summary>Wskazówka</summary><div>Ustaw suwak na „tak samo chętnie” i porównaj wyniki.</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Mierzy tylko przypadkowe wahanie: jak bardzo wynik zmieniałby się przy powtarzaniu tej samej ankiety. Nie wie nic o tym, że jedni odpowiadają chętniej niż inni. Gdy wszyscy odpowiadają tak samo chętnie, duża ankieta naprawdę jest dokładniejsza.</div></details>
+      </li>
+      <li>Program do wstępnej oceny podań o pracę uczy się na decyzjach firmy z ostatnich dziesięciu lat. Przykładów są setki tysięcy. O co warto zapytać?
+        <details class="odp"><summary>Wskazówka</summary><div>Czego program nauczy się z decyzji, które były niesprawiedliwe?</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Kto podejmował te decyzje i czy były słuszne, kogo wśród podań brakuje i skąd wiadomo, czy odrzucona osoba nie sprawdziłaby się w pracy. Program nauczy się powtarzać dawne decyzje razem z błędami, a duża liczba przykładów tylko je utrwali.</div></details>
+      </li>
+    </ol>
+  </div>
+  <p class="src">Podręcznik, rozdział 1, podrozdział „Śmieci na wejściu, śmieci na wyjściu”. Dane o śnie i miasto są wymyślone. Prawdziwy przykład tłumu ochotników: V. C. Bradley i in., <em>Unrepresentative big surveys significantly overestimated US vaccine uptake</em>, Nature 600, 2021, s. 695–700.</p>
+</section>
+
 
 <!-- ═══════════════════ USTAWIENIA PROWADZĄCEGO ═══════════════════ -->
 <section id="v-ustawienia" hidden>
@@ -1880,8 +1978,98 @@ const Ustawienia = (() => {
 })();
 
 /* ═════════════════════ Nawigacja ═════════════════════ */
-const WIDOKI = ['start', 'mapa', 'bauby', 'zgadnij', 'kompresja', 'kawalki', 'galezie', 'ustawienia'];
-const MODULY = { bauby: Bauby, zgadnij: Zgadnij, kawalki: Kawalki, galezie: Galezie };
+/* ═════════════════════ 6. ŚMIECI NA WEJŚCIU ═════════════════════ */
+const Smieci = (() => {
+  const SEN = [7, 8, 6.5, 7.5, 8, 7, 6, 9, 7.5, 7.5], PRAWDA = 0.4, NLOS = 100, ILE = 10;
+  const BLEDY = [
+    { t: '8 h wpisane w minutach', z: { 1: 480 } },
+    { t: 'brak odpowiedzi jako 999', z: { 7: 999 } },
+    { t: 'zgubiony przecinek', z: { 3: 75 } },
+    { t: 'trzy osoby podkolorowały', z: { 0: 8, 2: 8, 6: 8 } },
+  ];
+  const ZAKRES = [null, [0, 24], [3, 14]];
+  /* Rdzeń bez DOM */
+  const srednia = (d) => d.reduce((a, b) => a + b, 0) / d.length;
+  function mediana(d) { const p = [...d].sort((a, b) => a - b), m = p.length >> 1; return p.length % 2 ? p[m] : (p[m - 1] + p[m]) / 2; }
+  const czytaj = (t) => { const x = t.trim().replace(',', '.'); return /^-?\d+(\.\d+)?$/.test(x) ? Number(x) : NaN; };
+  const udzial = (r) => PRAWDA * r / (PRAWDA * r + 1 - PRAWDA);
+  function ankieta(n, p) { let k = 0; for (let i = 0; i < n; i++) if (Math.random() < p) k++; const w = k / n; return { w, m: 1.96 * Math.sqrt(w * (1 - w) / n) }; }
+  const rowna = (p) => PRAWDA * (1 - PRAWDA) / (p - PRAWDA) ** 2; // próba losowa o takim samym typowym błędzie
+
+  let kon = 0, typ = null, n = 100000, wyn = [];
+  const pola = () => $$('#smDane input'), godz = (x) => fmt(x, 1) + ' h', r = () => Number($('#smCh').value);
+  const osob = (x) => { const a = x % 10, b = x % 100; return `${fmtInt(x)} ${x === 1 ? 'osoba' : a >= 2 && a <= 4 && (b < 12 || b > 14) ? 'osoby' : 'osób'}`; };
+
+  function licz() {
+    const d = pola().map((e) => czytaj(e.value)), z = ZAKRES[kon]; let zle = 0, zm = 0;
+    pola().forEach((e, i) => {
+      const ok = !Number.isNaN(d[i]), podejrz = ok && z && (d[i] < z[0] || d[i] > z[1]);
+      const L = e.parentNode; if (podejrz) zle++; if (d[i] !== SEN[i]) zm++;
+      L.classList.toggle('zl', !ok || !!podejrz); L.classList.toggle('zm', d[i] !== SEN[i]);
+      e.setAttribute('aria-invalid', String(!ok || !!podejrz));
+      L.querySelector('.zn').textContent = !ok ? 'to nie liczba' : podejrz ? 'sprawdź!' : d[i] !== SEN[i] ? `było ${fmt(SEN[i], 1)}` : '';
+    });
+    const F = $('#smFb'); F.classList.remove('dobrze'); $('#smIle').textContent = zm;
+    if (d.some(Number.isNaN)) { $('#smSr').textContent = $('#smMe').textContent = '?'; F.textContent = 'W każdym polu musi być liczba, np. 7,5. Prawdziwy program też by się tu zatrzymał, a to lepsze niż zły wynik.'; return; }
+    const sr = srednia(d), me = mediana(d), o = Math.abs(sr - 7.4);
+    $('#smSr').textContent = godz(sr); $('#smMe').textContent = godz(me);
+    if (!zm) F.textContent = 'Dane są poprawne. Zepsuj coś.';
+    else if (!z) F.textContent = o >= 1 ? 'Program policzył dobrze, tylko nie to, co trzeba. Włącz kontrolę i sprawdź, czy zauważy błąd.' : 'Średnia nadal wygląda rozsądnie, a jednak nie jest prawdziwa. Czy da się to poznać po samym wyniku?';
+    else if (zle) F.textContent = `Kontrola wskazała: ${osob(zle)} do sprawdzenia.`;
+    else if (o >= 1 - 1e-9) { F.classList.add('dobrze'); F.textContent = `Udało się: średnia przesunięta o ${fmt(o, 1)} h, a kontrola milczy. Zmienione odpowiedzi: ${zm}. ` + (kon === 1 ? 'Spróbuj teraz przy ostrzejszej kontroli.' : 'Ostrzejsza kontrola utrudnia oszustwo, ale go nie wyklucza.'); }
+    else F.textContent = `Kontrola niczego nie zauważyła. Średnia przesunęła się o ${fmt(o, 2)} h. Czy uda się o całą godzinę?`;
+  }
+  function wpisz(zm) { pola().forEach((e, i) => { e.value = fmt(i in zm ? zm[i] : SEN[i], 1); }); licz(); }
+
+  function rysuj() {
+    const H = $('#smWykres'), W = Math.max(280, Math.min(H.clientWidth || 640, 760)), WW = 15, g = 26, wys = g + ILE * 2 * WW + 26;
+    const X = (p) => 14 + (p - 0.2) / 0.6 * (W - 28);
+    const S = s('svg', { viewBox: `0 0 ${W} ${wys}`, role: 'img', 'aria-label': 'Wyniki obu ankiet w kolejnych powtórzeniach na tle prawdziwych 40%. Średnie błędy są opisane pod wykresem.' });
+    const T = (x, y, t) => { const e = s('text', { x, y, 'text-anchor': 'middle' }); e.textContent = t; S.append(e); };
+    for (let p = 20; p <= 80; p += 10) { S.append(s('line', { x1: X(p / 100), x2: X(p / 100), y1: g - 6, y2: wys - 22, class: 'os' })); T(Math.min(W - 16, Math.max(16, X(p / 100))), wys - 6, p + '%'); }
+    S.append(s('line', { x1: X(PRAWDA), x2: X(PRAWDA), y1: g - 8, y2: wys - 22, class: 'praw' })); T(X(PRAWDA), 13, 'prawda');
+    wyn.slice(-ILE).forEach((q, i) => ['los', 'och'].forEach((k, j) => {
+      const a = q[k], y = g + 4 + i * 2 * WW + j * (WW - 3), P = (v) => X(Math.min(0.8, Math.max(0.2, v)));
+      S.append(s('line', { x1: P(a.w - a.m), x2: P(a.w + a.m), y1: y, y2: y, class: k }), k === 'los' ? s('circle', { cx: P(a.w), cy: y, r: 4.5, class: k }) : s('rect', { x: P(a.w) - 4, y: y - 4, width: 8, height: 8, class: k }));
+    }));
+    H.replaceChildren(S);
+  }
+  function opis() {
+    const x = r(); const jak = x === 1 ? 'tak samo chętnie' : `${fmt(x, 2)} ${x % 1 ? 'raza' : 'razy'} chętniej`; $('#smChV').textContent = jak; $('#smCh').setAttribute('aria-valuetext', jak);
+    $('#smLegN').textContent = `${fmtInt(n)} ochotników`; const F = $('#smFb2');
+    if (!wyn.length) { F.textContent = typ ? 'Teraz przeprowadź obie ankiety.' : ''; return; }
+    const bl = (k) => 100 * srednia(wyn.map((q) => Math.abs(q[k].w - PRAWDA))), a = bl('los'), b = bl('och');
+    let t = `Średni błąd po ${wyn.length} ${wyn.length === 1 ? 'ankiecie' : 'ankietach'}: wylosowani ${fmt(a, 1)} pkt proc., ochotnicy ${fmt(b, 1)} pkt proc. `;
+    if (wyn.length < 5) t += 'Powtórz kilka razy, bo jeden wynik to przypadek.';
+    else {
+      const lep = a < b ? 'los' : 'och';
+      if (typ && n === 100000) t += typ === lep ? 'Twój typ się sprawdził. ' : 'Tym razem bliżej prawdy była druga ankieta. ';
+      if (x === 1) t += 'Wszyscy odpowiadają tak samo chętnie, więc liczy się tylko wielkość próby.';
+      else { const p = udzial(x); t += `Wyniki ochotników skupiają się wokół ${fmt(100 * p, 0)}%, a nie 40%. Większa liczba odpowiedzi tego nie poprawi. Nawet milion mówiłby o mieście tyle, ile losowa próba ok. ${fmtInt(Math.max(1, Math.round(rowna(p))))} osób.`; }
+    }
+    F.textContent = t;
+  }
+  function zbierz(ile) { const p = udzial(r()); for (let i = 0; i < ile; i++) wyn.push({ los: ankieta(NLOS, PRAWDA), och: ankieta(n, p) }); rysuj(); opis(); }
+  function czysc() { wyn = []; rysuj(); opis(); }
+  const wcisnij = (id, b) => $$(id + ' button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+
+  function init() {
+    SEN.forEach((_, i) => $('#smDane').append(h('label', {}, `osoba ${i + 1}`, h('input', { type: 'text', inputmode: 'decimal', autocomplete: 'off', oninput: licz }), h('span', { class: 'zn' }))));
+    for (const b of BLEDY) $('#smBledy').append(h('button', { type: 'button', class: 'btn ghost small', text: b.t, onclick: () => wpisz(b.z) }));
+    $('#smBledy').append(h('button', { type: 'button', class: 'btn small', text: 'Przywróć dane', onclick: () => wpisz({}) }));
+    $$('#smKon button').forEach((b) => b.addEventListener('click', () => { kon = Number(b.dataset.k); wcisnij('#smKon', b); licz(); }));
+    $$('#smTyp button').forEach((b) => b.addEventListener('click', () => { typ = b.dataset.w; wcisnij('#smTyp', b); opis(); }));
+    $$('#smN button').forEach((b) => b.addEventListener('click', () => { n = Number(b.dataset.n); wcisnij('#smN', b); czysc(); }));
+    $('#smCh').addEventListener('input', czysc);
+    $('#smGo').addEventListener('click', () => zbierz(1)); $('#smGo10').addEventListener('click', () => zbierz(10)); $('#smCzysc').addEventListener('click', czysc);
+    window.addEventListener('resize', () => { if (!$('#v-smieci').hidden) rysuj(); });
+    wpisz({}); opis();
+  }
+  return { init, wejscie: rysuj, _t: { udzial, rowna, srednia, mediana, wyn: () => wyn } };
+})();
+
+const WIDOKI = ['start', 'mapa', 'bauby', 'zgadnij', 'kompresja', 'kawalki', 'galezie', 'smieci', 'ustawienia'];
+const MODULY = { bauby: Bauby, zgadnij: Zgadnij, kawalki: Kawalki, galezie: Galezie, smieci: Smieci };
 let biezacy = null;
 function nawiguj() {
   const v = WIDOKI.includes(location.hash.slice(1).split(':')[0]) ? location.hash.slice(1).split(':')[0] : 'start';
@@ -1891,10 +2079,10 @@ function nawiguj() {
   if (MODULY[v] && MODULY[v].wejscie) MODULY[v].wejscie();
   if (biezacy !== null) window.scrollTo(0, 0);
   biezacy = v;
-  document.title = { mapa: 'Mapa pojęć · W1', start: 'Wykład 1 · ćwiczenia', bauby: 'Mrugnięcie · W1', zgadnij: 'Zgadnij liczbę · W1', kompresja: 'Kompresja · W1', kawalki: 'Bity i kawałki · W1', galezie: 'Gałęzie informatyki · W1', ustawienia: 'Ustawienia prowadzącego · W1' }[v];
+  document.title = { mapa: 'Mapa pojęć · W1', start: 'Wykład 1 · ćwiczenia', bauby: 'Mrugnięcie · W1', zgadnij: 'Zgadnij liczbę · W1', kompresja: 'Kompresja · W1', kawalki: 'Bity i kawałki · W1', galezie: 'Gałęzie informatyki · W1', smieci: 'Śmieci na wejściu · W1', ustawienia: 'Ustawienia prowadzącego · W1' }[v];
 }
 Grupa.init();
-Bauby.init(); Zgadnij.init(); Kompresja.init(); Kawalki.init(); Galezie.init(); Ustawienia.init();
+Bauby.init(); Zgadnij.init(); Kompresja.init(); Kawalki.init(); Galezie.init(); Smieci.init(); Ustawienia.init();
 window.addEventListener('hashchange', nawiguj);
 nawiguj();
 </script>
@@ -2160,7 +2348,7 @@ nawiguj();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(rysuj);
   }
   init();
-})({"pdf": "slajdy/W01.pdf", "slajdy": {"5": "Intuicja: informacja usuwa niepewność", "6": "Definicja: komunikat jako wybór", "7": "Przykład: gra w 20 pytań", "8": "Mini-zadanie", "9": "Częsty błąd: informacja = liczba bajtów", "12": "Bity a „kawałki” w pamięci krótkotrwałej", "16": "Definicja informatyki", "17": "Problem, algorytm, program, komputer", "18": "Częsty błąd: informatyka = nauka o komputerach", "19": "Trzy paradygmaty informatyki", "21": "Dziewięć obszarów według ACM (1989)", "22": "Dziś: siedem dyscyplin studiów (ACM/IEEE, CC2020)", "23": "Częsty błąd: podział informatyki jest jeden i ostateczny", "25": "Informatyka a nauki o umyśle"}, "mod": {"bauby": "Jak napisać książkę, mrugając okiem?", "galezie": "Do której gałęzi to należy?", "kawalki": "Bity i kawałki", "kompresja": "Ile miejsca zajmuje informacja?", "zgadnij": "Zgadnij liczbę"}, "korzen": "informacja", "puste": ["niepewnosc", "bit", "kawalki", "algorytm", "program", "galezie"], "W": {"informacja": {"x": 220, "y": 45, "l": ["Informacja"], "r": ["informacj"], "slajdy": [5, 6], "mod": ["bauby"], "def": "Wskazanie jednej z wielu możliwości; usuwa niepewność odbiorcy. To nie to samo co dane (zapis) ani znaczenie.", "ks": ["p5"]}, "informatyka": {"x": 600, "y": 45, "l": ["Informatyka"], "r": ["informatyk"], "slajdy": [16], "mod": ["galezie"], "def": "Nauka o procesach algorytmicznych, które opisują i przekształcają informację. Pytanie podstawowe: co da się (efektywnie) zautomatyzować?", "ks": ["p16"]}, "niepewnosc": {"x": 90, "y": 170, "l": ["Niepewność", "(N możliwości)"], "r": ["niepewn", "mozliwosc", "wybor"], "slajdy": [5, 6], "mod": ["zgadnij"], "def": "Odbiorca nie wie jeszcze, która z N możliwości zaszła. Im więcej równie możliwych przypadków, tym więcej informacji niesie wskazanie jednego.", "ks": ["p5"]}, "dane": {"x": 340, "y": 170, "l": ["Dane", "(zapis)"], "r": ["dane", "zapis", "bajt"], "slajdy": [9], "mod": ["kompresja"], "def": "Zapis informacji, np. bajty w pliku. Ten sam tekst można zapisać krócej (kompresja), a informacji nie ubywa, więc liczba bajtów to nie miara informacji.", "ks": ["p9"]}, "bit": {"x": 90, "y": 300, "l": ["Bit", "(pytanie tak/nie)"], "r": ["bit"], "slajdy": [6, 7], "mod": ["zgadnij"], "def": "Jednostka informacji: odpowiedź na jedno pytanie tak/nie, które dzieli możliwości na dwie równe części.", "ks": ["p6"]}, "log": {"x": 90, "y": 430, "l": ["⌈log₂ N⌉ pytań"], "r": ["log", "pytan", "20 pytan"], "slajdy": [7, 8], "mod": ["zgadnij"], "def": "Tyle pytań tak/nie trzeba, by wskazać jedną z N możliwości. 20 pytań wystarczy na ponad milion możliwości (2²⁰ = 1 048 576).", "ks": ["p7"]}, "kawalki": {"x": 340, "y": 430, "l": ["Kawałki", "(pamięć krótkotrwała)"], "r": ["kawal", "chunk", "porcj", "pamiec krotkotrwal"], "slajdy": [12], "mod": ["kawalki"], "def": "Pamięć krótkotrwała mieści kilka porcji (Miller 1956: „7 ± 2”), a porcja może nieść wiele bitów. Grupowanie w kawałki pozwala zapamiętać więcej.", "ks": ["p12"]}, "paradygmaty": {"x": 380, "y": 300, "l": ["Trzy paradygmaty", "(teoria, abstrakcja, projekt)"], "r": ["paradygmat", "teori", "abstrakc", "projekt"], "slajdy": [19], "mod": [], "def": "Denning i in. (1989): informatyka łączy teorię (z matematyki), abstrakcję, czyli modelowanie i eksperyment (z nauk empirycznych), oraz projektowanie (z inżynierii).", "ks": ["p19"]}, "problem": {"x": 860, "y": 45, "l": ["Problem"], "r": ["problem"], "slajdy": [17], "mod": [], "def": "Opis zadania: jakie są dane wejściowe i jaki wynik chcemy otrzymać. Jeden problem może mieć wiele algorytmów.", "ks": ["p17"]}, "algorytm": {"x": 860, "y": 170, "l": ["Algorytm"], "r": ["algorytm"], "slajdy": [17], "mod": ["zgadnij"], "def": "Skończony, jednoznaczny przepis rozwiązania problemu, niezależny od języka programowania i od maszyny.", "ks": ["p17", "pb3"]}, "program": {"x": 860, "y": 300, "l": ["Program"], "r": ["program", "kod"], "slajdy": [17], "mod": [], "def": "Zapis algorytmu w konkretnym języku programowania. Ten sam algorytm można zapisać w wielu programach.", "ks": ["p17", "pb1"]}, "komputer": {"x": 860, "y": 430, "l": ["Komputer"], "r": ["komputer", "maszyn"], "slajdy": [17, 18], "mod": [], "def": "Maszyna, która wykonuje programy. Informatyka nie jest nauką o komputerach, tak jak astronomia nie jest nauką o teleskopach.", "ks": ["p17", "pb3"]}, "galezie": {"x": 620, "y": 300, "l": ["Gałęzie informatyki"], "r": ["galez", "obszar", "dyscyplin", "acm"], "slajdy": [21, 22, 23], "mod": ["galezie"], "def": "Podziały są umowne: 9 obszarów według ACM (1989), dziś 7 dyscyplin studiów (ACM/IEEE, CC2020).", "ks": ["p21"]}, "umysl": {"x": 620, "y": 430, "l": ["Nauki o umyśle"], "r": ["umysl", "kognityw", "psycholog"], "slajdy": [25], "mod": ["kawalki"], "def": "Psychologia poznawcza jest podstawą komunikacji człowiek–komputer (HCI). „Umysł to komputer” to hipoteza badawcza i metafora, a nie fakt.", "ks": ["p25"]}, "myslenie": {"x": 600, "y": -80, "l": ["Myślenie", "komputacyjne (Wing)"], "r": ["komputacyjn"], "ks": ["pb2"], "slajdy": [], "mod": [], "def": "Ludzkie sposoby rozwiązywania problemów, które wyrosły z badania obliczeń. Jeannette Wing (2006) przekonywała, że to umiejętność dla każdego, a nie tylko dla informatyków.", "poza": true}, "dekomp": {"x": 270, "y": -80, "l": ["Dekompozycja", "i abstrakcja"], "r": ["dekompoz"], "rw": ["abstrakcj"], "ks": ["pb2"], "slajdy": [], "mod": [], "def": "Dekompozycja: dzielisz problem na części, które da się rozwiązać osobno. Abstrakcja: pomijasz szczegóły, które nie wpływają na wynik, np. liczysz wypowiedziane litery zamiast sekund.", "poza": true}, "ocena": {"x": 880, "y": -80, "l": ["Ocena:", "poprawność i koszt"], "r": ["ocena"], "rw": ["poprawn", "koszt"], "ks": ["pb2"], "slajdy": [], "mod": ["bauby"], "def": "Sprawdzasz, czy rozwiązanie zawsze działa i jak szybko. Czytanie alfabetu po kolei wymaga nawet 26 liter, a dzielenie na pół najwyżej 5 pytań.", "poza": true}, "sledzenie": {"x": 620, "y": 565, "l": ["Śledzenie programu", "krok po kroku"], "r": ["sledzen"], "ks": ["pb1"], "slajdy": [], "mod": [], "def": "Wykonujesz program ręcznie i zapisujesz wartości zmiennych po każdym kroku. W programie zgadującym liczbę widać, jak zakres maleje o połowę przy każdym pytaniu.", "poza": true}, "krosno": {"x": 860, "y": 565, "l": ["Krosno Jacquarda", "(karty z otworami)"], "r": ["krosn", "jacquard"], "ks": ["pb3"], "slajdy": [], "mod": [], "def": "Od 1801 roku wzór tkaniny zależał od kart: żeby go zmienić, wystarczyło wymienić karty, a nie przebudowywać krosno. Od tego pomysłu prowadzi droga do programu.", "poza": true}}, "K": [["informacja", "niepewnosc", "usuwa"], ["informacja", "dane", "bywa zapisana jako", {"e": [44, 0]}], ["niepewnosc", "bit", "mierzymy w"], ["bit", "log", "N możliwości wymaga"], ["kawalki", "bit", "porcja może\nmieścić wiele", {"e": [0, 0]}], ["informatyka", "informacja", "bada procesy,\nktóre przekształcają", {"e": [0, -2]}], ["informatyka", "problem", "pyta, co da się\nzautomatyzować"], ["problem", "algorytm", "rozwiązuje go"], ["algorytm", "program", "zapisany w języku to"], ["program", "komputer", "wykonuje go"], ["informatyka", "paradygmaty", "łączy"], ["informatyka", "galezie", "dzieli się\numownie na"], ["galezie", "umysl", "HCI i AI\nsięgają do"], ["umysl", "kawalki", "bada m.in."], ["informatyka", "myslenie", "uczy"], ["myslenie", "dekomp", "obejmuje"], ["myslenie", "ocena", "i"], ["program", "sledzenie", "sprawdzamy\nprzez", {"t": 0.72, "e": [-8, 0]}], ["komputer", "krosno", "ma wśród\nprzodków"]], "ksiazka": "skrypt/w01.html", "ksT": {"p5": "Informacja usuwa niepewność", "p16": "Definicja informatyki", "p9": "Dane, informacja i znaczenie", "p6": "Komunikat jako wybór", "p7": "Gra w 20 pytań", "p12": "Bity a „kawałki” w pamięci krótkotrwałej", "p19": "Trzy paradygmaty", "p17": "Problem, algorytm, program, komputer", "pb3": "Krótka historia: kto wykonuje algorytm?", "pb1": "Program krok po kroku", "p21": "Dziewięć obszarów według ACM", "p25": "Informatyka a nauki o umyśle", "pb2": "Myślenie komputacyjne"}, "widok": {"calosc": "0 -125 1000 740", "wyklad": "0 0 1000 480"}});
+})({"pdf": "slajdy/W01.pdf", "slajdy": {"5": "Intuicja: informacja usuwa niepewność", "6": "Definicja: komunikat jako wybór", "7": "Przykład: gra w 20 pytań", "8": "Mini-zadanie", "9": "Częsty błąd: informacja = liczba bajtów", "12": "Bity a „kawałki” w pamięci krótkotrwałej", "16": "Definicja informatyki", "17": "Problem, algorytm, program, komputer", "18": "Częsty błąd: informatyka = nauka o komputerach", "19": "Trzy paradygmaty informatyki", "21": "Dziewięć obszarów według ACM (1989)", "22": "Dziś: siedem dyscyplin studiów (ACM/IEEE, CC2020)", "23": "Częsty błąd: podział informatyki jest jeden i ostateczny", "25": "Informatyka a nauki o umyśle"}, "mod": {"bauby": "Jak napisać książkę, mrugając okiem?", "galezie": "Do której gałęzi to należy?", "kawalki": "Bity i kawałki", "kompresja": "Ile miejsca zajmuje informacja?", "zgadnij": "Zgadnij liczbę", "smieci": "Śmieci na wejściu"}, "korzen": "informacja", "puste": ["niepewnosc", "bit", "kawalki", "algorytm", "program", "galezie"], "W": {"informacja": {"x": 220, "y": 45, "l": ["Informacja"], "r": ["informacj"], "slajdy": [5, 6], "mod": ["bauby"], "def": "Wskazanie jednej z wielu możliwości; usuwa niepewność odbiorcy. To nie to samo co dane (zapis) ani znaczenie.", "ks": ["p5"]}, "informatyka": {"x": 600, "y": 45, "l": ["Informatyka"], "r": ["informatyk"], "slajdy": [16], "mod": ["galezie"], "def": "Nauka o procesach algorytmicznych, które opisują i przekształcają informację. Pytanie podstawowe: co da się (efektywnie) zautomatyzować?", "ks": ["p16"]}, "niepewnosc": {"x": 90, "y": 170, "l": ["Niepewność", "(N możliwości)"], "r": ["niepewn", "mozliwosc", "wybor"], "slajdy": [5, 6], "mod": ["zgadnij"], "def": "Odbiorca nie wie jeszcze, która z N możliwości zaszła. Im więcej równie możliwych przypadków, tym więcej informacji niesie wskazanie jednego.", "ks": ["p5"]}, "dane": {"x": 340, "y": 170, "l": ["Dane", "(zapis)"], "r": ["dane", "zapis", "bajt"], "slajdy": [9], "mod": ["kompresja"], "def": "Zapis informacji, np. bajty w pliku. Ten sam tekst można zapisać krócej (kompresja), a informacji nie ubywa, więc liczba bajtów to nie miara informacji.", "ks": ["p9"]}, "bit": {"x": 90, "y": 300, "l": ["Bit", "(pytanie tak/nie)"], "r": ["bit"], "slajdy": [6, 7], "mod": ["zgadnij"], "def": "Jednostka informacji: odpowiedź na jedno pytanie tak/nie, które dzieli możliwości na dwie równe części.", "ks": ["p6"]}, "log": {"x": 90, "y": 430, "l": ["⌈log₂ N⌉ pytań"], "r": ["log", "pytan", "20 pytan"], "slajdy": [7, 8], "mod": ["zgadnij"], "def": "Tyle pytań tak/nie trzeba, by wskazać jedną z N możliwości. 20 pytań wystarczy na ponad milion możliwości (2²⁰ = 1 048 576).", "ks": ["p7"]}, "kawalki": {"x": 340, "y": 430, "l": ["Kawałki", "(pamięć krótkotrwała)"], "r": ["kawal", "chunk", "porcj", "pamiec krotkotrwal"], "slajdy": [12], "mod": ["kawalki"], "def": "Pamięć krótkotrwała mieści kilka porcji (Miller 1956: „7 ± 2”), a porcja może nieść wiele bitów. Grupowanie w kawałki pozwala zapamiętać więcej.", "ks": ["p12"]}, "paradygmaty": {"x": 380, "y": 300, "l": ["Trzy paradygmaty", "(teoria, abstrakcja, projekt)"], "r": ["paradygmat", "teori", "abstrakc", "projekt"], "slajdy": [19], "mod": [], "def": "Denning i in. (1989): informatyka łączy teorię (z matematyki), abstrakcję, czyli modelowanie i eksperyment (z nauk empirycznych), oraz projektowanie (z inżynierii).", "ks": ["p19"]}, "problem": {"x": 860, "y": 45, "l": ["Problem"], "r": ["problem"], "slajdy": [17], "mod": [], "def": "Opis zadania: jakie są dane wejściowe i jaki wynik chcemy otrzymać. Jeden problem może mieć wiele algorytmów.", "ks": ["p17"]}, "algorytm": {"x": 860, "y": 170, "l": ["Algorytm"], "r": ["algorytm"], "slajdy": [17], "mod": ["zgadnij"], "def": "Skończony, jednoznaczny przepis rozwiązania problemu, niezależny od języka programowania i od maszyny.", "ks": ["p17", "pb4"]}, "program": {"x": 860, "y": 300, "l": ["Program"], "r": ["program", "kod"], "slajdy": [17], "mod": [], "def": "Zapis algorytmu w konkretnym języku programowania. Ten sam algorytm można zapisać w wielu programach.", "ks": ["p17", "pb2"]}, "komputer": {"x": 860, "y": 430, "l": ["Komputer"], "r": ["komputer", "maszyn"], "slajdy": [17, 18], "mod": [], "def": "Maszyna, która wykonuje programy. Informatyka nie jest nauką o komputerach, tak jak astronomia nie jest nauką o teleskopach.", "ks": ["p17", "pb4"]}, "galezie": {"x": 620, "y": 300, "l": ["Gałęzie informatyki"], "r": ["galez", "obszar", "dyscyplin", "acm"], "slajdy": [21, 22, 23], "mod": ["galezie"], "def": "Podziały są umowne: 9 obszarów według ACM (1989), dziś 7 dyscyplin studiów (ACM/IEEE, CC2020).", "ks": ["p21"]}, "umysl": {"x": 620, "y": 430, "l": ["Nauki o umyśle"], "r": ["umysl", "kognityw", "psycholog"], "slajdy": [25], "mod": ["kawalki"], "def": "Psychologia poznawcza jest podstawą komunikacji człowiek–komputer (HCI). „Umysł to komputer” to hipoteza badawcza i metafora, a nie fakt.", "ks": ["p25"]}, "myslenie": {"x": 600, "y": -80, "l": ["Myślenie", "komputacyjne (Wing)"], "r": ["komputacyjn"], "ks": ["pb3"], "slajdy": [], "mod": [], "def": "Ludzkie sposoby rozwiązywania problemów, które wyrosły z badania obliczeń. Jeannette Wing (2006) przekonywała, że to umiejętność dla każdego, a nie tylko dla informatyków.", "poza": true}, "dekomp": {"x": 340, "y": -80, "l": ["Dekompozycja", "i abstrakcja"], "r": ["dekompoz"], "rw": ["abstrakcj"], "ks": ["pb3"], "slajdy": [], "mod": [], "def": "Dekompozycja: dzielisz problem na części, które da się rozwiązać osobno. Abstrakcja: pomijasz szczegóły, które nie wpływają na wynik, np. liczysz wypowiedziane litery zamiast sekund.", "poza": true}, "ocena": {"x": 880, "y": -80, "l": ["Ocena:", "poprawność i koszt"], "r": ["ocena"], "rw": ["poprawn", "koszt"], "ks": ["pb3"], "slajdy": [], "mod": ["bauby"], "def": "Sprawdzasz, czy rozwiązanie zawsze działa i jak szybko. Czytanie alfabetu po kolei wymaga nawet 26 liter, a dzielenie na pół najwyżej 5 pytań.", "poza": true}, "sledzenie": {"x": 620, "y": 565, "l": ["Śledzenie programu", "krok po kroku"], "r": ["sledzen"], "ks": ["pb2"], "slajdy": [], "mod": [], "def": "Wykonujesz program ręcznie i zapisujesz wartości zmiennych po każdym kroku. W programie zgadującym liczbę widać, jak zakres maleje o połowę przy każdym pytaniu.", "poza": true}, "krosno": {"x": 860, "y": 565, "l": ["Krosno Jacquarda", "(karty z otworami)"], "r": ["krosn", "jacquard"], "ks": ["pb4"], "slajdy": [], "mod": [], "def": "Od 1801 roku wzór tkaniny zależał od kart: żeby go zmienić, wystarczyło wymienić karty, a nie przebudowywać krosno. Od tego pomysłu prowadzi droga do programu.", "poza": true}, "gigo": {"x": 90, "y": -80, "l": ["GIGO", "(śmieci na wejściu)"], "r": ["gigo"], "rw": ["smieci", "garbage"], "ks": ["pb1"], "slajdy": [], "mod": ["smieci"], "poza": true, "def": "Garbage in, garbage out: nawet bezbłędny program z zepsutych danych policzy zły wynik. Duża liczba danych nie pomaga, gdy wszystkie są przesunięte w tę samą stronę."}}, "K": [["informacja", "niepewnosc", "usuwa"], ["informacja", "dane", "bywa zapisana jako", {"e": [44, 0]}], ["niepewnosc", "bit", "mierzymy w"], ["bit", "log", "N możliwości wymaga"], ["kawalki", "bit", "porcja może\nmieścić wiele", {"e": [0, 0]}], ["informatyka", "informacja", "bada procesy,\nktóre przekształcają", {"e": [0, -2]}], ["informatyka", "problem", "pyta, co da się\nzautomatyzować"], ["problem", "algorytm", "rozwiązuje go"], ["algorytm", "program", "zapisany w języku to"], ["program", "komputer", "wykonuje go"], ["informatyka", "paradygmaty", "łączy"], ["informatyka", "galezie", "dzieli się\numownie na"], ["galezie", "umysl", "HCI i AI\nsięgają do"], ["umysl", "kawalki", "bada m.in."], ["informatyka", "myslenie", "uczy"], ["myslenie", "dekomp", "obejmuje"], ["myslenie", "ocena", "i"], ["program", "sledzenie", "sprawdzamy\nprzez", {"t": 0.72, "e": [-8, 0]}], ["komputer", "krosno", "ma wśród\nprzodków"], ["informacja", "gigo", "bywa zniekształcona,\nstąd"]], "ksiazka": "skrypt/w01.html", "ksT": {"p5": "Informacja usuwa niepewność", "p16": "Definicja informatyki", "p9": "Dane, informacja i znaczenie", "p6": "Komunikat jako wybór", "p7": "Gra w 20 pytań", "p12": "Bity a „kawałki” w pamięci krótkotrwałej", "p19": "Trzy paradygmaty", "p17": "Problem, algorytm, program, komputer", "pb4": "Krótka historia: kto wykonuje algorytm?", "pb2": "Program krok po kroku", "p21": "Dziewięć obszarów według ACM", "p25": "Informatyka a nauki o umyśle", "pb3": "Myślenie komputacyjne", "pb1": "Dla chętnych: śmieci na wejściu, śmieci na wyjściu"}, "widok": {"calosc": "0 -125 1000 740", "wyklad": "0 0 1000 480"}});
 </script>
 </body>
 </html>
