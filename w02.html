@@ -620,6 +620,20 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 #v-wiadomosc .odebr { font: 600 1.5rem/1.4 var(--mono); overflow-wrap: anywhere; min-height: 1.4em; margin: 6px 0; }
 #v-wiadomosc .miernik { height: 10px; border-radius: 5px; background: var(--grid); overflow: hidden; margin: 8px 0; } #v-wiadomosc .miernik i { display: block; height: 100%; width: 0; background: var(--s1); }
 #v-wiadomosc .btn[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); } #v-wiadomosc table.t td { font-variant-numeric: tabular-nums; }
+/* ───────── W02: mały model językowy ───────── */
+.neopc { display: flex; flex-wrap: wrap; gap: 8px; }
+.mltekst { line-height: 1.7; }
+.mltekst .q { display: inline-block; min-width: 1.2em; text-align: center; border-bottom: 3px solid var(--accent); font-weight: 700; }
+.mlpyt { margin: 12px 0 6px; font-weight: 600; }
+.mlopis { min-height: 3.2em; margin: 12px 0 4px; }
+#mKlaw button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: var(--surface); }
+.mlout { font-family: var(--mono); line-height: 1.7; overflow-wrap: anywhere; min-height: 5.1em; margin: 12px 0 4px; }
+.mlout mark { background: var(--amber-soft); color: inherit; border-bottom: 2px solid var(--amber); }
+#mIn { width: 100%; font: inherit; margin: 6px 0; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--text); }
+#mPocz { font-family: var(--mono); font-size: 1rem; padding: 6px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--text); }
+#mWykres svg { display: block; width: 100%; height: auto; }
+#mWykres text { font-family: var(--font); font-size: 15px; fill: var(--text); }
+#v-model h4 { margin: 22px 0 6px; }
 </style>
 </head>
 <body>
@@ -642,6 +656,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
     <a href="#glos">8. Bity głosu</a>
     <a href="#stratne">9. Kodowanie stratne</a>
     <a href="#wiadomosc">10. Wiadomość dźwiękiem</a>
+    <a href="#model">11. Mały model językowy</a>
   </nav>
 </header>
 
@@ -670,6 +685,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
     <a class="tile" href="#glos"><span class="num">8</span><h3>Ile bitów ma Twój głos?</h3><p>Nagraj głos albo użyj gotowej melodii i szumu. Zmierz entropię próbek i różnic między nimi i sprawdź, dlaczego nagranie da się skrócić bez strat.</p><div class="meta">ok. 7 min · działa też bez mikrofonu · podręcznik: „Droga piosenki: ile bitów ma piosenka?”</div></a>
     <a class="tile" href="#stratne"><span class="num">9</span><h3>Kodowanie stratne</h3><p>Dla chętnych. Głośny dźwięk zasłania cichy, a MP3 na tym oszczędza. Zmierz maskowanie na sobie i porównaj zapis, który zna Twoje ucho, z takim, który go nie zna.</p><div class="meta">ok. 8 min · działa też bez mikrofonu · podręcznik: „Kompresja w praktyce: bezstratna i stratna”</div></a>
     <a class="tile" href="#wiadomosc"><span class="num">10</span><h3>Wiadomość dźwiękiem</h3><p>Dla chętnych. Wyślij tekst z telefonu na telefon samymi tonami. Szum, pogłos i trzask psują bity, a kod Hamminga je naprawia.</p><div class="meta">ok. 8 min · działa też bez mikrofonu, najciekawiej na dwóch urządzeniach</div></a>
+    <a class="tile" href="#model"><span class="num">11</span><h3>Mały model językowy</h3><p>Dla chętnych. Przewiduj litery i mów, na ile masz pewność, a potem porównaj się w bitach z modelem. Zobacz, co model pisze i kiedy uczy się na pamięć.</p><div class="meta">ok. 10 min · podręcznik: „Model językowy, czyli zgadywanie dalszego ciągu”</div></a>
   </div>
 </section>
 
@@ -1376,6 +1392,83 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 </section>
 
 
+
+<!-- ═══════════════════ MAŁY MODEL JĘZYKOWY ═══════════════════ -->
+<section id="v-model" hidden>
+  <h2>11. Mały model językowy (dla chętnych)</h2>
+  <p class="lead">Model językowy rozdziela szanse między możliwe dalsze ciągi, a płaci w bitach za zaskoczenie. Zagraj według tych samych zasad, a potem zajrzyj modelowi do środka: niech coś napisze i niech nauczy się czegoś na pamięć.</p>
+
+  <div class="todo">
+    <h3>Co zrobić</h3>
+    <ol>
+      <li>Przewidź 10 liter. Za każdym razem powiedz też, na ile masz pewność.</li>
+      <li>Zwiększaj liczbę znaków, które model pamięta, i czytaj, co pisze.</li>
+      <li>Znajdź na wykresie miejsce, od którego model już się nie uczy języka, tylko przykładów.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Część 1: pojedynek w bitach</h3>
+    <p class="small">Wybierz literę, a potem pewność. Reszta szans dzieli się po równo między pozostałe 32 znaki. Płacisz log₂ 1/p, gdzie p to szansa, którą dostał prawdziwy znak. Wygrywa ten, kto zapłaci mniej.</p>
+    <div class="ltext mltekst" id="mTekst" aria-label="Znany początek tekstu"></div>
+    <div class="lkb" id="mKlaw" role="group" aria-label="Następny znak"></div>
+    <p class="small mlpyt" id="mPyt"></p>
+    <div class="neopc" id="mPewn" role="group" aria-label="Twoja pewność"></div>
+    <p id="mOpis" aria-live="polite" class="mlopis"></p>
+    <div class="stats">
+      <div class="stat"><div class="k">runda</div><div class="v" id="mRunda">1 z 10</div></div>
+      <div class="stat"><div class="k">Ty, razem</div><div class="v" id="mTy">0</div></div>
+      <div class="stat"><div class="k">model, razem</div><div class="v" id="mOn">0</div></div>
+    </div>
+    <p class="fbline" id="mWynik" role="status"></p>
+    <p class="small" id="mKal"></p>
+    <button type="button" class="btn ghost" id="mNowa">Nowy tekst</button>
+  </div>
+
+  <div class="card">
+    <h3>Część 2: model pisze</h3>
+    <div class="seg" id="mZrodlo" role="group" aria-label="Z czego uczy się model">
+      <button type="button" data-z="strona" aria-pressed="true">Teksty z tej strony</button>
+      <button type="button" data-z="wlasny" aria-pressed="false">Twój tekst</button>
+    </div>
+    <div id="mWlasny" hidden style="margin-top:10px">
+      <label for="mIn" class="small">Wklej dłuższy tekst, co najmniej 1000 znaków, np. swoje wypracowanie. Zostaje w przeglądarce, strona nigdzie go nie wysyła.</label>
+      <textarea id="mIn" rows="5" spellcheck="false"></textarea>
+      <div class="row"><button type="button" class="btn small" id="mUcz">Naucz model</button><span class="small" id="mUczSt" role="status"></span></div>
+    </div>
+    <p style="margin:14px 0 4px"><label for="mN">Ile poprzednich znaków pamięta: <strong id="mNv">3</strong></label></p>
+    <input type="range" id="mN" min="0" max="8" step="1" value="3" style="width:100%; max-width:420px">
+    <div class="row" style="margin-top:8px"><button type="button" class="btn" id="mPisz">Napisz tekst</button></div>
+    <p class="mlout" id="mOut" aria-live="polite"></p>
+    <p class="small" id="mKopia"></p>
+    <h4>Co model przewiduje?</h4>
+    <div class="row"><label for="mPocz" class="small">Początek tekstu:</label> <input id="mPocz" autocomplete="off" spellcheck="false" value="wczoraj po po" style="width:min(16em,100%)"></div>
+    <div id="mSlupki" style="margin-top:10px"></div>
+    <h4>Zna język czy przykłady?</h4>
+    <p class="small">Średni koszt jednego znaku w bitach, zależnie od tego, ile znaków model pamięta. Im niżej, tym mniej tekst go zaskakuje.</p>
+    <div id="mWykres"></div>
+    <p id="mWnd" aria-live="polite"></p>
+  </div>
+
+  <div class="think">
+    <h3>Do przemyślenia</h3>
+    <ol>
+      <li>Kiedy opłaca się powiedzieć „99%”, a kiedy lepiej „50%”?
+        <details class="odp"><summary>Wskazówka</summary><div>Porównaj, ile bitów kosztuje pomyłka przy 50%, a ile przy 99%.</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Pomyłka przy 50% kosztuje 6 bitów, a przy 99% ok. 11,6 bitu. Trafienie przy 99% jest prawie darmowe, a przy 50% kosztuje 1 bit. Najmniej płacisz wtedy, gdy podana pewność odpowiada temu, jak często naprawdę trafiasz. Psychologowie nazywają to dobrą kalibracją. Udawanie pewności się nie opłaca, a udawanie niepewności też nie.</div></details>
+      </li>
+      <li>Model pamiętający 8 znaków pisze najładniej, a na nowym tekście wypada gorzej niż model pamiętający 3 znaki. Jak to możliwe?
+        <details class="odp"><summary>Wskazówka</summary><div>Popatrz na zaznaczone fragmenty. Ile razy ciąg ośmiu znaków mógł wystąpić w przykładach?</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Prawie każdy ciąg ośmiu znaków wystąpił najwyżej raz, więc model zna tylko jeden dalszy ciąg i przepisuje go z przykładów. Ładny tekst jest więc cudzy. W nowym tekście ten jeden dalszy ciąg zwykle się nie sprawdza, a pewność siebie kosztuje dużo bitów.</div></details>
+      </li>
+      <li>Wklej tekst z jednej dziedziny, np. same przepisy kulinarne. Co model „wie” o świecie?
+        <details class="odp"><summary>Wskazówka</summary><div>Skąd model miałby wiedzieć o czymś, czego nie było w przykładach?</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Wszystko, co napisze, będzie brzmieć jak przepis. Model nie wie, że jego przykłady są jednostronne, i nie może Cię o tym ostrzec. Duże modele mają ten sam kłopot w łagodniejszej postaci: przejmują skrzywienia tekstów, na których się uczyły.</div></details>
+      </li>
+    </ol>
+  </div>
+  <p class="src">Podręcznik, rozdział 2, podrozdział „Model językowy, czyli zgadywanie dalszego ciągu”. C. E. Shannon, <em>Prediction and Entropy of Printed English</em> (1951). Model łączy przewidywania dla krótszych i dłuższych początków (wygładzanie Wittena–Bella), więc każdy znak ma szansę większą od zera. Uczy się na ok. 10 tys. znaków tekstów napisanych na potrzeby tej strony.</p>
+</section>
 
 <!-- ═══════════════════ USTAWIENIA PROWADZĄCEGO ═══════════════════ -->
 <section id="v-ustawienia" hidden>
@@ -3371,8 +3464,158 @@ const Ustawienia = (() => {
 
 
 /* ═════════════════════ Nawigacja ═════════════════════ */
-const WIDOKI = ['start', 'mapa', 'entropia', 'hick', 'pracownia', 'litera', 'szum', 'dna', 'kody', 'glos', 'stratne', 'wiadomosc', 'ustawienia'];
-const MODULY = { entropia: Entropia, hick: Hick, litera: Litera, glos: Glos, stratne: Stratne, wiadomosc: Wiadomosc };
+/* ═════════════════════ 11. MAŁY MODEL JĘZYKOWY ═════════════════════ */
+const Model = (() => {
+  const ALF = 'aąbcćdeęfghijklłmnńoóprsśtuwyzźż ', N = ALF.length, M = 8, RUND = 10, KOPIA = 15;
+  const norm = (t) => [...t.toLowerCase().normalize('NFC').replace(/[^\p{L}\p{N}]+/gu, ' ')].filter((c) => ALF.includes(c)).join('').replace(/ +/g, ' ').trim();
+  const b2 = (x) => x.toFixed(2).replace('.', ',');
+  const b1 = (x) => x.toFixed(1).replace('.', ',');
+  const zn = (c) => (c === ' ' ? 'spacja' : `„${c}”`);
+
+  /* Rdzeń bez DOM. L[k]: początek z k znaków → ile razy wystąpił i co po nim było */
+  function ucz(t) {
+    const L = Array.from({ length: M + 1 }, () => new Map()), P = ' ' + t;
+    for (let i = 1; i < P.length; i++) for (let k = 0; k <= M && k <= i; k++) {
+      const c = P.slice(i - k, i); let a = L[k].get(c);
+      if (!a) L[k].set(c, a = { n: 0, m: new Map() });
+      a.n++; a.m.set(P[i], (a.m.get(P[i]) || 0) + 1);
+    }
+    return L;
+  }
+  /** Szansa znaku c po początku ctx, gdy model pamięta k znaków (wygładzanie Wittena–Bella). */
+  function szansa(L, ctx, k, c) {
+    let q = 1 / N;
+    for (let j = 0; j <= k && j <= ctx.length; j++) {
+      const a = L[j].get(ctx.slice(ctx.length - j)); if (!a) break;
+      q = ((a.m.get(c) || 0) + a.m.size * q) / (a.n + a.m.size);
+    }
+    return q;
+  }
+  function srednio(L, teksty, k) {
+    let b = 0, n = 0;
+    for (const t of teksty) { const P = ' ' + t; for (let i = 1; i < P.length; i++, n++) b -= Math.log2(szansa(L, P.slice(Math.max(0, i - M), i), k, P[i])); }
+    return b / n;
+  }
+  function pisz(L, k, ile) {
+    let g = ' ';
+    while (g.length <= ile) {
+      const ctx = g.slice(-M); let u = Math.random(), w = 'a';
+      for (const c of ALF) { const p = szansa(L, ctx, k, c); w = c; if ((u -= p) < 0) break; }
+      g += w;
+    }
+    return g.slice(1);
+  }
+  /** Które znaki należą do ciągów co najmniej KOPIA znaków przepisanych z przykładów. */
+  function skopiowane(g, t) {
+    const z = new Array(g.length).fill(false);
+    for (let i = 0; i + KOPIA <= g.length; i++) if (t.includes(g.slice(i, i + KOPIA))) for (let j = i; j < i + KOPIA; j++) z[j] = true;
+    return z;
+  }
+
+  /* Część 1: teksty tylko do tego ćwiczenia, model ich nie widział */
+  const ZDANIA = ['w sobotę pojechaliśmy nad jezioro ale woda była tak zimna że nikt nie odważył się wejść głębiej niż po kolana',
+    'dziadek nauczył mnie grać w szachy kiedy miałam siedem lat i do dziś nie udało mi się z nim wygrać ani razu',
+    'na końcu korytarza jest sala w której zawsze ktoś zostawia otwarte okno nawet w środku zimy',
+    'listonosz przyniósł paczkę do sąsiada którego nie było w domu więc przez tydzień stała u nas w przedpokoju',
+    'muzeum otwiera się dopiero o dziesiątej dlatego najpierw poszliśmy na śniadanie do baru naprzeciwko',
+    'kot sąsiadów codziennie siada na naszym parapecie i patrzy z wyrzutem jakby to było jego mieszkanie'];
+  const PEWN = [[1 / N, 'Nie mam pojęcia'], [0.2, '20%'], [0.5, '50%'], [0.9, '90%'], [0.99, '99%']];
+  let L0, zdania = [], gra = null;
+  function nowa() {
+    if (!zdania.length) zdania = [...ZDANIA].sort(() => Math.random() - 0.5);
+    const t = zdania.pop(), poz = []; let i = 12 + Math.floor(Math.random() * 4);
+    while (poz.length < RUND) { poz.push(i); i += 5 + Math.floor(Math.random() * 4); }
+    gra = { t, poz, r: 0, ty: 0, on: 0, lit: null, kal: new Map() };
+    $('#mOpis').textContent = ''; $('#mKal').textContent = ''; $('#mWynik').textContent = ''; $('#mWynik').className = 'fbline';
+    rysujGre();
+  }
+  function rysujGre() {
+    const kon = gra.r >= RUND, i = kon ? gra.t.length : gra.poz[gra.r];
+    $('#mTekst').replaceChildren(gra.t.slice(0, i), kon ? '' : h('span', { class: 'q', text: gra.lit === null ? '?' : gra.lit === ' ' ? '␣' : gra.lit }));
+    $$('#mKlaw button').forEach((b, k) => { b.disabled = kon; b.setAttribute('aria-pressed', String(!kon && ALF[k] === gra.lit)); });
+    $('#mKlaw').classList.toggle('done', kon);
+    $$('#mPewn button').forEach((b, k) => { b.disabled = kon || (k > 0 && gra.lit === null); });
+    $('#mPyt').textContent = kon ? 'Koniec gry.' : gra.lit === null ? 'Jaki znak będzie następny?' : `Stawiasz na: ${zn(gra.lit)}. Na ile masz pewność?`;
+    $('#mRunda').textContent = `${Math.min(gra.r + 1, RUND)} z ${RUND}`; $('#mTy').textContent = b1(gra.ty) + ' b'; $('#mOn').textContent = b1(gra.on) + ' b';
+  }
+  function postaw(k) {
+    const i = gra.poz[gra.r], c = gra.t[i], traf = k > 0 && gra.lit === c, p = k === 0 ? 1 / N : traf ? PEWN[k][0] : (1 - PEWN[k][0]) / (N - 1);
+    const pm = szansa(L0, (' ' + gra.t.slice(0, i)).slice(-M), 3, c), a = -Math.log2(p), b = -Math.log2(pm);
+    if (k) { const q = gra.kal.get(k) || [0, 0]; q[0] += traf; q[1]++; gra.kal.set(k, q); }
+    gra.ty += a; gra.on += b; gra.r++; gra.lit = null;
+    const pr = pm * 100;
+    $('#mOpis').textContent = `Następny znak to ${zn(c)}. ${k ? (traf ? 'Trafienie!' : 'Pudło.') : ''} Płacisz ${b2(a)} bitu. Model dał temu znakowi ${pr < 1 ? 'mniej niż 1' : fmt(pr, 0)}% i płaci ${b2(b)}.`;
+    rysujGre();
+    if (gra.r >= RUND) {
+      const ok = gra.ty < gra.on, f = $('#mWynik'); f.className = 'fbline ' + (ok ? 'dobrze' : 'zle');
+      f.textContent = `${ok ? 'Wygrywasz' : 'Wygrywa model'}: Twój średni koszt to ${b2(gra.ty / RUND)} bitu na znak, a modelu ${b2(gra.on / RUND)}. Zgadywanie na ślepo kosztuje ${b2(Math.log2(N))}.`;
+      const w = [...gra.kal].sort((x, y) => x[0] - y[0]).map(([q, [t, n]]) => `przy ${PEWN[q][1]}: ${t} z ${n}`);
+      $('#mKal').textContent = w.length ? `Twoje trafienia ${w.join(', ')}. Po 10 literach to tylko wskazówka, czy oceniasz swoją pewność trafnie.` : '';
+    }
+  }
+
+  /* Część 2 */
+  let zr = 'strona', dane = null, n = 3;
+  const strona = () => ({ t: norm(LITERA_KORPUS), nowe: LITERA_TEKSTY.map(norm) });
+  function ustaw(d) { dane = d; d.L = d.L || ucz(d.t); d.kr = Array.from({ length: M + 1 }, (_, k) => [srednio(d.L, [d.t], k), srednio(d.L, d.nowe, k)]); napisz(); slupki(); wykres(); }
+  function napisz() {
+    const g = pisz(dane.L, n, 180), z = skopiowane(g, dane.t), out = $('#mOut'); out.replaceChildren();
+    for (let i = 0; i < g.length;) { let j = i; while (j < g.length && z[j] === z[i]) j++; const f = g.slice(i, j); out.append(z[i] ? h('mark', { text: f }) : f); i = j; }
+    const pr = 100 * z.filter(Boolean).length / g.length;
+    $('#mKopia').textContent = pr ? `Zaznaczone fragmenty (${fmt(pr, 0)}% tekstu) są przepisane z przykładów: to co najmniej ${KOPIA} kolejnych znaków.` : `Nic nie jest przepisane: nie ma tu ${KOPIA} kolejnych znaków z przykładów.`;
+  }
+  function slupki() {
+    const w = $('#mPocz').value, ctx = (' ' + norm(w) + (/\s$/.test(w) && norm(w) ? ' ' : '')).slice(-M);
+    const q = [...ALF].map((c) => [c, szansa(dane.L, ctx, n, c)]).sort((a, b) => b[1] - a[1]).slice(0, 6);
+    hbars($('#mSlupki'), q.map(([c, p]) => ({ label: `${c === ' ' ? 'spacja' : c}  (koszt ${b2(-Math.log2(p))} b)`, v: 100 * p })), { max: 100, format: (v) => fmt(v, 0), suffix: '%' });
+  }
+  function wykres() {
+    const W = Math.max(290, Math.min(720, $('#mWykres').clientWidth || 640)), waski = W < 520, H = 300, X = (k) => 34 + k * (W - (waski ? 50 : 150)) / M, Y = (v) => 250 - v * 44, g = s('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': dane.kr.map(([a, b], k) => `${k} znaków: przykłady ${b2(a)}, nowy tekst ${b2(b)}`).join('; ') });
+    const tx = (x, y, t, a = {}) => { const e = s('text', { x, y, ...a }); e.textContent = t; g.append(e); };
+    for (let v = 0; v <= 5; v++) { g.append(s('line', { x1: 26, x2: X(M) + 8, y1: Y(v), y2: Y(v), stroke: 'var(--grid)' })); tx(18, Y(v) + 5, v, { 'text-anchor': 'end' }); }
+    g.append(s('line', { x1: X(n), x2: X(n), y1: Y(5), y2: Y(0), stroke: 'var(--muted)', 'stroke-dasharray': '4 4' }));
+    for (let k = 0; k <= M; k++) tx(X(k), 270, k, { 'text-anchor': 'middle', 'font-weight': k === n ? 700 : 400 });
+    tx(X(4), 293, 'ile znaków pamięta', { 'text-anchor': 'middle' });
+    [['var(--s1)', 'przykłady'], ['var(--s2)', 'nowy tekst']].forEach(([kol, nazwa], j) => {
+      g.append(s('polyline', { points: dane.kr.map((q, k) => `${X(k)},${Y(q[j]).toFixed(1)}`).join(' '), fill: 'none', stroke: kol, 'stroke-width': 3 }));
+      dane.kr.forEach((q, k) => g.append(s('circle', { cx: X(k), cy: Y(q[j]), r: k === n ? 7 : 4, fill: kol })));
+      tx(waski ? X(M) : X(M) + 14, Y(dane.kr[M][j]) + (waski ? (j ? -14 : -34) : 5), nazwa, { 'font-weight': 700, 'text-anchor': waski ? 'end' : 'start' });
+    });
+    $('#mWykres').replaceChildren(g);
+    const naj = dane.kr.reduce((m, q, k) => (q[1] < dane.kr[m][1] ? k : m), 0), [a, b] = dane.kr[n];
+    $('#mWnd').textContent = `Przy ${n === 1 ? '1 znaku' : `${n} znakach`} model płaci ${b2(a)} bitu za znak przykładów i ${b2(b)} za znak nowego tekstu. ` + (n > naj ? `Najlepiej radził sobie z nowym tekstem przy ${naj === 1 ? '1 znaku' : `${naj} znakach`}. Teraz uczy się już przykładów, a nie języka.` : n === naj ? 'To jego najlepszy wynik na nowym tekście.' : 'Dłuższa pamięć jeszcze mu pomaga.');
+  }
+
+  function init() {
+    L0 = ucz(norm(LITERA_KORPUS));
+    [...ALF].forEach((c) => { const b = h('button', { type: 'button', class: c === ' ' ? 'sp' : '', text: c === ' ' ? 'spacja' : c }); b.addEventListener('click', () => { gra.lit = c; rysujGre(); }); $('#mKlaw').append(b); });
+    PEWN.forEach(([, t], k) => { const b = h('button', { type: 'button', class: 'btn ghost', text: t }); b.addEventListener('click', () => postaw(k)); $('#mPewn').append(b); });
+    document.addEventListener('keydown', (e) => {
+      if ($('#v-model').hidden || isTyping() || e.metaKey || (e.ctrlKey && !e.altKey) || e.repeat || gra.r >= RUND) return;
+      const c = (e.key || '').toLowerCase(); if (c.length === 1 && c !== ' ' && ALF.includes(c)) { gra.lit = c; rysujGre(); }
+    });
+    $('#mNowa').addEventListener('click', nowa);
+    $('#mPisz').addEventListener('click', napisz);
+    $('#mN').addEventListener('input', () => { n = +$('#mN').value; $('#mNv').textContent = n; napisz(); slupki(); wykres(); });
+    $('#mPocz').addEventListener('input', slupki);
+    for (const b of $$('#mZrodlo button')) b.addEventListener('click', () => {
+      zr = b.dataset.z; for (const q of $$('#mZrodlo button')) q.setAttribute('aria-pressed', String(q === b));
+      $('#mWlasny').hidden = zr !== 'wlasny'; $('#mUczSt').textContent = zr === 'wlasny' ? 'Na razie działa model ze strony.' : '';
+      if (zr === 'strona') ustaw({ ...strona(), L: L0 });
+    });
+    $('#mUcz').addEventListener('click', () => {
+      const t = norm($('#mIn').value).slice(0, 60000);
+      if (t.length < 1000) { $('#mUczSt').textContent = `Po usunięciu interpunkcji i cyfr zostało ${pl(t.length, 'znak', 'znaki', 'znaków')}. Potrzeba co najmniej 1000.`; return; }
+      const g = Math.floor(t.length * 0.85); ustaw({ t: t.slice(0, g), nowe: [t.slice(g)] });
+      $('#mUczSt').textContent = `Gotowe. Model uczył się na ${fmt(g, 0)} znakach, a ostatnie ${fmt(t.length - g, 0)} zostawił na sprawdzian.`;
+    });
+    nowa(); ustaw({ ...strona(), L: L0 });
+  }
+  return { init, wejscie: () => dane && wykres(), _t: { ucz, szansa, srednio, norm, kr: () => dane.kr } };
+})();
+
+const WIDOKI = ['start', 'mapa', 'entropia', 'hick', 'pracownia', 'litera', 'szum', 'dna', 'kody', 'glos', 'stratne', 'wiadomosc', 'model', 'ustawienia'];
+const MODULY = { entropia: Entropia, hick: Hick, litera: Litera, glos: Glos, stratne: Stratne, wiadomosc: Wiadomosc, model: Model };
 let biezacy = null;
 function nawiguj() {
   const v = WIDOKI.includes(location.hash.slice(1).split(':')[0]) ? location.hash.slice(1).split(':')[0] : 'start';
@@ -3382,10 +3625,10 @@ function nawiguj() {
   if (MODULY[v] && MODULY[v].wejscie) MODULY[v].wejscie();
   if (biezacy !== null) window.scrollTo(0, 0);
   biezacy = v;
-  document.title = { wiadomosc: 'Wiadomość dźwiękiem · W2', stratne: 'Kodowanie stratne · W2', glos: 'Ile bitów ma Twój głos? · W2', mapa: 'Mapa pojęć · W2', start: 'Wykład 2 · ćwiczenia', entropia: 'Entropia · W2', kody: 'Huffman i Shannon–Fano · W2', pracownia: 'Pracownia kodów · W2', szum: 'Szum i redundancja · W2', litera: 'Następna litera · W2', dna: 'Kod genetyczny · W2', hick: 'Hick–Hyman · W2', ustawienia: 'Ustawienia prowadzącego · W2' }[v];
+  document.title = { wiadomosc: 'Wiadomość dźwiękiem · W2', model: 'Mały model językowy · W2', stratne: 'Kodowanie stratne · W2', glos: 'Ile bitów ma Twój głos? · W2', mapa: 'Mapa pojęć · W2', start: 'Wykład 2 · ćwiczenia', entropia: 'Entropia · W2', kody: 'Huffman i Shannon–Fano · W2', pracownia: 'Pracownia kodów · W2', szum: 'Szum i redundancja · W2', litera: 'Następna litera · W2', dna: 'Kod genetyczny · W2', hick: 'Hick–Hyman · W2', ustawienia: 'Ustawienia prowadzącego · W2' }[v];
 }
 Grupa.init();
-Entropia.init(); Pracownia.init(); Szum.init(); Kody.init(); Hick.init(); Litera.init(); Gen.init(); Glos.init(); Stratne.init(); Wiadomosc.init(); Ustawienia.init();
+Entropia.init(); Pracownia.init(); Szum.init(); Kody.init(); Hick.init(); Litera.init(); Gen.init(); Glos.init(); Stratne.init(); Wiadomosc.init(); Model.init(); Ustawienia.init();
 window.addEventListener('hashchange', nawiguj);
 nawiguj();
 </script>
