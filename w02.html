@@ -634,6 +634,27 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 #mWykres svg { display: block; width: 100%; height: auto; }
 #mWykres text { font-family: var(--font); font-size: 15px; fill: var(--text); }
 #v-model h4 { margin: 22px 0 6px; }
+
+/* ───────── W02: prawo Fittsa ───────── */
+.fpole { position: relative; height: 380px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-2); overflow: hidden; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+.fpole.gra { touch-action: none; cursor: crosshair; }
+.fcel { position: absolute; border-radius: 50%; background: var(--accent); transform: translate(-50%, -50%); pointer-events: none; }
+.fpole.pudlo { box-shadow: inset 0 0 0 3px var(--bad); }
+.fstart { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center; padding: 16px; }
+#fTab th.n { text-align: right; }
+@media (max-width: 480px) { #fTab th, #fTab td { padding-left: 4px; padding-right: 4px; } }
+#fWykres svg { display: block; width: 100%; height: auto; }
+#fWykres text { font-family: var(--font); font-size: 15px; fill: var(--text); }
+.fuklad { display: flex; flex-wrap: wrap; gap: 18px 24px; align-items: flex-start; }
+.fpanel { flex: 1 1 260px; min-width: 0; }
+.fekran { position: relative; flex: 0 0 auto; width: min(320px, 100%); aspect-ratio: 320 / 420; border: 2px solid var(--muted); border-radius: 18px; background: var(--surface-2); overflow: hidden; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+.fpyt { position: absolute; left: 0; right: 0; top: 0; height: 13%; display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 10px; font-weight: 600; border-bottom: 1px solid var(--border); background: var(--surface); }
+.fprz { position: absolute; font: inherit; font-size: 15px; font-weight: 600; line-height: 1; padding: 0; border: 2px solid var(--accent); border-radius: 8px; background: var(--surface); color: var(--accent); display: flex; align-items: center; justify-content: center; touch-action: manipulation; }
+.fprz.ruch { cursor: grab; touch-action: none; border-style: dashed; }
+.fprz.wyb { box-shadow: 0 0 0 3px var(--hl); z-index: 2; }
+.fprz.usun { border-color: var(--bad); color: var(--bad); }
+.fprz.zlap { outline: 3px solid var(--bad); }
+.fprz.teraz { background: var(--accent); color: var(--accent-ink); }
 </style>
 </head>
 <body>
@@ -657,6 +678,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
     <a href="#stratne">9. Kodowanie stratne</a>
     <a href="#wiadomosc">10. Wiadomość dźwiękiem</a>
     <a href="#model">11. Mały model językowy</a>
+    <a href="#fitts">12. Prawo Fittsa</a>
   </nav>
 </header>
 
@@ -686,6 +708,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
     <a class="tile" href="#stratne"><span class="num">9</span><h3>Kodowanie stratne</h3><p>Dla chętnych. Głośny dźwięk zasłania cichy, a MP3 na tym oszczędza. Zmierz maskowanie na sobie i porównaj zapis, który zna Twoje ucho, z takim, który go nie zna.</p><div class="meta">ok. 8 min · działa też bez mikrofonu · podręcznik: „Kompresja w praktyce: bezstratna i stratna”</div></a>
     <a class="tile" href="#wiadomosc"><span class="num">10</span><h3>Wiadomość dźwiękiem</h3><p>Dla chętnych. Wyślij tekst z telefonu na telefon samymi tonami. Szum, pogłos i trzask psują bity, a kod Hamminga je naprawia.</p><div class="meta">ok. 8 min · działa też bez mikrofonu, najciekawiej na dwóch urządzeniach</div></a>
     <a class="tile" href="#model"><span class="num">11</span><h3>Mały model językowy</h3><p>Dla chętnych. Przewiduj litery i mów, na ile masz pewność, a potem porównaj się w bitach z modelem. Zobacz, co model pisze i kiedy uczy się na pamięć.</p><div class="meta">ok. 10 min · podręcznik: „Model językowy, czyli zgadywanie dalszego ciągu”</div></a>
+    <a class="tile" href="#fitts"><span class="num">12</span><h3>Prawo Fittsa</h3><p>Dla chętnych. Zmierz, ile czasu kosztuje Cię jeden bit ruchu, a potem popraw źle zaprojektowany ekran i sprawdź, ile zyskasz.</p><div class="meta">ok. 8 min · podręcznik: „Prawo Fittsa, czyli ile bitów ma trafienie w przycisk”</div></a>
   </div>
 </section>
 
@@ -1312,7 +1335,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
       </li>
     </ol>
   </div>
-  <p class="src">T. Painter, A. Spanias, Perceptual coding of digital audio, Proc. IEEE 88(4), 2000, s. 451–515. Więcej w podręczniku: <a href="skrypt/w02.html#pb3">Kompresja w praktyce: bezstratna i stratna</a>.</p>
+  <p class="src">T. Painter, A. Spanias, Perceptual coding of digital audio, Proc. IEEE 88(4), 2000, s. 451–515. Więcej w podręczniku: <a href="skrypt/w02.html#pb4">Kompresja w praktyce: bezstratna i stratna</a>.</p>
 </section>
 
 <section id="v-wiadomosc" hidden>
@@ -1468,6 +1491,80 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
     </ol>
   </div>
   <p class="src">Podręcznik, rozdział 2, podrozdział „Model językowy, czyli zgadywanie dalszego ciągu”. C. E. Shannon, <em>Prediction and Entropy of Printed English</em> (1951). Model łączy przewidywania dla krótszych i dłuższych początków (wygładzanie Wittena–Bella), więc każdy znak ma szansę większą od zera. Uczy się na ok. 10 tys. znaków tekstów napisanych na potrzeby tej strony.</p>
+</section>
+
+<!-- ═══════════════════ PRAWO FITTSA ═══════════════════ -->
+<section id="v-fitts" hidden>
+  <h2>12. Prawo Fittsa (dla chętnych)</h2>
+  <p class="lead">Ile czasu zajmuje trafienie w przycisk? Zmierz to na sobie, narysuj swoją prostą, a potem popraw źle zaprojektowany ekran i sprawdź, ile zyskasz.</p>
+
+  <div class="todo">
+    <h3>Co zrobić</h3>
+    <ol>
+      <li>Traf w 28 kół, jedno po drugim, szybko, ale celnie. Zajmie to około pół minuty.</li>
+      <li>Odczytaj ze swojej prostej, ile czasu kosztuje Cię jeden bit.</li>
+      <li>Przestaw przyciski na ekranie ankiety i porównaj obie wersje na czas.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Część 1: Twoja prosta</h3>
+    <p class="small">Trudność trafienia to log₂(D/W + 1) bitów, gdzie D to odległość do środka koła, a W to jego średnica. Koła pojawiają się po kolei w sześciu odmianach: blisko lub daleko, małe, średnie i duże.</p>
+    <div class="fpole" id="fPole"><div class="fcel" id="fCel" hidden></div><div class="fstart" id="fStart"><p id="fInfo">Używaj cały czas tej samej myszy, touchpada albo palca.</p><button type="button" class="btn" id="fGo">Zacznij pomiar</button></div></div>
+    <div class="row" style="margin-top:12px"><span class="small" id="fPost" role="status"></span> <button type="button" class="btn ghost small" id="fPrzyklad">Pokaż przykładowy pomiar</button></div>
+  </div>
+
+  <div class="card" id="fWyn" hidden>
+    <h3 id="fTyt">Twój wynik</h3>
+    <div id="fWykres"></div>
+    <div class="stats">
+      <div class="stat"><div class="k">jeden bit kosztuje</div><div class="v" id="fB"></div></div>
+      <div class="stat"><div class="k">część stała</div><div class="v" id="fA"></div></div>
+      <div class="stat"><div class="k">szybkość ręki</div><div class="v" id="fIP"></div></div>
+      <div class="stat"><div class="k">pudła</div><div class="v" id="fPud"></div></div>
+    </div>
+    <p id="fOpis" aria-live="polite"></p>
+    <details class="small"><summary>Tabela pomiarów</summary><div class="scroll-x"><table class="t" id="fTab"></table></div></details>
+  </div>
+
+  <div class="card">
+    <h3>Część 2: popraw ekran</h3>
+    <p>Aplikacja zadaje 6 pytań. Po każdej odpowiedzi trzeba kliknąć <strong>Dalej</strong>. <strong>Pomoc</strong> przydaje się rzadko, a <strong>Usuń</strong> kasuje wszystkie odpowiedzi. Odpowiedzi A, B i C zostają na miejscu. Przeciągnij pozostałe przyciski i zmień ich rozmiar.</p>
+    <div class="fuklad">
+      <div class="fekran" id="fEkran" role="group" aria-label="Ekran ankiety"><div class="fpyt" id="fPyt" aria-live="polite"></div></div>
+      <div class="fpanel">
+        <p class="small" id="fWybLab"></p>
+        <div class="seg" id="fRoz" role="group" aria-label="Rozmiar wybranego przycisku">
+          <button type="button" data-r="S">mały</button><button type="button" data-r="M">średni</button><button type="button" data-r="L">duży</button>
+        </div>
+        <p class="small">Przycisk przesuniesz też strzałkami na klawiaturze.</p>
+        <p class="fbline" id="fFb" role="status"></p>
+        <div class="row"><button type="button" class="btn" id="fTestS">Test: stary ekran</button><button type="button" class="btn" id="fTestN">Test: Twój ekran</button><button type="button" class="btn ghost" id="fReset">Od nowa</button></div>
+      </div>
+    </div>
+    <div class="scroll-x" style="margin-top:14px"><table class="t" id="fTab"><thead><tr><th>Ekran</th><th class="n">Przewi&shy;dywanie</th><th class="n">Twój czas</th><th class="n">Pomyłki</th><th class="n">Usunięcia</th></tr></thead><tbody id="fPor"></tbody></table></div>
+    <p id="fZysk" style="margin:12px 0" aria-live="polite"></p>
+    <p class="small" id="fSkad"></p>
+  </div>
+
+  <div class="think">
+    <h3>Do przemyślenia</h3>
+    <ol>
+      <li>Koło dwa razy dalej, ale dwa razy większe. Czy trafiasz w nie wolniej?
+        <details class="odp"><summary>Wskazówka</summary><div>Podstaw do wzoru najpierw D i W, a potem 2D i 2W.</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Według prawa Fittsa nie, bo liczy się tylko stosunek D/W, a ten się nie zmienia. W tabeli pomiarów są dwie takie pary: małe koło blisko i średnie daleko oraz średnie blisko i duże daleko. Jeśli czasy w parze trochę się różnią, to normalne: każdy z nich pochodzi tylko z czterech trafień.</div></details>
+      </li>
+      <li>Najpierw testujesz stary ekran, potem swój, i swój wypada szybciej. Czy to dowód, że jest lepszy?
+        <details class="odp"><summary>Wskazówka</summary><div>Co jeszcze, oprócz układu przycisków, zmieniło się między pierwszym a drugim testem?</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Jeszcze nie. Przy drugim teście masz już wprawę, znasz też kolejność odpowiedzi. W badaniu połowa osób zaczynałaby od starego ekranu, a połowa od nowego, i dopiero wtedy porównuje się czasy. Możesz to przybliżyć na sobie: powtórz oba testy w odwrotnej kolejności.</div></details>
+      </li>
+      <li>Dlaczego przycisku „Usuń” nie warto robić dużym i bliskim, choć prawo Fittsa mówi, że byłby wtedy szybszy?
+        <details class="odp"><summary>Wskazówka</summary><div>Kogo cieszy szybkie trafienie w „Usuń”: kogoś, kto chce usunąć, czy kogoś, kto się pomylił?</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Szybkość pomaga tylko wtedy, gdy ktoś naprawdę chce użyć przycisku. „Usuń” jest rzadkie, a pomyłka dużo kosztuje, dlatego lepiej, żeby trudniej było trafić w niego przypadkiem. Prawo Fittsa mówi, ile potrwa ruch. Które ruchy mają być łatwe, decyduje projektant.</div></details>
+      </li>
+    </ol>
+  </div>
+  <p class="src">Podręcznik, rozdział 2, podrozdział „Prawo Fittsa, czyli ile bitów ma trafienie w przycisk”. P. M. Fitts, <em>The information capacity of the human motor system in controlling the amplitude of movement</em> (1954); I. S. MacKenzie, <em>Fitts’ law as a research and design tool in human-computer interaction</em> (1992). To demonstracja, a nie eksperyment: pomiar jest krótki, a mysz i ekran dodają własne opóźnienia. Trafienia poprzedzone pudłem nie wchodzą do prostej. Szerokość prostokątnego przycisku to w przewidywaniu jego krótszy bok. To przybliżenie: w porównaniu MacKenziego i Buxtona (1992) wypadło najlepiej, ale późniejsze modele, które uwzględniają oba boki, przewidują czas dokładniej. Wyniki zostają w przeglądarce.</p>
 </section>
 
 <!-- ═══════════════════ USTAWIENIA PROWADZĄCEGO ═══════════════════ -->
@@ -3614,8 +3711,196 @@ const Model = (() => {
   return { init, wejscie: () => dane && wykres(), _t: { ucz, szansa, srednio, norm, kr: () => dane.kr } };
 })();
 
-const WIDOKI = ['start', 'mapa', 'entropia', 'hick', 'pracownia', 'litera', 'szum', 'dna', 'kody', 'glos', 'stratne', 'wiadomosc', 'model', 'ustawienia'];
-const MODULY = { entropia: Entropia, hick: Hick, litera: Litera, glos: Glos, stratne: Stratne, wiadomosc: Wiadomosc, model: Model };
+/* ═════════════════════ 12. PRAWO FITTSA ═════════════════════ */
+const Fitts = (() => {
+  const trud = (d, w) => Math.log2(d / w + 1);
+  const ms = (x) => `${fmt(x, 0)} ms`, sekf = (x) => `${(x / 1000).toFixed(1).replace('.', ',')} s`, bit = (x) => x.toFixed(1).replace('.', ',');
+  /** Prosta najmniejszych kwadratów: czas = a + b · trudność. */
+  function prosta(p) {
+    const n = p.length, mx = p.reduce((q, [x]) => q + x, 0) / n, my = p.reduce((q, [, y]) => q + y, 0) / n;
+    const b = p.reduce((q, [x, y]) => q + (x - mx) * (y - my), 0) / p.reduce((q, [x]) => q + (x - mx) ** 2, 0);
+    return { a: my - b * mx, b };
+  }
+  const tasuj = (t) => { for (let i = t.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [t[i], t[j]] = [t[j], t[i]]; } return t; };
+
+  /* Część 1: pomiar */
+  const SZER = [22, 44, 88], POWT = 4, ROZGRZ = 4, M = 48;
+  let gra = null, wynik = null, poprz = null;
+  /** Układa kolejne koła tak, żeby odległości były dokładne i wszystko mieściło się w polu. */
+  function trasa(w, hh) {
+    const uw = w - 2 * M, uh = hh - 2 * M, DD = Math.min(460, 0.6 * Math.hypot(uw, uh));
+    for (let proba = 0; ; proba++) {
+      const war = []; for (let i = 0; i < 6; i++) for (let k = 0; k < POWT; k++) war.push(i);
+      const kol = [...tasuj([0, 1, 2, 3, 4, 5]).slice(0, ROZGRZ - 1), ...tasuj(war)];
+      let x = M + Math.random() * uw, y = M + Math.random() * uh; const t = [{ x, y, W: 44, war: null }]; let ok = true;
+      for (let i = 0; i < kol.length && ok; i++) {
+        const D = kol[i] < 3 ? DD / 2 : DD, W = SZER[kol[i] % 3]; ok = false;
+        for (let j = 0; j < 80; j++) {
+          const f = Math.random() * 2 * Math.PI, nx = x + D * Math.cos(f), ny = y + D * Math.sin(f);
+          if (nx >= M && nx <= w - M && ny >= M && ny <= hh - M) { x = nx; y = ny; t.push({ x, y, W, war: i < ROZGRZ - 1 ? null : kol[i], D }); ok = true; break; }
+        }
+      }
+      if (ok) return t;
+      if (proba > 3000) return null;
+    }
+  }
+  function pokazCel() { const c = gra.t[gra.i], e = $('#fCel'); e.hidden = false; e.style.cssText = `left:${c.x}px;top:${c.y}px;width:${c.W}px;height:${c.W}px`; $('#fPost').textContent = `Koło ${gra.i + 1} z ${gra.t.length}`; }
+  function start() {
+    const r = $('#fPole'), t = trasa(r.clientWidth, r.clientHeight);
+    if (!t) { $('#fInfo').textContent = 'Za mało miejsca na pomiar. Obróć telefon albo powiększ okno.'; return; }
+    gra = { t, i: 0, od: 0, pudlo: false, pud: 0, dane: [], typ: '' };
+    $('#fStart').hidden = true; r.classList.add('gra'); pokazCel();
+  }
+  function stop() { gra = null; $('#fCel').hidden = true; $('#fStart').hidden = false; $('#fPole').classList.remove('gra', 'pudlo'); $('#fPost').textContent = ''; }
+  function klik(e) {
+    if (!gra || e.target.closest('button') || (e.pointerType === 'mouse' && e.button !== 0) || e.isPrimary === false) return;
+    e.preventDefault();
+    const r = $('#fPole').getBoundingClientRect(), x = e.clientX - r.left - $('#fPole').clientLeft, y = e.clientY - r.top - $('#fPole').clientTop, c = gra.t[gra.i];
+    if (Math.hypot(x - c.x, y - c.y) > c.W / 2) { if (gra.i) { gra.pud++; gra.pudlo = true; } $('#fPole').classList.add('pudlo'); setTimeout(() => $('#fPole').classList.remove('pudlo'), 150); return; }
+    if (c.war !== null) gra.dane.push({ war: c.war, D: Math.hypot(c.x - gra.x, c.y - gra.y), W: c.W, t: e.timeStamp - gra.od, pudlo: gra.pudlo });
+    gra.typ = e.pointerType; gra.x = x; gra.y = y; gra.od = e.timeStamp; gra.pudlo = false; gra.i++;
+    if (gra.i < gra.t.length) pokazCel(); else { const g = gra; stop(); koniec(g); }
+  }
+  function policz(dane, pud, typ, przyklad) {
+    const w = [];
+    for (let i = 0; i < 6; i++) {
+      const d = dane.filter((q) => q.war === i && !q.pudlo); if (!d.length) continue;
+      w.push({ war: i, W: SZER[i % 3], D: d.reduce((q, z) => q + z.D, 0) / d.length, id: d.reduce((q, z) => q + trud(z.D, z.W), 0) / d.length, t: mediana(d.map((z) => z.t)), n: d.length });
+    }
+    return { w, pud, typ, przyklad, ...(w.length > 2 ? prosta(w.map((q) => [q.id, q.t])) : { a: NaN, b: NaN }) };
+  }
+  const dobra = (q) => q && q.b > 10;
+  function koniec(g) { if (wynik && !wynik.przyklad) poprz = wynik; wynik = policz(g.dane, g.pud, g.typ, false); $('#fGo').textContent = 'Zmierz jeszcze raz'; $('#fInfo').textContent = 'Gotowe. Wynik jest poniżej. Drugi pomiar możesz zrobić inaczej: touchpadem, palcem albo drugą ręką.'; pokazWynik(); odswiez(); }
+  function przyklad() {
+    const los = [12, -18, 9, -8, 15, -10];
+    wynik = policz([0, 1, 2, 3, 4, 5].map((i) => { const D = i < 3 ? 220 : 440, W = SZER[i % 3]; return { war: i, D, W, t: 230 + 130 * trud(D, W) + los[i], pudlo: false }; }), 0, '', true); poprz = null; pokazWynik(); odswiez();
+  }
+  function pokazWynik() {
+    const q = wynik, nazwa = { mouse: 'mysz lub touchpad', touch: 'palec', pen: 'rysik' }; $('#fWyn').hidden = false;
+    $('#fTyt').textContent = q.przyklad ? 'Przykładowy wynik (liczby zmyślone)' : `Twój wynik${nazwa[q.typ] ? `: ${nazwa[q.typ]}` : ''}`;
+    $('#fPud').textContent = q.pud;
+    $('#fB').textContent = dobra(q) ? ms(q.b) : '—'; $('#fA').textContent = dobra(q) ? ms(q.a) : '—'; $('#fIP').textContent = dobra(q) ? `${bit(1000 / q.b)} bitu/s` : '—';
+    $('#fOpis').textContent = dobra(q)
+      ? `Każdy dodatkowy bit trudności wydłuża ruch o ok. ${ms(q.b)}. ${q.pud > 4 ? 'Pudeł jest sporo: ten sam pomiar zrobiony spokojniej może dać inną prostą. ' : ''}${poprz && dobra(poprz) ? `W poprzednim pomiarze (${nazwa[poprz.typ] || 'inny sposób'}) było to ${ms(poprz.b)}.` : 'Fitts w najlepszych warunkach dostawał ok. 100 ms na bit, ale jego uczestnicy stukali na przemian w dwie znane płytki. Tutaj nie wiesz, gdzie pojawi się następne koło.'}`
+      : 'Z tych pomiarów nie wychodzi rosnąca prosta. Przy tak krótkiej próbie to się zdarza. Spróbuj jeszcze raz, w równym tempie.';
+    const tr = (...k) => h('tr', {}, k.map((x, i) => h('td', { class: i ? 'n' : '', text: x })));
+    $('#fTab').replaceChildren(h('thead', {}, h('tr', {}, ['Koło', 'D', 'W', 'Bity', 'Mediana czasu'].map((x, i) => h('th', { class: i ? 'n' : '', text: x })))),
+      h('tbody', {}, q.w.map((z) => tr(`${['małe', 'średnie', 'duże'][z.war % 3]}, ${z.war < 3 ? 'blisko' : 'daleko'}`, fmt(z.D, 0), fmt(z.W, 0), z.id.toFixed(2).replace('.', ','), ms(z.t)))));
+    wykres();
+  }
+  function wykres() {
+    const q = wynik; if (!q || !$('#fWykres').clientWidth) return;
+    const W = Math.max(280, Math.min(720, $('#fWykres').clientWidth)), H = 310, wsz = [q, ...(poprz ? [poprz] : [])];
+    const xm = Math.max(4, Math.ceil(Math.max(...wsz.flatMap((z) => z.w.map((p) => p.id))))), ym = Math.max(600, Math.ceil(Math.max(...wsz.flatMap((z) => z.w.map((p) => p.t))) / 200) * 200), kr = ym > 1600 ? 400 : 200;
+    const X = (v) => 52 + v * (W - 68) / xm, Y = (v) => 250 - v * 215 / ym;
+    const g = s('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'Czas trafienia zależnie od trudności: ' + q.w.map((p) => `${bit(p.id)} bitu ${ms(p.t)}`).join('; ') });
+    const tx = (x, y, t, a = {}) => { const e = s('text', { x, y, ...a }); e.textContent = t; g.append(e); };
+    for (let v = 0; v <= ym; v += kr) { g.append(s('line', { x1: X(0), x2: X(xm), y1: Y(v), y2: Y(v), stroke: 'var(--grid)' })); tx(44, Y(v) + 5, v, { 'text-anchor': 'end' }); }
+    for (let v = 0; v <= xm; v++) tx(X(v), 272, v, { 'text-anchor': 'middle' });
+    tx(X(xm / 2), 298, 'trudność w bitach', { 'text-anchor': 'middle' }); tx(8, 18, 'czas (ms)');
+    for (const z of [...wsz].reverse()) {
+      const st = z !== q, kol = st ? 'var(--muted)' : 'var(--s1)';
+      if (dobra(z)) { const x0 = Math.max(0, -z.a / z.b), x1 = Math.min(xm, (ym - z.a) / z.b); g.append(s('line', { x1: X(x0), y1: Y(z.a + z.b * x0), x2: X(x1), y2: Y(z.a + z.b * x1), stroke: kol, 'stroke-width': st ? 2 : 3, 'stroke-dasharray': st ? '6 5' : 'none' })); }
+      for (const p of z.w) g.append(s('circle', { cx: X(p.id), cy: Y(p.t), r: 7, fill: st ? 'var(--surface)' : kol, stroke: kol, 'stroke-width': 2 }));
+    }
+    if (poprz) tx(X(xm), 40, 'przerywana: poprzedni pomiar', { 'text-anchor': 'end' });
+    $('#fWykres').replaceChildren(g);
+  }
+
+  /* Część 2: ekran 320 × 420 jednostek */
+  const EW = 320, EH = 420, NAG = 56, ODST = 24;
+  const ROZ = { dalej: { S: [28, 28], M: [100, 44], L: [288, 52] }, pomoc: { S: [28, 28], M: [84, 44], L: [288, 52] }, usun: { S: [28, 28], M: [84, 44], L: [288, 52] } };
+  const NAZ = { a: 'A', b: 'B', c: 'C', dalej: 'Dalej', pomoc: 'Pomoc', usun: 'Usuń' }, KROT = { dalej: '›', pomoc: '?', usun: '×' };
+  const ODP = { a: [16, 268, 88, 48], b: [116, 268, 88, 48], c: [216, 268, 88, 48] };
+  const STARY = { dalej: [284, 64, 'S'], pomoc: [16, 64, 'M'], usun: [16, 340, 'L'] };
+  const KOLEJ = ['b', 'a', 'c', 'a', 'c', 'b'];
+  let nowy, wybr = 'dalej', test = null, por = {};
+  const klon = (u) => Object.fromEntries(Object.entries(u).map(([k, v]) => [k, [...v]]));
+  const pr = (u, k) => ODP[k] || [u[k][0], u[k][1], ...ROZ[k][u[k][2]]];
+  const odstep = (p, q) => Math.hypot(Math.max(0, p[0] - q[0] - q[2], q[0] - p[0] - p[2]), Math.max(0, p[1] - q[1] - q[3], q[1] - p[1] - p[3]));
+  const nachodza = (p, q) => p[0] < q[0] + q[2] && q[0] < p[0] + p[2] && p[1] < q[1] + q[3] && q[1] < p[1] + p[3];
+  const kolizje = (u) => { const k = Object.keys(NAZ), z = new Set(); for (const x of k) for (const y of k) if (x < y && nachodza(pr(u, x), pr(u, y))) { z.add(x); z.add(y); } return z; };
+  const model = () => dobra(wynik) ? wynik : { a: 250, b: 150, brak: true };
+  /** Przewidywany czas całej ankiety: suma ruchów od pierwszej odpowiedzi do ostatniego „Dalej”. */
+  function przewidz(u, m = model()) {
+    const c = KOLEJ.flatMap((k) => [k, 'dalej']); let t = 0;
+    for (let i = 1; i < c.length; i++) { const p = pr(u, c[i - 1]), q = pr(u, c[i]); t += Math.max(100, m.a + m.b * trud(Math.hypot(p[0] + p[2] / 2 - q[0] - q[2] / 2, p[1] + p[3] / 2 - q[1] - q[3] / 2), Math.min(q[2], q[3]))); }
+    return t;
+  }
+  const ekr = () => (test ? test.u : nowy);
+  function rysuj() {
+    const u = ekr(), kol = test ? new Set() : kolizje(u), cel = test && (test.i % 2 ? 'dalej' : KOLEJ[test.i / 2]);
+    for (const k of Object.keys(NAZ)) {
+      const b = $(`#fEkran [data-k="${k}"]`), [x, y, w, hh] = pr(u, k), maly = !ODP[k] && u[k][2] === 'S';
+      b.style.left = `${100 * x / EW}%`; b.style.top = `${100 * y / EH}%`; b.style.width = `${100 * w / EW}%`; b.style.height = `${100 * hh / EH}%`;
+      b.textContent = maly ? KROT[k] : NAZ[k]; b.setAttribute('aria-label', NAZ[k] === 'Usuń' ? 'Usuń wszystkie odpowiedzi' : NAZ[k]);
+      b.classList.toggle('ruch', !test && !ODP[k]); b.classList.toggle('wyb', !test && k === wybr); b.classList.toggle('zlap', kol.has(k)); b.classList.toggle('teraz', k === cel);
+    }
+    $('#fPyt').textContent = test ? (test.i % 2 ? 'Teraz: Dalej' : `Pytanie ${test.i / 2 + 1} z ${KOLEJ.length}. Kliknij ${NAZ[cel]}`) : 'Tu pojawi się pytanie';
+    $$('#fRoz button').forEach((b) => { b.disabled = !!test; b.setAttribute('aria-pressed', String(nowy[wybr][2] === b.dataset.r)); });
+    $('#fWybLab').textContent = `Rozmiar przycisku „${NAZ[wybr]}”:`;
+    $('#fTestS').disabled = $('#fReset').disabled = !!test; $('#fTestN').disabled = !!test || kol.size > 0;
+  }
+  function ocen() {
+    const f = $('#fFb'), daj = (k, t) => { f.className = 'fbline ' + k; f.textContent = t; };
+    if (kolizje(nowy).size) return daj('zle', 'Przyciski nachodzą na siebie. Rozsuń je albo zmniejsz.');
+    const zysk = przewidz(STARY) - przewidz(nowy), blisko = ['dalej', 'a', 'b', 'c'].filter((k) => odstep(pr(nowy, 'usun'), pr(nowy, k)) < ODST);
+    if (JSON.stringify(nowy) === JSON.stringify(STARY)) return daj('', '');
+    if (blisko.length) return daj('zle pul', `„Usuń” leży tuż obok „${NAZ[blisko[0]]}”. Łatwo skasować wszystko przez pomyłkę.`);
+    if (zysk > 1000) return daj('dobrze', `Powinno być szybciej o ok. ${sekf(zysk)}. Sprawdź to testem.`);
+    daj('zle', zysk > 0 ? 'Jest trochę lepiej, ale „Dalej” może być jeszcze większe albo bliżej odpowiedzi.' : 'Prawo Fittsa nie przewiduje tu zysku. Gdzie jest ręka, zanim klikniesz „Dalej”?');
+  }
+  function tabela() {
+    const m = model(), w = (n, u, q) => h('tr', {}, h('td', { text: n }), h('td', { class: 'n', text: sekf(przewidz(u, m)) }), h('td', { class: 'n', text: q ? sekf(q.t) : '—' }), h('td', { class: 'n', text: q ? String(q.pud) : '—' }), h('td', { class: 'n', text: q ? String(q.usun) : '—' }));
+    $('#fPor').replaceChildren(w('stary', STARY, por.s), w('Twój', nowy, por.n));
+    const d = por.s && por.n ? por.s.t - por.n.t : null;
+    $('#fZysk').textContent = d === null ? '' : Math.abs(d) < 200 ? 'Oba ekrany wypadły prawie tak samo.' : d > 0 ? `Twój ekran jest szybszy o ${sekf(d)}, czyli o ${fmt(100 * d / por.s.t, 0)}%.` : `Tym razem stary ekran był szybszy o ${sekf(-d)}.`;
+    $('#fSkad').textContent = m.brak ? 'Przewidywanie korzysta z przykładowej prostej: 250 ms i 150 ms na bit. Zrób pomiar w części 1, żeby użyć własnej.' : `Przewidywanie korzysta z ${wynik.przyklad ? 'przykładowej' : 'Twojej'} prostej z części 1. Czas liczy się od pierwszej odpowiedzi do ostatniego „Dalej”.`;
+  }
+  function odswiez() { rysuj(); ocen(); tabela(); }
+  function zmien(k, x, y) { const [w, hh] = ROZ[k][nowy[k][2]]; nowy[k][0] = Math.round(Math.max(4, Math.min(EW - w - 4, x))); nowy[k][1] = Math.round(Math.max(NAG + 4, Math.min(EH - hh - 4, y))); por.n = null; }
+  function traf(k, t) {
+    if (!test) return;
+    const cel = test.i % 2 ? 'dalej' : KOLEJ[test.i / 2];
+    if (k !== cel) { if (test.i) { test.pud++; if (k === 'usun') test.usun++; } $('#fPyt').textContent = k === 'usun' ? 'Ojej, „Usuń”! Tym razem bez skutków' : 'Pudło, próbuj dalej'; return; }
+    if (test.i === 0) test.od = t;
+    test.i++;
+    if (test.i === 2 * KOLEJ.length) { por[test.kt] = { t: t - test.od, pud: test.pud, usun: test.usun }; test = null; odswiez(); } else rysuj();
+  }
+  function testuj(kt) { test = { kt, u: kt === 's' ? klon(STARY) : klon(nowy), i: 0, pud: 0, usun: 0, od: 0 }; $('#fFb').className = 'fbline'; $('#fFb').textContent = ''; rysuj(); $('#fEkran').scrollIntoView({ block: 'nearest' }); }
+  function przyciski() {
+    const E = $('#fEkran'); let ch = null;
+    for (const k of Object.keys(NAZ)) E.append(h('button', { type: 'button', class: 'fprz' + (k === 'usun' ? ' usun' : ''), 'data-k': k }));
+    E.addEventListener('pointerdown', (e) => {
+      if ((e.pointerType === 'mouse' && e.button !== 0) || e.isPrimary === false) return;
+      const b = e.target.closest('.fprz'), k = b && b.dataset.k;
+      if (test) { traf(k, e.timeStamp); return; }
+      if (!k || ODP[k]) return;
+      wybr = k; ch = { k, x: e.clientX, y: e.clientY, p: [...nowy[k]], sk: EW / E.clientWidth }; b.setPointerCapture(e.pointerId); rysuj();
+    });
+    E.addEventListener('pointermove', (e) => { if (!ch) return; const dx = (e.clientX - ch.x) * ch.sk, dy = (e.clientY - ch.y) * ch.sk; if (Math.hypot(dx, dy) < 3) return; zmien(ch.k, ch.p[0] + dx, ch.p[1] + dy); rysuj(); });
+    for (const z of ['pointerup', 'pointercancel']) E.addEventListener(z, () => { if (ch) { ch = null; odswiez(); } });
+    E.addEventListener('click', (e) => { const b = e.target.closest('.fprz'); if (!b || e.detail) return; if (test) traf(b.dataset.k, e.timeStamp); else if (!ODP[b.dataset.k]) { wybr = b.dataset.k; rysuj(); } });
+    E.addEventListener('keydown', (e) => {
+      const d = { ArrowLeft: [-8, 0], ArrowRight: [8, 0], ArrowUp: [0, -8], ArrowDown: [0, 8] }[e.key], b = e.target.closest('.fprz');
+      if (!d || !b || test || ODP[b.dataset.k]) return;
+      e.preventDefault(); wybr = b.dataset.k; zmien(wybr, nowy[wybr][0] + d[0], nowy[wybr][1] + d[1]); odswiez();
+    });
+  }
+  function init() {
+    nowy = klon(STARY); przyciski();
+    $('#fGo').addEventListener('click', start); $('#fPole').addEventListener('pointerdown', klik); $('#fPrzyklad').addEventListener('click', () => { stop(); przyklad(); });
+    $$('#fRoz button').forEach((b) => b.addEventListener('click', () => { nowy[wybr][2] = b.dataset.r; zmien(wybr, nowy[wybr][0], nowy[wybr][1]); odswiez(); }));
+    $('#fTestS').addEventListener('click', () => testuj('s')); $('#fTestN').addEventListener('click', () => testuj('n'));
+    $('#fReset').addEventListener('click', () => { nowy = klon(STARY); por = {}; wybr = 'dalej'; odswiez(); });
+    window.addEventListener('resize', () => { if (gra) { stop(); $('#fInfo').textContent = 'Zmienił się rozmiar okna, więc pomiar trzeba zacząć od nowa.'; } wykres(); });
+    odswiez();
+  }
+  return { init, wejscie: wykres, wyjscie: () => { stop(); test = null; odswiez(); }, _t: { trud, prosta, trasa, przewidz, STARY, gra: () => gra, wynik: () => wynik, nowy: () => nowy, por: () => por, test: () => test } };
+})();
+
+const WIDOKI = ['start', 'mapa', 'entropia', 'hick', 'pracownia', 'litera', 'szum', 'dna', 'kody', 'glos', 'stratne', 'wiadomosc', 'model', 'fitts', 'ustawienia'];
+const MODULY = { entropia: Entropia, hick: Hick, litera: Litera, glos: Glos, stratne: Stratne, wiadomosc: Wiadomosc, model: Model, fitts: Fitts };
 let biezacy = null;
 function nawiguj() {
   const v = WIDOKI.includes(location.hash.slice(1).split(':')[0]) ? location.hash.slice(1).split(':')[0] : 'start';
@@ -3625,10 +3910,10 @@ function nawiguj() {
   if (MODULY[v] && MODULY[v].wejscie) MODULY[v].wejscie();
   if (biezacy !== null) window.scrollTo(0, 0);
   biezacy = v;
-  document.title = { wiadomosc: 'Wiadomość dźwiękiem · W2', model: 'Mały model językowy · W2', stratne: 'Kodowanie stratne · W2', glos: 'Ile bitów ma Twój głos? · W2', mapa: 'Mapa pojęć · W2', start: 'Wykład 2 · ćwiczenia', entropia: 'Entropia · W2', kody: 'Huffman i Shannon–Fano · W2', pracownia: 'Pracownia kodów · W2', szum: 'Szum i redundancja · W2', litera: 'Następna litera · W2', dna: 'Kod genetyczny · W2', hick: 'Hick–Hyman · W2', ustawienia: 'Ustawienia prowadzącego · W2' }[v];
+  document.title = { wiadomosc: 'Wiadomość dźwiękiem · W2', model: 'Mały model językowy · W2', fitts: 'Prawo Fittsa · W2', stratne: 'Kodowanie stratne · W2', glos: 'Ile bitów ma Twój głos? · W2', mapa: 'Mapa pojęć · W2', start: 'Wykład 2 · ćwiczenia', entropia: 'Entropia · W2', kody: 'Huffman i Shannon–Fano · W2', pracownia: 'Pracownia kodów · W2', szum: 'Szum i redundancja · W2', litera: 'Następna litera · W2', dna: 'Kod genetyczny · W2', hick: 'Hick–Hyman · W2', ustawienia: 'Ustawienia prowadzącego · W2' }[v];
 }
 Grupa.init();
-Entropia.init(); Pracownia.init(); Szum.init(); Kody.init(); Hick.init(); Litera.init(); Gen.init(); Glos.init(); Stratne.init(); Wiadomosc.init(); Model.init(); Ustawienia.init();
+Entropia.init(); Pracownia.init(); Szum.init(); Kody.init(); Hick.init(); Litera.init(); Gen.init(); Glos.init(); Stratne.init(); Wiadomosc.init(); Model.init(); Fitts.init(); Ustawienia.init();
 window.addEventListener('hashchange', nawiguj);
 nawiguj();
 </script>
