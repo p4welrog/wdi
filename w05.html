@@ -298,6 +298,31 @@ table.prlist td.a { color: var(--muted); font-family: var(--mono); font-size: .8
 .b1 { color: var(--good); font-weight: 700; }
 .b0 { color: var(--muted); }
 table.brtp { max-width: 320px; }
+/* ───────── W05: neuron, który się uczy ───────── */
+.nepios { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 8px 0 12px; }
+@media (min-width: 760px) { .nepios { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.nepios button { font: inherit; text-align: left; border: 1.5px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--text); padding: 8px 10px; min-height: 64px; cursor: pointer; }
+.nepios button[aria-pressed="true"] { border-color: var(--good); background: var(--good-soft); }
+.nepios button b { display: block; }
+.nepios button[aria-pressed="true"] b { color: var(--good); }
+svg.ne { display: block; width: 100%; height: auto; }
+svg.ne text { font-family: var(--font); fill: var(--text); font-size: 16px; }
+#neSchemat text:not(.duz) { font-size: 18px; }
+svg.ne .mut { fill: var(--text-2); }
+svg.ne .lin { stroke: var(--accent); stroke-width: 2; fill: none; }
+svg.ne .pud { fill: var(--surface); stroke: var(--accent); stroke-width: 2; }
+svg.ne .wag { fill: var(--amber-soft); stroke: var(--amber); stroke-width: 2; }
+svg.ne .tak { fill: var(--good-soft); stroke: var(--good); }
+svg.ne .nie { fill: var(--surface); stroke: var(--bad); }
+svg.ne .pole { fill: var(--good-soft); }
+svg.ne .gran { stroke: var(--accent); stroke-width: 3; }
+svg.ne .teraz { stroke-width: 5; }
+svg.ne .siat { stroke: var(--grid); stroke-width: 1; }
+svg.ne .duz { font-size: 21px; font-weight: 700; }
+.nefazy { margin: 0 0 10px; padding-left: 1.2em; }
+.nefazy li { margin: 4px 0; }
+.neopc { display: flex; flex-wrap: wrap; gap: 8px; }
+@media (max-width: 700px) { .newyk { grid-template-columns: minmax(0, 1fr) !important; } }
 table.t tr.biez td { background: var(--hl); color: var(--hl-ink); font-weight: 700; }
 table.t tr.petla td:first-child { color: var(--accent); }
 svg.brsch { display: block; width: 100%; max-width: 290px; height: auto; margin: 0 auto; }
@@ -507,6 +532,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
     <a href="#operand">3. Skąd operand?</a>
     <a href="#procesor">4. Bądź procesorem</a>
     <a href="#bramki">5. Piętra abstrakcji</a>
+    <a href="#neuron">6. Neuron, który się uczy</a>
   </nav>
 </header>
 
@@ -530,7 +556,8 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
     <a class="tile" href="#operand"><span class="num">3</span><h3>Skąd operand?</h3><p>Seria 10 pytań z losowym stanem pamięci: co trafi do OR w trybie $, @, &amp; i +, dokąd zapisze STORE, dokąd skoczy JUMP. Po każdej odpowiedzi — droga przez pamięć i nazwa popełnionej pomyłki.</p><div class="meta">ok. 10 min · slajdy „Tryby adresowania” i „Śledzenie wykonania”</div></a>
     <a class="tile" href="#procesor"><span class="num">4</span><h3>Bądź procesorem</h3><p>Osiem krótkich programów PMC do wykonania w głowie, bez kartki — z coraz większą liczbą wartości do śledzenia. Czas, trafność i (na wykładzie) wyniki całej sali: pamięć robocza kontra rejestry.</p><div class="meta">ok. 15 min · slajdy „Cykl pracy PMC”, „Mini-zadanie: pętla w PMC” i „Trzy poziomy opisu”</div></a>
     <a class="tile" href="#bramki"><span class="num">5</span><h3>Piętra abstrakcji</h3><p>Od tranzystora-przełącznika do 4-bitowego rejestru: bramka NAND, z niej NOT, AND, OR i XOR, przerzutnik pamiętający jeden bit i rejestr zapisywany taktem zegara. Na końcu tabela: ile tranzystorów na każdym piętrze.</p><div class="meta">ok. 10 min · slajdy „Piętra abstrakcji”, „Tranzystor i bramka NAND”, „Pamięć jednego bitu i rejestr”</div></a>
-    <a class="tile" href="https://nandgame.com/" target="_blank" rel="noopener"><span class="num">6</span><h3>Wszystko z NAND ↗</h3><p>Zewnętrzna gra (po angielsku): zbuduj komputer od zera, zaczynając od samej bramki NAND — przez NOT, AND, OR, sumator i przerzutnik aż do procesora. Zacznij od kilku pierwszych poziomów.</p><div class="meta">nandgame.com · slajdy „Piętra abstrakcji”, „Tranzystor i bramka NAND”, „Pamięć jednego bitu i rejestr”</div></a>
+    <a class="tile" href="#neuron"><span class="num">6</span><h3>Neuron, który się uczy</h3><p>Naucz sztuczny neuron swojego gustu muzycznego na czterech przykładach i znajdź gusty, których nie nauczy się nigdy. Potem przewidź wynik eksperymentu z warunkowaniem, który opisuje niemal ta sama reguła.</p><div class="meta">ok. 10 min · dla chętnych, do podrozdziału „Sztuczny neuron, który uczy się na przykładach” w podręczniku</div></a>
+    <a class="tile" href="https://nandgame.com/" target="_blank" rel="noopener"><span class="num">7</span><h3>Wszystko z NAND ↗</h3><p>Zewnętrzna gra (po angielsku): zbuduj komputer od zera, zaczynając od samej bramki NAND — przez NOT, AND, OR, sumator i przerzutnik aż do procesora. Zacznij od kilku pierwszych poziomów.</p><div class="meta">nandgame.com · slajdy „Piętra abstrakcji”, „Tranzystor i bramka NAND”, „Pamięć jednego bitu i rejestr”</div></a>
   </div>
 </section>
 
@@ -1029,6 +1056,85 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
     </ol>
   </div>
   <p class="src">Slajd „Piętra abstrakcji” (W5). N. Nisan, S. Schocken, <em>The Elements of Computing Systems</em>, wyd. 2, MIT Press 2021, rozdz. 1 (bramki z NAND) i 3 (pamięć). Tę samą drogę, aż do całego komputera, przechodzi gra <a href="https://nandgame.com/" target="_blank" rel="noopener">nandgame.com</a> (po angielsku).</p>
+</section>
+
+<!-- ═══════════════════ NEURON ═══════════════════ -->
+<section id="v-neuron" hidden>
+  <h2>6. Neuron, który się uczy (dla chętnych)</h2>
+  <p class="lead">Naucz sztuczny neuron swojego gustu muzycznego, pokazując mu tylko przykłady. Potem sprawdź, czego nie nauczy się nigdy, i zobacz, jak niemal ta sama reguła przewiduje zachowanie szczura w eksperymencie z warunkowaniem.</p>
+
+  <div class="todo">
+    <h3>Co zrobić</h3>
+    <ol>
+      <li>Zaznacz, które z czterech piosenek Ci się podobają, i ucz neuron piosenka po piosence.</li>
+      <li>Zmieniaj gust i ucz od nowa. Możliwych gustów jest 16. Znajdź te, których neuron się nie nauczy.</li>
+      <li>W drugiej części najpierw przewidź wynik eksperymentu, a dopiero potem go uruchom.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Część 1: naucz neuron swojego gustu</h3>
+    <p class="small">Dotknij piosenki, żeby zmienić „nie podoba się” na „podoba się”. Zmiana gustu zaczyna naukę od początku.</p>
+    <div class="nepios" id="nePios" role="group" aria-label="Cztery piosenki: które Ci się podobają?"></div>
+    <div class="row">
+      <button type="button" class="btn" id="neKrok">Następna piosenka</button>
+      <button type="button" class="btn ghost" id="neObieg">Cały obieg</button>
+      <button type="button" class="btn ghost" id="neDoSkutku">Ucz do skutku</button>
+      <button type="button" class="btn ghost" id="neNowa">Od nowa</button>
+    </div>
+    <p id="neOpis" aria-live="polite" style="min-height: 4.6em; margin-top: 12px"></p>
+    <div class="brgrid newyk" style="grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr)">
+      <svg class="ne" id="neSchemat" viewBox="0 0 470 250" role="img"></svg>
+      <svg class="ne" id="nePlan" viewBox="0 0 330 300" role="img"></svg>
+    </div>
+    <p class="small muted">Schemat pokazuje chwilę odpowiedzi, a kwadrat stan po poprawce. Zielony obszar: tu neuron mówi „podoba się”. Zielone kółka to piosenki, które podobają się Tobie. Nauka się udała, gdy zielone kółka leżą w zielonym obszarze, a czerwone poza nim.</p>
+    <p class="small" id="nePomylki"></p>
+    <p class="fbline" id="neWynik" role="status"></p>
+    <div class="stats">
+      <div class="stat"><div class="k">gusty, których neuron się nauczył</div><div class="v" id="neIleTak">0</div></div>
+      <div class="stat"><div class="k">gusty nie do nauczenia</div><div class="v" id="neIleNie">0</div></div>
+      <div class="stat"><div class="k">jeszcze niesprawdzone</div><div class="v" id="neIleZost">16</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Część 2: ta sama reguła jako teoria uczenia się</h3>
+    <p class="small">Model Rescorli i Wagnera (1972): przewidywanie to suma wag obecnych sygnałów, bez progu. Po każdej próbie wagi obecnych sygnałów zmieniają się o 0,2 błędu, czyli różnicy między tym, co się stało, a przewidywaniem. Waga 1 znaczy, że sygnał w pełni zapowiada wstrząs, a 0, że nie zapowiada niczego.</p>
+    <div class="seg" id="neEksp" role="group" aria-label="Eksperyment">
+      <button type="button" data-e="blok" aria-pressed="true">Szum, potem światło</button>
+      <button type="button" data-e="nad" aria-pressed="false">Dwa pewne sygnały</button>
+    </div>
+    <div id="neOpisE" style="margin-top: 12px"></div>
+    <p id="nePyt" style="font-weight: 600"></p>
+    <div class="neopc" id="neOdp" role="group" aria-label="Twoje przewidywanie"></div>
+    <p class="fbline" id="neWynikE" role="status"></p>
+    <div id="neWyniki" hidden>
+      <div class="brgrid newyk" style="grid-template-columns: repeat(2, minmax(0, 1fr))">
+        <div><div class="small" id="neTyt1"></div><svg class="ne" id="neWyk1" viewBox="0 0 400 230" role="img"></svg></div>
+        <div><div class="small" id="neTyt2"></div><svg class="ne" id="neWyk2" viewBox="0 0 400 230" role="img"></svg></div>
+      </div>
+      <p id="neWyj"></p>
+    </div>
+  </div>
+
+  <div class="think">
+    <h3>Do przemyślenia</h3>
+    <ol>
+      <li>Czym różnią się dwa gusty, których neuron się nie uczy, od pozostałych czternastu?
+        <details class="odp"><summary>Wskazówka</summary><div>Popatrz na kwadrat z czterema piosenkami. Jak leżą kółka tego samego koloru?</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Leżą po przekątnej: „dokładnie jedna z cech” i „obie albo żadna”. Jeden neuron dzieli kwadrat jedną prostą, a żadna prosta nie oddzieli jednej przekątnej od drugiej. Potrzeba kilku neuronów w dwóch warstwach.</div></details>
+      </li>
+      <li>Program ogłasza „tego się nie nauczę” po kilku obiegach. Skąd ma pewność, że nie wystarczyło uczyć dłużej?
+        <details class="odp"><summary>Wskazówka</summary><div>Od czego zależy to, co neuron zrobi w następnym obiegu?</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Następny obieg zależy tylko od wag, progu i listy piosenek. Jeśli na końcu obiegu wagi i próg są takie same jak kiedyś wcześniej, a neuron wciąż się myli, wszystko powtórzy się w kółko. Tu zapętlenie da się więc wykryć. Nie przeczy to problemowi stopu z rozdziału 4: tam chodziło o jeden sposób dobry dla wszystkich programów.</div></details>
+      </li>
+      <li>Światło poprzedzało wstrząs w obu grupach tyle samo razy, a model przewiduje różne wyniki. Co to mówi o zdaniu „uczymy się przez powtarzanie”?
+        <details class="odp"><summary>Wskazówka</summary><div>Jak duży był błąd przewidywania, gdy światło pojawiło się po raz pierwszy?</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>W tym modelu samo powtarzanie nie wystarcza. Uczy dopiero zaskoczenie, czyli różnica między przewidywaniem a tym, co się stało. Gdy szum już zapowiada wstrząs, światło nie wnosi nic nowego. To przewidywanie modelu, a nie prawo: w części eksperymentów blokowanie się nie pojawia.</div></details>
+      </li>
+    </ol>
+  </div>
+  <p class="src">Podręcznik, rozdział 5, podrozdział „Sztuczny neuron, który uczy się na przykładach”. F. Rosenblatt, <em>Psychological Review</em> 65 (1958); R. A. Rescorla, A. R. Wagner, <em>A theory of Pavlovian conditioning</em> (1972); L. J. Kamin, <em>Predictability, surprise, attention, and conditioning</em> (1967); K. M. Lattal, S. Nakajima, <em>Animal Learning &amp; Behavior</em> 26 (1998); E. Maes i in., <em>J. Exp. Psychol. General</em> 145 (2016).</p>
 </section>
 
 <!-- ═══════════════════ USTAWIENIA PROWADZĄCEGO ═══════════════════ -->
@@ -2491,7 +2597,194 @@ const Bramki = (() => {
 })();
 
 /* ═════════════════════ Nawigacja ═════════════════════ */
-const WIDOKI = ['start', 'mapa', 'pmc', 'rentgen', 'operand', 'procesor', 'bramki', 'ustawienia'];
+/* ═════════════════════ Neuron, który się uczy ═════════════════════ */
+const Neuron = (() => {
+  const NS = 'http://www.w3.org/2000/svg';
+  const sv = (tag, at = {}, txt) => { const e = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(at)) e.setAttribute(k, v); if (txt !== undefined) e.textContent = txt; return e; };
+  const zn = (v) => String(v).replace('-', '−');
+  const ul = (v) => v.toFixed(2).replace('.', ',').replace('-', '−');
+
+  /* Rdzeń bez DOM: te same reguły co w podręczniku */
+  const X = [[0, 0], [0, 1], [1, 0], [1, 1]];
+  const suma = (x, w) => x[0] * w[0] + x[1] * w[1];
+  const nowy = () => ({ w: [0, 0], prog: 1, i: 0, obieg: 1, pom: 0, hist: [], byly: ['0,0,1'], stan: 'uczy' });
+  function krok(s, cele) {
+    const x = X[s.i], S = suma(x, s.w), y = S >= s.prog ? 1 : 0, blad = cele[s.i] - y;
+    const przed = { w: [...s.w], prog: s.prog };
+    s.w = s.w.map((v, k) => v + blad * x[k]); s.prog -= blad; s.pom += Math.abs(blad);
+    const wynik = { nr: s.i, x, S, y, blad, przed };
+    s.i += 1;
+    if (s.i === 4) {
+      s.hist.push(s.pom);
+      const klucz = [...s.w, s.prog].join();
+      if (s.pom === 0) s.stan = 'umie';
+      else if (s.byly.includes(klucz)) s.stan = 'petla';
+      else { s.byly.push(klucz); }
+      if (s.stan === 'uczy') { s.i = 0; s.pom = 0; s.obieg += 1; }
+    }
+    return wynik;
+  }
+  function warunkuj(proby, wagi, tempo = 0.2) {
+    let w = [...wagi]; const slad = [[...w]];
+    for (const [b, skutek] of proby) {
+      const blad = skutek - suma(b, w);
+      w = w.map((v, k) => v + tempo * blad * b[k]); slad.push([...w]);
+    }
+    return slad;
+  }
+
+  /* Część 1 */
+  const NAZWY = ['wolna, bez śpiewu', 'wolna, ze śpiewem', 'szybka, bez śpiewu', 'szybka, ze śpiewem'];
+  let cele = [0, 0, 0, 1], s = nowy(), ost = null;
+  const zbadane = pamiec.czytaj('neuron') || {};
+
+  function rysujPiosenki() {
+    $('#nePios').replaceChildren(...NAZWY.map((n, k) => {
+      const b = el('button', { type: 'button', 'aria-pressed': String(!!cele[k]) }, el('b', { text: cele[k] ? 'podoba się' : 'nie podoba się' }), n);
+      b.addEventListener('click', () => { cele[k] = 1 - cele[k]; odNowa(); $('#nePios').children[k].focus(); });
+      return b;
+    }));
+  }
+  function rysujSchemat() {
+    const g = $('#neSchemat'); g.replaceChildren();
+    const x = ost ? ost.x : null, w = ost ? ost.przed.w : s.w, p = ost ? ost.przed.prog : s.prog;
+    const we = (y, t, v) => { g.append(sv('rect', { x: 2, y, width: 122, height: 46, rx: 8, class: 'pud' }), sv('text', { x: 63, y: y + 29, 'text-anchor': 'middle' }, t + (x ? ': ' + v : ''))); };
+    g.append(sv('path', { d: 'M124 65 L268 112 M124 185 L268 138 M328 125 L352 125 M430 125 L442 125', class: 'lin' }));
+    we(42, 'szybka', x && x[0]); we(162, 'śpiew', x && x[1]);
+    [[82, 0], [168, 1]].forEach(([y, k]) => g.append(sv('circle', { cx: 190, cy: y + (k ? -5 : 5), r: 21, class: 'wag' }), sv('text', { x: 190, y: y + (k ? 2 : 12), 'text-anchor': 'middle', class: 'duz' }, zn(w[k]))));
+    g.append(sv('text', { x: 190, y: 40, 'text-anchor': 'middle', class: 'mut' }, 'wagi'));
+    g.append(sv('circle', { cx: 298, cy: 125, r: 32, class: 'pud' }), sv('text', { x: 298, y: 119, 'text-anchor': 'middle', class: 'mut' }, 'suma'), sv('text', { x: 298, y: 141, 'text-anchor': 'middle', class: 'duz' }, ost ? zn(ost.S) : '?'));
+    g.append(sv('rect', { x: 352, y: 97, width: 78, height: 56, rx: 8, class: 'pud' }), sv('text', { x: 391, y: 119, 'text-anchor': 'middle', class: 'mut' }, 'próg'), sv('text', { x: 391, y: 142, 'text-anchor': 'middle', class: 'duz' }, zn(p)));
+    g.append(sv('circle', { cx: 455, cy: 125, r: 13, class: !ost ? 'pud' : ost.y ? 'tak' : 'nie', 'stroke-width': 2 }), sv('text', { x: 455, y: 131, 'text-anchor': 'middle' }, ost ? String(ost.y) : '?'));
+    g.append(sv('text', { x: 466, y: 172, 'text-anchor': 'end' }, ost ? (ost.y ? '„podoba się”' : '„nie podoba się”') : 'odpowiedź'));
+    if (ost) g.append(sv('text', { x: 466, y: 232, 'text-anchor': 'end', class: 'mut' }, 'wagi i próg w chwili odpowiedzi'));
+    g.setAttribute('aria-label', `Neuron: waga „szybka” ${zn(w[0])}, waga „ze śpiewem” ${zn(w[1])}, próg ${zn(p)}${ost ? `, suma ${zn(ost.S)}, odpowiedź ${ost.y}` : ''}.`);
+  }
+  // Obszar „tak”: w0·a + w1·b ≥ próg. Dla liczb całkowitych to samo co > próg − 0,5; tak przesunięta granica nie przechodzi przez kółka.
+  function obszar(w, p, L, H) {
+    const f = ([a, b]) => w[0] * a + w[1] * b - (p - 0.5), rog = [[L, L], [H, L], [H, H], [L, H]], out = [], gr = [];
+    rog.forEach((A, k) => {
+      const B = rog[(k + 1) % 4], fa = f(A), fb = f(B);
+      if (fa >= 0) out.push(A);
+      if ((fa >= 0) !== (fb >= 0)) { const t = fa / (fa - fb), P = [A[0] + t * (B[0] - A[0]), A[1] + t * (B[1] - A[1])]; out.push(P); gr.push(P); }
+    });
+    return { out, gr };
+  }
+  function rysujPlan() {
+    const g = $('#nePlan'); g.replaceChildren();
+    const px = (a) => 95 + a * 150, py = (b) => 205 - b * 150, L = -0.37, H = 1.37;
+    const { out, gr } = obszar(s.w, s.prog, L, H), pt = (P) => `${px(P[0]).toFixed(1)},${py(P[1]).toFixed(1)}`;
+    if (out.length) g.append(sv('polygon', { points: out.map(pt).join(' '), class: 'pole' }));
+    g.append(sv('rect', { x: px(L), y: py(H), width: px(H) - px(L), height: py(L) - py(H), fill: 'none', stroke: 'var(--border)', 'stroke-width': 1.5 }));
+    if (gr.length === 2) g.append(sv('line', { x1: px(gr[0][0]), y1: py(gr[0][1]), x2: px(gr[1][0]), y2: py(gr[1][1]), class: 'gran' }));
+    X.forEach((x, k) => {
+      g.append(sv('circle', { cx: px(x[0]), cy: py(x[1]), r: 17, 'stroke-width': 2.5, class: (cele[k] ? 'tak' : 'nie') + (ost && ost.nr === k ? ' teraz' : '') }),
+        sv('text', { x: px(x[0]), y: py(x[1]) + 5, 'text-anchor': 'middle' }, cele[k] ? 'tak' : 'nie'));
+    });
+    g.append(sv('text', { x: px(0), y: 285, 'text-anchor': 'middle' }, 'wolna'), sv('text', { x: px(1), y: 285, 'text-anchor': 'middle' }, 'szybka'));
+    [[0, 'bez śpiewu'], [1, 'ze śpiewem']].forEach(([b, t]) => g.append(sv('text', { x: 22, y: py(b), 'text-anchor': 'middle', transform: `rotate(-90 22 ${py(b)})` }, t)));
+    const zle = X.filter((x, k) => (suma(x, s.w) >= s.prog ? 1 : 0) !== cele[k]).length;
+    g.setAttribute('aria-label', `Cztery piosenki na płaszczyźnie. Przy obecnych wagach neuron źle ocenia ${zle} z 4.`);
+  }
+  function opis() {
+    const p = $('#neOpis');
+    if (!ost) { p.textContent = 'Na początku obie wagi to 0, a próg to 1: neuronowi nic się nie podoba. Kliknij „Następna piosenka”.'; return; }
+    const { nr, x, S, y, blad, przed } = ost;
+    let t = `Piosenka ${NAZWY[nr]}: suma ${zn(S)} ${y ? 'osiąga próg' : 'nie osiąga progu'} ${zn(przed.prog)}, więc neuron mówi „${y ? 'podoba się' : 'nie podoba się'}”. `;
+    if (!blad) t += 'To prawidłowa odpowiedź, więc nic się nie zmienia.';
+    else {
+      const zm = []; ['szybka', 'ze śpiewem'].forEach((n, k) => { if (x[k]) zm.push(`waga „${n}”: z ${zn(przed.w[k])} na ${zn(s.w[k])}`); });
+      zm.push(`próg: z ${zn(przed.prog)} na ${zn(s.prog)}`);
+      t += `To pomyłka, błąd ${blad > 0 ? '1' : '−1'}. Poprawki: ${zm.join(', ')}.`;
+    }
+    p.textContent = t;
+  }
+  function rysuj() {
+    rysujSchemat(); rysujPlan(); opis();
+    $('#nePomylki').textContent = s.hist.length ? `Pomyłki w kolejnych obiegach: ${s.hist.join(', ')}.` : 'Jeden obieg to cztery piosenki. Nauka kończy się po obiegu bez pomyłek.';
+    const kon = s.stan !== 'uczy', f = $('#neWynik');
+    for (const id of ['#neKrok', '#neObieg', '#neDoSkutku']) $(id).disabled = kon;
+    f.className = 'fbline' + (s.stan === 'umie' ? ' dobrze' : s.stan === 'petla' ? ' zle' : '');
+    f.textContent = s.stan === 'umie' ? `Neuron zna ten gust. Obiegów: ${s.obieg}, wagi ${zn(s.w[0])} i ${zn(s.w[1])}, próg ${zn(s.prog)}.`
+      : s.stan === 'petla' ? 'Tego gustu neuron się nie nauczy: wrócił do wag i progu, które już miał, więc będzie krążyć w kółko.' : '';
+    if (kon) { zbadane[cele.join('')] = s.stan; pamiec.zapisz('neuron', zbadane); }
+    const w = Object.values(zbadane), tak = w.filter((v) => v === 'umie').length, nie = w.filter((v) => v === 'petla').length;
+    $('#neIleTak').textContent = tak; $('#neIleNie').textContent = nie; $('#neIleZost').textContent = 16 - tak - nie;
+  }
+  function odNowa() { s = nowy(); ost = null; rysujPiosenki(); rysuj(); }
+  function obieg() { const n = s.obieg; do { ost = krok(s, cele); } while (s.stan === 'uczy' && s.obieg === n); }
+
+  /* Część 2 */
+  const razy = (n, b, sk) => Array.from({ length: n }, () => [b, sk]);
+  const EKSP = {
+    blok: {
+      opis: ['Grupa 1: 16 razy szum i wstrząs, potem 8 razy szum razem ze światłem i wstrząs.', 'Grupa 2: tylko 8 razy szum razem ze światłem i wstrząs.'],
+      pyt: 'Jak silnie szczury z grupy 1 będą bać się samego światła w porównaniu z grupą 2?',
+      opc: ['Tak samo, bo światło było przed wstrząsem tyle samo razy', 'Prawie wcale', 'Silniej, bo miały więcej prób'], dobra: 1,
+      gr: [['Grupa 1', [...razy(16, [1, 0], 1), ...razy(8, [1, 1], 1)], [0, 0], [[0, 'szum'], [16, 'szum + światło']]], ['Grupa 2', razy(8, [1, 1], 1), [0, 0], [[0, 'szum + światło']]]],
+      wyj: (a, b) => `W modelu światło kończy z wagą ${ul(a[1])} w grupie 1 i ${ul(b[1])} w grupie 2. Szum zapowiadał już wstrząs, więc błąd był bliski zera i światło nie miało czego się „nauczyć”. Tak samo wypadł eksperyment Leona Kamina na szczurach (blokowanie). Późniejsze próby jego powtórzenia nie zawsze się udawały.`,
+    },
+    nad: {
+      opis: ['Grupa 1: 16 razy szum i wstrząs oraz 16 razy światło i wstrząs, osobno. Potem 16 razy szum razem ze światłem i taki sam wstrząs.', 'Grupa 2: tylko pierwszy etap, bez wspólnych prób.'],
+      pyt: 'Co stanie się w grupie 1 z lękiem przed samym światłem podczas wspólnych prób?',
+      opc: ['Wzrośnie, bo wstrząs wciąż następuje', 'Nie zmieni się', 'Osłabnie, choć wstrząs wciąż następuje'], dobra: 2,
+      gr: [['Grupa 1', [...razy(16, [1, 0], 1), ...razy(16, [0, 1], 1), ...razy(16, [1, 1], 1)], [0, 0], [[0, 'szum'], [16, 'światło'], [32, 'razem']]], ['Grupa 2', [...razy(16, [1, 0], 1), ...razy(16, [0, 1], 1)], [0, 0], [[0, 'szum'], [16, 'światło']]]],
+      wyj: (a, b) => `Razem oba sygnały zapowiadają prawie dwa wstrząsy, a następuje jeden. Błąd jest ujemny, więc waga światła spada z ${ul(b[1])} do ${ul(a[1])}. To przewidywanie jest sprzeczne z intuicją, a jednak takie osłabienie zaobserwowano u gryzoni (overexpectation).`,
+    },
+  };
+  let eksp = 'blok';
+  function wykres(id, tytId, [nazwa, proby, w0, fazy]) {
+    const g = $(id), sl = warunkuj(proby, w0), n = 48; g.replaceChildren();
+    const kon = sl[sl.length - 1], max = eksp === 'blok' ? 24 : n, x = (t) => 38 + t / max * 258, y = (v) => 180 - v * 145;
+    $(tytId).textContent = `${nazwa}: waga po kolejnych próbach`;
+    for (const v of [0, 0.5, 1]) g.append(sv('line', { x1: 38, x2: 296, y1: y(v), y2: y(v), class: 'siat' }), sv('text', { x: 32, y: y(v) + 5, 'text-anchor': 'end', class: 'mut' }, String(v).replace('.', ',')));
+    fazy.forEach(([t, txt], k) => {
+      const do_ = k + 1 < fazy.length ? fazy[k + 1][0] : proby.length;
+      if (k) g.append(sv('line', { x1: x(t), x2: x(t), y1: 28, y2: 186, stroke: 'var(--muted)', 'stroke-dasharray': '4 4' }));
+      g.append(sv('text', { x: (x(t) + x(do_)) / 2, y: 18, 'text-anchor': 'middle', class: 'mut' }, txt));
+    });
+    g.append(sv('text', { x: 167, y: 218, 'text-anchor': 'middle', class: 'mut' }, 'próba'), sv('text', { x: 38, y: 200, 'text-anchor': 'middle', class: 'mut' }, '0'), sv('text', { x: x(proby.length), y: 200, 'text-anchor': 'middle', class: 'mut' }, String(proby.length)));
+    const rowne = Math.abs(kon[0] - kon[1]) < 0.02;
+    [0, 1].forEach((k) => g.append(sv('polyline', { points: sl.map((w, t) => `${x(t).toFixed(1)},${y(w[k]).toFixed(1)}`).join(' '), fill: 'none', stroke: k ? 'var(--s2)' : 'var(--s1)', 'stroke-width': k ? 3 : 5, ...(k ? { 'stroke-dasharray': '8 4' } : {}) })));
+    const kx = x(proby.length) + 7;
+    if (rowne) g.append(sv('text', { x: kx, y: y(kon[0]) - 4 }, 'szum i'), sv('text', { x: kx, y: y(kon[0]) + 14 }, `światło ${ul(kon[0])}`));
+    else ['szum', 'światło'].forEach((t, k) => g.append(sv('text', { x: kx, y: y(kon[k]) + 5 }, `${t} ${ul(kon[k])}`)));
+    g.setAttribute('aria-label', `${nazwa}: na końcu waga szumu ${ul(kon[0])}, waga światła ${ul(kon[1])}.`);
+    return kon;
+  }
+  function pokazEksp(ktory) {
+    eksp = ktory; const E = EKSP[eksp];
+    for (const b of $$('#neEksp button')) b.setAttribute('aria-pressed', String(b.dataset.e === eksp));
+    $('#neOpisE').replaceChildren(el('ul', { class: 'nefazy' }, ...E.opis.map((t) => el('li', { text: t }))));
+    $('#nePyt').textContent = E.pyt; $('#neWyniki').hidden = true;
+    $('#neWynikE').textContent = ''; $('#neWynikE').className = 'fbline';
+    $('#neOdp').replaceChildren(...E.opc.map((t, k) => {
+      const b = el('button', { type: 'button', class: 'btn ghost', text: t });
+      b.addEventListener('click', () => {
+        const ok = k === E.dobra, f = $('#neWynikE');
+        for (const q of $$('#neOdp button')) q.disabled = true;
+        f.className = 'fbline ' + (ok ? 'dobrze' : 'zle');
+        f.textContent = ok ? 'Tak przewiduje też model.' : `Model przewiduje co innego: „${E.opc[E.dobra].toLowerCase()}”.`;
+        $('#neWyniki').hidden = false;
+        const a = wykres('#neWyk1', '#neTyt1', E.gr[0]), c = wykres('#neWyk2', '#neTyt2', E.gr[1]);
+        $('#neWyj').textContent = E.wyj(a, c);
+      });
+      return b;
+    }));
+  }
+
+  function init() {
+    $('#neKrok').addEventListener('click', () => { ost = krok(s, cele); rysuj(); });
+    $('#neObieg').addEventListener('click', () => { obieg(); rysuj(); });
+    $('#neDoSkutku').addEventListener('click', () => { while (s.stan === 'uczy') ost = krok(s, cele); rysuj(); });
+    $('#neNowa').addEventListener('click', odNowa);
+    for (const b of $$('#neEksp button')) b.addEventListener('click', () => pokazEksp(b.dataset.e));
+    odNowa(); pokazEksp('blok');
+  }
+  return { init, nowy, krok, warunkuj };
+})();
+
+const WIDOKI = ['start', 'mapa', 'pmc', 'rentgen', 'operand', 'procesor', 'bramki', 'neuron', 'ustawienia'];
 let biezacy = null;
 function nawiguj() {
   const v = WIDOKI.includes(location.hash.slice(1).split(':')[0]) ? location.hash.slice(1).split(':')[0] : 'start';
@@ -2502,7 +2795,7 @@ function nawiguj() {
   for (const a of $$('.tabs a')) a.setAttribute('aria-current', a.getAttribute('href') === '#' + v ? 'page' : 'false');
   if (biezacy !== null) window.scrollTo(0, 0);
   biezacy = v;
-  document.title = { mapa: 'Mapa pojęć · W5', start: 'Wykład 5 · ćwiczenia', pmc: 'Symulator PMC · W5', rentgen: 'Rentgen słowa · W5', operand: 'Skąd operand? · W5', procesor: 'Bądź procesorem · W5', bramki: 'Piętra abstrakcji · W5', ustawienia: 'Ustawienia prowadzącego · W5' }[v];
+  document.title = { mapa: 'Mapa pojęć · W5', start: 'Wykład 5 · ćwiczenia', pmc: 'Symulator PMC · W5', rentgen: 'Rentgen słowa · W5', operand: 'Skąd operand? · W5', procesor: 'Bądź procesorem · W5', bramki: 'Piętra abstrakcji · W5', neuron: 'Neuron, który się uczy · W5', ustawienia: 'Ustawienia prowadzącego · W5' }[v];
 }
 Grupa.init();
 Symulator.init();
@@ -2510,6 +2803,7 @@ Rentgen.init();
 Operand.init();
 BadzProcesorem.init();
 Bramki.init();
+Neuron.init();
 Ustawienia.init();
 window.addEventListener('hashchange', nawiguj);
 nawiguj();
