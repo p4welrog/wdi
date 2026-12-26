@@ -488,6 +488,24 @@ svg.mapa-tsp .w:focus-visible circle:not(.pole) { stroke: var(--s2); stroke-widt
 .shleg { display: flex; flex-wrap: wrap; gap: 4px 18px; justify-content: center; } .shleg svg { vertical-align: -3px; }
 #shWykres svg { display: block; width: 100%; max-width: 640px; height: auto; }
 #shWykres text { font-family: var(--font); font-size: 15px; fill: var(--text); }
+
+/* ───────── W10: zbiorowy mózg ───────── */
+.zmsvg { display: block; width: min(100%, 440px); height: auto; margin: 12px auto 4px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.zmsvg .kr { stroke: var(--muted); stroke-width: 1.6; opacity: .55; }
+.zmsvg.gesta .kr { stroke-width: 1; opacity: .22; }
+.zmsvg .kr.most { stroke: var(--amber); stroke-width: 4; opacity: 1; }
+.zmsvg .kr.wiesc { stroke: var(--text); stroke-width: 3; opacity: .9; }
+.zmsvg .os { cursor: pointer; } .zmsvg .os:focus { outline: none; }
+.zmsvg .os circle, .zmsvg .os rect { fill: var(--surface); stroke: var(--muted); stroke-width: 2; }
+.zmsvg .os text { font-family: var(--font); font-size: 15px; font-weight: 700; fill: var(--text); text-anchor: middle; pointer-events: none; }
+.zmsvg .os.A circle { stroke: var(--s1); stroke-width: 4; } .zmsvg .os.B rect { stroke: var(--s2); stroke-width: 4; }
+.zmsvg .os.AB circle { fill: var(--hl); stroke: var(--hl-ink); stroke-width: 2.5; } .zmsvg .os.AB text { fill: var(--hl-ink); }
+.zmsvg .os.wyb circle, .zmsvg .os.wyb rect, .zmsvg .os:focus-visible circle, .zmsvg .os:focus-visible rect { stroke: var(--text); stroke-width: 5; stroke-dasharray: 5 3; }
+.zmleg { display: flex; flex-wrap: wrap; gap: 4px 18px; justify-content: center; } .zmleg svg { vertical-align: -4px; }
+.zmpor { display: grid; grid-template-columns: max-content 1fr max-content; gap: 8px 10px; align-items: center; max-width: 640px; }
+.zmpor .tor { height: 18px; background: var(--surface-2); border-radius: 4px; overflow: hidden; } .zmpor .tor i { display: block; height: 100%; background: var(--s1); }
+.zmpor b { font-variant-numeric: tabular-nums; }
+@media (max-width: 480px) { .zmpor { grid-template-columns: 1fr max-content; } .zmpor .tor { grid-column: 1 / -1; order: 0; } .zmpor .et { grid-column: 1; } .zmpor b { grid-column: 2; } .zmpor .tor { margin-bottom: 6px; } }
 </style>
 </head>
 <body>
@@ -508,6 +526,7 @@ svg.mapa-tsp .w:focus-visible circle:not(.pole) { stroke: var(--s2); stroke-widt
     <a href="#stopnie">6. Sześć stopni</a>
     <a href="#komiwojazer">7. Komiwojażer</a>
     <a href="#schelling">8. Model Schellinga</a>
+    <a href="#mozg">9. Zbiorowy mózg</a>
   </nav>
 </header>
 
@@ -534,6 +553,7 @@ svg.mapa-tsp .w:focus-visible circle:not(.pole) { stroke: var(--s2); stroke-widt
     <a class="tile" href="#stopnie"><span class="num">6</span><h3>Sześć stopni oddalenia</h3><p>Krąg sześćdziesięciu osób, w którym każdy zna tylko sąsiadów. Dodawaj losowe znajomości i patrz, jak szybko maleje liczba pośredników. Potem to samo dla tysiąca osób.</p><div class="meta">ok. 6 min · slajd „Sześć stopni oddalenia”</div></a>
     <a class="tile" href="#komiwojazer"><span class="num">7</span><h3>Komiwojażer</h3><p>Ułóż trasę przez wszystkie miasta i porównaj ją z regułą najbliższego sąsiada, z trasą najlepszą i z drzewem rozpinającym. Dlaczego tu nie ma szybkiego algorytmu?</p><div class="meta">ok. 7 min · slajd „Łatwe i trudne: MST a komiwojażer” (dla chętnych)</div></a>
     <a class="tile" href="#schelling"><span class="num">8</span><h3>Model Schellinga</h3><p>Dla chętnych. Każdy chce mieć obok siebie tylko trochę podobnych sąsiadów. Zmieniaj próg i patrz, jaki podział powstaje, choć nikt go nie planował.</p><div class="meta">ok. 7 min · podręcznik: „Model Schellinga, czyli podział, którego nikt nie planował”</div></a>
+    <a class="tile" href="#mozg"><span class="num">9</span><h3>Zbiorowy mózg</h3><p>Dla chętnych. Szesnaście osób szuka odkrycia. Zdecyduj, kto z kim rozmawia, i sprawdź, czy najlepiej połączyć wszystkich ze wszystkimi.</p><div class="meta">ok. 7 min · podręcznik: „Zbiorowy mózg, czyli wiedza, która krąży po grafie”</div></a>
   </div>
 </section>
 
@@ -548,7 +568,7 @@ svg.mapa-tsp .w:focus-visible circle:not(.pole) { stroke: var(--s2); stroke-widt
       <span class="seg" id="mpZakres" role="group" aria-label="Zakres mapy"><button type="button" data-w="calosc" aria-pressed="true">Wykład i podręcznik</button><button type="button" data-w="wyklad" aria-pressed="false">Tylko wykład</button></span>
     </div>
     <div class="mpleg"><span><i></i>z wykładu (jest też w podręczniku)</span><span id="mpLegPoza"><i class="poza"></i>tylko w podręczniku, poza wykładem</span><span class="muted">Na telefonie przesuń mapę w bok.</span></div>
-    <div class="scroll-x" data-srodek><svg class="mp" id="mpSvg" viewBox="0 -250 1000 990" role="group" aria-label="Mapa pojęć wykładu 10 i rozdziału 10 podręcznika. Pojęcia są przyciskami; ta sama treść jest też poniżej jako lista zdań."></svg></div>
+    <div class="scroll-x" data-srodek><svg class="mp" id="mpSvg" viewBox="0 -375 1000 1115" role="group" aria-label="Mapa pojęć wykładu 10 i rozdziału 10 podręcznika. Pojęcia są przyciskami; ta sama treść jest też poniżej jako lista zdań."></svg></div>
     <div id="mpUzup" hidden>
       <p class="small">W 6 pustych polach brakuje pojęć. Odczytaj je z podpisanych strzałek i wpisz poniżej. Pisownia i polskie znaki nie muszą być idealne.</p>
       <div class="mppola" id="mpPola"></div>
@@ -1037,6 +1057,93 @@ svg.mapa-tsp .w:focus-visible circle:not(.pole) { stroke: var(--s2); stroke-widt
   <p class="src">Podręcznik, rozdział 10, podrozdział „Model Schellinga, czyli podział, którego nikt nie planował”. T. C. Schelling, <em>Dynamic models of segregation</em>, J. Math. Sociology 1(2), 1971, s. 143–186; J. M. Sakoda, <em>The checkerboard model of social interaction</em>, tamże 1(1), s. 119–132. Plansza ma 400 pól, w tym 40 wolnych. Przenosi się losowo wybrana niezadowolona osoba, na losowe wolne pole. U Schellinga plansza i wybór nowego pola były inne, więc liczby też się różnią. „Dzielnica” to spójna składowa grafu sąsiedztwa złożona z pól jednej grupy.</p>
 </section>
 
+<!-- ═══════════════════ 9. ZBIOROWY MÓZG ═══════════════════ -->
+<section id="v-mozg" hidden>
+  <h2>9. Zbiorowy mózg (dla chętnych)</h2>
+  <p class="lead">Szesnaście osób szuka odkrycia. Każda może próbować sama albo przejąć lepszy pomysł od kogoś, kogo zna. Ty decydujesz, kto z kim rozmawia. Czy najlepiej połączyć wszystkich ze wszystkimi?</p>
+  <div class="todo">
+    <h3>Co zrobić</h3>
+    <ol>
+      <li>Wytypuj, która sieć najczęściej dojdzie do odkrycia. Potem uruchom każdą kilka razy.</li>
+      <li>Porównaj sieci na 300 próbach, dla zadania złożonego i dla prostego.</li>
+      <li>Zbuduj własną sieć: wybierz dwie osoby, żeby dodać albo usunąć kontakt. Spróbuj pobić „grupy z mostami”.</li>
+    </ol>
+    <p><b>Na co zwrócić uwagę:</b> kiedy wszyscy zaczynają pracować nad tym samym pomysłem i co się wtedy dzieje z drugim.</p>
+  </div>
+  <div class="card">
+    <div class="ctrl"><span class="small muted" id="zmTypLab">Najczęściej odkryje:</span>
+      <div class="seg" id="zmTyp" role="group" aria-labelledby="zmTypLab">
+        <button type="button" data-w="osobne" aria-pressed="false">osobne grupy</button>
+        <button type="button" data-w="mosty" aria-pressed="false">grupy z mostami</button>
+        <button type="button" data-w="pelna" aria-pressed="false">wszyscy ze wszystkimi</button>
+      </div></div>
+    <div class="ctrl"><span class="small muted" id="zmSiecLab">Sieć:</span>
+      <div class="seg" id="zmSiec" role="group" aria-labelledby="zmSiecLab">
+        <button type="button" data-w="osobne" aria-pressed="false">osobne grupy</button>
+        <button type="button" data-w="mosty" aria-pressed="true">grupy z mostami</button>
+        <button type="button" data-w="pelna" aria-pressed="false">wszyscy ze wszystkimi</button>
+      </div></div>
+    <div class="ctrl"><span class="small muted" id="zmZadLab">Zadanie:</span>
+      <div class="seg" id="zmZad" role="group" aria-labelledby="zmZadLab">
+        <button type="button" data-w="2" aria-pressed="true">złożone: A3 i B3 razem</button>
+        <button type="button" data-w="1" aria-pressed="false">proste: wystarczy A3</button>
+      </div></div>
+    <div class="ctrl"><span class="small muted" id="zmNasLab">Lepszy pomysł przejmują:</span>
+      <div class="seg" id="zmNas" role="group" aria-labelledby="zmNasLab">
+        <button type="button" data-w="1" aria-pressed="true">zawsze</button>
+        <button type="button" data-w="0.5" aria-pressed="false">w połowie rozmów</button>
+        <button type="button" data-w="0.2" aria-pressed="false">w co piątej</button>
+      </div></div>
+    <div class="ctrl">
+      <button type="button" class="btn" id="zmGraj">Uruchom</button>
+      <button type="button" class="btn ghost" id="zmKrok">Jedna runda</button>
+      <button type="button" class="btn ghost" id="zmNowa">Od nowa</button>
+    </div>
+    <svg class="zmsvg" id="zmSvg" viewBox="0 0 400 400" role="group" aria-label="Sieć szesnastu osób"></svg>
+    <p class="small zmleg"><span><svg width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="var(--s1)" stroke-width="3"/></svg> pomysł A</span> <span id="zmLegB"><svg width="20" height="20" aria-hidden="true"><rect x="2" y="2" width="16" height="16" fill="none" stroke="var(--s2)" stroke-width="3"/></svg> pomysł B</span> <span><svg width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="var(--hl)" stroke="var(--hl-ink)" stroke-width="2"/></svg> odkrycie</span> <span><svg width="24" height="20" aria-hidden="true"><line x1="1" x2="23" y1="10" y2="10" stroke="var(--amber)" stroke-width="4"/></svg> most: jedyna droga między częściami sieci lub kontakt, którego usunięcie bardzo ją wydłuża</span></p>
+    <p class="statusl" id="zmOs" aria-live="polite"></p>
+    <div class="stats">
+      <div class="stat"><div class="k">runda</div><div class="v" id="zmR"></div></div>
+      <div class="stat"><div class="k">kontakty</div><div class="v" id="zmK"></div></div>
+      <div class="stat"><div class="k">pracuje nad A</div><div class="v" id="zmA"></div></div>
+      <div class="stat" id="zmBst"><div class="k">pracuje nad B</div><div class="v" id="zmB"></div></div>
+      <div class="stat"><div class="k">zna odkrycie</div><div class="v" id="zmO"></div></div>
+    </div>
+    <p class="fbline" id="zmFb" role="status"></p>
+    <p class="small" id="zmWyj"></p>
+  </div>
+  <div class="card">
+    <h3>Porównaj sieci</h3>
+    <p>Jeden przebieg to przypadek. Przeglądarka uruchomi model po 300 razy dla każdej sieci, z zadaniem i sposobem naśladowania ustawionym wyżej.</p>
+    <button type="button" class="btn" id="zmPor">Porównaj</button>
+    <p class="small muted" id="zmPorT" style="margin-top: 12px"></p>
+    <div class="zmpor" id="zmWyk"></div>
+    <p class="small" id="zmPorOp" aria-live="polite"></p>
+  </div>
+  <div class="card">
+    <h3>Psychologia ↔ informatyka: kto właściwie wymyślił?</h3>
+    <p>Badacze ewolucji kultury mówią o „zbiorowym mózgu”: pomysły powstają i łączą się w sieci ludzi, a nie w jednej głowie. To metafora. Społeczeństwo niczego nie przeżywa i nie ma jednego „ja”. W eksperymencie Dereksa i Boyda (2016) grupy podzielone na pary, które spotykały się tylko czasem, dochodziły do złożonych rozwiązań, a grupy w pełni połączone ani razu. W innym badaniu, z innym zadaniem, lepiej wypadały sieci, w których wiadomości szły szybciej. Nie ma więc jednej najlepszej sieci do wszystkiego.</p>
+  </div>
+  <div class="think">
+    <h3>Do przemyślenia</h3>
+    <ol>
+      <li>Gdy wszyscy rozmawiają ze wszystkimi, zwykle zostaje jeden pomysł. Dlaczego, skoro nikt nie zabrania pracy nad drugim?
+        <details class="odp"><summary>Wskazówka</summary><div>Co robi osoba z B1, która trafi na kogoś z A2?</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Przechodzi na A, bo A2 jest w tej chwili lepsze. Każdy z osobna postępuje rozsądnie. Razem tracą B, bez którego odkrycia nie da się złożyć. Pomysł, który pierwszy zdobył małą przewagę, obiega pełną sieć w kilka rund i drugi nie zdąży dojrzeć.</div></details>
+      </li>
+      <li>Ustaw „przejmują w co piątej rozmowie”. Dlaczego pełna sieć radzi sobie wtedy znacznie lepiej?
+        <details class="odp"><summary>Wskazówka</summary><div>Co jeszcze, oprócz braku kontaktu, chroni słabszy na razie pomysł?</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Różnorodność chroni także to, że ludzie nie porzucają swojego pomysłu od razu. Mniej naśladowania działa tu podobnie jak mniej połączeń. Można więc rozmawiać ze wszystkimi, jeśli część osób ma czas i odwagę dokończyć własny pomysł. Ceną jest wolniejsze rozchodzenie się wyniku, co widać przy zadaniu prostym.</div></details>
+      </li>
+      <li>Masz zaplanować pracę dziesięciu osób nad trudnym projektem. Jak wykorzystasz ten model i czego z niego nie wyczytasz?
+        <details class="odp"><summary>Wskazówka</summary><div>Porównaj „burzę mózgów” wszystkich naraz z pracą w małych zespołach, które potem się spotykają.</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Model podpowiada, żeby zacząć osobno, w małych zespołach, a wyniki łączyć później, zwłaszcza gdy rozwiązanie wymaga kilku składników. Nie powie, ile ma trwać praca osobna, bo prawdziwe zadania, umiejętności i ludzie różnią się od tych w modelu. To hipoteza, którą trzeba sprawdzić w swoim zespole.</div></details>
+      </li>
+    </ol>
+  </div>
+  <p class="src">Podręcznik, rozdział 10, podrozdział „Zbiorowy mózg, czyli wiedza, która krąży po grafie”. M. Derex, R. Boyd, <em>Partial connectivity increases cultural accumulation within groups</em>, PNAS 113(11), 2016, s. 2982–2987; W. Mason, D. J. Watts, <em>Collaborative learning in networks</em>, PNAS 109(3), 2012, s. 764–769; M. Muthukrishna, J. Henrich, <em>Innovation in the collective brain</em>, Phil. Trans. R. Soc. B 371, 2016, 20150192. Model jest nasz i dużo prostszy niż eksperymenty: w każdej rundzie każda osoba rozmawia z jednym losowym znajomym. Jeśli on ma lepszy pomysł, przejmuje go, a jeśli nie, z szansą 10% ulepsza własny o jeden krok. Kto ma A3 i spotka kogoś z B3, składa odkrycie.</p>
+</section>
+
 <!-- ═══════════════════ USTAWIENIA PROWADZĄCEGO ═══════════════════ -->
 <section id="v-ustawienia" hidden>
   <h2>Dla prowadzącego: wspólne wyniki grupy</h2>
@@ -1167,7 +1274,7 @@ document.addEventListener('DOMContentLoaded', () => {
 </script>
 <script>
 'use strict';
-const KONF = {"wyk": "W10", "key": "wdi-w10-grupa", "widoki": {"mapa": "Mapa pojęć · W10", "start": "Wykład 10 · ćwiczenia", "przeszukiwanie": "BFS i DFS krok po kroku · W10", "labirynt": "Labirynt · W10", "topo": "Plan badania · W10", "dijkstra": "Dijkstra krok po kroku · W10", "mst": "Połącz osiedla · W10", "stopnie": "Sześć stopni oddalenia · W10", "komiwojazer": "Komiwojażer · W10", "schelling": "Model Schellinga · W10", "ustawienia": "Ustawienia prowadzącego · W10"}, "linki": [{"id": "sLink0", "hash": "mst", "label": "Połącz osiedla"}]};
+const KONF = {"wyk": "W10", "key": "wdi-w10-grupa", "widoki": {"mapa": "Mapa pojęć · W10", "start": "Wykład 10 · ćwiczenia", "przeszukiwanie": "BFS i DFS krok po kroku · W10", "labirynt": "Labirynt · W10", "topo": "Plan badania · W10", "dijkstra": "Dijkstra krok po kroku · W10", "mst": "Połącz osiedla · W10", "stopnie": "Sześć stopni oddalenia · W10", "komiwojazer": "Komiwojażer · W10", "schelling": "Model Schellinga · W10", "mozg": "Zbiorowy mózg · W10", "ustawienia": "Ustawienia prowadzącego · W10"}, "linki": [{"id": "sLink0", "hash": "mst", "label": "Połącz osiedla"}]};
 /* ═════════════════════ Narzędzia ═════════════════════ */
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -2122,7 +2229,126 @@ const Schelling = (() => {
   return { init, wyjscie: () => { stop(); rysuj(); }, _t: { G, plansza, wszyscyZli, ruch, miary, LIMIT, gra: () => gra } };
 })();
 
-const MODULY = { przeszukiwanie: Przeszukiwanie, labirynt: Labirynt, topo: Topo, dijkstra: Dijkstra, mst: MST, stopnie: Stopnie, komiwojazer: Komiwojazer, schelling: Schelling };
+/* ═════════════════════ 9. Zbiorowy mózg ═════════════════════ */
+const Mozg = (() => {
+  const N = 16, CEL = 3, P = 0.1, LIMIT = 300, PROBY = 300;
+  /* Rdzeń bez DOM */
+  function siec(t) {
+    const G = Array.from({ length: N }, () => new Set());
+    for (let a = 0; a < N; a++) for (let b = 0; b < a; b++) if (t === 'pelna' || a >> 2 === b >> 2) { G[a].add(b); G[b].add(a); }
+    if (t === 'mosty') for (let k = 0; k < 4; k++) { const a = 4 * k + 3, b = 4 * ((k + 1) % 4); G[a].add(b); G[b].add(a); }
+    return G;
+  }
+  const start = () => ({ w: Array.from({ length: N }, () => [0, 0]), r: 0, wiesci: [] });
+  const maks = (x) => Math.max(x[0], x[1]);
+  const ktory = (x) => x[0] === x[1] ? (Math.random() < 0.5 ? 0 : 1) : x[0] > x[1] ? 0 : 1;
+  const zna = (x, drog) => x[0] === CEL && (drog === 1 || x[1] === CEL);
+  function runda(S, L, drog, nas) {
+    S.r++; S.wiesci = [];
+    for (const v of tasuj([...Array(N).keys()])) {
+      const ja = S.w[v], u = L[v].length ? wybierz(L[v]) : v, on = S.w[u];
+      const d = drog === 1 ? 0 : ktory(ja), e = drog === 1 ? 0 : ktory(on);
+      if (on[e] > ja[d] && Math.random() < nas) { ja[e] = on[e]; S.wiesci.push([v, u]); }
+      else if (ja[d] === CEL) { if (on[e] > ja[e]) { ja[e] = on[e]; S.wiesci.push([v, u]); } }
+      else if (Math.random() < P) ja[d]++;
+    }
+  }
+  /* Czy coś jeszcze może się zmienić w sprawie odkrycia? */
+  function utknela(S, G, drog) {
+    if (S.w.some((x) => maks(x) < CEL)) return false;
+    for (let v = 0; v < N; v++) for (const u of G[v]) if ([0, 1].some((d) => d < drog && S.w[u][d] === CEL && S.w[v][d] < CEL)) return false;
+    return true;
+  }
+  function przebieg(G, drog, nas) {
+    const S = start(), L = G.map((s) => [...s]); let kto = 0;
+    while (S.r < LIMIT) { runda(S, L, drog, nas); const o = S.w.filter((x) => zna(x, drog)).length; if (o && !kto) kto = S.r; if (o === N || utknela(S, G, drog)) return { kto, wszyscy: o === N ? S.r : 0 }; }
+    return { kto, wszyscy: 0 };
+  }
+  function odl(G, s, bez) { const o = Array(N).fill(-1), Q = [s]; o[s] = 0; while (Q.length) { const v = Q.shift(); for (const u of G[v]) if (o[u] < 0 && !(bez && ((v === bez[0] && u === bez[1]) || (v === bez[1] && u === bez[0])))) { o[u] = o[v] + 1; Q.push(u); } } return o; }
+  /* Most, także lokalny (Granovetter): bez tej krawędzi odległość między końcami > 2 */
+  const most = (G, a, b) => { const o = odl(G, a, [a, b])[b]; return o < 0 || o > 2; };
+
+  let S, G, rodz = 'mosty', drog = 2, nas = 1, typ = null, wyb = null, gra = 0, os = [], linie = new Map();
+  const XY = Array.from({ length: N }, (_, v) => {
+    const k = v >> 2, i = v & 3, cx = [100, 300, 300, 100][k], cy = [100, 100, 300, 300][k], kat = [90, 180, 270, 0][i] + 90 * k + 9, R = 62;
+    return [cx + R * Math.cos(kat * Math.PI / 180), cy + R * Math.sin(kat * Math.PI / 180)];
+  });
+  const kl = (a, b) => Math.min(a, b) * N + Math.max(a, b);
+  const ile = () => G.reduce((s, x) => s + x.size, 0) / 2;
+  const NAZWY = { osobne: 'osobne grupy', mosty: 'grupy z mostami', pelna: 'wszyscy ze wszystkimi', wlasna: 'Twoja sieć' };
+  function rysujSiec() {
+    const g = $('#zmSvg .lin'); g.replaceChildren(); linie.clear(); $('#zmSvg').classList.toggle('gesta', ile() > 60);
+    for (let a = 0; a < N; a++) for (const b of G[a]) if (b > a) { const l = sv('line', { x1: XY[a][0], y1: XY[a][1], x2: XY[b][0], y2: XY[b][1], class: 'kr' + (most(G, a, b) ? ' most' : '') }); linie.set(kl(a, b), l); g.append(l); }
+    for (const b of $$('#zmSiec button')) b.setAttribute('aria-pressed', String(b.dataset.w === rodz));
+  }
+  const stanOs = (v) => { const x = S.w[v]; return zna(x, drog) ? 'odkrycie' : !maks(x) ? 'jeszcze bez pomysłu' : (x[0] === x[1] ? `A${x[0]} i B${x[1]}` : x[0] > x[1] ? 'A' + x[0] : 'B' + x[1]); };
+  function rysuj() {
+    let a = 0, b = 0, o = 0;
+    S.w.forEach((x, v) => {
+      const z = zna(x, drog), k = z ? 'AB' : !maks(x) ? '' : x[0] >= x[1] ? 'A' : 'B'; if (z) o++; else if (k === 'A') a++; else if (k === 'B') b++;
+      const e = os[v]; e.setAttribute('class', `os ${k}${wyb === v ? ' wyb' : ''}`); e.setAttribute('aria-label', `Osoba ${v + 1}, ${stanOs(v)}, kontakty: ${G[v].size}`);
+      $('circle', e).style.display = k === 'B' ? 'none' : ''; $('rect', e).style.display = k === 'B' ? '' : 'none';
+      $('text', e).textContent = z ? '★' : k ? k + maks(x) : '';
+    });
+    for (const l of linie.values()) l.classList.remove('wiesc'); for (const [v, u] of S.wiesci) linie.get(kl(v, u))?.classList.add('wiesc');
+    $('#zmR').textContent = S.r; $('#zmK').textContent = ile(); $('#zmA').textContent = a; $('#zmB').textContent = b; $('#zmO').textContent = `${o} z ${N}`;
+    $('#zmBst').hidden = $('#zmLegB').hidden = drog === 1;
+    const kon = o === N || utknela(S, G, drog) || S.r >= LIMIT;
+    $('#zmGraj').textContent = gra ? 'Zatrzymaj' : 'Uruchom'; $('#zmGraj').disabled = !gra && kon; $('#zmKrok').disabled = !!gra || kon;
+    $('#zmOs').textContent = wyb === null ? 'Wybierz dwie osoby, żeby dodać albo usunąć kontakt między nimi.' : `Osoba ${wyb + 1}: ${stanOs(wyb)}, stopień ${G[wyb].size}. Wybierz drugą osobę.`;
+    return { o, kon };
+  }
+  function napis(k, t, w = '') { const f = $('#zmFb'); f.className = 'fbline ' + k; f.textContent = t; $('#zmWyj').textContent = w; }
+  function koniec(o) {
+    if (o === N) return napis('dobrze', `Odkrycie zna cała szesnastka po ${S.r} ${odm(S.r, 'rundzie', 'rundach', 'rundach')}.`, drog === 2 ? 'Dwa pomysły dojrzały osobno i spotkały się w rozmowie dwóch osób.' : 'Przy jednym pomyśle liczy się głównie to, jak szybko krąży.');
+    if (o) return napis('', `Odkrycie zna tylko ${o} z ${N} osób.`, 'Do reszty nie prowadzi żadna krawędź, więc wiadomość tam nie dotrze.');
+    const A = S.w.some((x) => x[0] === CEL), B = S.w.some((x) => x[1] === CEL);
+    napis('zle', 'Odkrycia nie będzie.', A && B ? 'Są i A3, i B3, ale nie ma drogi, którą mogłyby się spotkać.' : `Wszyscy skończyli na ${A ? 'A3' : 'B3'}. Drugi pomysł przepadł, zanim dojrzał.`);
+  }
+  function stop() { clearTimeout(gra); gra = 0; }
+  function krok() { runda(S, G.map((s) => [...s]), drog, nas); const { o, kon } = rysuj(); if (kon) { stop(); rysuj(); koniec(o); } return kon; }
+  function petla() { if (!krok()) gra = setTimeout(petla, matchMedia('(prefers-reduced-motion: reduce)').matches ? 900 : 420); }
+  function nowa() { stop(); S = start(); napis('', ''); rysuj(); }
+  function ustaw(t) { rodz = t; G = siec(t); wyb = null; rysujSiec(); nowa(); }
+  function klik(v) {
+    if (wyb === null) wyb = v; else if (wyb === v) wyb = null;
+    else { const a = wyb; if (G[a].has(v)) { G[a].delete(v); G[v].delete(a); } else { G[a].add(v); G[v].add(a); } wyb = null; rodz = 'wlasna'; rysujSiec(); nowa(); return; }
+    rysuj();
+  }
+  async function porownaj() {
+    const b = $('#zmPor'), D = drog, Q = nas, w = [], lista = ['osobne', 'mosty', 'pelna']; if (rodz === 'wlasna') lista.push('wlasna');
+    b.disabled = true;
+    for (const t of lista) {
+      const H = t === 'wlasna' ? G.map((s) => new Set(s)) : siec(t); let k = 0, su = 0, ws = 0; $('#zmPorOp').textContent = `Liczę: ${NAZWY[t]}…`;
+      for (let i = 0; i < PROBY; i++) { if (i % 25 === 0) await new Promise((r) => setTimeout(r)); const x = przebieg(H, D, Q); if (x.kto) k++; if (x.wszyscy) { ws++; su += x.wszyscy; } }
+      w.push({ t, odk: k / PROBY, sr: ws ? su / ws : null, ws: ws / PROBY });
+    }
+    b.disabled = false; b.textContent = 'Porównaj jeszcze raz';
+    const naj = Math.max(...w.map((x) => x.sr || 0)), h = $('#zmWyk'); h.replaceChildren();
+    $('#zmPorT').textContent = (D === 2 ? 'Zadanie złożone: w ilu próbach na sto ktoś doszedł do odkrycia' : 'Zadanie proste: po ilu rundach odkrycie znali wszyscy (średnio, mniej znaczy szybciej)') + (Q < 1 ? `. Lepszy pomysł przejmują ${Q === 0.5 ? 'w połowie rozmów' : 'w co piątej rozmowie'}.` : '.');
+    for (const x of w) { const u = D === 2 ? x.odk : (x.sr || 0) / naj, i = el('i'); i.style.width = 100 * u + '%'; h.append(el('span', { class: 'et', text: NAZWY[x.t] }), el('div', { class: 'tor' }, i), el('b', { text: D === 2 ? `${Math.round(100 * x.odk)}%` : x.ws === 1 ? ulamek(x.sr) : x.ws ? `${ulamek(x.sr)}*` : 'nigdy' })); }
+    let t = '';
+    if (D === 2) { const best = w.slice(0, 3).reduce((x, y) => y.odk > x.odk ? y : x); t = `Z trzech gotowych sieci najczęściej: ${NAZWY[best.t]}.` + (typ ? (typ === best.t ? ' Dobry typ!' : ` Twój typ: ${NAZWY[typ]}.`) : '');
+      if (w[3]) t += w[3].odk > w[1].odk + 0.08 ? ' Twoja sieć jest lepsza od gotowych mostów.' : w[3].odk < w[1].odk - 0.08 ? ' Twoja sieć wypadła słabiej niż grupy z mostami.' : ' Twoja sieć i grupy z mostami wypadły prawie tak samo; przy 300 próbach różnica do kilku punktów to może być przypadek.'; }
+    else { t = 'Teraz nie trzeba niczego łączyć, więc liczy się szybkość.'; if (w.some((x) => x.ws < 1)) t += ' Gwiazdka lub „nigdy”: nie we wszystkich próbach wiadomość dotarła do każdego.'; }
+    $('#zmPorOp').textContent = t;
+  }
+  function init() {
+    const svg = $('#zmSvg'); svg.append(sv('g', { class: 'lin' }));
+    XY.forEach(([x, y], v) => {
+      const e = sv('g', { class: 'os', tabindex: 0, role: 'button' }); e.append(sv('circle', { cx: x, cy: y, r: 18 }), sv('rect', { x: x - 17, y: y - 17, width: 34, height: 34, rx: 3 }), sv('text', { x, y: y + 5.5 }));
+      e.addEventListener('click', () => klik(v)); e.addEventListener('keydown', (z) => { if (z.key === 'Enter' || z.key === ' ') { z.preventDefault(); klik(v); } }); os.push(e); svg.append(e);
+    });
+    seg($('#zmTyp'), (w) => { typ = w; }); seg($('#zmSiec'), ustaw);
+    seg($('#zmZad'), (w) => { drog = +w; nowa(); }); seg($('#zmNas'), (w) => { nas = +w; nowa(); });
+    $('#zmGraj').addEventListener('click', () => { if (gra) { stop(); rysuj(); } else { gra = 1; napis('', ''); petla(); } });
+    $('#zmKrok').addEventListener('click', krok); $('#zmNowa').addEventListener('click', nowa); $('#zmPor').addEventListener('click', porownaj);
+    ustaw('mosty');
+  }
+  return { init, wyjscie: () => { stop(); rysuj(); }, _t: { siec, przebieg, most, stan: () => ({ S, G, rodz, gra }) } };
+})();
+
+const MODULY = { przeszukiwanie: Przeszukiwanie, labirynt: Labirynt, topo: Topo, dijkstra: Dijkstra, mst: MST, stopnie: Stopnie, komiwojazer: Komiwojazer, schelling: Schelling, mozg: Mozg };
 
 /* ═════════════════════ Ustawienia prowadzącego ═════════════════════ */
 const Ustawienia = (() => {
@@ -2488,7 +2714,7 @@ nawiguj();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(rysuj);
   }
   init();
-})({"pdf": "slajdy/W10.pdf", "slajdy": {"6": "Graf", "7": "Graf w Pythonie: listy sąsiedztwa", "9": "Przeszukiwanie wszerz (BFS)", "10": "Przeszukiwanie w głąb (DFS)", "11": "Zastosowania BFS i DFS", "12": "Sortowanie topologiczne", "15": "Sześć stopni oddalenia", "17": "Algorytm Dijkstry: idea", "18": "Dijkstra w Pythonie", "19": "Śledzenie Dijkstry", "20": "Kontrprzykład: ujemna waga", "23": "Drzewo rozpinające", "24": "Algorytm Kruskala", "25": "Algorytm Prima", "26": "Częsty błąd: MST to nie najkrótsze ścieżki", "27": "Łatwe i trudne: MST a komiwojażer"}, "mod": {"dijkstra": "Dijkstra krok po kroku", "labirynt": "Labirynt", "mst": "Połącz osiedla", "przeszukiwanie": "BFS i DFS krok po kroku", "topo": "Plan badania", "schelling": "Model Schellinga"}, "korzen": "graf", "puste": ["bfs", "dfs", "dijkstra", "mst", "topo", "najkr"], "W": {"graf": {"x": 500, "y": 45, "l": ["Graf", "(wierzchołki, krawędzie)"], "r": ["graf"], "slajdy": [6], "mod": ["przeszukiwanie"], "def": "Wierzchołki połączone krawędziami, skierowanymi albo nie, z wagami albo bez. Model sieci dróg, znajomości, zależności.", "ks": ["p6"]}, "listy": {"x": 860, "y": 45, "l": ["Listy sąsiedztwa", "O(V + E) pamięci"], "r": ["list", "sasiedztw"], "slajdy": [7], "mod": ["przeszukiwanie"], "def": "W Pythonie słownik: wierzchołek → lista sąsiadów. Zajmuje pamięć proporcjonalną do liczby wierzchołków i krawędzi.", "ks": ["p7"]}, "bfs": {"x": 160, "y": 170, "l": ["BFS", "(kolejka, warstwami)"], "r": ["bfs", "wszerz"], "slajdy": [9, 11], "mod": ["przeszukiwanie", "labirynt"], "def": "Przeszukiwanie wszerz: kolejka FIFO, odwiedza wierzchołki warstwami według odległości od startu. Czas O(V + E).", "ks": ["p9"]}, "dfs": {"x": 400, "y": 170, "l": ["DFS", "(stos, w głąb)"], "r": ["dfs", "w glab"], "slajdy": [10, 11], "mod": ["przeszukiwanie", "labirynt"], "def": "Przeszukiwanie w głąb: stos albo rekurencja, idzie jak najdalej i wraca. Czas O(V + E).", "ks": ["p10"]}, "dijkstra": {"x": 640, "y": 170, "l": ["Algorytm Dijkstry"], "r": ["dijkstr"], "slajdy": [17, 18, 19], "mod": ["dijkstra"], "def": "Najkrótsze ścieżki z jednego źródła w grafie ważonym. Zawsze rozwija najbliższy nieodwiedzony wierzchołek; z kopcem działa w czasie O((V + E) log V).", "ks": ["p17", "pb4"]}, "mst": {"x": 870, "y": 170, "l": ["Minimalne drzewo", "rozpinające (MST)"], "r": ["drzewo rozpinaj", "rozpinaj", "mst"], "slajdy": [23, 26], "mod": ["mst"], "def": "Najtańszy zbiór krawędzi łączący wszystkie wierzchołki, bez cykli. To nie to samo co najkrótsze ścieżki z jednego miejsca.", "ks": ["p23"]}, "najkr": {"x": 400, "y": 430, "l": ["Najkrótsze ścieżki"], "r": ["najkrotsz", "sciezk", "odleglosc"], "slajdy": [9, 17], "mod": ["dijkstra", "przeszukiwanie"], "def": "BFS daje je w liczbie krawędzi, Dijkstra — w sumie wag.", "ks": ["p17", "pb4"]}, "milgram": {"x": 140, "y": 430, "l": ["Sześć stopni", "oddalenia"], "r": ["szesc stopni", "milgram", "maly swiat"], "slajdy": [15], "mod": [], "def": "Travers i Milgram (1969): udane łańcuchy listów miały średnio 5,2 pośrednika. Uczestnicy działali zachłannie, znając tylko znajomych — to nie BFS.", "ks": ["p15"]}, "topo": {"x": 400, "y": 300, "l": ["Sortowanie", "topologiczne"], "r": ["topolog"], "slajdy": [12], "mod": ["topo"], "def": "Kolejność zadań zgodna z zależnościami (graf skierowany bez cykli). Daje ją np. DFS: wierzchołek trafia na listę, gdy skończymy jego następników.", "ks": ["p12"]}, "wagi": {"x": 640, "y": 300, "l": ["Wagi nieujemne"], "r": ["nieujemn", "ujemn", "wag"], "slajdy": [20], "mod": ["dijkstra"], "def": "Z ujemną wagą Dijkstra może dać zły wynik, bo zakłada, że dłuższa ścieżka nie stanie się później krótsza.", "ks": ["p20", "pb4"]}, "kp": {"x": 870, "y": 300, "l": ["Kruskal i Prim", "(zachłannie, W7)"], "r": ["kruskal", "prim"], "slajdy": [24, 25], "mod": ["mst"], "def": "Kruskal dodaje najtańsze krawędzie, które nie tworzą cyklu; Prim rozrasta drzewo od jednego wierzchołka. Oba są zachłanne i dają optimum.", "ks": ["p24", "p25", "pb5"]}, "tsp": {"x": 870, "y": 430, "l": ["Komiwojażer", "(P vs NP)"], "r": ["komiwojazer", "tsp", "p vs np", "np"], "slajdy": [27], "mod": [], "def": "Najkrótsza trasa przez wszystkie miasta z powrotem. Nie znamy algorytmu wielomianowego; czy istnieje — to otwarty problem P vs NP.", "ks": ["p27"]}, "skladowe": {"x": 160, "y": 45, "l": ["Spójne składowe"], "r": ["skladow"], "slajdy": [11], "mod": ["przeszukiwanie"], "ks": ["p11", "pb1"], "def": "Osobne „kawałki” grafu: między wierzchołkami jednej składowej zawsze jest ścieżka, między różnymi składowymi nie ma żadnej. Uruchamiasz BFS albo DFS z każdego nieodwiedzonego jeszcze wierzchołka i liczysz uruchomienia."}, "siec": {"x": 500, "y": -80, "l": ["Sieć objawów", "(psychologia)"], "r": ["siec objaw", "sieci objaw", "objawow", "sieciow"], "slajdy": [], "mod": [], "ks": ["pb1"], "poza": true, "def": "Podejście sieciowe do psychopatologii: objawy są wierzchołkami, a krawędzie związkami między nimi. Krawędź opisuje związek po uwzględnieniu pozostałych objawów, a nie kierunek wpływu."}, "stopien": {"x": 860, "y": -80, "l": ["Stopień wierzchołka"], "r": ["stopien", "stopnia"], "slajdy": [], "mod": [], "ks": ["pb1"], "poza": true, "def": "Liczba sąsiadów wierzchołka. Objaw o najwyższym stopniu bywa nazywany centralnym, ale wysoki stopień nie dowodzi, że jest przyczyną innych."}, "artykul": {"x": 160, "y": -80, "l": ["Punkt artykulacji", "(objaw pomostowy)"], "r": ["artykulac", "pomost"], "slajdy": [], "mod": [], "ks": ["pb1"], "poza": true, "def": "Wierzchołek, którego usunięcie rozspaja graf. W przykładzie z podręcznika jest nim bezsenność: łączy objawy depresyjne z lękowymi, dlatego mówi się o objawie pomostowym."}, "poprz": {"x": 400, "y": 565, "l": ["Drzewo najkrótszych", "ścieżek (poprzednicy)"], "r": ["poprzedni", "drzewo najkrotsz"], "slajdy": [], "mod": ["dijkstra"], "ks": ["pb4"], "poza": true, "def": "Przy każdej poprawie odległości zapamiętujesz poprzednika, czyli skąd przyszła lepsza droga. Trasę odczytujesz od celu do startu. To inne drzewo niż MST: liczą się odległości od startu, a nie suma wszystkich krawędzi."}, "astar": {"x": 640, "y": 430, "l": ["Algorytm A*"], "r": ["algorytm a", "a star", "a gwiazd"], "slajdy": [], "mod": [], "ks": ["pb4"], "poza": true, "def": "Odmiana algorytmu Dijkstry używana w nawigacji. Dokłada do odległości oszacowanie, ile zostało do celu, np. w linii prostej, więc szuka głównie w stronę celu.", "rw": ["a"]}, "uf": {"x": 640, "y": 565, "l": ["Zbiory rozłączne", "(union–find)"], "r": ["rozlaczn", "union", "find"], "slajdy": [], "mod": ["mst"], "ks": ["pb5"], "poza": true, "def": "Każdy „kawałek” lasu ma przedstawiciela. Jeśli oba końce krawędzi mają tego samego, krawędź utworzyłaby cykl i Kruskal ją pomija."}, "dwudz": {"x": 500, "y": -205, "l": ["Graf dwudzielny", "(słuchacze i piosenki)"], "r": ["dwudzieln"], "ks": ["pb3"], "slajdy": [], "mod": [], "poza": true, "def": "Wierzchołki są dwóch rodzajów, a krawędzie łączą tylko różne rodzaje, np. słuchacza z piosenką, której słuchał."}, "filtr": {"x": 860, "y": -205, "l": ["Filtrowanie", "społecznościowe"], "r": ["filtrowan", "spolecznosciow"], "ks": ["pb3"], "slajdy": [], "mod": [], "poza": true, "def": "Poleca to, czego słuchają osoby podobne do Ciebie. Liczy w grafie drogi o trzech krawędziach: Ty, wspólna piosenka, inny słuchacz, nowa piosenka."}, "schelling": {"x": 400, "y": 690, "l": ["Model Schellinga"], "r": ["schelling"], "ks": ["pb2"], "slajdy": [], "mod": ["schelling"], "poza": true, "def": "Każdy przenosi się, gdy podobnych sąsiadów ma mniej, niż wynosi próg. Już przy łagodnym progu 30% powstają wyraźne podziały. Model pokazuje, co wystarczy do podziału, a nie co naprawdę podzieliło miasto."}, "emerg": {"x": 140, "y": 565, "l": ["Emergencja", "(wyłanianie się)"], "r": ["emergenc", "wylani"], "ks": ["pb2"], "slajdy": [], "mod": ["schelling"], "poza": true, "def": "Własność całości, której nie widać w regule dla jednej osoby. Podziału w modelu Schellinga nikt nie chciał ani nie planował, a krótkie łańcuchy znajomości są własnością całej sieci."}}, "K": [["graf", "listy", "zapisujemy jako"], ["graf", "bfs", "przeszukujemy", {"e": [-30, -8]}], ["graf", "dfs", "lub", {"e": [-8, 0]}], ["graf", "dijkstra", "z wagami", {"e": [16, 0]}], ["graf", "mst", "połączymy\nnajtaniej przez", {"t": 0.6, "e": [16, -16]}], ["bfs", "najkr", "wyznacza\n(w krawędziach)", {"t": 0.4, "e": [-40, 0]}], ["dijkstra", "najkr", "wyznacza\n(w wagach)", {"t": 0.65, "e": [44, 0]}], ["milgram", "najkr", "szuka zachłannie"], ["dfs", "topo", "daje"], ["dijkstra", "wagi", "wymaga"], ["kp", "mst", "budują"], ["kp", "tsp", "nie rozwiążą"], ["graf", "skladowe", "dzieli się na"], ["bfs", "skladowe", "znajduje"], ["graf", "siec", "opisuje np."], ["siec", "stopien", "wyróżnia objawy przez"], ["siec", "artykul", "może mieć"], ["artykul", "skladowe", "po usunięciu\nzwiększa liczbę"], ["najkr", "poprz", "odczytujemy z"], ["dijkstra", "astar", "ma odmianę", {"k": -175, "t": 0.62, "e": [4, 0]}], ["kp", "uf", "Kruskal sprawdza\ncykle przez", {"t": 0.72, "e": [18, 6]}], ["filtr", "dwudz", "liczy drogi w"], ["filtr", "stopien", "chętniej poleca\nto, co ma duży"], ["schelling", "emerg", "jest przykładem"], ["milgram", "emerg", "też są\nprzykładem"]], "ksiazka": "skrypt/w10.html", "ksT": {"p6": "Graf", "p7": "Graf w Pythonie", "p9": "Przeszukiwanie wszerz (BFS)", "p10": "Przeszukiwanie w głąb (DFS)", "p17": "Algorytm Dijkstry", "pb4": "Którędy jechać i dlaczego Dijkstra się nie myli", "p23": "Drzewo rozpinające", "p15": "Sześć stopni oddalenia", "p12": "Sortowanie topologiczne", "p20": "Ujemna waga", "p24": "Algorytm Kruskala", "p25": "Algorytm Prima", "pb5": "Kruskal w Pythonie: zbiory rozłączne", "p27": "Łatwe i trudne problemy", "p11": "Zastosowania", "pb1": "Sieci w psychologii: stopień, odległość i składowe", "pb3": "Droga piosenki: co polecić dalej?", "pb2": "Dla chętnych: model Schellinga, czyli podział, którego nikt nie planował"}, "widok": {"calosc": "0 -250 1000 990", "wyklad": "0 0 1000 480"}});
+})({"pdf": "slajdy/W10.pdf", "slajdy": {"6": "Graf", "7": "Graf w Pythonie: listy sąsiedztwa", "9": "Przeszukiwanie wszerz (BFS)", "10": "Przeszukiwanie w głąb (DFS)", "11": "Zastosowania BFS i DFS", "12": "Sortowanie topologiczne", "15": "Sześć stopni oddalenia", "17": "Algorytm Dijkstry: idea", "18": "Dijkstra w Pythonie", "19": "Śledzenie Dijkstry", "20": "Kontrprzykład: ujemna waga", "23": "Drzewo rozpinające", "24": "Algorytm Kruskala", "25": "Algorytm Prima", "26": "Częsty błąd: MST to nie najkrótsze ścieżki", "27": "Łatwe i trudne: MST a komiwojażer"}, "mod": {"dijkstra": "Dijkstra krok po kroku", "labirynt": "Labirynt", "mst": "Połącz osiedla", "przeszukiwanie": "BFS i DFS krok po kroku", "topo": "Plan badania", "schelling": "Model Schellinga", "mozg": "Zbiorowy mózg"}, "korzen": "graf", "puste": ["bfs", "dfs", "dijkstra", "mst", "topo", "najkr"], "W": {"graf": {"x": 500, "y": 45, "l": ["Graf", "(wierzchołki, krawędzie)"], "r": ["graf"], "slajdy": [6], "mod": ["przeszukiwanie"], "def": "Wierzchołki połączone krawędziami, skierowanymi albo nie, z wagami albo bez. Model sieci dróg, znajomości, zależności.", "ks": ["p6"]}, "listy": {"x": 860, "y": 45, "l": ["Listy sąsiedztwa", "O(V + E) pamięci"], "r": ["list", "sasiedztw"], "slajdy": [7], "mod": ["przeszukiwanie"], "def": "W Pythonie słownik: wierzchołek → lista sąsiadów. Zajmuje pamięć proporcjonalną do liczby wierzchołków i krawędzi.", "ks": ["p7"]}, "bfs": {"x": 160, "y": 170, "l": ["BFS", "(kolejka, warstwami)"], "r": ["bfs", "wszerz"], "slajdy": [9, 11], "mod": ["przeszukiwanie", "labirynt"], "def": "Przeszukiwanie wszerz: kolejka FIFO, odwiedza wierzchołki warstwami według odległości od startu. Czas O(V + E).", "ks": ["p9"]}, "dfs": {"x": 400, "y": 170, "l": ["DFS", "(stos, w głąb)"], "r": ["dfs", "w glab"], "slajdy": [10, 11], "mod": ["przeszukiwanie", "labirynt"], "def": "Przeszukiwanie w głąb: stos albo rekurencja, idzie jak najdalej i wraca. Czas O(V + E).", "ks": ["p10"]}, "dijkstra": {"x": 640, "y": 170, "l": ["Algorytm Dijkstry"], "r": ["dijkstr"], "slajdy": [17, 18, 19], "mod": ["dijkstra"], "def": "Najkrótsze ścieżki z jednego źródła w grafie ważonym. Zawsze rozwija najbliższy nieodwiedzony wierzchołek; z kopcem działa w czasie O((V + E) log V).", "ks": ["p17", "pb5"]}, "mst": {"x": 870, "y": 170, "l": ["Minimalne drzewo", "rozpinające (MST)"], "r": ["drzewo rozpinaj", "rozpinaj", "mst"], "slajdy": [23, 26], "mod": ["mst"], "def": "Najtańszy zbiór krawędzi łączący wszystkie wierzchołki, bez cykli. To nie to samo co najkrótsze ścieżki z jednego miejsca.", "ks": ["p23"]}, "najkr": {"x": 400, "y": 430, "l": ["Najkrótsze ścieżki"], "r": ["najkrotsz", "sciezk", "odleglosc"], "slajdy": [9, 17], "mod": ["dijkstra", "przeszukiwanie"], "def": "BFS daje je w liczbie krawędzi, Dijkstra — w sumie wag.", "ks": ["p17", "pb5"]}, "milgram": {"x": 140, "y": 430, "l": ["Sześć stopni", "oddalenia"], "r": ["szesc stopni", "milgram", "maly swiat"], "slajdy": [15], "mod": [], "def": "Travers i Milgram (1969): udane łańcuchy listów miały średnio 5,2 pośrednika. Uczestnicy działali zachłannie, znając tylko znajomych — to nie BFS.", "ks": ["p15"]}, "topo": {"x": 400, "y": 300, "l": ["Sortowanie", "topologiczne"], "r": ["topolog"], "slajdy": [12], "mod": ["topo"], "def": "Kolejność zadań zgodna z zależnościami (graf skierowany bez cykli). Daje ją np. DFS: wierzchołek trafia na listę, gdy skończymy jego następników.", "ks": ["p12"]}, "wagi": {"x": 640, "y": 300, "l": ["Wagi nieujemne"], "r": ["nieujemn", "ujemn", "wag"], "slajdy": [20], "mod": ["dijkstra"], "def": "Z ujemną wagą Dijkstra może dać zły wynik, bo zakłada, że dłuższa ścieżka nie stanie się później krótsza.", "ks": ["p20", "pb5"]}, "kp": {"x": 870, "y": 300, "l": ["Kruskal i Prim", "(zachłannie, W7)"], "r": ["kruskal", "prim"], "slajdy": [24, 25], "mod": ["mst"], "def": "Kruskal dodaje najtańsze krawędzie, które nie tworzą cyklu; Prim rozrasta drzewo od jednego wierzchołka. Oba są zachłanne i dają optimum.", "ks": ["p24", "p25", "pb6"]}, "tsp": {"x": 870, "y": 430, "l": ["Komiwojażer", "(P vs NP)"], "r": ["komiwojazer", "tsp", "p vs np", "np"], "slajdy": [27], "mod": [], "def": "Najkrótsza trasa przez wszystkie miasta z powrotem. Nie znamy algorytmu wielomianowego; czy istnieje — to otwarty problem P vs NP.", "ks": ["p27"]}, "skladowe": {"x": 160, "y": 45, "l": ["Spójne składowe"], "r": ["skladow"], "slajdy": [11], "mod": ["przeszukiwanie"], "ks": ["p11", "pb1"], "def": "Osobne „kawałki” grafu: między wierzchołkami jednej składowej zawsze jest ścieżka, między różnymi składowymi nie ma żadnej. Uruchamiasz BFS albo DFS z każdego nieodwiedzonego jeszcze wierzchołka i liczysz uruchomienia."}, "siec": {"x": 500, "y": -80, "l": ["Sieć objawów", "(psychologia)"], "r": ["siec objaw", "sieci objaw", "objawow", "sieciow"], "slajdy": [], "mod": [], "ks": ["pb1"], "poza": true, "def": "Podejście sieciowe do psychopatologii: objawy są wierzchołkami, a krawędzie związkami między nimi. Krawędź opisuje związek po uwzględnieniu pozostałych objawów, a nie kierunek wpływu."}, "stopien": {"x": 860, "y": -80, "l": ["Stopień wierzchołka"], "r": ["stopien", "stopnia"], "slajdy": [], "mod": [], "ks": ["pb1"], "poza": true, "def": "Liczba sąsiadów wierzchołka. Objaw o najwyższym stopniu bywa nazywany centralnym, ale wysoki stopień nie dowodzi, że jest przyczyną innych."}, "artykul": {"x": 160, "y": -80, "l": ["Punkt artykulacji", "(objaw pomostowy)"], "r": ["artykulac", "pomost"], "slajdy": [], "mod": [], "ks": ["pb1"], "poza": true, "def": "Wierzchołek, którego usunięcie rozspaja graf. W przykładzie z podręcznika jest nim bezsenność: łączy objawy depresyjne z lękowymi, dlatego mówi się o objawie pomostowym."}, "poprz": {"x": 400, "y": 565, "l": ["Drzewo najkrótszych", "ścieżek (poprzednicy)"], "r": ["poprzedni", "drzewo najkrotsz"], "slajdy": [], "mod": ["dijkstra"], "ks": ["pb5"], "poza": true, "def": "Przy każdej poprawie odległości zapamiętujesz poprzednika, czyli skąd przyszła lepsza droga. Trasę odczytujesz od celu do startu. To inne drzewo niż MST: liczą się odległości od startu, a nie suma wszystkich krawędzi."}, "astar": {"x": 640, "y": 430, "l": ["Algorytm A*"], "r": ["algorytm a", "a star", "a gwiazd"], "slajdy": [], "mod": [], "ks": ["pb5"], "poza": true, "def": "Odmiana algorytmu Dijkstry używana w nawigacji. Dokłada do odległości oszacowanie, ile zostało do celu, np. w linii prostej, więc szuka głównie w stronę celu.", "rw": ["a"]}, "uf": {"x": 640, "y": 565, "l": ["Zbiory rozłączne", "(union–find)"], "r": ["rozlaczn", "union", "find"], "slajdy": [], "mod": ["mst"], "ks": ["pb6"], "poza": true, "def": "Każdy „kawałek” lasu ma przedstawiciela. Jeśli oba końce krawędzi mają tego samego, krawędź utworzyłaby cykl i Kruskal ją pomija."}, "dwudz": {"x": 500, "y": -205, "l": ["Graf dwudzielny", "(słuchacze i piosenki)"], "r": ["dwudzieln"], "ks": ["pb4"], "slajdy": [], "mod": [], "poza": true, "def": "Wierzchołki są dwóch rodzajów, a krawędzie łączą tylko różne rodzaje, np. słuchacza z piosenką, której słuchał."}, "filtr": {"x": 860, "y": -205, "l": ["Filtrowanie", "społecznościowe"], "r": ["filtrowan", "spolecznosciow"], "ks": ["pb4"], "slajdy": [], "mod": [], "poza": true, "def": "Poleca to, czego słuchają osoby podobne do Ciebie. Liczy w grafie drogi o trzech krawędziach: Ty, wspólna piosenka, inny słuchacz, nowa piosenka."}, "schelling": {"x": 400, "y": 690, "l": ["Model Schellinga"], "r": ["schelling"], "ks": ["pb2"], "slajdy": [], "mod": ["schelling"], "poza": true, "def": "Każdy przenosi się, gdy podobnych sąsiadów ma mniej, niż wynosi próg. Już przy łagodnym progu 30% powstają wyraźne podziały. Model pokazuje, co wystarczy do podziału, a nie co naprawdę podzieliło miasto."}, "emerg": {"x": 140, "y": 565, "l": ["Emergencja", "(wyłanianie się)"], "r": ["emergenc", "wylani"], "ks": ["pb2"], "slajdy": [], "mod": ["schelling"], "poza": true, "def": "Własność całości, której nie widać w regule dla jednej osoby. Podziału w modelu Schellinga nikt nie chciał ani nie planował, a krótkie łańcuchy znajomości są własnością całej sieci."}, "mozg": {"x": 500, "y": -330, "l": ["Zbiorowy mózg", "(wiedza krąży po grafie)"], "r": ["zbiorow mozg"], "rw": ["mozg"], "ks": ["pb3"], "slajdy": [], "mod": ["mozg"], "poza": true, "def": "Społeczeństwo i jego sieci kontaktów, po których krążą pomysły. Nowe wynalazki często składają się z części, które już ktoś znał. To metafora: społeczeństwo niczego nie przeżywa."}, "most": {"x": 160, "y": -205, "l": ["Most", "(słabe więzi)"], "r": ["most", "slab wiez"], "rw": ["wiez"], "ks": ["pb3"], "slajdy": [], "mod": ["mozg"], "poza": true, "def": "Krawędź, której usunięcie rozspaja graf. W sieciach znajomości prawie nigdy nie jest nią bliska przyjaźń. Mostami, częściej lokalnymi, bywają słabe więzi, które przynoszą wiadomości z innej części sieci."}, "cytow": {"x": 860, "y": -330, "l": ["Sieć cytowań"], "r": ["siec cytowan"], "rw": ["cytowan"], "ks": ["pb3"], "slajdy": [], "mod": [], "poza": true, "def": "Graf skierowany: krawędź prowadzi od pracy do tej, na którą się ona powołuje. Praktycznie nie ma cykli, więc można go uporządkować topologicznie. Wiele ścieżek do jednego badania to wciąż jeden dowód."}}, "K": [["graf", "listy", "zapisujemy jako"], ["graf", "bfs", "przeszukujemy", {"e": [-30, -8]}], ["graf", "dfs", "lub", {"e": [-8, 0]}], ["graf", "dijkstra", "z wagami", {"e": [16, 0]}], ["graf", "mst", "połączymy\nnajtaniej przez", {"t": 0.6, "e": [16, -16]}], ["bfs", "najkr", "wyznacza\n(w krawędziach)", {"t": 0.4, "e": [-40, 0]}], ["dijkstra", "najkr", "wyznacza\n(w wagach)", {"t": 0.65, "e": [44, 0]}], ["milgram", "najkr", "szuka zachłannie"], ["dfs", "topo", "daje"], ["dijkstra", "wagi", "wymaga"], ["kp", "mst", "budują"], ["kp", "tsp", "nie rozwiążą"], ["graf", "skladowe", "dzieli się na"], ["bfs", "skladowe", "znajduje"], ["graf", "siec", "opisuje np."], ["siec", "stopien", "wyróżnia objawy przez"], ["siec", "artykul", "może mieć"], ["artykul", "skladowe", "po usunięciu\nzwiększa liczbę"], ["najkr", "poprz", "odczytujemy z"], ["dijkstra", "astar", "ma odmianę", {"k": -175, "t": 0.62, "e": [4, 0]}], ["kp", "uf", "Kruskal sprawdza\ncykle przez", {"t": 0.72, "e": [18, 6]}], ["filtr", "dwudz", "liczy drogi w"], ["filtr", "stopien", "chętniej poleca\nto, co ma duży"], ["schelling", "emerg", "jest przykładem"], ["milgram", "emerg", "też są\nprzykładem"], ["mozg", "most", "łączy grupy przez"], ["mozg", "cytow", "w nauce\nwidać go jako"], ["most", "artykul", "krawędziowy\nodpowiednik"]], "ksiazka": "skrypt/w10.html", "ksT": {"p6": "Graf", "p7": "Graf w Pythonie", "p9": "Przeszukiwanie wszerz (BFS)", "p10": "Przeszukiwanie w głąb (DFS)", "p17": "Algorytm Dijkstry", "pb5": "Którędy jechać i dlaczego Dijkstra się nie myli", "p23": "Drzewo rozpinające", "p15": "Sześć stopni oddalenia", "p12": "Sortowanie topologiczne", "p20": "Ujemna waga", "p24": "Algorytm Kruskala", "p25": "Algorytm Prima", "pb6": "Kruskal w Pythonie: zbiory rozłączne", "p27": "Łatwe i trudne problemy", "p11": "Zastosowania", "pb1": "Sieci w psychologii: stopień, odległość i składowe", "pb4": "Droga piosenki: co polecić dalej?", "pb2": "Dla chętnych: model Schellinga, czyli podział, którego nikt nie planował", "pb3": "Dla chętnych: zbiorowy mózg, czyli wiedza, która krąży po grafie"}, "widok": {"calosc": "0 -375 1000 1115", "wyklad": "0 0 1000 480"}});
 </script>
 </body>
 </html>
