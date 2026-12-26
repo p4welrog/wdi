@@ -477,6 +477,17 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 .pulapka .pul-zr { color: var(--muted); font-size: .86rem; margin-top: 4px; }
 .pulapka code { font-family: var(--mono); font-size: .88em; background: var(--surface); border-radius: 4px; padding: 0 4px; white-space: nowrap; }
 @media (max-width: 480px) { .pulapka .ax-postac { width: 42px; } }
+
+/* ───────── W6: dokąd zmierza krzywa ───────── */
+.kzwyk svg { display: block; width: 100%; max-width: 720px; height: auto; margin: 10px 0 4px; }
+.kzwyk text { font-family: var(--font); font-size: 14px; fill: var(--text); }
+.kzwyk .os { stroke: var(--muted); stroke-width: 1.5; } .kzwyk .siatka { stroke: var(--grid); }
+.kzwyk .dane { fill: var(--s1); } .kzwyk .typ { fill: var(--surface); stroke: var(--s2); stroke-width: 3; }
+.kzwyk .l1, .kzwyk .l2, .kzwyk .l3, .kzwyk .l4 { fill: none; stroke-width: 3; stroke-linejoin: round; }
+.kzwyk .l1 { stroke: var(--s1); } .kzwyk .l2 { stroke: var(--s2); } .kzwyk .l3 { stroke: var(--muted); stroke-width: 2; stroke-dasharray: 7 5; } .kzwyk .l4 { stroke: var(--muted); stroke-width: 1.5; }
+.kzwyk .pole { fill: var(--accent-soft); } #kzRys svg { cursor: crosshair; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.kzpola { display: flex; flex-wrap: wrap; gap: 8px 12px; margin: 8px 0; } .kzpola label { display: grid; gap: 2px; font-size: .88rem; } .kzpola input { width: 6.4em; font: inherit; padding: 6px 8px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--text); }
+.kzleg { display: flex; flex-wrap: wrap; gap: 4px 18px; } .kzleg svg { vertical-align: 3px; margin-right: 5px; }
 </style>
 </head>
 <body>
@@ -494,6 +505,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
     <a href="#wzrost">3. Wyścig wzrostu</a>
     <a href="#binarne">4. Binarne krok po kroku</a>
     <a href="#slownik">5. Słownik w głowie</a>
+    <a href="#krzywa">6. Dokąd zmierza krzywa?</a>
   </nav>
 </header>
 
@@ -518,6 +530,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
     <a class="tile" href="#wzrost"><span class="num">3</span><h3>Wyścig wzrostu</h3><p>Ile operacji i ile czasu dla log n, n, n log n, n² i 2ⁿ? Do tego licznik kroków obu wersji NWD dla dowolnych liczb i najgorszy przypadek: liczby Fibonacciego.</p><div class="meta">ok. 7 min · slajdy od „Odejmowania czy reszty?” do „Mini-zadania: policz kroki”</div></a>
     <a class="tile" href="#binarne"><span class="num">4</span><h3>Binarne krok po kroku</h3><p>Wyszukiwanie binarne na tablicy: lewy, prawy, środek i tabela śledzenia jak na slajdzie. Niezmiennik pętli sprawdzany po każdym obiegu. Przełącz na wersje z błędem „o jeden” i znajdź dane, na których zawodzą.</p><div class="meta">ok. 8 min · slajdy od „Wyszukiwania binarnego: idei” do „Częstych błędów”</div></a>
     <a class="tile" href="#slownik"><span class="num">5</span><h3>Słownik w głowie</h3><p>Znajdź liczbę na półce z tysiącem posortowanych tomów, otwierając jak najmniej. Porównaj się z wyszukiwaniem binarnym i interpolacyjnym — i zobacz, kiedy ludzka intuicja zawodzi.</p><div class="meta">ok. 8 min · slajdy „Ile obiegów pętli?” i „Sortować czy nie sortować?”</div></a>
+    <a class="tile" href="#krzywa"><span class="num">6</span><h3>Dokąd zmierza krzywa?</h3><p>Dla chętnych. Naszkicuj dalszy ciąg wzrostu, odgadnij pułap z jak najmniejszej liczby pomiarów i złóż długi wzrost z krzywych, które się kończą.</p><div class="meta">ok. 8 min · podręcznik: „Dlaczego nie widzimy, dokąd zmierza krzywa”</div></a>
   </div>
 </section>
 
@@ -532,7 +545,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
       <span class="seg" id="mpZakres" role="group" aria-label="Zakres mapy"><button type="button" data-w="calosc" aria-pressed="true">Wykład i podręcznik</button><button type="button" data-w="wyklad" aria-pressed="false">Tylko wykład</button></span>
     </div>
     <div class="mpleg"><span><i></i>z wykładu (jest też w podręczniku)</span><span id="mpLegPoza"><i class="poza"></i>tylko w podręczniku, poza wykładem</span><span class="muted">Na telefonie przesuń mapę w bok.</span></div>
-    <div class="scroll-x" data-srodek><svg class="mp" id="mpSvg" viewBox="0 -125 1000 865" role="group" aria-label="Mapa pojęć wykładu 6 i rozdziału 6 podręcznika. Pojęcia są przyciskami; ta sama treść jest też poniżej jako lista zdań."></svg></div>
+    <div class="scroll-x" data-srodek><svg class="mp" id="mpSvg" viewBox="0 -250 1000 990" role="group" aria-label="Mapa pojęć wykładu 6 i rozdziału 6 podręcznika. Pojęcia są przyciskami; ta sama treść jest też poniżej jako lista zdań."></svg></div>
     <div id="mpUzup" hidden>
       <p class="small">W 6 pustych polach brakuje pojęć. Odczytaj je z podpisanych strzałek i wpisz poniżej. Pisownia i polskie znaki nie muszą być idealne.</p>
       <div class="mppola" id="mpPola"></div>
@@ -889,6 +902,83 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
   </div>
   <p class="src">Y. Perl, A. Itai, H. Avni, <em>Interpolation Search — A Log Log N Search</em>, Comm. ACM 21(7), 1978, s. 550–553; G. Gigerenzer, W. Gaissmaier, <em>Heuristic Decision Making</em>, Annu. Rev. Psychol. 62 (2011), s. 451–482.</p>
 </section>
+
+<!-- ═══════════════════ 6. DOKĄD ZMIERZA KRZYWA ═══════════════════ -->
+<section id="v-krzywa" hidden>
+  <h2>6. Dokąd zmierza krzywa? (dla chętnych)</h2>
+  <p class="lead">Pięć liczb, potem pięć następnych, których jeszcze nie znasz. Sprawdź, jak Twoje oko przedłuża wzrost, a potem spróbuj odgadnąć, czy krzywa ma pułap, zanim do niego dojdzie.</p>
+  <div class="todo">
+    <h3>Co zrobić</h3>
+    <ol>
+      <li>Naszkicuj dalszy ciąg serii bez liczenia i porównaj go z obliczeniem. Powtórz z następną serią.</li>
+      <li>Odgadnij pułap krzywej z jak najmniejszej liczby pomiarów.</li>
+      <li>Złóż długi wzrost z kilku krzywych, z których każda się kończy.</li>
+    </ol>
+    <p><b>Na co zwrócić uwagę:</b> kiedy Twoja odpowiedź wynika z danych, a kiedy jest tylko trafionym zakładem.</p>
+  </div>
+
+  <div class="card">
+    <h3>Naszkicuj dalszy ciąg</h3>
+    <p id="kzOpis"></p>
+    <p class="small muted">Dotknij wykresu nad rokiem 6, 7, 8, 9 i 10 albo wpisz liczby pod nim. Gdy brakuje miejsca, podnieś oś.</p>
+    <div class="ctrl"><button type="button" class="btn ghost small" id="kzWyzej">Wyższa oś</button><button type="button" class="btn ghost small" id="kzNizej">Niższa oś</button>
+      <div class="seg" id="kzSkala" role="group" aria-label="Skala osi pionowej" hidden><button type="button" data-w="lin" aria-pressed="true">zwykła oś</button><button type="button" data-w="log" aria-pressed="false">oś logarytmiczna</button></div></div>
+    <div class="kzwyk" id="kzRys"></div>
+    <p class="small kzleg" id="kzLeg" hidden><span><svg width="24" height="8" aria-hidden="true"><line x1="0" y1="4" x2="24" y2="4" stroke="var(--s1)" stroke-width="3"/></svg>obliczone</span><span><svg width="24" height="8" aria-hidden="true"><line x1="0" y1="4" x2="24" y2="4" stroke="var(--s2)" stroke-width="3"/></svg>Twój szkic</span><span><svg width="24" height="8" aria-hidden="true"><line x1="0" y1="4" x2="24" y2="4" stroke="var(--muted)" stroke-width="2" stroke-dasharray="7 5"/></svg>po prostej</span></p>
+    <div class="kzpola" id="kzPola"></div>
+    <div class="ctrl"><button type="button" class="btn" id="kzSpr">Sprawdź</button><button type="button" class="btn ghost" id="kzNast" hidden>Następna seria</button></div>
+    <p class="fbline" id="kzFb" role="status"></p>
+    <p class="small" id="kzWyj"></p>
+    <div class="scroll-x"><table class="t" id="kzHist" hidden></table></div>
+  </div>
+
+  <div class="card">
+    <h3>Gdzie jest pułap?</h3>
+    <p>Wielkość zaczyna od 1 i na początku podwaja się w każdym kroku. Może mieć pułap 100, 1000 albo 10 000, a może rosnąć bez końca. Każdy pomiar myli się najwyżej o 5%. Bierz kolejne pomiary i odpowiedz, kiedy uznasz, że wiesz.</p>
+    <div class="ctrl"><button type="button" class="btn" id="kpDalej">Następny pomiar</button><button type="button" class="btn ghost" id="kpNowa">Nowa krzywa</button></div>
+    <p class="statusl" id="kpStan" aria-live="polite"></p>
+    <div class="kzwyk" id="kpRys"></div>
+    <div class="ctrl"><span class="small muted" id="kpLab">Pułap to:</span>
+      <div class="seg" id="kpTyp" role="group" aria-labelledby="kpLab"><button type="button" data-w="0">100</button><button type="button" data-w="1">1000</button><button type="button" data-w="2">10 000</button><button type="button" data-w="3">nie ma go</button></div></div>
+    <p class="fbline" id="kpFb" role="status"></p>
+    <p class="small" id="kpWyj"></p>
+  </div>
+
+  <div class="card">
+    <h3>Schody z krzywych S</h3>
+    <p>Każdy przełom daje jedną sigmoidę: powolny początek, szybki wzrost i pułap. Gruba linia to ich suma.</p>
+    <div class="ctrl"><label class="speed" for="ksIle">Przełomów: <b id="ksIleV"></b></label><input type="range" id="ksIle" min="1" max="6" step="1" value="4"></div>
+    <div class="ctrl"><label class="speed" for="ksKr">Każdy następny większy: <b id="ksKrV"></b></label><input type="range" id="ksKr" min="1" max="4" step="0.5" value="2"></div>
+    <div class="ctrl"><label class="speed" for="ksOd">Odstęp między przełomami: <b id="ksOdV"></b></label><input type="range" id="ksOd" min="3" max="10" step="1" value="8"></div>
+    <div class="ctrl"><label class="speed"><input type="checkbox" id="ksLog"> Oś logarytmiczna</label></div>
+    <div class="kzwyk" id="ksRys"></div>
+    <p id="ksOp" aria-live="polite"></p>
+  </div>
+
+  <div class="card">
+    <h3>Psychologia ↔ informatyka: prognozy i błędy poznawcze</h3>
+    <p>William Wagenaar i Sabato Sagaria pokazali w 1975 r., że ludzie mocno zaniżają wzrost wykładniczy, także na wykresie. Drugi błąd, efekt pewności wstecznej, działa po fakcie: gdy znamy wynik, wydaje się, że od początku było go widać. Dlatego w tym ćwiczeniu odpowiadasz, zanim zobaczysz całą krzywą. Tak samo warto traktować prognozy o AI: liczą się te, które ktoś zapisał z datą, a nie te, które wybrano, gdy wynik był już znany.</p>
+  </div>
+  <div class="think">
+    <h3>Do przemyślenia</h3>
+    <ol>
+      <li>Oś pierwszego wykresu ma na początku ustaloną wysokość. Czy mogła wpłynąć na Twój szkic?
+        <details class="odp"><summary>Wskazówka</summary><div>Skąd wiesz, jakie liczby są „rozsądne”, zanim zaczniesz szacować?</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Tak. Zakres osi podpowiada, jakich wartości się spodziewać, i odpowiedzi łatwo się do niego dopasowują. Podobnie działa efekt zakotwiczenia przy liczbach. W prawdziwym badaniu trzeba by porównać grupy z różną wysokością osi albo pytać bez wykresu.</div></details>
+      </li>
+      <li>Na osi logarytmicznej wzrost wykładniczy jest linią prostą. Dlaczego?
+        <details class="odp"><summary>Wskazówka</summary><div>Co dzieje się z logarytmem liczby, gdy mnożysz ją przez 2?</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Mnożenie przez stałą zwiększa logarytm o stałą. Każdy krok podnosi więc punkt o tyle samo, a to jest linia prosta. Na takiej osi od razu widać też początek nasycenia: linia zaczyna się kłaść. Trzeba tylko pamiętać, że równe odstępy oznaczają na niej równe krotności, a nie równe różnice.</div></details>
+      </li>
+      <li>Ktoś pokazuje wykres złożony z pięciu przełomów i twierdzi, że szósty musi nadejść. Co odpowiesz?
+        <details class="odp"><summary>Wskazówka</summary><div>Ustaw pięć przełomów, a potem sześć. Czym różnią się wykresy przed ostatnim z nich?</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Do końca piątego stopnia oba wykresy są prawie takie same, więc z samego kształtu nie wynika, co będzie dalej. Pięć wcześniejszych przełomów to jakaś poszlaka, ale trzeba osobnych argumentów: czy są już pomysły na następne rozwiązanie i co mogłoby je zatrzymać. Wykres zrobiono też wstecz, więc nie widać na nim prób, z których nic nie wyszło.</div></details>
+      </li>
+    </ol>
+  </div>
+  <p class="src">Podręcznik, rozdział 6, podrozdział „Dlaczego nie widzimy, dokąd zmierza krzywa”. W. A. Wagenaar, S. D. Sagaria, <em>Misperception of exponential growth</em>, Percept. Psychophys. 18(6), 1975, s. 416–422. Serie liczb i pomiary w ćwiczeniu są wymyślone. Krzywe z pułapem to krzywe logistyczne.</p>
+</section>
+
 
 <!-- ═══════════════════ USTAWIENIA PROWADZĄCEGO ═══════════════════ -->
 <section id="v-ustawienia" hidden>
@@ -1981,8 +2071,120 @@ const Ustawienia = (() => {
 })();
 
 /* ═════════════════════ Nawigacja ═════════════════════ */
-const WIDOKI = ['start', 'mapa', 'schemat', 'testy', 'wzrost', 'binarne', 'slownik', 'ustawienia'];
-const TYTULY = { mapa: 'Mapa pojęć · W6', start: 'Wykład 6 · ćwiczenia', schemat: 'Schemat i kod · W6', testy: 'Łowca błędów · W6', wzrost: 'Wyścig wzrostu · W6', binarne: 'Binarne krok po kroku · W6', slownik: 'Słownik w głowie · W6', ustawienia: 'Ustawienia prowadzącego · W6' };
+/* ═════════════════════ 6. Dokąd zmierza krzywa ═════════════════════ */
+const Krzywa = (() => {
+  const los = (n) => Math.floor(Math.random() * n), kom = (x, m = 1) => x.toFixed(m).replace(/[.,]0+$/, '').replace('.', ',');
+  const lad = (x) => x >= 1000 ? liczba(Math.round(x)) : x >= 100 ? String(Math.round(x)) : kom(x);
+  /* Wykres: x0..x1, wartości 0..ymax (albo log od ymin); rysuj(g, X, Y) dokłada treść */
+  function wykres(host, { x0, x1, ymax, ymin = 1, log = false, opis, xt, co = 1 }, rysuj) {
+    const W = Math.max(290, Math.min(720, host.clientWidth || 720)), H = 300, L = 62, R = 14, G = 14, D = 46;
+    const X = (v) => L + (v - x0) / (x1 - x0) * (W - L - R);
+    const Y = log ? (v) => H - D - (Math.log10(Math.max(v, ymin)) - Math.log10(ymin)) / (Math.log10(ymax) - Math.log10(ymin)) * (H - G - D) : (v) => H - D - v / ymax * (H - G - D);
+    const g = sv('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': opis });
+    const zn = [];
+    if (log) for (let p = Math.ceil(Math.log10(ymin) - 1e-9); 10 ** p <= ymax * 1.0001; p++) zn.push(10 ** p);
+    else { const s = 10 ** Math.floor(Math.log10(ymax / 4)), k = [1, 2, 5, 10].map((m) => m * s).find((m) => ymax / m <= 5.01); for (let v = 0; v <= ymax * 1.0001; v += k) zn.push(v); }
+    for (const v of zn) g.append(sv('line', { x1: L, x2: W - R, y1: Y(v), y2: Y(v), class: 'siatka' }), sv('text', { x: L - 6, y: Y(v) + 5, 'text-anchor': 'end' }, lad(+v.toPrecision(6))));
+    for (let v = Math.ceil(x0); v <= x1; v++) if (v % co === 0) g.append(sv('text', { x: X(v), y: H - D + 19, 'text-anchor': 'middle' }, v));
+    g.append(sv('text', { x: (L + W - R) / 2, y: H - 5, 'text-anchor': 'middle' }, xt), sv('line', { x1: L, x2: W - R, y1: H - D, y2: H - D, class: 'os' }));
+    rysuj(g, X, Y, { W, H, L, R, G, D }); host.replaceChildren(g); return { g, X, W, H, D, G, wart: (py) => Math.max(0, (H - D - py) / (H - G - D) * ymax) };
+  }
+  const linia = (p, X, Y, k) => sv('polyline', { points: p.map(([a, b]) => `${X(a).toFixed(1)},${Y(b).toFixed(1)}`).join(' '), class: k });
+
+  /* ── 1. szkic ── */
+  const SERIE = [[4, 2.5, 'Liczba zapytań do nowego serwisu, w tysiącach na dzień'], [6, 2, 'Liczba użytkowników nowej aplikacji, w tysiącach'], [2, 3, 'Liczba kopii filmu, który krąży w sieci'], [20, 1.6, 'Liczba zdjęć we wspólnym albumie, w tysiącach']];
+  let nr = 0, typy = [], top = 1, spr = false, skala = 'lin', hist = [];
+  const war = (k) => Math.round(SERIE[nr][0] * SERIE[nr][1] ** (k - 1)), prosta = (k) => war(5) + (k - 5) * (war(5) - war(4));
+  function szkic() {
+    if (!spr) { $('#kzFb').className = 'fbline'; $('#kzFb').textContent = ''; }
+    const dane = [1, 2, 3, 4, 5].map((k) => [k, war(k)]), moje = typy.map((v, i) => [6 + i, v]).filter((p) => p[1] !== null);
+    const ymax = spr ? 1.06 * Math.max(war(10), ...moje.map((p) => p[1])) : top, log = spr && skala === 'log';
+    const w = wykres($('#kzRys'), { x0: 0.5, x1: 10.5, ymax: log ? 10 ** Math.ceil(Math.log10(ymax)) : ymax, log, xt: 'rok', opis: `Wykres serii: ${dane.map((p) => p[1]).join(', ')}${spr ? `; w roku 10 obliczone ${war(10)}` : ''}` }, (g, X, Y, o) => {
+      if (!spr) g.append(sv('rect', { x: X(5.5), y: o.G, width: X(10.5) - X(5.5), height: o.H - o.D - o.G, class: 'pole' }));
+      else g.append(linia([5, 6, 7, 8, 9, 10].map((k) => [k, prosta(k)]), X, Y, 'l3'), linia([1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((k) => [k, war(k)]), X, Y, 'l1'));
+      if (moje.length) g.append(linia([dane[4], ...moje], X, Y, 'l2'));
+      for (const p of dane) g.append(sv('circle', { cx: X(p[0]), cy: Y(p[1]), r: 5, class: 'dane' }));
+      for (const p of moje) g.append(sv('circle', { cx: X(p[0]), cy: Y(p[1]), r: 6, class: 'typ' }));
+    });
+    if (!spr) w.g.addEventListener('click', (e) => {
+      const r = w.g.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * w.W, y = (e.clientY - r.top) / r.height * w.H, k = Math.round(0.5 + (x - w.X(0.5)) / (w.X(10.5) - w.X(0.5)) * 10);
+      if (k < 6 || k > 10) return; const v = w.wart(y); typy[k - 6] = Math.round(v); $(`#kzP${k}`).value = typy[k - 6]; szkic();
+    });
+    $('#kzSkala').hidden = $('#kzLeg').hidden = $('#kzNast').hidden = !spr; $('#kzWyzej').hidden = $('#kzNizej').hidden = $('#kzSpr').hidden = spr;
+    for (let k = 6; k <= 10; k++) $(`#kzP${k}`).disabled = spr;
+  }
+  function pisz(k, t, w = '', p = 'kz') { const f = $(`#${p}Fb`); f.className = 'fbline ' + k; f.textContent = t; $(`#${p}Wyj`).textContent = w; }
+  function seria() {
+    typy = Array(5).fill(null); spr = false; top = 4 * war(5); skala = 'lin'; for (const b of $('#kzSkala').children) b.setAttribute('aria-pressed', b.dataset.w === 'lin');
+    $('#kzOpis').textContent = `${SERIE[nr][2]}, w kolejnych pięciu latach: ${[1, 2, 3, 4, 5].map(war).join(', ')}. Co dalej, jeśli nic się nie zmieni?`;
+    for (let k = 6; k <= 10; k++) $(`#kzP${k}`).value = ''; pisz('', '', hist.length ? 'Tym razem spróbuj najpierw odpowiedzieć na pytanie, ile razy więcej jest co rok.' : ''); szkic();
+  }
+  function sprawdz() {
+    if (typy.some((v) => v === null)) return pisz('zle', 'Zaznacz wszystkie pięć lat, od 6 do 10.');
+    spr = true; const t = typy[4], c = war(10), u = t / c, r = (Math.max(t, 1) / war(5)) ** 0.2;
+    hist.push([hist.length + 1, SERIE[nr][1], t, c, u]);
+    const ile = u > 1.25 ? `Twój szkic jest za wysoki: ${lad(t)} zamiast ${lad(c)}.` : u >= 0.8 ? `Bardzo blisko: ${lad(t)}, a z obliczenia wychodzi ${lad(c)}.` : `Twój szkic kończy się na ${lad(t)}, a z obliczenia wychodzi ${lad(c)}.`;
+    pisz(u >= 0.8 && u <= 1.25 ? 'dobrze' : 'zle', ile, `Dane mnożą się co rok przez ${kom(SERIE[nr][1])}. Twój szkic odpowiada mnożeniu przez ok. ${kom(r, 2)}. Zwykłe przedłużenie po prostej dałoby ${lad(prosta(10))}.${u < 0.1 ? ' Mniej niż jedna dziesiąta właściwej wartości to częsty wynik także w badaniach.' : ''}`);
+    const T = $('#kzHist'); T.hidden = false; T.innerHTML = '<tr><th>próba</th><th>mnożenie co rok</th><th>Twój rok 10</th><th>obliczony</th><th>Twój / obliczony</th></tr>' + hist.map((h) => `<tr><td>${h[0]}</td><td>× ${kom(h[1])}</td><td>${lad(h[2])}</td><td>${lad(h[3])}</td><td>${h[4] < 0.01 ? 'poniżej 1' : Math.round(100 * h[4])}%</td></tr>`).join('');
+    szkic();
+  }
+
+  /* ── 2. pułap ── */
+  const PULAP = [100, 1000, 10000, Infinity], NAZWY = ['pułap 100', 'pułap 1000', 'pułap 10 000', 'brak pułapu'], KON = 15, BLAD = 0.05;
+  const S = (t, K) => K === Infinity ? 2 ** t : K / (1 + (K - 1) * 2 ** -t);
+  const pasuja = (pom) => PULAP.map((K, i) => i).filter((i) => pom.every((v, t) => Math.abs(v / S(t, PULAP[i]) - 1) <= BLAD + 1e-9));
+  let ukryta = 0, pom = [], odp = null;
+  const mierz = () => pom.push(S(pom.length, PULAP[ukryta]) * (1 + (2 * Math.random() - 1) * BLAD));
+  function nowaK() { ukryta = los(4); pom = []; odp = null; for (let i = 0; i < 4; i++) mierz(); pisz('', '', '', 'kp'); pulap(); }
+  function pulap() {
+    const t = pom.length - 1, kon = odp !== null, x1 = kon ? KON : Math.max(6, t + 1), ymax = kon ? Math.min(1.5 * PULAP[Math.min(ukryta, 2)], 40000) * (ukryta === 3 ? 2.2 : 1) : 1.25 * Math.max(...pom);
+    wykres($('#kpRys'), { x0: 0, x1, ymax, xt: 'krok', co: x1 > 10 && $('#kpRys').clientWidth < 420 ? 3 : 1, opis: `Pomiary: ${pom.map(lad).join(', ')}` }, (g, X, Y, o) => {
+      if (kon) for (let i = 0; i < 4; i++) { const p = []; for (let x = 0; x <= KON + 0.01; x += 0.1) { const v = S(x, PULAP[i]); if (v > ymax) break; p.push([x, v]); } g.append(linia(p, X, Y, i === ukryta ? 'l1' : 'l3')); }
+      pom.forEach((v, k) => { if (v <= ymax) g.append(sv('circle', { cx: X(k), cy: Y(v), r: 5, class: 'dane' })); });
+    });
+    $('#kpStan').textContent = `Krok ${t}: ${lad(pom[t])}, czyli ${kom(pom[t] / pom[t - 1], 2)} razy więcej niż w poprzednim. Pomiarów: ${pom.length}.`;
+    $('#kpDalej').disabled = kon || t >= KON; for (const b of $('#kpTyp').children) { b.disabled = kon; b.setAttribute('aria-pressed', kon && +b.dataset.w === odp); }
+  }
+  function obstaw(i) {
+    odp = i; const p = pasuja(pom), t = pom.length - 1, inne = p.filter((j) => j !== i).map((j) => NAZWY[j]), kiedy = (() => { for (let n = 1; n <= KON; n++) { const a = S(n, PULAP[ukryta]); if (PULAP.every((K, j) => j === ukryta || Math.abs(a / S(n, K) - 1) > 2 * BLAD + 0.005)) return n; } return KON; })();
+    const wiek = ` Niebieska linia to prawdziwa krzywa, przerywane to pozostałe możliwości. Pewna odpowiedź jest tu możliwa najpóźniej ok. kroku ${kiedy}.`;
+    if (i === ukryta) p.length === 1 ? pisz('dobrze', `Dobrze, i to z uzasadnieniem: ${NAZWY[i]}.`, `Po kroku ${t} do pomiarów pasowała już tylko ta krzywa.${wiek}`, 'kp') : pisz('dobrze', `Trafione: ${NAZWY[i]}. Ale dane jeszcze tego nie mówiły.`, `Po kroku ${t} do pomiarów pasowały też: ${inne.join(', ')}. To był udany zakład, a nie wniosek.${wiek}`, 'kp');
+    else p.includes(i) ? pisz('zle', `Nie, prawdziwa odpowiedź to ${NAZWY[ukryta]}.`, `Po kroku ${t} Twoja odpowiedź pasowała do pomiarów, ale pasowały też: ${inne.join(', ')}.${wiek}`, 'kp') : pisz('zle', `Nie, prawdziwa odpowiedź to ${NAZWY[ukryta]}.`, `Twoja odpowiedź nie pasowała już do pomiarów z krokami do ${t}.${wiek}`, 'kp');
+    pulap();
+  }
+
+  /* ── 3. schody ── */
+  const sig = (t, K, m) => K / (1 + Math.exp(-(t - m)));
+  function schody() {
+    const n = +$('#ksIle').value, c = +$('#ksKr').value, d = +$('#ksOd').value, log = $('#ksLog').checked, T = d * (n - 1) + 12, sr = (k) => 5 + d * k;
+    $('#ksIleV').textContent = n; $('#ksKrV').textContent = c === 1 ? 'nie, tyle samo' : `${kom(c)} razy`; $('#ksOdV').textContent = `${d} kroków`.replace(/^([34]) kroków/, '$1 kroki');
+    const suma = (t) => { let s = 0; for (let k = 0; k < n; k++) s += sig(t, c ** k, sr(k)); return s; }, koniec = Array.from({ length: n }, (_, k) => c ** k).reduce((a, b) => a + b);
+    const os = Array.from({ length: 241 }, (_, i) => i / 240 * T), pol = sr((n - 1) / 2), wyk = (t) => suma(pol) * c ** ((t - pol) / d), pr = (t) => suma(pol) + (t - pol) / d;
+    const ymax = 1.12 * koniec, od = log ? 0.1 : 0;
+    wykres($('#ksRys'), { x0: 0, x1: T, ymax: log ? 10 ** Math.ceil(Math.log10(ymax)) : ymax, ymin: 0.1, log, xt: 'czas', co: Math.ceil(T / 8), opis: `Suma ${n} krzywych S, na końcu ${lad(koniec)}` }, (g, X, Y) => {
+      const wid = (f) => os.map((t) => [t, f(t)]).filter((p) => p[1] >= od && p[1] <= ymax);
+      if (n > 1) { for (let k = 0; k < n; k++) g.append(linia(wid((t) => sig(t, c ** k, sr(k))), X, Y, 'l4')); g.append(linia(wid(c === 1 ? pr : wyk), X, Y, 'l3')); }
+      g.append(linia(wid(suma), X, Y, 'l1'));
+    });
+    $('#ksOp').textContent = n === 1 ? 'Jeden przełom to zwykła sigmoida: wzrost się kończy.' : (c === 1 ? 'Wszystkie przełomy są jednakowe, więc suma rośnie średnio po prostej (linia przerywana), a nie wykładniczo.' : `Każdy przełom jest ${kom(c)} razy większy od poprzedniego, więc suma trzyma się krzywej wykładniczej (linia przerywana).${d >= 7 ? ' Przy dużych odstępach widać schody, zwłaszcza na osi logarytmicznej.' : ' Przy małych odstępach schody się zlewają.'}`) + ` Po ostatnim przełomie suma zatrzymuje się na ${lad(koniec)}.`;
+  }
+
+  function init() {
+    $('#kzPola').innerHTML = [6, 7, 8, 9, 10].map((k) => `<label for="kzP${k}">rok ${k}<input id="kzP${k}" type="text" inputmode="numeric" autocomplete="off"></label>`).join('');
+    for (let k = 6; k <= 10; k++) $(`#kzP${k}`).addEventListener('change', (e) => { const s = e.target.value.replace(/\s/g, '').replace(',', '.'), v = Number(s); typy[k - 6] = s && v >= 0 && v < 1e12 ? v : null; if (typy[k - 6] === null) e.target.value = ''; while (v > top && v < 1e12) top *= 2; szkic(); });
+    $('#kzWyzej').addEventListener('click', () => { top *= 2; szkic(); }); $('#kzNizej').addEventListener('click', () => { if (top / 2 > 1.1 * Math.max(war(5), ...typy.map((v) => v ?? 0))) top /= 2; szkic(); });
+    seg($('#kzSkala'), (w) => { skala = w; szkic(); }); $('#kzSpr').addEventListener('click', sprawdz); $('#kzNast').addEventListener('click', () => { nr = (nr + 1) % SERIE.length; seria(); });
+    $('#kpDalej').addEventListener('click', () => { mierz(); pulap(); }); $('#kpNowa').addEventListener('click', nowaK);
+    for (const b of $('#kpTyp').children) b.addEventListener('click', () => obstaw(+b.dataset.w));
+    for (const i of ['#ksIle', '#ksKr', '#ksOd']) $(i).addEventListener('input', schody); $('#ksLog').addEventListener('change', schody);
+    seria(); nowaK(); schody();
+    let szer = 0; new ResizeObserver(() => { const w = $('#kzRys').clientWidth; if (w && w !== szer) { szer = w; szkic(); pulap(); schody(); } }).observe($('#kzRys'));
+  }
+  return { init, _t: { war, S, pasuja, PULAP, stan: () => ({ ukryta, pom, odp, hist }) } };
+})();
+
+const WIDOKI = ['start', 'mapa', 'schemat', 'testy', 'wzrost', 'binarne', 'slownik', 'krzywa', 'ustawienia'];
+const TYTULY = { mapa: 'Mapa pojęć · W6', start: 'Wykład 6 · ćwiczenia', schemat: 'Schemat i kod · W6', testy: 'Łowca błędów · W6', wzrost: 'Wyścig wzrostu · W6', binarne: 'Binarne krok po kroku · W6', slownik: 'Słownik w głowie · W6', krzywa: 'Dokąd zmierza krzywa? · W6', ustawienia: 'Ustawienia prowadzącego · W6' };
 let biezacy = null;
 function nawiguj() {
   const v = WIDOKI.includes(location.hash.slice(1).split(':')[0]) ? location.hash.slice(1).split(':')[0] : 'start';
@@ -2000,7 +2202,7 @@ Schemat.init();
 Lowca.init();
 Wzrost.init();
 Binarne.init();
-Slownik.init();
+Slownik.init(); Krzywa.init();
 Ustawienia.init();
 window.addEventListener('hashchange', nawiguj);
 nawiguj();
@@ -2267,7 +2469,7 @@ nawiguj();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(rysuj);
   }
   init();
-})({"pdf": "slajdy/W06.pdf", "slajdy": {"6": "Cechy algorytmu", "7": "Problem: największy wspólny dzielnik", "8": "Trzy zapisy tego samego algorytmu", "9": "Schemat blokowy", "10": "Szybciej: reszta zamiast odejmowań", "13": "Trzy klocki wystarczą", "14": "Skoki: goto", "15": "Dlaczego struktura pomaga czytać kod?", "17": "Specyfikacja", "18": "Znajdź błąd", "19": "Częściowa i całkowita poprawność", "20": "Dowód dla algorytmu Euklidesa", "21": "Testowanie a dowód", "23": "Jak mierzyć koszt algorytmu?", "24": "Odejmowanie czy reszta?", "25": "Notacja O", "26": "Tempo wzrostu", "27": "Częste błędy przy notacji O", "30": "Wyszukiwanie liniowe", "31": "Wyszukiwanie binarne: idea", "32": "Śledzenie: szukamy 52", "33": "Ile obiegów pętli?", "34": "Częste błędy w wyszukiwaniu binarnym", "35": "Sortować czy nie sortować?"}, "mod": {"binarne": "Binarne krok po kroku", "schemat": "Schemat i kod", "slownik": "Słownik w głowie", "testy": "Łowca błędów", "w01.html#zgadnij": "Zgadnij liczbę", "wzrost": "Wyścig wzrostu"}, "korzen": "algorytm", "puste": ["specyfikacja", "niezmiennik", "testy", "tempo", "binarne", "struktura"], "W": {"algorytm": {"x": 480, "y": 45, "l": ["Algorytm"], "r": ["algorytm"], "slajdy": [6], "mod": ["schemat"], "def": "Skończony, jednoznaczny przepis: dla poprawnych danych wejściowych w skończonej liczbie kroków daje wynik.", "ks": ["p6"]}, "euklides": {"x": 150, "y": 45, "l": ["NWD", "(algorytm Euklidesa)"], "r": ["nwd", "euklides"], "slajdy": [7, 10, 20], "mod": ["schemat"], "def": "Największy wspólny dzielnik: odejmuj mniejszą liczbę od większej (albo bierz resztę z dzielenia), aż dostaniesz zero.", "ks": ["p7"]}, "zapis": {"x": 150, "y": 170, "l": ["Zapisy: pseudokod,", "schemat blokowy, Python"], "r": ["pseudokod", "schemat", "zapis", "python"], "slajdy": [8, 9], "mod": ["schemat"], "def": "Ten sam algorytm zapisujemy listą kroków, pseudokodem, schematem blokowym albo w Pythonie.", "ks": ["p8"]}, "struktura": {"x": 150, "y": 300, "l": ["Programowanie", "strukturalne"], "r": ["struktur", "sekwencj"], "slajdy": [13, 14, 15], "mod": ["schemat"], "def": "Sekwencja, wybór i iteracja wystarczą do zapisania każdego algorytmu (Böhm, Jacopini); bez skoków goto kod łatwiej czytać.", "ks": ["p13"]}, "specyfikacja": {"x": 480, "y": 170, "l": ["Specyfikacja"], "r": ["specyfikac", "warunek"], "slajdy": [17], "mod": ["testy"], "def": "Warunek początkowy (jakie dane wolno podać) i warunek końcowy (jaki ma być wynik).", "ks": ["p17"]}, "poprawnosc": {"x": 480, "y": 300, "l": ["Poprawność"], "r": ["poprawn"], "slajdy": [19, 20], "mod": ["testy"], "def": "Zgodność ze specyfikacją. Częściowa: jeśli algorytm się zatrzyma, wynik jest dobry. Całkowita: dodatkowo zawsze się zatrzymuje.", "ks": ["p19"]}, "niezmiennik": {"x": 300, "y": 430, "l": ["Niezmiennik pętli"], "r": ["niezmienni"], "slajdy": [20], "mod": ["binarne"], "def": "Własność prawdziwa przed każdym obiegiem pętli. Razem z wielkością, która maleje w każdym obiegu (stop), dowodzi poprawności.", "ks": ["p20"]}, "testy": {"x": 540, "y": 430, "l": ["Testowanie"], "r": ["test"], "slajdy": [18, 21], "mod": ["testy"], "def": "Testy mogą wykazać obecność błędów, ale nie ich brak (Dijkstra). Dowód obejmuje wszystkie możliwe dane naraz.", "ks": ["p21"]}, "zlozonosc": {"x": 840, "y": 170, "l": ["Złożoność"], "r": ["zlozon", "koszt"], "slajdy": [23, 24], "mod": ["wzrost"], "def": "Liczba operacji dominujących w funkcji rozmiaru danych n, zwykle w najgorszym przypadku.", "ks": ["p23"]}, "tempo": {"x": 840, "y": 300, "l": ["Tempo wzrostu", "(notacja O)"], "r": ["tempo", "notacj", "o duze", "wzrost"], "slajdy": [25, 26, 27], "mod": ["wzrost"], "def": "Notacja O opisuje, jak szybko rośnie koszt, z dokładnością do stałej: 3n² + 5n to O(n²). Liczy się dla dużych n.", "ks": ["p25", "pb1"]}, "binarne": {"x": 720, "y": 430, "l": ["Wyszukiwanie", "binarne O(log n)"], "r": ["binarn", "polowien", "bisekc"], "slajdy": [31, 32, 33, 34], "mod": ["binarne", "w01.html#zgadnij"], "def": "Porównuje ze środkiem i odrzuca połowę. Wystarczy ok. log₂ n obiegów, jak w „Zgadnij liczbę” (W1).", "ks": ["p31", "pb4"]}, "liniowe": {"x": 930, "y": 430, "l": ["Wyszukiwanie", "liniowe O(n)"], "r": ["liniow", "sekwencyjn"], "slajdy": [30], "mod": [], "def": "Sprawdza elementy po kolei. Działa na każdej liście, w najgorszym razie n porównań.", "ks": ["p30", "pb3", "pb4"]}, "posortowana": {"x": 720, "y": 555, "l": ["Lista posortowana"], "r": ["posortowan", "sortowan"], "slajdy": [35], "mod": ["slownik"], "def": "Warunek wyszukiwania binarnego. Sortowanie kosztuje, więc opłaca się, gdy szukamy wiele razy (W8).", "ks": ["p35"]}, "theta": {"x": 640, "y": -80, "l": ["Ω i Θ", "(z dołu i dokładnie)"], "r": ["omega", "theta", "ograniczenie dolne"], "ks": ["pb1"], "slajdy": [], "mod": [], "def": "O mówi, że koszt rośnie nie szybciej niż wzór, Ω: nie wolniej, a Θ: w tym samym tempie. Wyszukiwanie liniowe ma w najgorszym przypadku Θ(n).", "poza": true}, "podwaj": {"x": 890, "y": -80, "l": ["Test podwajania"], "r": ["podwajan"], "ks": ["pb1"], "slajdy": [], "mod": ["wzrost"], "def": "Uruchom algorytm dla n i dla 2n, potem porównaj koszty. Stosunek ok. 2 wskazuje na n, ok. 4 na n², a stały przyrost na log n.", "poza": true}, "sternberg": {"x": 915, "y": 555, "l": ["Eksperyment", "Sternberga"], "r": ["sternberg"], "ks": ["pb3"], "slajdy": [], "mod": [], "def": "Czas sprawdzania, czy cyfra była na zapamiętanej liście, rósł o ok. 38 ms na każdą cyfrę (Sternberg 1966). To pasuje do szukania po kolei, ale go nie dowodzi: modele równoległe też to przewidują.", "poza": true}, "bisect": {"x": 520, "y": 555, "l": ["Moduł bisect"], "r": ["bisect"], "ks": ["pb4"], "slajdy": [], "mod": [], "def": "Gotowe wyszukiwanie binarne na liście posortowanej. bisect_left zwraca miejsce, w którym element trzeba by wstawić, a nie odpowiedź „jest” albo „nie ma”.", "poza": true}, "zbior": {"x": 720, "y": 690, "l": ["Zbiór i słownik", "(haszowanie, W9)"], "r": ["zbior set", "zbior", "slownik"], "rw": ["set", "dict", "haszow"], "ks": ["pb4"], "slajdy": [], "mod": ["slownik"], "def": "Sprawdzenie x in S zajmuje w set i dict średnio stały czas. Ceną jest dodatkowa pamięć i brak porządku elementów.", "poza": true}, "fft": {"x": 380, "y": -80, "l": ["FFT", "(dźwięk na częstotliwości)"], "r": ["fft", "transformat"], "ks": ["pb2"], "slajdy": [], "mod": [], "poza": true, "def": "Szybka transformata Fouriera rozkłada dźwięk na częstotliwości w czasie O(n log n). Dzięki niej pogłos sali dla całej piosenki liczy się ok. sekundy, a nie kilkanaście minut."}}, "K": [["euklides", "algorytm", "jest przykładem"], ["algorytm", "zapis", "zapisujemy jako", {"e": [10, -4]}], ["zapis", "struktura", "wystarczą trzy\nklocki:"], ["algorytm", "specyfikacja", "ma spełniać"], ["poprawnosc", "specyfikacja", "to zgodność ze"], ["niezmiennik", "poprawnosc", "dowodzi", {"e": [-34, 0]}], ["testy", "poprawnosc", "może tylko\npodważyć", {"e": [40, 0]}], ["algorytm", "zlozonosc", "kosztuje — mierzy to", {"e": [0, -4]}], ["zlozonosc", "tempo", "opisujemy przez"], ["binarne", "tempo", "rośnie jak\nlog n", {"e": [-36, 0]}], ["liniowe", "tempo", "rośnie jak n", {"e": [34, 0]}], ["binarne", "posortowana", "wymaga"], ["theta", "zlozonosc", "opisują\ndokładniej", {"t": 0.38}], ["podwaj", "zlozonosc", "mierzy\ndoświadczalnie", {"t": 0.4}], ["sternberg", "liniowe", "pyta, czy pamięć\nużywa"], ["binarne", "bisect", "w Pythonie to"], ["zbior", "posortowana", "bywa lepszy niż"], ["fft", "algorytm", "jest przykładem"]], "ksiazka": "skrypt/w06.html", "ksT": {"p6": "Cechy algorytmu", "p7": "Największy wspólny dzielnik", "p8": "Trzy zapisy jednego algorytmu", "p13": "Trzy klocki", "p17": "Specyfikacja", "p19": "Częściowa i całkowita poprawność", "p20": "Dowód dla algorytmu Euklidesa", "p21": "Testowanie a dowód", "p23": "Koszt algorytmu", "p25": "Notacja O", "pb1": "O, Ω i Θ oraz test podwajania", "p31": "Wyszukiwanie binarne", "pb4": "Wyszukiwanie w Pythonie", "p30": "Wyszukiwanie liniowe", "pb3": "Wyszukiwanie w pamięci człowieka: eksperyment Sternberga", "p35": "Sortować czy nie?", "pb2": "Droga piosenki: echo, pogłos i cena algorytmu"}, "widok": {"calosc": "0 -125 1000 865", "wyklad": "0 0 1000 605"}});
+})({"pdf": "slajdy/W06.pdf", "slajdy": {"6": "Cechy algorytmu", "7": "Problem: największy wspólny dzielnik", "8": "Trzy zapisy tego samego algorytmu", "9": "Schemat blokowy", "10": "Szybciej: reszta zamiast odejmowań", "13": "Trzy klocki wystarczą", "14": "Skoki: goto", "15": "Dlaczego struktura pomaga czytać kod?", "17": "Specyfikacja", "18": "Znajdź błąd", "19": "Częściowa i całkowita poprawność", "20": "Dowód dla algorytmu Euklidesa", "21": "Testowanie a dowód", "23": "Jak mierzyć koszt algorytmu?", "24": "Odejmowanie czy reszta?", "25": "Notacja O", "26": "Tempo wzrostu", "27": "Częste błędy przy notacji O", "30": "Wyszukiwanie liniowe", "31": "Wyszukiwanie binarne: idea", "32": "Śledzenie: szukamy 52", "33": "Ile obiegów pętli?", "34": "Częste błędy w wyszukiwaniu binarnym", "35": "Sortować czy nie sortować?"}, "mod": {"binarne": "Binarne krok po kroku", "schemat": "Schemat i kod", "slownik": "Słownik w głowie", "testy": "Łowca błędów", "w01.html#zgadnij": "Zgadnij liczbę", "wzrost": "Wyścig wzrostu", "krzywa": "Dokąd zmierza krzywa?"}, "korzen": "algorytm", "puste": ["specyfikacja", "niezmiennik", "testy", "tempo", "binarne", "struktura"], "W": {"algorytm": {"x": 480, "y": 45, "l": ["Algorytm"], "r": ["algorytm"], "slajdy": [6], "mod": ["schemat"], "def": "Skończony, jednoznaczny przepis: dla poprawnych danych wejściowych w skończonej liczbie kroków daje wynik.", "ks": ["p6"]}, "euklides": {"x": 150, "y": 45, "l": ["NWD", "(algorytm Euklidesa)"], "r": ["nwd", "euklides"], "slajdy": [7, 10, 20], "mod": ["schemat"], "def": "Największy wspólny dzielnik: odejmuj mniejszą liczbę od większej (albo bierz resztę z dzielenia), aż dostaniesz zero.", "ks": ["p7"]}, "zapis": {"x": 150, "y": 170, "l": ["Zapisy: pseudokod,", "schemat blokowy, Python"], "r": ["pseudokod", "schemat", "zapis", "python"], "slajdy": [8, 9], "mod": ["schemat"], "def": "Ten sam algorytm zapisujemy listą kroków, pseudokodem, schematem blokowym albo w Pythonie.", "ks": ["p8"]}, "struktura": {"x": 150, "y": 300, "l": ["Programowanie", "strukturalne"], "r": ["struktur", "sekwencj"], "slajdy": [13, 14, 15], "mod": ["schemat"], "def": "Sekwencja, wybór i iteracja wystarczą do zapisania każdego algorytmu (Böhm, Jacopini); bez skoków goto kod łatwiej czytać.", "ks": ["p13"]}, "specyfikacja": {"x": 480, "y": 170, "l": ["Specyfikacja"], "r": ["specyfikac", "warunek"], "slajdy": [17], "mod": ["testy"], "def": "Warunek początkowy (jakie dane wolno podać) i warunek końcowy (jaki ma być wynik).", "ks": ["p17"]}, "poprawnosc": {"x": 480, "y": 300, "l": ["Poprawność"], "r": ["poprawn"], "slajdy": [19, 20], "mod": ["testy"], "def": "Zgodność ze specyfikacją. Częściowa: jeśli algorytm się zatrzyma, wynik jest dobry. Całkowita: dodatkowo zawsze się zatrzymuje.", "ks": ["p19"]}, "niezmiennik": {"x": 300, "y": 430, "l": ["Niezmiennik pętli"], "r": ["niezmienni"], "slajdy": [20], "mod": ["binarne"], "def": "Własność prawdziwa przed każdym obiegiem pętli. Razem z wielkością, która maleje w każdym obiegu (stop), dowodzi poprawności.", "ks": ["p20"]}, "testy": {"x": 540, "y": 430, "l": ["Testowanie"], "r": ["test"], "slajdy": [18, 21], "mod": ["testy"], "def": "Testy mogą wykazać obecność błędów, ale nie ich brak (Dijkstra). Dowód obejmuje wszystkie możliwe dane naraz.", "ks": ["p21"]}, "zlozonosc": {"x": 840, "y": 170, "l": ["Złożoność"], "r": ["zlozon", "koszt"], "slajdy": [23, 24], "mod": ["wzrost"], "def": "Liczba operacji dominujących w funkcji rozmiaru danych n, zwykle w najgorszym przypadku.", "ks": ["p23"]}, "tempo": {"x": 840, "y": 300, "l": ["Tempo wzrostu", "(notacja O)"], "r": ["tempo", "notacj", "o duze", "wzrost"], "slajdy": [25, 26, 27], "mod": ["wzrost"], "def": "Notacja O opisuje, jak szybko rośnie koszt, z dokładnością do stałej: 3n² + 5n to O(n²). Liczy się dla dużych n.", "ks": ["p25", "pb1"]}, "binarne": {"x": 720, "y": 430, "l": ["Wyszukiwanie", "binarne O(log n)"], "r": ["binarn", "polowien", "bisekc"], "slajdy": [31, 32, 33, 34], "mod": ["binarne", "w01.html#zgadnij"], "def": "Porównuje ze środkiem i odrzuca połowę. Wystarczy ok. log₂ n obiegów, jak w „Zgadnij liczbę” (W1).", "ks": ["p31", "pb5"]}, "liniowe": {"x": 930, "y": 430, "l": ["Wyszukiwanie", "liniowe O(n)"], "r": ["liniow", "sekwencyjn"], "slajdy": [30], "mod": [], "def": "Sprawdza elementy po kolei. Działa na każdej liście, w najgorszym razie n porównań.", "ks": ["p30", "pb4", "pb5"]}, "posortowana": {"x": 720, "y": 555, "l": ["Lista posortowana"], "r": ["posortowan", "sortowan"], "slajdy": [35], "mod": ["slownik"], "def": "Warunek wyszukiwania binarnego. Sortowanie kosztuje, więc opłaca się, gdy szukamy wiele razy (W8).", "ks": ["p35"]}, "theta": {"x": 640, "y": -80, "l": ["Ω i Θ", "(z dołu i dokładnie)"], "r": ["omega", "theta", "ograniczenie dolne"], "ks": ["pb1"], "slajdy": [], "mod": [], "def": "O mówi, że koszt rośnie nie szybciej niż wzór, Ω: nie wolniej, a Θ: w tym samym tempie. Wyszukiwanie liniowe ma w najgorszym przypadku Θ(n).", "poza": true}, "podwaj": {"x": 890, "y": -80, "l": ["Test podwajania"], "r": ["podwajan"], "ks": ["pb1"], "slajdy": [], "mod": ["wzrost"], "def": "Uruchom algorytm dla n i dla 2n, potem porównaj koszty. Stosunek ok. 2 wskazuje na n, ok. 4 na n², a stały przyrost na log n.", "poza": true}, "sternberg": {"x": 915, "y": 555, "l": ["Eksperyment", "Sternberga"], "r": ["sternberg"], "ks": ["pb4"], "slajdy": [], "mod": [], "def": "Czas sprawdzania, czy cyfra była na zapamiętanej liście, rósł o ok. 38 ms na każdą cyfrę (Sternberg 1966). To pasuje do szukania po kolei, ale go nie dowodzi: modele równoległe też to przewidują.", "poza": true}, "bisect": {"x": 520, "y": 555, "l": ["Moduł bisect"], "r": ["bisect"], "ks": ["pb5"], "slajdy": [], "mod": [], "def": "Gotowe wyszukiwanie binarne na liście posortowanej. bisect_left zwraca miejsce, w którym element trzeba by wstawić, a nie odpowiedź „jest” albo „nie ma”.", "poza": true}, "zbior": {"x": 720, "y": 690, "l": ["Zbiór i słownik", "(haszowanie, W9)"], "r": ["zbior set", "zbior", "slownik"], "rw": ["set", "dict", "haszow"], "ks": ["pb5"], "slajdy": [], "mod": ["slownik"], "def": "Sprawdzenie x in S zajmuje w set i dict średnio stały czas. Ceną jest dodatkowa pamięć i brak porządku elementów.", "poza": true}, "fft": {"x": 380, "y": -80, "l": ["FFT", "(dźwięk na częstotliwości)"], "r": ["fft", "transformat"], "ks": ["pb3"], "slajdy": [], "mod": [], "poza": true, "def": "Szybka transformata Fouriera rozkłada dźwięk na częstotliwości w czasie O(n log n). Dzięki niej pogłos sali dla całej piosenki liczy się ok. sekundy, a nie kilkanaście minut."}, "wykl": {"x": 890, "y": -205, "l": ["Wzrost wykładniczy"], "r": ["wykladnicz"], "rw": ["wykladnicz"], "ks": ["pb2"], "slajdy": [], "mod": ["krzywa"], "poza": true, "def": "W każdym kroku wielkość mnoży się przez tę samą liczbę większą od 1, na przykład podwaja się. Na początku wygląda niepozornie, dlatego ludzie zwykle mocno zaniżają jego dalszy ciąg."}, "sigm": {"x": 560, "y": -205, "l": ["Krzywa sigmoidalna", "(wzrost z pułapem)"], "r": ["sigmoidaln", "krzywa s"], "rw": ["sigmoid", "logistyczn", "nasycen"], "ks": ["pb2"], "slajdy": [], "mod": ["krzywa"], "poza": true, "def": "Zaczyna jak wzrost wykładniczy, potem zwalnia i zatrzymuje się na pułapie. Z samego początku krzywej nie da się odczytać, jak wysoko jest pułap ani czy w ogóle istnieje."}}, "K": [["euklides", "algorytm", "jest przykładem"], ["algorytm", "zapis", "zapisujemy jako", {"e": [10, -4]}], ["zapis", "struktura", "wystarczą trzy\nklocki:"], ["algorytm", "specyfikacja", "ma spełniać"], ["poprawnosc", "specyfikacja", "to zgodność ze"], ["niezmiennik", "poprawnosc", "dowodzi", {"e": [-34, 0]}], ["testy", "poprawnosc", "może tylko\npodważyć", {"e": [40, 0]}], ["algorytm", "zlozonosc", "kosztuje — mierzy to", {"e": [0, -4]}], ["zlozonosc", "tempo", "opisujemy przez"], ["binarne", "tempo", "rośnie jak\nlog n", {"e": [-36, 0]}], ["liniowe", "tempo", "rośnie jak n", {"e": [34, 0]}], ["binarne", "posortowana", "wymaga"], ["theta", "zlozonosc", "opisują\ndokładniej", {"t": 0.38}], ["podwaj", "zlozonosc", "mierzy\ndoświadczalnie", {"t": 0.4}], ["sternberg", "liniowe", "pyta, czy pamięć\nużywa"], ["binarne", "bisect", "w Pythonie to"], ["zbior", "posortowana", "bywa lepszy niż"], ["fft", "algorytm", "jest przykładem"], ["podwaj", "wykl", "pomaga\nrozpoznać"], ["sigm", "wykl", "zaczyna\njak"]], "ksiazka": "skrypt/w06.html", "ksT": {"p6": "Cechy algorytmu", "p7": "Największy wspólny dzielnik", "p8": "Trzy zapisy jednego algorytmu", "p13": "Trzy klocki", "p17": "Specyfikacja", "p19": "Częściowa i całkowita poprawność", "p20": "Dowód dla algorytmu Euklidesa", "p21": "Testowanie a dowód", "p23": "Koszt algorytmu", "p25": "Notacja O", "pb1": "O, Ω i Θ oraz test podwajania", "p31": "Wyszukiwanie binarne", "pb5": "Wyszukiwanie w Pythonie", "p30": "Wyszukiwanie liniowe", "pb4": "Wyszukiwanie w pamięci człowieka: eksperyment Sternberga", "p35": "Sortować czy nie?", "pb3": "Droga piosenki: echo, pogłos i cena algorytmu", "pb2": "Dla chętnych: dlaczego nie widzimy, dokąd zmierza krzywa"}, "widok": {"calosc": "0 -250 1000 990", "wyklad": "0 0 1000 605"}});
 </script>
 </body>
 </html>
