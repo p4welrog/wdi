@@ -206,6 +206,10 @@ td.gl { background: var(--accent); color: #fff; font-weight: 700; border-radius:
 .frac > span:first-child { border-bottom: 1px solid currentColor; padding: 0 .2em; }
 .frac > span:last-child { padding: 0 .2em; }
 sub, sup { font-size: .72em; }
+.gran { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 .2em 0 .1em; line-height: 1.15; }
+.gran > sub, .gran > sup { position: static; vertical-align: baseline; line-height: 1.2; min-height: 1.2em; white-space: nowrap; }
+.gran > sup { order: -1; }
+.gran > .zn { font-size: 1.5em; line-height: 1; }
 figure.rys > div, figure.rys > img { background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 6px; }
 figure.rys { overflow-x: auto; }
 figure.rys img { display: block; max-width: 100%; height: auto; margin: 0 auto; }
