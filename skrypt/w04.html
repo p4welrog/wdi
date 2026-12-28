@@ -305,6 +305,20 @@ pre.kod { padding: 16px 18px; margin: 1.3em 0 1.6em; border-radius: 12px; }
 html:not(.js) .kodp { display: none; }
 @media print { .kodp { display: none; } }
 @media (max-width: 560px) { body { font-size: 17.5px; line-height: 1.65; } .otw { padding: 1.8rem 0 1.2rem; } .otw .numer { font-size: 4.4rem; } .otw h1 { font-size: 1.85rem; } .otw .pod { font-size: 1.12rem; } h2 { font-size: 1.45rem; margin-top: 2.6em; } h3 { font-size: 1.2rem; } .ramka, .ramka.pyt { padding: 13px 16px 14px; } .teza { font-size: 1.2rem; } .akson > img { width: 52px; } }
+/* dymki objaśniające kod */
+.dy { border-bottom: 2px dotted var(--accent); cursor: help; border-radius: 3px 3px 0 0; -webkit-tap-highlight-color: transparent; }
+.dy:hover, .dy.akt { background: var(--accent-soft); border-bottom-style: solid; }
+.dy:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.dymek { position: absolute; z-index: 15; width: max-content; max-width: min(24rem, calc(100vw - 24px)); padding: 12px 16px; background: var(--surface); color: var(--text); border: 2px solid var(--accent); border-radius: 12px; box-shadow: 0 6px 24px rgb(0 0 0 / .22); font-size: 1.05rem; line-height: 1.5; }
+.dymek[hidden] { display: none; }
+.dymek::before { content: ""; position: absolute; left: var(--x); top: -8px; width: 12px; height: 12px; margin-left: -6px; background: inherit; border: solid var(--accent); border-width: 2px 0 0 2px; transform: rotate(45deg); }
+.dymek.nad::before { top: auto; bottom: -8px; transform: rotate(225deg); }
+.dymek code { white-space: nowrap; }
+.kodp .dyp { margin-left: .5em; } .kodp .dyp::before { content: "· najedź na podkreślony fragment"; }
+@media (hover: none) { .kodp .dyp::before { content: "· dotknij podkreślenia"; } }
+html:not(.js) .dy { border: 0; cursor: auto; }
+@media print { .dy { border: 0; } .dymek { display: none; } }
+/* koniec dymków */
 </style>
 </head>
 <body>
@@ -367,19 +381,19 @@ html:not(.js) .kodp { display: none; }
 <div class="fr" id="s16"><div class="marg"><a class="sl" href="../slajdy/W04.pdf#page=16" target="_blank" rel="noopener" title="Slajd 16 w PDF">slajd 16</a></div><div class="tx"><p>Prześledźmy działanie tej maszyny na wejściu <code>1011</code>. Podświetlona klatka w każdym wierszu to pozycja głowicy.</p></div><div class="ramka uw"><div class="rl">Uwaga — częsty błąd<span class="rn"> — „liczba wierszy = liczba kroków”</span></div><p>Liczba <strong>wierszy</strong> diagramu to liczba <strong>konfiguracji</strong>; kroków jest o jeden mniej.</p></div><div class="tx"><p>Diagram ma 9 konfiguracji, czyli <strong>8 kroków</strong>. Wynik to <code>1100</code> = 12, zgodnie z oczekiwaniem.</p></div></div>
 <div class="fr" id="s17"><div class="marg"><a class="sl" href="../slajdy/W04.pdf#page=17" target="_blank" rel="noopener" title="Slajd 17 w PDF">slajd 17</a></div><div class="tx"><p>Sprawdź, czy umiesz wykonać maszynę samodzielnie. Wynik sprawdzisz w Pythonie poleceniem <code>bin(0b111 + 1)</code> albo w symulatorze <a href="https://turingmachine.io">turingmachine.io</a>.</p></div><div class="ramka pyt" id="zad4-2"><div class="rl">Zadanie 4.2</div><p>Ta sama maszyna (dodawanie 1), wejście <code>111</code>.</p><ol><li>Zapisz diagram postępu.</li><li>Ile kroków wykona maszyna? Jaki jest wynik?</li><li>Które przejście z tablicy zostało użyte tylko w tym przykładzie, a nie w <code>1011</code>?</li></ol><details class="odp"><summary>Odpowiedź</summary><div><p>Wynik to <code>1000</code>. Maszyna wykona 8 kroków: 3 w prawo, jeden na pustej klatce (przejście do <span class="m"><i>B</i></span>), 3 razy zamiana 1 na 0 w lewo i wpisanie 1 na pustej klatce (przejście do <span class="m"><i>Z</i></span>). Nowe przejście, nieużyte w przykładzie <code>1011</code>, to <span class="m">(<i>B</i>, _) ↦ (1, <i>Z</i>, ↓)</span>.</p></div></details></div><div class="cwicz"><a class="karta" href="../w04.html#warsztat"><span class="et">Ćwiczenie na stronie · dla chętnych</span><strong>Warsztat maszyny Turinga →</strong><span class="op">Tablica sterująca, taśma i diagram postępu w zapisie z wykładu. Uruchom maszynę krok po kroku, popraw regułę, a potem zbuduj własną maszynę i sprawdź ją na testach.</span><span class="meta">ok. 15 min · slajdy od „Jeden krok maszyny” do „Diagramu postępu pracowitego bobra”</span></a></div></div>
 <h3 id="pb1">Maszyna Turinga w Pythonie</h3>
-<div class="fr rozw" id="b1"><div class="marg"><span class="rozwl">poza wykładem</span></div><p>Tablica sterująca to nic innego jak słownik: kluczem jest para (stan, odczytany symbol), a wartością trójka (zapis, nowy stan, ruch). Taśmę też możesz zapisać jako słownik, w którym numerowi klatki odpowiada jej symbol; klatki, których w słowniku nie ma, są puste. Cały symulator mieści się w kilkunastu wierszach:</p><div class="kodr"><div class="kodp"><span>Python</span><button type="button">Kopiuj</button></div><pre class="kod" data-jezyk="python"><code><span class="ks">def</span> <span class="kn">uruchom</span>(reguly, tasma, stan=<span class="kt">"A"</span>, pusty=<span class="kt">"_"</span>, limit=<span class="kl">10_000</span>):
-    tasma = <span class="kn">dict</span>(<span class="kn">enumerate</span>(tasma))   <span class="kk"># numer klatki -&gt; symbol</span>
+<div class="fr rozw" id="b1"><div class="marg"><span class="rozwl">poza wykładem</span></div><p>Tablica sterująca to nic innego jak słownik: kluczem jest para (stan, odczytany symbol), a wartością trójka (zapis, nowy stan, ruch). Taśmę też możesz zapisać jako słownik, w którym numerowi klatki odpowiada jej symbol; klatki, których w słowniku nie ma, są puste. Cały symulator mieści się w kilkunastu wierszach:</p><div class="kodr"><div class="kodp"><span>Python<span class="dyp"></span></span><button type="button">Kopiuj</button></div><pre class="kod" data-jezyk="python"><code><span class="ks">def</span> <span class="kn">uruchom</span>(reguly, tasma, stan=<span class="kt">"A"</span>, pusty=<span class="kt">"_"</span>, <span class="dy" data-dymek="Bezpiecznik: najwyżej tyle kroków, nawet jeśli maszyna nigdy się nie zatrzyma.">limit=<span class="kl">10_000</span></span>):
+    tasma = <span class="dy" data-dymek="Numeruje symbole od 0 i robi z nich słownik. Dzięki temu taśma może rosnąć w obie strony."><span class="kn">dict</span>(<span class="kn">enumerate</span>(tasma))</span>   <span class="kk"># numer klatki -&gt; symbol</span>
     glowica, kroki = <span class="kl">0</span>, <span class="kl">0</span>
     <span class="ks">while</span> stan != <span class="kt">"Z"</span> <span class="ks">and</span> kroki &lt; limit:
-        symbol = tasma.get(glowica, pusty)
+        symbol = <span class="dy" data-dymek="Odczytuje symbol pod głowicą. Jeśli tej klatki nie ma w słowniku, daje symbol pusty.">tasma.get(glowica, pusty)</span>
         <span class="ks">if</span> (stan, symbol) <span class="ks">not</span> <span class="ks">in</span> reguly:   <span class="kk"># brak reguły: stop</span>
             <span class="ks">break</span>
-        zapis, stan, ruch = reguly[(stan, symbol)]
+        zapis, stan, ruch = <span class="dy" data-dymek="Reguła dla pary: stan i odczytany symbol. Podaje trzy rzeczy: co zapisać, jaki będzie następny stan i dokąd ruszyć.">reguly[(stan, symbol)]</span>
         tasma[glowica] = zapis
-        glowica += {<span class="kt">"→"</span>: <span class="kl">1</span>, <span class="kt">"←"</span>: -<span class="kl">1</span>, <span class="kt">"↓"</span>: <span class="kl">0</span>}[ruch]
+        glowica += <span class="dy" data-dymek="Zamienia strzałkę na liczbę: w prawo 1, w lewo −1, w miejscu 0.">{<span class="kt">"→"</span>: <span class="kl">1</span>, <span class="kt">"←"</span>: -<span class="kl">1</span>, <span class="kt">"↓"</span>: <span class="kl">0</span>}[ruch]</span>
         kroki += <span class="kl">1</span>
-    wynik = <span class="kt">""</span>.join(tasma[i] <span class="ks">for</span> i <span class="ks">in</span> <span class="kn">sorted</span>(tasma))
-    <span class="ks">return</span> wynik.strip(pusty), kroki</code></pre></div><p>Funkcja zwraca zawartość taśmy bez pustych klatek na brzegach i liczbę wykonanych kroków. Limit kroków jest konieczny: bez niego symulator maszyny, która się nie zatrzymuje, sam nigdy by się nie zatrzymał. To nie przypadek, tylko zapowiedź problemu stopu z części 4.4.</p><p>Uruchom teraz dwie maszyny z tego rozdziału. Tablice to te same tabele co wyżej, tylko zapisane jako słowniki:</p><div class="kodr"><div class="kodp"><span>Python</span><button type="button">Kopiuj</button></div><pre class="kod" data-jezyk="python"><code>plus1 = {(<span class="kt">"A"</span>, <span class="kt">"0"</span>): (<span class="kt">"0"</span>, <span class="kt">"A"</span>, <span class="kt">"→"</span>), (<span class="kt">"A"</span>, <span class="kt">"1"</span>): (<span class="kt">"1"</span>, <span class="kt">"A"</span>, <span class="kt">"→"</span>),
+    wynik = <span class="dy" data-dymek="Skleja symbole w jeden tekst, od klatki o najmniejszym numerze."><span class="kt">""</span>.join(</span>tasma[i] <span class="ks">for</span> i <span class="ks">in</span> <span class="kn">sorted</span>(tasma))
+    <span class="ks">return</span> <span class="dy" data-dymek="Usuwa puste symbole z obu końców tekstu.">wynik.strip(pusty)</span>, kroki</code></pre></div><p>Funkcja zwraca zawartość taśmy bez pustych klatek na brzegach i liczbę wykonanych kroków. Limit kroków jest konieczny: bez niego symulator maszyny, która się nie zatrzymuje, sam nigdy by się nie zatrzymał. To nie przypadek, tylko zapowiedź problemu stopu z części 4.4.</p><p>Uruchom teraz dwie maszyny z tego rozdziału. Tablice to te same tabele co wyżej, tylko zapisane jako słowniki:</p><div class="kodr"><div class="kodp"><span>Python</span><button type="button">Kopiuj</button></div><pre class="kod" data-jezyk="python"><code>plus1 = {(<span class="kt">"A"</span>, <span class="kt">"0"</span>): (<span class="kt">"0"</span>, <span class="kt">"A"</span>, <span class="kt">"→"</span>), (<span class="kt">"A"</span>, <span class="kt">"1"</span>): (<span class="kt">"1"</span>, <span class="kt">"A"</span>, <span class="kt">"→"</span>),
          (<span class="kt">"A"</span>, <span class="kt">"_"</span>): (<span class="kt">"_"</span>, <span class="kt">"B"</span>, <span class="kt">"←"</span>), (<span class="kt">"B"</span>, <span class="kt">"0"</span>): (<span class="kt">"1"</span>, <span class="kt">"Z"</span>, <span class="kt">"↓"</span>),
          (<span class="kt">"B"</span>, <span class="kt">"1"</span>): (<span class="kt">"0"</span>, <span class="kt">"B"</span>, <span class="kt">"←"</span>), (<span class="kt">"B"</span>, <span class="kt">"_"</span>): (<span class="kt">"1"</span>, <span class="kt">"Z"</span>, <span class="kt">"↓"</span>)}
 <span class="kn">print</span>(uruchom(plus1, <span class="kt">"1011"</span>))         <span class="kk"># ('1100', 8)</span>
@@ -411,10 +425,10 @@ bobr = {(<span class="kt">"A"</span>, <span class="kt">"0"</span>): (<span class
 <h3 id="p29">Skróty myślowe</h3>
 <div class="fr" id="s29"><div class="marg"><a class="sl" href="../slajdy/W04.pdf#page=29" target="_blank" rel="noopener" title="Slajd 29 w PDF">slajd 29</a></div><div class="tx"><p>Dwa popularne skróty myślowe wymagają zastrzeżeń.</p></div><div class="ramka uw"><div class="rl">Uwaga — częsty błąd<span class="rn"> — „mój laptop to maszyna Turinga”</span></div><p>Realny komputer ma <strong>skończoną</strong> pamięć, więc formalnie jest (ogromnym) automatem skończonym. Mówiąc „Python jest równoważny maszynie Turinga”, zakładamy <strong>idealizację</strong>: pamięci można dokładać, ile trzeba.</p></div><div class="ramka uw"><div class="rl">Uwaga — częsty błąd<span class="rn"> — „komputer kwantowy przekroczy granice Turinga”</span></div><p>Komputery kwantowe obliczają <strong>te same</strong> funkcje (da się je symulować na maszynie Turinga, choć wolno). Mogą być szybsze dla niektórych problemów — to kwestia <strong>złożoności</strong>, nie <strong>obliczalności</strong>.</p></div></div>
 <h3 id="p30">Problem stopu</h3>
-<div class="fr" id="s30"><div class="marg"><a class="sl" href="../slajdy/W04.pdf#page=30" target="_blank" rel="noopener" title="Slajd 30 w PDF">slajd 30</a></div><div class="tx"><p>Wróć do sprawdzacza zadań z początku rozdziału. Załóżmy, że istnieje funkcja <code>zatrzymuje_sie(p, d)</code>, która zwraca <code>True</code>, jeśli program <code>p</code> na danych <code>d</code> kiedyś się kończy, i <code>False</code> w przeciwnym razie. Napiszmy przy jej użyciu przekorny program:</p></div><div class="kodr"><div class="kodp"><span>Python</span><button type="button">Kopiuj</button></div><pre class="kod" data-jezyk="python"><code><span class="ks">def</span> <span class="kn">przekora</span>(p):
+<div class="fr" id="s30"><div class="marg"><a class="sl" href="../slajdy/W04.pdf#page=30" target="_blank" rel="noopener" title="Slajd 30 w PDF">slajd 30</a></div><div class="tx"><p>Wróć do sprawdzacza zadań z początku rozdziału. Załóżmy, że istnieje funkcja <code>zatrzymuje_sie(p, d)</code>, która zwraca <code>True</code>, jeśli program <code>p</code> na danych <code>d</code> kiedyś się kończy, i <code>False</code> w przeciwnym razie. Napiszmy przy jej użyciu przekorny program:</p></div><div class="kodr"><div class="kodp"><span>Python<span class="dyp"></span></span><button type="button">Kopiuj</button></div><pre class="kod" data-jezyk="python"><code><span class="ks">def</span> <span class="kn">przekora</span>(p):
     <span class="ks">if</span> zatrzymuje_sie(p, p):
-        <span class="ks">while</span> <span class="ks">True</span>:   <span class="kk"># pętla</span>
-            <span class="ks">pass</span>
+        <span class="dy" data-dymek="Warunek zawsze prawdziwy, więc ta pętla nigdy się nie kończy."><span class="ks">while</span> <span class="ks">True</span>:</span>   <span class="kk"># pętla</span>
+            <span class="dy" data-dymek="Nie robi nic. Wnętrze pętli nie może być w Pythonie puste, więc wpisuje się `pass`."><span class="ks">pass</span></span>
     <span class="ks">else</span>:
         <span class="ks">return</span>        <span class="kk"># koniec</span></code></pre></div><div class="ramka pyt" id="zad4-6"><div class="rl">Zadanie 4.6</div><p>Co zrobi <code>przekora(przekora)</code>?</p><details class="odp"><summary>Odpowiedź</summary><div><p>Jeśli <code>przekora(przekora)</code> się zatrzymuje, to <code>zatrzymuje_sie(przekora, przekora)</code> zwraca <code>True</code> i program wchodzi w pętlę, czyli się nie zatrzymuje. Jeśli się nie zatrzymuje, to funkcja zwraca <code>False</code> i program się kończy. Obie możliwości prowadzą do sprzeczności.</p></div></details></div><div class="ramka def"><div class="rl">Twierdzenie<span class="rn"> — Turing 1936</span></div><p>Problem stopu jest <strong>nierozstrzygalny</strong>.</p></div><div class="tx"><p>Sprzeczność oznacza, że funkcja <code>zatrzymuje_sie</code> <strong>nie istnieje</strong>. To szkic dowodu (tzw. argument przekątniowy), a nie pełny dowód: formalnie potrzebne jest kodowanie maszyn jako słów, jak w maszynie uniwersalnej. Twierdzenie dotyczy każdego języka programowania o mocy maszyny Turinga, więc odpowiedź „to zależy od języka” też jest błędna.</p><figure class="rys ilu"><img src="rys/w04-e3b4f821a3.svg" alt="Ekran z napisem: program działa 3 godziny. Akson pyta, czy czekać, czy przerwać. Program może skończyć za minutę albo nie skończyć nigdy, a z zewnątrz tego nie widać." width="700" height="286" decoding="async"><figcaption><span class="nr">Rysunek 4.5.</span> Problem stopu na co dzień. Żaden program nie rozstrzygnie tego za Ciebie w każdym przypadku.</figcaption></figure></div><div class="cwicz"><a class="karta" href="../w04.html#przekora"><span class="et">Ćwiczenie na stronie · dla chętnych</span><strong>Przekora →</strong><span class="op">Wybierz sposób wykrywania pętli nieskończonych i sprawdź go na zwykłych programach. Potem zbuduj program, który go oszuka — dla każdego detektora, nawet po kolejnych łatkach. Argument Turinga krok po kroku.</span><span class="meta">ok. 10 min · slajdy „Problem stopu” i „Nierozstrzygalny ≠ beznadziejny”</span></a></div></div>
 <h3 id="p31">Nierozstrzygalny to nie beznadziejny ani trudny</h3>
@@ -426,10 +440,10 @@ bobr = {(<span class="kt">"A"</span>, <span class="kt">"0"</span>): (<span class
 <h3 id="p32">Inne problemy nierozstrzygalne</h3>
 <div class="fr" id="s32"><div class="marg"><a class="sl" href="../slajdy/W04.pdf#page=32" target="_blank" rel="noopener" title="Slajd 32 w PDF">slajd 32</a><span class="plak">NST: dla chętnych</span></div><div class="tx"><p>Problem stopu nie jest jedyny. Nierozstrzygalny jest sam <strong>Entscheidungsproblem</strong>, czyli pytanie, czy zdanie logiki pierwszego rzędu jest twierdzeniem logiki (Church, Turing 1936); odpowiedź na pytanie Hilberta brzmi więc „nie”. Nierozstrzygalny jest <a class="poj" href="../w04.html#mapa:hilbert" title="Mapa pojęć: Pytanie Hilberta (metoda na wszystko?)"><strong>10. problem Hilberta</strong></a>: czy równanie wielomianowe o współczynnikach całkowitych ma rozwiązanie w liczbach całkowitych (Matijasewicz 1970, na podstawie prac Davisa, Putnama i Robinson). Nierozstrzygalna jest <strong>równoważność programów</strong>, czyli pytanie, czy dwa programy dają zawsze te same wyniki (to wniosek z twierdzenia Rice’a, podajemy go bez dowodu). Nieobliczalne są wreszcie funkcje <span class="m">Σ(<i>n</i>)</span> i <span class="m"><i>S</i>(<i>n</i>)</span> pracowitego bobra.</p></div><div class="teza">Te granice wynikają z <strong>matematyki</strong>, nie z technologii — szybszy sprzęt ich nie przesunie.</div></div>
 <h3 id="pb3">Problem Collatza: nieznane, a nie nierozstrzygalne</h3>
-<div class="fr rozw" id="b3"><div class="marg"><span class="rozwl">poza wykładem</span></div><p>Weź dowolną dodatnią liczbę całkowitą <span class="m"><i>n</i></span>. Jeśli jest parzysta, podziel ją przez 2; jeśli jest nieparzysta, zamień ją na <span class="m">3<i>n</i> + 1</span>. Powtarzaj, aż dojdziesz do 1.</p><div class="kodr"><div class="kodp"><span>Python</span><button type="button">Kopiuj</button></div><pre class="kod" data-jezyk="python"><code><span class="ks">def</span> <span class="kn">collatz</span>(n):
+<div class="fr rozw" id="b3"><div class="marg"><span class="rozwl">poza wykładem</span></div><p>Weź dowolną dodatnią liczbę całkowitą <span class="m"><i>n</i></span>. Jeśli jest parzysta, podziel ją przez 2; jeśli jest nieparzysta, zamień ją na <span class="m">3<i>n</i> + 1</span>. Powtarzaj, aż dojdziesz do 1.</p><div class="kodr"><div class="kodp"><span>Python<span class="dyp"></span></span><button type="button">Kopiuj</button></div><pre class="kod" data-jezyk="python"><code><span class="ks">def</span> <span class="kn">collatz</span>(n):
     kroki = <span class="kl">0</span>
     <span class="ks">while</span> n != <span class="kl">1</span>:
-        n = n // <span class="kl">2</span> <span class="ks">if</span> n % <span class="kl">2</span> == <span class="kl">0</span> <span class="ks">else</span> <span class="kl">3</span> * n + <span class="kl">1</span>
+        n = <span class="dy" data-dymek="Wybór w jednym wierszu: dla parzystego `n` bierze połowę, a dla nieparzystego `3 * n + 1`.">n // <span class="kl">2</span> <span class="ks">if</span> n % <span class="kl">2</span> == <span class="kl">0</span> <span class="ks">else</span> <span class="kl">3</span> * n + <span class="kl">1</span></span>
         kroki += <span class="kl">1</span>
     <span class="ks">return</span> kroki
 
@@ -463,10 +477,10 @@ bobr = {(<span class="kt">"A"</span>, <span class="kt">"0"</span>): (<span class
 <h3 id="p40">Hierarchia Chomsky’ego</h3>
 <div class="fr" id="s40"><div class="marg"><a class="sl" href="../slajdy/W04.pdf#page=40" target="_blank" rel="noopener" title="Slajd 40 w PDF">slajd 40</a><span class="plak">NST: dla chętnych</span><span class="plak">ST: dla chętnych</span></div><div class="tx"><p>Noam Chomsky w 1956 roku uporządkował gramatyki według tego, jakie produkcje dopuszczają.</p></div><div class="tx"><p>Każda klasa zawiera następną, a zawierania są <strong>ostre</strong> (podajemy to bez dowodu). Składnię języków programowania opisuje się gramatykami bezkontekstowymi, w notacji BNF. Zaproponował ją John Backus w 1959 roku, a upowszechnił raport o języku ALGOL 60.<sup class="przyp"><a href="#przyp12" id="odprzyp12">12</a></sup></p></div></div>
 <h3 id="p41">Ile pamięci potrzeba?</h3>
-<div class="fr" id="s41"><div class="marg"><a class="sl" href="../slajdy/W04.pdf#page=41" target="_blank" rel="noopener" title="Slajd 41 w PDF">slajd 41</a><span class="plak">NST: dla chętnych</span><span class="plak">ST: dla chętnych</span></div><div class="tx"><p>Klasy różnią się tym, ile pamięci potrzeba do rozpoznania słowa. Dla <strong>klasy 3</strong> wystarczy pamiętać, w której części słowa jesteśmy, czyli <strong>stała</strong> pamięć. Tak działają wyrażenia regularne:</p></div><div class="kodr"><div class="kodp"><span>Python</span><button type="button">Kopiuj</button></div><pre class="kod" data-jezyk="python"><code><span class="ks">import</span> re
-w = <span class="kt">r"a+b+c+"</span>
-re.fullmatch(w, <span class="kt">"aabccc"</span>)  <span class="kk"># pasuje</span>
-re.fullmatch(w, <span class="kt">"abcabc"</span>)  <span class="kk"># None</span></code></pre></div><div class="ramka def"><div class="rl">Twierdzenie<span class="rn"> — bez dowodu</span></div><p>Język <span class="m">{<i>a</i><sup><i>n</i></sup><i>b</i><sup><i>n</i></sup>}</span> <strong>nie</strong> jest regularny: automat o <span class="m"><i>k</i></span> stanach po wczytaniu <span class="m"><i>a</i><sup>0</sup>, <i>a</i><sup>1</sup>, …, <i>a</i><sup><i>k</i></sup></span> dwa razy trafi do tego samego stanu, więc pomyli dwa różne <span class="m"><i>n</i></span>.</p></div><div class="kodr"><div class="kodp"><span>Python</span><button type="button">Kopiuj</button></div><pre class="kod" data-jezyk="python"><code><span class="ks">def</span> <span class="kn">czy_anbn</span>(s):
+<div class="fr" id="s41"><div class="marg"><a class="sl" href="../slajdy/W04.pdf#page=41" target="_blank" rel="noopener" title="Slajd 41 w PDF">slajd 41</a><span class="plak">NST: dla chętnych</span><span class="plak">ST: dla chętnych</span></div><div class="tx"><p>Klasy różnią się tym, ile pamięci potrzeba do rozpoznania słowa. Dla <strong>klasy 3</strong> wystarczy pamiętać, w której części słowa jesteśmy, czyli <strong>stała</strong> pamięć. Tak działają wyrażenia regularne:</p></div><div class="kodr"><div class="kodp"><span>Python<span class="dyp"></span></span><button type="button">Kopiuj</button></div><pre class="kod" data-jezyk="python"><code><span class="ks">import</span> re
+w = <span class="dy" data-dymek="Wzorzec: co najmniej jedno `a`, potem co najmniej jedno `b`, na końcu co najmniej jedno `c`."><span class="kt">r"a+b+c+"</span></span>
+<span class="dy" data-dymek="Sprawdza, czy cały tekst pasuje do wzorca, a nie tylko jego fragment.">re.fullmatch(w, <span class="kt">"aabccc"</span>)</span>  <span class="kk"># pasuje</span>
+re.fullmatch(w, <span class="kt">"abcabc"</span>)  <span class="kk"># None</span></code></pre></div><div class="ramka def"><div class="rl">Twierdzenie<span class="rn"> — bez dowodu</span></div><p>Język <span class="m">{<i>a</i><sup><i>n</i></sup><i>b</i><sup><i>n</i></sup>}</span> <strong>nie</strong> jest regularny: automat o <span class="m"><i>k</i></span> stanach po wczytaniu <span class="m"><i>a</i><sup>0</sup>, <i>a</i><sup>1</sup>, …, <i>a</i><sup><i>k</i></sup></span> dwa razy trafi do tego samego stanu, więc pomyli dwa różne <span class="m"><i>n</i></span>.</p></div><div class="kodr"><div class="kodp"><span>Python<span class="dyp"></span></span><button type="button">Kopiuj</button></div><pre class="kod" data-jezyk="python"><code><span class="ks">def</span> <span class="kn">czy_anbn</span>(s):
     licznik, byly_b = <span class="kl">0</span>, <span class="ks">False</span>
     <span class="ks">for</span> z <span class="ks">in</span> s:
         <span class="ks">if</span> z == <span class="kt">"a"</span> <span class="ks">and</span> <span class="ks">not</span> byly_b:
@@ -476,7 +490,7 @@ re.fullmatch(w, <span class="kt">"abcabc"</span>)  <span class="kk"># None</span
             licznik -= <span class="kl">1</span>
         <span class="ks">else</span>:
             <span class="ks">return</span> <span class="ks">False</span>
-    <span class="ks">return</span> byly_b <span class="ks">and</span> licznik == <span class="kl">0</span></code></pre></div><div class="tx"><p>Dla <strong>klasy 2</strong> trzeba liczyć, a licznik rośnie bez ograniczeń. Licznik to najprostszy stos, który poznasz w <a class="wref" href="w07.html" title="Podręcznik, rozdział 7">W7</a>. Funkcja powyżej rozpoznaje w ten sposób język <span class="m"><i>a</i><sup><i>n</i></sup><i>b</i><sup><i>n</i></sup></span>.</p><figure class="rys ilu"><img src="rys/w04-4060f72158.svg" alt="Cztery prostokąty jeden w drugim. Od zewnątrz: klasa 0 bez ograniczeń, klasa 1 kontekstowe, klasa 2 bezkontekstowe, klasa 3 regularne." width="700" height="337" decoding="async"><figcaption><span class="nr">Rysunek 4.6.</span> Każda klasa mieści się w poprzedniej. Przykład przy nazwie należy do tej klasy, ale do żadnej węższej.</figcaption></figure></div></div>
+    <span class="ks">return</span> <span class="dy" data-dymek="Prawda tylko wtedy, gdy było choć jedno `b` i każde `a` ma swoją parę.">byly_b <span class="ks">and</span> licznik == <span class="kl">0</span></span></code></pre></div><div class="tx"><p>Dla <strong>klasy 2</strong> trzeba liczyć, a licznik rośnie bez ograniczeń. Licznik to najprostszy stos, który poznasz w <a class="wref" href="w07.html" title="Podręcznik, rozdział 7">W7</a>. Funkcja powyżej rozpoznaje w ten sposób język <span class="m"><i>a</i><sup><i>n</i></sup><i>b</i><sup><i>n</i></sup></span>.</p><figure class="rys ilu"><img src="rys/w04-4060f72158.svg" alt="Cztery prostokąty jeden w drugim. Od zewnątrz: klasa 0 bez ograniczeń, klasa 1 kontekstowe, klasa 2 bezkontekstowe, klasa 3 regularne." width="700" height="337" decoding="async"><figcaption><span class="nr">Rysunek 4.6.</span> Każda klasa mieści się w poprzedniej. Przykład przy nazwie należy do tej klasy, ale do żadnej węższej.</figcaption></figure></div></div>
 <div class="fr" id="s42"><div class="marg"><a class="sl" href="../slajdy/W04.pdf#page=42" target="_blank" rel="noopener" title="Slajd 42 w PDF">slajd 42</a><span class="plak">NST: dla chętnych</span><span class="plak">ST: dla chętnych</span></div><div class="tx"><p>Wskazówka: zastanów się, ile trzeba pamiętać, czytając słowo od lewej do prawej.</p></div><div class="ramka pyt" id="zad4-20"><div class="rl">Zadanie 4.20 <span class="rn">· dla chętnych</span></div><p>Podaj <strong>najniższą</strong> klasę hierarchii, do której należy język:</p><ol><li>słowa nad <span class="m">{<i>a</i>, <i>b</i>}</span> z <strong>parzystą</strong> liczbą liter <span class="m"><i>a</i></span>;</li><li>poprawnie sparowane nawiasy, np. <code>(()())</code>;</li><li>słowa postaci <span class="m"><i>w</i><i>w</i></span>, np. <code>abab</code>, <code>abcabc</code> (słowo powtórzone dwa razy).</li></ol><details class="odp"><summary>Odpowiedź</summary><div><ol><li>Klasa 3: wystarczą dwa stany, „parzyście” i „nieparzyście”.</li><li>Klasa 2: wystarczy stos albo licznik otwartych nawiasów (przykład z <a class="wref" href="w07.html" title="Podręcznik, rozdział 7">W7</a>).</li><li>Klasa 1: język <span class="m">{<i>w</i><i>w</i>}</span> nie jest bezkontekstowy (bez dowodu; Sipser, rozdz. 2.3), ale da się go rozpoznać w pamięci proporcjonalnej do długości słowa.</li></ol></div></details></div><div class="cwicz"><a class="karta" href="../w04.html#jezyki"><span class="et">Ćwiczenie na stronie · dla chętnych</span><strong>Gramatyki i automaty →</strong><span class="op">Wyprowadzaj słowa z gramatyki i sprawdzaj, czy zdanie należy do języka. Porównaj pamięć automatu skończonego i licznika, a potem przyporządkuj dwanaście języków do klas hierarchii Chomsky’ego.</span><span class="meta">ok. 10 min · sekcja „Dla chętnych: języki formalne”</span></a></div></div>
 </section>
 <section class="dzial" id="przypisy"><h2>Przypisy</h2>
@@ -605,6 +619,67 @@ re.fullmatch(w, <span class="kt">"abcabc"</span>)  <span class="kk"># None</span
       clearTimeout(zegar); zegar = setTimeout(() => { b.textContent = 'Kopiuj'; stan.textContent = ''; }, 2500);
     });
   }
+}
+</script>
+<script>
+// Dymki objaśniające kod: kursor, dotyk albo klawiatura (Tab do ramki, strzałki między fragmentami, Esc zamyka).
+{
+  const dymek = document.createElement('div');
+  dymek.className = 'dymek'; dymek.id = 'dymek'; dymek.setAttribute('role', 'tooltip'); dymek.hidden = true;
+  document.body.append(dymek);
+  let akt = null, zegar;
+  const zamknij = () => {
+    clearTimeout(zegar); if (!akt) return;
+    akt.classList.remove('akt'); akt.removeAttribute('aria-describedby'); akt = null; dymek.hidden = true;
+  };
+  const pokaz = f => {
+    clearTimeout(zegar); if (f === akt) return;
+    zamknij(); akt = f;
+    dymek.replaceChildren(...f.dataset.dymek.split('`').map((t, i) => { if (i % 2 === 0) return t; const c = document.createElement('code'); c.textContent = t; return c; }));
+    f.classList.add('akt'); f.setAttribute('aria-describedby', 'dymek');
+    dymek.hidden = false; ustaw(f);
+  };
+  const ustaw = f => {
+    dymek.style.left = dymek.style.top = '0';
+    const r = f.getBoundingClientRect(), p = f.closest('pre').getBoundingClientRect(), d = dymek.getBoundingClientRect();
+    const srodek = (Math.max(r.left, p.left) + Math.min(r.right, p.right)) / 2, okno = document.documentElement.clientWidth;
+    const lewy = Math.max(12, Math.min(srodek - d.width / 2, okno - d.width - 12));
+    // nad kodem, żeby nie zasłaniać następnych wierszy; pod nim tylko wtedy, gdy u góry brak miejsca
+    const nad = r.top - 12 - d.height > (document.querySelector('.top')?.offsetHeight || 0);
+    dymek.classList.toggle('nad', nad);
+    dymek.style.left = lewy + scrollX + 'px';
+    dymek.style.top = (nad ? r.top - 12 - d.height : r.bottom + 12) + scrollY + 'px';
+    dymek.style.setProperty('--x', Math.max(18, Math.min(srodek - lewy, d.width - 22)) + 'px');
+  };
+  const pozniej = (co, ile) => { clearTimeout(zegar); zegar = setTimeout(co, ile); };
+  for (const pre of document.querySelectorAll('pre.kod:has(.dy)')) {
+    const fr = [...pre.querySelectorAll('.dy')];
+    fr.forEach((f, i) => {
+      f.tabIndex = i ? -1 : 0; f.setAttribute('role', 'button');
+      f.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') pozniej(() => pokaz(f), 120); });
+      f.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') pozniej(zamknij, 250); });
+      f.addEventListener('click', () => pokaz(f));
+      f.addEventListener('focus', () => { fr.forEach(g => { g.tabIndex = g === f ? 0 : -1; }); if (f.matches(':focus-visible')) pokaz(f); });
+      f.addEventListener('blur', zamknij);
+      f.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pokaz(f); return; }
+        const n = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: fr.length - 1 }[e.key];
+        if (n === undefined) return;
+        e.preventDefault(); fr[(n + fr.length) % fr.length].focus();
+      });
+    });
+    pre.addEventListener('scroll', () => {   // szeroki kod przesuwany w bok: dymek jedzie z fragmentem
+      if (!akt || !pre.contains(akt)) return;
+      const r = akt.getBoundingClientRect(), p = pre.getBoundingClientRect();
+      if (r.right < p.left + 8 || r.left > p.right - 8) zamknij(); else ustaw(akt);
+    }, { passive: true });
+  }
+  dymek.addEventListener('pointerenter', () => clearTimeout(zegar));
+  dymek.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') pozniej(zamknij, 250); });
+  dymek.addEventListener('click', e => { if (e.pointerType !== 'mouse') zamknij(); });
+  document.addEventListener('pointerdown', e => { if (akt && !akt.contains(e.target) && !dymek.contains(e.target)) zamknij(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') zamknij(); });
+  addEventListener('resize', zamknij);
 }
 </script>
 </body>

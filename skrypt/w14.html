@@ -306,6 +306,20 @@ html:not(.js) .kodp { display: none; }
 @media print { .kodp { display: none; } }
 @media (max-width: 560px) { body { font-size: 17.5px; line-height: 1.65; } .otw { padding: 1.8rem 0 1.2rem; } .otw .numer { font-size: 4.4rem; } .otw h1 { font-size: 1.85rem; } .otw .pod { font-size: 1.12rem; } h2 { font-size: 1.45rem; margin-top: 2.6em; } h3 { font-size: 1.2rem; } .ramka, .ramka.pyt { padding: 13px 16px 14px; } .teza { font-size: 1.2rem; } .akson > img { width: 52px; } }
 @media (max-width: 640px) { th, td { padding-left: 6px; padding-right: 6px; } }
+/* dymki objaśniające kod */
+.dy { border-bottom: 2px dotted var(--accent); cursor: help; border-radius: 3px 3px 0 0; -webkit-tap-highlight-color: transparent; }
+.dy:hover, .dy.akt { background: var(--accent-soft); border-bottom-style: solid; }
+.dy:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.dymek { position: absolute; z-index: 15; width: max-content; max-width: min(24rem, calc(100vw - 24px)); padding: 12px 16px; background: var(--surface); color: var(--text); border: 2px solid var(--accent); border-radius: 12px; box-shadow: 0 6px 24px rgb(0 0 0 / .22); font-size: 1.05rem; line-height: 1.5; }
+.dymek[hidden] { display: none; }
+.dymek::before { content: ""; position: absolute; left: var(--x); top: -8px; width: 12px; height: 12px; margin-left: -6px; background: inherit; border: solid var(--accent); border-width: 2px 0 0 2px; transform: rotate(45deg); }
+.dymek.nad::before { top: auto; bottom: -8px; transform: rotate(225deg); }
+.dymek code { white-space: nowrap; }
+.kodp .dyp { margin-left: .5em; } .kodp .dyp::before { content: "· najedź na podkreślony fragment"; }
+@media (hover: none) { .kodp .dyp::before { content: "· dotknij podkreślenia"; } }
+html:not(.js) .dy { border: 0; cursor: auto; }
+@media print { .dy { border: 0; } .dymek { display: none; } }
+/* koniec dymków */
 </style>
 </head>
 <body>
@@ -375,10 +389,10 @@ pominiete = []
 </section>
 <section class="dzial" id="db7"><h2><span class="nr">14.4</span> Interfejs, który Cię popycha</h2>
 <h3 id="pb7">Ciemne wzorce</h3>
-<div class="fr" id="b7"><p>Do tej pory program zawodził, bo robił coś, czego nikt nie chciał. Teraz odwrotnie: program działa bez zarzutu, a mimo to coś jest nie tak. Oto licznik promocji w sklepie internetowym:</p><div class="kodr"><div class="kodp"><span>Python</span><button type="button">Kopiuj</button></div><pre class="kod" data-jezyk="python"><code>zostalo = <span class="kl">3600</span>                 <span class="kk"># sekundy do końca „okazji”</span>
+<div class="fr" id="b7"><p>Do tej pory program zawodził, bo robił coś, czego nikt nie chciał. Teraz odwrotnie: program działa bez zarzutu, a mimo to coś jest nie tak. Oto licznik promocji w sklepie internetowym:</p><div class="kodr"><div class="kodp"><span>Python<span class="dyp"></span></span><button type="button">Kopiuj</button></div><pre class="kod" data-jezyk="python"><code>zostalo = <span class="kl">3600</span>                 <span class="kk"># sekundy do końca „okazji”</span>
 
 <span class="ks">def</span> <span class="kn">tik</span>():
-    <span class="ks">global</span> zostalo
+    <span class="dy" data-dymek="Bez tego wiersza Python uznałby `zostalo` za osobną zmienną wewnątrz funkcji i zgłosił błąd."><span class="ks">global</span> zostalo</span>
     zostalo -= <span class="kl">1</span>
     <span class="ks">if</span> zostalo == <span class="kl">0</span>:
         zostalo = <span class="kl">3600</span>         <span class="kk"># okazja zaczyna się od nowa</span></code></pre></div><p>Nie ma tu błędu. Jest kłamstwo: oferta nigdy się nie kończy. Taki interfejs, zaprojektowany tak, żeby skłonić Cię do decyzji korzystnej dla kogoś innego, nazywa się <strong>ciemnym wzorcem</strong> (<em>dark pattern</em>).</p><p>Arunesh Mathur ze współpracownikami napisał w 2019 roku program, który odwiedził ok. 11 tysięcy sklepów i ok. 53 tysięcy stron z produktami. Znalazł 1818 przykładów w co dziewiątym sklepie. Podzielili je na siedem kategorii:</p><figure class="tabela"><figcaption><span class="nr">Tabela 14.5.</span> Siedem kategorii ciemnych wzorców w sklepach (Mathur i in. 2019)</figcaption><div class="tab"><table><tr><th>kategoria</th><th>przykład</th></tr><tr><td>przemycanie</td><td>w koszyku pojawia się ubezpieczenie, o które nikt nie prosił</td></tr><tr><td>pośpiech</td><td>zegar odlicza koniec promocji</td></tr><tr><td>odwracanie uwagi</td><td>przycisk odmowy brzmi „Nie, wolę przepłacać”</td></tr><tr><td>dowód społeczny</td><td>„Ania z Poznania właśnie to kupiła”</td></tr><tr><td>niedobór</td><td>„Zostały tylko 2 sztuki!”</td></tr><tr><td>utrudnianie</td><td>zapis jednym kliknięciem, rezygnacja tylko przez telefon</td></tr><tr><td>wymuszanie</td><td>bez założenia konta nie da się dokończyć zakupu</td></tr></table></div></figure><p>Zegar czy informacja o małym zapasie mogą być prawdziwe. Badacze sprawdzili więc, co dzieje się po czasie. Ze 393 zegarów 157, czyli ok. 40%, odliczało do niczego: oferta trwała dalej. Niektóre sklepy nie pisały tego same, bo gotowe komunikaty o rzekomych zakupach dostarczały im zewnętrzne firmy.<sup class="przyp"><a href="#przyp6" id="odprzyp6">6</a></sup></p><figure class="rys ilu"><img src="rys/w14-74042e5b07.svg" alt="Okno sklepu z trzema chwytami: zegar odliczający czas, duży przycisk z napisem Biorę i mały szary napis Nie, wolę przepłacać. Obok ostrzegający Akson." width="700" height="303" decoding="async"><figcaption><span class="nr">Rysunek 14.5.</span> Trzy chwyty w jednym oknie: pośpiech, wielkość przycisku i zawstydzanie.</figcaption></figure><div class="ramka most"><div class="rl">Psychologia ↔ informatyka<span class="rn"> — te same mechanizmy, inny cel</span></div><p>Każda kategoria korzysta z czegoś, co psychologia opisała wcześniej: niechęci do straty, siły ustawień domyślnych, skłonności do robienia tego, co inni. Tych samych mechanizmów używają wyłudzenia z rozdziału 12. Wiedza o nich nie jest ani dobra, ani zła. Domyślnie zaznaczona kopia zapasowa też korzysta z tego, że ludzie rzadko zmieniają ustawienia. Różnica leży w tym, <strong>komu</strong> służy domyślny wybór i czy łatwo z niego zrezygnować.</p></div><p>Czy to działa? Jamie Luguri i Lior Strahilevitz zaproponowali niemal dwóm tysiącom dorosłych z USA płatną, wątpliwą ochronę danych. Uczestnicy sądzili, że oferta jest prawdziwa. Zwykłe okno z pytaniem przekonało 11% osób, okno z łagodnymi ciemnymi wzorcami 26%, a z agresywnymi 42%. Agresywne wzorce rozzłościły ludzi, <strong>łagodne nie</strong>. Te drugie są więc groźniejsze, niż wyglądają: działają, a mało kto ma pretensje. Na łagodne częściej dawały się namówić osoby gorzej wykształcone.<sup class="przyp"><a href="#przyp7" id="odprzyp7">7</a></sup></p><p>Prawo zaczyna to dostrzegać. Unijny akt o usługach cyfrowych zakazuje platformom internetowym projektować interfejsy tak, by zwodziły użytkowników albo nimi manipulowały. Stosuje się go od 17 lutego 2024 roku. Nie obejmuje jednak wszystkiego: o zwykłych sklepach i o zgodach na przetwarzanie danych rozstrzygają głównie inne przepisy, m.in. o nieuczciwych praktykach handlowych i RODO.<sup class="przyp"><a href="#przyp8" id="odprzyp8">8</a></sup></p><div class="ramka pyt" id="zad14-4"><div class="rl">Zadanie 14.4</div><p>Projektujesz stronę zapisów na warsztaty. Zamawiający prosi o trzy rzeczy: napis „zostały 2 miejsca”, zaznaczoną z góry zgodę na newsletter i rezygnację tylko telefoniczną. Na co się zgodzisz i pod jakim warunkiem?</p><details class="odp"><summary>Odpowiedź</summary><div><p>Ocena zależy od dwóch rzeczy: czy informacja jest prawdziwa i czy obie drogi są równie łatwe. „Zostały 2 sztuki” jest w porządku, jeśli to stan magazynu. Domyślnie zaznaczony newsletter wykorzystuje to, że mało kto zmienia ustawienia. Rezygnacja przez telefon przy zapisie jednym kliknięciem to utrudnianie. Dobry test: czy projektant byłby gotów powiedzieć użytkownikowi, po co to zrobił?</p></div></details></div></div>
@@ -516,6 +530,67 @@ pominiete = []
       clearTimeout(zegar); zegar = setTimeout(() => { b.textContent = 'Kopiuj'; stan.textContent = ''; }, 2500);
     });
   }
+}
+</script>
+<script>
+// Dymki objaśniające kod: kursor, dotyk albo klawiatura (Tab do ramki, strzałki między fragmentami, Esc zamyka).
+{
+  const dymek = document.createElement('div');
+  dymek.className = 'dymek'; dymek.id = 'dymek'; dymek.setAttribute('role', 'tooltip'); dymek.hidden = true;
+  document.body.append(dymek);
+  let akt = null, zegar;
+  const zamknij = () => {
+    clearTimeout(zegar); if (!akt) return;
+    akt.classList.remove('akt'); akt.removeAttribute('aria-describedby'); akt = null; dymek.hidden = true;
+  };
+  const pokaz = f => {
+    clearTimeout(zegar); if (f === akt) return;
+    zamknij(); akt = f;
+    dymek.replaceChildren(...f.dataset.dymek.split('`').map((t, i) => { if (i % 2 === 0) return t; const c = document.createElement('code'); c.textContent = t; return c; }));
+    f.classList.add('akt'); f.setAttribute('aria-describedby', 'dymek');
+    dymek.hidden = false; ustaw(f);
+  };
+  const ustaw = f => {
+    dymek.style.left = dymek.style.top = '0';
+    const r = f.getBoundingClientRect(), p = f.closest('pre').getBoundingClientRect(), d = dymek.getBoundingClientRect();
+    const srodek = (Math.max(r.left, p.left) + Math.min(r.right, p.right)) / 2, okno = document.documentElement.clientWidth;
+    const lewy = Math.max(12, Math.min(srodek - d.width / 2, okno - d.width - 12));
+    // nad kodem, żeby nie zasłaniać następnych wierszy; pod nim tylko wtedy, gdy u góry brak miejsca
+    const nad = r.top - 12 - d.height > (document.querySelector('.top')?.offsetHeight || 0);
+    dymek.classList.toggle('nad', nad);
+    dymek.style.left = lewy + scrollX + 'px';
+    dymek.style.top = (nad ? r.top - 12 - d.height : r.bottom + 12) + scrollY + 'px';
+    dymek.style.setProperty('--x', Math.max(18, Math.min(srodek - lewy, d.width - 22)) + 'px');
+  };
+  const pozniej = (co, ile) => { clearTimeout(zegar); zegar = setTimeout(co, ile); };
+  for (const pre of document.querySelectorAll('pre.kod:has(.dy)')) {
+    const fr = [...pre.querySelectorAll('.dy')];
+    fr.forEach((f, i) => {
+      f.tabIndex = i ? -1 : 0; f.setAttribute('role', 'button');
+      f.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') pozniej(() => pokaz(f), 120); });
+      f.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') pozniej(zamknij, 250); });
+      f.addEventListener('click', () => pokaz(f));
+      f.addEventListener('focus', () => { fr.forEach(g => { g.tabIndex = g === f ? 0 : -1; }); if (f.matches(':focus-visible')) pokaz(f); });
+      f.addEventListener('blur', zamknij);
+      f.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pokaz(f); return; }
+        const n = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: fr.length - 1 }[e.key];
+        if (n === undefined) return;
+        e.preventDefault(); fr[(n + fr.length) % fr.length].focus();
+      });
+    });
+    pre.addEventListener('scroll', () => {   // szeroki kod przesuwany w bok: dymek jedzie z fragmentem
+      if (!akt || !pre.contains(akt)) return;
+      const r = akt.getBoundingClientRect(), p = pre.getBoundingClientRect();
+      if (r.right < p.left + 8 || r.left > p.right - 8) zamknij(); else ustaw(akt);
+    }, { passive: true });
+  }
+  dymek.addEventListener('pointerenter', () => clearTimeout(zegar));
+  dymek.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') pozniej(zamknij, 250); });
+  dymek.addEventListener('click', e => { if (e.pointerType !== 'mouse') zamknij(); });
+  document.addEventListener('pointerdown', e => { if (akt && !akt.contains(e.target) && !dymek.contains(e.target)) zamknij(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') zamknij(); });
+  addEventListener('resize', zamknij);
 }
 </script>
 </body>

@@ -305,6 +305,20 @@ pre.kod { padding: 16px 18px; margin: 1.3em 0 1.6em; border-radius: 12px; }
 html:not(.js) .kodp { display: none; }
 @media print { .kodp { display: none; } }
 @media (max-width: 560px) { body { font-size: 17.5px; line-height: 1.65; } .otw { padding: 1.8rem 0 1.2rem; } .otw .numer { font-size: 4.4rem; } .otw h1 { font-size: 1.85rem; } .otw .pod { font-size: 1.12rem; } h2 { font-size: 1.45rem; margin-top: 2.6em; } h3 { font-size: 1.2rem; } .ramka, .ramka.pyt { padding: 13px 16px 14px; } .teza { font-size: 1.2rem; } .akson > img { width: 52px; } }
+/* dymki objaśniające kod */
+.dy { border-bottom: 2px dotted var(--accent); cursor: help; border-radius: 3px 3px 0 0; -webkit-tap-highlight-color: transparent; }
+.dy:hover, .dy.akt { background: var(--accent-soft); border-bottom-style: solid; }
+.dy:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.dymek { position: absolute; z-index: 15; width: max-content; max-width: min(24rem, calc(100vw - 24px)); padding: 12px 16px; background: var(--surface); color: var(--text); border: 2px solid var(--accent); border-radius: 12px; box-shadow: 0 6px 24px rgb(0 0 0 / .22); font-size: 1.05rem; line-height: 1.5; }
+.dymek[hidden] { display: none; }
+.dymek::before { content: ""; position: absolute; left: var(--x); top: -8px; width: 12px; height: 12px; margin-left: -6px; background: inherit; border: solid var(--accent); border-width: 2px 0 0 2px; transform: rotate(45deg); }
+.dymek.nad::before { top: auto; bottom: -8px; transform: rotate(225deg); }
+.dymek code { white-space: nowrap; }
+.kodp .dyp { margin-left: .5em; } .kodp .dyp::before { content: "· najedź na podkreślony fragment"; }
+@media (hover: none) { .kodp .dyp::before { content: "· dotknij podkreślenia"; } }
+html:not(.js) .dy { border: 0; cursor: auto; }
+@media print { .dy { border: 0; } .dymek { display: none; } }
+/* koniec dymków */
 </style>
 </head>
 <body>
@@ -346,8 +360,8 @@ html:not(.js) .kodp { display: none; }
 <h3 id="p6">System operacyjny jako pośrednik</h3>
 <div class="fr" id="s6"><div class="marg"><a class="sl" href="../slajdy/W11.pdf#page=6" target="_blank" rel="noopener" title="Slajd 6 w PDF">slajd 6</a></div><div class="tx"><p>Intuicja: bez systemu każdy program musiałby sam obsługiwać dysk, ekran i sieć, a do tego pilnować, by nie zniszczyć innych programów.</p></div><div class="ramka def"><div class="rl">Definicja</div><p><a class="poj" href="../w11.html#mapa:so" title="Mapa pojęć: System operacyjny"><strong>System operacyjny</strong></a> zarządza zasobami komputera (procesor, pamięć, urządzenia, pliki) i udostępnia je programom w uporządkowany i bezpieczny sposób.</p></div><figure class="rys"><img src="rys/w11-884aa7bb99.svg" alt="Rysunek ze slajdu „System operacyjny: pośrednik”" width="402" height="347" decoding="async"><figcaption><span class="nr">Rysunek 11.1.</span> Warstwy: aplikacje, jądro, sprzęt</figcaption></figure><div class="tx"><p><strong>Jądro</strong> to ta część systemu, która ma pełny dostęp do sprzętu. Aplikacje komunikują się z nim przez wywołania systemowe.</p></div></div>
 <h3 id="p7">Wywołanie systemowe</h3>
-<div class="fr" id="s7"><div class="marg"><a class="sl" href="../slajdy/W11.pdf#page=7" target="_blank" rel="noopener" title="Slajd 7 w PDF">slajd 7</a><span class="plak">NST: dla chętnych</span></div><div class="tx"><p>Nawet proste otwarcie pliku w Pythonie wymaga pomocy jądra.</p></div><div class="kodr"><div class="kodp"><span>Python</span><button type="button">Kopiuj</button></div><pre class="kod" data-jezyk="python"><code><span class="ks">with</span> <span class="kn">open</span>(<span class="kt">"dane.txt"</span>) <span class="ks">as</span> f:
-    tekst = f.read()</code></pre></div><div class="ramka def"><div class="rl">Definicja<span class="rn"> — dwa tryby procesora</span></div><ul><li><strong>tryb użytkownika</strong>: zwykłe programy; nie mogą bezpośrednio sięgać do urządzeń ani cudzej pamięci;</li><li><strong>tryb jądra</strong>: pełny dostęp, tylko dla kodu systemu.</li></ul></div><div class="tx"><p>Pod spodem Python prosi jądro: „otwórz plik”, „przeczytaj bajty”, „zamknij plik”. To są <a class="poj" href="../w11.html#mapa:wywolania" title="Mapa pojęć: Wywołanie systemowe"><strong>wywołania systemowe</strong></a>; w Linuksie nazywają się <code>openat</code>, <code>read</code> i <code>close</code>. Każde z nich przełącza procesor do trybu jądra i z powrotem.</p></div><div class="cwicz"><a class="karta" href="../w11.html#wywolania"><span class="et">Ćwiczenie na stronie · dla chętnych</span><strong>Program prosi jądro →</strong><span class="op">Krótki program w Pythonie, krok po kroku. Kiedy wystarczy procesor, a kiedy potrzebne jest wywołanie systemowe? Do tego bufor: 10 000 próśb albo 25.</span><span class="meta">ok. 6 min · slajd „Wywołanie systemowe: program prosi jądro” (dla chętnych)</span></a></div></div>
+<div class="fr" id="s7"><div class="marg"><a class="sl" href="../slajdy/W11.pdf#page=7" target="_blank" rel="noopener" title="Slajd 7 w PDF">slajd 7</a><span class="plak">NST: dla chętnych</span></div><div class="tx"><p>Nawet proste otwarcie pliku w Pythonie wymaga pomocy jądra.</p></div><div class="kodr"><div class="kodp"><span>Python<span class="dyp"></span></span><button type="button">Kopiuj</button></div><pre class="kod" data-jezyk="python"><code><span class="dy" data-dymek="Otwiera plik i sam go zamyka, gdy skończy się wcięty fragment."><span class="ks">with</span> <span class="kn">open</span>(<span class="kt">"dane.txt"</span>) <span class="ks">as</span> f:</span>
+    tekst = <span class="dy" data-dymek="Wczytuje całą zawartość pliku jako jeden tekst.">f.read()</span></code></pre></div><div class="ramka def"><div class="rl">Definicja<span class="rn"> — dwa tryby procesora</span></div><ul><li><strong>tryb użytkownika</strong>: zwykłe programy; nie mogą bezpośrednio sięgać do urządzeń ani cudzej pamięci;</li><li><strong>tryb jądra</strong>: pełny dostęp, tylko dla kodu systemu.</li></ul></div><div class="tx"><p>Pod spodem Python prosi jądro: „otwórz plik”, „przeczytaj bajty”, „zamknij plik”. To są <a class="poj" href="../w11.html#mapa:wywolania" title="Mapa pojęć: Wywołanie systemowe"><strong>wywołania systemowe</strong></a>; w Linuksie nazywają się <code>openat</code>, <code>read</code> i <code>close</code>. Każde z nich przełącza procesor do trybu jądra i z powrotem.</p></div><div class="cwicz"><a class="karta" href="../w11.html#wywolania"><span class="et">Ćwiczenie na stronie · dla chętnych</span><strong>Program prosi jądro →</strong><span class="op">Krótki program w Pythonie, krok po kroku. Kiedy wystarczy procesor, a kiedy potrzebne jest wywołanie systemowe? Do tego bufor: 10 000 próśb albo 25.</span><span class="meta">ok. 6 min · slajd „Wywołanie systemowe: program prosi jądro” (dla chętnych)</span></a></div></div>
 <h3 id="p8">Rodzaje systemów</h3>
 <div class="fr" id="s8"><div class="marg"><a class="sl" href="../slajdy/W11.pdf#page=8" target="_blank" rel="noopener" title="Slajd 8 w PDF">slajd 8</a></div><div class="tx"><p>Systemy operacyjne różnią się przeznaczeniem.</p></div><figure class="tabela"><figcaption><span class="nr">Tabela 11.1.</span> Systemy operacyjne według przeznaczenia</figcaption><div class="tab"><table><tr><th>rodzaj</th><th>co jest najważniejsze</th><th>przykłady</th></tr><tr><td>biurkowe</td><td>wygoda, wiele programów naraz, sterowniki</td><td>Windows, macOS, dystrybucje Linuksa</td></tr><tr><td>mobilne</td><td>oszczędzanie baterii, uprawnienia aplikacji</td><td>Android, iOS</td></tr><tr><td>serwerowe</td><td>stabilność, praca bez przerw, zdalne zarządzanie</td><td>Linux, Windows Server</td></tr><tr><td>czasu rzeczywistego</td><td>gwarantowany czas reakcji, mało pamięci</td><td>FreeRTOS, Zephyr, VxWorks</td></tr></table></div></figure><div class="tx"><p>Pomysł jest ten sam (procesy, pamięć, pliki), ale priorytety projektowe są różne.</p></div></div>
 <h3 id="p9">Częste błędy o systemach</h3>
@@ -544,6 +558,67 @@ os.getpid()   <span class="kk"># numer bieżącego procesu</span></code></pre></
       clearTimeout(zegar); zegar = setTimeout(() => { b.textContent = 'Kopiuj'; stan.textContent = ''; }, 2500);
     });
   }
+}
+</script>
+<script>
+// Dymki objaśniające kod: kursor, dotyk albo klawiatura (Tab do ramki, strzałki między fragmentami, Esc zamyka).
+{
+  const dymek = document.createElement('div');
+  dymek.className = 'dymek'; dymek.id = 'dymek'; dymek.setAttribute('role', 'tooltip'); dymek.hidden = true;
+  document.body.append(dymek);
+  let akt = null, zegar;
+  const zamknij = () => {
+    clearTimeout(zegar); if (!akt) return;
+    akt.classList.remove('akt'); akt.removeAttribute('aria-describedby'); akt = null; dymek.hidden = true;
+  };
+  const pokaz = f => {
+    clearTimeout(zegar); if (f === akt) return;
+    zamknij(); akt = f;
+    dymek.replaceChildren(...f.dataset.dymek.split('`').map((t, i) => { if (i % 2 === 0) return t; const c = document.createElement('code'); c.textContent = t; return c; }));
+    f.classList.add('akt'); f.setAttribute('aria-describedby', 'dymek');
+    dymek.hidden = false; ustaw(f);
+  };
+  const ustaw = f => {
+    dymek.style.left = dymek.style.top = '0';
+    const r = f.getBoundingClientRect(), p = f.closest('pre').getBoundingClientRect(), d = dymek.getBoundingClientRect();
+    const srodek = (Math.max(r.left, p.left) + Math.min(r.right, p.right)) / 2, okno = document.documentElement.clientWidth;
+    const lewy = Math.max(12, Math.min(srodek - d.width / 2, okno - d.width - 12));
+    // nad kodem, żeby nie zasłaniać następnych wierszy; pod nim tylko wtedy, gdy u góry brak miejsca
+    const nad = r.top - 12 - d.height > (document.querySelector('.top')?.offsetHeight || 0);
+    dymek.classList.toggle('nad', nad);
+    dymek.style.left = lewy + scrollX + 'px';
+    dymek.style.top = (nad ? r.top - 12 - d.height : r.bottom + 12) + scrollY + 'px';
+    dymek.style.setProperty('--x', Math.max(18, Math.min(srodek - lewy, d.width - 22)) + 'px');
+  };
+  const pozniej = (co, ile) => { clearTimeout(zegar); zegar = setTimeout(co, ile); };
+  for (const pre of document.querySelectorAll('pre.kod:has(.dy)')) {
+    const fr = [...pre.querySelectorAll('.dy')];
+    fr.forEach((f, i) => {
+      f.tabIndex = i ? -1 : 0; f.setAttribute('role', 'button');
+      f.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') pozniej(() => pokaz(f), 120); });
+      f.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') pozniej(zamknij, 250); });
+      f.addEventListener('click', () => pokaz(f));
+      f.addEventListener('focus', () => { fr.forEach(g => { g.tabIndex = g === f ? 0 : -1; }); if (f.matches(':focus-visible')) pokaz(f); });
+      f.addEventListener('blur', zamknij);
+      f.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pokaz(f); return; }
+        const n = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: fr.length - 1 }[e.key];
+        if (n === undefined) return;
+        e.preventDefault(); fr[(n + fr.length) % fr.length].focus();
+      });
+    });
+    pre.addEventListener('scroll', () => {   // szeroki kod przesuwany w bok: dymek jedzie z fragmentem
+      if (!akt || !pre.contains(akt)) return;
+      const r = akt.getBoundingClientRect(), p = pre.getBoundingClientRect();
+      if (r.right < p.left + 8 || r.left > p.right - 8) zamknij(); else ustaw(akt);
+    }, { passive: true });
+  }
+  dymek.addEventListener('pointerenter', () => clearTimeout(zegar));
+  dymek.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') pozniej(zamknij, 250); });
+  dymek.addEventListener('click', e => { if (e.pointerType !== 'mouse') zamknij(); });
+  document.addEventListener('pointerdown', e => { if (akt && !akt.contains(e.target) && !dymek.contains(e.target)) zamknij(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') zamknij(); });
+  addEventListener('resize', zamknij);
 }
 </script>
 </body>
