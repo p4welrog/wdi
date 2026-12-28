@@ -388,7 +388,32 @@ sprawdz([<span class="kl">7</span>, <span class="kl">480</span>, <span class="kl
 <h3 id="p16">Definicja informatyki</h3>
 <div class="fr" id="s16"><div class="marg"><a class="sl" href="../slajdy/W01.pdf#page=16" target="_blank" rel="noopener" title="Slajd 16 w PDF">slajd 16</a></div><div class="tx"><p>Jak więc zdefiniować informatykę? W 1989 roku zespół Stowarzyszenia ACM (<em>Association for Computing Machinery</em>) pod kierunkiem Petera Denninga zaproponował definicję, która do dziś jest punktem odniesienia.</p></div><div class="ramka def"><div class="rl">Definicja<span class="rn"> — ACM, Denning i in. 1989, przekład własny</span></div><p>Informatyka to systematyczne badanie <strong>procesów algorytmicznych</strong>, które opisują i przekształcają informację: ich teorii, analizy, projektowania, efektywności, implementacji i zastosowań.</p></div><div class="teza">Pytanie podstawowe: <strong>co da się (efektywnie) zautomatyzować?</strong><sup class="przyp"><a href="#przyp9" id="odprzyp9">9</a></sup></div><div class="tx"><p>W definicji warto zauważyć dwa słowa. „Algorytmicznych”: algorytmom poświęcona jest środkowa część kursu (<a class="wref" href="w06.html" title="Podręcznik, rozdział 6">W6</a>–<a class="wref" href="w10.html" title="Podręcznik, rozdział 10">W10</a>). „Efektywnie”: nie wystarczy, że coś da się zautomatyzować, ważne jest też, jakim kosztem. Brookshear ujmuje to krócej: informatyka to nauka o algorytmach.</p><p>Nazwa dziedziny też coś mówi. Polskie <em>informatyka</em>, podobnie jak francuskie <em>informatique</em> i niemieckie <em>Informatik</em>, akcentuje informację, a angielskie <em>computer science</em> maszynę.</p></div></div>
 <h3 id="p17">Problem, algorytm, program, komputer</h3>
-<div class="fr" id="s17"><div class="marg"><a class="sl" href="../slajdy/W01.pdf#page=17" target="_blank" rel="noopener" title="Slajd 17 w PDF">slajd 17</a></div><div class="tx"><p>Cztery słowa często używane zamiennie oznaczają różne rzeczy. <strong>Problem</strong> mówi, co ma być osiągnięte, np. „wskaż liczbę od 1 do 100 pytaniami tak/nie”. <strong>Algorytm</strong> to skończony, jednoznaczny przepis rozwiązania problemu, np. „pytaj o połowę zakresu”. <strong>Program</strong> to zapis algorytmu w języku, który rozumie maszyna. <strong>Komputer</strong> to maszyna, która wykonuje <strong>dowolny</strong> program, a nie tylko jeden wbudowany.</p><figure class="rys ilu"><img src="rys/w01-b47ad15a97.svg" alt="Cztery pola połączone strzałkami. Problem: Akson pyta, jaka to liczba od 1 do 100. Algorytm: pytaj o połowę zakresu. Program: fragment kodu z pętlą. Komputer: laptop z wynikiem (73, 7)." width="700" height="281" decoding="async"><figcaption><span class="nr">Rysunek 1.7.</span> Od problemu do komputera: cztery różne rzeczy, które łatwo pomylić.</figcaption></figure><p>Poniżej ten sam algorytm dzielenia na pół zapisany jako program w Pythonie. Dla każdej liczby od 1 do 100 znajduje ją w co najwyżej 7 pytaniach.</p></div><div class="kodr"><div class="kodp"><span>Python<span class="dyp"></span></span><button type="button">Kopiuj</button></div><pre class="kod" data-jezyk="python"><code><span class="ks">def</span> <span class="kn">zgadnij</span>(tak, <span class="dy" data-dymek="Wartości domyślne. Jeśli przy wywołaniu ich nie podasz, zakres to liczby od 1 do 100.">lo=<span class="kl">1</span>, hi=<span class="kl">100</span></span>):
+<div class="fr" id="s17"><div class="marg"><a class="sl" href="../slajdy/W01.pdf#page=17" target="_blank" rel="noopener" title="Slajd 17 w PDF">slajd 17</a></div><div class="tx"><p>Cztery słowa często używane zamiennie oznaczają różne rzeczy. <strong>Problem</strong> mówi, co ma być osiągnięte, np. „wskaż liczbę od 1 do 100 pytaniami tak/nie”. <strong>Algorytm</strong> to skończony, jednoznaczny przepis rozwiązania problemu, np. „pytaj o połowę zakresu”. <strong>Program</strong> to zapis algorytmu w języku, który rozumie maszyna. <strong>Komputer</strong> to maszyna, która wykonuje <strong>dowolny</strong> program, a nie tylko jeden wbudowany.</p><figure class="rys ilu"><img src="rys/w01-b47ad15a97.svg" alt="Cztery pola połączone strzałkami. Problem: Akson pyta, jaka to liczba od 1 do 100. Algorytm: pytaj o połowę zakresu. Program: fragment kodu z pętlą. Komputer: laptop z wynikiem (73, 7)." width="700" height="281" decoding="async"><figcaption><span class="nr">Rysunek 1.7.</span> Od problemu do komputera: cztery różne rzeczy, które łatwo pomylić.</figcaption></figure><p>Poniżej ten sam algorytm dzielenia na pół zapisany jako program w Pythonie. Dla każdej liczby od 1 do 100 znajduje ją w co najwyżej 7 pytaniach.</p></div><div class="zapisy jeden" data-start="python"><div class="zak" role="tablist" aria-label="Zapis algorytmu" hidden><button type="button" role="tab" id="zz1-tekst" aria-controls="zp1-tekst">Tekst</button><button type="button" role="tab" id="zz1-klocki" aria-controls="zp1-klocki">Klocki</button><button type="button" role="tab" id="zz1-python" aria-controls="zp1-python">Python</button></div><div class="zapis" id="zp1-tekst"><p class="zt">Tekst</p><pre class="kod pst"><code><b>funkcja</b> zgadnij(lo, hi):
+    pytania ← 0
+    <b>dopóki</b> lo &lt; hi:
+        mid ← ⌊(lo + hi) / 2⌋
+        pytania ← pytania + 1
+        zapytaj: „Czy x ≤ mid?”
+        <b>jeśli</b> odpowiedź to „tak”:
+            hi ← mid
+        <b>w przeciwnym razie</b>:
+            lo ← mid + 1
+    <b>zwróć</b> lo oraz pytania
+x ← 73
+wypisz wynik zgadnij(1, 100)</code></pre><p class="zn"><b>x ← 5</b>: przypisz x wartość 5 (w Pythonie <code>x = 5</code>); <b>⌊n / 2⌋</b>: wynik dzielenia zaokrąglony w dół (<code>n // 2</code>).</p></div><div class="zapis" id="zp1-klocki"><p class="zt">Klocki</p><pre class="kod"><code><span class="ps"><span class="ob fun"><span class="gl"><b>funkcja</b> zgadnij(lo, hi):
+</span><span class="wn"><span class="in instr"><span class="wc">    </span>pytania ← 0
+</span><span class="ob petla"><span class="gl"><span class="wc">    </span><b>dopóki</b> lo &lt; hi:
+</span><span class="wn"><span class="in instr"><span class="wc">        </span>mid ← ⌊(lo + hi) / 2⌋
+</span><span class="in instr"><span class="wc">        </span>pytania ← pytania + 1
+</span><span class="in instr"><span class="wc">        </span>zapytaj: „Czy x ≤ mid?”
+</span><span class="ob war"><span class="gl"><span class="wc">        </span><b>jeśli</b> odpowiedź to „tak”:
+</span><span class="wn"><span class="in instr"><span class="wc">            </span>hi ← mid
+</span></span><span class="gl"><span class="wc">        </span><b>w przeciwnym razie</b>:
+</span><span class="wn"><span class="in instr"><span class="wc">            </span>lo ← mid + 1
+</span></span></span></span></span><span class="in zwr"><span class="wc">    </span><b>zwróć</b> lo oraz pytania
+</span></span></span><span class="in instr">x ← 73
+</span><span class="in instr">wypisz wynik zgadnij(1, 100)
+</span></span></code></pre><p class="zn"><b>x ← 5</b>: przypisz x wartość 5 (w Pythonie <code>x = 5</code>); <b>⌊n / 2⌋</b>: wynik dzielenia zaokrąglony w dół (<code>n // 2</code>).</p></div><div class="zapis" id="zp1-python"><p class="zt">Python</p><div class="kodr"><div class="kodp"><span>Python<span class="dyp"></span></span><button type="button">Kopiuj</button></div><pre class="kod" data-jezyk="python"><code><span class="ks">def</span> <span class="kn">zgadnij</span>(tak, <span class="dy" data-dymek="Wartości domyślne. Jeśli przy wywołaniu ich nie podasz, zakres to liczby od 1 do 100.">lo=<span class="kl">1</span>, hi=<span class="kl">100</span></span>):
     pytania = <span class="kl">0</span>
     <span class="ks">while</span> lo &lt; hi:
         mid = <span class="dy" data-dymek="Środek zakresu. Znak `//` dzieli i zaokrągla w dół, więc wynik jest liczbą całkowitą.">(lo + hi) // <span class="kl">2</span></span>
@@ -401,7 +426,7 @@ sprawdz([<span class="kl">7</span>, <span class="kl">480</span>, <span class="kl
 
 x = <span class="kl">73</span>
 <span class="kn">print</span>(zgadnij(<span class="dy" data-dymek="Krótka funkcja bez nazwy: dostaje `m` i odpowiada, czy `x` jest nie większe od `m`. Wewnątrz `zgadnij` nazywa się `tak`."><span class="ks">lambda</span> m: x &lt;= m</span>))
-<span class="kk"># (73, 7)</span></code></pre></div><div class="tx"><p>Jeden problem może mieć wiele algorytmów (pytanie po kolei albo dzielenie na pół), a jeden algorytm wiele programów (w Pythonie, w Kotlinie, w pseudokodzie). Dokładną definicję algorytmu i wyszukiwanie binarne poznasz w <a class="wref" href="w06.html" title="Podręcznik, rozdział 6">W6</a>, a maszynę Turinga jako model komputera w <a class="wref" href="w04.html" title="Podręcznik, rozdział 4">W4</a>.<sup class="przyp"><a href="#przyp10" id="odprzyp10">10</a></sup></p></div></div>
+<span class="kk"># (73, 7)</span></code></pre></div></div></div><div class="tx"><p>Jeden problem może mieć wiele algorytmów (pytanie po kolei albo dzielenie na pół), a jeden algorytm wiele programów (w Pythonie, w Kotlinie, w pseudokodzie). Dokładną definicję algorytmu i wyszukiwanie binarne poznasz w <a class="wref" href="w06.html" title="Podręcznik, rozdział 6">W6</a>, a maszynę Turinga jako model komputera w <a class="wref" href="w04.html" title="Podręcznik, rozdział 4">W4</a>.<sup class="przyp"><a href="#przyp10" id="odprzyp10">10</a></sup></p></div></div>
 <h3 id="pb2">Program krok po kroku</h3>
 <div class="fr rozw" id="b2"><div class="marg"><span class="rozwl">poza wykładem</span></div><p>Warto prześledzić program ręcznie, tak jak wykonuje go komputer. Zmienne <code>lo</code> i <code>hi</code> to dolna i górna granica zakresu, w którym na pewno jest szukana liczba. Na początku zakres to 1–100. W każdym obiegu pętli program wybiera środek <code>mid</code>, zadaje pytanie „czy <span class="m"><i>x</i> ≤ </span> <code>mid</code>?” i na podstawie odpowiedzi odcina tę połowę zakresu, w której liczby już być nie może.</p><figure class="tabela"><figcaption><span class="nr">Tabela 1.6.</span> Przebieg funkcji <code>zgadnij</code> dla <span class="m"><i>x</i> = 73</span></figcaption><div class="tab"><table><tr><th class="sr">pytanie</th><th class="sr">zakres przed</th><th class="sr"><code>mid</code></th><th class="sr">czy <span class="m">73 ≤ </span> <code>mid</code>?</th><th>zakres po</th></tr><tr><td class="sr">1</td><td class="sr">1–100</td><td class="sr">50</td><td class="sr">nie</td><td>51–100 (50 liczb)</td></tr><tr><td class="sr">2</td><td class="sr">51–100</td><td class="sr">75</td><td class="sr">tak</td><td>51–75 (25 liczb)</td></tr><tr><td class="sr">3</td><td class="sr">51–75</td><td class="sr">63</td><td class="sr">nie</td><td>64–75 (12 liczb)</td></tr><tr><td class="sr">4</td><td class="sr">64–75</td><td class="sr">69</td><td class="sr">nie</td><td>70–75 (6 liczb)</td></tr><tr><td class="sr">5</td><td class="sr">70–75</td><td class="sr">72</td><td class="sr">nie</td><td>73–75 (3 liczby)</td></tr><tr><td class="sr">6</td><td class="sr">73–75</td><td class="sr">74</td><td class="sr">tak</td><td>73–74 (2 liczby)</td></tr><tr><td class="sr">7</td><td class="sr">73–74</td><td class="sr">73</td><td class="sr">tak</td><td>73 (1 liczba)</td></tr></table></div></figure><p>Po siedmiu pytaniach zakres zawiera jedną liczbę i pętla się kończy. Widać też, skąd bierze się wzór <span class="m">⌈<span class="mt">log</span><sub>2</sub> <i>N</i>⌉</span>: każde pytanie zmniejsza zakres mniej więcej o połowę, więc po <span class="m"><i>k</i></span> pytaniach zostaje około <span class="m"><i>N</i>/2<sup><i>k</i></sup></span> liczb, a pytania kończą się, gdy zostaje jedna.</p><p>Jedno uruchomienie dla <span class="m"><i>x</i> = 73</span> niczego jeszcze nie dowodzi. Program ma działać dla każdej liczby z zakresu, a przy stu liczbach można to po prostu sprawdzić:</p><div class="kodr"><div class="kodp"><span>Python<span class="dyp"></span></span><button type="button">Kopiuj</button></div><pre class="kod" data-jezyk="python"><code><span class="kn">print</span>(<span class="kn">max</span>(zgadnij(<span class="ks">lambda</span> m: x &lt;= m)<span class="dy" data-dymek="Druga z dwóch zwróconych wartości, czyli liczba pytań. Numeracja zaczyna się od 0.">[<span class="kl">1</span>]</span> <span class="ks">for</span> x <span class="ks">in</span> <span class="dy" data-dymek="Liczby od 1 do 100. Koniec zakresu nie jest wliczany."><span class="kn">range</span>(<span class="kl">1</span>, <span class="kl">101</span>)</span>))
 <span class="kk"># 7</span></code></pre></div><p>Takie sprawdzanie wszystkich przypadków działa tylko dla małych danych. Jak uzasadnić poprawność algorytmu bez sprawdzania każdego przypadku osobno, zobaczysz w <a class="wref" href="w06.html" title="Podręcznik, rozdział 6">W6</a>.</p></div>
@@ -549,6 +574,27 @@ x = <span class="kl">73</span>
   matchMedia('(min-width: 1320px)').addEventListener('change', () => ustaw(false));
   zaznacz();
 })();
+</script>
+<script>
+// Przełącznik zapisów algorytmu: karty (role=tab), strzałki, Home i End
+for (const z of document.querySelectorAll('.zapisy')) {
+  const karty = [...z.querySelectorAll('[role=tab]')], pola = karty.map(k => document.getElementById(k.getAttribute('aria-controls')));
+  const wybierz = (i, fokus) => {
+    karty.forEach((k, j) => { k.setAttribute('aria-selected', String(i === j)); k.tabIndex = i === j ? 0 : -1; pola[j].classList.toggle('akt', i === j); });
+    if (fokus) karty[i].focus();
+  };
+  karty.forEach((k, i) => {
+    pola[i].setAttribute('role', 'tabpanel'); pola[i].setAttribute('aria-labelledby', k.id);
+    k.addEventListener('click', () => wybierz(i));
+    k.addEventListener('keydown', e => {
+      const n = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: karty.length - 1 }[e.key];
+      if (n === undefined) return;
+      e.preventDefault(); wybierz((n + karty.length) % karty.length, true);
+    });
+  });
+  z.querySelector('.zak').hidden = false; z.classList.add('js');
+  wybierz(Math.max(0, karty.findIndex(k => k.id.endsWith('-' + z.dataset.start))));
+}
 </script>
 <script>
 // Kopiowanie kodu w Pythonie. Z sesji interpretera (>>>) kopiują się tylko wpisywane wiersze, bez znaków zachęty i wyników.
