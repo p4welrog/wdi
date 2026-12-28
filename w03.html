@@ -374,6 +374,18 @@ table.t th.n { text-align: right; }
 #v-potencjometr .zakres { margin: 8px 0; } #v-potencjometr .zakres input { min-height: 40px; }
 #v-potencjometr .klucz { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: .9rem; color: var(--text-2); margin: 6px 0; } #v-potencjometr .klucz i { display: inline-block; width: 22px; height: 0; border-top: 4px solid; margin-right: 6px; vertical-align: 4px; }
 #v-potencjometr .btn[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+/* ───────── 11. Jak liczyli inni ───────── */
+#v-kultury .kuPola { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+@media (max-width: 620px) { #v-kultury .kuPola { grid-template-columns: minmax(0, 1fr); } }
+#v-kultury .kuPole { border: 1px solid var(--border); border-radius: var(--radius); padding: 10px 12px; min-width: 0; }
+#v-kultury h4 { margin: 0; font-size: 1rem; } #v-kultury h4 span { font-weight: 400; color: var(--muted); font-size: .88rem; }
+#v-kultury svg { display: block; width: 100%; height: auto; color: var(--text); } #v-kultury svg text { font: 15px var(--font); fill: var(--text-2); text-anchor: middle; }
+#v-kultury .kuPole svg { height: 190px; } #v-kultury .kuPole p { margin: 6px 0 0; font-size: .92rem; color: var(--text-2); }
+#v-kultury .zakres { margin: 6px 0; } #v-kultury .zakres input { min-height: 40px; } #v-kultury .zakres output { min-width: 2.2em; text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+#v-kultury .kuA { stroke: var(--s1); } #v-kultury .kuS { stroke: var(--text); } #v-kultury .kuB { stroke: var(--s2); } #v-kultury .kuN { stroke: var(--good); }
+#v-kultury .kuA, #v-kultury .kuS, #v-kultury .kuB, #v-kultury .kuN { stroke-width: 6; stroke-linecap: round; }
+#v-kultury #kuSuma svg { max-width: 420px; margin: 0 auto; } #v-kultury #kuSuma svg text { font-size: 17px; } #v-kultury #kuQ svg { max-width: 340px; height: 200px; margin: 0 auto; }
+#v-kultury .kuFb { min-height: 1.5em; margin: 8px 0; }
 /* ───────── 9. Mora ───────── */
 #v-mora .zakres { margin: 6px 0; } #v-mora .zakres input { min-height: 40px; } #v-mora .zakres label { min-width: 9.5em; } #v-mora .zakres output { min-width: 4em; text-align: right; font-variant-numeric: tabular-nums; }
 @media (max-width: 560px) { #v-mora .zakres { flex-wrap: wrap; gap: 0 10px; } #v-mora .zakres label { flex: 1 0 100%; } }
@@ -595,6 +607,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
     <a href="#prog">8. Ile bitów słyszysz?</a>
     <a href="#mora">9. Mora</a>
     <a href="#potencjometr">10. Potencjometr</a>
+    <a href="#kultury">11. Jak liczyli inni</a>
   </nav>
 </header>
 
@@ -623,6 +636,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
     <a class="tile" href="#prog"><span class="num">8</span><h3>Ile bitów słyszysz?</h3><p>Ślepy test: który z dwóch dźwięków zapisano na mniejszej liczbie bitów? Strona sama dobiera trudność i szacuje Twój próg. Jest też wersja dla oka.</p><div class="meta">ok. 5 min · najlepiej w słuchawkach · slajd „Dlaczego komputer liczy dwójkowo?”, podręcznik: „Droga piosenki”</div></a>
     <a class="tile" href="#mora"><span class="num">9</span><h3>Mora w obrazie i dźwięku</h3><p>Prążki na koszuli zmieniają się na zdjęciu w szerokie pasy. To samo zjawisko w dźwięku daje fałszywy ton. Zobacz, posłuchaj i znajdź granicę.</p><div class="meta">ok. 6 min · dla chętnych · podręcznik: „Droga piosenki: od fali do próbek”</div></a>
     <a class="tile" href="#potencjometr"><span class="num">10</span><h3>Potencjometr</h3><p>Gałka liniowa i logarytmiczna: pokręć obiema i posłuchaj, po co są decybele. Potem ustaw dźwięk, który wydaje się o połowę cichszy.</p><div class="meta">ok. 5 min · dla chętnych · podręcznik: decybele i prawo Webera</div></a>
+    <a class="tile" href="#kultury"><span class="num">11</span><h3>Jak liczyli inni</h3><p>Zobacz tę samą liczbę w zapisie z Babilonu, od Majów, z Mangarevy i z Kaktovik. Dodawaj, zbierając kreski, i spróbuj odczytać liczby samodzielnie.</p><div class="meta">ok. 6 min · dla chętnych · podręcznik: „Jak liczyli inni”</div></a>
   </div>
 </section>
 
@@ -1355,7 +1369,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
       </li>
     </ol>
   </div>
-  <p class="src">C. E. Shannon, <em>A Mathematical Theory of Communication</em>, Bell System Technical Journal 27, 1948 (twierdzenie o próbkowaniu). Więcej w podręczniku: <a href="skrypt/w03.html#pb3">Droga piosenki: od fali do próbek</a> i dwa następne podrozdziały.</p>
+  <p class="src">C. E. Shannon, <em>A Mathematical Theory of Communication</em>, Bell System Technical Journal 27, 1948 (twierdzenie o próbkowaniu). Więcej w podręczniku: <a href="skrypt/w03.html#pb4">Droga piosenki: od fali do próbek</a> i dwa następne podrozdziały.</p>
 </section>
 
 <!-- ═══════════════════ 8. ILE BITÓW SŁYSZYSZ? ═══════════════════ -->
@@ -1424,7 +1438,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
       </li>
     </ol>
   </div>
-  <p class="src">H. Levitt, <em>Transformed Up-Down Methods in Psychoacoustics</em>, Journal of the Acoustical Society of America 49(2B), 1971, s. 467–477 (schemat 2 w górę, 1 w dół). Więcej w podręczniku: <a href="skrypt/w03.html#pb4">Droga piosenki: poziomy i szum</a>.</p>
+  <p class="src">H. Levitt, <em>Transformed Up-Down Methods in Psychoacoustics</em>, Journal of the Acoustical Society of America 49(2B), 1971, s. 467–477 (schemat 2 w górę, 1 w dół). Więcej w podręczniku: <a href="skrypt/w03.html#pb5">Droga piosenki: poziomy i szum</a>.</p>
 </section>
 
 <section id="v-mora" hidden>
@@ -1492,7 +1506,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
       </li>
     </ol>
   </div>
-  <p class="src">D. R. Williams, Aliasing in human foveal vision, Vision Research 25(2), 1985, s. 195–205; C. E. Shannon, <em>A Mathematical Theory of Communication</em>, 1948. Więcej w podręczniku: <a href="skrypt/w03.html#pb3">Droga piosenki: od fali do próbek</a>.</p>
+  <p class="src">D. R. Williams, Aliasing in human foveal vision, Vision Research 25(2), 1985, s. 195–205; C. E. Shannon, <em>A Mathematical Theory of Communication</em>, 1948. Więcej w podręczniku: <a href="skrypt/w03.html#pb4">Droga piosenki: od fali do próbek</a>.</p>
 </section>
 
 <section id="v-potencjometr" hidden>
@@ -1548,7 +1562,70 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
       </li>
     </ol>
   </div>
-  <p class="src">S. S. Stevens, On the psychophysical law, Psychological Review 64(3), 1957, s. 153–181. Decybele i prawo Webera w podręczniku: <a href="skrypt/w03.html#pb4">rozdział 3</a>.</p>
+  <p class="src">S. S. Stevens, On the psychophysical law, Psychological Review 64(3), 1957, s. 153–181. Decybele i prawo Webera w podręczniku: <a href="skrypt/w03.html#pb5">rozdział 3</a>.</p>
+</section>
+
+<!-- ═══════════════════ 11. JAK LICZYLI INNI ═══════════════════ -->
+<section id="v-kultury" hidden>
+  <h2>11. Jak liczyli inni <span class="small muted">(dla chętnych)</span></h2>
+  <p class="lead">Jedna liczba, cztery zapisy: z Babilonu, od Majów, z wyspy Mangareva i ze szkoły w Kaktovik na Alasce. Zmieniaj liczbę i patrz, kiedy pojawia się nowa cyfra.</p>
+  <div class="todo">
+    <h3>Co zrobić</h3>
+    <ol>
+      <li>Przejdź przyciskiem +1 od 57 do 62. Co dzieje się w zapisie babilońskim?</li>
+      <li>Znajdź liczbę, w której u Majów i w Kaktovik pojawia się zero.</li>
+      <li>Dodaj dwie cyfry, zbierając kreski, a potem odczytaj kilka liczb samodzielnie.</li>
+    </ol>
+    <p><b>Na co zwrócić uwagę:</b> co widać w samym kształcie cyfry, a co trzeba wiedzieć z kontekstu.</p>
+  </div>
+  <div class="card">
+    <h3>A. Jedna liczba, cztery zapisy</h3>
+    <div class="row"><label for="kuN">Liczba od 1 do 7999</label><input type="number" id="kuN" min="1" max="7999" value="53" inputmode="numeric">
+      <button type="button" class="btn ghost" id="kuM">−1</button><button type="button" class="btn ghost" id="kuP">+1</button></div>
+    <div class="row" id="kuPrz" role="group" aria-label="Przykładowe liczby" style="margin-top:8px"></div>
+    <p class="err" id="kuErr" role="status"></p>
+    <div class="kuPola">
+      <div class="kuPole"><h4>Babilon <span>podstawa 60</span></h4><div id="kuBab"></div><p id="kuBabO"></p></div>
+      <div class="kuPole"><h4>Majowie <span>podstawa 20</span></h4><div id="kuMaj"></div><p id="kuMajO"></p></div>
+      <div class="kuPole"><h4>Mangareva <span>słowa na 10, 20, 40 i 80</span></h4><div id="kuMan"></div><p id="kuManO"></p></div>
+      <div class="kuPole"><h4>Kaktovik <span>podstawa 20</span></h4><div id="kuKak"></div><p id="kuKakO"></p></div>
+    </div>
+  </div>
+  <div class="card">
+    <h3>B. Dodawanie kreskami</h3>
+    <p>Wybierz dwie cyfry z Kaktovik i dodaj je krok po kroku. Kreska pionowa to 1, a pozioma to 5.</p>
+    <div class="zakres"><label for="kuX">Pierwsza</label><input type="range" id="kuX" min="0" max="19" value="8"><output id="kuXV" for="kuX"></output></div>
+    <div class="zakres"><label for="kuY">Druga</label><input type="range" id="kuY" min="0" max="19" value="14"><output id="kuYV" for="kuY"></output></div>
+    <div id="kuSuma"></div>
+    <p class="kuFb" id="kuKrok" role="status"></p>
+    <div class="row"><button type="button" class="btn" id="kuDalej"></button><button type="button" class="btn ghost" id="kuReset">Od początku</button></div>
+  </div>
+  <div class="card">
+    <h3>C. Odczytaj liczbę</h3>
+    <div class="seg" id="kuSys" role="group" aria-label="Zapis"><button type="button" data-s="kak" aria-pressed="true">Kaktovik</button><button type="button" data-s="maj" aria-pressed="false">Majowie</button><button type="button" data-s="bab" aria-pressed="false">Babilon</button></div>
+    <div id="kuQ"></div>
+    <form class="row" id="kuF"><label for="kuO">Jaka to liczba?</label><input type="text" id="kuO" inputmode="numeric" autocomplete="off" size="7"><button type="submit" class="btn">Sprawdź</button><button type="button" class="btn ghost" id="kuNast">Następna</button></form>
+    <p class="kuFb" id="kuFb" role="status"></p>
+    <p class="small muted" id="kuPod"></p>
+  </div>
+  <div class="think">
+    <h3>Do przemyślenia</h3>
+    <ol>
+      <li>Babiloński zapis liczb 1 i 60 wygląda tak samo. Skąd czytelnik wiedział, o którą chodzi?
+        <details class="odp"><summary>Wskazówka</summary><div>Co znaczy „dwadzieścia pięć” w zdaniach „spotkajmy się dwadzieścia pięć po” i „kosztuje dwadzieścia pięć”?</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Z kontekstu: z treści zadania i z tego, co liczono. Komputer kontekstu nie ma, dlatego położenie przecinka musi być zapisane. W liczbach zmiennoprzecinkowych robi to cecha.</div></details>
+      </li>
+      <li>W Mangarevie słowa na 80 można użyć kilka razy, a słów na 40, 20 i 10 najwyżej po jednym razie. Dlaczego?
+        <details class="odp"><summary>Wskazówka</summary><div>Co zrobisz z dwiema dziesiątkami?</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Dwie takie same wartości zamienia się na jedną większą, więc nigdy nie zostają dwie. Każde z tych trzech słów jest albo go nie ma, zupełnie jak bit. Na 160 osobnego słowa w tym systemie nie było, dlatego osiemdziesiątki się powtarzają.</div></details>
+      </li>
+      <li>Czy cyfry z Kaktovik ułatwiłyby też mnożenie dużych liczb? Co zyskujesz, a co tracisz w porównaniu z cyframi arabskimi?
+        <details class="odp"><summary>Wskazówka</summary><div>Ile różnych cyfr trzeba znać? Ile miejsc zajmuje ta sama liczba?</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Kształt cyfry pokazuje jej wartość, więc dodawanie i odejmowanie widać na kartce, a większa podstawa daje krótszy zapis. Pełna tabliczka mnożenia dla podstawy 20 jest jednak cztery razy większa niż dla podstawy 10. Pomaga to, że każda cyfra składa się z piątek i jedności, więc można mnożyć częściami.</div></details>
+      </li>
+    </ol>
+  </div>
+  <p class="src">Podręcznik, rozdział 3, podrozdział <a href="skrypt/w03.html#pb2">„Dla chętnych: jak liczyli inni”</a>, tam też źródła. Kliny babilońskie i muszla Majów są narysowane schematycznie. W kalendarzu Majowie liczyli trochę inaczej: trzecie miejsce ważyło 360, a nie 400. Kształty cyfr z Kaktovik: krój Noto Sans Symbols 2 (licencja OFL).</p>
 </section>
 
 </main>
@@ -3482,9 +3559,144 @@ const Potencjometr = (() => {
   return { init, wejscie: rysuj, wyjscie: cisza };
 })();
 
+/* ═════════════════════ 11. JAK LICZYLI INNI ═════════════════════ */
+const Kultury = (() => {
+  /* obrysy cyfr z Kaktovik: Noto Sans Symbols 2, licencja OFL */
+  const KAK = ['M192 -547L192 -438L62 -346L89 -324L110 -304L127 -285L140 -267L149 -250L155 -231L159 -212L160 -192L159 -171L155 -152L148 -133L138 -116L127 -101L113 -88L97 -76L80 -66L60 -59L40 -53L20 -50L-2 -49L-35 -51L-65 -58L-92 -69L-116 -84L-135 -104L-149 -128L-158 -155L-160 -186L-159 -208L-155 -228L-148 -248L-138 -266L-125 -283L-107 -303L-86 -324L-60 -346L-192 -440L-192 -547L0 -395ZM-72 -195L-71 -180L-68 -167L-62 -156L-53 -146L-42 -137L-30 -132L-16 -128L0 -127L15 -128L29 -132L41 -138L52 -147L61 -158L67 -170L71 -183L72 -198L72 -209L69 -220L65 -232L60 -243L51 -255L38 -269L21 -284L0 -301L-19 -285L-35 -269L-48 -255L-57 -242L-64 -230L-69 -218L-72 -207L-72 -195Z', 'M111 240L-207 -536L-111 -536L207 240Z', 'M-24 240L-342 -536L-246 -536L20 120L246 -436L342 -436L64 240Z', 'M-114 240L-342 -536L-246 -536L-72 70L66 -436L154 -436L342 240L245 240L111 -267L-26 240Z', 'M153 240L17 -270L-120 240L-208 240L-436 -536L-340 -536L-166 69L-28 -436L60 -436L199 68L340 -436L436 -436L241 240Z', 'M294 -667L-294 -453L-294 -546L294 -760Z', 'M-38 240L-322 -458L-322 -549L322 -760L322 -667L-238 -490L58 240Z', 'M348 -667L-264 -489L-20 120L206 -436L302 -436L24 240L-64 240L-348 -458L-348 -549L348 -760Z', 'M-142 240L-348 -458L-348 -549L348 -760L348 -667L-262 -489L-100 71L38 -436L126 -436L314 240L218 240L84 -267L-54 240Z', 'M451 -665L-364 -483L-204 69L-66 -436L22 -436L161 68L302 -436L398 -436L203 240L115 240L-21 -270L-158 240L-246 240L-451 -458L-451 -549L451 -760Z', 'M-314 -737L-314 -832L314 -678L314 -590L-314 -436L-314 -531L148 -635Z', 'M-30 240L-314 -441L-314 -531L148 -635L-314 -737L-314 -832L314 -678L314 -590L-227 -462L66 240Z', 'M-325 -737L-325 -832L303 -678L303 -590L-230 -462L3 120L229 -436L325 -436L47 240L-41 240L-319 -441L-319 -531L137 -635Z', 'M-122 240L-328 -441L-328 -531L128 -635L-334 -737L-334 -832L294 -678L294 -590L-239 -462L-80 72L58 -436L146 -436L334 240L237 240L103 -267L-34 240Z', 'M-425 -737L-425 -832L203 -678L203 -590L-331 -462L-177 69L-39 -436L49 -436L188 68L329 -436L425 -436L230 240L142 240L6 -270L-131 240L-219 240L-419 -441L-419 -531L37 -635Z', 'M314 -436L-314 -282L-314 -377L156 -482L-314 -590L-314 -678L314 -832L314 -737L-150 -636L314 -524Z', 'M-40 240L-314 -428L-314 -507L156 -612L-314 -720L-314 -808L314 -962L314 -867L-150 -766L314 -654L314 -566L-221 -439L56 240Z', 'M320 -406L42 240L-46 240L-320 -428L-320 -507L150 -612L-320 -720L-320 -808L308 -962L308 -867L-156 -766L308 -654L308 -566L-226 -439L-2 121L220 -406Z', 'M-125 240L-331 -428L-331 -428L-331 -507L139 -612L-331 -720L-331 -808L297 -962L297 -867L-167 -766L297 -654L297 -566L-238 -439L-83 74L55 -406L143 -406L331 240L234 240L100 -241L-37 240Z', 'M139 240L3 -243L-134 240L-222 240L-422 -429L-422 -507L48 -612L-422 -720L-422 -808L206 -962L206 -867L-258 -766L206 -654L206 -566L-330 -439L-180 71L-42 -406L46 -406L185 72L326 -406L422 -406L227 240Z'];
+  /* Rdzeń bez DOM */
+  const cyfry = (n, p) => { const w = []; do { w.unshift(n % p); n = Math.floor(n / p); } while (n); return w; };
+  const mangareva = (n) => ({ varu: Math.floor(n / 80), tataua: Math.floor(n / 40) % 2, paua: Math.floor(n / 20) % 2, takau: Math.floor(n / 10) % 2, reszta: n % 10 });
+  /* dodawanie kreskami: kolejne stany { d: jedności, g: piątki, m: przeniesienie, co } */
+  function kroki(a, b) {
+    const w = [{ d: a % 5 + b % 5, g: Math.floor(a / 5) + Math.floor(b / 5), m: 0, co: 'zbierz' }];
+    let q = w[0];
+    if (q.d >= 5) w.push(q = { d: q.d - 5, g: q.g + 1, m: 0, co: 'piec' });
+    if (q.g >= 4) w.push(q = { d: q.d, g: q.g - 4, m: 1, co: 'dwadziescia' });
+    return w;
+  }
+  const rozpisz = (c, p) => c.map((x, i) => { const k = c.length - 1 - i; return k ? `${x} · ${fmtInt(p ** k)}` : String(x); }).join(' + ');
+  const g = (...d) => { const e = s('g'); e.append(...d); return e; };
+  const tekst = (x, y, t) => { const e = s('text', { x, y }); e.textContent = t; return e; };
+  /* cyfry: każda wyśrodkowana w (x, y) */
+  const kak = (c, x, y, sk = 0.075) => s('path', { d: KAK[c], transform: `translate(${x} ${y + 360 * sk}) scale(${sk})`, fill: 'currentColor', 'fill-rule': 'evenodd' });
+  function maj(c, x, y) {
+    if (!c) return g(s('ellipse', { cx: x, cy: y, rx: 19, ry: 9, fill: 'none', stroke: 'currentColor', 'stroke-width': 2.5 }), s('path', { d: `M${x - 18} ${y - 2}Q${x} ${y + 7} ${x + 18} ${y - 2}M${x - 7} ${y - 8}V${y + 2}M${x + 7} ${y - 8}V${y + 2}`, fill: 'none', stroke: 'currentColor', 'stroke-width': 2 }));
+    const k = Math.floor(c / 5), r = c % 5, h = k * 8 + (r ? 9 : 0), y0 = y - h / 2, G = g();
+    for (let i = 0; i < r; i++) G.append(s('circle', { cx: x + (i - (r - 1) / 2) * 12, cy: y0 + 4, r: 3.8, fill: 'currentColor' }));
+    for (let i = 0; i < k; i++) G.append(s('rect', { x: x - 24, y: y0 + (r ? 11 : 0) + i * 8, width: 48, height: 5, fill: 'currentColor' }));
+    return G;
+  }
+  const babSzer = (c) => c ? Math.min(3, Math.floor(c / 10)) * 17 + Math.min(3, c % 10) * 13 : 30;
+  function bab(c, x, y) {
+    const G = g(), d = Math.floor(c / 10), j = c % 10; let x0 = x - babSzer(c) / 2;
+    const rzD = Math.ceil(d / 3), rzJ = Math.ceil(j / 3);
+    for (let i = 0; i < d; i++) { const a = x0 + (i % 3) * 17, b = y - rzD * 11 + Math.floor(i / 3) * 22; G.append(s('path', { d: `M${a + 14} ${b + 2}L${a} ${b + 11}L${a + 14} ${b + 20}L${a + 8.5} ${b + 11}Z`, fill: 'currentColor' })); }
+    x0 += Math.min(3, d) * 17 + 6;
+    for (let i = 0; i < j; i++) { const a = x0 + (i % 3) * 13, b = y - rzJ * 11 + Math.floor(i / 3) * 22; G.append(s('path', { d: `M${a - 5.5} ${b + 1}H${a + 5.5}L${a + 1.2} ${b + 8}V${b + 20}H${a - 1.2}V${b + 8}Z`, fill: 'currentColor' })); }
+    return G;
+  }
+  const plotno = (W, H, opis, ...d) => { const S = s('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': opis }); S.append(...d); return S; };
+  const wagi = (c, p) => c.map((_, i) => fmtInt(p ** (c.length - 1 - i)));
+  function rys(sys, n, zWagami) {
+    if (sys === 'maj') {
+      const c = cyfry(n, 20), o = c.length > 3 ? 45 : 56, y0 = 95 - (c.length - 1) * o / 2, w = wagi(c, 20);
+      return plotno(280, 190, zWagami ? `Cyfry od góry: ${c.join(', ')}` : 'Liczba do odczytania w zapisie Majów', ...c.map((x, i) => maj(x, zWagami ? 112 : 140, y0 + i * o)), ...(zWagami ? c.map((_, i) => tekst(184, y0 + i * o + 5, '× ' + w[i])) : []));
+    }
+    const p = sys === 'bab' ? 60 : 20, c = cyfry(n, p), w = wagi(c, p), sz = sys === 'bab' ? 108 : 66;
+    return plotno(280, 190, zWagami ? `Cyfry od lewej: ${c.join(', ')}` : `Liczba do odczytania w zapisie ${sys === 'bab' ? 'babilońskim' : 'z Kaktovik'}`, ...c.flatMap((x, i) => {
+      const X = 140 + (i - (c.length - 1) / 2) * sz;
+      return [sys === 'bab' ? bab(x, X, 85) : kak(x, X, 88, 0.075), ...(zWagami ? [tekst(X, 165, '× ' + w[i])] : [])];
+    }));
+  }
+  function rysMan(n) {
+    const m = mangareva(n), pola = [['varu', 80, m.varu], ['tataua', 40, m.tataua], ['paua', 20, m.paua], ['takau', 10, m.takau], ['reszta', '', m.reszta]];
+    return plotno(280, 190, pola.map(([a, b, c]) => `${a} ${b}: ${c}`).join(', '), ...pola.flatMap(([a, b, c], i) => {
+      const X = 30 + i * 55; const t = tekst(X, 101, i && i < 4 ? (c ? '1' : '–') : c || '–'); t.style.fontSize = '24px'; t.style.fontWeight = 600; if (c) t.style.fill = 'var(--text)';
+      return [s('rect', { x: X - 24, y: 66, width: 48, height: 54, rx: 7, fill: c ? 'var(--accent-soft)' : 'none', stroke: c ? 'var(--accent)' : 'var(--border)', 'stroke-width': 1.6 }), t, tekst(X, 145, a), tekst(X, 52, b ? String(b) : '1–9')];
+    }));
+  }
+
+  function pokaz(n) {
+    $('#kuErr').textContent = '';
+    const c60 = cyfry(n, 60), c20 = cyfry(n, 20), m = mangareva(n);
+    $('#kuBab').replaceChildren(rys('bab', n, true)); $('#kuMaj').replaceChildren(rys('maj', n, true)); $('#kuKak').replaceChildren(rys('kak', n, true));
+    let o = rozpisz(c60, 60) + '. ';
+    if (n % 60 === 0) { let k = n; while (k % 60 === 0) k /= 60; o += `Zera na końcu skryba nie zapisywał, więc na tabliczce jest tylko to samo co dla ${fmtInt(k)}.`; }
+    else if (c60.slice(1).includes(0)) o += 'W pustym miejscu w środku skryba zostawiał co najwyżej odstęp, a czasem i o nim zapominał.';
+    else if (c60.length === 1) o += `Dokładnie tak samo wygląda ${fmtInt(n * 60)}.`;
+    $('#kuBabO').textContent = o;
+    $('#kuMajO').textContent = rozpisz(c20, 20) + '. ' + (c20.includes(0) ? 'Muszla to zero: miejsce jest, ale puste.' : c20.length > 1 ? 'Najważniejsza cyfra stoi na górze.' : 'Kropka to 1, a kreska to 5.');
+    $('#kuKakO').textContent = rozpisz(c20, 20) + '. ' + (c20.includes(0) ? 'Zero wygląda jak skrzyżowane ramiona.' : 'Cyfry są te same co u Majów, inny jest tylko kształt.');
+    if (n > 799) { $('#kuMan').replaceChildren(plotno(280, 190, 'Liczba poza zakresem tego rysunku', tekst(140, 98, 'wybierz liczbę do 799'))); $('#kuManO').textContent = 'Tu pokazujemy tylko liczby, w których jest najwyżej dziewięć osiemdziesiątek.'; }
+    else {
+      $('#kuMan').replaceChildren(rysMan(n));
+      $('#kuManO').textContent = [m.varu ? `${m.varu} · 80` : '', m.tataua ? '40' : '', m.paua ? '20' : '', m.takau ? '10' : '', m.reszta || ''].filter(Boolean).join(' + ') + '. Słowa na 40, 20 i 10 albo są, albo ich nie ma, jak bity.';
+    }
+  }
+  function zmien(n) { n = Math.min(7999, Math.max(1, n)); $('#kuN').value = n; pokaz(n); }
+  function wpis() {
+    const n = Number($('#kuN').value);
+    if (Number.isInteger(n) && n >= 1 && n <= 7999) pokaz(n); else $('#kuErr').textContent = 'Wpisz liczbę całkowitą od 1 do 7999.';
+  }
+
+  /* B. dodawanie */
+  let krok = 0;
+  const ab = () => [Number($('#kuX').value), Number($('#kuY').value)];
+  const pion = (x, y, k) => s('line', { x1: x, y1: y, x2: x, y2: y + 44, class: k }), poz = (x, y, k) => s('line', { x1: x, y1: y, x2: x + 60, y2: y, class: k });
+  function rysSume() {
+    const [a, b] = ab(), K = kroki(a, b), H = $('#kuSuma'), D = $('#kuDalej'); $('#kuXV').textContent = a; $('#kuYV').textContent = b;
+    const opisy = { piec: 'Pięć kresek pionowych zamieniasz na jedną poziomą.', dwadziescia: 'Cztery kreski poziome to dwadzieścia, więc przechodzą jako jedynka na następne miejsce. To jest przeniesienie.' };
+    const nap = { piec: 'Zamień 5 pionowych na 1 poziomą', dwadziescia: 'Zamień 4 poziome na 1 na następnym miejscu' };
+    if (krok === 0) {
+      H.replaceChildren(plotno(360, 190, `Cyfry ${a} i ${b} do dodania`, kak(a, 85, 80, 0.1), kak(b, 275, 80, 0.1), ...[tekst(85, 168, `${a} = ${Math.floor(a / 5)} · 5 + ${a % 5}`), tekst(275, 168, `${b} = ${Math.floor(b / 5)} · 5 + ${b % 5}`)], (() => { const t = tekst(180, 95, '+'); t.style.fontSize = '34px'; return t; })()));
+      $('#kuKrok').textContent = ''; D.textContent = 'Zbierz kreski'; D.disabled = false; return;
+    }
+    const q = K[Math.min(krok, K.length) - 1], E = [], x0 = 122, gA = Math.floor(a / 5), dA = a % 5, prosto = q.co === 'zbierz';
+    for (let i = 0; i < q.g; i++) E.push(poz(x0 + (i >= 4 ? 78 : 0), 28 + (i % 4) * 15, prosto ? (i < gA ? 'kuA' : 'kuB') : q.co === 'piec' && i === q.g - 1 ? 'kuN' : 'kuS'));
+    for (let i = 0; i < q.d; i++) E.push(pion(x0 + 4 + i * 18, 96, !prosto ? 'kuS' : i >= dA ? 'kuB' : 'kuA'));
+    if (q.m) E.push(pion(50, 96, 'kuN'));
+    if (!q.g && !q.d) E.push(tekst(x0 + 30, 100, 'pusto'));
+    E.push(tekst(50, 172, 'dwudziestki'), tekst(x0 + 40, 172, 'jedności'), s('line', { x1: 104, y1: 16, x2: 104, y2: 176, stroke: 'var(--border)', 'stroke-width': 2 }));
+    const koniec = krok >= K.length;
+    if (koniec) { E.push(...cyfry(a + b, 20).map((c, i, t) => kak(c, 332 - (t.length - 1 - i) * 46, 105, 0.062)), tekst(312, 172, `= ${a + b}`)); }
+    H.replaceChildren(plotno(360, 190, `Piątki: ${q.g}, jedności: ${q.d}, przeniesienie: ${q.m}`, ...E));
+    $('#kuKrok').textContent = (opisy[q.co] || 'Kreski z obu cyfr leżą razem: niebieskie z pierwszej, pomarańczowe z drugiej.') + (koniec ? ` Gotowe: ${a} + ${b} = ${a + b}${q.m ? `, czyli 1 · 20 + ${a + b - 20}` : ''}.` : '');
+    D.disabled = koniec; D.textContent = koniec ? 'Gotowe' : nap[K[krok].co];
+  }
+
+  /* C. odczytywanie */
+  let sys = 'kak', cel = 0;
+  const POD = { kak: 'Ostatnia cyfra to jedności, przed nią są dwudziestki. Kreski na dole liczą po 1, na górze po 5.', maj: 'Na dole są jedności, nad nimi dwudziestki. Kropka to 1, kreska 5, muszla 0.', bab: 'Ostatnia cyfra to jedności, przed nią są sześćdziesiątki. Hak to 10, a klin to 1.' };
+  function nowa() {
+    const st = cel; do { cel = sys === 'bab' ? 61 + Math.floor(Math.random() * 1200) : 21 + Math.floor(Math.random() * 379); } while (cel === st || (sys === 'bab' && cel % 60 === 0));
+    $('#kuQ').replaceChildren(rys(sys, cel, false)); $('#kuO').value = ''; $('#kuFb').textContent = ''; $('#kuFb').className = 'kuFb'; $('#kuPod').textContent = POD[sys];
+  }
+  function sprawdz(e) {
+    e.preventDefault(); const t = $('#kuO').value.replace(/\s/g, ''), F = $('#kuFb'), p = sys === 'bab' ? 60 : 20, c = cyfry(cel, p); F.className = 'kuFb';
+    if (!/^\d+$/.test(t)) { F.textContent = 'Wpisz liczbę cyframi arabskimi.'; return; }
+    const n = Number(t);
+    if (n === cel) { F.classList.add('ok'); F.textContent = `Dobrze: ${rozpisz(c, p)} = ${fmtInt(cel)}.`; }
+    else if (n === c.reduce((a, b) => a * 10 + b, 0) || n === Number(c.join(''))) F.textContent = `Cyfry się zgadzają, ale miejsca ważą tu ${p}, a nie 10.`;
+    else if (n === c.reduce((a, b) => a + b, 0)) F.textContent = `To suma cyfr. Pierwsza cyfra liczy się po ${p}.`;
+    else F.textContent = `Jeszcze nie. Pierwsza cyfra to ${c[0]}. Ile razy trzeba ją policzyć?`;
+  }
+
+  function init() {
+    for (const n of [19, 20, 53, 60, 400, 2378]) { const b = document.createElement('button'); b.type = 'button'; b.className = 'btn ghost small'; b.textContent = n; b.addEventListener('click', () => zmien(n)); $('#kuPrz').append(b); }
+    $('#kuN').addEventListener('input', wpis);
+    $('#kuM').addEventListener('click', () => zmien(Math.round(Number($('#kuN').value) || 1) - 1)); $('#kuP').addEventListener('click', () => zmien(Math.round(Number($('#kuN').value) || 0) + 1));
+    for (const i of ['#kuX', '#kuY']) $(i).addEventListener('input', () => { krok = 0; rysSume(); });
+    $('#kuDalej').addEventListener('click', () => { krok++; rysSume(); if ($('#kuDalej').disabled) $('#kuReset').focus(); }); $('#kuReset').addEventListener('click', () => { krok = 0; rysSume(); });
+    for (const b of $$('#kuSys button')) b.addEventListener('click', () => { sys = b.dataset.s; $$('#kuSys button').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); nowa(); });
+    $('#kuF').addEventListener('submit', sprawdz); $('#kuNast').addEventListener('click', () => { nowa(); $('#kuO').focus(); });
+    zmien(53); rysSume(); nowa();
+  }
+  return { init, cyfry, mangareva, kroki, cel: () => cel };
+})();
+
 /* ═════════════════════ Nawigacja ═════════════════════ */
-const WIDOKI = ['start', 'mapa', 'pozycyjny', 'grupy', 'u2', 'os', 'ieee', 'tekst', 'dzwiek', 'prog', 'mora', 'potencjometr'];
-const MODULY = { u2: U2, os: Os, dzwiek: Dzwiek, prog: Prog, mora: Mora, potencjometr: Potencjometr };
+const WIDOKI = ['start', 'mapa', 'pozycyjny', 'grupy', 'u2', 'os', 'ieee', 'tekst', 'dzwiek', 'prog', 'mora', 'potencjometr', 'kultury'];
+const MODULY = { u2: U2, os: Os, dzwiek: Dzwiek, prog: Prog, mora: Mora, potencjometr: Potencjometr, kultury: Kultury };
 let biezacy = null;
 function nawiguj() {
   const v = WIDOKI.includes(location.hash.slice(1).split(':')[0]) ? location.hash.slice(1).split(':')[0] : 'start';
@@ -3494,9 +3706,9 @@ function nawiguj() {
   if (MODULY[v] && MODULY[v].wejscie) MODULY[v].wejscie();
   if (biezacy !== null) window.scrollTo(0, 0);
   biezacy = v;
-  document.title = { mapa: 'Mapa pojęć · W3', start: 'Wykład 3 · ćwiczenia', pozycyjny: 'Jedna liczba, cztery zapisy · W3', grupy: 'Grupuj od prawej · W3', u2: 'Licznik U2 · W3', os: 'Mikroskop na oś liczb · W3', ieee: 'Rentgen IEEE 754 · W3', tekst: 'Rentgen tekstu · W3', dzwiek: 'Dźwięk w liczbach · W3', prog: 'Ile bitów słyszysz? · W3', mora: 'Mora w obrazie i dźwięku · W3', potencjometr: 'Potencjometr · W3' }[v];
+  document.title = { mapa: 'Mapa pojęć · W3', start: 'Wykład 3 · ćwiczenia', pozycyjny: 'Jedna liczba, cztery zapisy · W3', grupy: 'Grupuj od prawej · W3', u2: 'Licznik U2 · W3', os: 'Mikroskop na oś liczb · W3', ieee: 'Rentgen IEEE 754 · W3', tekst: 'Rentgen tekstu · W3', dzwiek: 'Dźwięk w liczbach · W3', prog: 'Ile bitów słyszysz? · W3', mora: 'Mora w obrazie i dźwięku · W3', potencjometr: 'Potencjometr · W3', kultury: 'Jak liczyli inni · W3' }[v];
 }
-Pozycyjny.init(); Grupy.init(); U2.init(); JednoSlowo.init(); Os.init(); IEEE.init(); Tekst.init(); Dzwiek.init(); Prog.init(); Mora.init(); Potencjometr.init();
+Pozycyjny.init(); Grupy.init(); U2.init(); JednoSlowo.init(); Os.init(); IEEE.init(); Tekst.init(); Dzwiek.init(); Prog.init(); Mora.init(); Potencjometr.init(); Kultury.init();
 let resizeT = null, szer = window.innerWidth;
 window.addEventListener('resize', () => { clearTimeout(resizeT); resizeT = setTimeout(() => { if (biezacy === 'os') Os.wejscie(); if (window.innerWidth !== szer) { szer = window.innerWidth; if (biezacy === 'dzwiek') Dzwiek.wejscie(); if (biezacy === 'prog') Prog.wejscie(); } }, 150); });
 window.addEventListener('hashchange', nawiguj);
