@@ -458,6 +458,25 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 .todo ol { margin: 0; padding-left: 1.2em; }
 .todo li { margin: 5px 0; }
 .todo p { margin: .6em 0 0; color: var(--text-2); }
+/* ───────── W09: mapa słów ───────── */
+svg.sm { display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-2); }
+svg.sm text { font-family: var(--font); font-size: 17px; font-weight: 600; fill: var(--text); text-anchor: middle; }
+svg.sm .p { cursor: pointer; }
+svg.sm .p circle { fill: var(--accent); stroke: var(--surface-2); stroke-width: 2; }
+svg.sm .p.nowe circle { fill: var(--s2); }
+svg.sm .p.wyb circle { stroke: var(--text); stroke-width: 3; }
+svg.sm .p rect { fill: transparent; }
+svg.sm .p:focus { outline: none; } svg.sm .p:focus-visible circle { stroke: var(--text); stroke-width: 4; }
+svg.sm line { stroke: var(--muted); }
+.smdwa { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 16px; align-items: start; margin-top: 12px; }
+@media (max-width: 760px) { .smdwa { grid-template-columns: minmax(0, 1fr); } }
+.smpas { display: grid; grid-template-columns: 5em minmax(0, 1fr) 2.8em; gap: 8px; align-items: center; margin: 5px 0; font-size: .95rem; }
+.smpas .t { height: 12px; border-radius: 6px; background: var(--surface-2); overflow: hidden; }
+.smpas .t i { display: block; height: 100%; background: var(--accent); }
+.smpas .n { text-align: right; font-variant-numeric: tabular-nums; }
+.smzd { columns: 2 14em; margin: 8px 0; padding-left: 1.2em; font-size: .92rem; }
+.smwpis { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.smwpis input { flex: 1 1 14em; min-width: 0; font: inherit; font-size: 16px; min-height: 42px; padding: 6px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--text); }
 </style>
 </head>
 <body>
@@ -476,6 +495,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
     <a href="#urodziny">4. Urodziny</a>
     <a href="#hasz">5. Haszowanie</a>
     <a href="#melodia">6. Rozpoznaj melodię</a>
+    <a href="#slowa">7. Mapa słów</a>
   </nav>
 </header>
 
@@ -500,6 +520,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
     <a class="tile" href="#urodziny"><span class="num">4</span><h3>Paradoks urodzin</h3><p>Ile kluczy trzeba wrzucić do tablicy o m miejscach, zanim dwa trafią w to samo? Symulacja i wzór — dla dni roku i dla tablic.</p><div class="meta">ok. 3 min · slajd „Kolizje są nieuniknione”</div></a>
     <a class="tile" href="#hasz"><span class="num">5</span><h3>Tablica z haszowaniem</h3><p>Wstawiaj i szukaj kluczy łańcuchowo albo z próbkowaniem liniowym. Licznik prób, współczynnik zapełnienia i bloki, które same się sklejają.</p><div class="meta">ok. 8 min · slajdy od „Dwóch sposobów na kolizje” do „Mini-zadania: wstaw do tablicy”</div></a>
     <a class="tile" href="#melodia"><span class="num">6</span><h3>Rozpoznaj melodię</h3><p>Dla chętnych. Kilka sekund muzyki zamienia się w setki kluczy, a tablica z haszowaniem podaje tytuł. Dodaj szum, zmień tonację albo dorzuć własne nagranie.</p><div class="meta">ok. 8 min · działa też bez mikrofonu · podręcznik: „Droga piosenki: co to za utwór?”</div></a>
+    <a class="tile" href="#slowa"><span class="num">7</span><h3>Mapa słów</h3><p>Dla chętnych. Program liczy, które słowa stoją w tych samych zdaniach, i układa z nich mapę. Zgadnij razem z nim, co znaczą słowa zmyślone, i dopisz własne zdania.</p><div class="meta">ok. 8 min · podręcznik: „Słowa jako punkty”</div></a>
   </div>
 </section>
 
@@ -934,6 +955,71 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 </section>
 
 <!-- ═══════════════════ USTAWIENIA PROWADZĄCEGO ═══════════════════ -->
+<section id="v-slowa" hidden>
+  <h2>7. Mapa słów (dla chętnych)</h2>
+  <p class="lead">Program nie wie, co to kot ani śruba. Liczy tylko, które słowa stoją w tych samych zdaniach. Zobacz, jaka mapa z tego powstaje, i zgadnij razem z nim, co znaczą słowa, których nie ma w żadnym słowniku.</p>
+
+  <div class="todo">
+    <h3>Co zrobić</h3>
+    <ol>
+      <li>Klikaj słowa na mapie i sprawdzaj, co program uważa za podobne. Znajdź słowo, które ma sąsiadów z dwóch różnych stron.</li>
+      <li>Odgadnij znaczenie trzech zmyślonych słów z kolejnych zdań.</li>
+      <li>Dopisz własne zdanie i zobacz, jak przesunie słowa.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Mapa z <span id="smIle"></span> zdań</h3>
+    <label class="small"><input type="checkbox" id="smMale"> pomijaj małe słowa („na”, „w”, „z”, „do”, „się”)</label>
+    <div class="smdwa">
+      <svg class="sm" id="smSvg" viewBox="0 0 600 460" role="group" aria-label="Mapa słów"></svg>
+      <div>
+        <div style="font-weight: 600" id="smNaj" aria-live="polite"></div>
+        <div id="smPasy"></div>
+        <p class="small muted">1 znaczy „te same sąsiednie słowa w tych samych proporcjach”, a 0 „żadnego wspólnego sąsiada”. Mapa na płaszczyźnie tylko przybliża te liczby, dokładne są paski.</p>
+      </div>
+    </div>
+    <details><summary>Pokaż zdania, z których korzysta program</summary><ul class="smzd" id="smZd"></ul></details>
+  </div>
+
+  <div class="card">
+    <h3>Zagadka: co to jest „<span id="smCo"></span>”?</h3>
+    <p class="small">Zdania pojawiają się po jednym. Po każdym wybierz, co to może być. Można też poczekać na więcej.</p>
+    <ol id="smTropy"></ol>
+    <div class="row" id="smOdp" role="group" aria-label="Twoja odpowiedź"></div>
+    <p id="smProg" aria-live="polite"></p>
+    <p class="fbline" id="smWynik" role="status"></p>
+    <div class="row"><button type="button" class="btn" id="smDalej">Następne zdanie</button></div>
+  </div>
+
+  <div class="card">
+    <h3>Dopisz własne zdanie</h3>
+    <p class="small">Użyj słowa z mapy i sprawdź, dokąd się przesunie. Możesz też dodać na mapę nowe słowo, np. „wiewiórka”. Program nie zna odmiany, więc „kot” i „kota” to dla niego dwa różne słowa.</p>
+    <div class="smwpis"><input id="smTekst" type="text" maxlength="80" autocomplete="off" aria-label="Twoje zdanie" placeholder="wieża śpi na kanapie"><button type="button" class="btn" id="smDodaj">Dodaj zdanie</button><button type="button" class="btn ghost" id="smUsun">Usuń moje zdania</button></div>
+    <div class="row" id="smNowe" role="group" aria-label="Dodaj słowo na mapę"></div>
+    <p id="smFb" role="status"></p>
+  </div>
+
+  <div class="think">
+    <h3>Do przemyślenia</h3>
+    <ol>
+      <li>„Zamek” leży między „guzikiem” a „wieżą”. Czy na mapie jest miejsce na dwa różne znaczenia tego słowa?
+        <details class="odp"><summary>Wskazówka</summary><div>Ile punktów ma na tej mapie jedno słowo?</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Nie. Jedno słowo ma jeden punkt, więc zamek w kurtce i zamek na wzgórzu mieszają się w coś pośredniego, czego w świecie nie ma. Dlatego nowsze modele językowe wyliczają punkt osobno dla każdego zdania, z uwzględnieniem sąsiednich słów.</div></details>
+      </li>
+      <li>Zaznacz „pomijaj małe słowa”. Co dzieje się z podobieństwem kota i śruby i dlaczego?
+        <details class="odp"><summary>Wskazówka</summary><div>Poszukaj w zdaniach słowa, które stoi i przy kocie, i przy śrubie.</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Spada do zera. Łączyło je tylko „na”, które stoi obok prawie wszystkiego, więc prawie nic nie mówi o znaczeniu. Prawdziwe programy nie muszą usuwać takich słów, ale zwykle nadają im mniejszą wagę.</div></details>
+      </li>
+      <li>Program przypisał „kefrze” miejsce wśród jedzenia. Czy wie, jak smakuje?
+        <details class="odp"><summary>Wskazówka</summary><div>Z czego zbudowana jest cała jego wiedza?</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Nie. Wie tylko, że „kefra” pojawia się w podobnych zdaniach co „chleb”. Do wielu zadań to wystarcza, a Tobie też wystarczyło, żeby odgadnąć kategorię. Czy taka wiedza ze słów to już rozumienie, jest sporne. Podobne pytanie stawia chiński pokój z rozdziału 4.</div></details>
+      </li>
+    </ol>
+  </div>
+  <p class="src">Podręcznik, rozdział 9, podrozdział „Słowa jako punkty”. Z. S. Harris, <em>Distributional Structure</em>, Word 10 (1954); T. Mikolov i in., <a href="https://arxiv.org/abs/1301.3781" target="_blank" rel="noopener">arXiv:1301.3781</a> (2013). Zdania są zmyślone.</p>
+</section>
+
 <section id="v-ustawienia" hidden>
   <h2>Dla prowadzącego: wspólne wyniki grupy</h2>
   <p class="lead">Ćwiczenie 3 („Kanarek ma skórę?”) może wysyłać anonimowe wyniki do Formularza Google i pokazywać wyniki całej sali. Bez tej konfiguracji strona działa samodzielnie i nic nie wysyła. Można użyć tego samego formularza co w poprzednich wykładach.</p>
@@ -1063,7 +1149,7 @@ document.addEventListener('DOMContentLoaded', () => {
 </script>
 <script>
 'use strict';
-const KONF = {"wyk": "W09", "key": "wdi-w09-grupa", "widoki": {"mapa": "Mapa pojęć · W9", "start": "Wykład 9 · ćwiczenia", "bst": "Ogród BST · W9", "kolejnosc": "Kolejność ma znaczenie · W9", "siec": "Kanarek ma skórę? · W9", "urodziny": "Paradoks urodzin · W9", "hasz": "Tablica z haszowaniem · W9", "melodia": "Rozpoznaj melodię · W9", "ustawienia": "Ustawienia prowadzącego · W9"}, "linki": [{"id": "sLink0", "hash": "siec", "label": "Kanarek ma skórę?"}]};
+const KONF = {"wyk": "W09", "key": "wdi-w09-grupa", "widoki": {"mapa": "Mapa pojęć · W9", "start": "Wykład 9 · ćwiczenia", "bst": "Ogród BST · W9", "kolejnosc": "Kolejność ma znaczenie · W9", "siec": "Kanarek ma skórę? · W9", "urodziny": "Paradoks urodzin · W9", "hasz": "Tablica z haszowaniem · W9", "melodia": "Rozpoznaj melodię · W9", "slowa": "Mapa słów · W9", "ustawienia": "Ustawienia prowadzącego · W9"}, "linki": [{"id": "sLink0", "hash": "siec", "label": "Kanarek ma skórę?"}]};
 /* ═════════════════════ Narzędzia ═════════════════════ */
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -1821,7 +1907,145 @@ const Melodia = (() => {
   return { init, wejscie, wyjscie, _t: { fr: () => fr, zagraj, tytul } };
 })();
 
-const MODULY = { bst: BST, kolejnosc: Kolejnosc, siec: Siec, urodziny: Urodziny, hasz: Hasz, melodia: Melodia };
+/* ═════════════════════ Mapa słów ═════════════════════ */
+const Slowa = (() => {
+  const ZDANIA = ['kot śpi na kanapie', 'pies śpi na dywanie', 'królik śpi w klatce', 'kot je z miski', 'pies je z miski', 'królik je z miski', 'kot goni piłkę', 'pies goni piłkę', 'królik goni kota', 'pies pilnuje domu',
+    'śruba leży w skrzynce', 'gwóźdź leży w skrzynce', 'młotek leży w skrzynce', 'śruba trzyma półkę', 'gwóźdź trzyma półkę', 'młotek wbija gwóźdź', 'śruba rdzewieje na deszczu', 'gwóźdź rdzewieje na deszczu', 'młotek rdzewieje na deszczu',
+    'chleb smakuje z masłem', 'jabłko smakuje z cynamonem', 'zupa smakuje z chlebem', 'chleb pachnie w kuchni', 'zupa pachnie w kuchni', 'jabłko pachnie w kuchni', 'chleb leży na stole', 'jabłko leży na stole', 'zupa stygnie na stole',
+    'guzik urwał się w kurtce', 'zamek zaciął się w kurtce', 'guzik pasuje do kurtki', 'zamek pasuje do kurtki', 'zamek stoi na wzgórzu', 'wieża stoi na wzgórzu', 'zamek ma grube mury', 'wieża ma grube mury'];
+  const START = { kot: [120, 90], pies: [190, 60], królik: [90, 160], śruba: [480, 90], gwóźdź: [520, 150], młotek: [430, 60], chleb: [130, 330], jabłko: [90, 390], zupa: [200, 390], guzik: [370, 390], zamek: [440, 330], wieża: [510, 390] };
+  const MALE = new Set(['na', 'w', 'z', 'do', 'się']);
+  const GRUPY = { zwierzę: ['kot', 'pies', 'królik'], narzędzie: ['śruba', 'gwóźdź', 'młotek'], jedzenie: ['chleb', 'jabłko', 'zupa'] };
+  const OPIS = { zwierzę: 'zwierzę', narzędzie: 'coś ze skrzynki z narzędziami', jedzenie: 'coś do jedzenia' };
+  const ZAG = [
+    { s: 'kefra', g: 'jedzenie', z: ['kefra leży na stole', 'kefra pachnie w kuchni', 'kefra smakuje z masłem'] },
+    { s: 'tolba', g: 'zwierzę', z: ['tolba leży na dywanie', 'tolba je z miski', 'tolba goni piłkę'] },
+    { s: 'mirnik', g: 'narzędzie', z: ['mirnik leży w kuchni', 'mirnik leży w skrzynce', 'mirnik rdzewieje na deszczu'] },
+  ];
+
+  /* Rdzeń bez DOM */
+  const tokeny = (t) => t.toLowerCase().match(/\p{L}+/gu) || [];
+  function sasiedzi(zdania, male) {
+    const S = new Map();
+    for (const z of zdania) {
+      const w = tokeny(z).filter((x) => !male || !MALE.has(x));
+      for (const a of w) for (const b of w) if (a !== b) { if (!S.has(a)) S.set(a, new Map()); const m = S.get(a); m.set(b, (m.get(b) || 0) + 1); }
+    }
+    return S;
+  }
+  function podobne(S, a, b) {
+    const x = S.get(a), y = S.get(b); if (!x || !y) return 0;
+    let w = 0, p = 0, q = 0;
+    for (const [k, v] of x) { w += v * (y.get(k) || 0); p += v * v; } for (const v of y.values()) q += v * v;
+    return w / Math.sqrt(p * q);
+  }
+  // Skalowanie wielowymiarowe (SMACOF) od podanych położeń: odległość na mapie ma być bliska 1 − podobieństwo
+  function uloz(sl, S, poz, kroki = 300) {
+    const n = sl.length, d = sl.map((a) => sl.map((b) => a === b ? 0 : 1 - podobne(S, a, b)));
+    let P = sl.map((s, i) => poz[s] ? [(poz[s][0] - 300) / 330, (poz[s][1] - 230) / 330] : [Math.cos(i) * 0.05, Math.sin(i) * 0.05]);
+    for (let it = 0; it < kroki; it++) {
+      const Q = P.map(() => [0, 0]);
+      for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) if (i !== j) {
+        const dx = P[i][0] - P[j][0], dy = P[i][1] - P[j][1], r = Math.hypot(dx, dy) || 1e-6, k = d[i][j] / r;
+        Q[i][0] += k * dx; Q[i][1] += k * dy;
+      }
+      P = Q.map(([x, y]) => [x / n, y / n]);
+    }
+    return Object.fromEntries(sl.map((s, i) => [s, P[i]]));
+  }
+
+  const waski = matchMedia('(max-width: 560px)');
+  let moje = [], dodane = [], nrZ = 0, trop = 1, koniecZ = false, wyb = 'kot', baza = null, POZ = {};
+  // zmyślone słowo trafia na mapę dopiero po rozwiązaniu zagadki, żeby mapa nie zdradzała odpowiedzi
+  const zdania = () => [...ZDANIA, ...(koniecZ ? ZAG[nrZ].z : []), ...moje];
+  const slowa = () => [...Object.keys(START), ...(koniecZ ? [ZAG[nrZ].s] : []), ...dodane];
+  const male = () => $('#smMale').checked;
+
+  function pozycje(S) {
+    baza ||= uloz(Object.keys(START), sasiedzi(ZDANIA, false), START, 600);
+    const px = Object.fromEntries(Object.entries(baza).map(([k, [x, y]]) => [k, [300 + 330 * x, 230 + 330 * y]]));
+    const sl = slowa();
+    // nowe słowo startuje przy tych, do których jest podobne
+    for (const s of sl) if (!px[s]) { let x = 0, y = 0, w = 0; for (const t of Object.keys(START)) { const p = podobne(S, s, t) ** 2; x += p * px[t][0]; y += p * px[t][1]; w += p; } px[s] = w ? [x / w + 6, y / w + 6] : [300, 230]; }
+    const W = waski.matches ? 370 : 600, P = uloz(sl, S, px, 200), xs = Object.values(P).map((p) => p[0]), ys = Object.values(P).map((p) => p[1]);
+    const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)], k = [(W - 80) / (x1 - x0), 370 / (y1 - y0)], sk = Math.min(...k), kx = Math.min(k[0], 1.25 * sk), ky = Math.min(k[1], 1.25 * sk);
+    const Z = Object.fromEntries(sl.map((s) => [s, [W / 2 + (P[s][0] - (x0 + x1) / 2) * kx, 222 + (P[s][1] - (y0 + y1) / 2) * ky]]));
+    // rozsuń podpisy, które by na siebie nachodziły
+    const pol = (s) => Math.max(26, s.length * 5.2);
+    for (let it = 0; it < 160; it++) for (const a of sl) for (const b of sl) if (a < b) {
+      const A = Z[a], B = Z[b], ox = pol(a) + pol(b) + 4 - Math.abs(A[0] - B[0]), oy = 44 - Math.abs(A[1] - B[1]);
+      if (ox > 0 && oy > 0) { if (oy < ox) { const q = (A[1] <= B[1] ? -1 : 1) * oy / 4; A[1] += q; B[1] -= q; } else { const q = (A[0] <= B[0] ? -1 : 1) * ox / 4; A[0] += q; B[0] -= q; } }
+    }
+    for (const s of sl) { Z[s][0] = Math.max(pol(s) + 4, Math.min(W - 4 - pol(s), Z[s][0])); Z[s][1] = Math.max(16, Math.min(424, Z[s][1])); }
+    $('#smSvg').setAttribute('viewBox', `0 0 ${W} 460`);
+    return Z;
+  }
+  function rysuj() {
+    const S = sasiedzi(zdania(), male()), sl = slowa(); if (!sl.includes(wyb)) wyb = 'kot';
+    POZ = pozycje(S);
+    const g = $('#smSvg'), fok = document.activeElement?.closest?.('#smSvg .p')?.dataset.s; g.replaceChildren();
+    const lista = sl.filter((s) => s !== wyb).map((s) => [s, podobne(S, wyb, s)]).sort((a, b) => b[1] - a[1]);
+    for (const [s, p] of lista) if (p >= 0.3) g.append(sv('line', { x1: POZ[wyb][0], y1: POZ[wyb][1], x2: POZ[s][0], y2: POZ[s][1], 'stroke-width': (1 + 5 * p).toFixed(1), opacity: (0.2 + 0.6 * p).toFixed(2) }));
+    for (const s of sl) {
+      const [x, y] = POZ[s], q = sv('g', { class: 'p' + (s in START ? '' : ' nowe') + (s === wyb ? ' wyb' : ''), 'data-s': s, tabindex: 0, role: 'button', 'aria-label': s, 'aria-pressed': String(s === wyb) });
+      q.append(sv('rect', { x: x - 30, y: y - 14, width: 60, height: 46 }), sv('circle', { cx: x, cy: y, r: s === wyb ? 10 : 8 }), sv('text', { x, y: y + 27 }, s));
+      q.addEventListener('click', () => { wyb = s; rysuj(); });
+      q.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); wyb = s; rysuj(); } });
+      g.append(q); if (s === fok) q.focus();
+    }
+    $('#smNaj').textContent = `Najbliżej słowa „${wyb}”:`;
+    $('#smPasy').replaceChildren(...lista.slice(0, 6).map(([s, p]) => { const i = el('i'); i.style.width = (100 * p).toFixed(0) + '%'; const t = el('span', { class: 't' }); t.append(i); return el('div', { class: 'smpas' }, el('span', { text: s }), t, el('span', { class: 'n', text: p.toFixed(2).replace('.', ',') })); }));
+    $('#smIle').textContent = zdania().length; $('#smZd').replaceChildren(...zdania().map((z) => el('li', { text: z })));
+  }
+  function najblizsze(S, s) { return Object.keys(START).map((t) => [t, podobne(S, s, t)]).sort((a, b) => b[1] - a[1])[0]; }
+  const grupa = (t) => Object.keys(GRUPY).find((g) => GRUPY[g].includes(t));
+  function zagadka() {
+    const Z = ZAG[nrZ];
+    $('#smCo').textContent = Z.s; $('#smTropy').replaceChildren(...Z.z.slice(0, trop).map((z) => el('li', { text: z })));
+    $('#smProg').textContent = !koniecZ ? '' : 'A program? ' + [1, 2, 3].map((n) => { const [t, p] = najblizsze(sasiedzi([...ZDANIA, ...Z.z.slice(0, n)], false), Z.s); return `Po ${['pierwszym', 'drugim', 'trzecim'][n - 1]} zdaniu najbliżej było mu do słowa „${t}” (${p.toFixed(2).replace('.', ',')}), czyli ${grupa(t) === Z.g ? 'dobrze' : 'źle'}.`; }).join(' ') + ` Słowo „${Z.s}” jest już na mapie.`;
+    $('#smDalej').textContent = trop < 3 && !koniecZ ? 'Następne zdanie' : nrZ < 2 ? 'Następne słowo' : 'Od początku';
+    $('#smDalej').disabled = trop === 3 && !koniecZ;
+  }
+  function odpowiedz(g) {
+    const Z = ZAG[nrZ], fb = $('#smWynik'); if (koniecZ) return;
+    if (g === Z.g) { koniecZ = true; fb.className = 'fbline dobrze'; fb.textContent = trop === 1 ? `Zgadza się: ${OPIS[g]}. Jedno zdanie pasowało jednak do kilku odpowiedzi, więc pomogło też szczęście.` : `Zgadza się: ${OPIS[g]}. Potrzebne zdania: ${trop} z 3.`; }
+    else { fb.className = 'fbline zle'; fb.textContent = trop < 3 ? `To nie to. Zobacz następne zdanie: co jeszcze robi „${Z.s}”?` : 'To nie to. Popatrz, które słowa z mapy występują w takich samych zdaniach.'; }
+    if (koniecZ) { wyb = Z.s; rysuj(); }
+    zagadka();
+  }
+  function dalej() {
+    $('#smWynik').textContent = ''; $('#smWynik').className = 'fbline';
+    if (trop < 3 && !koniecZ) trop++; else { nrZ = (nrZ + 1) % 3; trop = 1; koniecZ = false; }
+    rysuj(); zagadka();
+  }
+  function dodaj() {
+    const t = $('#smTekst').value.trim(), w = tokeny(t), fb = $('#smFb');
+    if (w.length < 2) { fb.textContent = 'Wpisz zdanie z co najmniej dwóch słów.'; return; }
+    if (moje.length >= 20) { fb.textContent = 'To już 20 Twoich zdań. Usuń je, żeby zacząć od nowa.'; return; }
+    const przed = sasiedzi(zdania(), male()), na = w.find((x) => slowa().includes(x)), a = na && najblizsze2(przed, na);
+    moje.push(w.join(' ')); $('#smTekst').value = '';
+    const po = sasiedzi(zdania(), male()); if (na) wyb = na; rysuj();
+    if (na) { const b = najblizsze2(po, na), f = (x) => x.toFixed(2).replace('.', ','); fb.textContent = a[0] === b[0] ? `Najbliżej słowa „${na}” jest nadal „${b[0]}”: przedtem ${f(a[1])}, teraz ${f(b[1])}.` : `Najbliżej słowa „${na}” było „${a[0]}” (${f(a[1])}), a teraz jest „${b[0]}” (${f(b[1])}).`; }
+    else fb.textContent = 'Zdanie dodane, ale nie ma w nim słowa z mapy. Możesz dodać na mapę jedno z nowych słów.';
+    propozycje(w);
+  }
+  function najblizsze2(S, s) { return slowa().filter((t) => t !== s).map((t) => [t, podobne(S, s, t)]).sort((a, b) => b[1] - a[1])[0]; }
+  function propozycje(w) {
+    const nowe = [...new Set(w)].filter((x) => !slowa().includes(x) && !MALE.has(x) && x.length <= 14).slice(0, 5);
+    $('#smNowe').replaceChildren(...(dodane.length >= 4 ? [] : nowe.map((x) => { const b = el('button', { type: 'button', class: 'btn ghost small', text: `Pokaż „${x}” na mapie` }); b.addEventListener('click', () => { if (!slowa().includes(x)) dodane.push(x); wyb = x; b.remove(); rysuj(); if (dodane.length >= 4) $('#smNowe').replaceChildren(); }); return b; })));
+  }
+  function init() {
+    $('#smOdp').append(...Object.keys(GRUPY).map((g) => { const b = el('button', { type: 'button', class: 'btn ghost', text: OPIS[g] }); b.addEventListener('click', () => odpowiedz(g)); return b; }));
+    $('#smMale').addEventListener('change', rysuj); $('#smDalej').addEventListener('click', dalej); $('#smDodaj').addEventListener('click', dodaj);
+    $('#smTekst').addEventListener('keydown', (e) => { if (e.key === 'Enter') dodaj(); });
+    $('#smUsun').addEventListener('click', () => { moje = []; dodane = []; $('#smNowe').replaceChildren(); $('#smFb').textContent = 'Usunięto Twoje zdania i słowa.'; rysuj(); });
+    waski.addEventListener('change', rysuj);
+    rysuj(); zagadka();
+  }
+  return { init, sasiedzi, podobne, uloz, ZDANIA, ZAG, poz: () => POZ };
+})();
+
+const MODULY = { bst: BST, kolejnosc: Kolejnosc, siec: Siec, urodziny: Urodziny, hasz: Hasz, melodia: Melodia, slowa: Slowa };
 
 /* ═════════════════════ Ustawienia prowadzącego ═════════════════════ */
 const Ustawienia = (() => {
@@ -2187,7 +2411,7 @@ nawiguj();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(rysuj);
   }
   init();
-})({"pdf": "slajdy/W09.pdf", "slajdy": {"6": "Słownik", "7": "Implementacje, które już znamy", "9": "Drzewo BST", "10": "Szukanie i wstawianie", "11": "Przejście w porządku (inorder)", "12": "Kolejność wstawiania ma znaczenie", "14": "Mini-zadanie: zbuduj drzewo", "15": "Pamięć jako drzewo?", "17": "Adres obliczony z klucza", "18": "Kolizje są nieuniknione", "19": "Dwa sposoby na kolizje", "20": "Ile kosztuje szukanie?", "23": "BST czy haszowanie?", "24": "Podsumowanie"}, "mod": {"bst": "Ogród BST", "hasz": "Tablica z haszowaniem", "kolejnosc": "Kolejność ma znaczenie", "siec": "Kanarek ma skórę?", "urodziny": "Paradoks urodzin"}, "korzen": "slownik", "puste": ["bst", "hasz", "wysokosc", "kolizje", "porzadek", "rozw"], "W": {"slownik": {"x": 500, "y": 45, "l": ["Słownik", "(klucz → wartość)"], "r": ["slownik", "dict", "klucz"], "slajdy": [6, 7], "mod": ["hasz"], "def": "Przechowuje pary (klucz, wartość): wstaw, szukaj, usuń. Lista i posortowana tablica już to umieją, ale wolno.", "ks": ["p6", "pb1"]}, "siec": {"x": 110, "y": 45, "l": ["Sieć semantyczna", "(Collins, Quillian)"], "r": ["siec semantyczn", "collins", "quillian", "kanarek"], "slajdy": [15], "mod": ["siec"], "def": "Pojęcia w hierarchii: kanarek → ptak → zwierzę. Weryfikacja trwa dłużej, im więcej poziomów. To model, nie BST: nie ma porządku kluczy.", "ks": ["p15"]}, "bst": {"x": 250, "y": 170, "l": ["Drzewo BST"], "r": ["bst", "drzewo poszukiwan"], "slajdy": [9, 10], "mod": ["bst"], "def": "Drzewo poszukiwań binarnych: w lewym poddrzewie klucze mniejsze, w prawym większe. Szukanie idzie jedną ścieżką od korzenia.", "ks": ["p9"]}, "hasz": {"x": 750, "y": 170, "l": ["Haszowanie"], "r": ["hasz", "hash", "mieszan"], "slajdy": [17, 20], "mod": ["hasz"], "def": "Funkcja haszująca oblicza z klucza numer komórki tablicy. Szybkie, ale nie daje porządku kluczy.", "ks": ["p17"]}, "o1": {"x": 920, "y": 170, "l": ["Średnio O(1)"], "r": ["o 1", "staly"], "slajdy": [20, 23], "mod": ["hasz"], "def": "Przy rozsądnym zapełnieniu tablicy szukanie kosztuje średnio O(1). Gdy tablica się zapełnia, rośnie liczba kolizji i trzeba ją powiększyć.", "ks": ["p20", "pb3"], "rw": ["srednio o 1", "o 1", "stal"]}, "porzadek": {"x": 100, "y": 300, "l": ["Przejście w porządku", "→ klucze posortowane"], "r": ["porzadk", "inorder", "posortowan"], "slajdy": [11], "mod": ["bst"], "def": "Lewe poddrzewo, korzeń, prawe poddrzewo. W BST daje klucze rosnąco, czego haszowanie nie potrafi.", "ks": ["p11"]}, "wysokosc": {"x": 360, "y": 300, "l": ["Wysokość h", "(od log₂ n do n − 1)"], "r": ["wysokosc", "wysokos", "glebok"], "slajdy": [10, 12], "mod": ["kolejnosc"], "def": "Operacje w BST kosztują O(h). Drzewo zrównoważone ma h ≈ log₂ n, a wstawianie posortowanych kluczy daje „listę” o h = n − 1.", "ks": ["p10"]}, "kolejnosc": {"x": 360, "y": 430, "l": ["Kolejność", "wstawiania"], "r": ["kolejnosc"], "slajdy": [12, 14], "mod": ["kolejnosc"], "def": "Te same klucze w innej kolejności dają inne drzewo. Klucze rosnące tworzą najgorsze, zdegenerowane drzewo.", "ks": ["p12"]}, "rownowazace": {"x": 110, "y": 430, "l": ["Drzewa", "samorównoważące"], "r": ["rownowaz", "avl", "czerwono"], "slajdy": [24], "mod": ["kolejnosc"], "def": "Np. AVL lub czerwono-czarne: po wstawieniu przebudowują się tak, żeby h pozostało O(log n).", "ks": ["p12", "pb2"], "poza": true}, "kolizje": {"x": 650, "y": 300, "l": ["Kolizje"], "r": ["kolizj"], "slajdy": [18], "mod": ["urodziny", "hasz"], "def": "Dwa różne klucze trafiają do tej samej komórki. Gdy kluczy jest więcej niż komórek, kolizja jest pewna; w praktyce pojawia się dużo wcześniej.", "ks": ["p18"]}, "urodziny": {"x": 880, "y": 300, "l": ["Paradoks urodzin"], "r": ["urodzin"], "slajdy": [18], "mod": ["urodziny"], "def": "Wystarczą 23 osoby, by z prawdopodobieństwem ponad 1/2 dwie miały urodziny tego samego dnia. Tak samo szybko pojawiają się kolizje.", "ks": ["p18"]}, "rozw": {"x": 650, "y": 430, "l": ["Łańcuchy albo", "adresowanie otwarte"], "r": ["lancuch", "list", "adresowanie otwarte", "otwart"], "slajdy": [19], "mod": ["hasz"], "def": "Dwa sposoby: w komórce trzymamy listę elementów albo szukamy następnej wolnej komórki według ustalonej reguły.", "ks": ["p19"]}, "dane": {"x": 500, "y": -80, "l": ["Liczenie, grupowanie,", "łączenie tabel"], "r": ["liczenie", "grupowan", "laczenie"], "ks": ["pb1"], "slajdy": [], "mod": [], "def": "Trzy typowe zastosowania słownika w analizie danych: Counter liczy, defaultdict(list) grupuje, a słownik z kodami osób łączy dwie tabele w czasie O(n + m) zamiast n · m.", "poza": true}, "fhasz": {"x": 800, "y": 45, "l": ["Dobra funkcja", "haszująca"], "r": ["dobra funkcja", "funkcja haszuj"], "ks": ["p17", "pb3"], "slajdy": [17], "mod": ["hasz"], "def": "Rozrzuca klucze równomiernie. Przy metodzie dzielenia wybiera się rozmiar tablicy będący liczbą pierwszą; suma kodów znaków jest zła, bo „kot” i „tok” dają ten sam wynik.", "poza": true}, "bloki": {"x": 650, "y": 565, "l": ["Zlepianie bloków", "(próbkowanie liniowe)"], "r": ["zlepian", "blok"], "rw": ["liniow"], "ks": ["pb3"], "slajdy": [], "mod": [], "def": "Przy sprawdzaniu komórek po kolei zajęte miejsca tworzą bloki. Przy zapełnieniu 0,9 nieudane szukanie wymaga średnio ok. 50 prób, dlatego tablicę powiększa się wcześnie.", "poza": true}, "rotacja": {"x": 110, "y": 565, "l": ["Rotacja"], "r": ["rotacj"], "ks": ["pb2"], "slajdy": [], "mod": [], "def": "Lokalna zmiana kilku wskaźników, która obniża drzewo, a zachowuje porządek kluczy. Kosztuje O(1).", "poza": true}, "avl": {"x": 380, "y": 565, "l": ["Drzewo AVL"], "r": ["avl"], "ks": ["pb2"], "slajdy": [], "mod": [], "def": "W każdym węźle wysokości poddrzew różnią się najwyżej o 1. Drzewo z 1000 kluczami ma wtedy wysokość co najwyżej 13.", "poza": true}, "odcisk": {"x": 190, "y": -80, "l": ["Odcisk nagrania", "(pary szczytów)"], "r": ["odcisk"], "ks": ["pb4"], "slajdy": [], "mod": [], "poza": true, "def": "Klucz odporny na szum: częstotliwości dwóch najgłośniejszych punktów dźwięku i odstęp czasu między nimi. Zwykły hasz nagrania się nie nadaje, bo zmiana jednej próbki daje zupełnie inny adres."}}, "K": [["slownik", "bst", "jako", {"e": [-14, -6]}], ["slownik", "hasz", "jako", {"e": [14, -6]}], ["siec", "bst", "hierarchią\nprzypomina", {"e": [-44, 0]}], ["hasz", "o1", "daje"], ["bst", "porzadek", "daje przez", {"e": [-34, 0]}], ["bst", "wysokosc", "kosztuje O(h);\nh to", {"e": [44, 0]}], ["kolejnosc", "wysokosc", "decyduje o"], ["rownowazace", "wysokosc", "trzymają\nh ≈ log n", {"e": [-6, 14]}], ["hasz", "kolizje", "musi obsłużyć", {"e": [-44, 0]}], ["urodziny", "kolizje", "tłumaczy\nczęstość", {"e": [0, -6]}], ["kolizje", "rozw", "rozwiązujemy\nprzez"], ["slownik", "dane", "w analizie danych\nułatwia"], ["hasz", "fhasz", "wymaga"], ["rozw", "bloki", "adresowanie otwarte\ngrozi"], ["rownowazace", "rotacja", "poprawiają\nkształt przez"], ["rownowazace", "avl", "np.", {"t": 0.55}], ["avl", "rotacja", "używa"], ["odcisk", "slownik", "jest kluczem w"]], "ksiazka": "skrypt/w09.html", "ksT": {"p6": "Słownik", "pb1": "Słowniki w pracy z danymi", "p15": "Pamięć jako drzewo?", "p9": "Drzewo BST", "p17": "Adres obliczony z klucza", "p20": "Koszt szukania", "pb3": "Dobra funkcja haszująca i koszt próbkowania liniowego", "p11": "Przejście w porządku", "p10": "Szukanie i wstawianie", "p12": "Kolejność wstawiania", "pb2": "Drzewa zrównoważone: rotacja i AVL", "p18": "Kolizje", "p19": "Dwa sposoby na kolizje", "pb4": "Droga piosenki: co to za utwór?"}, "widok": {"calosc": "0 -125 1000 740", "wyklad": "0 0 1000 480"}});
+})({"pdf": "slajdy/W09.pdf", "slajdy": {"6": "Słownik", "7": "Implementacje, które już znamy", "9": "Drzewo BST", "10": "Szukanie i wstawianie", "11": "Przejście w porządku (inorder)", "12": "Kolejność wstawiania ma znaczenie", "14": "Mini-zadanie: zbuduj drzewo", "15": "Pamięć jako drzewo?", "17": "Adres obliczony z klucza", "18": "Kolizje są nieuniknione", "19": "Dwa sposoby na kolizje", "20": "Ile kosztuje szukanie?", "23": "BST czy haszowanie?", "24": "Podsumowanie"}, "mod": {"bst": "Ogród BST", "hasz": "Tablica z haszowaniem", "kolejnosc": "Kolejność ma znaczenie", "siec": "Kanarek ma skórę?", "urodziny": "Paradoks urodzin"}, "korzen": "slownik", "puste": ["bst", "hasz", "wysokosc", "kolizje", "porzadek", "rozw"], "W": {"slownik": {"x": 500, "y": 45, "l": ["Słownik", "(klucz → wartość)"], "r": ["slownik", "dict", "klucz"], "slajdy": [6, 7], "mod": ["hasz"], "def": "Przechowuje pary (klucz, wartość): wstaw, szukaj, usuń. Lista i posortowana tablica już to umieją, ale wolno.", "ks": ["p6", "pb1"]}, "siec": {"x": 110, "y": 45, "l": ["Sieć semantyczna", "(Collins, Quillian)"], "r": ["siec semantyczn", "collins", "quillian", "kanarek"], "slajdy": [15], "mod": ["siec"], "def": "Pojęcia w hierarchii: kanarek → ptak → zwierzę. Weryfikacja trwa dłużej, im więcej poziomów. To model, nie BST: nie ma porządku kluczy.", "ks": ["p15"]}, "bst": {"x": 250, "y": 170, "l": ["Drzewo BST"], "r": ["bst", "drzewo poszukiwan"], "slajdy": [9, 10], "mod": ["bst"], "def": "Drzewo poszukiwań binarnych: w lewym poddrzewie klucze mniejsze, w prawym większe. Szukanie idzie jedną ścieżką od korzenia.", "ks": ["p9"]}, "hasz": {"x": 750, "y": 170, "l": ["Haszowanie"], "r": ["hasz", "hash", "mieszan"], "slajdy": [17, 20], "mod": ["hasz"], "def": "Funkcja haszująca oblicza z klucza numer komórki tablicy. Szybkie, ale nie daje porządku kluczy.", "ks": ["p17"]}, "o1": {"x": 920, "y": 170, "l": ["Średnio O(1)"], "r": ["o 1", "staly"], "slajdy": [20, 23], "mod": ["hasz"], "def": "Przy rozsądnym zapełnieniu tablicy szukanie kosztuje średnio O(1). Gdy tablica się zapełnia, rośnie liczba kolizji i trzeba ją powiększyć.", "ks": ["p20", "pb4"], "rw": ["srednio o 1", "o 1", "stal"]}, "porzadek": {"x": 100, "y": 300, "l": ["Przejście w porządku", "→ klucze posortowane"], "r": ["porzadk", "inorder", "posortowan"], "slajdy": [11], "mod": ["bst"], "def": "Lewe poddrzewo, korzeń, prawe poddrzewo. W BST daje klucze rosnąco, czego haszowanie nie potrafi.", "ks": ["p11"]}, "wysokosc": {"x": 360, "y": 300, "l": ["Wysokość h", "(od log₂ n do n − 1)"], "r": ["wysokosc", "wysokos", "glebok"], "slajdy": [10, 12], "mod": ["kolejnosc"], "def": "Operacje w BST kosztują O(h). Drzewo zrównoważone ma h ≈ log₂ n, a wstawianie posortowanych kluczy daje „listę” o h = n − 1.", "ks": ["p10"]}, "kolejnosc": {"x": 360, "y": 430, "l": ["Kolejność", "wstawiania"], "r": ["kolejnosc"], "slajdy": [12, 14], "mod": ["kolejnosc"], "def": "Te same klucze w innej kolejności dają inne drzewo. Klucze rosnące tworzą najgorsze, zdegenerowane drzewo.", "ks": ["p12"]}, "rownowazace": {"x": 110, "y": 430, "l": ["Drzewa", "samorównoważące"], "r": ["rownowaz", "avl", "czerwono"], "slajdy": [24], "mod": ["kolejnosc"], "def": "Np. AVL lub czerwono-czarne: po wstawieniu przebudowują się tak, żeby h pozostało O(log n).", "ks": ["p12", "pb3"], "poza": true}, "kolizje": {"x": 650, "y": 300, "l": ["Kolizje"], "r": ["kolizj"], "slajdy": [18], "mod": ["urodziny", "hasz"], "def": "Dwa różne klucze trafiają do tej samej komórki. Gdy kluczy jest więcej niż komórek, kolizja jest pewna; w praktyce pojawia się dużo wcześniej.", "ks": ["p18"]}, "urodziny": {"x": 880, "y": 300, "l": ["Paradoks urodzin"], "r": ["urodzin"], "slajdy": [18], "mod": ["urodziny"], "def": "Wystarczą 23 osoby, by z prawdopodobieństwem ponad 1/2 dwie miały urodziny tego samego dnia. Tak samo szybko pojawiają się kolizje.", "ks": ["p18"]}, "rozw": {"x": 650, "y": 430, "l": ["Łańcuchy albo", "adresowanie otwarte"], "r": ["lancuch", "list", "adresowanie otwarte", "otwart"], "slajdy": [19], "mod": ["hasz"], "def": "Dwa sposoby: w komórce trzymamy listę elementów albo szukamy następnej wolnej komórki według ustalonej reguły.", "ks": ["p19"]}, "dane": {"x": 500, "y": -80, "l": ["Liczenie, grupowanie,", "łączenie tabel"], "r": ["liczenie", "grupowan", "laczenie"], "ks": ["pb1"], "slajdy": [], "mod": [], "def": "Trzy typowe zastosowania słownika w analizie danych: Counter liczy, defaultdict(list) grupuje, a słownik z kodami osób łączy dwie tabele w czasie O(n + m) zamiast n · m.", "poza": true}, "fhasz": {"x": 800, "y": 45, "l": ["Dobra funkcja", "haszująca"], "r": ["dobra funkcja", "funkcja haszuj"], "ks": ["p17", "pb4"], "slajdy": [17], "mod": ["hasz"], "def": "Rozrzuca klucze równomiernie. Przy metodzie dzielenia wybiera się rozmiar tablicy będący liczbą pierwszą; suma kodów znaków jest zła, bo „kot” i „tok” dają ten sam wynik.", "poza": true}, "bloki": {"x": 650, "y": 565, "l": ["Zlepianie bloków", "(próbkowanie liniowe)"], "r": ["zlepian", "blok"], "rw": ["liniow"], "ks": ["pb4"], "slajdy": [], "mod": [], "def": "Przy sprawdzaniu komórek po kolei zajęte miejsca tworzą bloki. Przy zapełnieniu 0,9 nieudane szukanie wymaga średnio ok. 50 prób, dlatego tablicę powiększa się wcześnie.", "poza": true}, "rotacja": {"x": 110, "y": 565, "l": ["Rotacja"], "r": ["rotacj"], "ks": ["pb3"], "slajdy": [], "mod": [], "def": "Lokalna zmiana kilku wskaźników, która obniża drzewo, a zachowuje porządek kluczy. Kosztuje O(1).", "poza": true}, "avl": {"x": 380, "y": 565, "l": ["Drzewo AVL"], "r": ["avl"], "ks": ["pb3"], "slajdy": [], "mod": [], "def": "W każdym węźle wysokości poddrzew różnią się najwyżej o 1. Drzewo z 1000 kluczami ma wtedy wysokość co najwyżej 13.", "poza": true}, "odcisk": {"x": 190, "y": -80, "l": ["Odcisk nagrania", "(pary szczytów)"], "r": ["odcisk"], "ks": ["pb5"], "slajdy": [], "mod": [], "poza": true, "def": "Klucz odporny na szum: częstotliwości dwóch najgłośniejszych punktów dźwięku i odstęp czasu między nimi. Zwykły hasz nagrania się nie nadaje, bo zmiana jednej próbki daje zupełnie inny adres."}}, "K": [["slownik", "bst", "jako", {"e": [-14, -6]}], ["slownik", "hasz", "jako", {"e": [14, -6]}], ["siec", "bst", "hierarchią\nprzypomina", {"e": [-44, 0]}], ["hasz", "o1", "daje"], ["bst", "porzadek", "daje przez", {"e": [-34, 0]}], ["bst", "wysokosc", "kosztuje O(h);\nh to", {"e": [44, 0]}], ["kolejnosc", "wysokosc", "decyduje o"], ["rownowazace", "wysokosc", "trzymają\nh ≈ log n", {"e": [-6, 14]}], ["hasz", "kolizje", "musi obsłużyć", {"e": [-44, 0]}], ["urodziny", "kolizje", "tłumaczy\nczęstość", {"e": [0, -6]}], ["kolizje", "rozw", "rozwiązujemy\nprzez"], ["slownik", "dane", "w analizie danych\nułatwia"], ["hasz", "fhasz", "wymaga"], ["rozw", "bloki", "adresowanie otwarte\ngrozi"], ["rownowazace", "rotacja", "poprawiają\nkształt przez"], ["rownowazace", "avl", "np.", {"t": 0.55}], ["avl", "rotacja", "używa"], ["odcisk", "slownik", "jest kluczem w"]], "ksiazka": "skrypt/w09.html", "ksT": {"p6": "Słownik", "pb1": "Słowniki w pracy z danymi", "p15": "Pamięć jako drzewo?", "p9": "Drzewo BST", "p17": "Adres obliczony z klucza", "p20": "Koszt szukania", "pb4": "Dobra funkcja haszująca i koszt próbkowania liniowego", "p11": "Przejście w porządku", "p10": "Szukanie i wstawianie", "p12": "Kolejność wstawiania", "pb3": "Drzewa zrównoważone: rotacja i AVL", "p18": "Kolizje", "p19": "Dwa sposoby na kolizje", "pb5": "Droga piosenki: co to za utwór?"}, "widok": {"calosc": "0 -125 1000 740", "wyklad": "0 0 1000 480"}});
 </script>
 </body>
 </html>

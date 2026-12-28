@@ -491,6 +491,26 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 .todo ol { margin: 0; padding-left: 1.2em; }
 .todo li { margin: 5px 0; }
 .todo p { margin: .6em 0 0; color: var(--text-2); }
+/* ───────── W07: trzy pizzerie ───────── */
+.pztrzy { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 12px 0; }
+.pztrzy button { font: inherit; color: var(--text); background: var(--surface); border: 1.5px solid var(--border); border-radius: 10px; padding: 10px 8px; min-height: 118px; cursor: pointer; text-align: center; }
+.pztrzy button:not(:disabled):hover { border-color: var(--accent); }
+.pztrzy button:disabled { cursor: default; opacity: 1; }
+.pztrzy button.ost { border-color: var(--accent); }
+.pztrzy b, .pztrzy span { display: block; }
+.pztrzy .sr { font-size: 1.3rem; font-weight: 700; margin: 4px 0; }
+.pztrzy .praw { color: var(--accent); font-weight: 600; font-size: .92rem; min-height: 1.4em; }
+.pzhist { display: grid; grid-template-columns: repeat(15, minmax(0, 1fr)); gap: 4px; margin: 10px 0; }
+.pzhist i { font-style: normal; font-size: .82rem; font-weight: 700; text-align: center; border: 1px solid var(--border); border-radius: 5px; padding: 3px 0; color: var(--muted); min-height: 1.9em; }
+.pzhist i.t { background: var(--good-soft); border-color: var(--good); color: var(--good); }
+.pzhist i.n { background: var(--bad-soft); border-color: var(--bad); color: var(--bad); }
+svg.pz { display: block; width: 100%; max-width: 640px; height: auto; }
+svg.pz text { font-family: var(--font); fill: var(--text); font-size: 17px; }
+@media (max-width: 560px) { svg.pz text { font-size: 26px; } }
+svg.pz .si { stroke: var(--grid); stroke-width: 1; }
+svg.pz .li { fill: none; stroke: var(--accent); stroke-width: 3; }
+svg.pz .pk { fill: var(--accent); }
+svg.pz .naj { fill: var(--good); stroke: var(--surface); stroke-width: 2; }
 </style>
 </head>
 <body>
@@ -511,6 +531,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
     <a href="#plan">6. Plan sali</a>
     <a href="#onp">7. ONP</a>
     <a href="#echo">8. Echo i pogłos</a>
+    <a href="#pizzerie">9. Trzy pizzerie</a>
   </nav>
 </header>
 
@@ -537,6 +558,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
     <a class="tile" href="#plan"><span class="num">6</span><h3>Plan sali</h3><p>Ułóż w jednej sali jak najwięcej zajęć. Trzy plany, czas i porównanie z trzema regułami zachłannymi. Czy szukasz optimum, czy zadowalasz się „wystarczająco dobrym”?</p><div class="meta">ok. 7 min · slajdy „Plan sali”, „Wynik: trzy reguły zachłanne” i „Ograniczona racjonalność”</div></a>
     <a class="tile" href="#onp"><span class="num">7</span><h3>Stacja rozrządowa i ONP</h3><p>Dla chętnych. Zapis szkolny przełożony na odwrotną notację polską krok po kroku, obliczanie ONP stosem i zadania z podpowiedziami przy typowych błędach (łączność, kolejność argumentów).</p><div class="meta">ok. 10 min · sekcja „Dla chętnych: odwrotna notacja polska”</div></a>
     <a class="tile" href="#echo"><span class="num">8</span><h3>Echo i pogłos</h3><p>Dla chętnych. Ostatnie próbki dźwięku czekają w kolejce i wracają jako echo. Ustaw opóźnienie, sprawdź, kiedy echo nie wygasa, i zmierz, od jakiej przerwy słyszysz dwa dźwięki.</p><div class="meta">ok. 8 min · podręcznik: „Droga piosenki: echo, pogłos i cena algorytmu”</div></a>
+    <a class="tile" href="#pizzerie"><span class="num">9</span><h3>Trzy pizzerie</h3><p>Dla chętnych. Co wieczór wybierasz jedną z trzech pizzerii i nie wiesz, która jest najlepsza. Porównaj swój wynik z programem zachłannym i policz, kiedy ciekawość się opłaca.</p><div class="meta">ok. 6 min · podręcznik: „Szukać dalej czy zostać przy sprawdzonym?”</div></a>
   </div>
 </section>
 
@@ -1156,6 +1178,71 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 </section>
 
 <!-- ═══════════════════ USTAWIENIA PROWADZĄCEGO ═══════════════════ -->
+<section id="v-pizzerie" hidden>
+  <h2>9. Trzy pizzerie (dla chętnych)</h2>
+  <p class="lead">W obcym mieście są trzy pizzerie. Jedna jest najlepsza, ale nie wiesz która. Każda kolacja albo się udaje, albo nie. Szukać dalej czy zostać przy sprawdzonej?</p>
+
+  <div class="todo">
+    <h3>Co zrobić</h3>
+    <ol>
+      <li>Wybierz, na ile wieczorów przyjeżdżasz, i co wieczór idź do jednej z pizzerii.</li>
+      <li>Na końcu porównaj swój wynik z dwoma programami. Zagraj raz na 10 i raz na 30 wieczorów.</li>
+      <li>W drugiej części sprawdź, ile przypadkowych wyborów opłaca się przy krótkim, a ile przy długim pobycie.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Część 1: Twój pobyt</h3>
+    <div class="row">
+      <span>Wieczorów:</span>
+      <div class="seg" id="pzIle" role="group" aria-label="Liczba wieczorów"><button type="button" data-w="10" aria-pressed="false">10</button><button type="button" data-w="30" aria-pressed="true">30</button></div>
+      <button type="button" class="btn ghost" id="pzNowa">Nowe miasto</button>
+    </div>
+    <p id="pzStan" aria-live="polite" style="margin: 12px 0 0"></p>
+    <div class="pztrzy" id="pzTrzy"></div>
+    <div class="pzhist" id="pzHist" role="img" aria-label="Historia kolacji"></div>
+    <p class="fbline" id="pzWynik" role="status"></p>
+    <div id="pzKon" hidden>
+      <div class="scroll-x"><table class="t"><thead><tr><th>kto wybiera</th><th class="n">udane kolacje</th></tr></thead><tbody id="pzTab"></tbody></table></div>
+      <p id="pzOpis"></p>
+      <p class="small muted">Wyniki programów to średnie z 4000 pobytów w tym samym mieście. Twój wynik pochodzi z jednego pobytu, więc zależy też od szczęścia: różnica dwóch lub trzech kolacji może być dziełem przypadku.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Część 2: ile ciekawości się opłaca</h3>
+    <p>Program próbuje raz w każdej pizzerii. Potem idzie do tej z najlepszym wynikiem, ale z podaną szansą wybiera przypadkową. Kolacje udają się w 30%, 50% i 70% przypadków, jak w podręczniku.</p>
+    <p style="font-weight: 600">Zanim policzysz: przy jakiej długości pobytu ciekawość opłaci się bardziej?</p>
+    <div class="row">
+      <div class="seg" id="pzDl" role="group" aria-label="Długość pobytu w symulacji"><button type="button" data-w="10" aria-pressed="true">10 wieczorów</button><button type="button" data-w="100" aria-pressed="false">100</button><button type="button" data-w="1000" aria-pressed="false">1000</button></div>
+      <button type="button" class="btn" id="pzLicz">Policz</button>
+    </div>
+    <div id="pzWykres" hidden>
+      <svg class="pz" id="pzSvg" viewBox="0 0 640 335" role="img" style="margin-top: 12px"></svg>
+      <p id="pzWykOp" role="status"></p>
+    </div>
+  </div>
+
+  <div class="think">
+    <h3>Do przemyślenia</h3>
+    <ol>
+      <li>Program zachłanny czasem do końca chodzi do gorszej pizzerii. Czemu sam tego nie naprawi?
+        <details class="odp"><summary>Wskazówka</summary><div>Skąd program bierze wiedzę o pizzerii, do której przestał chodzić?</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Znikąd. Wynik miejsca, którego nie odwiedza, już się nie zmienia. Jeśli najlepsza pizzeria zawiodła na początku, jej zły wynik zostaje na zawsze, bo nic go nie poprawi. Błąd naprawiłyby tylko kolejne wizyty, a tych program nie planuje.</div></details>
+      </li>
+      <li>Program, który co dziesiąty raz losuje, robi to także ostatniego wieczoru. Jak go poprawić?
+        <details class="odp"><summary>Wskazówka</summary><div>Do czego przyda się wiedza zdobyta ostatniego wieczoru?</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Lepiej losować często na początku i coraz rzadziej z upływem czasu. Można też zamiast losować na oślep wybierać miejsca, o których wiadomo najmniej. Oba pomysły są w prawdziwych algorytmach, a w badaniach ludzie też szukali chętniej, gdy mieli przed sobą więcej wyborów.</div></details>
+      </li>
+      <li>Aplikacja z muzyką podsuwa Ci czasem coś spoza Twojego gustu. Czy to musi być błąd?
+        <details class="odp"><summary>Wskazówka</summary><div>Co aplikacja wie o utworach, których nigdy Ci nie pokazała?</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Nie musi. Może to być próba, która zbiera wiedzę o Tobie albo o nowym utworze. Gdyby aplikacja polecała tylko pewniaki, nie dowiedziałaby się, co jeszcze lubisz. Z zewnątrz nie widać jednak, czy to próba, reklama, czy pomyłka.</div></details>
+      </li>
+    </ol>
+  </div>
+  <p class="src">Podręcznik, rozdział 7, podrozdział „Szukać dalej czy zostać przy sprawdzonym?”. H. Robbins, <em>Bull. Amer. Math. Soc.</em> 58 (1952); R. C. Wilson i in., <em>J. Exp. Psychol. General</em> 143 (2014).</p>
+</section>
+
 <section id="v-ustawienia" hidden>
   <h2>Dla prowadzącego: wspólne wyniki grupy</h2>
   <p class="lead">Ćwiczenia 2B („Zdania jak nawiasy”) i 6 („Plan sali”) mogą wysyłać anonimowe wyniki do Formularza Google i pokazywać wyniki całej sali. Bez tej konfiguracji strona działa samodzielnie i nic nie wysyła. Można użyć tego samego formularza co w poprzednich wykładach.</p>
@@ -2602,8 +2689,93 @@ const Echo = (() => {
 })();
 
 /* ═════════════════════ Nawigacja ═════════════════════ */
-const WIDOKI = ['start', 'mapa', 'struktury', 'nawiasy', 'pamiec', 'rekurencja', 'reszta', 'plan', 'onp', 'echo', 'ustawienia'];
-const TYTULY = { echo: 'Echo i pogłos · W7', mapa: 'Mapa pojęć · W7', start: 'Wykład 7 · ćwiczenia', struktury: 'Stos czy kolejka? · W7', nawiasy: 'Nawiasy i zdania · W7', pamiec: 'Pamięć pod lupą · W7', rekurencja: 'Drzewo wywołań · W7', reszta: 'Kasjer · W7', plan: 'Plan sali · W7', onp: 'Stacja rozrządowa i ONP · W7', ustawienia: 'Ustawienia prowadzącego · W7' };
+/* ═════════════════════ Trzy pizzerie ═════════════════════ */
+const Pizzerie = (() => {
+  const NAZWY = ['Pierwsza', 'Druga', 'Trzecia'];
+  /* Rdzeń bez DOM: ten sam program co w podręczniku */
+  function pobyt(ile, ciekawosc, szanse) {
+    const ud = [0, 0, 0], wi = [0, 0, 0];
+    for (let t = 0; t < ile; t++) {
+      let i;
+      if (t < 3) i = t;
+      else if (Math.random() < ciekawosc) i = Math.floor(Math.random() * 3);
+      else {
+        let naj = -1, n = 0;
+        for (let k = 0; k < 3; k++) { const w = ud[k] / wi[k]; if (w > naj) { naj = w; i = k; n = 1; } else if (w === naj && Math.random() * ++n < 1) i = k; }
+      }
+      wi[i]++; if (Math.random() < szanse[i]) ud[i]++;
+    }
+    return ud[0] + ud[1] + ud[2];
+  }
+  const srednia = (razy, ile, c, sz) => { let s = 0; for (let k = 0; k < razy; k++) s += pobyt(ile, c, sz); return s / razy; };
+
+  let ile = 30, sz = [], ruchy = [], dl = 10, nrLicz = 0;
+  const stat = (k) => { const r = ruchy.filter((x) => x.k === k); return { n: r.length, u: r.filter((x) => x.u).length }; };
+  function nowa() { sz = tasuj([0.3, 0.5, 0.7]); ruchy = []; $('#pzKon').hidden = true; $('#pzWynik').textContent = ''; $('#pzWynik').className = 'fbline'; rysuj(); }
+  function rysuj() {
+    const kon = ruchy.length === ile, ost = ruchy[ruchy.length - 1];
+    $('#pzStan').textContent = kon ? 'Koniec pobytu. Pod nazwami widać, jak często kolacja naprawdę się tam udaje.' : `Wieczór ${ruchy.length + 1} z ${ile}. ${ost ? `W pizzerii „${NAZWY[ost.k]}” kolacja ${ost.u ? 'się udała' : 'się nie udała'}. ` : ''}Dokąd idziesz?`;
+    if (!$('#pzTrzy').children.length) $('#pzTrzy').append(...NAZWY.map((n, k) => { const b = el('button', { type: 'button' }, el('b', { text: n }), el('span', { class: 'sr' }), el('span', { class: 'small il' }), el('span', { class: 'praw' })); b.addEventListener('click', () => idz(k)); return b; }));
+    [...$('#pzTrzy').children].forEach((b, k) => {
+      const { n, u } = stat(k);
+      b.disabled = kon; b.classList.toggle('ost', !!ost && ost.k === k);
+      $('.sr', b).textContent = n ? Math.round(100 * u / n) + '%' : '?';
+      $('.il', b).textContent = n ? `udane ${u} z ${n}` : 'jeszcze nie znasz';
+      $('.praw', b).textContent = kon ? `naprawdę ${Math.round(100 * sz[k])}%` : '';
+    });
+    $('#pzHist').replaceChildren(...Array.from({ length: ile }, (_, i) => { const r = ruchy[i]; return el('i', { class: r ? (r.u ? 't' : 'n') : '', text: r ? String(r.k + 1) : '' }); }));
+    $('#pzHist').setAttribute('aria-label', 'Historia kolacji: ' + (ruchy.map((r) => `${NAZWY[r.k]} ${r.u ? 'udana' : 'nieudana'}`).join(', ') || 'jeszcze pusta'));
+  }
+  function idz(k) {
+    if (ruchy.length >= ile) return;
+    // szukanie: wybór miejsca, które nie ma w tej chwili najlepszego wyniku
+    const w = [0, 1, 2].map((i) => { const { n, u } = stat(i); return n ? u / n : null; }), znane = w.filter((x) => x !== null);
+    const szuka = w[k] === null || w[k] < Math.max(...znane);
+    ruchy.push({ k, u: Math.random() < sz[k], szuka });
+    rysuj(); if (ruchy.length === ile) koniec();
+  }
+  function koniec() {
+    const ja = ruchy.filter((r) => r.u).length, naj = sz.indexOf(0.7), wNaj = stat(naj).n;
+    const zach = srednia(4000, ile, 0, sz), cie = srednia(4000, ile, 0.1, sz);
+    $('#pzWynik').textContent = `Udane kolacje: ${ja} z ${ile}.`;
+    const w = [['Ty (jeden pobyt)', String(ja)], ['program zachłanny', ulamek(zach)], ['program, który co dziesiąty raz losuje', ulamek(cie)], ['ktoś, kto od początku zna najlepszą', ulamek(0.7 * ile)], ['zawsze losowo', ulamek(0.5 * ile)]];
+    $('#pzTab').replaceChildren(...w.map(([a, b]) => el('tr', {}, el('td', { text: a }), el('td', { class: 'n', text: b }))));
+    const pol = ile / 2, sz1 = ruchy.slice(0, pol).filter((r) => r.szuka).length, sz2 = ruchy.slice(pol).filter((r) => r.szuka).length;
+    $('#pzOpis').textContent = `Najlepsza była ${NAZWY[naj].toLowerCase()} pizzeria. Liczba Twoich wizyt w niej: ${wNaj} z ${ile}. Miejsce inne niż najlepsze z dotąd poznanych pojawiło się w pierwszej połowie pobytu ${sz1} razy, a w drugiej ${sz2} razy. `
+      + (wNaj === 0 ? 'Najlepszej pizzerii nie było na Twojej trasie ani razu, więc nie dało się jej odkryć.' : sz1 > sz2 ? 'To rozsądny kierunek: najpierw szukanie, potem korzystanie z tego, co już wiadomo.' : sz1 < sz2 ? 'Szukania było więcej pod koniec, gdy zostało mało wieczorów, żeby z niego skorzystać.' : 'Szukania było tyle samo w obu połowach.');
+    $('#pzKon').hidden = false;
+  }
+
+  const CIEK = [0, 0.05, 0.1, 0.15, 0.2, 0.3, 0.4, 0.5, 0.6, 0.8, 1], RAZY = { 10: 40000, 100: 6000, 1000: 1200 };
+  async function policz() {
+    const nr = ++nrLicz, n = dl, wyn = []; const b = $('#pzLicz'); b.disabled = true; b.textContent = 'Liczę…';
+    for (const c of CIEK) { await new Promise((r) => setTimeout(r)); if (nr !== nrLicz) return; wyn.push(srednia(RAZY[n], n, c, [0.3, 0.5, 0.7]) / n); }
+    b.disabled = false; b.textContent = 'Policz'; wykres(n, wyn);
+  }
+  function wykres(n, wyn) {
+    const g = $('#pzSvg'); g.replaceChildren(); $('#pzWykres').hidden = false;
+    const X = (c) => 72 + c * 530, Y = (v) => 262 - (v - 0.45) / 0.25 * 220;
+    for (const v of [0.45, 0.5, 0.55, 0.6, 0.65, 0.7]) g.append(sv('line', { x1: 72, x2: 602, y1: Y(v), y2: Y(v), class: 'si' }), sv('text', { x: 64, y: Y(v) + 6, 'text-anchor': 'end' }, Math.round(100 * v) + '%'));
+    for (const c of [0, 0.2, 0.4, 0.6, 0.8, 1]) g.append(sv('text', { x: X(c), y: 290, 'text-anchor': 'middle' }, Math.round(100 * c) + '%'));
+    g.append(sv('text', { x: 335, y: 324, 'text-anchor': 'middle' }, 'jak często wybór jest przypadkowy'), sv('text', { x: 12, y: 24 }, `udane kolacje, pobyt: ${n} wieczorów`));
+    g.append(sv('path', { d: 'M' + CIEK.map((c, i) => `${X(c)} ${Y(wyn[i])}`).join(' L'), class: 'li' }));
+    const m = wyn.indexOf(Math.max(...wyn));
+    CIEK.forEach((c, i) => g.append(sv('circle', { cx: X(c), cy: Y(wyn[i]), r: i === m ? 9 : 5, class: i === m ? 'naj' : 'pk' })));
+    const p = (v) => ulamek(100 * v) + '%';
+    g.setAttribute('aria-label', `Wykres dla ${n} wieczorów: ` + CIEK.map((c, i) => `${Math.round(100 * c)}% losowych: ${p(wyn[i])}`).join(', '));
+    $('#pzWykOp').textContent = `Bez losowania: ${p(wyn[0])} udanych kolacji. Co dziesiąty wybór losowy: ${p(wyn[2])}. ` + (n === 10 ? 'Przy krótkim pobycie ciekawość się nie zwraca: zanim znajdziesz coś lepszego, trzeba wracać do domu.' : n === 100 ? 'Trochę ciekawości już pomaga, ale zysk jest mały, a dużo losowania szkodzi.' : 'Przy długim pobycie odrobina ciekawości wyraźnie się opłaca, bo chroni przed utknięciem w gorszej pizzerii.') + ' Zielony punkt to najlepszy wynik w tej symulacji. Sąsiednie punkty często różnią się tylko przypadkiem.';
+  }
+  function init() {
+    seg($('#pzIle'), (w) => { ile = +w; nowa(); });
+    seg($('#pzDl'), (w) => { dl = +w; nrLicz++; $('#pzLicz').disabled = false; $('#pzLicz').textContent = 'Policz'; $('#pzWykres').hidden = true; });
+    $('#pzNowa').addEventListener('click', nowa); $('#pzLicz').addEventListener('click', policz);
+    nowa();
+  }
+  return { init, pobyt, srednia };
+})();
+
+const WIDOKI = ['start', 'mapa', 'struktury', 'nawiasy', 'pamiec', 'rekurencja', 'reszta', 'plan', 'onp', 'echo', 'pizzerie', 'ustawienia'];
+const TYTULY = { pizzerie: 'Trzy pizzerie · W7', echo: 'Echo i pogłos · W7', mapa: 'Mapa pojęć · W7', start: 'Wykład 7 · ćwiczenia', struktury: 'Stos czy kolejka? · W7', nawiasy: 'Nawiasy i zdania · W7', pamiec: 'Pamięć pod lupą · W7', rekurencja: 'Drzewo wywołań · W7', reszta: 'Kasjer · W7', plan: 'Plan sali · W7', onp: 'Stacja rozrządowa i ONP · W7', ustawienia: 'Ustawienia prowadzącego · W7' };
 let biezacy = null;
 function nawiguj() {
   const v = WIDOKI.includes(location.hash.slice(1).split(':')[0]) ? location.hash.slice(1).split(':')[0] : 'start';
@@ -2631,6 +2803,7 @@ Plan.init();
 Potega.init();
 Onp.init();
 Echo.init();
+Pizzerie.init();
 Ustawienia.init();
 window.addEventListener('hashchange', nawiguj);
 nawiguj();
@@ -2897,7 +3070,7 @@ nawiguj();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(rysuj);
   }
   init();
-})({"pdf": "slajdy/W07.pdf", "slajdy": {"7": "Stos (LIFO: ostatni wchodzi, pierwszy wychodzi)", "8": "Przykład: czy nawiasy są poprawne?", "9": "Kolejka (FIFO: pierwszy wchodzi, pierwszy wychodzi)", "12": "Lista wiązana", "13": "Tablica a lista wiązana", "14": "Zdania jak nawiasy", "16": "Dziel i zwyciężaj", "17": "Rekurencja i stos wywołań", "18": "Przykład: szybkie potęgowanie", "21": "Bierz to, co teraz najlepsze", "22": "Kontrprzykład: inne nominały", "23": "Plan sali: które zajęcia zmieścić?", "24": "Wynik: trzy reguły zachłanne", "25": "Ograniczona racjonalność", "27": "Zapamiętaj, zamiast liczyć ponownie", "28": "Programowanie dynamiczne", "29": "Reszta dla dowolnych nominałów", "32": "Trzy techniki — porównanie", "37": "Gdzie postawić operator?", "38": "Obliczanie ONP: wystarczy stos", "39": "Z infiksu do ONP: algorytm stacji rozrządowej", "40": "Stacja rozrządowa w Pythonie"}, "mod": {"nawiasy": "Nawiasy i zdania", "onp": "Stacja rozrządowa i ONP", "pamiec": "Pamięć pod lupą", "plan": "Plan sali", "rekurencja": "Drzewo wywołań", "reszta": "Kasjer", "struktury": "Stos czy kolejka?"}, "korzen": "struktury", "puste": ["stos", "kolejka", "nawiasy", "dziel", "zachlanna", "dynamiczne"], "W": {"struktury": {"x": 230, "y": 45, "l": ["Struktury danych"], "r": ["struktur"], "slajdy": [7, 9, 12], "mod": ["struktury"], "def": "Sposób przechowywania danych razem z operacjami na nich. Wybór zależy od tego, jakie operacje wykonujemy najczęściej.", "ks": ["p7"]}, "strategie": {"x": 740, "y": 45, "l": ["Strategie", "projektowania algorytmów"], "r": ["strategi", "technik", "metod"], "slajdy": [16, 21, 27, 32], "mod": [], "def": "Ogólne pomysły na budowę algorytmów: dziel i zwyciężaj, metoda zachłanna, programowanie dynamiczne. Każda pasuje do innego rodzaju problemów.", "ks": ["p16"]}, "stos": {"x": 90, "y": 170, "l": ["Stos (LIFO)"], "r": ["stos", "lifo"], "slajdy": [7], "mod": ["struktury"], "def": "Ostatni wszedł, pierwszy wychodzi. Operacje push i pop w czasie O(1); w Pythonie list z append i pop.", "ks": ["p7"]}, "kolejka": {"x": 270, "y": 170, "l": ["Kolejka (FIFO)"], "r": ["kolejk", "fifo"], "slajdy": [9], "mod": ["struktury"], "def": "Pierwszy wszedł, pierwszy wychodzi. Operacje w czasie O(1); w Pythonie collections.deque (list.pop(0) kosztuje O(n)).", "ks": ["p9"]}, "tablica": {"x": 440, "y": 170, "l": ["Tablica", "czy lista wiązana?"], "r": ["tablic", "lista wiazana", "wiazan"], "slajdy": [12, 13], "mod": ["pamiec"], "def": "Tablica daje szybki dostęp do i-tego elementu, lista wiązana — szybkie wstawianie w znanym miejscu. Wybór zależy od najczęstszych operacji.", "ks": ["p12", "pb1"]}, "nawiasy": {"x": 90, "y": 300, "l": ["Sprawdzanie", "nawiasów"], "r": ["nawias"], "slajdy": [8], "mod": ["nawiasy"], "def": "Otwierający nawias kładziemy na stos, zamykający musi pasować do wierzchołka. Na końcu stos ma być pusty.", "ks": ["p8"]}, "onp": {"x": 270, "y": 430, "l": ["ONP", "(dla chętnych)"], "r": ["onp", "odwrotna notacja", "polsk"], "slajdy": [37, 38, 39, 40], "mod": ["onp"], "def": "Odwrotna notacja polska: operator po argumentach, np. a b + c *. Nie potrzebuje nawiasów, a wartość liczy się jednym stosem.", "ks": ["p37"], "poza": true}, "zdania": {"x": 90, "y": 430, "l": ["Zdania", "zagnieżdżone"], "r": ["zdani", "zagniezdz"], "slajdy": [14], "mod": ["nawiasy"], "def": "Zdania podrzędne zamykają się w odwrotnej kolejności niż się otwierały, jak nawiasy. Dwa poziomy są trudne, trzy — dla większości niezrozumiałe.", "ks": ["p14"]}, "wywolania": {"x": 470, "y": 300, "l": ["Stos wywołań"], "r": ["stos wywolan", "wywolan"], "slajdy": [17], "mod": ["rekurencja"], "def": "Każde wywołanie funkcji odkłada na stos swoje zmienne i miejsce powrotu. Zbyt głęboka rekurencja przepełnia ten stos.", "ks": ["p17"]}, "dziel": {"x": 600, "y": 170, "l": ["Dziel i zwyciężaj"], "r": ["dziel", "zwyciez"], "slajdy": [16, 17, 18], "mod": ["rekurencja"], "def": "Podziel problem na rozłączne mniejsze podproblemy, rozwiąż je rekurencyjnie i złóż wynik. Przykład: szybkie potęgowanie.", "ks": ["p16", "pb3"]}, "zachlanna": {"x": 770, "y": 170, "l": ["Metoda", "zachłanna"], "r": ["zachlann"], "slajdy": [21, 22], "mod": ["reszta", "plan"], "def": "W każdym kroku bierze lokalnie najlepszy wybór i go nie cofa. Daje optimum tylko tam, gdzie da się to udowodnić.", "ks": ["p21"]}, "dynamiczne": {"x": 920, "y": 170, "l": ["Programowanie", "dynamiczne"], "r": ["dynamiczn"], "slajdy": [27, 28, 29], "mod": ["reszta"], "def": "Zapisuje wyniki powtarzających się podproblemów, żeby nie liczyć ich wiele razy. Zamienia czas wykładniczy na wielomianowy.", "ks": ["p27", "pb4"]}, "plan": {"x": 700, "y": 300, "l": ["Plan sali", "(wybór zajęć)"], "r": ["plan sali", "zajec", "plan"], "slajdy": [23, 24, 25], "mod": ["plan"], "def": "Jak najwięcej zajęć w jednej sali. Reguła „bierz te, które kończą się najwcześniej” jest optymalna; „najkrótsze” i „najwcześniej zaczynające się” — nie.", "ks": ["p23"]}, "nominaly": {"x": 890, "y": 300, "l": ["Reszta z monet", "{1, 3, 4}"], "r": ["reszt", "monet", "nominal"], "slajdy": [22, 29], "mod": ["reszta"], "def": "Kwota 6: zachłannie 4 + 1 + 1 (trzy monety), optymalnie 3 + 3 (dwie). Programowanie dynamiczne liczy M(s) dla każdej kwoty od 0 do s.", "ks": ["p22"]}, "tabdyn": {"x": 480, "y": 45, "l": ["Tablica dynamiczna"], "r": ["tablica dynam"], "rw": ["dynamiczn"], "ks": ["pb1"], "slajdy": [], "mod": [], "def": "Gdy brakuje miejsca, rezerwuje większy obszar i kopiuje do niego elementy. Powiększa się proporcjonalnie, np. dwukrotnie, więc kopiuje coraz rzadziej.", "poza": true}, "amort": {"x": 480, "y": -80, "l": ["Koszt zamortyzowany", "O(1)"], "r": ["zamortyz"], "ks": ["p13", "pb1"], "slajdy": [13], "mod": [], "def": "Średni koszt operacji w całym ciągu. Pojedyncze dopisanie bywa drogie, ale na jedno dopisanie przypadają średnio mniej niż dwa kopiowania.", "poza": true}, "drzewo": {"x": 590, "y": 430, "l": ["Drzewo rekurencji", "(równanie T(n))"], "r": ["drzewo rekur", "rownani"], "rw": ["drzewo", "rekurencj"], "ks": ["pb3"], "slajdy": [], "mod": ["rekurencja"], "def": "Każde wywołanie to węzeł, a jego dzieci to wywołania, które wykonuje. Koszt całości to suma po węzłach, np. T(n) = 2T(n/2) + n daje n log₂ n.", "poza": true}, "plecak": {"x": 925, "y": 45, "l": ["Problem", "plecakowy"], "r": ["plecak"], "ks": ["p32", "pb4"], "slajdy": [32], "mod": [], "def": "Wybierz tematy o największej sumie punktów w ograniczonym czasie. Branie po kolei według punktów na godzinę zawodzi, a tabela P(i, h) daje optimum.", "poza": true}, "memo": {"x": 895, "y": -80, "l": ["Zapamiętywanie wyników", "(lru_cache)"], "r": ["lru cache", "zapamietywan"], "rw": ["zapamiet", "cache", "memo"], "ks": ["pb4"], "slajdy": [], "mod": [], "def": "Zwykła rekurencja, która każdy podproblem liczy tylko raz i pamięta wynik. To programowanie dynamiczne „z góry”.", "poza": true}, "cykl": {"x": 270, "y": 300, "l": ["Bufor cykliczny"], "r": ["bufor"], "ks": ["pb2"], "slajdy": [], "mod": [], "poza": true, "def": "Kolejka na tablicy o stałym rozmiarze. Po ostatnim miejscu przychodzi pierwsze (reszta z dzielenia), więc wkładanie i wyjmowanie zawsze kosztuje O(1). Odtwarzacz trzyma w nim zapas muzyki."}}, "K": [["struktury", "stos", "np.", {"e": [-14, -6]}], ["struktury", "kolejka", "np.", {"e": [12, -4]}], ["struktury", "tablica", "leżą w pamięci\njako", {"e": [44, -6]}], ["stos", "nawiasy", "sprawdza"], ["zdania", "nawiasy", "zagnieżdżają\nsię jak"], ["stos", "onp", "oblicza", {"t": 0.78, "e": [-6, 0]}], ["wywolania", "stos", "działa jak", {"t": 0.3}], ["strategie", "dziel", "np.", {"e": [-14, -4]}], ["strategie", "zachlanna", "np.", {"e": [10, 0]}], ["strategie", "dynamiczne", "np.", {"e": [16, -4]}], ["dziel", "wywolania", "rekurencją\nzapełnia", {"e": [40, 0]}], ["zachlanna", "plan", "optymalna dla", {"e": [-50, 0]}], ["zachlanna", "nominaly", "zawodzi przy", {"e": [-34, 4]}], ["dynamiczne", "nominaly", "rozwiązuje", {"e": [36, 0]}], ["tablica", "tabdyn", "gdy rośnie"], ["tabdyn", "amort", "dopisuje w czasie"], ["dziel", "drzewo", "koszt pokazuje", {"t": 0.72}], ["dynamiczne", "plecak", "rozwiązuje"], ["memo", "plecak", "liczy „z góry”"], ["kolejka", "cykl", "na tablicy to", {"t": 0.72}]], "ksiazka": "skrypt/w07.html", "ksT": {"p7": "Stos", "p16": "Dziel i zwyciężaj", "p9": "Kolejka", "p12": "Lista wiązana", "pb1": "Tablica dynamiczna i koszt zamortyzowany", "p8": "Czy nawiasy są poprawne?", "p37": "Notacja polska", "p14": "Zdania jak nawiasy", "p17": "Rekurencja i stos wywołań", "pb3": "Ile kosztuje dziel i zwyciężaj: drzewo rekurencji", "p21": "Metoda zachłanna", "p27": "Zapamiętaj, zamiast liczyć ponownie", "pb4": "Problem plecakowy", "p23": "Plan sali", "p22": "Kontrprzykład", "p13": "Tablica a lista wiązana", "p32": "Trzy techniki", "pb2": "Droga piosenki: kolejka, która nie może się opróżnić"}, "widok": {"calosc": "0 -125 1000 605", "wyklad": "0 0 1000 480"}});
+})({"pdf": "slajdy/W07.pdf", "slajdy": {"7": "Stos (LIFO: ostatni wchodzi, pierwszy wychodzi)", "8": "Przykład: czy nawiasy są poprawne?", "9": "Kolejka (FIFO: pierwszy wchodzi, pierwszy wychodzi)", "12": "Lista wiązana", "13": "Tablica a lista wiązana", "14": "Zdania jak nawiasy", "16": "Dziel i zwyciężaj", "17": "Rekurencja i stos wywołań", "18": "Przykład: szybkie potęgowanie", "21": "Bierz to, co teraz najlepsze", "22": "Kontrprzykład: inne nominały", "23": "Plan sali: które zajęcia zmieścić?", "24": "Wynik: trzy reguły zachłanne", "25": "Ograniczona racjonalność", "27": "Zapamiętaj, zamiast liczyć ponownie", "28": "Programowanie dynamiczne", "29": "Reszta dla dowolnych nominałów", "32": "Trzy techniki — porównanie", "37": "Gdzie postawić operator?", "38": "Obliczanie ONP: wystarczy stos", "39": "Z infiksu do ONP: algorytm stacji rozrządowej", "40": "Stacja rozrządowa w Pythonie"}, "mod": {"nawiasy": "Nawiasy i zdania", "onp": "Stacja rozrządowa i ONP", "pamiec": "Pamięć pod lupą", "plan": "Plan sali", "rekurencja": "Drzewo wywołań", "reszta": "Kasjer", "struktury": "Stos czy kolejka?"}, "korzen": "struktury", "puste": ["stos", "kolejka", "nawiasy", "dziel", "zachlanna", "dynamiczne"], "W": {"struktury": {"x": 230, "y": 45, "l": ["Struktury danych"], "r": ["struktur"], "slajdy": [7, 9, 12], "mod": ["struktury"], "def": "Sposób przechowywania danych razem z operacjami na nich. Wybór zależy od tego, jakie operacje wykonujemy najczęściej.", "ks": ["p7"]}, "strategie": {"x": 740, "y": 45, "l": ["Strategie", "projektowania algorytmów"], "r": ["strategi", "technik", "metod"], "slajdy": [16, 21, 27, 32], "mod": [], "def": "Ogólne pomysły na budowę algorytmów: dziel i zwyciężaj, metoda zachłanna, programowanie dynamiczne. Każda pasuje do innego rodzaju problemów.", "ks": ["p16"]}, "stos": {"x": 90, "y": 170, "l": ["Stos (LIFO)"], "r": ["stos", "lifo"], "slajdy": [7], "mod": ["struktury"], "def": "Ostatni wszedł, pierwszy wychodzi. Operacje push i pop w czasie O(1); w Pythonie list z append i pop.", "ks": ["p7"]}, "kolejka": {"x": 270, "y": 170, "l": ["Kolejka (FIFO)"], "r": ["kolejk", "fifo"], "slajdy": [9], "mod": ["struktury"], "def": "Pierwszy wszedł, pierwszy wychodzi. Operacje w czasie O(1); w Pythonie collections.deque (list.pop(0) kosztuje O(n)).", "ks": ["p9"]}, "tablica": {"x": 440, "y": 170, "l": ["Tablica", "czy lista wiązana?"], "r": ["tablic", "lista wiazana", "wiazan"], "slajdy": [12, 13], "mod": ["pamiec"], "def": "Tablica daje szybki dostęp do i-tego elementu, lista wiązana — szybkie wstawianie w znanym miejscu. Wybór zależy od najczęstszych operacji.", "ks": ["p12", "pb1"]}, "nawiasy": {"x": 90, "y": 300, "l": ["Sprawdzanie", "nawiasów"], "r": ["nawias"], "slajdy": [8], "mod": ["nawiasy"], "def": "Otwierający nawias kładziemy na stos, zamykający musi pasować do wierzchołka. Na końcu stos ma być pusty.", "ks": ["p8"]}, "onp": {"x": 270, "y": 430, "l": ["ONP", "(dla chętnych)"], "r": ["onp", "odwrotna notacja", "polsk"], "slajdy": [37, 38, 39, 40], "mod": ["onp"], "def": "Odwrotna notacja polska: operator po argumentach, np. a b + c *. Nie potrzebuje nawiasów, a wartość liczy się jednym stosem.", "ks": ["p37"], "poza": true}, "zdania": {"x": 90, "y": 430, "l": ["Zdania", "zagnieżdżone"], "r": ["zdani", "zagniezdz"], "slajdy": [14], "mod": ["nawiasy"], "def": "Zdania podrzędne zamykają się w odwrotnej kolejności niż się otwierały, jak nawiasy. Dwa poziomy są trudne, trzy — dla większości niezrozumiałe.", "ks": ["p14"]}, "wywolania": {"x": 470, "y": 300, "l": ["Stos wywołań"], "r": ["stos wywolan", "wywolan"], "slajdy": [17], "mod": ["rekurencja"], "def": "Każde wywołanie funkcji odkłada na stos swoje zmienne i miejsce powrotu. Zbyt głęboka rekurencja przepełnia ten stos.", "ks": ["p17"]}, "dziel": {"x": 600, "y": 170, "l": ["Dziel i zwyciężaj"], "r": ["dziel", "zwyciez"], "slajdy": [16, 17, 18], "mod": ["rekurencja"], "def": "Podziel problem na rozłączne mniejsze podproblemy, rozwiąż je rekurencyjnie i złóż wynik. Przykład: szybkie potęgowanie.", "ks": ["p16", "pb3"]}, "zachlanna": {"x": 770, "y": 170, "l": ["Metoda", "zachłanna"], "r": ["zachlann"], "slajdy": [21, 22], "mod": ["reszta", "plan"], "def": "W każdym kroku bierze lokalnie najlepszy wybór i go nie cofa. Daje optimum tylko tam, gdzie da się to udowodnić.", "ks": ["p21"]}, "dynamiczne": {"x": 920, "y": 170, "l": ["Programowanie", "dynamiczne"], "r": ["dynamiczn"], "slajdy": [27, 28, 29], "mod": ["reszta"], "def": "Zapisuje wyniki powtarzających się podproblemów, żeby nie liczyć ich wiele razy. Zamienia czas wykładniczy na wielomianowy.", "ks": ["p27", "pb5"]}, "plan": {"x": 700, "y": 300, "l": ["Plan sali", "(wybór zajęć)"], "r": ["plan sali", "zajec", "plan"], "slajdy": [23, 24, 25], "mod": ["plan"], "def": "Jak najwięcej zajęć w jednej sali. Reguła „bierz te, które kończą się najwcześniej” jest optymalna; „najkrótsze” i „najwcześniej zaczynające się” — nie.", "ks": ["p23"]}, "nominaly": {"x": 890, "y": 300, "l": ["Reszta z monet", "{1, 3, 4}"], "r": ["reszt", "monet", "nominal"], "slajdy": [22, 29], "mod": ["reszta"], "def": "Kwota 6: zachłannie 4 + 1 + 1 (trzy monety), optymalnie 3 + 3 (dwie). Programowanie dynamiczne liczy M(s) dla każdej kwoty od 0 do s.", "ks": ["p22"]}, "tabdyn": {"x": 480, "y": 45, "l": ["Tablica dynamiczna"], "r": ["tablica dynam"], "rw": ["dynamiczn"], "ks": ["pb1"], "slajdy": [], "mod": [], "def": "Gdy brakuje miejsca, rezerwuje większy obszar i kopiuje do niego elementy. Powiększa się proporcjonalnie, np. dwukrotnie, więc kopiuje coraz rzadziej.", "poza": true}, "amort": {"x": 480, "y": -80, "l": ["Koszt zamortyzowany", "O(1)"], "r": ["zamortyz"], "ks": ["p13", "pb1"], "slajdy": [13], "mod": [], "def": "Średni koszt operacji w całym ciągu. Pojedyncze dopisanie bywa drogie, ale na jedno dopisanie przypadają średnio mniej niż dwa kopiowania.", "poza": true}, "drzewo": {"x": 590, "y": 430, "l": ["Drzewo rekurencji", "(równanie T(n))"], "r": ["drzewo rekur", "rownani"], "rw": ["drzewo", "rekurencj"], "ks": ["pb3"], "slajdy": [], "mod": ["rekurencja"], "def": "Każde wywołanie to węzeł, a jego dzieci to wywołania, które wykonuje. Koszt całości to suma po węzłach, np. T(n) = 2T(n/2) + n daje n log₂ n.", "poza": true}, "plecak": {"x": 925, "y": 45, "l": ["Problem", "plecakowy"], "r": ["plecak"], "ks": ["p32", "pb5"], "slajdy": [32], "mod": [], "def": "Wybierz tematy o największej sumie punktów w ograniczonym czasie. Branie po kolei według punktów na godzinę zawodzi, a tabela P(i, h) daje optimum.", "poza": true}, "memo": {"x": 895, "y": -80, "l": ["Zapamiętywanie wyników", "(lru_cache)"], "r": ["lru cache", "zapamietywan"], "rw": ["zapamiet", "cache", "memo"], "ks": ["pb5"], "slajdy": [], "mod": [], "def": "Zwykła rekurencja, która każdy podproblem liczy tylko raz i pamięta wynik. To programowanie dynamiczne „z góry”.", "poza": true}, "cykl": {"x": 270, "y": 300, "l": ["Bufor cykliczny"], "r": ["bufor"], "ks": ["pb2"], "slajdy": [], "mod": [], "poza": true, "def": "Kolejka na tablicy o stałym rozmiarze. Po ostatnim miejscu przychodzi pierwsze (reszta z dzielenia), więc wkładanie i wyjmowanie zawsze kosztuje O(1). Odtwarzacz trzyma w nim zapas muzyki."}}, "K": [["struktury", "stos", "np.", {"e": [-14, -6]}], ["struktury", "kolejka", "np.", {"e": [12, -4]}], ["struktury", "tablica", "leżą w pamięci\njako", {"e": [44, -6]}], ["stos", "nawiasy", "sprawdza"], ["zdania", "nawiasy", "zagnieżdżają\nsię jak"], ["stos", "onp", "oblicza", {"t": 0.78, "e": [-6, 0]}], ["wywolania", "stos", "działa jak", {"t": 0.3}], ["strategie", "dziel", "np.", {"e": [-14, -4]}], ["strategie", "zachlanna", "np.", {"e": [10, 0]}], ["strategie", "dynamiczne", "np.", {"e": [16, -4]}], ["dziel", "wywolania", "rekurencją\nzapełnia", {"e": [40, 0]}], ["zachlanna", "plan", "optymalna dla", {"e": [-50, 0]}], ["zachlanna", "nominaly", "zawodzi przy", {"e": [-34, 4]}], ["dynamiczne", "nominaly", "rozwiązuje", {"e": [36, 0]}], ["tablica", "tabdyn", "gdy rośnie"], ["tabdyn", "amort", "dopisuje w czasie"], ["dziel", "drzewo", "koszt pokazuje", {"t": 0.72}], ["dynamiczne", "plecak", "rozwiązuje"], ["memo", "plecak", "liczy „z góry”"], ["kolejka", "cykl", "na tablicy to", {"t": 0.72}]], "ksiazka": "skrypt/w07.html", "ksT": {"p7": "Stos", "p16": "Dziel i zwyciężaj", "p9": "Kolejka", "p12": "Lista wiązana", "pb1": "Tablica dynamiczna i koszt zamortyzowany", "p8": "Czy nawiasy są poprawne?", "p37": "Notacja polska", "p14": "Zdania jak nawiasy", "p17": "Rekurencja i stos wywołań", "pb3": "Ile kosztuje dziel i zwyciężaj: drzewo rekurencji", "p21": "Metoda zachłanna", "p27": "Zapamiętaj, zamiast liczyć ponownie", "pb5": "Problem plecakowy", "p23": "Plan sali", "p22": "Kontrprzykład", "p13": "Tablica a lista wiązana", "p32": "Trzy techniki", "pb2": "Droga piosenki: kolejka, która nie może się opróżnić"}, "widok": {"calosc": "0 -125 1000 605", "wyklad": "0 0 1000 480"}});
 </script>
 </body>
 </html>

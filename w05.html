@@ -526,6 +526,31 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 .pulapka .pul-zr { color: var(--muted); font-size: .86rem; margin-top: 4px; }
 .pulapka code { font-family: var(--mono); font-size: .88em; background: var(--surface); border-radius: 4px; padding: 0 4px; white-space: nowrap; }
 @media (max-width: 480px) { .pulapka .ax-postac { width: 42px; } }
+/* ───────── W05: ustaw próg ───────── */
+svg.pg { display: block; width: 100%; height: auto; }
+svg.pg text { font-family: var(--font); fill: var(--text); font-size: 17px; }
+@media (max-width: 700px) { svg.pg text { font-size: 27px; } }
+svg.pg .zd { fill: none; stroke: var(--s1); stroke-width: 3; }
+svg.pg .ch { fill: none; stroke: var(--s2); stroke-width: 3; }
+svg.pg .fa { fill: var(--s1); opacity: .35; }
+svg.pg .wy { fill: var(--s2); opacity: .35; }
+svg.pg .os { stroke: var(--muted); stroke-width: 1.5; }
+svg.pg .pr { stroke: var(--text); stroke-width: 3; stroke-dasharray: 7 5; }
+.pgz { display: flex; align-items: center; gap: 12px; margin: 6px 0; }
+.pgz label { min-width: 12.5em; }
+.pgz input { flex: 1; min-width: 0; min-height: 40px; accent-color: var(--accent); }
+.pgz output { min-width: 5.5em; text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+@media (max-width: 560px) { .pgz { flex-wrap: wrap; gap: 0 10px; } .pgz label { flex: 1 0 100%; } }
+.pgdwa { display: grid; grid-template-columns: minmax(0, 1fr) 210px; gap: 16px; align-items: start; }
+@media (max-width: 700px) { .pgdwa { grid-template-columns: minmax(0, 1fr); } }
+.pgsto { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 3px; max-width: 210px; }
+.pgsto i { aspect-ratio: 1; border-radius: 50%; border: 2px solid var(--s1); }
+.pgsto i.t { background: var(--s2); border-color: var(--s2); }
+.pgzad { list-style: none; margin: 0; padding: 0; }
+.pgzad li { border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; margin: 8px 0; }
+.pgzad li.ok { border-color: var(--good); background: var(--good-soft); }
+.pgzad .st { font-weight: 600; }
+.pgzad li.ok .st { color: var(--good); }
 </style>
 </head>
 <body>
@@ -544,6 +569,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
     <a href="#procesor">4. Bądź procesorem</a>
     <a href="#bramki">5. Piętra abstrakcji</a>
     <a href="#neuron">6. Neuron, który się uczy</a>
+    <a href="#prog">7. Ustaw próg</a>
   </nav>
 </header>
 
@@ -568,7 +594,8 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
     <a class="tile" href="#procesor"><span class="num">4</span><h3>Bądź procesorem</h3><p>Osiem krótkich programów PMC do wykonania w głowie, bez kartki — z coraz większą liczbą wartości do śledzenia. Czas, trafność i (na wykładzie) wyniki całej sali: pamięć robocza kontra rejestry.</p><div class="meta">ok. 15 min · slajdy „Cykl pracy PMC”, „Mini-zadanie: pętla w PMC” i „Trzy poziomy opisu”</div></a>
     <a class="tile" href="#bramki"><span class="num">5</span><h3>Piętra abstrakcji</h3><p>Od tranzystora w przekroju do 4-bitowego rejestru, na klikalnych schematach: bramka NAND, z niej NOT, AND, OR i XOR, przerzutnik pamiętający jeden bit i rejestr zapisywany taktem zegara. Na końcu tabela: ile tranzystorów na każdym piętrze.</p><div class="meta">ok. 10 min · slajdy „Piętra abstrakcji”, „Tranzystor i bramka NAND”, „Pamięć jednego bitu i rejestr”</div></a>
     <a class="tile" href="#neuron"><span class="num">6</span><h3>Neuron, który się uczy</h3><p>Naucz sztuczny neuron swojego gustu muzycznego na czterech przykładach i znajdź gusty, których nie nauczy się nigdy. Potem przewidź wynik eksperymentu z warunkowaniem, który opisuje niemal ta sama reguła.</p><div class="meta">ok. 10 min · dla chętnych, do podrozdziału „Sztuczny neuron, który uczy się na przykładach” w podręczniku</div></a>
-    <a class="tile" href="https://nandgame.com/" target="_blank" rel="noopener"><span class="num">7</span><h3>Wszystko z NAND ↗</h3><p>Zewnętrzna gra (po angielsku): zbuduj komputer od zera, zaczynając od samej bramki NAND — przez NOT, AND, OR, sumator i przerzutnik aż do procesora. Zacznij od kilku pierwszych poziomów.</p><div class="meta">nandgame.com · slajdy „Piętra abstrakcji”, „Tranzystor i bramka NAND”, „Pamięć jednego bitu i rejestr”</div></a>
+    <a class="tile" href="#prog"><span class="num">7</span><h3>Ustaw próg</h3><p>Program wykrywa chorobę i czasem się myli. Przesuwaj próg alarmu, zmieniaj częstość choroby i sprawdź, czemu czuły wykrywacz najczęściej alarmuje niepotrzebnie.</p><div class="meta">ok. 8 min · dla chętnych, do podrozdziału „Czuły wykrywacz, który najczęściej się myli” w podręczniku</div></a>
+    <a class="tile" href="https://nandgame.com/" target="_blank" rel="noopener"><span class="num">8</span><h3>Wszystko z NAND ↗</h3><p>Zewnętrzna gra (po angielsku): zbuduj komputer od zera, zaczynając od samej bramki NAND — przez NOT, AND, OR, sumator i przerzutnik aż do procesora. Zacznij od kilku pierwszych poziomów.</p><div class="meta">nandgame.com · slajdy „Piętra abstrakcji”, „Tranzystor i bramka NAND”, „Pamięć jednego bitu i rejestr”</div></a>
   </div>
 </section>
 
@@ -1164,6 +1191,74 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 </section>
 
 <!-- ═══════════════════ USTAWIENIA PROWADZĄCEGO ═══════════════════ -->
+<section id="v-prog" hidden>
+  <h2>7. Ustaw próg (dla chętnych)</h2>
+  <p class="lead">Program daje każdej osobie punkty i ogłasza alarm, gdy jest ich dość dużo. Ty decydujesz, ile to „dość dużo”. Sprawdź, kogo przeoczysz, kogo wystraszysz bez powodu i czego sam próg nie naprawi.</p>
+
+  <div class="todo">
+    <h3>Co zrobić</h3>
+    <ol>
+      <li>Przesuwaj próg i patrz, co dzieje się z przeoczeniami i fałszywymi alarmami.</li>
+      <li>Zmień częstość choroby. Program zostaje ten sam, a wartość alarmu nie.</li>
+      <li>Wykonaj cztery zadania pod wykresem. Zaliczają się same, gdy ustawienie spełnia warunek.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>10 000 przebadanych osób</h3>
+    <div class="pgz"><label for="pgP">Próg (punkty)</label><input id="pgP" type="range" min="30" max="110" value="65"><output id="pgPv" for="pgP"></output></div>
+    <div class="pgz"><label for="pgC">Ile osób choruje</label><input id="pgC" type="range" min="0" max="5" value="1"><output id="pgCv" for="pgC"></output></div>
+    <div class="pgz"><label for="pgR">Odległość wzgórz (czułość)</label><input id="pgR" type="range" min="10" max="50" step="5" value="30"><output id="pgRv" for="pgR"></output></div>
+    <div class="row" style="margin: 6px 0 10px">
+      <span class="small">Wysokość wzgórz:</span>
+      <div class="seg" id="pgSkala" role="group" aria-label="Wysokość wzgórz">
+        <button type="button" data-w="rowne" aria-pressed="true">równa</button>
+        <button type="button" data-w="prawdziwe" aria-pressed="false">według liczby osób</button>
+      </div>
+      <button type="button" class="btn ghost small" id="pgReset">Jak w podręczniku</button>
+    </div>
+    <div class="pgdwa">
+      <svg class="pg" id="pgSvg" viewBox="0 0 640 300" role="img"></svg>
+      <div>
+        <p class="small" style="margin-top: 0">Gdyby alarmów było 100, chorych byłoby wśród nich:</p>
+        <div class="pgsto" id="pgSto" aria-hidden="true"></div>
+        <p class="small" id="pgStoOp" style="margin-bottom: 0"></p>
+      </div>
+    </div>
+    <div class="stats" aria-live="polite">
+      <div class="stat"><div class="k">wykryci chorzy</div><div class="v" id="pgWy"></div></div>
+      <div class="stat"><div class="k">przeoczeni chorzy</div><div class="v" id="pgPrz"></div></div>
+      <div class="stat"><div class="k">fałszywe alarmy</div><div class="v" id="pgFa"></div></div>
+      <div class="stat"><div class="k">poprawne odpowiedzi</div><div class="v" id="pgDo"></div></div>
+    </div>
+    <p class="small muted">Liczby są zmyślone. Punkty zdrowych układają się wokół 50, a chorych dalej na prawo, w obu grupach z odchyleniem standardowym 10. Wyniki to wartości oczekiwane, zaokrąglone do całych osób.</p>
+  </div>
+
+  <div class="card">
+    <h3>Cztery zadania</h3>
+    <ol class="pgzad" id="pgZad"></ol>
+  </div>
+
+  <div class="think">
+    <h3>Do przemyślenia</h3>
+    <ol>
+      <li>W trzecim zadaniu sam próg nie wystarczył. Dlaczego?
+        <details class="odp"><summary>Wskazówka</summary><div>Przesuń próg w prawo i w lewo. Czy oba wyniki kiedykolwiek poprawiają się jednocześnie?</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Próg tylko zamienia jeden rodzaj pomyłek na drugi: im wyższy, tym mniej fałszywych alarmów, ale więcej przeoczeń. Żeby poprawić oba wyniki, trzeba rozsunąć wzgórza (lepszy pomiar, lepsze dane) albo badać grupę, w której choroba jest częstsza, np. osoby z objawami.</div></details>
+      </li>
+      <li>Program, który każdemu mówi „nic nie ma”, przy chorobie u 1 osoby na 100 ma 99% poprawnych odpowiedzi. Kiedy taki wynik przestaje robić wrażenie?
+        <details class="odp"><summary>Wskazówka</summary><div>Zapytaj, ile osób chorych znalazł.</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Gdy zapytasz osobno o chorych i o zdrowych. Program nie wykrył nikogo, więc jest bezużyteczny. Odsetek poprawnych odpowiedzi trzeba zawsze porównać z takim „programem”, który stale wybiera częstszą odpowiedź.</div></details>
+      </li>
+      <li>Dwie osoby oceniają te same nagrania. Jedna często zgłasza „coś słyszę”, druga rzadko. Czy pierwsza ma lepszy słuch?
+        <details class="odp"><summary>Wskazówka</summary><div>Co trzeba policzyć oprócz trafień?</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Tego jeszcze nie wiadomo. Może mieć po prostu niższy próg, czyli chętniej mówić „tak”. Trzeba sprawdzić też, jak często zgłasza dźwięk, którego nie było. Lepszy słuch to większa odległość wzgórz: więcej trafień przy tej samej liczbie fałszywych alarmów.</div></details>
+      </li>
+    </ol>
+  </div>
+  <p class="src">Podręcznik, rozdział 5, podrozdział „Czuły wykrywacz, który najczęściej się myli”. W. P. Tanner, J. A. Swets, <em>Psychological Review</em> 61 (1954); P. E. Meehl, A. Rosen, <em>Psychological Bulletin</em> 52 (1955).</p>
+</section>
+
 <section id="v-ustawienia" hidden>
   <h2>Dla prowadzącego: wspólne wyniki grupy</h2>
   <p class="lead">Ćwiczenie 4 („Bądź procesorem”) może wysyłać anonimowe wyniki do Formularza Google i pokazywać wyniki całej sali. Bez tej konfiguracji strona działa samodzielnie i nic nie wysyła. Można użyć tego samego formularza co w wykładach 1, 2 i 4.</p>
@@ -2868,7 +2963,82 @@ const Neuron = (() => {
   return { init, nowy, krok, warunkuj };
 })();
 
-const WIDOKI = ['start', 'mapa', 'pmc', 'rentgen', 'operand', 'procesor', 'bramki', 'neuron', 'ustawienia'];
+/* ═════════════════════ Ustaw próg ═════════════════════ */
+const Prog = (() => {
+  const NS = 'http://www.w3.org/2000/svg';
+  const sv = (tag, at = {}, txt) => { const e = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(at)) e.setAttribute(k, v); if (txt !== undefined) e.textContent = txt; return e; };
+  const N = 10000, CZ = [0.002, 0.01, 0.05, 0.1, 0.2, 0.5], CZOP = ['2 na 1000', '1 na 100', '5 na 100', '10 na 100', '20 na 100', '50 na 100'];
+  const licz = (v) => String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0');
+  const proc = (v, d = 0) => (100 * v).toFixed(d).replace('.', ',') + '%';
+
+  /* Rdzeń bez DOM */
+  // Dystrybuanta rozkładu normalnego (Abramowitz i Stegun 7.1.26, błąd poniżej 2e-7)
+  function cdf(z) {
+    const x = Math.abs(z) / Math.SQRT2, t = 1 / (1 + 0.3275911 * x);
+    const e = 1 - ((((1.061405429 * t - 1.453152027) * t + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x);
+    return z < 0 ? (1 - e) / 2 : (1 + e) / 2;
+  }
+  function wynik(prog, czestosc, odl) {
+    const ch = N * czestosc, zd = N - ch;
+    const wy = ch * (1 - cdf((prog - 50 - odl) / 10)), fa = zd * (1 - cdf((prog - 50) / 10));
+    return { ch, zd, wy, prz: ch - wy, fa, traf: wy / (wy + fa), czul: wy / ch, dobre: (wy + zd - fa) / N };
+  }
+
+  const ZAD = [
+    { t: 'Choruje 1 osoba na 100, odległość wzgórz 30. Wykryj co najmniej 95 ze 100 chorych.', w: (s, r) => s.c === 1 && s.r === 30 && r.czul >= 0.95,
+      o: 'Udało się, ale zobacz, jaka część alarmów jest trafna. Cena za prawie zero przeoczeń to setki wystraszonych zdrowych.' },
+    { t: 'Te same warunki. Ustaw próg tak, żeby co najmniej połowa alarmów była trafna.', w: (s, r) => s.c === 1 && s.r === 30 && r.traf >= 0.5,
+      o: 'Teraz alarmowi można bardziej ufać, ale mniej więcej co trzecia chora osoba albo więcej przechodzi niezauważona.' },
+    { t: 'Osiągnij oba cele naraz: co najmniej 95% chorych wykrytych i co najmniej połowa alarmów trafna. Możesz zmienić wszystko.', w: (s, r) => r.czul >= 0.95 && r.traf >= 0.5,
+      o: 'Pomogło rozsunięcie wzgórz albo częstsza choroba. Samym progiem w pierwotnych warunkach nie da się tego zrobić.' },
+    { t: 'Choruje 1 osoba na 100, odległość wzgórz 30. Miej więcej niż 99% poprawnych odpowiedzi, czyli pokonaj program, który każdemu mówi „nic nie ma”.', w: (s, r) => s.c === 1 && s.r === 30 && r.dobre > 0.99 && r.czul >= 0.05,
+      o: 'Tak, ale tylko o włos, i to kosztem wielu przeoczeń. Przy rzadkiej chorobie odsetek poprawnych odpowiedzi prawie nic nie mówi.' },
+  ];
+  let skala = 'rowne';
+  const zal = new Set(pamiec.czytaj('prog') || []);
+  const stan = () => ({ p: +$('#pgP').value, c: +$('#pgC').value, r: +$('#pgR').value });
+
+  function rysuj(s) {
+    const g = $('#pgSvg'); g.replaceChildren();
+    const A = 15, B = 135, X = (v) => 20 + (v - A) / (B - A) * 600, dol = 250;
+    const f = (m, v) => Math.exp(-((v - m) ** 2) / 200), c = CZ[s.c], mx = Math.max(c, 1 - c);
+    const hz = skala === 'rowne' ? 190 : 190 * (1 - c) / mx, hc = skala === 'rowne' ? 190 : 190 * c / mx;
+    const pkt = (m, h, a, b) => Array.from({ length: 121 }, (_, i) => { const v = a + (b - a) * i / 120; return `${X(v).toFixed(1)} ${(dol - h * f(m, v)).toFixed(1)}`; });
+    const pole = (m, h, a, b, k) => g.append(sv('path', { d: `M${X(a)} ${dol} L${pkt(m, h, a, b).join(' L')} L${X(b)} ${dol} Z`, class: k }));
+    pole(50, hz, s.p, B, 'fa'); pole(50 + s.r, hc, s.p, B, 'wy');
+    g.append(sv('path', { d: 'M' + pkt(50, hz, A, B).join(' L'), class: 'zd' }), sv('path', { d: 'M' + pkt(50 + s.r, hc, A, B).join(' L'), class: 'ch' }));
+    g.append(sv('line', { x1: 14, x2: 626, y1: dol, y2: dol, class: 'os' }), sv('line', { x1: X(s.p), x2: X(s.p), y1: 34, y2: dol, class: 'pr' }));
+    g.append(sv('text', { x: X(s.p), y: 24, 'text-anchor': 'middle', 'font-weight': 700 }, 'próg ' + s.p));
+    g.append(sv('text', { x: X(50) - 62, y: 78, 'text-anchor': 'end' }, 'zdrowi'), sv('text', { x: X(50 + s.r) + 62, y: 78 }, 'chorzy'));
+    g.append(sv('text', { x: 20, y: 284 }, '← „nic nie ma”'), sv('text', { x: 620, y: 284, 'text-anchor': 'end' }, '„wykryto” →'));
+    g.setAttribute('aria-label', `Dwa wzgórza: zdrowi wokół 50 punktów, chorzy wokół ${50 + s.r}. Próg ${s.p}: wyniki na prawo od niego to alarmy.`);
+  }
+  function zadania(s, r) {
+    const byly = zal.size;
+    ZAD.forEach((z, i) => { if (z.w(s, r)) zal.add(i); });
+    if (zal.size !== byly) pamiec.zapisz('prog', [...zal]);
+    $('#pgZad').replaceChildren(...ZAD.map((z, i) => el('li', { class: zal.has(i) ? 'ok' : '' }, el('div', { class: 'st', text: zal.has(i) ? `✓ Zadanie ${i + 1} wykonane` : `Zadanie ${i + 1}` }), el('div', { text: z.t }), ...(zal.has(i) ? [el('p', { class: 'small', style: 'margin: 6px 0 0', text: z.o })] : []))));
+  }
+  function odswiez() {
+    const s = stan(), r = wynik(s.p, CZ[s.c], s.r);
+    $('#pgPv').textContent = s.p; $('#pgCv').textContent = CZOP[s.c]; $('#pgRv').textContent = s.r + ' pkt';
+    $('#pgC').setAttribute('aria-valuetext', CZOP[s.c]);
+    $('#pgWy').textContent = `${licz(r.wy)} z ${licz(r.ch)}`; $('#pgPrz').textContent = licz(Math.round(r.ch) - Math.round(r.wy)); $('#pgFa').textContent = licz(r.fa); $('#pgDo').textContent = proc(r.dobre, 1);
+    const alarmy = Math.round(r.wy) + Math.round(r.fa), ile = alarmy ? Math.round(100 * r.traf) : 0;
+    $('#pgSto').replaceChildren(...Array.from({ length: 100 }, (_, i) => el('i', { class: alarmy && i < ile ? 't' : '' })));
+    $('#pgStoOp').textContent = alarmy ? `Trafnych jest ok. ${ile}% alarmów (${licz(r.wy)} z ${licz(alarmy)}).` : 'Przy tym progu alarmów prawie nie ma.';
+    rysuj(s); zadania(s, r);
+  }
+  function init() {
+    for (const i of ['#pgP', '#pgC', '#pgR']) $(i).addEventListener('input', odswiez);
+    for (const b of $$('#pgSkala button')) b.addEventListener('click', () => { skala = b.dataset.w; for (const c of $$('#pgSkala button')) c.setAttribute('aria-pressed', String(c === b)); odswiez(); });
+    $('#pgReset').addEventListener('click', () => { $('#pgP').value = 65; $('#pgC').value = 1; $('#pgR').value = 30; odswiez(); });
+    odswiez();
+  }
+  return { init, wynik, ZAD };
+})();
+
+const WIDOKI = ['start', 'mapa', 'pmc', 'rentgen', 'operand', 'procesor', 'bramki', 'neuron', 'prog', 'ustawienia'];
 let biezacy = null;
 function nawiguj() {
   const v = WIDOKI.includes(location.hash.slice(1).split(':')[0]) ? location.hash.slice(1).split(':')[0] : 'start';
@@ -2879,7 +3049,7 @@ function nawiguj() {
   for (const a of $$('.tabs a')) a.setAttribute('aria-current', a.getAttribute('href') === '#' + v ? 'page' : 'false');
   if (biezacy !== null) window.scrollTo(0, 0);
   biezacy = v;
-  document.title = { mapa: 'Mapa pojęć · W5', start: 'Wykład 5 · ćwiczenia', pmc: 'Symulator PMC · W5', rentgen: 'Rentgen słowa · W5', operand: 'Skąd operand? · W5', procesor: 'Bądź procesorem · W5', bramki: 'Piętra abstrakcji · W5', neuron: 'Neuron, który się uczy · W5', ustawienia: 'Ustawienia prowadzącego · W5' }[v];
+  document.title = { mapa: 'Mapa pojęć · W5', start: 'Wykład 5 · ćwiczenia', pmc: 'Symulator PMC · W5', rentgen: 'Rentgen słowa · W5', operand: 'Skąd operand? · W5', procesor: 'Bądź procesorem · W5', bramki: 'Piętra abstrakcji · W5', neuron: 'Neuron, który się uczy · W5', prog: 'Ustaw próg · W5', ustawienia: 'Ustawienia prowadzącego · W5' }[v];
 }
 Grupa.init();
 Symulator.init();
@@ -2888,6 +3058,7 @@ Operand.init();
 BadzProcesorem.init();
 Bramki.init();
 Neuron.init();
+Prog.init();
 Ustawienia.init();
 window.addEventListener('hashchange', nawiguj);
 nawiguj();
@@ -3154,7 +3325,7 @@ nawiguj();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(rysuj);
   }
   init();
-})({"pdf": "slajdy/W05.pdf", "slajdy": {"3": "Liczba czy rozkaz?", "6": "Od uniwersalnej maszyny do EDVAC", "7": "Składowe architektury", "8": "Zasady działania", "9": "Wąskie gardło i architektura harwardzka", "10": "Konsekwencja: dane mogą stać się programem", "12": "PMC: model dydaktyczny", "13": "Słowo jako dane", "14": "Słowo jako rozkaz", "15": "Lista rozkazów PMC", "16": "Tryby adresowania: skąd wziąć operand?", "17": "Cykl pracy PMC", "18": "Program: oblicz 2 · (a + b)", "19": "Śledzenie wykonania", "20": "Mini-zadanie: pętla w PMC", "21": "PMC a prawdziwe procesory", "23": "Piętra abstrakcji", "24": "Tranzystor i bramka NAND", "25": "Pamięć jednego bitu i rejestr", "26": "Skala i prawo Moore'a", "27": "Trzy poziomy opisu: komputer i umysł"}, "mod": {"bramki": "Piętra abstrakcji", "operand": "Skąd operand?", "pmc": "Symulator PMC", "procesor": "Bądź procesorem", "rentgen": "Rentgen słowa", "neuron": "Neuron, który się uczy"}, "korzen": "vn", "puste": ["pamiec", "cykl", "waskie", "tryby", "przerzutnik", "nand"], "W": {"vn": {"x": 500, "y": 45, "l": ["Architektura", "von Neumanna"], "r": ["von neumann", "neumann"], "slajdy": [6, 7, 8], "mod": ["pmc"], "def": "Procesor i jedna adresowana pamięć, w której program i dane są zapisane tak samo — jako bity. Pomysł z raportu o EDVAC (1945).", "ks": ["p6"]}, "pamiec": {"x": 170, "y": 170, "l": ["Wspólna pamięć", "(program i dane)"], "r": ["pamiec", "ram"], "slajdy": [7, 8, 10], "mod": ["rentgen"], "def": "Ponumerowane komórki ze słowami. Program i dane leżą obok siebie, więc dane mogą stać się programem (i odwrotnie).", "ks": ["p7"]}, "procesor": {"x": 500, "y": 170, "l": ["Procesor", "(sterowanie, ALU)"], "r": ["procesor", "cpu", "alu"], "slajdy": [7, 23], "mod": ["procesor"], "def": "Jednostka sterująca, jednostka arytmetyczno-logiczna (ALU) i rejestry. Wykonuje rozkazy jeden po drugim.", "ks": ["p7"]}, "waskie": {"x": 840, "y": 170, "l": ["Wąskie gardło", "von Neumanna"], "r": ["waskie gardl", "gardl", "harward"], "slajdy": [9], "mod": [], "def": "Jedna droga między procesorem a pamięcią ogranicza szybkość (J. Backus). Łagodzi to pamięć podręczna i częściowo harwardzki podział L1 na rozkazy i dane.", "ks": ["p9", "pb1"]}, "slowo": {"x": 170, "y": 300, "l": ["Słowo:", "liczba czy rozkaz?"], "r": ["slowo", "liczba czy rozkaz"], "slajdy": [3, 13, 14], "mod": ["rentgen"], "def": "To samo słowo bywa liczbą albo rozkazem (kod rozkazu + adres). Decyduje to, czy procesor pobierze je jako rozkaz.", "ks": ["p13"]}, "cykl": {"x": 500, "y": 300, "l": ["Cykl pobierz–", "dekoduj–wykonaj"], "r": ["cykl", "pobierz", "dekoduj"], "slajdy": [17, 19], "mod": ["procesor"], "def": "Pobierz rozkaz spod adresu z licznika rozkazów, rozpoznaj go, wykonaj, zwiększ licznik. I tak w kółko.", "ks": ["p17"]}, "pmc": {"x": 840, "y": 300, "l": ["PMC", "(model dydaktyczny)"], "r": ["pmc", "przykladowa maszyna"], "slajdy": [12, 15, 21], "mod": ["pmc"], "def": "Przykładowa Maszyna Cyfrowa: uproszczony komputer z kilkunastoma rozkazami (Kawa, Lembas). Prawdziwe procesory mają ich setki i wiele rejestrów.", "ks": ["p12", "pb2"]}, "rejestr": {"x": 170, "y": 430, "l": ["Rejestr"], "r": ["rejestr"], "slajdy": [23, 25], "mod": ["bramki"], "def": "Najszybsza pamięć w procesorze: n przerzutników ze wspólnym zegarem przechowuje słowo n-bitowe.", "ks": ["p23"]}, "skoki": {"x": 500, "y": 430, "l": ["Skoki warunkowe"], "r": ["skok", "warunkow", "petl"], "slajdy": [15, 20], "mod": ["pmc"], "def": "Rozkaz, który zmienia licznik rozkazów zależnie od wyniku poprzedniej operacji. Z nich powstają instrukcje warunkowe i pętle.", "ks": ["p15"]}, "tryby": {"x": 840, "y": 430, "l": ["Tryby adresowania"], "r": ["adresowan", "tryb"], "slajdy": [16, 18, 19], "mod": ["operand"], "def": "Skąd wziąć operand: natychmiastowy (sama liczba), bezpośredni (adres), pośredni (adres adresu), indeksowy (adres + rejestr). Zły tryb potrafi nadpisać program.", "ks": ["p16"]}, "przerzutnik": {"x": 170, "y": 555, "l": ["Przerzutnik", "(1 bit)"], "r": ["przerzutnik", "zatrzask", "flip"], "slajdy": [23, 25], "mod": ["bramki"], "def": "Kilka bramek ze sprzężeniem zwrotnym: wyjście wraca na wejście i podtrzymuje stan, więc układ pamięta 1 bit.", "ks": ["p23"]}, "nand": {"x": 420, "y": 555, "l": ["Bramka NAND"], "r": ["nand", "bramk"], "slajdy": [23, 24], "mod": ["bramki"], "def": "Daje 0 tylko wtedy, gdy oba wejścia to 1. Z samych bramek NAND da się zbudować każdy układ logiczny.", "ks": ["p23"]}, "tranzystor": {"x": 660, "y": 555, "l": ["Tranzystor"], "r": ["tranzystor", "mos"], "slajdy": [23, 24, 26], "mod": ["bramki"], "def": "Przełącznik sterowany napięciem. W procesorze są ich miliardy; ich liczba rosła wykładniczo (prawo Moore’a).", "ks": ["p23"]}, "marr": {"x": 880, "y": 555, "l": ["Trzy poziomy opisu", "(Marr)"], "r": ["marr", "poziom"], "slajdy": [27], "mod": ["procesor"], "def": "Obliczeniowy (co i po co), algorytmiczny (jak, na jakich reprezentacjach) i implementacji (w czym fizycznie: tranzystory albo neurony).", "ks": ["p27"]}, "cache": {"x": 860, "y": 45, "l": ["Pamięć podręczna", "(cache)"], "r": ["podreczn", "cache"], "ks": ["p9", "pb1"], "slajdy": [9], "mod": [], "def": "Mała i szybka pamięć blisko procesora. Trzyma to, czego używano niedawno, a z RAM pobiera od razu cały blok sąsiednich bajtów."}, "lokal": {"x": 860, "y": -80, "l": ["Lokalność odwołań"], "r": ["lokalnosc"], "ks": ["pb1"], "slajdy": [], "mod": [], "def": "Programy nie sięgają do pamięci przypadkowo. Czasowa: co było potrzebne przed chwilą, przyda się znowu. Przestrzenna: po komórce zwykle przychodzi kolej na sąsiednią.", "poza": true}, "komp": {"x": 150, "y": 45, "l": ["Kompilator"], "r": ["kompilator"], "ks": ["p10", "pb4"], "slajdy": [10], "mod": [], "def": "Tłumaczy cały program z góry na rozkazy konkretnego procesora. Tak działają m.in. C, C++ i Rust."}, "interp": {"x": 500, "y": -80, "l": ["Interpreter"], "r": ["interpreter"], "ks": ["p10", "pb4"], "slajdy": [10], "mod": [], "def": "Program, który czyta inny program i wykonuje go na bieżąco, polecenie po poleceniu. W Pythonie powtarza ten sam cykl co procesor, tylko na poziomie oprogramowania."}, "bajt": {"x": 150, "y": -80, "l": ["Kod bajtowy Pythona", "(maszyna stosowa)"], "r": ["bajtow", "bytecode"], "ks": ["pb4"], "slajdy": [], "mod": [], "def": "Rozkazy prostej maszyny wirtualnej, na które Python tłumaczy kod źródłowy. Obejrzysz je modułem dis. Wartości leżą na stosie, a nie w akumulatorze jak w PMC.", "poza": true}, "sympmc": {"x": 672, "y": 430, "l": ["Symulator PMC", "w Pythonie"], "r": ["symulator"], "ks": ["pb2"], "slajdy": [], "mod": ["pmc"], "def": "Pamięć to lista 512 liczb, a funkcja powtarza cykl: pobierz, dekoduj, wyznacz operand, wykonaj. Możesz nim uruchamiać i psuć programy z wykładu.", "poza": true}, "simd": {"x": 665, "y": 300, "l": ["Rozkazy", "wektorowe (SIMD)"], "r": ["rozkazy wektor", "wektorow", "simd"], "ks": ["pb3"], "slajdy": [], "mod": [], "poza": true, "def": "Jeden rozkaz wykonuje to samo działanie na wielu danych naraz, np. dodaje osiem par próbek dźwięku. Dodawanie z nasyceniem zatrzymuje za dużą sumę na granicy zakresu, zamiast przeskoczyć na liczby ujemne."}, "neuron": {"x": 420, "y": 690, "l": ["Sztuczny neuron", "(wagi i próg)"], "r": ["sztuczny neuron"], "rw": ["neuron"], "ks": ["pb5"], "slajdy": [], "mod": ["neuron"], "poza": true, "def": "Mnoży każde wejście przez jego wagę, sumuje wyniki i odpowiada 1, gdy suma osiąga próg. Z odpowiednimi wagami działa jak bramka AND albo NAND, ale sam jeden nie obliczy XOR."}, "uczenie": {"x": 150, "y": 690, "l": ["Uczenie", "na błędach"], "r": ["regula uczenia"], "rw": ["uczeni", "bled"], "ks": ["pb5"], "slajdy": [], "mod": ["neuron"], "poza": true, "def": "Neuron dostaje przykład i porównuje swoją odpowiedź z prawidłową. Gdy się pomyli, poprawia wagi i próg, a gdy ma rację, niczego nie zmienia. Nikt nie wpisuje mu gotowej reguły."}, "nowe": {"x": 780, "y": 690, "l": ["Ocena na danych,", "których model nie widział"], "r": [], "rw": ["ocen", "dan", "nie widzial"], "ks": ["pb5"], "slajdy": [], "mod": [], "poza": true, "def": "Model może bezbłędnie znać przykłady i mylić się na nowych danych: gdy nauczył się ich na pamięć albo gdy były źle dobrane. Dlatego sprawdza się go na danych, z których się nie uczył."}}, "K": [["vn", "pamiec", "ma jedną", {"e": [-20, -6]}], ["vn", "procesor", "ma"], ["vn", "waskie", "ma słabość:", {"e": [20, -6]}], ["pamiec", "slowo", "przechowuje"], ["procesor", "cykl", "powtarza"], ["cykl", "slowo", "pobiera jako\nrozkaz"], ["skoki", "cykl", "zmieniają\nkolejność w"], ["pmc", "vn", "jest uproszczonym\nmodelem", {"t": 0.3, "e": [-50, 0]}], ["pmc", "tryby", "pobiera operand\nwedług"], ["procesor", "rejestr", "trzyma słowa w", {"t": 0.62, "e": [-16, 0]}], ["rejestr", "przerzutnik", "zbudowany z"], ["przerzutnik", "nand", "to sprzężone\nbramki", {"e": [0, -20]}], ["nand", "tranzystor", "zbudowana z", {"e": [0, -14]}], ["marr", "tranzystor", "poziom\nfizyczny", {"e": [0, -20]}], ["cache", "waskie", "łagodzi"], ["lokal", "cache", "sprawia, że działa"], ["komp", "vn", "tworzy rozkazy dla"], ["interp", "vn", "to program\ndziałający na"], ["interp", "bajt", "w Pythonie wykonuje"], ["komp", "bajt", "w Pythonie\ntworzy"], ["pmc", "sympmc", "uruchomisz\njako", {"e": [-8, 0]}], ["procesor", "simd", "ma też", {"e": [14, -8]}], ["neuron", "nand", "może działać jak"], ["neuron", "uczenie", "dobiera\nwagi przez"], ["neuron", "nowe", "sprawdzamy przez"]], "ksiazka": "skrypt/w05.html", "ksT": {"p6": "Od maszyny uniwersalnej do EDVAC", "p7": "Składowe architektury", "p9": "Wąskie gardło i architektura harwardzka", "pb1": "Dlaczego pamięć podręczna działa", "p13": "Słowo jako dane", "p17": "Cykl pracy", "p12": "Model dydaktyczny PMC", "pb2": "PMC w Pythonie", "p23": "Piętra abstrakcji", "p15": "Lista rozkazów", "p16": "Tryby adresowania", "p27": "Trzy poziomy opisu", "p10": "Dane mogą stać się programem", "pb4": "Od Pythona do rozkazów maszynowych", "pb3": "Droga piosenki: miksowanie w procesorze", "pb5": "Dla chętnych: sztuczny neuron, który uczy się na przykładach"}, "widok": {"calosc": "0 -125 1000 865", "wyklad": "0 -125 1000 730"}});
+})({"pdf": "slajdy/W05.pdf", "slajdy": {"3": "Liczba czy rozkaz?", "6": "Od uniwersalnej maszyny do EDVAC", "7": "Składowe architektury", "8": "Zasady działania", "9": "Wąskie gardło i architektura harwardzka", "10": "Konsekwencja: dane mogą stać się programem", "12": "PMC: model dydaktyczny", "13": "Słowo jako dane", "14": "Słowo jako rozkaz", "15": "Lista rozkazów PMC", "16": "Tryby adresowania: skąd wziąć operand?", "17": "Cykl pracy PMC", "18": "Program: oblicz 2 · (a + b)", "19": "Śledzenie wykonania", "20": "Mini-zadanie: pętla w PMC", "21": "PMC a prawdziwe procesory", "23": "Piętra abstrakcji", "24": "Tranzystor i bramka NAND", "25": "Pamięć jednego bitu i rejestr", "26": "Skala i prawo Moore'a", "27": "Trzy poziomy opisu: komputer i umysł"}, "mod": {"bramki": "Piętra abstrakcji", "operand": "Skąd operand?", "pmc": "Symulator PMC", "procesor": "Bądź procesorem", "rentgen": "Rentgen słowa", "neuron": "Neuron, który się uczy"}, "korzen": "vn", "puste": ["pamiec", "cykl", "waskie", "tryby", "przerzutnik", "nand"], "W": {"vn": {"x": 500, "y": 45, "l": ["Architektura", "von Neumanna"], "r": ["von neumann", "neumann"], "slajdy": [6, 7, 8], "mod": ["pmc"], "def": "Procesor i jedna adresowana pamięć, w której program i dane są zapisane tak samo — jako bity. Pomysł z raportu o EDVAC (1945).", "ks": ["p6"]}, "pamiec": {"x": 170, "y": 170, "l": ["Wspólna pamięć", "(program i dane)"], "r": ["pamiec", "ram"], "slajdy": [7, 8, 10], "mod": ["rentgen"], "def": "Ponumerowane komórki ze słowami. Program i dane leżą obok siebie, więc dane mogą stać się programem (i odwrotnie).", "ks": ["p7"]}, "procesor": {"x": 500, "y": 170, "l": ["Procesor", "(sterowanie, ALU)"], "r": ["procesor", "cpu", "alu"], "slajdy": [7, 23], "mod": ["procesor"], "def": "Jednostka sterująca, jednostka arytmetyczno-logiczna (ALU) i rejestry. Wykonuje rozkazy jeden po drugim.", "ks": ["p7"]}, "waskie": {"x": 840, "y": 170, "l": ["Wąskie gardło", "von Neumanna"], "r": ["waskie gardl", "gardl", "harward"], "slajdy": [9], "mod": [], "def": "Jedna droga między procesorem a pamięcią ogranicza szybkość (J. Backus). Łagodzi to pamięć podręczna i częściowo harwardzki podział L1 na rozkazy i dane.", "ks": ["p9", "pb1"]}, "slowo": {"x": 170, "y": 300, "l": ["Słowo:", "liczba czy rozkaz?"], "r": ["slowo", "liczba czy rozkaz"], "slajdy": [3, 13, 14], "mod": ["rentgen"], "def": "To samo słowo bywa liczbą albo rozkazem (kod rozkazu + adres). Decyduje to, czy procesor pobierze je jako rozkaz.", "ks": ["p13"]}, "cykl": {"x": 500, "y": 300, "l": ["Cykl pobierz–", "dekoduj–wykonaj"], "r": ["cykl", "pobierz", "dekoduj"], "slajdy": [17, 19], "mod": ["procesor"], "def": "Pobierz rozkaz spod adresu z licznika rozkazów, rozpoznaj go, wykonaj, zwiększ licznik. I tak w kółko.", "ks": ["p17"]}, "pmc": {"x": 840, "y": 300, "l": ["PMC", "(model dydaktyczny)"], "r": ["pmc", "przykladowa maszyna"], "slajdy": [12, 15, 21], "mod": ["pmc"], "def": "Przykładowa Maszyna Cyfrowa: uproszczony komputer z kilkunastoma rozkazami (Kawa, Lembas). Prawdziwe procesory mają ich setki i wiele rejestrów.", "ks": ["p12", "pb3"]}, "rejestr": {"x": 170, "y": 430, "l": ["Rejestr"], "r": ["rejestr"], "slajdy": [23, 25], "mod": ["bramki"], "def": "Najszybsza pamięć w procesorze: n przerzutników ze wspólnym zegarem przechowuje słowo n-bitowe.", "ks": ["p23"]}, "skoki": {"x": 500, "y": 430, "l": ["Skoki warunkowe"], "r": ["skok", "warunkow", "petl"], "slajdy": [15, 20], "mod": ["pmc"], "def": "Rozkaz, który zmienia licznik rozkazów zależnie od wyniku poprzedniej operacji. Z nich powstają instrukcje warunkowe i pętle.", "ks": ["p15"]}, "tryby": {"x": 840, "y": 430, "l": ["Tryby adresowania"], "r": ["adresowan", "tryb"], "slajdy": [16, 18, 19], "mod": ["operand"], "def": "Skąd wziąć operand: natychmiastowy (sama liczba), bezpośredni (adres), pośredni (adres adresu), indeksowy (adres + rejestr). Zły tryb potrafi nadpisać program.", "ks": ["p16"]}, "przerzutnik": {"x": 170, "y": 555, "l": ["Przerzutnik", "(1 bit)"], "r": ["przerzutnik", "zatrzask", "flip"], "slajdy": [23, 25], "mod": ["bramki"], "def": "Kilka bramek ze sprzężeniem zwrotnym: wyjście wraca na wejście i podtrzymuje stan, więc układ pamięta 1 bit.", "ks": ["p23"]}, "nand": {"x": 420, "y": 555, "l": ["Bramka NAND"], "r": ["nand", "bramk"], "slajdy": [23, 24], "mod": ["bramki"], "def": "Daje 0 tylko wtedy, gdy oba wejścia to 1. Z samych bramek NAND da się zbudować każdy układ logiczny.", "ks": ["p23"]}, "tranzystor": {"x": 660, "y": 555, "l": ["Tranzystor"], "r": ["tranzystor", "mos"], "slajdy": [23, 24, 26], "mod": ["bramki"], "def": "Przełącznik sterowany napięciem. W procesorze są ich miliardy; ich liczba rosła wykładniczo (prawo Moore’a).", "ks": ["p23"]}, "marr": {"x": 880, "y": 555, "l": ["Trzy poziomy opisu", "(Marr)"], "r": ["marr", "poziom"], "slajdy": [27], "mod": ["procesor"], "def": "Obliczeniowy (co i po co), algorytmiczny (jak, na jakich reprezentacjach) i implementacji (w czym fizycznie: tranzystory albo neurony).", "ks": ["p27"]}, "cache": {"x": 860, "y": 45, "l": ["Pamięć podręczna", "(cache)"], "r": ["podreczn", "cache"], "ks": ["p9", "pb1"], "slajdy": [9], "mod": [], "def": "Mała i szybka pamięć blisko procesora. Trzyma to, czego używano niedawno, a z RAM pobiera od razu cały blok sąsiednich bajtów."}, "lokal": {"x": 860, "y": -80, "l": ["Lokalność odwołań"], "r": ["lokalnosc"], "ks": ["pb1"], "slajdy": [], "mod": [], "def": "Programy nie sięgają do pamięci przypadkowo. Czasowa: co było potrzebne przed chwilą, przyda się znowu. Przestrzenna: po komórce zwykle przychodzi kolej na sąsiednią.", "poza": true}, "komp": {"x": 150, "y": 45, "l": ["Kompilator"], "r": ["kompilator"], "ks": ["p10", "pb5"], "slajdy": [10], "mod": [], "def": "Tłumaczy cały program z góry na rozkazy konkretnego procesora. Tak działają m.in. C, C++ i Rust."}, "interp": {"x": 500, "y": -80, "l": ["Interpreter"], "r": ["interpreter"], "ks": ["p10", "pb5"], "slajdy": [10], "mod": [], "def": "Program, który czyta inny program i wykonuje go na bieżąco, polecenie po poleceniu. W Pythonie powtarza ten sam cykl co procesor, tylko na poziomie oprogramowania."}, "bajt": {"x": 150, "y": -80, "l": ["Kod bajtowy Pythona", "(maszyna stosowa)"], "r": ["bajtow", "bytecode"], "ks": ["pb5"], "slajdy": [], "mod": [], "def": "Rozkazy prostej maszyny wirtualnej, na które Python tłumaczy kod źródłowy. Obejrzysz je modułem dis. Wartości leżą na stosie, a nie w akumulatorze jak w PMC.", "poza": true}, "sympmc": {"x": 672, "y": 430, "l": ["Symulator PMC", "w Pythonie"], "r": ["symulator"], "ks": ["pb3"], "slajdy": [], "mod": ["pmc"], "def": "Pamięć to lista 512 liczb, a funkcja powtarza cykl: pobierz, dekoduj, wyznacz operand, wykonaj. Możesz nim uruchamiać i psuć programy z wykładu.", "poza": true}, "simd": {"x": 665, "y": 300, "l": ["Rozkazy", "wektorowe (SIMD)"], "r": ["rozkazy wektor", "wektorow", "simd"], "ks": ["pb4"], "slajdy": [], "mod": [], "poza": true, "def": "Jeden rozkaz wykonuje to samo działanie na wielu danych naraz, np. dodaje osiem par próbek dźwięku. Dodawanie z nasyceniem zatrzymuje za dużą sumę na granicy zakresu, zamiast przeskoczyć na liczby ujemne."}, "neuron": {"x": 420, "y": 690, "l": ["Sztuczny neuron", "(wagi i próg)"], "r": ["sztuczny neuron"], "rw": ["neuron"], "ks": ["pb6"], "slajdy": [], "mod": ["neuron"], "poza": true, "def": "Mnoży każde wejście przez jego wagę, sumuje wyniki i odpowiada 1, gdy suma osiąga próg. Z odpowiednimi wagami działa jak bramka AND albo NAND, ale sam jeden nie obliczy XOR."}, "uczenie": {"x": 150, "y": 690, "l": ["Uczenie", "na błędach"], "r": ["regula uczenia"], "rw": ["uczeni", "bled"], "ks": ["pb6"], "slajdy": [], "mod": ["neuron"], "poza": true, "def": "Neuron dostaje przykład i porównuje swoją odpowiedź z prawidłową. Gdy się pomyli, poprawia wagi i próg, a gdy ma rację, niczego nie zmienia. Nikt nie wpisuje mu gotowej reguły."}, "nowe": {"x": 780, "y": 690, "l": ["Ocena na danych,", "których model nie widział"], "r": [], "rw": ["ocen", "dan", "nie widzial"], "ks": ["pb6"], "slajdy": [], "mod": [], "poza": true, "def": "Model może bezbłędnie znać przykłady i mylić się na nowych danych: gdy nauczył się ich na pamięć albo gdy były źle dobrane. Dlatego sprawdza się go na danych, z których się nie uczył."}}, "K": [["vn", "pamiec", "ma jedną", {"e": [-20, -6]}], ["vn", "procesor", "ma"], ["vn", "waskie", "ma słabość:", {"e": [20, -6]}], ["pamiec", "slowo", "przechowuje"], ["procesor", "cykl", "powtarza"], ["cykl", "slowo", "pobiera jako\nrozkaz"], ["skoki", "cykl", "zmieniają\nkolejność w"], ["pmc", "vn", "jest uproszczonym\nmodelem", {"t": 0.3, "e": [-50, 0]}], ["pmc", "tryby", "pobiera operand\nwedług"], ["procesor", "rejestr", "trzyma słowa w", {"t": 0.62, "e": [-16, 0]}], ["rejestr", "przerzutnik", "zbudowany z"], ["przerzutnik", "nand", "to sprzężone\nbramki", {"e": [0, -20]}], ["nand", "tranzystor", "zbudowana z", {"e": [0, -14]}], ["marr", "tranzystor", "poziom\nfizyczny", {"e": [0, -20]}], ["cache", "waskie", "łagodzi"], ["lokal", "cache", "sprawia, że działa"], ["komp", "vn", "tworzy rozkazy dla"], ["interp", "vn", "to program\ndziałający na"], ["interp", "bajt", "w Pythonie wykonuje"], ["komp", "bajt", "w Pythonie\ntworzy"], ["pmc", "sympmc", "uruchomisz\njako", {"e": [-8, 0]}], ["procesor", "simd", "ma też", {"e": [14, -8]}], ["neuron", "nand", "może działać jak"], ["neuron", "uczenie", "dobiera\nwagi przez"], ["neuron", "nowe", "sprawdzamy przez"]], "ksiazka": "skrypt/w05.html", "ksT": {"p6": "Od maszyny uniwersalnej do EDVAC", "p7": "Składowe architektury", "p9": "Wąskie gardło i architektura harwardzka", "pb1": "Dlaczego pamięć podręczna działa", "p13": "Słowo jako dane", "p17": "Cykl pracy", "p12": "Model dydaktyczny PMC", "pb3": "PMC w Pythonie", "p23": "Piętra abstrakcji", "p15": "Lista rozkazów", "p16": "Tryby adresowania", "p27": "Trzy poziomy opisu", "p10": "Dane mogą stać się programem", "pb5": "Od Pythona do rozkazów maszynowych", "pb4": "Droga piosenki: miksowanie w procesorze", "pb6": "Dla chętnych: sztuczny neuron, który uczy się na przykładach"}, "widok": {"calosc": "0 -125 1000 865", "wyklad": "0 -125 1000 730"}});
 </script>
 </body>
 </html>
