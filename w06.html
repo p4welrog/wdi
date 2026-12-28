@@ -215,8 +215,9 @@ pre.kod { --violet: #6d5a8c; --kod-tekst: #23704f; --kod-liczba: #8a560c; --kod-
 .kod .ks { color: var(--accent); font-weight: 600; } .kod .kn { color: var(--violet); } .kod .kt { color: var(--kod-tekst); }
 .kod .kl { color: var(--kod-liczba); } .kod .kk { color: var(--kod-kom); }
 .kod > .cur [class^="k"] { color: inherit; }
-/* zapis algorytmu: Tekst / Klocki / Python; klocki wyglądają jak w podręczniku */
+/* zapis algorytmu: Pseudokod / Klocki / Python; klocki wyglądają jak w podręczniku */
 .seg.zapis { margin-bottom: 10px; } .seg.zapis button { min-height: 44px; font-size: 1rem; }
+@media (max-width: 400px) { .seg.zapis button { padding-left: 9px; padding-right: 9px; } }
 pre.kod b { font-weight: 800; }
 pre.kod:has(> .ps) { background: none; border: 0; padding: 0; }
 pre.kod > .ps { display: block; padding: 0; width: fit-content; max-width: 100%; white-space: pre-wrap; font-size: 1rem; line-height: 1.45; color: #1a1a1a; }
@@ -581,7 +582,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 <!-- ═══════════════════ 1. SCHEMAT I KOD ═══════════════════ -->
 <section id="v-schemat" hidden>
   <h2>1. Schemat i kod</h2>
-  <p class="lead">Ten sam algorytm w dwóch zapisach naraz. Każdy krok podświetla blok schematu i odpowiadające mu miejsce w kodzie. Obserwuj, jak zmieniają się zmienne. Python możesz przełączyć na pseudokod: zwykły tekst albo kolorowe klocki.</p>
+  <p class="lead">Ten sam algorytm w dwóch zapisach naraz. Każdy krok podświetla blok schematu i odpowiadające mu miejsce w kodzie. Obserwuj, jak zmieniają się zmienne. Python możesz przełączyć na pseudokod albo na jego graficzną odmianę, kolorowe klocki.</p>
   <aside class="pulapka" aria-label="Pułapka"><div><p class="pul-tyt">Pułapka! <span>kolejność przypisań</span></p><p>Zapis <code>a = b</code>, a potem <code>b = a % b</code> psuje NWD: w drugim wierszu <code>a</code> jest już zmienione, więc reszta wychodzi 0. Dla (252, 105) wersja błędna zwraca 105 zamiast 21. Poprawnie: <code>a, b = b, a % b</code>.</p><p class="pul-zr">Wykład 6, slajd 11</p></div></aside>
 
   <div class="card">
@@ -606,7 +607,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
       <div><svg class="flow" id="skSvg" role="img" aria-label="Schemat blokowy algorytmu"></svg></div>
       <div>
         <div class="seg zapis" id="skZapis" role="group" aria-label="Zapis algorytmu">
-          <button type="button" data-w="tekst" aria-pressed="false">Tekst</button>
+          <button type="button" data-w="tekst" aria-pressed="false">Pseudokod</button>
           <button type="button" data-w="klocki" aria-pressed="false">Klocki</button>
           <button type="button" data-w="python" aria-pressed="true">Python</button>
         </div>
@@ -796,7 +797,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
         <div class="niez" id="bsNiez" aria-live="polite"></div>
       </div>
       <div><div class="seg zapis" id="bsZapis" role="group" aria-label="Zapis algorytmu">
-          <button type="button" data-w="tekst" aria-pressed="false">Tekst</button>
+          <button type="button" data-w="tekst" aria-pressed="false">Pseudokod</button>
           <button type="button" data-w="klocki" aria-pressed="false">Klocki</button>
           <button type="button" data-w="python" aria-pressed="true">Python</button>
         </div>
@@ -1144,7 +1145,7 @@ const koloruj = (() => {
     return out;
   };
 })();
-// Zapisy algorytmu: Tekst / Klocki / Python. Wiersz pseudokodu to [tekst, numer odpowiadającego mu wiersza Pythona].
+// Zapisy algorytmu: Pseudokod / Klocki / Python. Wiersz pseudokodu to [tekst, numer odpowiadającego mu wiersza Pythona].
 // Podział na klocki jak pseudokod_bloki() w generatorze podręcznika.
 const STER = /^(funkcja|dopóki|dla każde(?:go|j)|dla|w przeciwnym razie, jeśli|w przeciwnym razie|jeśli|zwróć|zamień)(?![\p{L}])/u;
 function zapisKodu(pre, przyciski) {
