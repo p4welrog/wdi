@@ -904,7 +904,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 <!-- ═══════════════════ 5. WIEŻE KNUTHA ═══════════════════ -->
 <section id="v-wieze" hidden>
   <h2>5. Wieże Knutha</h2>
-  <p class="lead">Mnożenie to powtarzane dodawanie, potęgowanie — powtarzane mnożenie. Każda kolejna strzałka w zapisie Knutha powtarza działanie o poziom niżej. Sprawdź, jak szybko liczby przestają mieścić się w komputerze, we Wszechświecie, a w końcu nawet w opisie.</p>
+  <p class="lead">2 · 4 to cztery dwójki połączone plusami, a 2<sup>4</sup> to cztery dwójki połączone znakiem mnożenia. W zapisie Knutha potęga to jedna strzałka: 2↑4. Każda kolejna strzałka powtarza działanie o poziom niżej: 2↑↑4 to cztery dwójki połączone pojedynczymi strzałkami. Sprawdź, jak szybko liczby przestają mieścić się w komputerze, we Wszechświecie, a w końcu nawet w opisie.</p>
 
   <div class="card">
     <div class="row" style="gap: 14px">
@@ -931,11 +931,12 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
   <div class="card">
     <h3>Ściąga</h3>
     <div class="scroll-x"><table class="t">
-      <thead><tr><th>zapis</th><th>znaczenie</th><th>przykład</th></tr></thead>
+      <thead><tr><th>zapis</th><th>znaczenie</th><th>przykład: cztery dwójki</th></tr></thead>
       <tbody>
-        <tr><td class="mono">a↑b</td><td>mnożenie powtórzone b razy: a<sup>b</sup></td><td class="mono">2↑5 = 32</td></tr>
-        <tr><td class="mono">a↑↑b</td><td>potęgowanie powtórzone: wieża b wykładników, liczona od góry</td><td class="mono">2↑↑4 = 2^2^2^2 = 2^16 = 65 536</td></tr>
-        <tr><td class="mono">a↑↑↑b</td><td>budowanie wież powtórzone: a↑↑(a↑↑(…))</td><td class="mono">2↑↑↑3 = 2↑↑(2↑↑2) = 2↑↑4 = 65 536</td></tr>
+        <tr><td class="mono">a·b</td><td>dodawanie powtórzone</td><td class="mono">2·4 = 2 + 2 + 2 + 2 = 8</td></tr>
+        <tr><td class="mono">a↑b</td><td>mnożenie powtórzone: a<sup>b</sup></td><td class="mono">2↑4 = 2 · 2 · 2 · 2 = 16</td></tr>
+        <tr><td class="mono">a↑↑b</td><td>potęgowanie powtórzone: wieża b pięter, liczona od góry (od prawej)</td><td class="mono">2↑↑4 = 2↑2↑2↑2 = 2↑16 = 65 536</td></tr>
+        <tr><td class="mono">a↑↑↑b</td><td>budowanie wież powtórzone, też od prawej</td><td class="mono">2↑↑↑4 = 2↑↑2↑↑2↑↑2 = 2↑↑65 536</td></tr>
       </tbody>
     </table></div>
     <p class="small muted" style="margin-top:8px">Wartości „≈” są liczone na logarytmach — dokładnie tylko do 100 000 cyfr. Zapis 10^10^…^x czytaj od góry.</p>
