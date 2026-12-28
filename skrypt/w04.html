@@ -136,7 +136,7 @@ pre.kod:has(.ps) { background: none; border: 0; padding: 0; }
 .ps .wn { margin-left: 14px; background: var(--bg); border-radius: 7px 0 0 7px; padding: 4px 0 4px 4px; }
 .ps .petla { --b: #f2b24c; } .ps .war { --b: #c6b3ea; } .ps .instr { --b: #a9cdf0; } .ps .zwr { --b: #9fd9b9; }
 @media print { .ps { print-color-adjust: exact; -webkit-print-color-adjust: exact; } }
-/* przełącznik zapisów algorytmu: Tekst / Klocki / Python */
+/* przełącznik zapisów algorytmu: Pseudokod / Klocki / Python */
 .ps .fun { --b: #f3b6c0; }
 .zapisy { margin: 1.3em 0 1.6em; }
 .zapisy pre.kod { margin: 0; } .pst b { font-weight: 800; }
@@ -145,7 +145,7 @@ pre.kod:has(.ps) { background: none; border: 0; padding: 0; }
 .zak button { font: inherit; font-size: 1rem; font-weight: 600; color: var(--text-2); background: none; border: 0; border-radius: 8px; min-height: 44px; padding: 0 18px; cursor: pointer; }
 .zak button[aria-selected="true"] { background: var(--accent); color: var(--accent-ink); }
 .zak button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-@media (max-width: 640px) { .ps { width: fit-content; max-width: 100%; white-space: pre-wrap; } .ps .in { width: fit-content; } }
+@media (max-width: 640px) { .ps { width: fit-content; max-width: 100%; white-space: pre-wrap; } .ps .in { width: fit-content; } .zak button { padding: 0 12px; } }
 @media screen { .zapisy.js .zt, .zapisy.js .zapis:not(.akt) { display: none; } }
 .zapisy.jeden:not(.js) .zapis:not(:last-child), .zapisy.jeden:not(.js) .zt { display: none; }
 @media print { .zapisy .zak:not([hidden]), .zapisy.jeden .zapis:not(:last-child), .zapisy.jeden .zt { display: none; } .zapis { break-inside: avoid; } }
@@ -442,7 +442,7 @@ bobr = {(<span class="kt">"A"</span>, <span class="kt">"0"</span>): (<span class
 <h3 id="p32">Inne problemy nierozstrzygalne</h3>
 <div class="fr" id="s32"><div class="marg"><a class="sl" href="../slajdy/W04.pdf#page=32" target="_blank" rel="noopener" title="Slajd 32 w PDF">slajd 32</a><span class="plak">NST: dla chętnych</span></div><div class="tx"><p>Problem stopu nie jest jedyny. Nierozstrzygalny jest sam <strong>Entscheidungsproblem</strong>, czyli pytanie, czy zdanie logiki pierwszego rzędu jest twierdzeniem logiki (Church, Turing 1936); odpowiedź na pytanie Hilberta brzmi więc „nie”. Nierozstrzygalny jest <a class="poj" href="../w04.html#mapa:hilbert" title="Mapa pojęć: Pytanie Hilberta (metoda na wszystko?)"><strong>10. problem Hilberta</strong></a>: czy równanie wielomianowe o współczynnikach całkowitych ma rozwiązanie w liczbach całkowitych (Matijasewicz 1970, na podstawie prac Davisa, Putnama i Robinson). Nierozstrzygalna jest <strong>równoważność programów</strong>, czyli pytanie, czy dwa programy dają zawsze te same wyniki (to wniosek z twierdzenia Rice’a, podajemy go bez dowodu). Nieobliczalne są wreszcie funkcje <span class="m">Σ(<i>n</i>)</span> i <span class="m"><i>S</i>(<i>n</i>)</span> pracowitego bobra.</p></div><div class="teza">Te granice wynikają z <strong>matematyki</strong>, nie z technologii — szybszy sprzęt ich nie przesunie.</div></div>
 <h3 id="pb3">Problem Collatza: nieznane, a nie nierozstrzygalne</h3>
-<div class="fr rozw" id="b3"><div class="marg"><span class="rozwl">poza wykładem</span></div><p>Weź dowolną dodatnią liczbę całkowitą <span class="m"><i>n</i></span>. Jeśli jest parzysta, podziel ją przez 2; jeśli jest nieparzysta, zamień ją na <span class="m">3<i>n</i> + 1</span>. Powtarzaj, aż dojdziesz do 1.</p><div class="zapisy jeden" data-start="python"><div class="zak" role="tablist" aria-label="Zapis algorytmu" hidden><button type="button" role="tab" id="zz1-tekst" aria-controls="zp1-tekst">Tekst</button><button type="button" role="tab" id="zz1-klocki" aria-controls="zp1-klocki">Klocki</button><button type="button" role="tab" id="zz1-python" aria-controls="zp1-python">Python</button></div><div class="zapis" id="zp1-tekst"><p class="zt">Tekst</p><pre class="kod pst"><code><b>funkcja</b> collatz(n):
+<div class="fr rozw" id="b3"><div class="marg"><span class="rozwl">poza wykładem</span></div><p>Weź dowolną dodatnią liczbę całkowitą <span class="m"><i>n</i></span>. Jeśli jest parzysta, podziel ją przez 2; jeśli jest nieparzysta, zamień ją na <span class="m">3<i>n</i> + 1</span>. Powtarzaj, aż dojdziesz do 1.</p><div class="zapisy jeden" data-start="python"><div class="zak" role="tablist" aria-label="Zapis algorytmu" hidden><button type="button" role="tab" id="zz1-tekst" aria-controls="zp1-tekst">Pseudokod</button><button type="button" role="tab" id="zz1-klocki" aria-controls="zp1-klocki">Klocki</button><button type="button" role="tab" id="zz1-python" aria-controls="zp1-python">Python</button></div><div class="zapis" id="zp1-tekst"><p class="zt">Pseudokod</p><pre class="kod pst"><code><b>funkcja</b> collatz(n):
     kroki ← 0
     <b>dopóki</b> n ≠ 1:
         <b>jeśli</b> n mod 2 = 0:
