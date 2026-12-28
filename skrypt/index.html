@@ -308,6 +308,10 @@ html:not(.js) .kodp { display: none; }
 .przedmowa { margin: 1.2em 0 1.6em; }
 .przedmowa h3 { margin-top: 1em; }
 .znak { font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); border: 1px solid var(--border); border-radius: 6px; padding: 0 6px; white-space: nowrap; }
+.ozn { display: grid; grid-template-columns: 200px 1fr; gap: 14px 20px; margin: 1.2em 0; }
+.ozn dt { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; padding-top: .2em; }
+.ozn dd { margin: 0; }
+@media (max-width: 640px) { .ozn { display: block; } .ozn dt { flex-flow: row wrap; align-items: center; margin-top: 1em; } .ozn dd { margin-top: .25em; } }
 .rozdz { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 16px; margin: 0 0 12px; }
 .rozdz h3 { margin: 0; font-size: 1.12rem; }
 .rozdz h3 a { color: var(--text); text-decoration: none; }
@@ -337,14 +341,28 @@ html:not(.js) .kodp { display: none; }
 <section class="przedmowa">
 <h2>Przedmowa</h2>
 <p>Ta książka towarzyszy wykładowi „Wprowadzenie do informatyki” na kierunku Psychologia i informatyka. Każdy z rozdziałów 1–12 odpowiada jednemu wykładowi i powstaje z tego samego pliku co slajdy, więc treść książki i wykładu się nie rozjeżdża. Książkę da się jednak czytać bez slajdów: każdy rozdział zaczyna się od wstępu, prowadzi myśl ciągłym tekstem i kończy podsumowaniem.</p>
-<p>Rozdziały są dłuższe niż wykład. Podrozdziały oznaczone <span class="znak">poza wykładem</span> rozwijają temat: pokazują kod w Pythonie, uzasadniają, dlaczego algorytm działa, albo łączą informatykę z psychologią. Nie trzeba ich czytać przy pierwszej lekturze, ale pomagają zrozumieć, skąd biorą się wnioski z wykładu. Rozdział 13 jest w całości dla chętnych: nie ma go na wykładzie ani na sprawdzianie.</p>
+<p>Rozdziały są dłuższe niż wykład. Podrozdziały oznaczone <span class="znak">poza wykładem</span> rozwijają temat: pokazują kod w Pythonie, uzasadniają, dlaczego algorytm działa, albo łączą informatykę z psychologią. Nie trzeba ich czytać przy pierwszej lekturze, ale pomagają zrozumieć, skąd biorą się wnioski z wykładu. Rozdziały 13 i 14 są w całości dla chętnych: nie ma ich na wykładzie ani na sprawdzianie.</p>
+<h3 id="oznaczenia">Oznaczenia na marginesie</h3>
+<p>Przy fragmentach tekstu stoją etykiety: na szerokim ekranie na lewym marginesie, na telefonie nad fragmentem. Mówią, skąd pochodzi fragment i czy obowiązuje. ST to studia stacjonarne, a NST niestacjonarne.</p>
+<dl class="ozn">
+<dt><span class="sl">slajd 12</span></dt>
+<dd>Fragment odpowiada slajdowi 12 z wykładu. Kliknięcie numeru otwiera ten slajd w PDF. Jeśli obok nie ma innej etykiety, fragment jest omawiany na zajęciach ST i NST i obowiązuje wszystkich.</dd>
+<dt><span class="plak">NST: do samodzielnej pracy</span></dt>
+<dd>Na zajęciach niestacjonarnych fragment jest pomijany, ale obowiązuje: studenci NST czytają go samodzielnie. Na zajęciach stacjonarnych jest omawiany jak każdy inny.</dd>
+<dt><span class="plak">NST: dla chętnych</span></dt>
+<dd>Na zajęciach niestacjonarnych fragment jest pomijany i nie obowiązuje. Na zajęciach stacjonarnych jest omawiany i obowiązuje.</dd>
+<dt><span class="plak">NST: dla chętnych</span> <span class="plak">ST: dla chętnych</span></dt>
+<dd>Obie etykiety razem: fragment nie obowiązuje nikogo, jest tylko poszerzeniem.</dd>
+<dt><span class="rozwl">poza wykładem</span></dt>
+<dd>Podrozdział jest tylko w książce: nie ma go na slajdach i nie obowiązuje na sprawdzianie. Wyjątkiem jest dział „Zadania do rozdziału”: też ma tę etykietę, ale jego zadania bez dopisku „dla chętnych” ćwiczą materiał obowiązkowy.</dd>
+</dl>
+<p>Dopisek „dla chętnych” albo „NST: dla chętnych” przy numerze zadania znaczy to samo co na marginesie. W rozdziałach 13 i 14 etykiet nie ma, bo oba są w całości dla chętnych.</p>
 <h3>Jak czytać</h3>
 <ul>
 <li>Zadania w tekście i w dziale „Zadania do rozdziału” mają odpowiedzi zwinięte pod przyciskiem. Spróbuj najpierw samodzielnie, najlepiej na kartce albo w notatniku Jupyter.</li>
 <li>Zadania na końcu rozdziału są ułożone od prostych do trudniejszych. Większość wyników sprawdzisz w Pythonie funkcjami z rozdziału.</li>
-<li>Numer slajdu przy akapicie otwiera ten slajd w PDF. Pogrubione pojęcia prowadzą do mapy pojęć wykładu, a skróty „W3”, „W7” do innych wykładów.</li>
+<li>Pogrubione pojęcia prowadzą do mapy pojęć wykładu, a skróty „W3”, „W7” do innych wykładów.</li>
 <li>Ramki mają stałe znaczenie: „Uwaga — częsty błąd” opisuje błędną intuicję, „Zastrzeżenie” mówi, gdzie kończy się analogia albo uproszczenie, a „Psychologia ↔ informatyka” łączy temat z badaniami psychologicznymi.</li>
-<li>Fragmenty oznaczone „NST: do samodzielnej pracy” są pomijane na zajęciach niestacjonarnych, ale obowiązują. Fragmenty „dla chętnych” poszerzają materiał.</li>
 <li>Każdy rozdział kończy lista ćwiczeń interaktywnych na stronie przedmiotu. Są dla chętnych i nie są obowiązkowe: pomagają zrozumieć wykład, najlepiej zaraz po przeczytaniu fragmentu, którego dotyczą.</li>
 </ul>
 <p>Przez całą książkę wraca jeden przykład: droga piosenki od studia nagrań do słuchawek. Możesz przeczytać jej odcinki po kolei, na powtórkę: <a href="w01.html#pb5">przykład na całą książkę</a> (1), <a href="w02.html#pb5">ile bitów ma piosenka?</a> (2), <a href="w03.html#pb3">od fali do próbek</a> (3), <a href="w03.html#pb4">poziomy i szum</a> (3), <a href="w03.html#pb5">z powrotem do ucha</a> (3), <a href="w05.html#pb5">miksowanie w procesorze</a> (5), <a href="w06.html#pb3">echo, pogłos i cena algorytmu</a> (6), <a href="w07.html#pb2">kolejka, która nie może się opróżnić</a> (7), <a href="w08.html#pb5">tasowanie i lista przebojów</a> (8), <a href="w09.html#pb5">co to za utwór?</a> (9), <a href="w10.html#pb4">co polecić dalej?</a> (10), <a href="w11.html#pb2">dlaczego dźwięk się zacina?</a> (11), <a href="w12.html#pb4">strumień przez zawodną sieć</a> (12), <a href="w12.html#pb5">cała droga piosenki</a> (zakończenie).</p>
