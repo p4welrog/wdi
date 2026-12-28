@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rozdział 14: Program wśród ludzi · Podręcznik WdI</title>
+<meta name="description" content="Rozdział 14 podręcznika do przedmiotu Wprowadzenie do informatyki (SWPS): Program wśród ludzi. Rozdział dla chętnych, poza wykładem. Tekst z rysunkami, zadaniami z odpowiedziami i odsyłaczami do ćwiczeń i mapy pojęć.">
+<!-- Plik generowany: python3 _narzedzia/skrypt.py W14.typ (folder WdI). Nie edytować ręcznie: zmiany wprowadzać w W14.typ (#skrypt[...]). -->
+<style>
+:root {
+  --bg: #f6f7f9; --surface: #ffffff; --surface-2: #f3f5f8; --border: #dfe3e8;
+  --text: #1a1a1a; --text-2: #4b5563; --muted: #6b7280;
+  --accent: #1f4e79; --accent-ink: #ffffff; --accent-soft: #e8eef5;
+  --bad: #b3403d; --bad-soft: #fbeceb; --good: #2e7d5b; --good-soft: #e7f3ed;
+  --amber: #9a6413; --amber-soft: #fbf3e4;
+  --s1: #2a78d6; --s2: #eb6834; --grid: #e5e7eb;
+  --hl: #ffd166; --hl-ink: #1a1a1a;
+  --head-bg: #1f4e79; --head-ink: #ffffff;
+  --radius: 10px; --violet: #6d5a8c; --violet-soft: #f1edf6; --kod-tekst: #23704f; --kod-liczba: #8a560c; --kod-kom: #5f6875;
+  --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, "DejaVu Sans Mono", monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111418; --surface: #16191d; --surface-2: #1d2228; --border: #2c333b;
+    --text: #eceff3; --text-2: #b8c0ca; --muted: #8b95a1;
+    --accent: #7fb0e0; --accent-ink: #0b1520; --accent-soft: #1c2a39;
+    --bad: #f08a87; --bad-soft: #3a1f1f; --good: #6cc49a; --good-soft: #17302a;
+    --amber: #e6b25c; --amber-soft: #33281a;
+    --s1: #3987e5; --s2: #d95926; --grid: #2a3038;
+    --hl: #e0b34a; --hl-ink: #111418;
+    --head-bg: #182a3f; --head-ink: #eceff3; --violet: #b7a6d6; --violet-soft: #29233a; --kod-tekst: #6cc49a; --kod-liczba: #e6b25c; --kod-kom: #97a1ad;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111418; --surface: #16191d; --surface-2: #1d2228; --border: #2c333b;
+  --text: #eceff3; --text-2: #b8c0ca; --muted: #8b95a1;
+  --accent: #7fb0e0; --accent-ink: #0b1520; --accent-soft: #1c2a39;
+  --bad: #f08a87; --bad-soft: #3a1f1f; --good: #6cc49a; --good-soft: #17302a;
+  --amber: #e6b25c; --amber-soft: #33281a;
+  --s1: #3987e5; --s2: #d95926; --grid: #2a3038;
+  --hl: #e0b34a; --hl-ink: #111418;
+  --head-bg: #182a3f; --head-ink: #eceff3; --violet: #b7a6d6; --violet-soft: #29233a; --kod-tekst: #6cc49a; --kod-liczba: #e6b25c; --kod-kom: #97a1ad;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 64px; }
+@media (max-width: 640px) { html { scroll-padding-top: 82px; } }
+body { margin: 0; background: var(--bg); color: var(--text); font: 17.5px/1.65 var(--font); }
+a { color: var(--accent); }
+.wrap { max-width: 760px; margin: 0 auto; padding: 0 18px; }
+.top { background: var(--head-bg); color: var(--head-ink); position: sticky; top: 0; z-index: 20; }
+.top .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0 14px; max-width: 1000px; }
+.top a, .top button { color: inherit; text-decoration: none; font: inherit; font-size: .88rem; line-height: 1.4; white-space: nowrap; padding: 11px 2px; }
+/* fokus w przyklejonym pasku nie może przewijać strony: znosi scroll-padding z html */
+.top .bar a, .top .wtr { scroll-margin-top: -100px; }
+.top a:hover, .top a:focus-visible { text-decoration: underline; }
+.top a:focus-visible, .top button:focus-visible { outline: 2px solid var(--head-ink); outline-offset: -3px; }
+.top .brand { font-weight: 600; font-size: .95rem; margin-right: auto; white-space: normal; }
+.top .gora { display: contents; }
+.top .home { border: 1px solid; border-color: color-mix(in srgb, currentColor 45%, transparent); border-radius: 99px; padding: 5px 13px; margin: 5px 0; }
+.top .home:hover { border-color: currentColor; }
+.top .ks { display: flex; gap: 14px; }
+.top .wtr { font-weight: 600; background: none; border: 0; cursor: pointer; }
+.top .wtr::after { content: "▾"; margin-left: .35em; }
+.top .wtr[aria-expanded="true"]::after { content: "▴"; }
+.top .mat { display: flex; gap: 14px; margin-left: auto; }
+/* spis rozdziału: rozwijany z paska (.panel) i stały z prawej na szerokim ekranie (.bok); oba wypełnia skrypt na końcu strony */
+.panel { position: absolute; left: 0; right: 0; top: 100%; background: var(--surface); color: var(--text); border-bottom: 1px solid var(--border); box-shadow: 0 8px 20px rgba(0, 0, 0, .18); max-height: calc(100vh - 100%); max-height: calc(100dvh - 60px); overflow-y: auto; overscroll-behavior: contain; }
+.panel[hidden], .bok { display: none; }
+.panel .wrap { padding-top: 8px; padding-bottom: 14px; }
+.panel ol, .bok ol { list-style: none; margin: 0; padding: 0; }
+.panel ol ol, .bok ol ol { padding-left: 1em; }
+.panel li, .bok li { margin: 0; }
+.panel a, .bok a { display: block; color: var(--text-2); text-decoration: none; white-space: normal; border-left: 3px solid transparent; opacity: 1; }
+.panel a { font-size: .95rem; padding: 9px 10px; }
+.bok a { font-size: .86rem; line-height: 1.35; padding: 4px 8px; }
+.panel > .wrap > ol > li > a, .bok > ol > li > a { font-weight: 600; color: var(--text); }
+.panel a:hover, .bok a:hover { color: var(--accent); text-decoration: underline; }
+.panel a:focus-visible, .bok a:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.panel a[aria-current], .bok a[aria-current] { color: var(--accent); border-left-color: var(--accent); background: var(--accent-soft); font-weight: 600; }
+.panel .mat2 { display: none; }
+.dalej { display: block; background: var(--accent-soft); border: 1px solid var(--accent); border-radius: 8px; padding: 9px 14px; margin: 0 0 1.2em; color: var(--accent); text-decoration: none; }
+.dalej:hover, .dalej:focus-visible { text-decoration: underline; }
+.dalej strong { margin-right: .35em; }
+@media (max-width: 960px) {
+  .js .top .mat { display: none; }
+  .panel .wrap { padding-top: 0; }
+  .panel .mat2 { display: flex; flex-wrap: wrap; gap: 0 6px; position: sticky; top: 0; background: var(--surface); border-bottom: 1px solid var(--border); margin-bottom: 6px; }
+  .panel .mat2 a { color: var(--accent); }
+}
+/* telefon: „Wszystkie wykłady” w pierwszym wierszu paska, który przy czytaniu chowa się u góry (link jest też w panelu) */
+@media (max-width: 640px) {
+  .js .top { top: -40px; }
+  .js .top:has(.gora a:focus-visible) { top: 0; }
+  html:not(.js) .top { position: static; }
+  .top .gora { display: flex; flex: 0 0 100%; justify-content: space-between; align-items: center; height: 40px; }
+  .top .gora .brand { margin-right: 0; padding: 6px 2px; }
+  .js .top .wtr { margin-left: auto; }
+  .panel { max-height: calc(100dvh - 100px); }
+  .panel .mat2 a { font-size: .88rem; }
+  .top .ks a { padding-left: 5px; padding-right: 5px; }
+  .top .ks { gap: 8px; margin-left: -5px; }
+}
+@media (min-width: 1320px) {
+  .js .top .wtr { display: none; }
+  .bok { display: block; position: fixed; top: 72px; left: calc(50% + 404px); width: min(270px, calc(50vw - 424px)); max-height: calc(100vh - 96px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+  .bok .tyt { font-size: .82rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); margin: 0 0 .4em; padding-left: 11px; }
+}
+main.wrap { padding-top: 28px; padding-bottom: 48px; }
+.kicker { font-size: .85rem; color: var(--muted); letter-spacing: .04em; text-transform: uppercase; margin: 0; }
+h1 { font-size: 2rem; line-height: 1.2; margin: .15em 0 .2em; }
+h1 .nr { color: var(--accent); }
+.pod { color: var(--text-2); font-size: 1.12rem; margin: 0 0 1.2em; }
+h2 { font-size: 1.45rem; line-height: 1.3; margin: 2.3em 0 .7em; padding-bottom: .25em; border-bottom: 2px solid var(--accent); }
+h2 .nr, h3 .nr { color: var(--accent); margin-right: .25em; }
+h3 { font-size: 1.15rem; margin: 1.8em 0 .5em; }
+h4 { margin: 1em 0 .3em; font-size: 1rem; }
+p { margin: 0 0 .85em; text-wrap: pretty; }
+ul, ol { margin: 0 0 .85em; padding-left: 1.4em; }
+li { margin: .2em 0; }
+code { font-family: var(--mono); font-size: .88em; background: var(--surface-2); padding: 1px 4px; border-radius: 4px; overflow-wrap: anywhere; }
+pre.kod { background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; overflow-x: auto; margin: .6em 0 1em; }
+pre.kod code { background: none; padding: 0; font-size: .92rem; overflow-wrap: normal; font-variant-ligatures: none; }
+@media (max-width: 640px) { pre.kod code { font-size: .86rem; } }
+pre.kod:has(.ps) { background: none; border: 0; padding: 0; }
+.ps { display: block; width: max-content; font-size: 1rem; color: #1a1a1a; line-height: 1.45; }
+.ps .wc { font-size: 0; } .ps b { font-weight: 800; font-size: 1.06em; }
+.ps .in, .ps .ob, .ps .gl, .ps .wn { display: block; }
+.ps .in { width: max-content; background: var(--b); border-radius: 6px; padding: 5px 14px 5px 12px; box-shadow: inset 0 -2px 0 rgba(0,0,0,.13); }
+.ps .ob { background: var(--b); border-radius: 8px; padding-bottom: 12px; box-shadow: inset 0 -2px 0 rgba(0,0,0,.13); }
+.ps .in + .in, .ps .in + .ob, .ps .ob + .in, .ps .ob + .ob { margin-top: 3px; }
+.ps .gl { padding: 6px 14px 6px 12px; }
+.ps .wn { margin-left: 14px; background: var(--bg); border-radius: 7px 0 0 7px; padding: 4px 0 4px 4px; }
+.ps .petla { --b: #f2b24c; } .ps .war { --b: #c6b3ea; } .ps .instr { --b: #a9cdf0; } .ps .zwr { --b: #9fd9b9; }
+@media print { .ps { print-color-adjust: exact; -webkit-print-color-adjust: exact; } }
+/* przełącznik zapisów algorytmu: Tekst / Klocki / Python */
+.ps .fun { --b: #f3b6c0; }
+.zapisy { margin: 1.3em 0 1.6em; }
+.zapisy pre.kod { margin: 0; } .pst b { font-weight: 800; }
+.zapisy .zt { font-weight: 700; margin: .9em 0 .35em; } .zapisy .zn { margin: .6em 0 0; font-size: .95rem; } .zn code { white-space: nowrap; }
+.zapisy .zak:not([hidden]) { display: inline-flex; gap: 4px; padding: 4px; margin-bottom: 10px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; }
+.zak button { font: inherit; font-size: 1rem; font-weight: 600; color: var(--text-2); background: none; border: 0; border-radius: 8px; min-height: 44px; padding: 0 18px; cursor: pointer; }
+.zak button[aria-selected="true"] { background: var(--accent); color: var(--accent-ink); }
+.zak button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 640px) { .ps { width: fit-content; max-width: 100%; white-space: pre-wrap; } .ps .in { width: fit-content; } }
+@media screen { .zapisy.js .zt, .zapisy.js .zapis:not(.akt) { display: none; } }
+.zapisy.jeden:not(.js) .zapis:not(:last-child), .zapisy.jeden:not(.js) .zt { display: none; }
+@media print { .zapisy .zak:not([hidden]), .zapisy.jeden .zapis:not(:last-child), .zapisy.jeden .zt { display: none; } .zapis { break-inside: avoid; } }
+.kod .ks { color: var(--accent); font-weight: 600; } .kod .kn { color: var(--violet); } .kod .kt { color: var(--kod-tekst); }
+.kod .kl { color: var(--kod-liczba); } .kod .kk { color: var(--kod-kom); }
+.small { font-size: .92rem; }
+.muted { color: var(--muted); }
+.maly { font-size: .9em; color: var(--text-2); }
+.spis { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 10px 16px; margin: 16px 0 8px; }
+.spis summary { cursor: pointer; font-weight: 600; color: var(--accent); }
+.spis > ol { margin: .5em 0 .2em; list-style: none; padding-left: 0; }
+.spis ol ol { font-size: .93rem; margin: .1em 0 .4em; list-style: none; padding-left: 1.6em; }
+.jak { border-left: 3px solid var(--border); padding: 2px 0 2px 14px; font-size: .92rem; color: var(--text-2); margin: 1em 0; }
+.jak p { margin: 0 0 .4em; } .jak p:last-child { margin: 0; }
+/* fragment tekstu odpowiadający jednemu slajdowi; numer slajdu na marginesie */
+.fr { position: relative; }
+.marg { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px 8px; margin: 0 0 .2em; }
+.sl { font-size: .86rem; color: var(--muted); text-decoration: none; white-space: nowrap; border-bottom: 1px dotted var(--muted); }
+.sl:hover, .sl:focus-visible { color: var(--accent); border-color: var(--accent); }
+.rozwl { font-size: .82rem; padding: 1px 8px; border-radius: 99px; background: var(--surface-2); color: var(--muted); font-weight: 600; white-space: nowrap; }
+.plak { font-size: .82rem; padding: 1px 8px; border-radius: 99px; background: var(--violet-soft); color: var(--violet); font-weight: 600; white-space: nowrap; }
+@media (min-width: 1080px) {
+  .marg { position: absolute; right: calc(100% + 20px); top: .35em; width: 150px; flex-direction: column; align-items: flex-end; margin: 0; }
+  .marg .plak { white-space: normal; text-align: right; }
+}
+.ramka { border-left: 4px solid var(--rk); background: var(--rk-soft); border-radius: 0 8px 8px 0; padding: 8px 14px; margin: .9em 0 1.1em; }
+.ramka > :last-child { margin-bottom: 0; }
+.ramka .rl, .akson .rl { color: var(--rk); font-size: .84rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; margin-bottom: .25em; }
+.ramka .rl { display: block; }
+.ramka .rl .rn { text-transform: none; letter-spacing: 0; font-size: .92rem; }
+.ramka.def { --rk: var(--accent); --rk-soft: var(--accent-soft); }
+.ramka.prz { --rk: var(--muted); --rk-soft: var(--surface-2); }
+.ramka.uw { --rk: var(--bad); --rk-soft: var(--bad-soft); }
+.ramka.zas { --rk: var(--violet); --rk-soft: var(--violet-soft); }
+.ramka.most { --rk: var(--good); --rk-soft: var(--good-soft); }
+.ramka.pyt { --rk: var(--amber); --rk-soft: var(--amber-soft); }
+details.odp { margin: .5em 0 .1em; }
+details.odp summary { cursor: pointer; color: var(--amber); font-weight: 600; font-size: .96rem; }
+details.odp > div { color: var(--text-2); font-size: .95rem; margin: .35em 0 .2em; }
+details.odp > div > :last-child { margin-bottom: 0; }
+.teza { text-align: center; font-size: 1.15rem; background: var(--surface-2); border-radius: 8px; padding: 10px; margin: .6em 0 1em; overflow-x: auto; }
+figure { margin: 1em 0 1.2em; }
+figure, .tab, .fr > *, .akson > div { min-width: 0; max-width: 100%; }
+figcaption { font-size: .94rem; color: var(--text-2); margin-top: .4em; }
+figcaption .nr { font-weight: 700; color: var(--text); }
+figure.tabela figcaption { margin: 0 0 .4em; }
+.tab { overflow-x: auto; }
+table { border-collapse: collapse; font-size: .93rem; min-width: 60%; }
+th, td { text-align: left; padding: 5px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { color: var(--accent); border-bottom: 2px solid var(--accent); background: var(--surface-2); }
+td.pr, th.pr { text-align: right; } td.sr, th.sr { text-align: center; }
+td.gl { background: var(--accent); color: #fff; font-weight: 700; border-radius: 4px; }
+.m { white-space: nowrap; }
+.m i, .mblok i { font-family: "Cambria Math", "STIX Two Math", "Times New Roman", serif; font-size: 1.08em; }
+.mt { font-style: normal; }
+.mk { font-family: ui-monospace, "JetBrains Mono", Menlo, Consolas, monospace; font-size: .94em; }
+.nad { display: inline-block; border-top: 1px solid currentColor; line-height: 1.05; padding: 0 .06em; }
+.binom { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; font-size: .78em; line-height: 1.1; margin: 0 .1em; }
+.mblok { text-align: center; margin: .5em 0 .8em; overflow-x: auto; }
+.frac { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; margin: 0 .15em; }
+.frac > span:first-child { border-bottom: 1px solid currentColor; padding: 0 .2em; }
+.frac > span:last-child { padding: 0 .2em; }
+sub, sup { font-size: .72em; }
+.gran { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 .2em 0 .1em; line-height: 1.15; }
+.gran > sub, .gran > sup { position: static; vertical-align: baseline; line-height: 1.2; min-height: 1.2em; white-space: nowrap; }
+.gran > sup { order: -1; }
+.gran > .zn { font-size: 1.5em; line-height: 1; }
+figure.rys > div, figure.rys > img { background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 6px; }
+figure.rys { overflow-x: auto; }
+figure.rys img { display: block; max-width: 100%; height: auto; margin: 0 auto; }
+figure.rys.ilu img { width: 100%; }
+@media (max-width: 560px) { figure.rys:not(.ilu) img { max-width: none; width: 540px; } figure.rys:not(.ilu) figcaption::after { content: " · Przesuń rysunek w bok"; color: var(--muted); } .m { white-space: normal; } }
+img.mimg { vertical-align: baseline; max-width: 100%; object-fit: contain; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) img.mimg { filter: invert(1) hue-rotate(180deg); } }
+:root[data-theme="dark"] img.mimg { filter: invert(1) hue-rotate(180deg); }
+.akson { --rk: var(--accent); display: flex; gap: 12px; align-items: flex-start; font-size: .93rem; color: var(--text-2); margin: 1em 0; }
+.akson > img { flex: none; width: 44px; height: auto; }
+.legmin { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: .5em 0 .2em; }
+.legmin .lm { display: inline-flex; align-items: center; gap: 6px; font-size: .85rem; }
+.legmin .lm img { width: 40px; height: auto; }
+.lm.m-neutralna b { color: var(--accent); } .lm.m-zadowolona b { color: var(--good); } .lm.m-zdziwiona b { color: var(--amber); } .lm.m-ostrzegajaca b { color: var(--bad); }
+.akson.m-zadowolona { --rk: var(--good); } .akson.m-zdziwiona { --rk: var(--amber); } .akson.m-ostrzegajaca { --rk: var(--bad); }
+.akson > div { border: 1px solid var(--border); background: var(--surface); border-radius: 4px 12px 12px 12px; padding: 7px 12px; }
+.cwicz { display: grid; gap: 8px; margin: .8em 0 1em; }
+.karta { display: block; text-decoration: none; color: inherit; border: 1px solid var(--accent); background: var(--accent-soft); border-radius: 8px; padding: 8px 13px; }
+.karta:hover, .karta:focus-visible { border-width: 2px; padding: 7px 12px; }
+.karta .et { display: block; font-size: .82rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--accent); }
+.karta strong { display: block; color: var(--accent); }
+.karta .op { display: block; font-size: .96rem; color: var(--text-2); }
+.karta .meta { display: block; font-size: .88rem; color: var(--muted); margin-top: 2px; }
+a.poj { text-decoration: none; border-bottom: 1px dotted var(--accent); }
+a.poj strong { color: var(--accent); }
+a.wref { text-decoration: none; border-bottom: 1px dotted var(--accent); font-weight: 600; }
+sup.przyp a { text-decoration: none; font-weight: 600; padding: 0 1px; }
+ol.przypisy { font-size: .94rem; color: var(--text-2); }
+ul.moduly li { margin: .35em 0; }
+.stopka { margin-top: 48px; font-size: .88rem; color: var(--muted); }
+.stopka p { margin: 0 0 .35em; }
+.skoki { display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; margin: 0 0 20px; }
+.skoki a { display: flex; flex-direction: column; justify-content: center; min-height: 60px; padding: 8px 14px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); font-size: 1rem; font-weight: 600; line-height: 1.35; text-decoration: none; }
+.skoki a:hover, .skoki a:focus-visible { border-color: var(--accent); background: var(--accent-soft); }
+.skoki .et { font-size: .86rem; font-weight: 400; color: var(--muted); }
+.skoki .pop { grid-column: 1; }
+.skoki .sp { grid-column: 2; text-align: center; }
+.skoki .nast { grid-column: 3; text-align: right; }
+@media (max-width: 480px) { .skoki { gap: 8px; } .skoki a { padding: 8px 10px; font-size: .92rem; } }
+@media (max-width: 360px) {
+  .top .bar { gap: 0 6px; } .top .ks { gap: 0; } .top .bar a, .top .wtr { font-size: .84rem; }
+  .skoki { grid-template-columns: 1fr 1fr; } .skoki .sp { grid-area: 2 / 1 / 3 / 3; min-height: 44px; } .skoki .nast { grid-column: 2; }
+}
+@media (max-width: 560px) { body { font-size: 16.5px; } h1 { font-size: 1.55rem; } h2 { font-size: 1.3rem; } }
+@media print { .top, .bok, .dalej, .skoki, .spis, .cwicz, .marg { display: none; } body { background: #fff; } details.odp { display: none; } }
+/* szata książkowa */
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) { --bg: #fff; --surface-2: #f2f5f9; } }
+:root[data-theme="light"] { --bg: #fff; --surface-2: #f2f5f9; }
+body { font-size: 18.5px; line-height: 1.7; }
+.bok { z-index: 1; }
+p { margin-bottom: 1em; }
+li { margin: .4em 0; }
+main.wrap { padding-top: 0; }
+/* otwarcie rozdziału */
+.otw { position: relative; margin: 0 0 2em; padding: 3.2rem 0 1.6rem; border-image: linear-gradient(var(--accent-soft), var(--bg)) fill 0 / 0 / 0 50vw; }
+.otw .numer { display: block; font-size: 6.2rem; font-weight: 800; line-height: .85; letter-spacing: -.04em; color: var(--accent); margin: .35rem 0 1.1rem -.05em; }
+.otw h1 { font-size: 2.5rem; line-height: 1.15; margin: 0 0 .35em; text-wrap: balance; }
+.otw .pod { font-size: 1.3rem; line-height: 1.45; margin: 0; }
+/* działy i podrozdziały */
+h2 { font-size: 1.75rem; margin: 3.4em 0 1em; padding: .9em 0 0; border-bottom: 0; border-top: 3px solid var(--accent); text-wrap: balance; }
+h2 .nr { margin-right: .45em; font-weight: 800; }
+h3 { font-size: 1.3rem; margin: 2.3em 0 .6em; text-wrap: balance; }
+h2 + .fr h3, h2 + h3 { margin-top: 1.2em; }
+/* ramki: więcej powietrza w środku i dookoła */
+.ramka { padding: 16px 22px 18px; margin: 1.7em 0; border-radius: 0 12px 12px 0; }
+.ramka .rl { margin-bottom: .5em; }
+.ramka.pyt { background: none; border: 1.5px solid var(--rk); border-radius: 12px; padding: 16px 22px; }
+.ramka.pyt .rl { font-size: .92rem; }
+details.odp { margin-top: .9em; }
+/* teza jak cytat wydobyty z tekstu */
+.teza { background: none; border-radius: 0; font-size: 1.4rem; line-height: 1.45; font-weight: 600; color: var(--accent); padding: .9em 1em; margin: 1.6em 0; border-top: 2px solid var(--accent); border-bottom: 2px solid var(--accent); text-wrap: balance; }
+figure { margin: 2em 0; }
+figcaption { margin-top: .7em; }
+th, td { padding: 9px 14px; }
+.akson { margin: 1.7em 0; font-size: 1rem; gap: 16px; }
+.akson > img { width: 64px; }
+.akson > div { padding: 12px 18px; }
+.cwicz { margin: 1.7em 0; gap: 12px; } .karta { padding: 14px 20px; border-radius: 12px; } .karta:hover, .karta:focus-visible { padding: 13px 19px; }
+.teza code { background: none; color: inherit; }
+pre.kod { padding: 16px 18px; margin: 1.3em 0 1.6em; border-radius: 12px; }
+/* kopiowanie kodu w Pythonie: pasek nad kodem */
+.kodr { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; margin: 1.3em 0 1.6em; overflow: hidden; }
+.zapisy .kodr { margin: 0; }
+.kodr pre.kod { background: none; border: 0; border-radius: 0; margin: 0; }
+.kodp { display: flex; justify-content: space-between; align-items: center; padding: 0 6px 0 18px; border-bottom: 1px solid var(--border); font-size: .92rem; line-height: 1.4; color: var(--text-2); user-select: none; -webkit-user-select: none; }
+.kodp button { font: inherit; font-weight: 600; color: var(--accent); background: none; border: 0; border-radius: 8px; min-height: 44px; padding: 0 12px; cursor: pointer; }
+.kodp button:hover { text-decoration: underline; }
+.kodp button:focus-visible { outline: 3px solid var(--accent); outline-offset: -4px; }
+.kods { position: fixed; top: 0; left: 0; width: 1px; height: 1px; margin: 0; padding: 0; border: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+html:not(.js) .kodp { display: none; }
+@media print { .kodp { display: none; } }
+@media (max-width: 560px) { body { font-size: 17.5px; line-height: 1.65; } .otw { padding: 1.8rem 0 1.2rem; } .otw .numer { font-size: 4.4rem; } .otw h1 { font-size: 1.85rem; } .otw .pod { font-size: 1.12rem; } h2 { font-size: 1.45rem; margin-top: 2.6em; } h3 { font-size: 1.2rem; } .ramka, .ramka.pyt { padding: 13px 16px 14px; } .teza { font-size: 1.2rem; } .akson > img { width: 52px; } }
+@media (max-width: 640px) { th, td { padding-left: 6px; padding-right: 6px; } }
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js');</script>
+<header class="top">
+  <div class="wrap bar">
+    <div class="gora">
+      <a class="home" href="../index.html">Wszystkie wykłady</a>
+      <a class="brand" href="#top">Rozdział 14</a>
+    </div>
+    <nav class="ks" aria-label="Rozdziały książki"><a href="w13.html" aria-label="Poprzedni: rozdział 13">← 13</a><a href="index.html">Spis treści</a></nav>
+    <a class="wtr" href="#spis">W tym rozdziale</a>
+    <nav class="mat" aria-label="Materiały do rozdziału 14">
+      <a href="../w14.html#mapa">Mapa pojęć</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap" id="top">
+<div class="otw"><p class="kicker">Wprowadzenie do informatyki · rozdział 14 · dla chętnych</p><span class="numer" aria-hidden="true">14</span>
+<h1>Program wśród ludzi</h1>
+<p class="pod">Skąd się biorą błędy, wypadki z udziałem programu, kod pisany przez AI, interfejsy, które popychają</p>
+</div>
+<div class="jak">
+<p>Ten rozdział jest w całości dla chętnych. Nie ma go na wykładzie ani na sprawdzianie. Pogrubione pojęcia prowadzą do <a href="../w14.html#mapa">mapy pojęć</a>, a „rozdz. 5” w nawiasie do innych rozdziałów.</p>
+<p>Odpowiedzi do zadań są zwinięte: spróbuj najpierw samodzielnie. Przedmowa i spis wszystkich rozdziałów: <a href="index.html">spis treści</a>.</p>
+</div>
+<nav id="spis" aria-label="Spis treści rozdziału">
+<details class="spis">
+<summary>W tym rozdziale</summary>
+<ol><li><a href="#db2"><span class="nr">14.1</span> Skąd się biorą błędy</a><ol><li><a href="#pb2">Program robi to, co napisano</a></li><li><a href="#pb3">Szukanie błędu to małe badanie</a></li></ol></li><li><a href="#db4"><span class="nr">14.2</span> Gdy błąd zabija</a><ol><li><a href="#pb4">Therac-25: osiem sekund</a></li><li><a href="#pb5">Dlaczego nikt tego nie zatrzymał</a></li></ol></li><li><a href="#db6"><span class="nr">14.3</span> Program pisze AI. Co zostaje w głowie?</a><ol><li><a href="#pb6">Szybciej czy mądrzej?</a></li></ol></li><li><a href="#db7"><span class="nr">14.4</span> Interfejs, który Cię popycha</a><ol><li><a href="#pb7">Ciemne wzorce</a></li></ol></li><li><a href="#db8"><span class="nr">14.5</span> Program to część układu</a><ol><li><a href="#pb8">Cztery pytania do każdego programu</a></li></ol></li><li><a href="#literatura">Literatura</a></li><li><a href="#przypisy">Przypisy</a></li></ol>
+</details>
+</nav>
+<div class="fr" id="b1"><p>W tej książce program był zwykle sam. Dostawał dane, wykonywał kroki, zwracał wynik. W życiu nigdy nie jest sam. Ktoś go napisał i coś miał przy tym na myśli. Ktoś go obsługuje i czemuś ufa. Ktoś inny zarabia na tym, co klikniesz.</p><p>Ten rozdział ogląda program razem z ludźmi wokół niego. Zaczyna od autora i jego błędów. Potem opowiada o maszynie medycznej, w której kilka drobnych usterek złożyło się na tragedię. Dalej pyta, ile zostaje w głowie, gdy kod pisze AI. Na końcu pokazuje interfejsy, które działają dokładnie tak, jak zaplanowano, tylko nie dla Twojego dobra.</p><p>Rozdział jest w całości <strong>dla chętnych</strong>. Nic z niego nie pojawi się na sprawdzianie.</p></div>
+<section class="dzial" id="db2"><h2><span class="nr">14.1</span> Skąd się biorą błędy</h2>
+<h3 id="pb2">Program robi to, co napisano</h3>
+<div class="fr" id="b2"><p>Ankieta ma zapisywać zgodę, gdy ktoś wpisze „tak” albo samo „t”. Oto jej fragment:</p><div class="kodr"><div class="kodp"><span>Python</span><button type="button">Kopiuj</button></div><pre class="kod" data-jezyk="python"><code>odpowiedz = <span class="kt">"nie"</span>
+
+<span class="ks">if</span> odpowiedz == <span class="kt">"tak"</span> <span class="ks">or</span> <span class="kt">"t"</span>:
+    <span class="kn">print</span>(<span class="kt">"zapisano zgodę"</span>)     <span class="kk"># zapisano zgodę</span></code></pre></div><p>Program zapisał zgodę osoby, która odmówiła. Po polsku warunek brzmi dobrze: „odpowiedź to tak lub t”. Python czyta go jednak inaczej: „odpowiedź to tak” <strong>albo</strong> „t”. Samo <code>"t"</code> to niepusty napis, a taki liczy się jako prawda. Cały warunek jest więc prawdziwy zawsze. Trzeba napisać <code>odpowiedz in ("tak", "t")</code>.</p><p>Druga osoba w rozmowie domyśliłaby się, o co chodzi. Komputer się nie domyśla. Roy Pea zebrał w 1986 roku błędy początkujących w różnych językach programowania i zauważył, że wiele z nich ma wspólne źródło. Ludzie traktują program jak rozmówcę, który uzupełni braki. Pea nazwał to <strong>superbłędem</strong> (<em>superbug</em>): przekonaniem, że gdzieś w języku programowania kryje się umysł, który rozumie i interpretuje. Wyróżnił trzy jego odmiany.</p><figure class="tabela"><figcaption><span class="nr">Tabela 14.1.</span> Program robi to, co napisano</figcaption><div class="tab"><table><tr><th>odmiana</th><th>ukryte założenie</th><th>przykład</th></tr><tr><td>równoległość</td><td>cały program działa naraz, więc każdy wiersz „pilnuje” swojego warunku</td><td>warunek zapisany przed pętlą ma zadziałać w jej trakcie</td></tr><tr><td>zamiar</td><td>program wie, do czego dąży</td><td>„on chce narysować kwadrat, więc narysuje”</td></tr><tr><td>egocentryzm</td><td>program wie to, co ja</td><td>polecenie „cztery razy naprzód” ma dać kwadrat, choć nikt nie kazał skręcać</td></tr></table></div></figure><p>Pierwszą odmianę łatwo sprawdzić samodzielnie:</p><div class="kodr"><div class="kodp"><span>Python</span><button type="button">Kopiuj</button></div><pre class="kod" data-jezyk="python"><code>bok_a = bok_b = <span class="kl">0</span>
+pole = bok_a * bok_b
+bok_a, bok_b = <span class="kl">3</span>, <span class="kl">4</span>
+<span class="kn">print</span>(pole)          <span class="kk"># 0</span></code></pre></div><p>Pole nie jest wzorem, który czeka na dane. Zostało policzone raz, w drugim wierszu, i nikt go nie poprawił. Arkusz kalkulacyjny zachowałby się inaczej, bo tam formuła przelicza się po każdej zmianie. Kto zaczynał od arkusza, ma więc dobry powód, by się pomylić.</p><div class="ramka uw"><div class="rl">Uwaga — częsty błąd<span class="rn"> — „błędy robią tylko nieuważni”</span></div><p>Błędy opisane przez Peę nie są przypadkowymi literówkami. Wynikają z rozsądnego nawyku: z ludźmi naprawdę można mówić skrótami. Jego uczniowie zresztą nie wierzyli dosłownie, że komputer myśli. Zapytani, zaprzeczali. A potem przewidywali działanie programu tak, jakby myślał.<sup class="przyp"><a href="#przyp1" id="odprzyp1">1</a></sup></p></div><div class="ramka zas"><div class="rl">Zastrzeżenie<span class="rn"> — a czatbot się domyśla</span></div><p>Model językowy rzeczywiście zgaduje, co ktoś miał na myśli, i często trafia. Kod, który napisze, zostanie jednak wykonany dosłownie, tak jak każdy inny. Niedomówienie nie znika. Rozstrzyga je model, zwykle nie mówiąc o tym.</p></div></div>
+<h3 id="pb3">Szukanie błędu to małe badanie</h3>
+<div class="fr" id="b3"><p>Funkcja ma liczyć średni czas reakcji. Dla trzech czasów po 500 ms zwraca 333,3. Gdzie jest błąd? Zanim zaczniesz zmieniać kod na próbę, potraktuj go jak zjawisko, które trzeba wyjaśnić.</p><div class="kodr"><div class="kodp"><span>Python</span><button type="button">Kopiuj</button></div><pre class="kod" data-jezyk="python"><code><span class="ks">def</span> <span class="kn">srednia</span>(czasy):
+    suma = <span class="kl">0</span>
+    <span class="ks">for</span> i <span class="ks">in</span> <span class="kn">range</span>(<span class="kl">1</span>, <span class="kn">len</span>(czasy)):
+        suma += czasy[i]
+    <span class="ks">return</span> suma / <span class="kn">len</span>(czasy)
+
+<span class="kn">print</span>(srednia([<span class="kl">500</span>, <span class="kl">500</span>, <span class="kl">500</span>]))     <span class="kk"># 333.3333333333333</span></code></pre></div><p>Wynik to dwie trzecie poprawnego, więc jeden czas chyba ginie. Który? Możliwe są co najmniej trzy <a class="poj" href="../w14.html#mapa:hipo" title="Mapa pojęć: Hipoteza"><strong>hipotezy</strong></a>. Każda przewiduje, co stanie się dla innych danych:</p><figure class="tabela"><figcaption><span class="nr">Tabela 14.2.</span> Trzy hipotezy i to, co przewidują</figcaption><div class="tab"><table><tr><th>hipoteza</th><th class="sr">[500, 500, 500]</th><th class="sr">[900, 0, 0]</th><th class="sr">[0, 0, 900]</th></tr><tr><td>ginie pierwszy element</td><td class="sr">333,3</td><td class="sr">0</td><td class="sr">300</td></tr><tr><td>ginie ostatni element</td><td class="sr">333,3</td><td class="sr">300</td><td class="sr">0</td></tr><tr><td>dzieli przez o jeden za dużo</td><td class="sr">375</td><td class="sr">225</td><td class="sr">225</td></tr></table></div></figure><p>Pierwsze dane obaliły trzecią hipotezę, ale dwóch pozostałych nie rozróżnią, choćby powtórzyć próbę sto razy. Rozróżnią je drugie. Program zwraca dla nich 0, więc ginie pierwszy element. Pętla zaczyna od 1, a listy w Pythonie numeruje się od 0.</p><p><strong>Dobry test to taki, w którym różne hipotezy przewidują różne wyniki.</strong> Tak samo planuje się eksperyment.</p><div class="ramka most"><div class="rl">Psychologia ↔ informatyka<span class="rn"> — szukamy potwierdzeń</span></div><p>Peter Wason podał w 1960 roku 29 osobom trójkę liczb zgodną z pewną regułą i pozwolił sprawdzać własne trójki. Tylko 6 osób doszło do właściwej reguły bez podania wcześniej błędnej. Większość sprawdzała przykłady pasujące do własnego pomysłu. Każde „tak, pasuje” zwiększało pewność, a nie mówiło, czy pomysł nie jest za wąski. Przy szukaniu błędu działa ta sama pokusa: uruchomić program jeszcze raz na danych, na których już działał.</p></div><p>Gdy program jest długi, pytanie brzmi raczej <strong>gdzie</strong> niż <strong>co</strong>. Pomaga wyszukiwanie binarne z rozdziału 6. Wypisz wartości w połowie programu. Jeśli są dobre, błąd siedzi dalej, a jeśli złe, wcześniej. Tysiąc wierszy sprawdzisz w ok. 10 krokach, o ile wartości raz zepsute takie już zostają. To szukanie jest zresztą najtrudniejsze. W badaniach Irvina Katza i Johna Andersona studenci zwykle umieli poprawić błędny wiersz, kiedy już go znaleźli. Kłopot sprawiało im znalezienie.<sup class="przyp"><a href="#przyp2" id="odprzyp2">2</a></sup></p><div class="ramka pyt" id="zad14-1"><div class="rl">Zadanie 14.1</div><p>Program liczy średnią z ankiety w skali od 1 do 5. Brak odpowiedzi zapisano jako 0. Podejrzewasz, że zera wliczają się do średniej. Jakie dane wpiszesz, żeby to sprawdzić?</p><details class="odp"><summary>Odpowiedź</summary><div><p>Same dane typowe nie wystarczą. Jeśli wszystkie wyniki są między 1 a 5, obie wersje dadzą to samo. Trzeba danych, dla których hipotezy przewidują co innego, np. jednej odpowiedzi 0 (czyli „brak odpowiedzi”) wśród piątek: [5, 5, 0]. Jeśli program liczy zera jako odpowiedzi, wyjdzie ok. 3,33, a jeśli je pomija, wyjdzie 5.</p></div></details></div></div>
+</section>
+<section class="dzial" id="db4"><h2><span class="nr">14.2</span> Gdy błąd zabija</h2>
+<h3 id="pb4">Therac-25: osiem sekund</h3>
+<div class="fr" id="b4"><p>Therac-25 był akceleratorem do radioterapii. Leczył na dwa sposoby: słabszą wiązką elektronów albo promieniowaniem X. Do wytworzenia promieniowania X potrzebna była wiązka wielokrotnie silniejsza, przed którą ustawiano metalową tarczę. Całość ustawiał komputer. Między czerwcem 1985 a styczniem 1987 sześć osób dostało ogromne przedawkowanie. Co najmniej trzy z nich zmarły z jego powodu.</p><p>Marzec 1986, Tyler w Teksasie. Operatorka wpisuje dane i z rozpędu wybiera promieniowanie X zamiast elektronów. Zauważa pomyłkę, wraca kursorem, poprawia literę, zatwierdza resztę pól. Zajmuje to mniej niż osiem sekund, bo ma dużą wprawę. Ekran pokazuje poprawne dane i komunikat, że wiązka jest gotowa.</p><p>Maszyna gotowa nie była. Po zakończeniu wpisywania program zaczynał ustawiać magnesy, co trwało ok. ośmiu sekund, i w tym czasie nie zauważał poprawek. Część programu pracowała już na nowych danych, a część na starych. Pacjent miał dostać 180 radów. Późniejsze szacunki mówią o 16 500 do 25 000, czyli mniej więcej sto razy więcej.</p><figure class="rys ilu"><img src="rys/w14-6b3117dc4d.svg" alt="Dwie osie czasu. Na górnej operatorka zatwierdza dane, poprawia X na E i znów zatwierdza, wszystko przed upływem ośmiu sekund. Na dolnej program przez osiem sekund ustawia magnesy i nie sprawdza zmian." width="700" height="309" decoding="async"><figcaption><span class="nr">Rysunek 14.1.</span> Dwie czynności naraz. Poprawka zmieściła się w oknie, w którym nikt na nią nie patrzył.</figcaption></figure><p>Taki błąd nazywa się <a class="poj" href="../w14.html#mapa:wyscig" title="Mapa pojęć: Wyścig"><strong>wyścigiem</strong></a> (<em>race condition</em>): wynik zależy od tego, która z dwóch równoczesnych czynności skończy pierwsza. Z rozdziału 11 wiesz, że procesy działają na przemian, a ich kolejność trudno przewidzieć. Dlatego wyścig potrafi się ukrywać latami. Gdy operator poprawia dane powoli, wszystko działa. Producent nie umiał początkowo odtworzyć usterki. Udało się to dopiero fizykowi szpitala i operatorce, gdy ćwiczyli wpisywanie coraz szybciej.</p><p>Inny wypadek, w Yakima, miał inną przyczynę. Program przechowywał w jednym bajcie licznik, który miał mówić, czy trzeba sprawdzić ustawienie maszyny. Zero oznaczało „nie trzeba”. Licznik zwiększano o 1 przy każdym przejściu:</p><div class="kodr"><div class="kodp"><span>Python</span><button type="button">Kopiuj</button></div><pre class="kod" data-jezyk="python"><code>licznik = <span class="kl">0</span>
+pominiete = []
+<span class="ks">for</span> przejscie <span class="ks">in</span> <span class="kn">range</span>(<span class="kl">1</span>, <span class="kl">1001</span>):
+    licznik = (licznik + <span class="kl">1</span>) % <span class="kl">256</span>      <span class="kk"># jeden bajt: po 255 wraca do 0</span>
+    <span class="ks">if</span> licznik == <span class="kl">0</span>:
+        pominiete.append(przejscie)    <span class="kk"># „nie trzeba sprawdzać”</span>
+<span class="kn">print</span>(pominiete)     <span class="kk"># [256, 512, 768]</span></code></pre></div><p>To przepełnienie z rozdziału 3. Co 256. przejście kontrola znikała. Jeśli operator nacisnął przycisk akurat wtedy, wiązka ruszała mimo złego ustawienia. Poprawka była krótka: zamiast dodawać 1, wpisywać stałą wartość różną od zera.<sup class="przyp"><a href="#przyp3" id="odprzyp3">3</a></sup></p></div>
+<h3 id="pb5">Dlaczego nikt tego nie zatrzymał</h3>
+<div class="fr" id="b5"><p>Łatwo powiedzieć: winny był błąd w programie. Nancy Leveson i Clark Turner pokazali, że to za mało. Najlepszy dowód stał w innych szpitalach. Starszy model, Therac-20, miał <strong>ten sam błąd</strong>. Tam kończyło się na przepalonych bezpiecznikach, bo osobne układy elektryczne nie pozwalały włączyć wiązki przy złym ustawieniu. W Therac-25 producent z części takich zabezpieczeń zrezygnował, bo miał ich pilnować program.</p><figure class="rys ilu"><img src="rys/w14-eba8e16212.svg" alt="Górny rząd, Therac-20: błąd w programie trafia na zabezpieczenie sprzętowe i kończy się przepalonym bezpiecznikiem. Dolny rząd, Therac-25: ten sam błąd, zabezpieczenia brak, przedawkowanie." width="700" height="286" decoding="async"><figcaption><span class="nr">Rysunek 14.2.</span> Ten sam błąd, inny system.</figcaption></figure><p>Zabrakło nie tylko sprzętu. Obejrzyj cały układ tak, jak w rozdziale 1: części, powiązania i to, co między nimi krąży.</p><figure class="tabela"><figcaption><span class="nr">Tabela 14.3.</span> Therac-25 jako system: gdzie wypadek można było zatrzymać</figcaption><div class="tab"><table><tr><th>część systemu</th><th>co zawiodło</th></tr><tr><td>program</td><td>pisała go jedna osoba, dokumentacji było mało, a poszczególnych części prawie nie testowano osobno</td></tr><tr><td>komunikat</td><td>ekran pokazał „Malfunction 54”, a instrukcja w szpitalu nie wyjaśniała, co to znaczy</td></tr><tr><td>obsługa</td><td>awarie zdarzały się często i zwykle nic z nich nie wynikało, więc klawisz P, czyli „kontynuuj”, stał się odruchem</td></tr><tr><td>producent</td><td>odpowiadał, że maszyna nie może przedawkować, a analiza ryzyka pominęła program</td></tr><tr><td>obieg informacji</td><td>szpitale długo nie wiedziały o wypadkach w innych miejscach</td></tr></table></div></figure><p>Wiersz o obsłudze znasz z rozdziału 5. Gdy prawie wszystkie alarmy są fałszywe, człowiek przestaje na nie reagować, i trudno mieć o to pretensje. Operatorka w Tyler po pierwszym komunikacie nacisnęła P, tak jak wiele razy wcześniej. Maszyna oddała drugi strzał.</p><figure class="rys ilu"><img src="rys/w14-981d6bfe95.svg" alt="Pętla wzmacniająca: częste niegroźne alarmy, nawyk naciskania P, nikt nie zgłasza awarii, przyczyny nikt nie usuwa i alarmy zostają." width="700" height="292" decoding="async"><figcaption><span class="nr">Rysunek 14.3.</span> Pętla, która wyłącza ostrzeżenia, choć nikt ich nie wyłączył.</figcaption></figure><p>Autorzy wyciągnęli z tego wniosek ważniejszy niż którykolwiek błąd: <a class="poj" href="../w14.html#mapa:bezp" title="Mapa pojęć: Bezpieczeństwo"><strong>bezpieczeństwo jest cechą systemu, w którym program działa, a nie samego programu</strong></a>. Naprawianie usterek po jednej nie rozwiązało kłopotu, bo zawsze mogła znaleźć się następna.</p><div class="ramka uw"><div class="rl">Uwaga — częsty błąd<span class="rn"> — „działał tysiące razy, więc jest bezpieczny”</span></div><p>Niezawodny i bezpieczny to nie to samo. Therac-25 zwykle leczył poprawnie, a program działał bez wypadku w setkach zabiegów. Tysiąc udanych prób mówi niewiele o rzadkiej sytuacji, której w nich nie było, np. o kimś, kto pisze szybciej niż testerzy.<sup class="przyp"><a href="#przyp4" id="odprzyp4">4</a></sup></p></div><div class="ramka pyt" id="zad14-2"><div class="rl">Zadanie 14.2</div><p>W szpitalnym programie znaleziono błąd, który przestawiał dawki leku. Poprawiono go w godzinę. Dyrekcja uznaje sprawę za zamkniętą. O co jeszcze zapytasz?</p><details class="odp"><summary>Odpowiedź</summary><div><p>Usunięcie jednego błędu nie wystarczy, bo nie wiadomo, ile jeszcze ich jest. Tak było z Therakiem: po poprawce dotyczącej kursora zdarzył się wypadek z zupełnie innej przyczyny. Trzeba pytać, co zatrzyma skutki następnego błędu, którego jeszcze nie znamy: niezależne zabezpieczenie, zrozumiały komunikat, który nie pozwala po prostu iść dalej, zgłaszanie niegroźnych awarii i ktoś, kto je zbiera.</p></div></details></div></div>
+</section>
+<section class="dzial" id="db6"><h2><span class="nr">14.3</span> Program pisze AI. Co zostaje w głowie?</h2>
+<h3 id="pb6">Szybciej czy mądrzej?</h3>
+<div class="fr" id="b6"><p>Coraz częściej autorem kodu nie jest człowiek. Człowiek prosi, czyta i zatwierdza. Skoro jednak ma zatwierdzać, musi rozumieć. Czy zrozumie, jeśli sam nie pisał?</p><p>Judy Shen i Alex Tamkin sprawdzili to w eksperymencie. Wzięły w nim udział 52 osoby, które znały Pythona, ale nie znały pewnej biblioteki. Każda dostała dwa zadania z jej użyciem i najwyżej 35 minut. Połowa, wybrana losowo, mogła korzystać z asystenta AI. Potem wszyscy pisali test, już bez pomocy.</p><ul><li><strong>Wiedza.</strong> Grupa z AI miała w teście wynik niższy średnio o ok. 15 punktów procentowych. Największa różnica dotyczyła pytań o znajdowanie błędów.</li><li><strong>Czas.</strong> Grupa z AI skończyła średnio trochę szybciej, ale różnica mieściła się w granicach przypadku. Część osób straciła zysk na układanie pytań.</li></ul><p>Ważniejsze od średniej okazało się to, <strong>jak</strong> ktoś korzystał z pomocy. Autorzy obejrzeli nagrania ekranów i wyróżnili sześć sposobów. Trzy z nich:</p><figure class="tabela"><figcaption><span class="nr">Tabela 14.4.</span> Trzy z sześciu sposobów pracy z AI</figcaption><div class="tab"><table><tr><th>sposób</th><th class="sr">ile osób</th><th class="sr">wynik testu</th><th class="sr">czas</th></tr><tr><td>całość pisze AI</td><td class="sr">4</td><td class="sr">39%</td><td class="sr">19,5 min</td></tr><tr><td>AI poprawia błędy, raz po raz</td><td class="sr">4</td><td class="sr">24%</td><td class="sr">31 min</td></tr><tr><td>tylko pytania o pojęcia, kod własny</td><td class="sr">7</td><td class="sr">65%</td><td class="sr">22 min</td></tr></table></div></figure><figure class="rys ilu"><img src="rys/w14-7e1a53d250.svg" alt="Wykres słupkowy wyników testu dla sześciu sposobów pracy z AI. Trzy najniższe: 24, 35 i 39 procent. Trzy najwyższe: 65, 68 i 86 procent." width="700" height="343" decoding="async"><figcaption><span class="nr">Rysunek 14.4.</span> Wynik testu w sześciu grupach korzystających z AI. Zielone sposoby łączy jedno: ktoś próbował zrozumieć.</figcaption></figure><p>Najlepszy wynik, 86%, miały osoby, które brały gotowy kod, a potem dopytywały, dlaczego działa. Z zewnątrz ich praca wyglądała prawie tak samo jak u tych, którzy oddali wszystko. Różniło je kilka pytań na końcu.</p><div class="ramka zas"><div class="rl">Zastrzeżenie<span class="rn"> — małe grupy i strona zainteresowana</span></div><p>W najlepszej grupie były <strong>dwie</strong> osoby, a w żadnej nie było więcej niż siedem. Sposobu pracy nikt nie losował, więc nie wiadomo, czy to pytania dały wiedzę, czy pytali ci, którzy i tak lepiej się uczą. Losowy był tylko dostęp do AI, i tylko o nim badanie mówi mocno. Trwało przy tym około godziny i dotyczyło jednej biblioteki. To praca przed recenzją, a powstała w firmie Anthropic, która sama sprzedaje takiego asystenta.<sup class="przyp"><a href="#przyp5" id="odprzyp5">5</a></sup></p></div><p>Z tego jednego badania nie wynika, że z AI nie warto korzystać. Wynika pytanie, które warto sobie zadać przed każdą prośbą: <a class="poj" href="../w14.html#mapa:umiej" title="Mapa pojęć: Umiejętność"><strong>potrzebuję wyniku czy umiejętności?</strong></a> Jeśli umiejętności, zostaw sobie tę część, której chcesz się nauczyć. Poproś o wyjaśnienie zamiast rozwiązania, przewidź wynik, zanim uruchomisz kod, i spróbuj samodzielnie znaleźć błąd, zanim wkleisz komunikat.</p><div class="ramka pyt" id="zad14-3"><div class="rl">Zadanie 14.3</div><p>Uczysz się robić wykresy w Pythonie. Która prośba do AI zostawi Ci w głowie najwięcej: „zrób wykres z tych danych”, „wyjaśnij, czym różni się histogram od wykresu słupkowego i kiedy użyć którego” czy „popraw ten błąd”? Kiedy mimo to wybierzesz pierwszą?</p><details class="odp"><summary>Odpowiedź</summary><div><p>Druga. Pierwsza prośba oddaje modelowi całą pracę i nie zostawia śladu w głowie. W trzeciej model szuka błędu za Ciebie, a w badaniu właśnie przy pytaniach o znajdowanie błędów różnica była największa. Druga prośba zostawia Ci decyzję i sprawdzenie. Jeśli liczy się tylko gotowy wykres na jutro, pierwsza też jest rozsądna. Trzeba tylko wiedzieć, że wtedy masz wykres, a nie umiejętność.</p></div></details></div></div>
+</section>
+<section class="dzial" id="db7"><h2><span class="nr">14.4</span> Interfejs, który Cię popycha</h2>
+<h3 id="pb7">Ciemne wzorce</h3>
+<div class="fr" id="b7"><p>Do tej pory program zawodził, bo robił coś, czego nikt nie chciał. Teraz odwrotnie: program działa bez zarzutu, a mimo to coś jest nie tak. Oto licznik promocji w sklepie internetowym:</p><div class="kodr"><div class="kodp"><span>Python</span><button type="button">Kopiuj</button></div><pre class="kod" data-jezyk="python"><code>zostalo = <span class="kl">3600</span>                 <span class="kk"># sekundy do końca „okazji”</span>
+
+<span class="ks">def</span> <span class="kn">tik</span>():
+    <span class="ks">global</span> zostalo
+    zostalo -= <span class="kl">1</span>
+    <span class="ks">if</span> zostalo == <span class="kl">0</span>:
+        zostalo = <span class="kl">3600</span>         <span class="kk"># okazja zaczyna się od nowa</span></code></pre></div><p>Nie ma tu błędu. Jest kłamstwo: oferta nigdy się nie kończy. Taki interfejs, zaprojektowany tak, żeby skłonić Cię do decyzji korzystnej dla kogoś innego, nazywa się <strong>ciemnym wzorcem</strong> (<em>dark pattern</em>).</p><p>Arunesh Mathur ze współpracownikami napisał w 2019 roku program, który odwiedził ok. 11 tysięcy sklepów i ok. 53 tysięcy stron z produktami. Znalazł 1818 przykładów w co dziewiątym sklepie. Podzielili je na siedem kategorii:</p><figure class="tabela"><figcaption><span class="nr">Tabela 14.5.</span> Siedem kategorii ciemnych wzorców w sklepach (Mathur i in. 2019)</figcaption><div class="tab"><table><tr><th>kategoria</th><th>przykład</th></tr><tr><td>przemycanie</td><td>w koszyku pojawia się ubezpieczenie, o które nikt nie prosił</td></tr><tr><td>pośpiech</td><td>zegar odlicza koniec promocji</td></tr><tr><td>odwracanie uwagi</td><td>przycisk odmowy brzmi „Nie, wolę przepłacać”</td></tr><tr><td>dowód społeczny</td><td>„Ania z Poznania właśnie to kupiła”</td></tr><tr><td>niedobór</td><td>„Zostały tylko 2 sztuki!”</td></tr><tr><td>utrudnianie</td><td>zapis jednym kliknięciem, rezygnacja tylko przez telefon</td></tr><tr><td>wymuszanie</td><td>bez założenia konta nie da się dokończyć zakupu</td></tr></table></div></figure><p>Zegar czy informacja o małym zapasie mogą być prawdziwe. Badacze sprawdzili więc, co dzieje się po czasie. Ze 393 zegarów 157, czyli ok. 40%, odliczało do niczego: oferta trwała dalej. Niektóre sklepy nie pisały tego same, bo gotowe komunikaty o rzekomych zakupach dostarczały im zewnętrzne firmy.<sup class="przyp"><a href="#przyp6" id="odprzyp6">6</a></sup></p><figure class="rys ilu"><img src="rys/w14-74042e5b07.svg" alt="Okno sklepu z trzema chwytami: zegar odliczający czas, duży przycisk z napisem Biorę i mały szary napis Nie, wolę przepłacać. Obok ostrzegający Akson." width="700" height="303" decoding="async"><figcaption><span class="nr">Rysunek 14.5.</span> Trzy chwyty w jednym oknie: pośpiech, wielkość przycisku i zawstydzanie.</figcaption></figure><div class="ramka most"><div class="rl">Psychologia ↔ informatyka<span class="rn"> — te same mechanizmy, inny cel</span></div><p>Każda kategoria korzysta z czegoś, co psychologia opisała wcześniej: niechęci do straty, siły ustawień domyślnych, skłonności do robienia tego, co inni. Tych samych mechanizmów używają wyłudzenia z rozdziału 12. Wiedza o nich nie jest ani dobra, ani zła. Domyślnie zaznaczona kopia zapasowa też korzysta z tego, że ludzie rzadko zmieniają ustawienia. Różnica leży w tym, <strong>komu</strong> służy domyślny wybór i czy łatwo z niego zrezygnować.</p></div><p>Czy to działa? Jamie Luguri i Lior Strahilevitz zaproponowali niemal dwóm tysiącom dorosłych z USA płatną, wątpliwą ochronę danych. Uczestnicy sądzili, że oferta jest prawdziwa. Zwykłe okno z pytaniem przekonało 11% osób, okno z łagodnymi ciemnymi wzorcami 26%, a z agresywnymi 42%. Agresywne wzorce rozzłościły ludzi, <strong>łagodne nie</strong>. Te drugie są więc groźniejsze, niż wyglądają: działają, a mało kto ma pretensje. Na łagodne częściej dawały się namówić osoby gorzej wykształcone.<sup class="przyp"><a href="#przyp7" id="odprzyp7">7</a></sup></p><p>Prawo zaczyna to dostrzegać. Unijny akt o usługach cyfrowych zakazuje platformom internetowym projektować interfejsy tak, by zwodziły użytkowników albo nimi manipulowały. Stosuje się go od 17 lutego 2024 roku. Nie obejmuje jednak wszystkiego: o zwykłych sklepach i o zgodach na przetwarzanie danych rozstrzygają głównie inne przepisy, m.in. o nieuczciwych praktykach handlowych i RODO.<sup class="przyp"><a href="#przyp8" id="odprzyp8">8</a></sup></p><div class="ramka pyt" id="zad14-4"><div class="rl">Zadanie 14.4</div><p>Projektujesz stronę zapisów na warsztaty. Zamawiający prosi o trzy rzeczy: napis „zostały 2 miejsca”, zaznaczoną z góry zgodę na newsletter i rezygnację tylko telefoniczną. Na co się zgodzisz i pod jakim warunkiem?</p><details class="odp"><summary>Odpowiedź</summary><div><p>Ocena zależy od dwóch rzeczy: czy informacja jest prawdziwa i czy obie drogi są równie łatwe. „Zostały 2 sztuki” jest w porządku, jeśli to stan magazynu. Domyślnie zaznaczony newsletter wykorzystuje to, że mało kto zmienia ustawienia. Rezygnacja przez telefon przy zapisie jednym kliknięciem to utrudnianie. Dobry test: czy projektant byłby gotów powiedzieć użytkownikowi, po co to zrobił?</p></div></details></div></div>
+</section>
+<section class="dzial" id="db8"><h2><span class="nr">14.5</span> Program to część układu</h2>
+<h3 id="pb8">Cztery pytania do każdego programu</h3>
+<div class="fr" id="b8"><p>Każda część tego rozdziału opowiadała o innym człowieku stojącym obok programu. Z każdej zostaje jedno pytanie:</p><ol><li><strong>Autor</strong>: co było na myśli, a co naprawdę napisano?</li><li><strong>Obsługa</strong>: co się stanie, gdy program się pomyli, i kto albo co to zatrzyma?</li><li><strong>Uczeń</strong>: potrzebuję wyniku czy umiejętności?</li><li><strong>Projektant</strong>: komu służy to, co podsuwa ekran?</li></ol><p>Żadne z nich nie dotyczy samego kodu. Program można sprawdzić wiersz po wierszu i nie znaleźć odpowiedzi na ani jedno, bo leżą one w powiązaniach między programem a ludźmi. Do nich potrzebna jest i informatyka, i psychologia.</p></div>
+</section>
+<section class="dzial" id="literatura"><h2>Literatura</h2>
+<h4>Na początek</h4><ul><li>N. G. Leveson, C. S. Turner, <em>An investigation of the Therac-25 accidents</em>, Computer 26(7), 1993, s. 18–41.</li><li>A. Mathur i in., <em>Dark patterns at scale: findings from a crawl of 11K shopping websites</em>, 2019 (dostępne też jako arXiv:1907.07032).</li></ul><h4>Głębiej</h4><ul><li>R. D. Pea, <em>Language-independent conceptual „bugs” in novice programming</em>, Journal of Educational Computing Research 2(1), 1986, s. 25–36.</li><li>J. H. Shen, A. Tamkin, <em>How AI impacts skill formation</em>, 2026, arXiv:2601.20245.</li></ul><p>Źródła ze wszystkich rozdziałów zbiera <a href="literatura.html">spis literatury</a>, a pojęcia i osoby <a href="indeks.html">indeks</a>.</p>
+</section>
+<section class="dzial" id="przypisy"><h2>Przypisy</h2>
+<ol class="przypisy"><li id="przyp1">R. D. Pea, <em>Language-independent conceptual „bugs” in novice programming</em>, Journal of Educational Computing Research 2(1) (1986), s. 25–36. To przegląd przykładów, a nie pomiar, jak częsty jest każdy błąd. <a href="#odprzyp1" aria-label="Wróć do tekstu">↩</a></li><li id="przyp2">P. C. Wason, <em>On the failure to eliminate hypotheses in a conceptual task</em>, Quarterly Journal of Experimental Psychology 12(3) (1960), s. 129–140; I. R. Katz, J. R. Anderson, <em>Debugging: an analysis of bug-location strategies</em>, Human-Computer Interaction 3(4) (1987), s. 351–399. <a href="#odprzyp2" aria-label="Wróć do tekstu">↩</a></li><li id="przyp3">N. G. Leveson, C. S. Turner, <em>An investigation of the Therac-25 accidents</em>, Computer 26(7) (1993), s. 18–41. Kod w Pythonie to uproszczony model, oryginał napisano w asemblerze. <a href="#odprzyp3" aria-label="Wróć do tekstu">↩</a></li><li id="przyp4">N. G. Leveson, C. S. Turner, <em>An investigation of the Therac-25 accidents</em>, Computer 26(7) (1993), s. 18–41. Pętla na rysunku to nasze podsumowanie ich opisu. <a href="#odprzyp4" aria-label="Wróć do tekstu">↩</a></li><li id="przyp5">J. H. Shen, A. Tamkin, <em>How AI impacts skill formation</em>, arXiv:2601.20245 (2026, wersja 3), praca przed recenzją. <a href="#odprzyp5" aria-label="Wróć do tekstu">↩</a></li><li id="przyp6">A. Mathur i in., <em>Dark patterns at scale: findings from a crawl of 11K shopping websites</em>, Proceedings of the ACM on Human-Computer Interaction 3 (CSCW), art. 81 (2019). Program szukał tylko wzorców zapisanych tekstem, więc wynik jest dolnym oszacowaniem. Przykłady w tabeli są nasze. <a href="#odprzyp6" aria-label="Wróć do tekstu">↩</a></li><li id="przyp7">J. Luguri, L. J. Strahilevitz, <em>Shining a light on dark patterns</em>, Journal of Legal Analysis 13(1) (2021), s. 43–109. Nikt naprawdę nie zapłacił, a uczestnikom wyjaśniono to na koniec. <a href="#odprzyp7" aria-label="Wróć do tekstu">↩</a></li><li id="przyp8">Rozporządzenie Parlamentu Europejskiego i Rady (UE) 2022/2065 (akt o usługach cyfrowych), art. 25: <a href="https://eur-lex.europa.eu/eli/reg/2022/2065/oj">eur-lex.europa.eu</a>. Stan na grudzień 2026. <a href="#odprzyp8" aria-label="Wróć do tekstu">↩</a></li></ol>
+</section>
+<footer class="stopka">
+<nav class="skoki" aria-label="Przejście między rozdziałami"><a class="pop" href="w13.html"><span class="et">← Poprzedni</span>Rozdział 13</a><a class="sp" href="index.html">Spis treści</a><a class="nast" href="literatura.html"><span class="et">Dalej →</span>Spis literatury</a></nav>
+<p><a href="../w14.html#mapa">Mapa pojęć do rozdziału 14</a> · <a href="../index.html">Wszystkie wykłady</a></p>
+<p>Błąd albo niejasność w tekście? Zgłoś je prowadzącemu.</p>
+</footer>
+</main>
+<script>
+(() => {
+  const zrodlo = document.querySelector('.spis > ol'), top = document.querySelector('.top');
+  const link = document.querySelector('.wtr');
+  if (!zrodlo || !top || !link) return;
+
+  // panel rozwijany z paska
+  const guzik = document.createElement('button');
+  guzik.type = 'button'; guzik.className = 'wtr'; guzik.textContent = link.textContent;
+  guzik.setAttribute('aria-expanded', 'false'); guzik.setAttribute('aria-controls', 'panel');
+  link.replaceWith(guzik);
+  const panel = document.createElement('nav');
+  panel.id = 'panel'; panel.className = 'panel'; panel.hidden = true;
+  panel.setAttribute('aria-label', 'W tym rozdziale');
+  const srodek = document.createElement('div'); srodek.className = 'wrap';
+  const mat = document.createElement('div'); mat.className = 'mat2';
+  document.querySelectorAll('.top .mat a, .top .home').forEach(a => { const k = a.cloneNode(true); k.removeAttribute('class'); mat.append(k); });
+  srodek.append(mat, zrodlo.cloneNode(true)); panel.append(srodek); guzik.after(panel);
+
+  // spis z boku (widoczny od 1320 px)
+  const bok = document.createElement('nav');
+  bok.className = 'bok'; bok.setAttribute('aria-label', 'Spis rozdziału z boku');
+  const tyt = document.createElement('p'); tyt.className = 'tyt'; tyt.textContent = 'W tym rozdziale';
+  bok.append(tyt, zrodlo.cloneNode(true)); top.after(bok);
+
+  const pozycje = [...zrodlo.querySelectorAll('a')].map(a => {
+    const id = a.getAttribute('href').slice(1);
+    const linki = [panel, bok].map(m => m.querySelector('ol a[href="#' + id + '"]'));
+    return { el: document.getElementById(id), linki };
+  }).filter(p => p.el);
+  let teraz = null;
+
+  // „Czytaj dalej”: ostatni podrozdział, w którym czytelnik spędził chwilę; tylko w pamięci tej przeglądarki
+  const KLUCZ = 'wdi-ksiazka', NR = location.pathname.match(/w(\d\d)\.html$/)?.[1];
+  const wczytaj = () => { try { return JSON.parse(localStorage.getItem(KLUCZ)) || {}; } catch { return {}; } };
+  const zapisz = id => { try { const z = wczytaj(); localStorage.setItem(KLUCZ, JSON.stringify({ ostatni: NR, miejsca: { ...z.miejsca, [NR]: id } })); } catch { /* pamięć niedostępna */ } };
+  let zegar = 0;
+  const zapamietaj = () => {
+    clearTimeout(zegar);
+    if (!NR || !teraz || ['literatura', 'przypisy'].includes(teraz.el.id)) return;
+    const id = teraz.el.id;
+    zegar = setTimeout(() => zapisz(id), 3000);
+  };
+  const miejsce = pozycje.find((p, k) => k > 0 && p.el.id === wczytaj().miejsca?.[NR]);
+  if (miejsce && !location.hash) {
+    const a = document.createElement('a'), b = document.createElement('strong');
+    const dzial = miejsce.linki[1].parentElement.parentElement.closest('li')?.querySelector('.nr')?.textContent;
+    a.className = 'dalej'; a.href = '#' + miejsce.el.id; b.textContent = 'Czytaj dalej od: ';
+    a.append(b, (dzial ? dzial + ' · ' : '') + miejsce.linki[1].textContent);
+    document.querySelector('.pod').after(a);
+  }
+
+  // przewija tylko sam spis, nigdy stronę
+  const pokaz = (menu, a) => {
+    if (!a || !menu.clientHeight) return;
+    const m = menu.getBoundingClientRect(), r = a.getBoundingClientRect();
+    if (r.top < m.top + 30 || r.bottom > m.bottom - 30) menu.scrollTop += r.top - m.top - menu.clientHeight / 2;
+  };
+  const zaznacz = () => {
+    const prog = top.getBoundingClientRect().bottom + 60;
+    let i = -1;
+    pozycje.forEach((p, k) => { if (p.el.getBoundingClientRect().top <= prog) i = k; });
+    // na samym dole krótkie działy nie dojadą pod pasek: wybrany w spisie ma pierwszeństwo, potem ostatni
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) {
+      const wybrany = pozycje.findIndex(p => '#' + p.el.id === location.hash);
+      i = wybrany > i ? wybrany : pozycje.length - 1;
+    }
+    const nowy = i < 0 ? null : pozycje[i];
+    if (nowy === teraz) return;
+    if (teraz) teraz.linki.forEach(a => a.removeAttribute('aria-current'));
+    teraz = nowy;
+    if (teraz) { teraz.linki.forEach(a => a.setAttribute('aria-current', 'location')); pokaz(bok, teraz.linki[1]); }
+    zapamietaj();
+  };
+  let czeka = false;
+  const zaplanuj = () => { if (!czeka) { czeka = true; requestAnimationFrame(() => { czeka = false; zaznacz(); }); } };
+  addEventListener('scroll', zaplanuj, { passive: true });
+  addEventListener('resize', zaplanuj);
+  addEventListener('hashchange', zaplanuj);
+
+  const ustaw = otwarty => {
+    panel.hidden = !otwarty; guzik.setAttribute('aria-expanded', String(otwarty));
+    if (otwarty) { zaznacz(); if (teraz) pokaz(panel, teraz.linki[0]); }
+  };
+  guzik.addEventListener('click', () => ustaw(panel.hidden));
+  panel.addEventListener('click', e => { if (e.target.closest('a')) ustaw(false); });
+  document.addEventListener('click', e => { if (!panel.hidden && !panel.contains(e.target) && !guzik.contains(e.target)) ustaw(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden) { ustaw(false); guzik.focus({ preventScroll: true }); } });
+  matchMedia('(min-width: 1320px)').addEventListener('change', () => ustaw(false));
+  zaznacz();
+})();
+</script>
+<script>
+// Kopiowanie kodu w Pythonie. Z sesji interpretera (>>>) kopiują się tylko wpisywane wiersze, bez znaków zachęty i wyników.
+{
+  const stan = document.createElement('p');
+  stan.className = 'kods'; stan.setAttribute('role', 'status'); document.body.append(stan);
+  const zapasowo = t => {   // przeglądarka bez Clipboard API albo strona otwarta z dysku
+    const p = document.createElement('textarea'), f = document.activeElement;
+    p.value = t; p.className = 'kods'; document.body.append(p); p.select();
+    let ok = false; try { ok = document.execCommand('copy'); } catch (e) { /* brak obsługi */ }
+    p.remove(); if (f) f.focus({ preventScroll: true });
+    return ok;
+  };
+  for (const b of document.querySelectorAll('.kodp button')) {
+    const pre = b.closest('.kodr').querySelector('pre'); let zegar;
+    b.addEventListener('click', async () => {
+      let t = pre.textContent;
+      if (/^>>> /m.test(t)) t = t.split('\n').filter(w => /^(>>>|\.\.\.)( |$)/.test(w)).map(w => w.slice(4)).join('\n');
+      let ok = true;
+      try { await navigator.clipboard.writeText(t); } catch (e) { ok = zapasowo(t); }
+      if (!ok) getSelection().selectAllChildren(pre);
+      b.textContent = ok ? 'Skopiowano' : 'Zaznaczono kod';
+      stan.textContent = ok ? 'Kod skopiowany do schowka.' : 'Nie udało się skopiować. Kod jest zaznaczony, skopiuj go skrótem klawiszowym.';
+      clearTimeout(zegar); zegar = setTimeout(() => { b.textContent = 'Kopiuj'; stan.textContent = ''; }, 2500);
+    });
+  }
+}
+</script>
+</body>
+</html>
