@@ -432,7 +432,30 @@ czas = [<span class="kl">310</span>, <span class="kl">420</span>, <span class="k
 <h3 id="p30">Huffman na tym samym przykładzie</h3>
 <div class="fr" id="s30"><div class="marg"><a class="sl" href="../slajdy/W02.pdf#page=30" target="_blank" rel="noopener" title="Slajd 30 w PDF">slajd 30</a></div><div class="tx"><p>Zastosuj algorytm do tych samych pięciu komunikatów. W drugim kroku jest remis (B i C mają po 0,17): wybór jest dowolny, a wynik i tak będzie optymalny.</p></div><figure class="tabela"><figcaption><span class="nr">Tabela 2.11.</span> Kolejne kroki algorytmu Huffmana</figcaption><div class="tab"><table><tr><th class="sr">krok</th><th>łączymy</th><th class="sr">nowy węzeł</th></tr><tr><td class="sr">1</td><td>E 0,15 + D 0,16</td><td class="sr">0,31</td></tr><tr><td class="sr">2</td><td>B 0,17 + C 0,17</td><td class="sr">0,34</td></tr><tr><td class="sr">3</td><td>0,31 + 0,34</td><td class="sr">0,65</td></tr><tr><td class="sr">4</td><td>A 0,35 + 0,65</td><td class="sr">1,00</td></tr></table></div></figure><div class="teza"><span class="m"><i>L</i><sub><span class="mt">H</span></sub> = 23/10 = 2<span class="mt">,</span>30</span></div><figure class="rys"><img src="rys/w02-05c8595241.svg" alt="Rysunek ze slajdu „Huffman: ten sam przykład”" width="524" height="348" decoding="async"><figcaption><span class="nr">Rysunek 2.7.</span> Drzewo kodu Huffmana; pod liśćmi wagi i słowa kodowe</figcaption></figure><div class="tx"><p>Z drzewa odczytujesz kody: A = <code>0</code>, E = <code>100</code>, D = <code>101</code>, B = <code>110</code>, C = <code>111</code>. Średnia długość <span class="m"><i>L</i> = 0<span class="mt">,</span>35 · 1 + 0<span class="mt">,</span>65 · 3 = 2<span class="mt">,</span>30</span>. Huffman oszczędza tu tylko 0,01 bitu na komunikat, ale to nie przypadek: Huffman ma gwarancję optymalności, a Shannon–Fano jej nie ma.</p></div></div>
 <h3 id="p31">Huffman w Pythonie</h3>
-<div class="fr" id="s31"><div class="marg"><a class="sl" href="../slajdy/W02.pdf#page=31" target="_blank" rel="noopener" title="Slajd 31 w PDF">slajd 31</a><span class="plak">NST: do samodzielnej pracy</span></div><div class="tx"><p>Algorytm Huffmana mieści się w kilkunastu wierszach Pythona. Moduł <code>heapq</code> to kolejka priorytetowa (kopiec binarny, szczegóły w <a class="wref" href="w08.html" title="Podręcznik, rozdział 8">W8</a>); tu wystarczy wiedzieć, że zawsze szybko wyjmuje najmniejszą wagę.</p></div><div class="kodr"><div class="kodp"><span>Python<span class="dyp"></span></span><button type="button">Kopiuj</button></div><pre class="kod" data-jezyk="python"><code><span class="ks">import</span> heapq, itertools
+<div class="fr" id="s31"><div class="marg"><a class="sl" href="../slajdy/W02.pdf#page=31" target="_blank" rel="noopener" title="Slajd 31 w PDF">slajd 31</a><span class="plak">NST: do samodzielnej pracy</span></div><div class="tx"><p>Algorytm Huffmana mieści się w kilkunastu wierszach Pythona. Moduł <code>heapq</code> to kolejka priorytetowa (kopiec binarny, szczegóły w <a class="wref" href="w08.html" title="Podręcznik, rozdział 8">W8</a>); tu wystarczy wiedzieć, że zawsze szybko wyjmuje najmniejszą wagę.</p></div><div class="zapisy jeden" data-start="python"><div class="zak" role="tablist" aria-label="Zapis algorytmu" hidden><button type="button" role="tab" id="zz1-tekst" aria-controls="zp1-tekst">Tekst</button><button type="button" role="tab" id="zz1-klocki" aria-controls="zp1-klocki">Klocki</button><button type="button" role="tab" id="zz1-python" aria-controls="zp1-python">Python</button></div><div class="zapis" id="zp1-tekst"><p class="zt">Tekst</p><pre class="kod pst"><code><b>funkcja</b> huffman(wagi):
+    kopiec ← pusty kopiec (przy remisie wychodzi starsza para)
+    <b>dla każdego</b> symbolu s w słowniku wagi:
+        kody ← słownik, w którym s ma pusty kod
+        wstaw parę (wagi[s], kody) do kopca
+    <b>dopóki</b> kopiec ma więcej niż jedną parę:
+        (w1, a) ← weź z kopca parę o najmniejszej wadze
+        (w2, b) ← weź z kopca parę o najmniejszej wadze
+        dopisz 0 na początek każdego kodu w a
+        dopisz 1 na początek każdego kodu w b
+        wstaw parę (w1 + w2, a i b razem) do kopca
+    <b>zwróć</b> kody z jedynej pary w kopcu</code></pre><p class="zn"><b>x ← 5</b>: przypisz x wartość 5 (w Pythonie <code>x = 5</code>).</p></div><div class="zapis" id="zp1-klocki"><p class="zt">Klocki</p><pre class="kod"><code><span class="ps"><span class="ob fun"><span class="gl"><b>funkcja</b> huffman(wagi):
+</span><span class="wn"><span class="in instr"><span class="wc">    </span>kopiec ← pusty kopiec (przy remisie wychodzi starsza para)
+</span><span class="ob petla"><span class="gl"><span class="wc">    </span><b>dla każdego</b> symbolu s w słowniku wagi:
+</span><span class="wn"><span class="in instr"><span class="wc">        </span>kody ← słownik, w którym s ma pusty kod
+</span><span class="in instr"><span class="wc">        </span>wstaw parę (wagi[s], kody) do kopca
+</span></span></span><span class="ob petla"><span class="gl"><span class="wc">    </span><b>dopóki</b> kopiec ma więcej niż jedną parę:
+</span><span class="wn"><span class="in instr"><span class="wc">        </span>(w1, a) ← weź z kopca parę o najmniejszej wadze
+</span><span class="in instr"><span class="wc">        </span>(w2, b) ← weź z kopca parę o najmniejszej wadze
+</span><span class="in instr"><span class="wc">        </span>dopisz 0 na początek każdego kodu w a
+</span><span class="in instr"><span class="wc">        </span>dopisz 1 na początek każdego kodu w b
+</span><span class="in instr"><span class="wc">        </span>wstaw parę (w1 + w2, a i b razem) do kopca
+</span></span></span><span class="in zwr"><span class="wc">    </span><b>zwróć</b> kody z jedynej pary w kopcu
+</span></span></span></span></code></pre><p class="zn"><b>x ← 5</b>: przypisz x wartość 5 (w Pythonie <code>x = 5</code>).</p></div><div class="zapis" id="zp1-python"><p class="zt">Python</p><div class="kodr"><div class="kodp"><span>Python<span class="dyp"></span></span><button type="button">Kopiuj</button></div><pre class="kod" data-jezyk="python"><code><span class="ks">import</span> heapq, itertools
 
 <span class="ks">def</span> <span class="kn">huffman</span>(wagi):                       <span class="kk"># {symbol: waga}</span>
     licznik = <span class="dy" data-dymek="Licznik, z którego `next` bierze kolejne liczby: 0, 1, 2 i tak dalej.">itertools.count()</span>          <span class="kk"># rozstrzyga remisy</span>
@@ -447,7 +470,7 @@ czas = [<span class="kl">310</span>, <span class="kl">420</span>, <span class="k
     <span class="ks">return</span> <span class="dy" data-dymek="W kopcu zostało jedno drzewo: element 0. Jego trzecia część, o numerze 2, to gotowy słownik kodów.">kopiec[<span class="kl">0</span>][<span class="kl">2</span>]</span>
 
 <span class="kn">print</span>(huffman({<span class="kt">"A"</span>: <span class="kl">.35</span>, <span class="kt">"B"</span>: <span class="kl">.17</span>, <span class="kt">"C"</span>: <span class="kl">.17</span>, <span class="kt">"D"</span>: <span class="kl">.16</span>, <span class="kt">"E"</span>: <span class="kl">.15</span>}))
-<span class="kk"># {'A': '0', 'E': '100', 'D': '101', 'B': '110', 'C': '111'}</span></code></pre></div><div class="tx"><p>Licznik <code>itertools.count</code> rozstrzyga remisy wag, żeby Python nie musiał porównywać słowników. Program wykonuje <span class="m"><i>n</i> − 1</span> połączeń, każde w czasie <span class="m"><i>O</i>(<span class="mt">log</span> <i>n</i>)</span> na kopcu, więc razem <span class="m"><i>O</i>(<i>n</i> <span class="mt">log</span> <i>n</i>)</span> dla <span class="m"><i>n</i></span> komunikatów. Przypadek brzegowy: dla jednego komunikatu funkcja zwraca pusty kod, a w praktyce przypisuje mu się „0”.</p></div></div>
+<span class="kk"># {'A': '0', 'E': '100', 'D': '101', 'B': '110', 'C': '111'}</span></code></pre></div></div></div><div class="tx"><p>Licznik <code>itertools.count</code> rozstrzyga remisy wag, żeby Python nie musiał porównywać słowników. Program wykonuje <span class="m"><i>n</i> − 1</span> połączeń, każde w czasie <span class="m"><i>O</i>(<span class="mt">log</span> <i>n</i>)</span> na kopcu, więc razem <span class="m"><i>O</i>(<i>n</i> <span class="mt">log</span> <i>n</i>)</span> dla <span class="m"><i>n</i></span> komunikatów. Przypadek brzegowy: dla jednego komunikatu funkcja zwraca pusty kod, a w praktyce przypisuje mu się „0”.</p></div></div>
 <h3 id="pb3">Odczyt kodu krok po kroku</h3>
 <div class="fr rozw" id="b3"><div class="marg"><span class="rozwl">poza wykładem</span></div><p>Kod prefiksowy odczytuje się na bieżąco, bit po bicie. Wyobraź sobie, że stoisz w korzeniu drzewa kodu. Każdy bit to jeden krok: 0 w lewo, 1 w prawo. Gdy dojdziesz do liścia, zapisujesz jego literę i wracasz do korzenia. Weź kod z poprzedniego przykładu (A = <code>0</code>, E = <code>100</code>, D = <code>101</code>, B = <code>110</code>, C = <code>111</code>) i ciąg <code>1100100111</code>.</p><figure class="tabela"><figcaption><span class="nr">Tabela 2.12.</span> Odczyt ciągu <code>1100100111</code> kodem Huffmana z tego rozdziału</figcaption><div class="tab"><table><tr><th class="sr">przeczytane bity</th><th>droga w drzewie</th><th class="sr">litera</th></tr><tr><td class="sr"><code>1</code>, <code>1</code>, <code>0</code></td><td>w prawo, w prawo, w lewo: liść</td><td class="sr">B</td></tr><tr><td class="sr"><code>0</code></td><td>w lewo: liść</td><td class="sr">A</td></tr><tr><td class="sr"><code>1</code>, <code>0</code>, <code>0</code></td><td>w prawo, w lewo, w lewo: liść</td><td class="sr">E</td></tr><tr><td class="sr"><code>1</code>, <code>1</code>, <code>1</code></td><td>w prawo, w prawo, w prawo: liść</td><td class="sr">C</td></tr></table></div></figure><p>Wynik to BAEC. Ani razu nie trzeba było patrzeć na kolejne bity, żeby zdecydować, gdzie kończy się słowo: to właśnie zaleta kodu prefiksowego. Ten sam pomysł w Pythonie wygląda tak:</p><div class="kodr"><div class="kodp"><span>Python<span class="dyp"></span></span><button type="button">Kopiuj</button></div><pre class="kod" data-jezyk="python"><code>kod = {<span class="kt">"A"</span>: <span class="kt">"0"</span>, <span class="kt">"E"</span>: <span class="kt">"100"</span>, <span class="kt">"D"</span>: <span class="kt">"101"</span>, <span class="kt">"B"</span>: <span class="kt">"110"</span>, <span class="kt">"C"</span>: <span class="kt">"111"</span>}
 odwrotny = {<span class="dy" data-dymek="Odwraca słownik: teraz kluczem jest słowo kodowe, a wartością znak.">slowo: znak <span class="ks">for</span> znak, slowo <span class="ks">in</span> kod.items()</span>}
@@ -630,6 +653,27 @@ pisz(model, <span class="kt">"ko"</span>, <span class="kl">40</span>)       <spa
   matchMedia('(min-width: 1320px)').addEventListener('change', () => ustaw(false));
   zaznacz();
 })();
+</script>
+<script>
+// Przełącznik zapisów algorytmu: karty (role=tab), strzałki, Home i End
+for (const z of document.querySelectorAll('.zapisy')) {
+  const karty = [...z.querySelectorAll('[role=tab]')], pola = karty.map(k => document.getElementById(k.getAttribute('aria-controls')));
+  const wybierz = (i, fokus) => {
+    karty.forEach((k, j) => { k.setAttribute('aria-selected', String(i === j)); k.tabIndex = i === j ? 0 : -1; pola[j].classList.toggle('akt', i === j); });
+    if (fokus) karty[i].focus();
+  };
+  karty.forEach((k, i) => {
+    pola[i].setAttribute('role', 'tabpanel'); pola[i].setAttribute('aria-labelledby', k.id);
+    k.addEventListener('click', () => wybierz(i));
+    k.addEventListener('keydown', e => {
+      const n = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: karty.length - 1 }[e.key];
+      if (n === undefined) return;
+      e.preventDefault(); wybierz((n + karty.length) % karty.length, true);
+    });
+  });
+  z.querySelector('.zak').hidden = false; z.classList.add('js');
+  wybierz(Math.max(0, karty.findIndex(k => k.id.endsWith('-' + z.dataset.start))));
+}
 </script>
 <script>
 // Kopiowanie kodu w Pythonie. Z sesji interpretera (>>>) kopiują się tylko wpisywane wiersze, bez znaków zachęty i wyników.

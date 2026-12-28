@@ -440,7 +440,24 @@ bobr = {(<span class="kt">"A"</span>, <span class="kt">"0"</span>): (<span class
 <h3 id="p32">Inne problemy nierozstrzygalne</h3>
 <div class="fr" id="s32"><div class="marg"><a class="sl" href="../slajdy/W04.pdf#page=32" target="_blank" rel="noopener" title="Slajd 32 w PDF">slajd 32</a><span class="plak">NST: dla chętnych</span></div><div class="tx"><p>Problem stopu nie jest jedyny. Nierozstrzygalny jest sam <strong>Entscheidungsproblem</strong>, czyli pytanie, czy zdanie logiki pierwszego rzędu jest twierdzeniem logiki (Church, Turing 1936); odpowiedź na pytanie Hilberta brzmi więc „nie”. Nierozstrzygalny jest <a class="poj" href="../w04.html#mapa:hilbert" title="Mapa pojęć: Pytanie Hilberta (metoda na wszystko?)"><strong>10. problem Hilberta</strong></a>: czy równanie wielomianowe o współczynnikach całkowitych ma rozwiązanie w liczbach całkowitych (Matijasewicz 1970, na podstawie prac Davisa, Putnama i Robinson). Nierozstrzygalna jest <strong>równoważność programów</strong>, czyli pytanie, czy dwa programy dają zawsze te same wyniki (to wniosek z twierdzenia Rice’a, podajemy go bez dowodu). Nieobliczalne są wreszcie funkcje <span class="m">Σ(<i>n</i>)</span> i <span class="m"><i>S</i>(<i>n</i>)</span> pracowitego bobra.</p></div><div class="teza">Te granice wynikają z <strong>matematyki</strong>, nie z technologii — szybszy sprzęt ich nie przesunie.</div></div>
 <h3 id="pb3">Problem Collatza: nieznane, a nie nierozstrzygalne</h3>
-<div class="fr rozw" id="b3"><div class="marg"><span class="rozwl">poza wykładem</span></div><p>Weź dowolną dodatnią liczbę całkowitą <span class="m"><i>n</i></span>. Jeśli jest parzysta, podziel ją przez 2; jeśli jest nieparzysta, zamień ją na <span class="m">3<i>n</i> + 1</span>. Powtarzaj, aż dojdziesz do 1.</p><div class="kodr"><div class="kodp"><span>Python<span class="dyp"></span></span><button type="button">Kopiuj</button></div><pre class="kod" data-jezyk="python"><code><span class="ks">def</span> <span class="kn">collatz</span>(n):
+<div class="fr rozw" id="b3"><div class="marg"><span class="rozwl">poza wykładem</span></div><p>Weź dowolną dodatnią liczbę całkowitą <span class="m"><i>n</i></span>. Jeśli jest parzysta, podziel ją przez 2; jeśli jest nieparzysta, zamień ją na <span class="m">3<i>n</i> + 1</span>. Powtarzaj, aż dojdziesz do 1.</p><div class="zapisy jeden" data-start="python"><div class="zak" role="tablist" aria-label="Zapis algorytmu" hidden><button type="button" role="tab" id="zz1-tekst" aria-controls="zp1-tekst">Tekst</button><button type="button" role="tab" id="zz1-klocki" aria-controls="zp1-klocki">Klocki</button><button type="button" role="tab" id="zz1-python" aria-controls="zp1-python">Python</button></div><div class="zapis" id="zp1-tekst"><p class="zt">Tekst</p><pre class="kod pst"><code><b>funkcja</b> collatz(n):
+    kroki ← 0
+    <b>dopóki</b> n ≠ 1:
+        <b>jeśli</b> n mod 2 = 0:
+            n ← n / 2
+        <b>w przeciwnym razie</b>:
+            n ← 3 · n + 1
+        kroki ← kroki + 1
+    <b>zwróć</b> kroki</code></pre><p class="zn"><b>x ← 5</b>: przypisz x wartość 5 (w Pythonie <code>x = 5</code>); <b>n mod 2</b>: reszta z dzielenia (<code>n % 2</code>).</p></div><div class="zapis" id="zp1-klocki"><p class="zt">Klocki</p><pre class="kod"><code><span class="ps"><span class="ob fun"><span class="gl"><b>funkcja</b> collatz(n):
+</span><span class="wn"><span class="in instr"><span class="wc">    </span>kroki ← 0
+</span><span class="ob petla"><span class="gl"><span class="wc">    </span><b>dopóki</b> n ≠ 1:
+</span><span class="wn"><span class="ob war"><span class="gl"><span class="wc">        </span><b>jeśli</b> n mod 2 = 0:
+</span><span class="wn"><span class="in instr"><span class="wc">            </span>n ← n / 2
+</span></span><span class="gl"><span class="wc">        </span><b>w przeciwnym razie</b>:
+</span><span class="wn"><span class="in instr"><span class="wc">            </span>n ← 3 · n + 1
+</span></span></span><span class="in instr"><span class="wc">        </span>kroki ← kroki + 1
+</span></span></span><span class="in zwr"><span class="wc">    </span><b>zwróć</b> kroki
+</span></span></span></span></code></pre><p class="zn"><b>x ← 5</b>: przypisz x wartość 5 (w Pythonie <code>x = 5</code>); <b>n mod 2</b>: reszta z dzielenia (<code>n % 2</code>).</p></div><div class="zapis" id="zp1-python"><p class="zt">Python</p><div class="kodr"><div class="kodp"><span>Python<span class="dyp"></span></span><button type="button">Kopiuj</button></div><pre class="kod" data-jezyk="python"><code><span class="ks">def</span> <span class="kn">collatz</span>(n):
     kroki = <span class="kl">0</span>
     <span class="ks">while</span> n != <span class="kl">1</span>:
         n = <span class="dy" data-dymek="Wybór w jednym wierszu: dla parzystego `n` bierze połowę, a dla nieparzystego `3 * n + 1`.">n // <span class="kl">2</span> <span class="ks">if</span> n % <span class="kl">2</span> == <span class="kl">0</span> <span class="ks">else</span> <span class="kl">3</span> * n + <span class="kl">1</span></span>
@@ -448,7 +465,7 @@ bobr = {(<span class="kt">"A"</span>, <span class="kt">"0"</span>): (<span class
     <span class="ks">return</span> kroki
 
 <span class="kn">print</span>(collatz(<span class="kl">6</span>))    <span class="kk"># 8</span>
-<span class="kn">print</span>(collatz(<span class="kl">27</span>))   <span class="kk"># 111</span></code></pre></div><p>Dla 6 droga jest krótka: 6, 3, 10, 5, 16, 8, 4, 2, 1. Dla 27 ciąg wspina się aż do 9232, zanim spadnie do 1 po 111 krokach. Hipoteza Collatza, postawiona w latach 30. XX wieku, mówi, że pętla kończy się dla każdego <span class="m"><i>n</i></span>. Komputerowo sprawdzono wszystkie liczby mniejsze od <span class="m">2<sup>68</sup></span> (Barina 2020), ale dowodu nie ma. Nikt nie wie, czy ten pięciowierszowy program zatrzymuje się dla każdych danych.</p><p>Czy to przykład problemu nierozstrzygalnego? Nie. Hipoteza to jedno pytanie z odpowiedzią „tak” albo „nie”. Jedna z tych odpowiedzi jest prawdziwa, tylko nie wiemy która. Nierozstrzygalność dotyczy <strong>rodziny</strong> pytań: nie istnieje jeden algorytm poprawny dla wszystkich programów. Problem Collatza jest otwarty, tak jak wartość <span class="m"><i>S</i>(6)</span> jest nieznana. Dla każdego konkretnego <span class="m"><i>n</i></span> wystarczy zresztą uruchomić program: jeśli się zatrzyma, wiesz to na pewno. Kłopot sprawia dopiero „dla każdego <span class="m"><i>n</i></span>”, bo liczb jest nieskończenie wiele.</p><p>Obie sprawy się łączą. Kandydaci na rekordzistów pracowitego bobra często zachowują się jak pętle w stylu Collatza i właśnie dlatego tak trudno rozstrzygnąć, czy się zatrzymują. Przykładem jest maszyna „Antihydra” z części 4.3.<sup class="przyp"><a href="#przyp8" id="odprzyp8">8</a></sup></p></div>
+<span class="kn">print</span>(collatz(<span class="kl">27</span>))   <span class="kk"># 111</span></code></pre></div></div></div><p>Dla 6 droga jest krótka: 6, 3, 10, 5, 16, 8, 4, 2, 1. Dla 27 ciąg wspina się aż do 9232, zanim spadnie do 1 po 111 krokach. Hipoteza Collatza, postawiona w latach 30. XX wieku, mówi, że pętla kończy się dla każdego <span class="m"><i>n</i></span>. Komputerowo sprawdzono wszystkie liczby mniejsze od <span class="m">2<sup>68</sup></span> (Barina 2020), ale dowodu nie ma. Nikt nie wie, czy ten pięciowierszowy program zatrzymuje się dla każdych danych.</p><p>Czy to przykład problemu nierozstrzygalnego? Nie. Hipoteza to jedno pytanie z odpowiedzią „tak” albo „nie”. Jedna z tych odpowiedzi jest prawdziwa, tylko nie wiemy która. Nierozstrzygalność dotyczy <strong>rodziny</strong> pytań: nie istnieje jeden algorytm poprawny dla wszystkich programów. Problem Collatza jest otwarty, tak jak wartość <span class="m"><i>S</i>(6)</span> jest nieznana. Dla każdego konkretnego <span class="m"><i>n</i></span> wystarczy zresztą uruchomić program: jeśli się zatrzyma, wiesz to na pewno. Kłopot sprawia dopiero „dla każdego <span class="m"><i>n</i></span>”, bo liczb jest nieskończenie wiele.</p><p>Obie sprawy się łączą. Kandydaci na rekordzistów pracowitego bobra często zachowują się jak pętle w stylu Collatza i właśnie dlatego tak trudno rozstrzygnąć, czy się zatrzymują. Przykładem jest maszyna „Antihydra” z części 4.3.<sup class="przyp"><a href="#przyp8" id="odprzyp8">8</a></sup></p></div>
 <h3 id="p33">Czy umysł jest maszyną Turinga?</h3>
 <div class="fr" id="s33"><div class="marg"><a class="sl" href="../slajdy/W04.pdf#page=33" target="_blank" rel="noopener" title="Slajd 33 w PDF">slajd 33</a></div><div class="tx"><p>Skoro maszyna Turinga to model rachmistrza, naturalne jest pytanie, czy jest też modelem umysłu.<sup class="przyp"><a href="#przyp9" id="odprzyp9">9</a></sup></p></div><div class="ramka most"><div class="rl">Psychologia ↔ informatyka<span class="rn"> — obliczeniowa teoria umysłu</span></div><ul><li><strong>Za</strong>: procesy poznawcze to przetwarzanie reprezentacji według reguł (Putnam 1967, Fodor 1975); stąd modele obliczeniowe w psychologii poznawczej.</li><li><strong>Przeciw</strong>: manipulacja symbolami nie daje rozumienia — „chiński pokój” (Searle 1980); argument z twierdzenia Gödla (Penrose 1989) — przez większość logików uznany za nietrafny.</li><li>Teza Churcha–Turinga mówi o <strong>algorytmach</strong>, nie o umysłach: nie rozstrzyga, czy mózg „wykonuje algorytm”.</li></ul></div><div class="ramka pyt" id="zad4-7"><div class="rl">Zadanie 4.7</div><p>Gdyby mózg był maszyną Turinga, czy człowiek mógłby rozwiązać problem stopu?</p><details class="odp"><summary>Odpowiedź</summary><div><p>W ogólności nie: co najwyżej dla poszczególnych programów, tak jak komputer. To, że ludzie „widzą” zapętlenie w prostych programach, nie przeczy twierdzeniu. Pamiętaj, że to otwarta debata filozoficzna, a nie ustalony wynik.</p></div></details></div></div>
 <h3 id="pb4">Dlaczego wydaje się, że program rozumie?</h3>
@@ -593,6 +610,27 @@ re.fullmatch(w, <span class="kt">"abcabc"</span>)  <span class="kk"># None</span
   matchMedia('(min-width: 1320px)').addEventListener('change', () => ustaw(false));
   zaznacz();
 })();
+</script>
+<script>
+// Przełącznik zapisów algorytmu: karty (role=tab), strzałki, Home i End
+for (const z of document.querySelectorAll('.zapisy')) {
+  const karty = [...z.querySelectorAll('[role=tab]')], pola = karty.map(k => document.getElementById(k.getAttribute('aria-controls')));
+  const wybierz = (i, fokus) => {
+    karty.forEach((k, j) => { k.setAttribute('aria-selected', String(i === j)); k.tabIndex = i === j ? 0 : -1; pola[j].classList.toggle('akt', i === j); });
+    if (fokus) karty[i].focus();
+  };
+  karty.forEach((k, i) => {
+    pola[i].setAttribute('role', 'tabpanel'); pola[i].setAttribute('aria-labelledby', k.id);
+    k.addEventListener('click', () => wybierz(i));
+    k.addEventListener('keydown', e => {
+      const n = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: karty.length - 1 }[e.key];
+      if (n === undefined) return;
+      e.preventDefault(); wybierz((n + karty.length) % karty.length, true);
+    });
+  });
+  z.querySelector('.zak').hidden = false; z.classList.add('js');
+  wybierz(Math.max(0, karty.findIndex(k => k.id.endsWith('-' + z.dataset.start))));
+}
 </script>
 <script>
 // Kopiowanie kodu w Pythonie. Z sesji interpretera (>>>) kopiują się tylko wpisywane wiersze, bez znaków zachęty i wyników.
