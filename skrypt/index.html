@@ -293,6 +293,17 @@ th, td { padding: 9px 14px; }
 .cwicz { margin: 1.7em 0; gap: 12px; } .karta { padding: 14px 20px; border-radius: 12px; } .karta:hover, .karta:focus-visible { padding: 13px 19px; }
 .teza code { background: none; color: inherit; }
 pre.kod { padding: 16px 18px; margin: 1.3em 0 1.6em; border-radius: 12px; }
+/* kopiowanie kodu w Pythonie: pasek nad kodem */
+.kodr { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; margin: 1.3em 0 1.6em; overflow: hidden; }
+.zapisy .kodr { margin: 0; }
+.kodr pre.kod { background: none; border: 0; border-radius: 0; margin: 0; }
+.kodp { display: flex; justify-content: space-between; align-items: center; padding: 0 6px 0 18px; border-bottom: 1px solid var(--border); font-size: .92rem; line-height: 1.4; color: var(--text-2); user-select: none; -webkit-user-select: none; }
+.kodp button { font: inherit; font-weight: 600; color: var(--accent); background: none; border: 0; border-radius: 8px; min-height: 44px; padding: 0 12px; cursor: pointer; }
+.kodp button:hover { text-decoration: underline; }
+.kodp button:focus-visible { outline: 3px solid var(--accent); outline-offset: -4px; }
+.kods { position: fixed; top: 0; left: 0; width: 1px; height: 1px; margin: 0; padding: 0; border: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+html:not(.js) .kodp { display: none; }
+@media print { .kodp { display: none; } }
 @media (max-width: 560px) { body { font-size: 17.5px; line-height: 1.65; } .otw { padding: 1.8rem 0 1.2rem; } .otw .numer { font-size: 4.4rem; } .otw h1 { font-size: 1.85rem; } .otw .pod { font-size: 1.12rem; } h2 { font-size: 1.45rem; margin-top: 2.6em; } h3 { font-size: 1.2rem; } .ramka, .ramka.pyt { padding: 13px 16px 14px; } .teza { font-size: 1.2rem; } .akson > img { width: 52px; } }
 .przedmowa { margin: 1.2em 0 1.6em; }
 .przedmowa h3 { margin-top: 1em; }
