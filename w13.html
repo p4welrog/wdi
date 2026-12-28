@@ -393,6 +393,15 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 /* ───────── W13: Gra w życie ───────── */
 .gzpole { display: block; width: min(100%, 480px); height: auto; aspect-ratio: 1; margin: 12px auto 6px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface-2); touch-action: manipulation; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .gzpole:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+/* ───────── W13: wybór skali ───────── */
+.skpary { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 12px; }
+.skpary h4 { margin: 0 0 6px; font-size: 1rem; }
+.skpole { display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: 6px; background: var(--surface-2); }
+.skdowod { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 10px 0; }
+.skdowod[hidden] { display: none; }
+.skdowod svg { display: block; width: 100%; height: auto; }
+.skdowod text { fill: var(--text); font-size: 13px; }
+@media (max-width: 640px) { .skpary, .skdowod { grid-template-columns: 1fr; } }
 /* ───────── W13: Rada agentów ───────── */
 #raWyk svg { display: block; width: 100%; max-width: 560px; height: auto; margin: 8px auto; }
 /* ───────── W13: Zbadaj osobowość modelu ───────── */
@@ -420,6 +429,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
     <a href="#zycie">1. Gra w życie</a>
     <a href="#rada">2. Rada agentów</a>
     <a href="#osobowosc">3. Osobowość modelu</a>
+    <a href="#skala">4. Wybierz skalę</a>
   </nav>
 </header>
 
@@ -441,6 +451,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
     <a class="tile" href="#zycie"><span class="num">1</span><h3>Gra w życie</h3><p>Narysuj układ, wytypuj jego los i sprawdź. Czasem nawet komputer musi odpowiedzieć „nie wiem”.</p><div class="meta">ok. 7 min · podręcznik: „Komputer z komórek i powrót problemu stopu”</div></a>
     <a class="tile" href="#rada"><span class="num">2</span><h3>Rada agentów</h3><p>Ustaw liczbę agentów, ich trafność i to, jak często powtarzają tę samą opinię. Kiedy dziesięciu nowych nic nie daje?</p><div class="meta">ok. 6 min · podręcznik: „Zespoły agentów: kiedy dziesięciu to nie więcej niż jeden”</div></a>
     <a class="tile" href="#osobowosc"><span class="num">3</span><h3>Zbadaj osobowość modelu</h3><p>Troje respondentów wypełniło kwestionariusz, a jeden z nich nie czyta pytań. Znajdź go.</p><div class="meta">ok. 6 min · podręcznik: „Kwestionariusz, który zgadza się sam ze sobą”</div></a>
+    <a class="tile" href="#skala"><span class="num">4</span><h3>Wybierz skalę</h3><p>Połącz komórki w bloki i sprawdź, czy bloki mają własną regułę. Kiedy z daleka widać porządek, a kiedy opis gubi coś ważnego?</p><div class="meta">ok. 7 min · podręcznik: „Wybór skali: co widać, gdy zmrużysz oczy”</div></a>
   </div>
 </section>
 
@@ -454,7 +465,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
       <span class="seg" id="mpTryb" role="group" aria-label="Tryb mapy"><button type="button" data-w="poznaj" aria-pressed="true">Poznaj</button><button type="button" data-w="uzupelnij" aria-pressed="false">Uzupełnij</button></span>
     </div>
     <div class="mpleg"><span class="muted">Na telefonie przesuń mapę w bok.</span></div>
-    <div class="scroll-x" data-srodek><svg class="mp" id="mpSvg" viewBox="0 0 1000 770" role="group" aria-label="Mapa pojęć rozdziału 13 podręcznika. Pojęcia są przyciskami; ta sama treść jest też poniżej jako lista zdań."></svg></div>
+    <div class="scroll-x" data-srodek><svg class="mp" id="mpSvg" viewBox="0 0 1000 870" role="group" aria-label="Mapa pojęć rozdziału 13 podręcznika. Pojęcia są przyciskami; ta sama treść jest też poniżej jako lista zdań."></svg></div>
     <div id="mpUzup" hidden>
       <p class="small">W 6 pustych polach brakuje pojęć. Odczytaj je z podpisanych strzałek i wpisz poniżej. Pisownia i polskie znaki nie muszą być idealne.</p>
       <div class="mppola" id="mpPola"></div>
@@ -651,6 +662,57 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
   <p class="src">J. Meyer, D. Garcia, D. U. Wulff, <em>Apparent psychological profiles of large language models are largely a measurement artifact</em>, arXiv:2606.20205 (2026), praca przed recenzją. Pozycje kwestionariusza są wymyślone na potrzeby ćwiczenia.</p>
 </section>
 
+<section id="v-skala" hidden>
+  <h2>Wybierz skalę (dla chętnych)</h2>
+  <p class="lead">Połącz komórki w bloki i sprawdź, czy bloki mają własną regułę. Czasem z bliska widać chaos, a z daleka porządek. Czasem jest odwrotnie: opis gubi coś ważnego.</p>
+  <div class="todo">
+    <h3>Co zrobić</h3>
+    <ol>
+      <li>Zacznij od reguły 146 i bloków po trzy. Blok jest pełny, gdy żyją w nim wszystkie komórki. Wytypuj, czy bloki mają własną regułę, i naciśnij „Sprawdź”.</li>
+      <li>Zmień rozmiar bloku na 2. Potem wróć do 3 i wybierz opis „żyje więcej niż połowa”. Co się psuje?</li>
+      <li>Znajdź opis, który działa dla reguły 90. Potem poszukaj takiego dla reguły 110.</li>
+    </ol>
+  </div>
+  <div class="card">
+    <div class="ctrl"><label for="skReg" class="small muted">Reguła komórek:</label><select id="skReg"></select></div>
+    <div class="ctrl"><label for="skN" class="small muted">Komórek w bloku: <b id="skNv">3</b></label><input type="range" id="skN" min="1" max="4" step="1" value="3"></div>
+    <div class="ctrl"><label for="skOpis" class="small muted">Blok jest pełny, gdy:</label><select id="skOpis"></select></div>
+    <p class="small" id="skOpisR"></p>
+    <div class="skpary">
+      <div><h4>Z bliska: komórki</h4><canvas class="skpole" id="skMikro" width="864" height="432" role="img"></canvas></div>
+      <div><h4 id="skMakroT">Z daleka: bloki</h4><canvas class="skpole" id="skMakro" width="864" height="432" role="img"></canvas></div>
+    </div>
+    <p class="small muted">Pierwszy rząd to początek, każdy niższy to następny krok. Rysunek „Z daleka” pokazuje co <span id="skCo">trzeci</span> krok, opisany blokami.</p>
+    <div class="ctrl"><button type="button" class="btn ghost" id="skLos">Wylosuj inny początek</button></div>
+    <div class="ctrl"><span class="small muted" id="skTypLab">Czy bloki mają własną regułę?</span>
+      <div class="seg" id="skTyp" role="group" aria-labelledby="skTypLab">
+        <button type="button" data-w="tak" aria-pressed="false">tak</button>
+        <button type="button" data-w="nie" aria-pressed="false">nie</button>
+      </div>
+      <button type="button" class="btn" id="skSpr">Sprawdź</button></div>
+    <p class="fbline" id="skFb" role="status"></p>
+    <p class="small" id="skWyj"></p>
+    <div class="skdowod" id="skDowod" hidden></div>
+  </div>
+  <div class="card">
+    <h3>Skąd program to wie?</h3>
+    <p>Los bloku przez tyle kroków, ile ma on komórek, zależy tylko od niego i dwóch sąsiednich bloków. Dla bloków po trzy to dziewięć komórek, czyli 2⁹ = 512 układów. Program sprawdza wszystkie. Jeśli dwa układy mają ten sam opis, a potem dwa różne, reguły bloków nie ma. Jeśli nie ma takiej pary, regułę można odczytać. To dowód, a nie wniosek z kilku prób.</p>
+  </div>
+  <div class="think">
+    <h3>Do przemyślenia</h3>
+    <ol>
+      <li>Reguła 146 opisana pełnymi blokami staje się prosta i przewidywalna. Czego nie dowiesz się z takiego opisu?
+        <details class="odp"><summary>Odpowiedź</summary><div>Niczego o plątaninie między pełnymi blokami. Dwa początki, które bardzo się od siebie różnią, mogą mieć ten sam opis. Skala jest dobra do pytania o duże pasy, a bezużyteczna do pytania o pojedynczą komórkę.</div></details></li>
+      <li>Ustaw rozmiar bloku na 1. Dlaczego odpowiedź zawsze brzmi „tak”, gdy blok jest pełny, bo żyje jego jedyna komórka?
+        <details class="odp"><summary>Odpowiedź</summary><div>Bo wtedy opis niczego nie pomija. Reguła bloków to po prostu reguła komórek. Taki opis zawsze działa, ale też niczego nie upraszcza.</div></details></li>
+      <li>Dla reguły 50 bloki po trzy mają własną regułę, ale wszystkie gasną po jednym kroku. Czy to dobry opis?
+        <details class="odp"><summary>Odpowiedź</summary><div>Poprawny, ale mało wart. Zawsze przewiduje to samo, choć z bliska dużo się dzieje. Dobry opis ma i pozwalać przewidywać, i zostawiać coś, co warto przewidzieć.</div></details></li>
+      <li>Czy udało Ci się znaleźć opis dla reguły 110?
+        <details class="odp"><summary>Odpowiedź</summary><div>Nie da się. Przy blokach od dwóch do czterech komórek żaden podział na „pełne” i „niepełne” nie daje tu własnej reguły, także żaden spoza listy. Sprawdziliśmy wszystkie. Przy pięciu komórkach istnieje opis, ale mało mówi: blok 01010 po pierwszym kroku już się nie pojawi.</div></details></li>
+    </ol>
+  </div>
+  <p class="src">N. Israeli, N. Goldenfeld, <em>Computational irreducibility and the predictability of complex physical systems</em>, Physical Review Letters 92, 2004, 074105.</p>
+</section>
 </main>
 
 <footer>
@@ -726,7 +788,7 @@ document.addEventListener('DOMContentLoaded', () => {
 </script>
 <script>
 'use strict';
-const KONF = {"widoki": {"mapa": "Mapa pojęć · rozdział 13", "start": "Rozdział 13 · ćwiczenia", "zycie": "Gra w życie · rozdział 13", "rada": "Rada agentów · rozdział 13", "osobowosc": "Zbadaj osobowość modelu · rozdział 13"}};
+const KONF = {"widoki": {"mapa": "Mapa pojęć · rozdział 13", "start": "Rozdział 13 · ćwiczenia", "zycie": "Gra w życie · rozdział 13", "rada": "Rada agentów · rozdział 13", "osobowosc": "Zbadaj osobowość modelu · rozdział 13", "skala": "Wybierz skalę · rozdział 13"}};
 /* ═════════════════════ Narzędzia ═════════════════════ */
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -921,7 +983,79 @@ const Osobowosc = (() => {
   return { init, wyjscie: () => {}, _t: { losuj, licz, osoby: () => osoby } };
 })();
 
-const MODULY = { zycie: Zycie, rada: Rada, osobowosc: Osobowosc };
+/* ═════════════════════ Wybierz skalę ═════════════════════ */
+const Skala = (() => {
+  /* Rdzeń bez DOM. Blok N komórek to liczba 0..2^N-1, najstarszy bit z lewej */
+  const SZER = 144, KROKI = 72;
+  const bit = (r, a, b, c) => (r >> (4 * a + 2 * b + c)) & 1;
+  const krok = (r, w) => w.map((v, i) => bit(r, w[(i + w.length - 1) % w.length], v, w[(i + 1) % w.length]));
+  const ile = (b) => { let s = 0; for (; b; b >>= 1) s += b & 1; return s; };
+  const OPISY = [
+    ['wszystkie', 'żyją wszystkie komórki', (b, n) => ile(b) === n],
+    ['jedna', 'żyje choć jedna komórka', (b) => b > 0],
+    ['wiekszosc', 'żyje więcej niż połowa', (b, n) => 2 * ile(b) > n],
+    ['nieparzyscie', 'żyje nieparzysta liczba komórek', (b) => ile(b) % 2 === 1],
+    ['lewa', 'żyje komórka z lewego brzegu', (b, n) => (b >> (n - 1)) === 1],
+  ];
+  const REG = [[146, '146: plątanina trójkątów'], [110, '110: potrafi policzyć wszystko'], [90, '90: żyje dokładnie jeden sąsiad'], [30, '30: wygląda na losową'], [50, '50: migotanie'], [128, '128: pasy się zwężają'], [254, '254: pasy rosną']];
+  /* Los środkowego bloku po N krokach; v to 3N komórek */
+  function los(r, n, v) { let d = 3 * n; for (let t = 0; t < n; t++) { let w = 0; for (let i = d - 3; i >= 0; i--) w = (w << 1) | ((r >> ((v >> i) & 7)) & 1); v = w; d -= 2; } return v; }
+  /* { regula } albo { para: [v1, v2], opis } */
+  function sprawdz(r, n, f) {
+    const m = 2 ** n, P = Array.from({ length: m }, (_, b) => +f(b, n)), kto = Array(8).fill(null);
+    let para = null;
+    for (let v = 0; v < m ** 3; v++) {
+      const k = 4 * P[v >> (2 * n)] + 2 * P[(v >> n) & (m - 1)] + P[v & (m - 1)], q = P[los(r, n, v)];
+      if (kto[k] === null) kto[k] = { v, q }; else if (kto[k].q !== q && !para) para = [kto[k].v, v];
+    }
+    return para ? { para } : { regula: kto.reduce((s, x, k) => s + (x && x.q ? 1 << k : 0), 0) };
+  }
+  const opisz = (w, n, f) => Array.from({ length: w.length / n }, (_, i) => +f(parseInt(w.slice(i * n, i * n + n).join(''), 2), n));
+  let w0 = [], typ = null;
+  function losuj() { /* pasy różnej długości i drobnica między nimi: przy samym rzucie monetą pełne bloki prawie by nie występowały */
+    w0 = []; while (w0.length < SZER) { const d = 6 + Math.floor(Math.random() * 40); for (let i = 0; i < d; i++) w0.push(1); const e = 3 + Math.floor(Math.random() * 14); for (let i = 0; i < e; i++) w0.push(Math.random() < 0.35 ? 1 : 0); }
+    w0.length = SZER; w0[0] = 0; }
+  const stan = () => ({ r: +$('#skReg').value, n: +$('#skN').value, o: OPISY.find((x) => x[0] === $('#skOpis').value) });
+  const kol = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+  function rysuj() {
+    const { r, n, o } = stan(), A = $('#skMikro'), B = $('#skMakro'), a = A.width / SZER, g = A.getContext('2d'), h = B.getContext('2d');
+    g.clearRect(0, 0, A.width, A.height); h.clearRect(0, 0, B.width, B.height); g.fillStyle = kol('--accent'); h.fillStyle = kol('--good');
+    let w = w0;
+    for (let t = 0; t < KROKI; t++) {
+      w.forEach((v, i) => v && g.fillRect(i * a, t * a, a + 0.3, a + 0.3));
+      if (t % n === 0) opisz(w, n, o[2]).forEach((v, i) => v && h.fillRect(i * n * a, t * a, n * a + 0.3, n * a + 0.3));
+      w = krok(r, w);
+    }
+    $('#skNv').textContent = n; $('#skCo').textContent = ['każdy', 'drugi', 'trzeci', 'czwarty'][n - 1];
+    $('#skOpisR').textContent = n === 1 ? 'Blok ma jedną komórkę, więc niczego jeszcze nie upraszczasz.' : `Zamiast ${SZER} komórek zapisujesz w rzędzie ${SZER / n} ${odm(SZER / n, 'blok', 'bloki', 'bloków')}, i to tylko w co ${['', 'drugim', 'trzecim', 'czwartym'][n - 1]} kroku.`;
+    A.setAttribute('aria-label', `Reguła ${r}: ${KROKI} kolejnych kroków rzędu ${SZER} komórek`); B.setAttribute('aria-label', `To samo w blokach po ${n}: pełny, gdy ${o[1]}`);
+  }
+  function czysc() { typ = null; for (const b of $$('#skTyp button')) b.setAttribute('aria-pressed', 'false'); const f = $('#skFb'); f.className = 'fbline'; f.textContent = ''; $('#skWyj').textContent = ''; $('#skDowod').hidden = true; }
+  /* Rysunek jednego układu trzech bloków: na górze początek, na dole los środkowego bloku */
+  function uklad(v, n, r, f, nr) {
+    const c = 264 / (3 * n), m = 2 ** n, B = [v >> (2 * n), (v >> n) & (m - 1), v & (m - 1)], k = los(r, n, v), S = [];
+    const blok = (b, x, y) => { for (let i = 0; i < n; i++) S.push(`<rect x="${x + i * c}" y="${y}" width="${c}" height="24" fill="${(b >> (n - 1 - i)) & 1 ? 'var(--accent)' : 'var(--surface)'}" stroke="var(--border)"/>`); S.push(`<rect x="${x}" y="${y}" width="${n * c}" height="24" fill="none" stroke="var(--text)" stroke-width="2"/><text x="${x + n * c / 2}" y="${y + 41}" text-anchor="middle">${f(b, n) ? 'pełny' : 'niepełny'}</text>`); };
+    B.forEach((b, i) => blok(b, 8 + 88 * i, 24)); blok(k, 96, 112);
+    return `<svg viewBox="0 0 280 160" role="img" aria-label="Układ ${nr}: bloki ${B.map((b) => b.toString(2).padStart(n, '0')).join(', ')}. Środkowy blok po ${n} ${odm(n, 'kroku', 'krokach', 'krokach')}: ${k.toString(2).padStart(n, '0')}, ${f(k, n) ? 'pełny' : 'niepełny'}"><text x="8" y="15" font-weight="700">Układ ${nr}</text>${S.join('')}<text x="8" y="92">po ${n} ${odm(n, 'kroku', 'krokach', 'krokach')} środkowy blok:</text></svg>`;
+  }
+  function pokaz() {
+    const { r, n, o } = stan(), f = $('#skFb'), w = sprawdz(r, n, o[2]), ma = !w.para, traf = typ && (typ === 'tak') === ma;
+    f.className = 'fbline ' + (typ ? (traf ? 'dobrze' : 'zle') : '');
+    const g = w.regula, opis = { 0: 'Wszystkie bloki gasną po jednym dużym kroku. Opis działa, ale niewiele mówi.', 128: 'Blok pozostaje pełny tylko wtedy, gdy pełny jest on i obaj sąsiedzi. Pełne pasy zwężają się w stałym tempie.', 254: 'Blok jest pełny, gdy pełny był on albo choć jeden sąsiad. Pasy rosną w stałym tempie.', 90: 'Blok jest pełny, gdy przedtem pełny był dokładnie jeden z jego sąsiadów. Z daleka wzór wygląda tak samo jak z bliska.' }[g];
+    f.textContent = (typ ? (traf ? 'Dobry typ! ' : 'Twój typ był inny. ') : '') + (ma ? (n === 1 && g === r ? `Tak. To nadal reguła ${r}, bo nic nie zostało pominięte.` : `Tak. Bloki mają własną regułę: numer ${g}.`) : 'Nie. Te dwa układy mają ten sam opis, a potem dwa różne.');
+    $('#skWyj').textContent = ma ? (n === 1 ? '' : opis || '') : 'Kto zna tylko bloki, nie może wiedzieć, co będzie dalej. Opis zgubił coś ważnego.';
+    const d = $('#skDowod'); d.hidden = ma; d.innerHTML = ma ? '' : w.para.map((v, i) => uklad(v, n, r, o[2], i + 1)).join('');
+  }
+  function init() {
+    REG.forEach(([r, t]) => $('#skReg').append(new Option(t, r))); OPISY.forEach((o) => $('#skOpis').append(new Option(o[1], o[0])));
+    for (const id of ['#skReg', '#skN', '#skOpis']) $(id).addEventListener('input', () => { czysc(); rysuj(); });
+    seg($('#skTyp'), (w) => { typ = w; }); $('#skSpr').addEventListener('click', pokaz); $('#skLos').addEventListener('click', () => { losuj(); rysuj(); });
+    matchMedia('(prefers-color-scheme: dark)').addEventListener('change', rysuj);
+    losuj(); rysuj();
+  }
+  return { init, wyjscie: rysuj, _t: { sprawdz, OPISY, REG } };
+})();
+const MODULY = { zycie: Zycie, rada: Rada, osobowosc: Osobowosc, skala: Skala };
 
 /* ═════════════════════ Nawigacja ═════════════════════ */
 let biezacy = null;
@@ -1203,7 +1337,7 @@ nawiguj();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(rysuj);
   }
   init();
-})({"pdf": null, "slajdy": {}, "mod": {"zycie": "Gra w życie", "rada": "Rada agentów", "osobowosc": "Zbadaj osobowość modelu"}, "korzen": "sprz", "puste": ["homeo", "emerg", "agent", "swiad", "komork", "opoz"], "W": {"sprz": {"x": 500, "y": 45, "l": ["Sprzężenie zwrotne"], "r": ["sprzezen zwrotn"], "rw": ["sprzezenie zwrotne", "sprzezenie", "petla zwrotna"], "slajdy": [], "mod": [], "def": "Wynik działania wraca i wpływa na następne działanie. O zachowaniu pętli decydują jej znak, siła i opóźnienie.", "ks": ["pb2"]}, "ujem": {"x": 210, "y": 155, "l": ["Sprzężenie ujemne"], "r": ["ujemn"], "rw": [], "slajdy": [], "mod": [], "def": "Działa przeciw odchyleniu: za zimno, więc grzej. Zwykle stabilizuje, ale przy zbyt dużym opóźnieniu albo zbyt silnej poprawce rozhuśtuje układ.", "ks": ["pb2"]}, "opoz": {"x": 500, "y": 155, "l": ["Opóźnienie"], "r": ["opoznien"], "rw": ["opoznieni"], "slajdy": [], "mod": [], "def": "Czas między działaniem a jego skutkiem. W przykładzie z prysznicem jeden krok opóźnienia więcej zmienia gasnące wahania w rosnące.", "ks": ["pb2"]}, "dod": {"x": 790, "y": 155, "l": ["Sprzężenie dodatnie"], "r": ["dodatn"], "rw": [], "slajdy": [], "mod": [], "def": "Działa zgodnie z odchyleniem: im więcej, tym jeszcze więcej. Jest zbieżne, gdy z każdego obiegu wraca mniej, niż weszło, a rozbieżne, gdy wraca więcej.", "ks": ["pb3"]}, "homeo": {"x": 130, "y": 290, "l": ["Homeostat"], "r": ["homeostat"], "rw": [], "slajdy": [], "mod": [], "def": "U Mazura organ, który wpływa na korelator i akumulator tak, żeby układ zachował równowagę. Pilnuje samego układu, a nie temperatury pokoju.", "ks": ["pb4", "pb5", "pb7"]}, "autonom": {"x": 355, "y": 290, "l": ["Układ samodzielny", "(autonom)"], "r": ["autonom", "uklad samodzieln"], "rw": ["samodzieln"], "slajdy": [], "mod": [], "def": "Układ, który jest swoim własnym organizatorem i steruje się we własnym interesie. Takie są organizmy. Maszynę tego rodzaju Mazur nazwał autonomem.", "ks": ["pb4", "pb7"]}, "automat": {"x": 665, "y": 290, "l": ["Układ samosterowny", "(automat)"], "r": ["automat", "samosterown"], "rw": [], "slajdy": [], "mod": [], "def": "Ma własne zasilanie (akumulator) i własne przetwarzanie informacji (korelator), ale cel wyznacza mu ktoś z zewnątrz. Mazur nazwał takie układy techniczne automatami.", "ks": ["pb4", "pb6"]}, "roj": {"x": 890, "y": 290, "l": ["Rój, stado"], "r": ["stad", "mrowk"], "rw": ["roj"], "slajdy": [], "mod": [], "def": "Wiele jednostek, z których każda zważa tylko na najbliższe otoczenie. Porządek całości powstaje bez przywódcy, np. w stadzie szpaków albo na ścieżce mrówek.", "ks": ["pb11"]}, "interes": {"x": 130, "y": 420, "l": ["Własny interes"], "r": ["wlasn interes"], "rw": ["interes"], "slajdy": [], "mod": [], "def": "U Mazura utrzymywanie własnej struktury blisko równowagi funkcjonalnej. Nie oznacza chęci, uczuć ani egoizmu.", "ks": ["pb5", "pb22"]}, "agent": {"x": 640, "y": 420, "l": ["Agent AI"], "r": ["agent ai"], "rw": ["agent"], "slajdy": [], "mod": [], "def": "Program zbudowany wokół modelu językowego. Dostaje zadanie i sam wybiera kolejne kroki. Swobodnie wybiera środki, ale nie cel.", "ks": ["pb6", "pb7"]}, "emerg": {"x": 890, "y": 420, "l": ["Emergencja"], "r": ["emergentn", "emergencj"], "rw": ["emergen"], "slajdy": [], "mod": ["zycie"], "def": "Własności całości, których nie ma żadna część i których nie widać w regule, np. lot szybowca w Grze w życie.", "ks": ["pb8", "pb10"]}, "swiad": {"x": 130, "y": 555, "l": ["Świadomość"], "r": ["swiadomosc"], "rw": ["swiadom"], "slajdy": [], "mod": [], "def": "To, że jakoś to jest być danym układem: ktoś widzi czerwień albo czuje ból. Nie ma zgody co do teorii, która mówiłaby, jak ją rozpoznać u maszyny.", "ks": ["pb19", "pb21", "pb20"]}, "intel": {"x": 385, "y": 555, "l": ["Inteligencja"], "r": ["inteligencj"], "rw": ["inteligen"], "slajdy": [], "mod": [], "def": "To, co układ potrafi: czy umie osiągać złożone cele w różnych sytuacjach. Można ją badać z zewnątrz, zadaniami.", "ks": ["pb19", "pb23"]}, "zespol": {"x": 640, "y": 555, "l": ["Zespół agentów"], "r": ["zespol agent"], "rw": ["zespol"], "slajdy": [], "mod": ["rada"], "def": "Kilku agentów, którzy dzielą się pracą albo głosują. Pomaga w zadaniach, które da się podzielić. Przy krokach zależnych od siebie bywa gorszy od jednego agenta.", "ks": ["pb12"]}, "komork": {"x": 890, "y": 555, "l": ["Automat", "komórkowy"], "r": ["automat komorkow"], "rw": ["komorkow"], "slajdy": [], "mod": ["zycie"], "def": "Siatka komórek, skończona liczba stanów i jedna lokalna reguła dla wszystkich. Przykłady: Gra w życie i reguła 110.", "ks": ["pb8", "pb9"]}, "styl": {"x": 130, "y": 690, "l": ["Styl odpowiadania"], "r": ["styl odpowiadan"], "rw": ["styl"], "slajdy": [], "mod": ["osobowosc"], "def": "Skłonność do odpowiadania w określony sposób bez względu na treść, np. potakiwanie. U modeli językowych potrafi udawać cechę osobowości.", "ks": ["pb16"]}, "kontrol": {"x": 385, "y": 690, "l": ["Zadanie kontrolne"], "r": ["zadan kontroln"], "rw": ["kontroln"], "slajdy": [], "mod": ["osobowosc"], "def": "Wygląda prawie tak samo jak zadanie z testu, ale wymaga innej odpowiedzi. W kwestionariuszu podobną rolę mają pozycje odwrócone.", "ks": ["pb15", "pb16"]}, "niezal": {"x": 640, "y": 690, "l": ["Niezależne błędy"], "r": ["niezalezn"], "rw": [], "slajdy": [], "mod": ["rada"], "def": "Członkowie grupy mylą się w różnych miejscach, więc większość poprawia jednostkę. Gdy wszyscy powtarzają jedną opinię, zysk znika.", "ks": ["pb12"]}, "stop": {"x": 890, "y": 690, "l": ["Problem stopu"], "r": ["problem stop"], "rw": ["stopu"], "slajdy": [], "mod": ["zycie"], "def": "Nie ma metody, która dla każdego układu w Grze w życie odpowie, czy jego komórki kiedyś wymrą. To ten sam kłopot, który dotyczy programów (rozdział 4).", "ks": ["pb9"]}}, "K": [["sprz", "ujem", "gdy działa przeciw\nodchyleniu"], ["sprz", "dod", "gdy działa zgodnie\nz odchyleniem"], ["opoz", "ujem", "rozhuśtuje"], ["homeo", "ujem", "jest pętlą"], ["autonom", "homeo", "ma organ"], ["homeo", "interes", "pilnuje"], ["automat", "autonom", "z homeostatem\nto już"], ["agent", "automat", "według Mazura\nto"], ["dod", "roj", "wybiera drogę\nmrówek"], ["roj", "emerg", "pokazuje"], ["komork", "emerg", "pokazuje"], ["komork", "stop", "dziedziczy"], ["agent", "zespol", "z innymi tworzy"], ["zespol", "niezal", "zyskuje,\ngdy ma"], ["agent", "intel", "w wielu\nzadaniach ma"], ["intel", "swiad", "to nie"], ["interes", "swiad", "wg części badaczy\nwarunkuje"], ["kontrol", "intel", "pomaga uczciwie\nmierzyć"], ["kontrol", "styl", "ujawnia"]], "ksiazka": "skrypt/w13.html", "ksT": {"pb2": "Prysznic w starym domu", "pb3": "Dodatnie nie znaczy „bez końca”", "pb4": "Cztery szczeble", "pb5": "Co to jest „własny interes”", "pb6": "Na którym szczeblu stoi agent AI?", "pb7": "Autonom i agent na jednym schemacie", "pb8": "Gra w życie: znamy wszystkie reguły i co z tego", "pb9": "Komputer z komórek i powrót problemu stopu", "pb10": "Co wyłania się w sieci neuronowej", "pb11": "Stado bez przywódcy", "pb12": "Zespoły agentów: kiedy dziesięciu to nie więcej niż jeden", "pb15": "Torebka z popcornem, czyli test na cudze przekonania", "pb16": "Kwestionariusz, który zgadza się sam ze sobą", "pb19": "Dwa pytania, które brzmią podobnie", "pb20": "Zachowanie to za mało, w obie strony", "pb21": "Co mówi nauka, a co jest stanowiskiem", "pb22": "Powrót do Mazura: własny interes", "pb23": "Trzy pytania na koniec"}});
+})({"pdf": null, "slajdy": {}, "mod": {"zycie": "Gra w życie", "rada": "Rada agentów", "osobowosc": "Zbadaj osobowość modelu", "skala": "Wybierz skalę"}, "korzen": "sprz", "puste": ["homeo", "emerg", "agent", "swiad", "komork", "opoz"], "W": {"sprz": {"x": 500, "y": 45, "l": ["Sprzężenie zwrotne"], "r": ["sprzezen zwrotn"], "rw": ["sprzezenie zwrotne", "sprzezenie", "petla zwrotna"], "slajdy": [], "mod": [], "def": "Wynik działania wraca i wpływa na następne działanie. O zachowaniu pętli decydują jej znak, siła i opóźnienie.", "ks": ["pb2"]}, "ujem": {"x": 210, "y": 155, "l": ["Sprzężenie ujemne"], "r": ["ujemn"], "rw": [], "slajdy": [], "mod": [], "def": "Działa przeciw odchyleniu: za zimno, więc grzej. Zwykle stabilizuje, ale przy zbyt dużym opóźnieniu albo zbyt silnej poprawce rozhuśtuje układ.", "ks": ["pb2"]}, "opoz": {"x": 500, "y": 155, "l": ["Opóźnienie"], "r": ["opoznien"], "rw": ["opoznieni"], "slajdy": [], "mod": [], "def": "Czas między działaniem a jego skutkiem. W przykładzie z prysznicem jeden krok opóźnienia więcej zmienia gasnące wahania w rosnące.", "ks": ["pb2"]}, "dod": {"x": 790, "y": 155, "l": ["Sprzężenie dodatnie"], "r": ["dodatn"], "rw": [], "slajdy": [], "mod": [], "def": "Działa zgodnie z odchyleniem: im więcej, tym jeszcze więcej. Jest zbieżne, gdy z każdego obiegu wraca mniej, niż weszło, a rozbieżne, gdy wraca więcej.", "ks": ["pb3"]}, "homeo": {"x": 130, "y": 290, "l": ["Homeostat"], "r": ["homeostat"], "rw": [], "slajdy": [], "mod": [], "def": "U Mazura organ, który wpływa na korelator i akumulator tak, żeby układ zachował równowagę. Pilnuje samego układu, a nie temperatury pokoju.", "ks": ["pb4", "pb5", "pb7"]}, "autonom": {"x": 355, "y": 290, "l": ["Układ samodzielny", "(autonom)"], "r": ["autonom", "uklad samodzieln"], "rw": ["samodzieln"], "slajdy": [], "mod": [], "def": "Układ, który jest swoim własnym organizatorem i steruje się we własnym interesie. Takie są organizmy. Maszynę tego rodzaju Mazur nazwał autonomem.", "ks": ["pb4", "pb7"]}, "automat": {"x": 665, "y": 290, "l": ["Układ samosterowny", "(automat)"], "r": ["automat", "samosterown"], "rw": [], "slajdy": [], "mod": [], "def": "Ma własne zasilanie (akumulator) i własne przetwarzanie informacji (korelator), ale cel wyznacza mu ktoś z zewnątrz. Mazur nazwał takie układy techniczne automatami.", "ks": ["pb4", "pb6"]}, "roj": {"x": 890, "y": 290, "l": ["Rój, stado"], "r": ["stad", "mrowk"], "rw": ["roj"], "slajdy": [], "mod": [], "def": "Wiele jednostek, z których każda zważa tylko na najbliższe otoczenie. Porządek całości powstaje bez przywódcy, np. w stadzie szpaków albo na ścieżce mrówek.", "ks": ["pb13"]}, "interes": {"x": 130, "y": 420, "l": ["Własny interes"], "r": ["wlasn interes"], "rw": ["interes"], "slajdy": [], "mod": [], "def": "U Mazura utrzymywanie własnej struktury blisko równowagi funkcjonalnej. Nie oznacza chęci, uczuć ani egoizmu.", "ks": ["pb5", "pb24"]}, "agent": {"x": 640, "y": 420, "l": ["Agent AI"], "r": ["agent ai"], "rw": ["agent"], "slajdy": [], "mod": [], "def": "Program zbudowany wokół modelu językowego. Dostaje zadanie i sam wybiera kolejne kroki. Swobodnie wybiera środki, ale nie cel.", "ks": ["pb6", "pb7"]}, "emerg": {"x": 890, "y": 420, "l": ["Emergencja"], "r": ["emergentn", "emergencj"], "rw": ["emergen"], "slajdy": [], "mod": ["zycie"], "def": "Własności całości, których nie ma żadna część i których nie widać w regule, np. lot szybowca w Grze w życie.", "ks": ["pb8", "pb12", "pb11"]}, "swiad": {"x": 130, "y": 555, "l": ["Świadomość"], "r": ["swiadomosc"], "rw": ["swiadom"], "slajdy": [], "mod": [], "def": "To, że jakoś to jest być danym układem: ktoś widzi czerwień albo czuje ból. Nie ma zgody co do teorii, która mówiłaby, jak ją rozpoznać u maszyny.", "ks": ["pb21", "pb23", "pb22"]}, "intel": {"x": 385, "y": 555, "l": ["Inteligencja"], "r": ["inteligencj"], "rw": ["inteligen"], "slajdy": [], "mod": [], "def": "To, co układ potrafi: czy umie osiągać złożone cele w różnych sytuacjach. Można ją badać z zewnątrz, zadaniami.", "ks": ["pb21", "pb25"]}, "zespol": {"x": 640, "y": 555, "l": ["Zespół agentów"], "r": ["zespol agent"], "rw": ["zespol"], "slajdy": [], "mod": ["rada"], "def": "Kilku agentów, którzy dzielą się pracą albo głosują. Pomaga w zadaniach, które da się podzielić. Przy krokach zależnych od siebie bywa gorszy od jednego agenta.", "ks": ["pb14"]}, "komork": {"x": 890, "y": 555, "l": ["Automat", "komórkowy"], "r": ["automat komorkow"], "rw": ["komorkow"], "slajdy": [], "mod": ["zycie"], "def": "Siatka komórek, skończona liczba stanów i jedna lokalna reguła dla wszystkich. Przykłady: Gra w życie i reguła 110.", "ks": ["pb8", "pb9"]}, "styl": {"x": 130, "y": 690, "l": ["Styl odpowiadania"], "r": ["styl odpowiadan"], "rw": ["styl"], "slajdy": [], "mod": ["osobowosc"], "def": "Skłonność do odpowiadania w określony sposób bez względu na treść, np. potakiwanie. U modeli językowych potrafi udawać cechę osobowości.", "ks": ["pb18"]}, "kontrol": {"x": 385, "y": 690, "l": ["Zadanie kontrolne"], "r": ["zadan kontroln"], "rw": ["kontroln"], "slajdy": [], "mod": ["osobowosc"], "def": "Wygląda prawie tak samo jak zadanie z testu, ale wymaga innej odpowiedzi. W kwestionariuszu podobną rolę mają pozycje odwrócone.", "ks": ["pb17", "pb18"]}, "niezal": {"x": 640, "y": 690, "l": ["Niezależne błędy"], "r": ["niezalezn"], "rw": [], "slajdy": [], "mod": ["rada"], "def": "Członkowie grupy mylą się w różnych miejscach, więc większość poprawia jednostkę. Gdy wszyscy powtarzają jedną opinię, zysk znika.", "ks": ["pb14"]}, "stop": {"x": 890, "y": 690, "l": ["Problem stopu"], "r": ["problem stop"], "rw": ["stopu"], "slajdy": [], "mod": ["zycie"], "def": "Nie ma metody, która dla każdego układu w Grze w życie odpowie, czy jego komórki kiedyś wymrą. To ten sam kłopot, który dotyczy programów (rozdział 4).", "ks": ["pb9"]}, "skala": {"x": 890, "y": 820, "l": ["Skala opisu"], "r": ["skal"], "rw": ["opis", "blok"], "slajdy": [], "mod": ["skala"], "def": "Wielkość części, na które dzielisz układ: komórki, bloki albo cały szybowiec. Dobra skala pomija dużo, a mimo to pozwala przewidywać.", "ks": ["pb10", "pb11"]}}, "K": [["sprz", "ujem", "gdy działa przeciw\nodchyleniu"], ["sprz", "dod", "gdy działa zgodnie\nz odchyleniem"], ["opoz", "ujem", "rozhuśtuje"], ["homeo", "ujem", "jest pętlą"], ["autonom", "homeo", "ma organ"], ["homeo", "interes", "pilnuje"], ["automat", "autonom", "z homeostatem\nto już"], ["agent", "automat", "według Mazura\nto"], ["dod", "roj", "wybiera drogę\nmrówek"], ["roj", "emerg", "pokazuje"], ["komork", "emerg", "pokazuje"], ["komork", "stop", "dziedziczy"], ["agent", "zespol", "z innymi tworzy"], ["zespol", "niezal", "zyskuje,\ngdy ma"], ["agent", "intel", "w wielu\nzadaniach ma"], ["intel", "swiad", "to nie"], ["interes", "swiad", "wg części badaczy\nwarunkuje"], ["kontrol", "intel", "pomaga uczciwie\nmierzyć"], ["kontrol", "styl", "ujawnia"], ["skala", "stop", "czasem pozwala\nominąć"]], "ksiazka": "skrypt/w13.html", "ksT": {"pb2": "Prysznic w starym domu", "pb3": "Dodatnie nie znaczy „bez końca”", "pb4": "Cztery szczeble", "pb5": "Co to jest „własny interes”", "pb6": "Na którym szczeblu stoi agent AI?", "pb7": "Autonom i agent na jednym schemacie", "pb8": "Gra w życie: znamy wszystkie reguły i co z tego", "pb9": "Komputer z komórek i powrót problemu stopu", "pb10": "Wybór skali: co widać, gdy zmrużysz oczy", "pb11": "Na którym poziomie leży przyczyna?", "pb12": "Co wyłania się w sieci neuronowej", "pb13": "Stado bez przywódcy", "pb14": "Zespoły agentów: kiedy dziesięciu to nie więcej niż jeden", "pb17": "Torebka z popcornem, czyli test na cudze przekonania", "pb18": "Kwestionariusz, który zgadza się sam ze sobą", "pb21": "Dwa pytania, które brzmią podobnie", "pb22": "Zachowanie to za mało, w obie strony", "pb23": "Co mówi nauka, a co jest stanowiskiem", "pb24": "Powrót do Mazura: własny interes", "pb25": "Trzy pytania na koniec"}});
 </script>
 </body>
 </html>
