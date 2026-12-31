@@ -139,6 +139,9 @@ pre.kod:has(.ps) { background: none; border: 0; padding: 0; }
 /* przełącznik zapisów algorytmu: Pseudokod / Klocki / Python */
 .ps .fun { --b: #f3b6c0; }
 .zapisy { margin: 1.3em 0 1.6em; }
+.dwa { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 1em 0 1.4em; } .dwa pre.kod { margin: 0; } .dwt { font-weight: 700; margin: 0 0 .4em; }
+@media (max-width: 640px) { .dwa { grid-template-columns: 1fr; } }
+.tx > h4 { font-size: 1.08rem; margin: 1.6em 0 .4em; }
 .zapisy pre.kod { margin: 0; } .pst b { font-weight: 800; }
 .zapisy .zt { font-weight: 700; margin: .9em 0 .35em; } .zapisy .zn { margin: .6em 0 0; font-size: .95rem; } .zn code { white-space: nowrap; }
 .zapisy .zak:not([hidden]) { display: inline-flex; gap: 4px; padding: 4px; margin-bottom: 10px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; }
@@ -332,7 +335,7 @@ html:not(.js) .dy { border: 0; cursor: auto; }
       <a class="home" href="../index.html">Wszystkie wykłady</a>
       <a class="brand" href="#top">Rozdział 14</a>
     </div>
-    <nav class="ks" aria-label="Rozdziały książki"><a href="w13.html" aria-label="Poprzedni: rozdział 13">← 13</a><a href="index.html">Spis treści</a></nav>
+    <nav class="ks" aria-label="Rozdziały książki"><a href="w13.html" aria-label="Poprzedni: rozdział 13">← 13</a><a href="index.html">Spis treści</a><a href="w15.html" aria-label="Następny: rozdział 15">15 →</a></nav>
     <a class="wtr" href="#spis">W tym rozdziale</a>
     <nav class="mat" aria-label="Materiały do rozdziału 14">
       <a href="../w14.html#mapa">Mapa pojęć</a>
@@ -410,7 +413,7 @@ pominiete = []
 <ol class="przypisy"><li id="przyp1">R. D. Pea, <em>Language-independent conceptual „bugs” in novice programming</em>, Journal of Educational Computing Research 2(1) (1986), s. 25–36. To przegląd przykładów, a nie pomiar, jak częsty jest każdy błąd. <a href="#odprzyp1" aria-label="Wróć do tekstu">↩</a></li><li id="przyp2">P. C. Wason, <em>On the failure to eliminate hypotheses in a conceptual task</em>, Quarterly Journal of Experimental Psychology 12(3) (1960), s. 129–140; I. R. Katz, J. R. Anderson, <em>Debugging: an analysis of bug-location strategies</em>, Human-Computer Interaction 3(4) (1987), s. 351–399. <a href="#odprzyp2" aria-label="Wróć do tekstu">↩</a></li><li id="przyp3">N. G. Leveson, C. S. Turner, <em>An investigation of the Therac-25 accidents</em>, Computer 26(7) (1993), s. 18–41. Kod w Pythonie to uproszczony model, oryginał napisano w asemblerze. <a href="#odprzyp3" aria-label="Wróć do tekstu">↩</a></li><li id="przyp4">N. G. Leveson, C. S. Turner, <em>An investigation of the Therac-25 accidents</em>, Computer 26(7) (1993), s. 18–41. Pętla na rysunku to nasze podsumowanie ich opisu. <a href="#odprzyp4" aria-label="Wróć do tekstu">↩</a></li><li id="przyp5">J. H. Shen, A. Tamkin, <em>How AI impacts skill formation</em>, arXiv:2601.20245 (2026, wersja 3), praca przed recenzją. <a href="#odprzyp5" aria-label="Wróć do tekstu">↩</a></li><li id="przyp6">A. Mathur i in., <em>Dark patterns at scale: findings from a crawl of 11K shopping websites</em>, Proceedings of the ACM on Human-Computer Interaction 3 (CSCW), art. 81 (2019). Program szukał tylko wzorców zapisanych tekstem, więc wynik jest dolnym oszacowaniem. Przykłady w tabeli są nasze. <a href="#odprzyp6" aria-label="Wróć do tekstu">↩</a></li><li id="przyp7">J. Luguri, L. J. Strahilevitz, <em>Shining a light on dark patterns</em>, Journal of Legal Analysis 13(1) (2021), s. 43–109. Nikt naprawdę nie zapłacił, a uczestnikom wyjaśniono to na koniec. <a href="#odprzyp7" aria-label="Wróć do tekstu">↩</a></li><li id="przyp8">Rozporządzenie Parlamentu Europejskiego i Rady (UE) 2022/2065 (akt o usługach cyfrowych), art. 25: <a href="https://eur-lex.europa.eu/eli/reg/2022/2065/oj">eur-lex.europa.eu</a>. Stan na grudzień 2026. <a href="#odprzyp8" aria-label="Wróć do tekstu">↩</a></li></ol>
 </section>
 <footer class="stopka">
-<nav class="skoki" aria-label="Przejście między rozdziałami"><a class="pop" href="w13.html"><span class="et">← Poprzedni</span>Rozdział 13</a><a class="sp" href="index.html">Spis treści</a><a class="nast" href="literatura.html"><span class="et">Dalej →</span>Spis literatury</a></nav>
+<nav class="skoki" aria-label="Przejście między rozdziałami"><a class="pop" href="w13.html"><span class="et">← Poprzedni</span>Rozdział 13</a><a class="sp" href="index.html">Spis treści</a><a class="nast" href="w15.html"><span class="et">Następny →</span>Rozdział 15</a></nav>
 <p><a href="../w14.html#mapa">Mapa pojęć do rozdziału 14</a> · <a href="../index.html">Wszystkie wykłady</a></p>
 <p>Błąd albo niejasność w tekście? Zgłoś je prowadzącemu.</p>
 </footer>
