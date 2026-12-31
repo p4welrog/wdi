@@ -9,7 +9,7 @@
 /* ───────── Tokeny ───────── */
 :root {
   --bg: #f6f7f9; --surface: #ffffff; --surface-2: #f3f5f8; --border: #dfe3e8;
-  --text: #1a1a1a; --text-2: #4b5563; --muted: #6b7280;
+  --text: #1a1a1a; --text-2: #4b5563; --muted: #5c6573;
   --accent: #1f4e79; --accent-ink: #ffffff; --accent-soft: #e8eef5;
   --bad: #b3403d; --bad-soft: #fbeceb; --good: #2e7d5b; --good-soft: #e7f3ed;
   --amber: #9a6413; --amber-soft: #fbf3e4;
@@ -231,7 +231,10 @@ footer a { color: var(--muted); }
 .chip.main { border-color: var(--good); background: var(--good-soft); color: var(--text); }
 .chip.also { border-color: var(--amber); background: var(--amber-soft); color: var(--text); }
 .chip.miss { border-style: dashed; }
-.chip.wrong { text-decoration: line-through; opacity: .7; }
+.chip.inny { border-color: var(--accent); border-style: dotted; background: var(--surface); color: var(--text); }
+.chip.pom[aria-pressed="true"]:not(:disabled) { background: var(--surface); }
+.chip .nr { display: inline-block; min-width: 1.1em; font-weight: 700; }
+table.t:not(.wiecej) .dod { display: none; }
 .chip:disabled { cursor: default; }
 .chip .tag { font-size: .82rem; margin-left: 6px; color: var(--text-2); font-weight: 600; }
 .feedback { margin-top: 12px; padding: 12px 16px; border-radius: var(--radius); background: var(--surface-2); }
@@ -467,18 +470,18 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 <!-- ═══════════════════ START ═══════════════════ -->
 <section id="v-start">
   <h1>Czym jest informatyka? Ćwiczenia</h1>
-  <div class="ax-powitanie"><div class="ax-postac"><svg class="akson" viewBox="-150 -185 300 340" data-stan="spoczynek" aria-hidden="true" focusable="false"><ellipse class="cien" cx="20" cy="140" rx="70" ry="7"/><g class="cialo"><g class="ogon"><path class="g" d="M50.0 60.0 C95.0 70.0 75.0 115.0 105.0 120.0" stroke-width="9.38"/><path class="impuls" pathLength="1" d="M50.0 60.0 C95.0 70.0 75.0 115.0 105.0 120.0" stroke-width="13.64"/><rect class="mielina" x="70.0" y="72.0" width="26" height="12" rx="5" transform="rotate(60 83.0 78.0)" stroke-width="4.26"/><rect class="mielina" x="79.0" y="100.0" width="26" height="12" rx="5" transform="rotate(85 92.0 106.0)" stroke-width="4.26"/><path class="g" d="M105.0 120.0 L93.0 132.0" stroke-width="6.82"/><circle class="gf" cx="93.0" cy="132.0" r="4.5"/><path class="g" d="M105.0 120.0 L110.0 132.0" stroke-width="6.82"/><circle class="gf" cx="110.0" cy="132.0" r="4.5"/><path class="g" d="M105.0 120.0 L125.0 132.0" stroke-width="6.82"/><circle class="gf" cx="125.0" cy="132.0" r="4.5"/></g><g class="m m-neutralna"><path class="g" d="M-52.0 -60.0 Q-74.0 -80.0 -62.0 -102.0" stroke-width="6.82"/><path class="g" d="M-62.0 -102.0 L-48.6 -108.7" stroke-width="5.12"/><path class="g" d="M-62.0 -102.0 L-63.7 -116.9" stroke-width="5.12"/><path class="g" d="M50.0 -62.0 Q66.0 -78.0 50.0 -94.0" stroke-width="6.82"/><path class="g" d="M50.0 -94.0 L47.4 -108.8" stroke-width="5.12"/><path class="g" d="M50.0 -94.0 L35.2 -96.6" stroke-width="5.12"/><path class="g" d="M-62.0 50.0 Q-76.0 66.0 -90.0 82.0" stroke-width="6.82"/><path class="g" d="M-90.0 82.0 L-104.6 85.6" stroke-width="5.12"/><path class="g" d="M-90.0 82.0 L-91.6 96.9" stroke-width="5.12"/></g><g class="m m-zadowolona"><path class="g" d="M-50.0 -62.0 Q-62.0 -86.0 -44.0 -106.0" stroke-width="6.82"/><path class="g" d="M-44.0 -106.0 L-29.4 -109.4" stroke-width="5.12"/><path class="g" d="M-44.0 -106.0 L-42.2 -120.9" stroke-width="5.12"/><path class="g" d="M48.0 -64.0 Q60.0 -90.0 52.0 -112.0" stroke-width="6.82"/><path class="g" d="M52.0 -112.0 L55.9 -126.5" stroke-width="5.12"/><path class="g" d="M52.0 -112.0 L39.7 -120.6" stroke-width="5.12"/><path class="g" d="M-66.0 45.0 Q-86.0 50.0 -98.0 66.0" stroke-width="6.82"/><path class="g" d="M-98.0 66.0 L-112.3 70.7" stroke-width="5.12"/><path class="g" d="M-98.0 66.0 L-98.5 81.0" stroke-width="5.12"/></g><g class="m m-zdziwiona"><path class="g" d="M-42.0 -68.0 Q-46.0 -92.0 -40.0 -116.0" stroke-width="6.82"/><path class="g" d="M-40.0 -116.0 L-28.7 -125.8" stroke-width="5.12"/><path class="g" d="M-40.0 -116.0 L-45.4 -130.0" stroke-width="5.12"/><path class="g" d="M44.0 -66.0 Q50.0 -88.0 48.0 -112.0" stroke-width="6.82"/><path class="g" d="M48.0 -112.0 L55.6 -125.0" stroke-width="5.12"/><path class="g" d="M48.0 -112.0 L38.4 -123.5" stroke-width="5.12"/><path class="g" d="M-68.0 42.0 Q-90.0 44.0 -102.0 50.0" stroke-width="6.82"/><path class="g" d="M-102.0 50.0 L-116.8 47.8" stroke-width="5.12"/><path class="g" d="M-102.0 50.0 L-109.1 63.2" stroke-width="5.12"/></g><g class="m m-ostrzegajaca"><path class="g" d="M-54.0 -58.0 Q-78.0 -70.0 -86.0 -90.0" stroke-width="6.82"/><path class="g" d="M-86.0 -90.0 L-82.6 -104.6" stroke-width="5.12"/><path class="g" d="M-86.0 -90.0 L-98.6 -98.2" stroke-width="5.12"/><path class="g" d="M46.0 -64.0 Q56.0 -80.0 42.0 -92.0" stroke-width="6.82"/><path class="g" d="M42.0 -92.0 L38.3 -106.5" stroke-width="5.12"/><path class="g" d="M42.0 -92.0 L27.1 -93.5" stroke-width="5.12"/><path class="g" d="M-60.0 52.0 Q-70.0 72.0 -76.0 92.0" stroke-width="6.82"/><path class="g" d="M-76.0 92.0 L-87.8 101.3" stroke-width="5.12"/><path class="g" d="M-76.0 92.0 L-71.3 106.2" stroke-width="5.12"/></g><g class="antena"><path class="g" d="M0.0 -76.0 C-8.0 -105.0 25.0 -112.0 18.0 -132.0" stroke-width="8.53"/><path class="g" d="M5.0 -100.0 L-16.0 -118.0" stroke-width="6.39"/><circle class="kolbka" cx="18.0" cy="-136.0" r="12.0" stroke-width="4.26"/><g class="promienie"><path class="c" d="M34.5 -145.5 L43.1 -150.5" stroke-width="5.12"/><path class="c" d="M18.0 -155.0 L18.0 -165.0" stroke-width="5.12"/><path class="c" d="M1.5 -145.5 L-7.1 -150.5" stroke-width="5.12"/></g></g><g class="m m-neutralna"><g class="ra-l"><path class="g" d="M-72.0 10.0 C-100.0 25.0 -100.0 25.0 -110.0 50.0" stroke-width="8.53"/><path class="g" d="M-110.0 50.0 L-122.6 58.2" stroke-width="5.97"/><path class="g" d="M-110.0 50.0 L-106.6 64.6" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 10.0 C100.0 20.0 100.0 20.0 112.0 45.0" stroke-width="8.53"/><path class="g" d="M112.0 45.0 L109.6 59.8" stroke-width="5.97"/><path class="g" d="M112.0 45.0 L125.1 52.4" stroke-width="5.97"/></g></g><g class="m m-zadowolona"><g class="ra-l"><path class="g" d="M-72.0 5.0 C-100.0 -10.0 -100.0 -10.0 -105.0 -45.0" stroke-width="8.53"/><path class="g" d="M-105.0 -45.0 L-98.2 -58.4" stroke-width="5.97"/><path class="g" d="M-105.0 -45.0 L-115.3 -55.9" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 5.0 C100.0 -5.0 100.0 -5.0 110.0 -35.0" stroke-width="8.53"/><path class="g" d="M110.0 -35.0 L122.0 -43.9" stroke-width="5.97"/><path class="g" d="M110.0 -35.0 L105.7 -49.4" stroke-width="5.97"/></g></g><g class="m m-zdziwiona"><g class="ra-l"><path class="g" d="M-72.0 -5.0 C-100.0 -50.0 -100.0 -50.0 -95.0 -85.0" stroke-width="8.53"/><path class="g" d="M-95.0 -85.0 L-84.7 -95.9" stroke-width="5.97"/><path class="g" d="M-95.0 -85.0 L-101.8 -98.4" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 -5.0 C100.0 -50.0 100.0 -50.0 95.0 -85.0" stroke-width="8.53"/><path class="g" d="M95.0 -85.0 L101.8 -98.4" stroke-width="5.97"/><path class="g" d="M95.0 -85.0 L84.7 -95.9" stroke-width="5.97"/></g></g><g class="m m-ostrzegajaca"><g class="ra-l"><path class="g" d="M-72.0 10.0 C-100.0 30.0 -100.0 30.0 -110.0 55.0" stroke-width="8.53"/><path class="g" d="M-110.0 55.0 L-122.6 63.2" stroke-width="5.97"/><path class="g" d="M-110.0 55.0 L-106.6 69.6" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 -5.0 C105.0 -20.0 100.0 -60.0 100.0 -95.0" stroke-width="8.53"/><g class="palec"><path class="g" d="M100.0 -95.0 L100.0 -122.0" stroke-width="7.67"/><path class="g" d="M100.0 -95.0 L114.0 -107.0" stroke-width="6.39"/></g></g></g><ellipse class="soma" cx="0" cy="0" rx="80" ry="78" stroke-width="6.39"/><g class="m m-neutralna twarz"><g class="oczy"><g class="zr"><circle class="tf" cx="-32.0" cy="-10.0" r="10.0"/><circle class="bf" cx="-28.5" cy="-14.0" r="3.0"/><circle class="tf" cx="32.0" cy="-10.0" r="10.0"/><circle class="bf" cx="35.5" cy="-14.0" r="3.0"/></g></g><path class="t" d="M-20.0 22.0 C-8.0 32.0 8.0 32.0 20.0 22.0" stroke-width="6.82"/></g><g class="m m-zadowolona twarz"><path class="t" d="M-45.0 -10.0 A13.0 13.0 0 0 1 -19.0 -10.0" stroke-width="7.67"/><path class="t" d="M19.0 -10.0 A13.0 13.0 0 0 1 45.0 -10.0" stroke-width="7.67"/><path class="t" d="M-28.0 20.0 C-12.0 45.0 12.0 45.0 28.0 20.0" stroke-width="7.67"/></g><g class="m m-zdziwiona twarz"><g class="oczy"><circle class="bialko" cx="-32.0" cy="-10.0" r="15.0" stroke-width="5.12"/><g class="zr"><circle class="tf" cx="-32.0" cy="-10.0" r="7.0"/></g><circle class="bialko" cx="32.0" cy="-10.0" r="15.0" stroke-width="5.12"/><g class="zr"><circle class="tf" cx="32.0" cy="-10.0" r="7.0"/></g></g><g class="brew"><path class="t" d="M-47.0 -37.0 A16.0 16.0 0 0 1 -16.9 -37.0" stroke-width="5.97"/></g><g class="brew"><path class="t" d="M17.0 -37.0 A16.0 16.0 0 0 1 47.1 -37.0" stroke-width="5.97"/></g><ellipse class="tf usta-o" cx="0" cy="28" rx="9" ry="12"/></g><g class="m m-ostrzegajaca twarz"><g class="oczy"><circle class="tf" cx="-32.0" cy="-10.0" r="9.0"/><circle class="tf" cx="32.0" cy="-10.0" r="9.0"/></g><path class="t" d="M-49.0 -35.0 L-18.0 -25.0" stroke-width="7.67"/><path class="t" d="M49.0 -35.0 L18.0 -25.0" stroke-width="7.67"/><path class="t" d="M-20.0 28.0 L20.0 28.0" stroke-width="7.67"/></g></g></svg></div><p class="lead">Ćwiczenia dla chętnych, które pomagają zrozumieć wykład 1. Nie są obowiązkowe. Działają w przeglądarce, także bez internetu. Twoje odpowiedzi w niej zostają, chyba że prowadzący włączy tryb grupowy.</p></div>
+  <div class="ax-powitanie"><div class="ax-postac"><svg class="akson" viewBox="-150 -185 300 340" data-stan="spoczynek" aria-hidden="true" focusable="false"><ellipse class="cien" cx="20" cy="140" rx="70" ry="7"/><g class="cialo"><g class="ogon"><path class="g" d="M50.0 60.0 C95.0 70.0 75.0 115.0 105.0 120.0" stroke-width="9.38"/><path class="impuls" pathLength="1" d="M50.0 60.0 C95.0 70.0 75.0 115.0 105.0 120.0" stroke-width="13.64"/><rect class="mielina" x="70.0" y="72.0" width="26" height="12" rx="5" transform="rotate(60 83.0 78.0)" stroke-width="4.26"/><rect class="mielina" x="79.0" y="100.0" width="26" height="12" rx="5" transform="rotate(85 92.0 106.0)" stroke-width="4.26"/><path class="g" d="M105.0 120.0 L93.0 132.0" stroke-width="6.82"/><circle class="gf" cx="93.0" cy="132.0" r="4.5"/><path class="g" d="M105.0 120.0 L110.0 132.0" stroke-width="6.82"/><circle class="gf" cx="110.0" cy="132.0" r="4.5"/><path class="g" d="M105.0 120.0 L125.0 132.0" stroke-width="6.82"/><circle class="gf" cx="125.0" cy="132.0" r="4.5"/></g><g class="m m-neutralna"><path class="g" d="M-52.0 -60.0 Q-74.0 -80.0 -62.0 -102.0" stroke-width="6.82"/><path class="g" d="M-62.0 -102.0 L-48.6 -108.7" stroke-width="5.12"/><path class="g" d="M-62.0 -102.0 L-63.7 -116.9" stroke-width="5.12"/><path class="g" d="M50.0 -62.0 Q66.0 -78.0 50.0 -94.0" stroke-width="6.82"/><path class="g" d="M50.0 -94.0 L47.4 -108.8" stroke-width="5.12"/><path class="g" d="M50.0 -94.0 L35.2 -96.6" stroke-width="5.12"/><path class="g" d="M-62.0 50.0 Q-76.0 66.0 -90.0 82.0" stroke-width="6.82"/><path class="g" d="M-90.0 82.0 L-104.6 85.6" stroke-width="5.12"/><path class="g" d="M-90.0 82.0 L-91.6 96.9" stroke-width="5.12"/></g><g class="m m-zadowolona"><path class="g" d="M-50.0 -62.0 Q-62.0 -86.0 -44.0 -106.0" stroke-width="6.82"/><path class="g" d="M-44.0 -106.0 L-29.4 -109.4" stroke-width="5.12"/><path class="g" d="M-44.0 -106.0 L-42.2 -120.9" stroke-width="5.12"/><path class="g" d="M48.0 -64.0 Q60.0 -90.0 52.0 -112.0" stroke-width="6.82"/><path class="g" d="M52.0 -112.0 L55.9 -126.5" stroke-width="5.12"/><path class="g" d="M52.0 -112.0 L39.7 -120.6" stroke-width="5.12"/><path class="g" d="M-66.0 45.0 Q-86.0 50.0 -98.0 66.0" stroke-width="6.82"/><path class="g" d="M-98.0 66.0 L-112.3 70.7" stroke-width="5.12"/><path class="g" d="M-98.0 66.0 L-98.5 81.0" stroke-width="5.12"/></g><g class="m m-zdziwiona"><path class="g" d="M-42.0 -68.0 Q-46.0 -92.0 -40.0 -116.0" stroke-width="6.82"/><path class="g" d="M-40.0 -116.0 L-28.7 -125.8" stroke-width="5.12"/><path class="g" d="M-40.0 -116.0 L-45.4 -130.0" stroke-width="5.12"/><path class="g" d="M44.0 -66.0 Q50.0 -88.0 48.0 -112.0" stroke-width="6.82"/><path class="g" d="M48.0 -112.0 L55.6 -125.0" stroke-width="5.12"/><path class="g" d="M48.0 -112.0 L38.4 -123.5" stroke-width="5.12"/><path class="g" d="M-68.0 42.0 Q-90.0 44.0 -102.0 50.0" stroke-width="6.82"/><path class="g" d="M-102.0 50.0 L-116.8 47.8" stroke-width="5.12"/><path class="g" d="M-102.0 50.0 L-109.1 63.2" stroke-width="5.12"/></g><g class="m m-ostrzegajaca"><path class="g" d="M-54.0 -58.0 Q-78.0 -70.0 -86.0 -90.0" stroke-width="6.82"/><path class="g" d="M-86.0 -90.0 L-82.6 -104.6" stroke-width="5.12"/><path class="g" d="M-86.0 -90.0 L-98.6 -98.2" stroke-width="5.12"/><path class="g" d="M46.0 -64.0 Q56.0 -80.0 42.0 -92.0" stroke-width="6.82"/><path class="g" d="M42.0 -92.0 L38.3 -106.5" stroke-width="5.12"/><path class="g" d="M42.0 -92.0 L27.1 -93.5" stroke-width="5.12"/><path class="g" d="M-60.0 52.0 Q-70.0 72.0 -76.0 92.0" stroke-width="6.82"/><path class="g" d="M-76.0 92.0 L-87.8 101.3" stroke-width="5.12"/><path class="g" d="M-76.0 92.0 L-71.3 106.2" stroke-width="5.12"/></g><g class="antena"><path class="g" d="M0.0 -76.0 C-8.0 -105.0 25.0 -112.0 18.0 -132.0" stroke-width="8.53"/><path class="g" d="M5.0 -100.0 L-16.0 -118.0" stroke-width="6.39"/><circle class="kolbka" cx="18.0" cy="-136.0" r="12.0" stroke-width="4.26"/><g class="promienie"><path class="c" d="M34.5 -145.5 L43.1 -150.5" stroke-width="5.12"/><path class="c" d="M18.0 -155.0 L18.0 -165.0" stroke-width="5.12"/><path class="c" d="M1.5 -145.5 L-7.1 -150.5" stroke-width="5.12"/></g></g><g class="m m-neutralna"><g class="ra-l"><path class="g" d="M-72.0 10.0 C-100.0 25.0 -100.0 25.0 -110.0 50.0" stroke-width="8.53"/><path class="g" d="M-110.0 50.0 L-122.6 58.2" stroke-width="5.97"/><path class="g" d="M-110.0 50.0 L-106.6 64.6" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 10.0 C100.0 20.0 100.0 20.0 112.0 45.0" stroke-width="8.53"/><path class="g" d="M112.0 45.0 L109.6 59.8" stroke-width="5.97"/><path class="g" d="M112.0 45.0 L125.1 52.4" stroke-width="5.97"/></g></g><g class="m m-zadowolona"><g class="ra-l"><path class="g" d="M-72.0 5.0 C-100.0 -10.0 -100.0 -10.0 -105.0 -45.0" stroke-width="8.53"/><path class="g" d="M-105.0 -45.0 L-98.2 -58.4" stroke-width="5.97"/><path class="g" d="M-105.0 -45.0 L-115.3 -55.9" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 5.0 C100.0 -5.0 100.0 -5.0 110.0 -35.0" stroke-width="8.53"/><path class="g" d="M110.0 -35.0 L122.0 -43.9" stroke-width="5.97"/><path class="g" d="M110.0 -35.0 L105.7 -49.4" stroke-width="5.97"/></g></g><g class="m m-zdziwiona"><g class="ra-l"><path class="g" d="M-72.0 -5.0 C-100.0 -50.0 -100.0 -50.0 -95.0 -85.0" stroke-width="8.53"/><path class="g" d="M-95.0 -85.0 L-84.7 -95.9" stroke-width="5.97"/><path class="g" d="M-95.0 -85.0 L-101.8 -98.4" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 -5.0 C100.0 -50.0 100.0 -50.0 95.0 -85.0" stroke-width="8.53"/><path class="g" d="M95.0 -85.0 L101.8 -98.4" stroke-width="5.97"/><path class="g" d="M95.0 -85.0 L84.7 -95.9" stroke-width="5.97"/></g></g><g class="m m-ostrzegajaca"><g class="ra-l"><path class="g" d="M-72.0 10.0 C-100.0 30.0 -100.0 30.0 -110.0 55.0" stroke-width="8.53"/><path class="g" d="M-110.0 55.0 L-122.6 63.2" stroke-width="5.97"/><path class="g" d="M-110.0 55.0 L-106.6 69.6" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 -5.0 C105.0 -20.0 100.0 -60.0 100.0 -95.0" stroke-width="8.53"/><g class="palec"><path class="g" d="M100.0 -95.0 L100.0 -122.0" stroke-width="7.67"/><path class="g" d="M100.0 -95.0 L114.0 -107.0" stroke-width="6.39"/></g></g></g><ellipse class="soma" cx="0" cy="0" rx="80" ry="78" stroke-width="6.39"/><g class="m m-neutralna twarz"><g class="oczy"><g class="zr"><circle class="tf" cx="-32.0" cy="-10.0" r="10.0"/><circle class="bf" cx="-28.5" cy="-14.0" r="3.0"/><circle class="tf" cx="32.0" cy="-10.0" r="10.0"/><circle class="bf" cx="35.5" cy="-14.0" r="3.0"/></g></g><path class="t" d="M-20.0 22.0 C-8.0 32.0 8.0 32.0 20.0 22.0" stroke-width="6.82"/></g><g class="m m-zadowolona twarz"><path class="t" d="M-45.0 -10.0 A13.0 13.0 0 0 1 -19.0 -10.0" stroke-width="7.67"/><path class="t" d="M19.0 -10.0 A13.0 13.0 0 0 1 45.0 -10.0" stroke-width="7.67"/><path class="t" d="M-28.0 20.0 C-12.0 45.0 12.0 45.0 28.0 20.0" stroke-width="7.67"/></g><g class="m m-zdziwiona twarz"><g class="oczy"><circle class="bialko" cx="-32.0" cy="-10.0" r="15.0" stroke-width="5.12"/><g class="zr"><circle class="tf" cx="-32.0" cy="-10.0" r="7.0"/></g><circle class="bialko" cx="32.0" cy="-10.0" r="15.0" stroke-width="5.12"/><g class="zr"><circle class="tf" cx="32.0" cy="-10.0" r="7.0"/></g></g><g class="brew"><path class="t" d="M-47.0 -37.0 A16.0 16.0 0 0 1 -16.9 -37.0" stroke-width="5.97"/></g><g class="brew"><path class="t" d="M17.0 -37.0 A16.0 16.0 0 0 1 47.1 -37.0" stroke-width="5.97"/></g><ellipse class="tf usta-o" cx="0" cy="28" rx="9" ry="12"/></g><g class="m m-ostrzegajaca twarz"><g class="oczy"><circle class="tf" cx="-32.0" cy="-10.0" r="9.0"/><circle class="tf" cx="32.0" cy="-10.0" r="9.0"/></g><path class="t" d="M-49.0 -35.0 L-18.0 -25.0" stroke-width="7.67"/><path class="t" d="M49.0 -35.0 L18.0 -25.0" stroke-width="7.67"/><path class="t" d="M-20.0 28.0 L20.0 28.0" stroke-width="7.67"/></g></g></svg></div><p class="lead">Ćwiczenia dla chętnych, które pomagają zrozumieć wykład 1. Nie są obowiązkowe. Działają w przeglądarce, także bez internetu. Twoje odpowiedzi nie są nigdzie wysyłane, chyba że prowadzący włączy tryb grupowy, a po zamknięciu strony znikają.</p></div>
   <div class="material">
-    <a href="#mapa"><svg aria-hidden="true"><use href="#i-mapa"/></svg><span><b>Mapa pojęć</b> <small>Co z czym się łączy, z wersją do uzupełnienia</small></span></a>
-    <a href="skrypt/w01.html"><svg aria-hidden="true"><use href="#i-ksiazka"/></svg><span><b>Podręcznik, rozdział 1</b> <small>Tekst do czytania, zadania z odpowiedziami</small></span></a>
+    <a href="#mapa"><svg aria-hidden="true"><use href="#i-mapa"/></svg><span><b>Mapa pojęć</b> <small>Co z czym się łączy, z wersją do uzupełnienia</small></span></a>
+    <a href="skrypt/w01.html"><svg aria-hidden="true"><use href="#i-ksiazka"/></svg><span><b>Podręcznik, rozdział 1</b> <small>Tekst do czytania, zadania z odpowiedziami</small></span></a>
   </div>
   <div class="grid2">
-    <a class="tile" href="#bauby"><span class="num">1</span><h3>Jak napisać książkę, mrugając okiem?</h3><p>Porównaj strategie przekazywania liter jednym mrugnięciem.</p><div class="meta">ok. 5 min · slajd „Jak napisać książkę…”</div></a>
-    <a class="tile" href="#zgadnij"><span class="num">2</span><h3>Zgadnij liczbę</h3><p>Ile pytań tak/nie trzeba, by wskazać jedną ze 100 liczb? Zagraj z komputerem i z przeciwnikiem.</p><div class="meta">ok. 5 min · slajdy „Gra w 20 pytań”, „Mini-zadanie”</div></a>
-    <a class="tile" href="#kompresja"><span class="num">3</span><h3>Ile miejsca zajmuje informacja?</h3><p>Skompresuj milion zer, losowy szum i fragment poematu. Długość zapisu to nie to samo co informacja.</p><div class="meta">ok. 3 min · slajd „Informacja = liczba bajtów?”</div></a>
-    <a class="tile" href="#kawalki"><span class="num">4</span><h3>Bity i kawałki</h3><p>Zmierz, ile cyfr dwójkowych zapamiętasz, a potem spróbuj sztuczki z przekodowaniem.</p><div class="meta">ok. 6 min · slajd „Bity a kawałki” (Miller 1956)</div></a>
-    <a class="tile" href="#galezie"><span class="num">5</span><h3>Do której gałęzi to należy?</h3><p>Dziesięć prawdziwych problemów. Przypisz każdy do obszarów informatyki i porównaj się z salą.</p><div class="meta">ok. 6 min · slajdy „Dziewięć obszarów według ACM” i „Zadanie: przyporządkuj problem”</div></a>
-    <a class="tile" href="#smieci"><span class="num">6</span><h3>Śmieci na wejściu</h3><p>Dla chętnych. Zepsuj dane tak, żeby bezbłędny program podał zły wynik, i sprawdź, czy pomoże 100 000 odpowiedzi.</p><div class="meta">ok. 7 min · podręcznik: „Śmieci na wejściu, śmieci na wyjściu”</div></a>
+    <a class="tile" href="#bauby"><span class="num">1</span><h3>Jak napisać książkę, mrugając okiem?</h3><p>Wytypuj najlepszy sposób przekazywania liter jednym mrugnięciem, a potem zagraj dwiema strategiami.</p><div class="meta">ok. 7 min · slajd „Jak napisać książkę…”</div></a>
+    <a class="tile" href="#zgadnij"><span class="num">2</span><h3>Zgadnij liczbę</h3><p>Ile pytań tak/nie trzeba, by wskazać jedną ze 100 liczb? Zagraj z komputerem i z przeciwnikiem.</p><div class="meta">ok. 5 min · slajdy „Gra w 20 pytań”, „Mini-zadanie”</div></a>
+    <a class="tile" href="#kompresja"><span class="num">3</span><h3>Ile miejsca zajmuje informacja?</h3><p>Milion zer, losowy szum i fragment poematu: ustaw je w kolejności, zanim zrobi to kompresor.</p><div class="meta">ok. 3 min · slajd „Informacja = liczba bajtów?”</div></a>
+    <a class="tile" href="#kawalki"><span class="num">4</span><h3>Bity i kawałki</h3><p>Zmierz, ile cyfr dwójkowych zapamiętasz, a potem spróbuj sztuczki z przekodowaniem.</p><div class="meta">ok. 8 min · slajd „Bity a kawałki” (Miller 1956)</div></a>
+    <a class="tile" href="#galezie"><span class="num">5</span><h3>Do której gałęzi to należy?</h3><p>Pięć prawdziwych problemów (i pięć dodatkowych). Wybierz obszar główny i najwyżej dwa pomocnicze, a na zajęciach porównaj się z grupą.</p><div class="meta">ok. 6 min · slajdy „Dziewięć obszarów według ACM” i „Zadanie: przyporządkuj problem”</div></a>
+    <a class="tile" href="#smieci"><span class="num">6</span><h3>Śmieci na wejściu</h3><p>Dla chętnych. Zepsuj dane tak, żeby bezbłędny program podał zły wynik, i sprawdź, czy pomoże 100 000 odpowiedzi.</p><div class="meta">ok. 7 min · podręcznik: „Śmieci na wejściu, śmieci na wyjściu”</div></a>
   </div>
 </section>
 
@@ -490,9 +493,9 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
   <div class="card">
     <div class="row" style="justify-content: space-between">
       <span class="seg" id="mpTryb" role="group" aria-label="Tryb mapy"><button type="button" data-w="poznaj" aria-pressed="true">Poznaj</button><button type="button" data-w="uzupelnij" aria-pressed="false">Uzupełnij</button></span>
-      <span class="seg" id="mpZakres" role="group" aria-label="Zakres mapy"><button type="button" data-w="calosc" aria-pressed="true">Wykład i podręcznik</button><button type="button" data-w="wyklad" aria-pressed="false">Tylko wykład</button></span>
+      <span class="seg" id="mpZakres" role="group" aria-label="Zakres mapy"><button type="button" data-w="calosc" aria-pressed="true">Wykład i podręcznik</button><button type="button" data-w="wyklad" aria-pressed="false">Tylko wykład</button></span>
     </div>
-    <div class="mpleg"><span><i></i>z wykładu (jest też w podręczniku)</span><span id="mpLegPoza"><i class="poza"></i>poza wykładem (na slajdach najwyżej wzmianka lub dodatek dla chętnych)</span><span class="muted">Na telefonie przesuń mapę w bok.</span></div>
+    <div class="mpleg"><span><i></i>z wykładu (jest też w podręczniku)</span><span id="mpLegPoza"><i class="poza"></i>poza wykładem (na slajdach najwyżej wzmianka lub dodatek dla chętnych)</span><span class="muted">Na telefonie przesuń mapę w bok.</span></div>
     <div class="scroll-x" data-srodek><svg class="mp" id="mpSvg" viewBox="0 -125 1000 865" role="group" aria-label="Mapa pojęć wykładu 1 i rozdziału 1 podręcznika. Pojęcia są przyciskami; ta sama treść jest też poniżej jako lista zdań."></svg></div>
     <div id="mpUzup" hidden>
       <p class="small">W 6 pustych polach brakuje pojęć. Odczytaj je z podpisanych strzałek i wpisz poniżej. Pisownia i polskie znaki nie muszą być idealne.</p>
@@ -531,24 +534,44 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
   <h2>1. Jak napisać książkę, mrugając okiem?</h2>
   <p class="lead">Jean-Dominique Bauby po udarze mógł poruszać tylko jedną powieką. Pomocnik czytał mu litery, a on mrugał przy właściwej. Policz, ile <strong>kroków</strong> (odczytanych liter albo zadanych pytań) potrzeba przy różnych strategiach, a potem spróbuj samodzielnie.</p>
 
+  <div class="todo">
+    <h3>Co zrobić</h3>
+    <ol>
+      <li>Wytypuj strategię, która przekaże całe zdanie w najmniejszej liczbie kroków, i sprawdź.</li>
+      <li>Zagraj krótkim słowem co najmniej dwa razy, za każdym razem inną strategią.</li>
+      <li>Porównaj rundy w tabeli.</li>
+    </ol>
+    <p><b>Na co zwrócić uwagę:</b> czy najmniej kroków znaczy najwygodniej.</p>
+  </div>
+
   <div class="card">
-    <h3>Twoja wiadomość</h3>
-    <div class="row">
-      <input id="bMsg" type="text" value="INFORMATYKA" maxlength="40" aria-label="Wiadomość do przekazania" style="flex:1; min-width: 200px; text-transform: uppercase;">
+    <h3>Najpierw wytypuj: która strategia wygra?</h3>
+    <label class="field" for="bMsg"><span>Zdanie do przekazania</span></label>
+    <input id="bMsg" type="text" value="OD RANA CZEKAM NA LIST OD MAMY I TATY" maxlength="60" style="width: 100%; text-transform: uppercase;">
+    <p class="small" style="margin: 12px 0 6px">Która strategia potrzebuje najmniej kroków? Krok to jedna odczytana litera albo jedno pytanie.</p>
+    <div class="chips" id="bTypy" role="group" aria-label="Twój typ"></div>
+    <div class="row" style="margin-top:12px">
       <button class="btn" id="bSim">Policz kroki</button>
+      <span class="small muted" id="bSimInfo" role="status"></span>
     </div>
     <p id="bMsgErr" class="err" hidden></p>
-    <p class="small muted">Dozwolone: 32 litery polskiego alfabetu i odstęp (␣). Bez Q, V, X.</p>
+    <p class="small muted">Alfabet ma tu 33 symbole: 32 litery polskiego alfabetu i odstęp (␣), bez Q, V i X. Pięć pytań tak/nie rozróżnia 32 możliwości, więc na niektóre litery trzeba aż sześciu.</p>
   </div>
 
   <div class="card" id="bSimCard" hidden>
-    <h3>Ile kroków na całą wiadomość?</h3>
+    <h3>Ile kroków na całe zdanie?</h3>
+    <p id="bSimTyp" class="feedback" role="status"></p>
     <div id="bSimBars" class="hbars"></div>
     <p class="small muted" id="bSimNote"></p>
   </div>
 
   <div class="card">
     <h3>Zagraj: Ty mrugasz, komputer jest pomocnikiem</h3>
+    <div class="field">
+      <label for="bSlowo">Krótkie słowo</label>
+      <input id="bSlowo" type="text" value="KOT" maxlength="12" style="width: 9em; text-transform: uppercase;">
+    </div>
+    <p id="bSlowoErr" class="err" hidden></p>
     <div class="field">
       <label for="bStrat">Strategia pomocnika</label>
       <select id="bStrat"></select>
@@ -576,6 +599,11 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
       <div class="stat"><div class="k">Czas</div><div class="v" id="bTime">0 s</div></div>
     </div>
     <p class="small muted">W strategiach z pytaniami pomocnik otacza żółtą ramką grupę liter. Mrugnij, jeśli Twoja litera jest w tej ramce. Brak mrugnięcia oznacza „nie”: wtedy zostają litery z ramki przerywanej. Wykluczone litery bledną.</p>
+    <div id="bRundy" hidden>
+      <h3>Twoje rundy</h3>
+      <div class="scroll-x"><table class="t"><thead><tr><th scope="col">Strategia</th><th scope="col">Słowo</th><th scope="col">Kroki</th><th scope="col">Czas</th><th scope="col">Pomyłki</th></tr></thead><tbody id="bRundyT"></tbody></table></div>
+      <p class="feedback" id="bRundyKom" role="status"></p>
+    </div>
   </div>
 
   <details class="card">
@@ -589,15 +617,19 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
   <div class="think">
     <h3>Do przemyślenia</h3>
     <ol>
-      <li>Która strategia wygrała w symulacji, a która była najwygodniejsza w Twojej grze? Dlaczego to nie musi być to samo?
+      <li>Która strategia miała najmniej kroków, a która była najwygodniejsza w Twojej grze? Dlaczego to nie musi być to samo?
         <details class="odp"><summary>Wskazówka</summary><div>Policz nie tylko kroki, ale też wysiłek mrugającego przy każdym kroku.</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>W symulacji zwykle wygrywa strategia z grupami liter ułożonymi według częstości, bo potrzebuje najmniej kroków. Przy samodzielnej grze często wygodniejsze jest czytanie liter po kolei, bo każdy krok to jedno łatwe porównanie. Liczba kroków to tylko jedna miara kosztu: człowiek płaci też czasem i uwagą przy każdym kroku.</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Najmniej kroków potrzebuje zwykle strategia z grupami liter dobranymi według częstości. Przy samodzielnej grze często wygodniejsze jest czytanie liter po kolei, bo każdy krok to jedno łatwe porównanie. Liczba kroków to tylko jedna miara kosztu: człowiek płaci też czasem i uwagą przy każdym kroku.</div></details>
+      </li>
+      <li>Kiedy strategia „grupy dobrane według częstości” przegrywa z pytaniami o połowę alfabetu i dlaczego? Poszukaj takiego słowa.
+        <details class="odp"><summary>Wskazówka</summary><div>Ile pytań wymagają litery bardzo rzadkie, np. Ź, Ń, F?</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Przegrywa, gdy wiadomość składa się głównie z rzadkich liter. Na przykład słowo „FUJ” wymaga 21 pytań o grupy, a 15 pytań o połowy alfabetu. Za krótką drogę do A, I czy E płaci się dłuższą drogą do liter takich jak Ź czy F. Strategia opłaca się średnio, przy zwykłym polskim tekście, a nie przy każdym słowie.</div></details>
       </li>
       <li>Pytanie „czy Twoja litera jest w tej grupie?” wymaga od mrugającego przejrzenia wielu liter naraz. Jaki koszt pomija liczenie samych kroków?
         <details class="odp"><summary>Wskazówka</summary><div>Ile liter trzeba obejrzeć przed jednym mrugnięciem?</div></details>
         <details class="odp"><summary>Odpowiedź</summary><div>Pomija koszt jednego kroku: przejrzenie wzrokiem całej grupy liter wymaga czasu i uwagi, męczy i sprzyja pomyłkom. Krok „czy Twoja litera jest w tej grupie?” jest dłuższy i trudniejszy niż krok „czy to ta litera?”.</div></details>
       </li>
-      <li>Strategia „grupy według częstości” to zapowiedź wykładu 2. Spróbuj odgadnąć, dlaczego jest najkrótsza.
+      <li>Strategia „grupy według częstości” to zapowiedź wykładu 2. Spróbuj odgadnąć, dlaczego przy zwykłym tekście jest najkrótsza.
         <details class="odp"><summary>Wskazówka</summary><div>Które litery są w polskim tekście najczęstsze i po ilu pytaniach do nich dochodzimy?</div></details>
         <details class="odp"><summary>Odpowiedź</summary><div>Częste litery (np. A, I, E, O) są rozpoznawane po niewielu pytaniach, a rzadkie po większej liczbie. Częste litery pojawiają się w wiadomości wiele razy, więc średnia liczba pytań na literę spada. To idea kodów o zmiennej długości, takich jak kod Huffmana z wykładu 2.</div></details>
       </li>
@@ -687,18 +719,16 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 <!-- ═══════════════════ 3. KOMPRESJA ═══════════════════ -->
 <section id="v-kompresja" hidden>
   <h2>3. Ile miejsca zajmuje informacja?</h2>
-  <p class="lead">Kompresja zapisuje te same dane krócej, usuwając powtórzenia i przewidywalność. To, ile miejsca zostaje, mówi coś o tym, ile w danych było naprawdę nowego.</p>
+  <p class="lead">Kompresja zapisuje te same dane krócej, usuwając powtórzenia i przewidywalność. To, ile miejsca zostaje, mówi coś o tym, ile w danych było naprawdę nowego. Najpierw przewidź wynik, a potem sprawdź.</p>
   <aside class="pulapka" aria-label="Pułapka"><div><p class="pul-tyt">Pułapka! <span>informacja = liczba bajtów</span></p><p>Długość zapisu nie jest miarą informacji.</p><p class="pul-zr">Wykład 1, slajd 9</p></div></aside>
 
   <div class="card">
-    <h3>Przykłady</h3>
-    <div class="row" id="kPresets"></div>
-    <h3 style="margin-top:16px">Twój tekst</h3>
-    <textarea id="kText" placeholder="Wklej albo wpisz dowolny tekst…" aria-label="Tekst do skompresowania"></textarea>
-    <div class="row" style="margin-top:8px">
-      <button class="btn" id="kGo">Skompresuj mój tekst</button>
-      <button class="btn ghost small" id="kClear">Wyczyść tabelę</button>
-      <span id="kBusy" class="small muted" aria-live="polite"></span>
+    <h3>Ustaw kolejność, zanim sprawdzisz</h3>
+    <p>Który zapis skurczy się najbardziej, a który najmniej? Klikaj od tego, z którego zostanie <strong>najmniejsza część</strong>. Drugie kliknięcie cofa wybór.</p>
+    <div class="chips" id="kKol" role="group" aria-label="Kolejność od najmniejszej części"></div>
+    <div class="row" style="margin-top:12px">
+      <button class="btn" id="kSpr">Sprawdź</button>
+      <span class="small muted" id="kKolInfo" role="status"></span>
     </div>
     <p id="kUnsupported" class="err" hidden>Ta przeglądarka nie obsługuje kompresji (CompressionStream). Użyj aktualnego Chrome, Edge, Firefoksa lub Safari.</p>
   </div>
@@ -707,27 +737,44 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
     <h3>Wyniki</h3>
     <div class="scroll-x">
       <table class="t stack" id="kTable">
-        <thead><tr><th>Dane</th><th class="n">Znaków</th><th class="n">Bajtów</th><th class="n">Po kompresji</th><th style="min-width:160px">Zostaje z oryginału</th><th class="n">Bity na znak</th><th>Dla porównania</th></tr></thead>
+        <thead><tr><th scope="col">Dane</th><th scope="col" class="n dod">Znaków</th><th scope="col" class="n">Bajtów przed</th><th scope="col" class="n">Bajtów po</th><th scope="col" style="min-width:160px">Zostaje z oryginału</th><th scope="col" class="n dod">Bity na znak</th><th scope="col" class="dod">Dla porównania</th></tr></thead>
         <tbody></tbody>
       </table>
     </div>
+    <p class="feedback" id="kKom" role="status"></p>
+    <div class="row"><label class="small"><input type="checkbox" id="kWiecej"> Pokaż też bity na znak i granice teoretyczne (przydadzą się w ostatnim pytaniu)</label>
+      <button class="btn ghost small" id="kClear">Wyczyść tabelę</button></div>
     <p class="small muted" id="kMethod"></p>
+  </div>
+
+  <div class="card">
+    <h3>Dorzuć własne dane</h3>
+    <div class="row" id="kPresets"></div>
+    <textarea id="kText" placeholder="Wklej albo wpisz dowolny tekst…" aria-label="Tekst do skompresowania" style="margin-top:12px"></textarea>
+    <div class="row" style="margin-top:8px">
+      <button class="btn" id="kGo">Skompresuj mój tekst</button>
+      <span id="kBusy" class="small muted" aria-live="polite"></span>
+    </div>
   </div>
 
   <div class="think">
     <h3>Do przemyślenia</h3>
     <ol>
-      <li>Milion losowych zer i jedynek kompresuje się do ok. 16% oryginału. Teoretyczne minimum to 1/8, czyli 12,5%; żaden kompresor nie zejdzie niżej. Dlaczego akurat 1/8? (Podpowiedź: ile bitów informacji niesie jeden losowy znak 0/1, a ile miejsca zajmuje w pliku?)
-        <details class="odp"><summary>Wskazówka</summary><div>Jeden losowy znak 0/1 to wybór z dwóch równie prawdopodobnych możliwości. Ile to bitów informacji? A ile bitów zajmuje znak w pliku?</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Losowy znak 0/1 niesie 1 bit informacji, a w pliku zajmuje 1 bajt, czyli 8 bitów. Kompresor może najwyżej usunąć 7 zbędnych bitów z każdych 8, więc zostaje co najmniej 1/8 = 12,5%. Deflate dochodzi do ok. 16%, bo nie jest idealny.</div></details>
-      </li>
       <li>Ten sam tekst powtórzony 20 razy zajmuje po kompresji niewiele więcej niż jedna kopia. Co to mówi o informacji w kopii?
         <details class="odp"><summary>Wskazówka</summary><div>Jak najkrócej opisać komuś zawartość takiego pliku?</div></details>
         <details class="odp"><summary>Odpowiedź</summary><div>Kopia nie wnosi prawie nic nowego: wystarczy zapisać „ten sam tekst jeszcze 19 razy”. Kompresor robi właśnie to: zastępuje powtórzenia krótkimi odwołaniami do wcześniejszego fragmentu. Informacji w 20 kopiach jest niewiele więcej niż w jednej.</div></details>
       </li>
+      <li>Co ma więcej informacji: milion losowych znaków czy milion zer? A co ma więcej znaczenia?
+        <details class="odp"><summary>Wskazówka</summary><div>Najpierw zapytaj, ile trzeba przesłać, żeby ktoś odtworzył plik co do znaku. Potem zapytaj, co on z tego zrozumie.</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Więcej informacji ma szum: żadnego znaku nie da się przewidzieć, więc trzeba przesłać wszystkie. Milion zer opiszesz trzema słowami. Znaczenia dla czytelnika nie ma ani jedno, ani drugie. Informacja mierzy, jak trudno przewidzieć zapis, a nie ile w nim sensu.</div></details>
+      </li>
       <li>Dlaczego bardzo krótki tekst może się po kompresji wydłużyć?
         <details class="odp"><summary>Wskazówka</summary><div>Co oprócz samych danych musi zapisać kompresor, żeby dało się je odtworzyć?</div></details>
         <details class="odp"><summary>Odpowiedź</summary><div>Plik po kompresji zawiera stały narzut: nagłówek i opis sposobu kodowania. Przy kilku znakach ten narzut jest większy niż to, co da się zaoszczędzić, więc wynik bywa dłuższy niż oryginał.</div></details>
+      </li>
+      <li><strong>Dodatkowe.</strong> Z miliona losowych zer i jedynek zostaje ok. 16% bajtów. Teoretyczne minimum to 1/8, czyli 12,5%: żaden kompresor nie zejdzie średnio niżej. Dlaczego akurat 1/8?
+        <details class="odp"><summary>Wskazówka</summary><div>Jeden losowy znak 0/1 to wybór z dwóch równie prawdopodobnych możliwości. Ile to bitów informacji? A ile bitów zajmuje znak w pliku?</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Losowy znak 0/1 niesie 1 bit informacji, a w pliku zajmuje 1 bajt, czyli 8 bitów. Kompresor usuwa tylko ten zapas, a nie informację, więc zostaje średnio co najmniej 1/8 = 12,5%. „Średnio”, bo pojedynczy losowy ciąg może się przypadkiem ułożyć w coś prostego, choć jest to skrajnie mało prawdopodobne. Deflate dochodzi do ok. 16%, bo nie jest idealny.</div></details>
       </li>
     </ol>
   </div>
@@ -743,24 +790,24 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
     <div id="kwStage" class="stage" aria-live="polite"></div>
     <div id="kwPad"></div>
     <div class="row" style="margin-top:12px">
-      <label class="small"><input type="checkbox" id="kwExact"> Dokładniejszy pomiar (2 próby na każdą długość)</label>
+      <label class="small"><input type="checkbox" id="kwExact" checked> Dwie próby na każdą długość (dokładniej; jedna pomyłka nie kończy pomiaru)</label>
     </div>
   </div>
 
   <div id="grupa-kawalki"></div>
 
-  <div class="note">To <strong>demonstracja</strong>, a nie eksperyment: jedna krótka sesja, różne warunki, brak kontroli. W fazie z przekodowaniem cyfry pojawiają się trójkami, co samo w sobie ułatwia grupowanie.</div>
+  <div class="note">To <strong>demonstracja</strong>, a nie eksperyment: jedna krótka sesja i mało prób. W obu fazach cyfry pojawiają się trójkami w tym samym tempie, więc fazy różnią się głównie przekodowaniem. Zostają dwie różnice: faza 2 jest zawsze druga, a jej ciągi wydłużają się od razu o trzy cyfry, więc wyniki różniące się o mniej niż trzy cyfry traktuj jak równe.</div>
 
   <div class="think">
     <h3>Do przemyślenia</h3>
     <ol>
-      <li>W eksperymencie S. Smitha 20 osób miało zasięg ok. 9 cyfr dwójkowych i ok. 7 ósemkowych. Po 5–10 minutach nauki przekodowania zasięg wzrósł u wszystkich, ale mniej, niż przewidywano. Jak wypadł Twój wynik i dlaczego krótka nauka może nie wystarczyć?
+      <li>W eksperymencie S. Smitha 20 osób miało zasięg ok. 9 cyfr dwójkowych i ok. 7 ósemkowych. Po 5–10 minutach nauki przekodowania zasięg wzrósł u wszystkich, ale mniej, niż przewidywano. Jak wypadł Twój wynik i dlaczego krótka nauka może nie wystarczyć?
         <details class="odp"><summary>Wskazówka</summary><div>Czy zaraz po krótkiej nauce zamieniasz trójki cyfr automatycznie, czy musisz to przeliczać?</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>To zależy od Twojego wyniku. Typowo po krótkiej nauce zamiana trójki cyfr dwójkowych na cyfrę ósemkową wymaga świadomego przeliczania, a ono zajmuje tę samą pamięć, którą chcemy odciążyć. Zysk przychodzi, gdy przekodowanie staje się automatyczne, a to wymaga długiego treningu, jak u Smitha.</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>To zależy od Twojego wyniku. Zaraz po krótkiej nauce zamiana trójki cyfr dwójkowych na cyfrę ósemkową zwykle wymaga świadomego przeliczania, a ono zajmuje tę samą pamięć, którą chcemy odciążyć. Zysk przychodzi, gdy przekodowanie staje się automatyczne, a to wymaga długich ćwiczeń, takich jak u samego Smitha.</div></details>
       </li>
-      <li>Smith po długim treningu zapamiętywał ok. 12 cyfr ósemkowych, czyli 36 dwójkowych. Ile to bitów informacji? Ile kawałków?
+      <li>Sam Smith miał zasięg ok. 12 cyfr ósemkowych. Po długich ćwiczeniach w przekodowaniu zapamiętywał ok. 36 cyfr dwójkowych. Ile to bitów informacji? Ile kawałków?
         <details class="odp"><summary>Wskazówka</summary><div>Jedna cyfra ósemkowa to dokładnie 3 cyfry dwójkowe.</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>36 losowych cyfr dwójkowych to 36 bitów informacji. Kawałków jest ok. 12, bo każda cyfra ósemkowa to jeden kawałek. Liczba kawałków jest podobna jak bez treningu, ale każdy niesie 3 bity zamiast 1.</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>36 losowych cyfr dwójkowych to 36 bitów informacji. Kawałków jest ok. 12, bo każda cyfra ósemkowa to jeden kawałek. Liczba kawałków jest podobna jak przy zapamiętywaniu samych cyfr ósemkowych, ale każdy kawałek niesie 3 bity.</div></details>
       </li>
       <li>Zamiana trójki cyfr dwójkowych na cyfrę ósemkową to system liczbowy z wykładu 3. Gdzie jeszcze w życiu codziennym grupujesz dane, żeby je zapamiętać?
         <details class="odp"><summary>Wskazówka</summary><div>Pomyśl o numerach telefonów, numerach kont albo skrótach.</div></details>
@@ -774,7 +821,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 <!-- ═══════════════════ 5. GAŁĘZIE ═══════════════════ -->
 <section id="v-galezie" hidden>
   <h2>5. Do której gałęzi to należy?</h2>
-  <p class="lead">Dla każdego problemu zaznacz obszar lub obszary informatyki, bez których nie da się go rozwiązać. Używamy podziału ACM z 1989 r. (dziewięć obszarów ze slajdu). Często pasuje więcej niż jeden.</p>
+  <p class="lead">Dla każdego problemu wybierz <strong>jeden</strong> obszar główny, czyli ten, od którego zaczniesz szukać rozwiązania. Możesz dodać najwyżej dwa pomocnicze. Używamy podziału ACM z 1989 r. (dziewięć obszarów ze slajdu).</p>
   <aside class="pulapka" aria-label="Pułapka"><div><p class="pul-tyt">Pułapka! <span>jeden „prawdziwy” podział informatyki</span></p><p>Każdy podział jest konwencją danej organizacji i epoki. Nie istnieje „jedyna” lista gałęzi.</p><p class="pul-zr">Wykład 1, slajd 23</p></div></aside>
   <div class="card" id="gCard"></div>
   <div id="grupa-galezie"></div>
@@ -785,9 +832,9 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
         <details class="odp"><summary>Wskazówka</summary><div>Czy problemy z życia zwykle mieszczą się w jednym obszarze?</div></details>
         <details class="odp"><summary>Odpowiedź</summary><div>Najtrudniej jest zwykle przy problemach, które wymagają kilku obszarów naraz, np. przechowywania danych, ich analizy i wygodnego interfejsu. Granice między gałęziami są umowne: podział porządkuje dziedzinę, ale prawdziwe problemy go przekraczają.</div></details>
       </li>
-      <li>Przy jednym z problemów żaden z dziewięciu obszarów z 1989 r. nie pasował w całości. Dlaczego CC2020 wydziela dziś dyscypliny, których w 1989 r. nie było?
+      <li>Jeden z problemów nie ma tu obszaru głównego, bo żaden z dziewięciu nie obejmuje go w całości. Który to problem i dlaczego dla takich spraw powstają z czasem osobne dyscypliny?
         <details class="odp"><summary>Wskazówka</summary><div>Którego problemu dotyczył ten przypadek? Jak wyglądały komputery i sieci w 1989 r., a jak wyglądają dziś?</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Chodzi o bezpieczeństwo. W 1989 r. jego elementy były rozproszone po kilku obszarach, np. systemach operacyjnych i sieciach, a masowego internetu jeszcze nie było. Gdy problem urósł, powstała osobna wiedza, zawody i programy studiów. Dlatego CC2020 wydziela cyberbezpieczeństwo (a także naukę o danych) jako osobne dyscypliny. Podział dziedziny zmienia się razem z nią.</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Chodzi o bezpieczeństwo. W 1989 r. jego elementy były rozproszone po kilku obszarach, np. po algorytmach (szyfrowanie) i systemach operacyjnych (kontrola dostępu), a masowego internetu jeszcze nie było. Gdy problem urósł, powstała osobna wiedza, zawody i programy studiów. Nowsze podziały, np. CC2020 z następnego slajdu wykładu, mają już osobną dyscyplinę: cyberbezpieczeństwo. Podział dziedziny zmienia się razem z nią.</div></details>
       </li>
       <li>Wybierz problem z własnych zainteresowań psychologicznych i opisz go tak, żeby wymagał co najmniej trzech obszarów.
         <details class="odp"><summary>Wskazówka</summary><div>Weź na przykład aplikację do badania nastroju albo eksperyment psychologiczny w przeglądarce.</div></details>
@@ -1285,10 +1332,10 @@ Gdzie panieńskim rumieńcem dzięcielina pała,
 A wszystko przepasane jakby wstęgą, miedzą
 Zieloną, na niej z rzadka ciche grusze siedzą.`;
 const STRATEGIE = [
-  { id: 'alfa', nazwa: 'Po kolei, alfabetycznie', typ: 'kolejno' },
-  { id: 'czest', nazwa: 'Po kolei, od najczęstszych liter', typ: 'kolejno' },
-  { id: 'pol', nazwa: 'Pytania „czy w tej połowie alfabetu?”', typ: 'drzewo' },
-  { id: 'polcz', nazwa: 'Pytania o grupy dobrane według częstości', typ: 'drzewo', sub: 'zapowiedź wykładu 2' },
+  { id: 'alfa', nazwa: 'Po kolei, alfabetycznie', krotko: 'po kolei, alfabetycznie', typ: 'kolejno' },
+  { id: 'czest', nazwa: 'Po kolei, od najczęstszych liter', krotko: 'od najczęstszych liter', typ: 'kolejno' },
+  { id: 'pol', nazwa: 'Pytania „czy w tej połowie alfabetu?”', krotko: 'połowy alfabetu', typ: 'drzewo' },
+  { id: 'polcz', nazwa: 'Pytania o grupy dobrane według częstości', krotko: 'grupy według częstości', typ: 'drzewo', sub: 'zapowiedź wykładu 2' },
 ];
 const Bauby = (() => {
   let freq = {}, plany = {}, gra = null;
@@ -1329,22 +1376,52 @@ const Bauby = (() => {
     const p = plany[strat.id];
     return strat.typ === 'kolejno' ? p.kolejnosc.indexOf(sym) + 1 : glebokosc(p.korzen, sym);
   }
-  function wiadomosc() {
-    const raw = $('#bMsg').value; const syms = symbole(raw);
-    const zle = [...new Set(syms.filter((c) => !ALFABET.includes(c)))];
-    const err = $('#bMsgErr');
-    if (syms.length === 0) { err.hidden = false; err.textContent = 'Wpisz wiadomość.'; return null; }
-    if (zle.length) { err.hidden = false; err.textContent = `Znaki spoza alfabetu: ${zle.join(' ')}`; return null; }
-    err.hidden = true; return syms;
+  /** Czyta pole; pomija znaki spoza alfabetu i mówi o tym. Zwraca null, gdy nic nie zostało. */
+  function wiadomosc(pole, err) {
+    const wsz = symbole($(pole).value), zle = [...new Set(wsz.filter((c) => !ALFABET.includes(c)))];
+    const syms = wsz.filter((c) => ALFABET.includes(c)).filter((c, i, t) => c !== '␣' || (i > 0 && t[i - 1] !== '␣'));
+    while (syms[syms.length - 1] === '␣') syms.pop();
+    const e = $(err), pom = zle.length ? `Pominięto znaki spoza alfabetu: ${zle.join(' ')}` : '';
+    e.hidden = !pom && syms.length > 0;
+    e.textContent = syms.length ? pom : 'Wpisz co najmniej jedną literę.' + (pom ? ` ${pom}` : '');
+    return syms.length ? syms : null;
+  }
+  let typ = null, rundy = [];
+  function ukryjWynik() { $('#bSimCard').hidden = true; }
+  function rysujTypy() {
+    $('#bTypy').replaceChildren(...STRATEGIE.map((st) => h('button', { type: 'button', class: 'chip', 'aria-pressed': typ === st.id ? 'true' : 'false', text: st.nazwa,
+      onclick: (e) => { typ = st.id; for (const b of $$('#bTypy button')) b.setAttribute('aria-pressed', b === e.currentTarget ? 'true' : 'false'); $('#bSimInfo').textContent = ''; ukryjWynik(); } })));
   }
   function symuluj() {
-    const syms = wiadomosc(); if (!syms) return;
+    const syms = wiadomosc('#bMsg', '#bMsgErr'); if (!syms) { ukryjWynik(); return; }
+    if (!typ) { $('#bSimInfo').textContent = 'Najpierw wybierz strategię, która Twoim zdaniem wygra.'; return; }
     przygotuj();
-    const wyn = STRATEGIE.map((st) => ({ label: st.nazwa, sub: st.sub, v: syms.reduce((a, c) => a + kroki(st, c), 0) }));
+    const suma = (id, t) => t.reduce((a, c) => a + kroki(STRATEGIE.find((x) => x.id === id), c), 0);
+    const wyn = STRATEGIE.map((st) => ({ id: st.id, label: st.nazwa, krotko: st.krotko, sub: st.id === typ ? 'Twój typ' : st.sub, v: suma(st.id, syms) }));
     hbars($('#bSimBars'), wyn, { format: (v) => pl(v, 'krok', 'kroki', 'kroków') });
+    const min = Math.min(...wyn.map((x) => x.v)), naj = wyn.filter((x) => x.v === min), moj = wyn.find((x) => x.id === typ);
+    const nazwy = naj.map((x) => `„${x.krotko}”`).join(' i ');
+    $('#bSimTyp').textContent = moj.v === min
+      ? `Twój typ się sprawdził. ${naj.length > 1 ? `Tyle samo kroków (${fmtInt(min)}) mają ${nazwy}.` : `${nazwy}: ${pl(min, 'krok', 'kroki', 'kroków')}.`}`
+      : `Najmniej kroków ma ${nazwy}: ${fmtInt(min)}. Twój typ, „${moj.krotko}”, potrzebuje ${fmtInt(moj.v)}, czyli o ${fmt(100 * (moj.v - min) / min, 0)}% więcej.`;
+    const kor = symbole($('#bCorpus').value).filter((c) => ALFABET.includes(c));
+    const sr = (id) => fmt(suma(id, kor) / Math.max(1, kor.length), 2);
+    $('#bSimNote').textContent = `Zdanie ma ${pl(syms.length, 'symbol', 'symbole', 'symboli')}, licząc odstępy. ` + (kor.length > 200 ? `Jedno zdanie to mała próba. W całym tekście, z którego policzono częstości, wychodzi średnio ${sr('pol')} kroku na symbol przy połowach alfabetu i ${sr('polcz')} przy grupach według częstości. ` : '') + 'Obliczenie zakłada brak pomyłek.';
     $('#bSimCard').hidden = false;
-    const best = wyn.reduce((a, b) => (b.v < a.v ? b : a));
-    $('#bSimNote').textContent = `Wiadomość ma ${pl(syms.length, 'symbol', 'symbole', 'symboli')}. Najmniej kroków: „${best.label}” (średnio ${fmt(best.v / syms.length, 2)} na symbol). Symulacja zakłada brak pomyłek.`;
+  }
+  function dodajRunde(g) {
+    rundy.push({ strat: g.strat, slowo: g.cel.join('').replace(/␣/g, ' '), kroki: g.kroki, bledy: g.bledy, czas: (performance.now() - g.t0) / 1000 });
+    $('#bRundyT').replaceChildren(...rundy.map((r) => h('tr', {}, h('td', { text: r.strat.krotko }), h('td', { text: r.slowo }), h('td', { class: 'n', text: fmtInt(r.kroki) }), h('td', { class: 'n', text: `${fmt(r.czas, 0)} s` }), h('td', { class: 'n', text: fmtInt(r.bledy) }))));
+    const ost = rundy[rundy.length - 1], te = rundy.filter((r) => r.slowo === ost.slowo), ile = new Set(te.map((r) => r.strat.id)).size;
+    let t;
+    if (ile < 2) t = 'Zagraj tym samym słowem jeszcze raz, ale wybierz inną strategię. Zanim zaczniesz, zgadnij, czy kroków będzie mniej i czy będzie Ci łatwiej.';
+    else {
+      const k = te.reduce((a, b) => (b.kroki < a.kroki ? b : a)), c = te.reduce((a, b) => (b.czas < a.czas ? b : a));
+      t = `Słowo „${ost.slowo}”. Najmniej kroków: „${k.strat.krotko}” (${fmtInt(k.kroki)}). Najkrótszy czas: „${c.strat.krotko}” (${fmt(c.czas, 0)} s). `
+        + (k.strat.id === c.strat.id ? 'Tu jedno idzie w parze z drugim. A która strategia mniej Cię męczyła?' : c.strat.typ === 'kolejno' ? 'Mniej kroków nie dało krótszego czasu, bo jedno pytanie o grupę liter trwa dłużej niż odczytanie jednej litery.'
+          : 'Mniej kroków nie dało krótszego czasu. Czas zależy też od tego, jak szybko odnajdujesz literę i ile razy odpowiedzią jest „nie”, bo wtedy pomocnik czeka do końca.');
+    }
+    $('#bRundyKom').textContent = t; $('#bRundy').hidden = false;
   }
   // ───── plansza i gra ─────
   const OPIS_PLANSZY = {
@@ -1382,7 +1459,7 @@ const Bauby = (() => {
     $('#bTime').textContent = `${fmt((performance.now() - gra.t0) / 1000, 1)} s`;
   }
   function start() {
-    const syms = wiadomosc(); if (!syms) return;
+    const syms = wiadomosc('#bSlowo', '#bSlowoErr'); if (!syms) return;
     przygotuj(); stop();
     const strat = STRATEGIE.find((x) => x.id === $('#bStrat').value);
     gra = { strat, plan: plany[strat.id], cel: syms, poz: 0, kroki: 0, bledy: 0, t0: performance.now(), timer: null, i: 0, wezel: null, czeka: false };
@@ -1400,7 +1477,7 @@ const Bauby = (() => {
     if (gra.poz >= gra.cel.length) {
       pokazStan(); clearTimeout(gra.timer);
       $('#bQ').textContent = `Gotowe! ${pl(gra.kroki, 'krok', 'kroki', 'kroków')}, ${pl(gra.bledy, 'pomyłka', 'pomyłki', 'pomyłek')}.`;
-      stop(true); gra = null; rysuj(); return;
+      dodajRunde(gra); stop(true); gra = null; rysuj(); return;
     }
     gra.i = 0; gra.wezel = gra.plan.korzen;
     if (gra.strat.typ === 'kolejno') pokazLitere(); else zadajPytanie();
@@ -1445,13 +1522,14 @@ const Bauby = (() => {
   function init() {
     $('#bCorpus').value = TEKST;
     for (const st of STRATEGIE) $('#bStrat').append(h('option', { value: st.id, text: st.nazwa }));
-    przygotuj(); rysuj();
+    przygotuj(); rysuj(); rysujTypy();
     $('#bStrat').addEventListener('change', () => { if (!gra) rysuj(); });
     const tv = () => { $('#bTempoV').textContent = `${fmt(tempo() / 1000, 1)} s na literę`; }; tv();
     $('#bTempo').addEventListener('input', tv);
     $('#bSim').addEventListener('click', symuluj);
     $('#bMsg').addEventListener('keydown', (e) => { if (e.key === 'Enter') symuluj(); });
-    $('#bCorpus').addEventListener('input', () => { przygotuj(); if (!gra) rysuj(); if (!$('#bSimCard').hidden) symuluj(); });
+    $('#bMsg').addEventListener('input', ukryjWynik); // stary wykres nie dotyczyłby nowego zdania
+    $('#bCorpus').addEventListener('input', () => { if (gra) stop(); przygotuj(); rysuj(); if (!$('#bSimCard').hidden) symuluj(); });
     $('#bStart').addEventListener('click', start);
     $('#bStop').addEventListener('click', () => stop());
     $('#bBlink').addEventListener('click', mrugnij);
@@ -1460,7 +1538,6 @@ const Bauby = (() => {
       if (document.activeElement && document.activeElement.tagName === 'BUTTON') return; // przycisk sam obsłuży spację
       e.preventDefault(); mrugnij();
     });
-    symuluj();
   }
   return { init, wyjscie: () => stop() };
 })();
@@ -1609,13 +1686,15 @@ const Kompresja = (() => {
     return out;
   }
   const PRESETY = [
-    { nazwa: 'Milion zer', gen: () => new Uint8Array(1e6).fill(48), znaki: 1e6, por: 'jedna informacja: „milion zer”' },
-    { nazwa: 'Milion losowych 0/1', gen: () => losowe(1e6, '01'), znaki: 1e6, por: () => `1 bit/znak → min. ok. ${fmtInt(1e6 / 8)} B` },
+    { nazwa: 'Milion zer', gen: () => new Uint8Array(1e6).fill(48), znaki: 1e6, por: 'cały opis: „milion zer”', id: 'zera' },
+    { nazwa: 'Milion losowych 0/1', gen: () => losowe(1e6, '01'), znaki: 1e6, id: 'szum', por: () => `1 bit/znak → min. ok. ${fmtInt(1e6 / 8)} B` },
     { nazwa: '100 000 losowych liter a–z', gen: () => losowe(1e5, 'abcdefghijklmnopqrstuvwxyz'), znaki: 1e5, por: () => `log₂ 26 ≈ ${fmt(Math.log2(26), 2)} bit/znak → min. ok. ${fmtInt(Math.round(1e5 * Math.log2(26) / 8))} B` },
-    { nazwa: 'Pan Tadeusz (początek)', gen: () => enc.encode(TEKST), znaki: [...TEKST].length, por: '' },
-    { nazwa: 'Ten sam tekst × 20', gen: () => enc.encode(Array(20).fill(TEKST).join('\n')), znaki: [...TEKST].length * 20 + 19, por: '' },
+    { nazwa: 'Pan Tadeusz (początek)', gen: () => enc.encode(TEKST), znaki: [...TEKST].length, por: '', id: 'pt' },
+    { nazwa: 'Pan Tadeusz (ten sam początek 20 razy)', gen: () => enc.encode(Array(20).fill(TEKST).join('\n')), znaki: [...TEKST].length * 20 + 19, por: '', id: 'pt20' },
     { nazwa: 'ABRAKADABRA', gen: () => enc.encode('ABRAKADABRA'), znaki: 11, por: 'bardzo krótki tekst' },
   ];
+  let kolej = [];
+  const DO_KOLEJNOSCI = ['pt', 'szum', 'zera', 'pt20'];
   async function dodaj(nazwa, bytes, znaki, por) {
     if (!metoda) return;
     $('#kBusy').textContent = 'Liczę…';
@@ -1627,20 +1706,52 @@ const Kompresja = (() => {
     const fill = h('div', { class: 'fill', style: `width: calc((100% - 64px) * ${f})` });
     const val = h('div', { class: 'val', style: `left: calc((100% - 64px) * ${f} + 6px)`, text: `${fmt(pct, pct < 1 ? 2 : 1)}%` });
     $('#kTable tbody').append(h('tr', {},
-      h('td', { text: nazwa }), h('td', { class: 'n', 'data-l': 'Znaków', text: fmtInt(znaki) }), h('td', { class: 'n', 'data-l': 'Bajtów', text: fmtInt(bytes.length) }), h('td', { class: 'n', 'data-l': 'Po kompresji', text: fmtInt(c) }),
+      h('td', { text: nazwa }), h('td', { class: 'n dod', 'data-l': 'Znaków', text: fmtInt(znaki) }), h('td', { class: 'n', 'data-l': 'Bajtów przed', text: fmtInt(bytes.length) }), h('td', { class: 'n', 'data-l': 'Bajtów po', text: fmtInt(c) }),
       h('td', { 'data-l': 'Zostaje' }, h('div', { class: 'hbar', style: 'grid-template-columns: 1fr' }, h('div', { class: 'track' }, fill, val))),
-      h('td', { class: 'n', 'data-l': 'Bity na znak', text: fmt(8 * c / Math.max(1, znaki), 3) }), h('td', { class: 'small muted', 'data-l': 'Dla porównania', text: (typeof por === 'function' ? por() : por) || '' })));
+      h('td', { class: 'n dod', 'data-l': 'Bity na znak', text: fmt(8 * c / Math.max(1, znaki), 3) }), h('td', { class: 'small muted dod', 'data-l': 'Dla porównania', text: (typeof por === 'function' ? por() : por) || '' })));
     $('#kResCard').hidden = false;
+    return pct;
+  }
+  function rysujKolej() {
+    $('#kKol').replaceChildren(...DO_KOLEJNOSCI.map((id) => {
+      const p = PRESETY.find((x) => x.id === id), i = kolej.indexOf(id);
+      return h('button', { type: 'button', class: 'chip', 'data-id': id, 'aria-pressed': i >= 0 ? 'true' : 'false', disabled: !metoda, onclick: () => {
+        kolej = i >= 0 ? kolej.filter((x) => x !== id) : [...kolej, id]; $('#kKolInfo').textContent = ''; rysujKolej(); $(`#kKol [data-id="${id}"]`).focus();
+      } }, i >= 0 ? h('span', { class: 'nr', text: `${i + 1}.` }) : '', i >= 0 ? ' ' : '', p.nazwa);
+    }));
+  }
+  async function sprawdzKolej() {
+    if (kolej.length < DO_KOLEJNOSCI.length) { $('#kKolInfo').textContent = `Ponumeruj wszystkie cztery (na razie: ${kolej.length}).`; return; }
+    $('#kSpr').disabled = true; $('#kKolInfo').textContent = 'Liczę…'; $('#kTable tbody').innerHTML = '';
+    const wyn = [];
+    for (const id of DO_KOLEJNOSCI) { const p = PRESETY.find((x) => x.id === id), b = p.gen(); wyn.push({ id, p, b, c: await rozmiar(b) }); }
+    wyn.sort((a, b) => a.c / a.b.length - b.c / b.b.length);
+    for (const w of wyn) await dodaj(w.p.nazwa, w.b, w.p.znaki, w.p.por);
+    const dobrze = wyn.filter((w, i) => kolej[i] === w.id).length;
+    const szum = kolej.indexOf('szum') - wyn.findIndex((w) => w.id === 'szum');
+    let t = dobrze === 4 ? 'Cała kolejność się zgadza. ' : `Na swoim miejscu: ${dobrze} z 4. `;
+    t += 'Zera i dwadzieścia kopii kurczą się prawie do niczego, bo są powtórzeniami. ';
+    t += szum > 0 ? 'Szum wypadł lepiej, niż przewidujesz, ale nie dlatego, że jest w nim jakiś wzór. ' : 'Uważaj na szum: nie ma w nim żadnego wzoru, a jednak się skurczył. ';
+    t += 'Każde 0 albo 1 zajmuje w pliku 8 bitów, choć wystarczyłby jeden, i tylko ten zapas da się usunąć. Reszty nie da się przewidzieć, więc trzeba ją zapisać.';
+    $('#kKom').textContent = t; $('#kKolInfo').textContent = ''; $('#kSpr').disabled = false;
+  }
+  function komentarz(pct, bajty) {
+    $('#kKom').textContent = pct > 100 ? 'Wynik jest dłuższy niż oryginał: opis kodowania zajął więcej, niż dało się zaoszczędzić.'
+      : bajty < 200 ? 'To krótki tekst, więc sporą część wyniku zajmuje sam opis kodowania. Wklej coś dłuższego i porównaj.'
+      : pct < 10 ? 'Zostało bardzo mało, więc w danych jest dużo powtórzeń.'
+      : 'Zostało tyle, ile kompresor nie potrafił przewidzieć na podstawie wcześniejszych znaków.';
   }
   function init() {
     metoda = wykryj();
     if (!metoda) { $('#kUnsupported').hidden = false; $('#kGo').disabled = true; }
     $('#kMethod').textContent = metoda ? `Metoda: Deflate${metoda === 'gzip' ? ' w formacie gzip (dodaje ok. 18 B nagłówka)' : ' bez nagłówka'}. „Bity na znak” = 8 × bajty po kompresji / liczba znaków.` : '';
-    for (const p of PRESETY) $('#kPresets').append(h('button', { class: 'btn ghost small', text: p.nazwa, disabled: !metoda, onclick: () => dodaj(p.nazwa, p.gen(), p.znaki, p.por) }));
-    $('#kGo').addEventListener('click', () => {
+    rysujKolej(); $('#kSpr').disabled = !metoda; $('#kSpr').addEventListener('click', sprawdzKolej);
+    $('#kWiecej').addEventListener('change', (e) => $('#kTable').classList.toggle('wiecej', e.target.checked));
+    for (const p of PRESETY.filter((x) => !x.id)) $('#kPresets').append(h('button', { class: 'btn ghost small', text: p.nazwa, disabled: !metoda, onclick: async () => { const b = p.gen(); komentarz(await dodaj(p.nazwa, b, p.znaki, p.por), b.length); } }));
+    $('#kGo').addEventListener('click', async () => {
       const t = $('#kText').value; if (!t) { $('#kText').focus(); return; }
       const nm = t.length > 24 ? `„${t.slice(0, 24).replace(/\s+/g, ' ')}…”` : `„${t}”`;
-      dodaj(`Twój tekst: ${nm}`, enc.encode(t), [...t].length, '');
+      const b = enc.encode(t); komentarz(await dodaj(`Twój tekst: ${nm}`, b, [...t].length, ''), b.length);
     });
     $('#kClear').addEventListener('click', () => { $('#kTable tbody').innerHTML = ''; $('#kResCard').hidden = true; });
   }
@@ -1650,7 +1761,7 @@ const Kompresja = (() => {
 /* ═════════════════════ 4. BITY I KAWAŁKI ═════════════════════ */
 const Kawalki = (() => {
   const T_CYFRA = 600, T_PRZERWA = 200; // 0,8 s na cyfrę w obu fazach
-  let gen = 0, biegnie = false, przerwano = false, wynikA = null, wynikB = null, panel = null, wejscie = null;
+  let gen = 0, biegnie = false, przerwano = false, wynikA = null, wynikB = null, typ = null, panel = null, wejscie = null;
   const zyje = (g) => { if (g !== gen) throw new Error('stop'); };
   const stage = () => $('#kwStage'); const pad = () => $('#kwPad');
   const OCT = ['000', '001', '010', '011', '100', '101', '110', '111'];
@@ -1659,35 +1770,37 @@ const Kawalki = (() => {
   async function prezentuj(seq, faza, g) {
     const d = h('div', { class: 'digits', text: '+' }); ekran(d);
     await sleep(900); zyje(g);
-    const kawalki = faza === 'A' ? seq.split('') : seq.match(/.{3}/g);
+    const kawalki = seq.match(/.{1,3}/g); // w obu fazach trójkami i w tym samym tempie
     for (const k of kawalki) {
       d.textContent = k; await sleep(T_CYFRA * k.length); zyje(g);
       d.textContent = ' '; await sleep(T_PRZERWA * k.length); zyje(g);
     }
   }
-  function wpisz(dlugosc, faza) {
+  const trojki = (x) => (x.match(/.{1,3}/g) || []).join(' ');
+  const osemkowo = (x) => (x.match(/.{3}/g) || []).map((t) => OCT.indexOf(t)).join(' ');
+  function wpisz(dlugosc, faza) { // buf: w fazie A cyfry dwójkowe, w fazie B ósemkowe
     return new Promise((resolve) => {
-      let buf = '';
+      let buf = ''; const ile = faza === 'A' ? dlugosc : dlugosc / 3;
       const show = h('div', { class: 'entry', 'aria-live': 'polite' });
-      const info = h('p', { class: 'small muted', text: faza === 'A' ? `Wpisz ${pl(dlugosc, 'cyfrę', 'cyfry', 'cyfr')} w tej samej kolejności.` : `Wpisz ${pl(dlugosc / 3, 'cyfrę ósemkową', 'cyfry ósemkowe', 'cyfr ósemkowych')} (każda to trójka cyfr dwójkowych).` });
+      const info = h('p', { class: 'small muted', text: faza === 'A' ? `Wpisz ${pl(ile, 'cyfrę', 'cyfry', 'cyfr')} w tej samej kolejności.` : `Wpisz ${pl(ile, 'cyfrę ósemkową', 'cyfry ósemkowe', 'cyfr ósemkowych')}, po jednej za każdą trójkę.` });
       const pusto = h('p', { class: 'small', role: 'status' });
       ekran(h('p', { text: 'Jakie cyfry były na ekranie?' }), show, info, pusto);
-      const upd = () => { show.textContent = (faza === 'B' ? (buf.match(/.{1,3}/g) || []).join(' ') : buf) || ' '; };
+      const upd = () => { show.textContent = (faza === 'A' ? trojki(buf) : buf.split('').join(' ')) || ' '; };
       upd();
-      const dodaj = (x) => { pusto.textContent = ''; if (buf.length + x.length <= dlugosc + 3) { buf += x; upd(); } };
-      const cofnij = () => { buf = buf.slice(0, faza === 'B' ? Math.max(0, buf.length - 3) : buf.length - 1); upd(); };
-      const zakoncz = () => { document.removeEventListener('keydown', kd); pad().innerHTML = ''; wejscie = null; resolve(buf); };
-      // puste „OK” to przypadkowe kliknięcie, a nie odpowiedź: nie kończy próby
-      const zatwierdz = () => { if (buf) zakoncz(); else pusto.textContent = 'Nic jeszcze nie wpisano. Podaj cyfry, które pamiętasz, a potem naciśnij OK.'; };
+      const dodaj = (x) => { pusto.textContent = ''; if (buf.length < ile) { buf += x; upd(); } else pusto.textContent = 'To już wszystkie cyfry. Naciśnij OK albo usuń ostatnią (⌫).'; };
+      const cofnij = () => { pusto.textContent = ''; buf = buf.slice(0, -1); upd(); };
+      const zakoncz = () => { document.removeEventListener('keydown', kd); pad().innerHTML = ''; wejscie = null; resolve(faza === 'A' ? buf : buf.split('').map((c) => OCT[Number(c)]).join('')); };
+      // niepełny ciąg to zwykle przypadkowe kliknięcie, a nie odpowiedź: nie kończy próby
+      const zatwierdz = () => { if (buf.length === ile) zakoncz(); else pusto.textContent = `Brakuje jeszcze: ${ile - buf.length}. Jeśli którejś cyfry nie pamiętasz, zgadnij.`; };
       const p = h('div', { class: 'pad' });
       if (faza === 'A') p.append(h('button', { text: '0', onclick: () => dodaj('0') }), h('button', { text: '1', onclick: () => dodaj('1') }));
-      else OCT.forEach((b, i) => p.append(h('button', { onclick: () => dodaj(b) }, String(i), h('small', { text: b }))));
+      else OCT.forEach((b, i) => p.append(h('button', { text: String(i), onclick: () => dodaj(String(i)) })));
       p.append(h('button', { class: faza === 'A' ? 'wide' : '', text: '⌫', 'aria-label': 'Usuń', onclick: cofnij }), h('button', { class: `go ${faza === 'A' ? '' : 'wide'}`, text: 'OK', onclick: zatwierdz }));
       pad().innerHTML = ''; pad().append(p);
       const kd = (e) => {
         if ($('#v-kawalki').hidden) return;
         if (faza === 'A' && (e.key === '0' || e.key === '1')) dodaj(e.key);
-        else if (faza === 'B' && /^[0-7]$/.test(e.key)) dodaj(OCT[Number(e.key)]);
+        else if (faza === 'B' && /^[0-7]$/.test(e.key)) dodaj(e.key);
         else if (e.key === 'Backspace') { e.preventDefault(); cofnij(); }
         else if (e.key === 'Enter') { e.preventDefault(); zatwierdz(); }
       };
@@ -1701,9 +1814,9 @@ const Kawalki = (() => {
     const odp = await wpisz(L, faza);
     zyje(g);
     const ok = odp === seq;
-    const fmtSeq = (x) => (faza === 'B' ? x.match(/.{1,3}/g).join(' ') : x);
-    ekran(h('p', { class: ok ? 'fb-good' : 'fb-bad', text: ok ? '✓ Dobrze' : '✗ Nie tym razem' }), ok ? '' : h('p', { class: 'mono', text: `Było: ${fmtSeq(seq)}` }));
-    await sleep(ok ? 900 : 1800); zyje(g);
+    const fmtSeq = (x) => (faza === 'B' ? `${trojki(x)}, czyli ${osemkowo(x)}` : trojki(x));
+    ekran(h('p', { class: ok ? 'fb-good' : 'fb-bad', text: ok ? '✓ Dobrze' : '✗ Nie tym razem' }), ok ? '' : h('p', { class: 'mono', text: `Było: ${fmtSeq(seq)}` }), ok ? '' : h('p', { class: 'mono', text: `Twoja odpowiedź: ${faza === 'B' ? osemkowo(odp) : trojki(odp)}` }));
+    await sleep(ok ? 900 : 3000); zyje(g);
     return ok;
   }
   async function pomiar(faza, g) {
@@ -1722,7 +1835,7 @@ const Kawalki = (() => {
   function intro() {
     gen++; przerwano = false; pad().innerHTML = '';
     ekran(
-      h('p', {}, h('strong', { text: 'Faza 1: bez przekodowania. ' }), 'Na ekranie pojawią się kolejno cyfry 0 i 1. Zapamiętaj je i odtwórz. Ciągi będą coraz dłuższe, aż do pierwszej pomyłki.'),
+      h('p', {}, h('strong', { text: 'Faza 1: bez przekodowania. ' }), 'Na ekranie pojawią się cyfry 0 i 1, po trzy naraz. Zapamiętaj je po kolei jako zera i jedynki, a potem odtwórz. Ciągi będą coraz dłuższe, aż przestaniesz je pamiętać.'),
       h('button', { class: 'btn', text: 'Start fazy 1', onclick: () => biegnij('A') }));
   }
   async function biegnij(faza) {
@@ -1734,13 +1847,23 @@ const Kawalki = (() => {
     } catch (e) { if (e.message !== 'stop') throw e; }
     finally { if (g === gen) biegnie = false; }
   }
+  const cyfr = (n, min) => (n ? pl(n, 'cyfra dwójkowa', 'cyfry dwójkowe', 'cyfr dwójkowych') : `mniej niż ${min}`);
   function trening() {
     pad().innerHTML = '';
-    const tabela = h('div', { class: 'codes' }, OCT.map((b, i) => h('span', { text: `${b} = ${i}` })));
+    const wybierz = (t) => { typ = t; nauka(); };
     ekran(
-      h('p', {}, h('strong', { text: `Twój zasięg bez przekodowania: ${wynikA ? pl(wynikA, 'cyfra dwójkowa', 'cyfry dwójkowe', 'cyfr dwójkowych') : 'mniej niż 4 cyfry dwójkowe'}.` })),
-      h('p', { text: 'Faza 2: każdą trójkę cyfr dwójkowych zamieniaj w myślach na jedną cyfrę ósemkową. Zamiast „1 0 1 1 1 0” pamiętasz „5 6”. Najpierw krótki trening.' }),
-      tabela,
+      h('p', {}, h('strong', { text: `Twój zasięg bez przekodowania: ${cyfr(wynikA, '4 cyfry dwójkowe')}.` })),
+      h('p', { text: 'W fazie 2 każdą trójkę cyfr dwójkowych zamienisz w myślach na jedną cyfrę ósemkową. Zamiast „1 0 1 1 1 0” zapamiętasz „5 6”. Jak myślisz, ile cyfr dwójkowych zapamiętasz tym sposobem?' }),
+      h('button', { class: 'btn ghost', text: 'Mniej', onclick: () => wybierz('mniej') }), ' ',
+      h('button', { class: 'btn ghost', text: 'Mniej więcej tyle samo', onclick: () => wybierz('tyle samo') }), ' ',
+      h('button', { class: 'btn ghost', text: 'Więcej', onclick: () => wybierz('więcej') }));
+  }
+  function nauka() {
+    pad().innerHTML = '';
+    ekran(
+      h('p', {}, h('strong', { text: 'Najpierw krótki trening. ' }), 'Naucz się tych ośmiu par. Później tabeli nie będzie na ekranie.'),
+      h('div', { class: 'codes' }, OCT.map((b, i) => h('span', { text: `${b} = ${i}` }))),
+      h('p', { class: 'small muted', text: 'Reguła: jedynka na pierwszym miejscu jest warta 4, na drugim 2, na trzecim 1. Dodaj wartości jedynek.' }),
       h('button', { class: 'btn', text: 'Trening (10 trójek)', onclick: cwicz }), ' ',
       h('button', { class: 'btn ghost', text: 'Pomiń trening', onclick: () => biegnij('B') }));
   }
@@ -1761,17 +1884,26 @@ const Kawalki = (() => {
       await sleep(odp === k ? 400 : 1200);
     }
     ekran(h('p', {}, h('strong', { text: `Trening: ${dobre}/10 poprawnie.` })),
-      h('p', { text: 'Teraz pomiar. Cyfry pojawią się trójkami. Odpowiadasz cyframi ósemkowymi, a strona zamieni je z powrotem na dwójkowe.' }),
+      h('p', { text: 'Teraz pomiar. Cyfry pojawią się trójkami, jak poprzednio. Zapamiętuj i wpisuj tylko cyfry ósemkowe.' }),
       h('button', { class: 'btn', text: 'Start fazy 2', onclick: () => biegnij('B') }), ' ',
       h('button', { class: 'btn ghost', text: 'Powtórz trening', onclick: cwicz }));
   }
   function podsumowanie() {
     pad().innerHTML = '';
-    const a = wynikA || 0, b = wynikB || 0;
+    const a = wynikA || 0, b = wynikB || 0, kb = b / 3;
+    const r = (b || 3) - (a || 3); // faza 2 mierzy co 3 cyfry; wynik poniżej najkrótszego ciągu liczymy jak 3
+    const wynik = r >= 3 ? 'więcej' : r <= -3 ? 'mniej' : 'tyle samo';
+    const KOM = {
+      'więcej': `Zasięg w cyfrach wzrósł, choć w pamięci było ${kb < (a || 3) ? 'mniej' : 'nie więcej'} kawałków. Każdy kawałek niósł trzy cyfry zamiast jednej. U osób badanych przez Smitha też tak było, a najwięcej dały dopiero długie ćwiczenia.`,
+      'tyle samo': 'Zasięg w cyfrach prawie się nie zmienił. Trójka cyfr zajmowała jeden kawałek, ale samo przeliczanie też obciążało pamięć i zjadło zysk. Tak bywa po kilku minutach nauki: zamiana musi stać się automatyczna.',
+      'mniej': 'Zasięg w cyfrach zmalał. To nie znaczy, że sposób nie działa: na razie przeliczanie trójek kosztowało więcej pamięci, niż oszczędzało. Mogło też dojść zmęczenie, bo ta faza jest druga. Spróbuj jeszcze raz po dłuższym treningu.',
+    };
     ekran(
-      h('p', {}, h('strong', { text: `Bez przekodowania: ${a ? pl(a, 'cyfra dwójkowa', 'cyfry dwójkowe', 'cyfr dwójkowych') : 'mniej niż 4 cyfry dwójkowe'}.` })),
-      h('p', {}, h('strong', { text: `Z przekodowaniem: ${b ? pl(b, 'cyfra dwójkowa', 'cyfry dwójkowe', 'cyfr dwójkowych') : 'mniej niż 6 cyfr dwójkowych'}${b ? `, czyli ${pl(b / 3, 'kawałek', 'kawałki', 'kawałków')}` : ''}.` })),
-      h('p', { class: 'small muted', text: 'W badaniu Smitha krótka nauka zwiększyła zasięg u wszystkich, ale mniej, niż przewidywano. Duży zysk przyszedł dopiero po długim treningu.' }),
+      h('p', {}, h('strong', { text: `Bez przekodowania: ${cyfr(a, '4 cyfry dwójkowe')}${a ? `, czyli najwyżej ${pl(a, 'kawałek', 'kawałki', 'kawałków')}` : ''}.` })),
+      h('p', {}, h('strong', { text: `Z przekodowaniem: ${cyfr(b, '6 cyfr dwójkowych')}${b ? `, czyli ${pl(kb, 'kawałek', 'kawałki', 'kawałków')}` : ''}.` })),
+      typ ? h('p', { text: `Twoje przewidywanie: ${typ}. ${typ === wynik ? 'Sprawdziło się.' : `Wyszło: ${wynik}.`}` }) : '',
+      h('p', { text: KOM[wynik] }),
+      a ? h('p', { class: 'small muted', text: '„Najwyżej”, bo bez przekodowania też można łączyć cyfry w grupy, np. „111” jako trzy jedynki.' }) : '',
       h('button', { class: 'btn ghost', text: 'Zacznij od nowa', onclick: intro }));
     const doWyslania = [{ wariant: 'przed', wynik: a }, { wariant: 'po', wynik: b }].filter((x) => x.wynik > 0);
     if (panel) panel.gotowe(doWyslania.length ? doWyslania : null);
@@ -1826,51 +1958,89 @@ const Galezie = (() => {
       wyj: 'Projektowanie składni i znaczenia języka to języki programowania. To, czy badacz zrozumie zapis, jest też pytaniem z komunikacji człowiek–komputer.' },
     { id: 'k9', tekst: 'Procesor w zegarku sportowym ma liczyć tętno przez tydzień na jednej baterii.', glowna: [2], tez: [4, 3],
       wyj: 'Energooszczędny układ i jego zestaw instrukcji to architektura. System operacyjny usypia niepotrzebne podzespoły, a samo wyznaczanie tętna z sygnału to obliczenia numeryczne.' },
-    { id: 'k10', tekst: 'Dane z dzienniczka nastroju są wrażliwe. Nie mogą wyciec ani zostać podejrzane przez osoby niepowołane.', glowna: [], tez: [4, 6, 5],
-      wyj: 'Żaden z dziewięciu obszarów z 1989 r. nie obejmuje tego w całości: kontrola dostępu to systemy operacyjne, szyfrowanie rekordów to bazy danych, unikanie luk to inżynieria oprogramowania. Dlatego CC2020 wydziela dziś cyberbezpieczeństwo jako osobną dyscyplinę.' },
+    { id: 'k10', tekst: 'Dane z dzienniczka nastroju są wrażliwe. Nie mogą wyciec ani zostać podejrzane przez osoby niepowołane.', glowna: [], tez: [0, 4, 6, 5],
+      wyj: 'Żaden z dziewięciu obszarów z 1989 r. nie obejmuje tego w całości: szyfrowanie opiera się na algorytmach, kontrola dostępu to systemy operacyjne, przechowywanie zapisów to bazy danych, a unikanie luk to inżynieria oprogramowania. Dziś zajmuje się tym osobna dyscyplina, cyberbezpieczeństwo.' },
   ];
-  let idx = 0, wybor = new Set(), sprawdzone = false, odpowiedzi = [], panel = null, kartaGrupy = 'k1';
-  const karta = () => KARTY[idx];
-  function rysuj() {
-    const box = $('#gCard'); box.innerHTML = '';
-    if (idx >= KARTY.length) return podsumowanie();
+  // Zestaw na start: pięć problemów, w tym dwa sporne (k6, k10); reszta na życzenie.
+  const PIERWSZE = ['k4', 'k2', 'k7', 'k6', 'k10'], MAX_POM = 2;
+  const RESZTA = KARTY.map((k) => k.id).filter((id) => !PIERWSZE.includes(id));
+  let kolej = [...PIERWSZE], idx = 0, glowny = null, pom = [], powod = '', sprawdzone = false, odpowiedzi = {}, panel = null, kartaGrupy = 'k1';
+  const karta = () => KARTY.find((k) => k.id === kolej[idx]);
+  function czysc() { glowny = null; pom = []; powod = ''; sprawdzone = false; }
+  function wybierz(i) {
+    if (glowny === i) glowny = null;
+    else if (pom.includes(i)) pom = pom.filter((x) => x !== i);
+    else if (glowny === null) glowny = i;
+    else if (pom.length < MAX_POM) pom.push(i);
+    else return rysuj('Masz już obszar główny i dwa pomocnicze. Żeby dodać inny, najpierw cofnij któryś z nich.');
+    rysuj(); return undefined;
+  }
+  /** Porównanie wyboru z propozycją prowadzącego. */
+  function ocen(k, o) {
+    const zgodne = [...k.glowna, ...k.tez], wsz = [o.g, ...o.p];
+    return { traf: k.glowna.includes(o.g), blisko: zgodne.includes(o.g) || k.glowna.some((g) => o.p.includes(g)), inne: wsz.filter((x) => !zgodne.includes(x)) };
+  }
+  function rysuj(uwaga = '') {
+    const box = $('#gCard');
+    const fok = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.i : null;
+    box.innerHTML = '';
+    if (idx >= kolej.length) return podsumowanie();
     const k = karta();
-    box.append(h('div', { class: 'progress', text: `Problem ${idx + 1} z ${KARTY.length}` }), h('div', { class: 'problem', text: k.tekst }));
+    box.append(h('div', { class: 'progress', text: `Problem ${idx + 1} z ${kolej.length}` }), h('div', { class: 'problem', text: k.tekst }));
+    if (!sprawdzone) box.append(h('p', { style: 'margin: 0 0 8px' }, glowny === null ? 'Krok 1. Kliknij jeden obszar główny.' : 'Krok 2. Możesz dodać najwyżej dwa obszary pomocnicze. Drugie kliknięcie cofa wybór.'));
     const chips = h('div', { class: 'chips', role: 'group', 'aria-label': 'Obszary informatyki' });
     OBSZARY.forEach((o, i) => {
-      const b = h('button', { class: 'chip', 'aria-pressed': wybor.has(i) ? 'true' : 'false', disabled: sprawdzone }, o);
+      const w = glowny === i ? 'główny' : pom.includes(i) ? 'pomocniczy' : null;
+      const b = h('button', { type: 'button', class: 'chip', 'data-i': String(i), 'aria-pressed': w ? 'true' : 'false', disabled: sprawdzone }, o);
+      if (w === 'pomocniczy') b.classList.add('pom');
       if (sprawdzone) {
-        const g = k.glowna.includes(i), t = k.tez.includes(i), w = wybor.has(i);
-        if (g) { b.classList.add('main'); b.append(h('span', { class: 'tag', text: w ? '✓ główny' : 'główny (pominięty)' })); if (!w) b.classList.add('miss'); }
-        else if (t) { b.classList.add('also'); b.append(h('span', { class: 'tag', text: w ? '✓ też pasuje' : 'też pasuje' })); if (!w) b.classList.add('miss'); }
-        else if (w) b.classList.add('wrong');
-        b.setAttribute('aria-pressed', w ? 'true' : 'false');
-      } else b.addEventListener('click', () => { if (wybor.has(i)) wybor.delete(i); else wybor.add(i); rysuj(); });
+        const p = k.glowna.includes(i) ? 'główny' : k.tez.includes(i) ? 'pomocniczy' : null;
+        if (p) { b.classList.add(p === 'główny' ? 'main' : 'also'); if (!w) b.classList.add('miss'); } else if (w) b.classList.add('inny');
+        const t = [w ? `Ty: ${w}` : null, p ? `propozycja: ${k.glowna.length ? p : 'część problemu'}` : null].filter(Boolean).join(' · ');
+        if (t) b.append(h('span', { class: 'tag', text: t }));
+      } else { if (w) b.append(h('span', { class: 'tag', text: w })); b.addEventListener('click', () => wybierz(i)); }
       chips.append(b);
     });
     box.append(chips);
+    if (uwaga) box.append(h('p', { class: 'small err', role: 'status', style: 'margin: 8px 0 0', text: uwaga }));
     const row = h('div', { class: 'row', style: 'margin-top:14px' });
     if (!sprawdzone) {
-      row.append(h('button', { class: 'btn', text: 'Sprawdź', disabled: wybor.size === 0, onclick: () => { sprawdzone = true; odpowiedzi[idx] = [...wybor]; rysuj(); } }));
-      row.append(h('span', { class: 'small muted', text: wybor.size ? `Zaznaczono: ${wybor.size}` : 'Zaznacz co najmniej jeden obszar.' }));
+      const pole = h('input', { id: 'gPowod', type: 'text', maxlength: '200', style: 'width: 100%', placeholder: 'np. bo najtrudniejsze jest tu…' });
+      pole.value = powod; pole.addEventListener('input', () => { powod = pole.value; });
+      if (glowny !== null) box.append(h('label', { for: 'gPowod', class: 'small', style: 'display: block; margin-top: 12px', text: 'Uzasadnij jednym zdaniem, zanim zobaczysz komentarz (możesz też tylko w myślach):' }), pole);
+      row.append(h('button', { class: 'btn', text: 'Pokaż komentarz', disabled: glowny === null, onclick: () => { sprawdzone = true; odpowiedzi[k.id] = { g: glowny, p: [...pom] }; rysuj(); $('#gDalej').focus({ preventScroll: true }); } }));
     } else {
-      const trafiona = k.glowna.length ? k.glowna.every((g) => wybor.has(g)) : [...wybor].some((w) => k.tez.includes(w));
-      box.append(h('div', { class: 'feedback' }, h('strong', { text: k.glowna.length ? (trafiona ? 'Główny obszar trafiony. ' : 'Główny obszar to inny. ') : 'Podchwytliwe. ' }), k.wyj));
-      row.append(h('button', { class: 'btn', text: idx + 1 < KARTY.length ? 'Następny problem' : 'Podsumowanie', onclick: () => { idx++; wybor = new Set(); sprawdzone = false; rysuj(); } }));
+      const r = ocen(k, odpowiedzi[k.id]);
+      const pocz = !k.glowna.length ? 'Ten problem nie ma jednego obszaru głównego. ' : r.traf ? 'Obszar główny taki sam jak w propozycji. ' : r.blisko ? 'Blisko: ten sam obszar, ale w innej roli. ' : 'Inny wybór niż w propozycji. ';
+      const fb = h('div', { class: 'feedback', role: 'status' }, h('strong', { text: pocz }), k.wyj);
+      if (r.inne.length) fb.append(h('p', { style: 'margin: 8px 0 0', text: `Poza propozycją: ${r.inne.map((x) => `„${OBSZARY[x]}”`).join(', ')}. Umiesz to uzasadnić? Czy bez tego obszaru problemu naprawdę nie da się rozwiązać?` }));
+      if (powod.trim()) fb.append(h('p', { style: 'margin: 8px 0 0' }, h('strong', { text: 'Twoje uzasadnienie: ' }), powod.trim()));
+      box.append(fb);
+      row.append(h('button', { class: 'btn', id: 'gDalej', text: idx + 1 < kolej.length ? 'Następny problem' : 'Podsumowanie', onclick: () => { idx++; czysc(); rysuj(); } }));
     }
     box.append(row);
+    if (fok != null && !sprawdzone) { const b = $(`#gCard [data-i="${fok}"]`); if (b) b.focus({ preventScroll: true }); }
+    return undefined;
   }
   function podsumowanie() {
     const box = $('#gCard'); box.innerHTML = '';
-    let traf = 0, n = 0;
-    KARTY.forEach((k, i) => { if (!k.glowna.length) return; n++; if (k.glowna.every((g) => (odpowiedzi[i] || []).includes(g))) traf++; });
-    const sr = odpowiedzi.reduce((a, o) => a + (o ? o.length : 0), 0) / KARTY.length;
+    const zrob = KARTY.filter((k) => odpowiedzi[k.id]);
+    let traf = 0, blisko = 0, n = 0, wsz = 0, inne = 0;
+    for (const k of zrob) {
+      const o = odpowiedzi[k.id], r = ocen(k, o);
+      wsz += 1 + o.p.length; inne += r.inne.length;
+      if (k.glowna.length) { n++; if (r.traf) traf++; else if (r.blisko) blisko++; }
+    }
+    const dalej = RESZTA.some((id) => !odpowiedzi[id]);
     box.append(h('h3', { text: 'Podsumowanie' }),
-      h('p', {}, `Główny obszar wskazany w ${traf} z ${n} problemów, które go mają. Średnio zaznaczone na problem: ${Number.isInteger(sr) ? pl(sr, 'obszar', 'obszary', 'obszarów') : `${fmt(sr, 1)} obszaru`}.`),
-      h('p', { class: 'small muted', text: 'Jeśli przy jakimś problemie Twój wybór to inny obszar i umiesz to uzasadnić, Twoja odpowiedź też jest dobra: granice między gałęziami są umowne.' }),
-      h('button', { class: 'btn ghost', text: 'Zacznij od nowa', onclick: () => { idx = 0; wybor = new Set(); sprawdzone = false; odpowiedzi = []; if (panel) panel.gotowe(null); rysuj(); } }));
+      h('p', {}, `Obszar główny taki sam jak w propozycji: ${traf} z ${n}${blisko ? `, a w innej roli: ${blisko}` : ''}. `
+        + (inne ? `Spośród ${pl(wsz, 'wskazanego obszaru', 'wskazanych obszarów', 'wskazanych obszarów')} poza propozycją: ${inne}.` : 'Wszystkie wskazane obszary są też w propozycji.')),
+      h('p', { class: 'small muted', text: 'To porównanie z propozycją prowadzącego, a nie ocena. Inny wybór też jest dobry, jeśli umiesz go uzasadnić: granice między gałęziami są umowne.' }),
+      h('div', { class: 'row' },
+        dalej ? h('button', { class: 'btn', text: 'Pięć dodatkowych problemów', onclick: () => { kolej = [...PIERWSZE, ...RESZTA]; idx = PIERWSZE.length; czysc(); rysuj(); } }) : null,
+        h('button', { class: 'btn ghost', text: 'Zacznij od nowa', onclick: () => { kolej = [...PIERWSZE]; idx = 0; czysc(); odpowiedzi = {}; if (panel) panel.gotowe(null); rysuj(); } })));
     if (panel) {
-      const p = []; KARTY.forEach((k, i) => (odpowiedzi[i] || []).forEach((o) => p.push({ wariant: k.id, wynik: o + 1 })));
+      const p = []; for (const k of zrob) for (const o of [odpowiedzi[k.id].g, ...odpowiedzi[k.id].p]) p.push({ wariant: k.id, wynik: o + 1 });
       panel.gotowe(p.length ? p : null);
     }
   }
@@ -1886,10 +2056,10 @@ const Galezie = (() => {
     const bars = h('div', { class: 'hbars', style: 'margin-top:12px' });
     chart.append(h('div', { class: 'row' }, sel), bars);
     if (!moje.length) { bars.append(h('p', { class: 'muted small', text: 'Brak odpowiedzi przy tym problemie.' })); return; }
-    hbars(bars, OBSZARY.map((o, i) => ({ label: o, sub: k.glowna.includes(i) ? 'obszar główny' : k.tez.includes(i) ? 'też pasuje' : null, v: cnt[i] })), { max: Math.max(1, ...cnt), format: (v) => fmtInt(v) });
+    hbars(bars, OBSZARY.map((o, i) => ({ label: o, sub: k.glowna.includes(i) ? 'propozycja: główny' : k.tez.includes(i) ? (k.glowna.length ? 'propozycja: pomocniczy' : 'propozycja: część problemu') : null, v: cnt[i] })), { max: Math.max(1, ...cnt), format: (v) => fmtInt(v) });
   }
   function init() {
-    panel = panelGrupy($('#grupa-galezie'), { aplikacja: 'galezie', tytul: 'Co wybrała sala?', rysuj: rysujGrupe });
+    panel = panelGrupy($('#grupa-galezie'), { aplikacja: 'galezie', tytul: 'Co wybrała grupa?', rysuj: rysujGrupe });
     rysuj();
   }
   return { init, wejscie: () => panel && panel.start(), wyjscie: () => panel && panel.stop() };
@@ -2047,7 +2217,7 @@ const Smieci = (() => {
     if (wyn.length < 5) t += 'Powtórz kilka razy, bo jeden wynik to przypadek.';
     else {
       const lep = a < b ? 'los' : 'och';
-      if (typ && n === 100000) t += typ === lep ? 'Twój typ się sprawdził. ' : 'Tym razem bliżej prawdy była druga ankieta. ';
+      if (typ && n === 100000) t += typ === lep ? 'Twój typ się sprawdził. ' : 'Bliżej prawdy była druga ankieta, i to nie przypadek. ';
       if (x === 1) t += 'Wszyscy odpowiadają tak samo chętnie, więc liczy się tylko wielkość próby.';
       else { const p = udzial(x); t += `Wyniki ochotników skupiają się wokół ${fmt(100 * p, 0)}%, a nie 40%. Większa liczba odpowiedzi tego nie poprawi. Nawet milion mówiłby o mieście tyle, ile losowa próba ok. ${fmtInt(Math.max(1, Math.round(rowna(p))))} osób.`; }
     }
@@ -2080,6 +2250,8 @@ function nawiguj() {
   if (biezacy && biezacy !== v && MODULY[biezacy] && MODULY[biezacy].wyjscie) MODULY[biezacy].wyjscie();
   for (const w of WIDOKI) $('#v-' + w).hidden = w !== v;
   for (const a of $$('.tabs a')) a.setAttribute('aria-current', a.getAttribute('href') === '#' + v ? 'page' : 'false');
+  const akt = $('.tabs a[aria-current="page"]'); // na telefonie pasek jest węższy niż zakładki: pokaż bieżącą
+  if (akt) { const t = akt.parentElement; t.scrollLeft += akt.getBoundingClientRect().left - t.getBoundingClientRect().left - (t.clientWidth - akt.offsetWidth) / 2; }
   if (MODULY[v] && MODULY[v].wejscie) MODULY[v].wejscie();
   if (biezacy !== null) window.scrollTo(0, 0);
   biezacy = v;
@@ -2352,7 +2524,7 @@ nawiguj();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(rysuj);
   }
   init();
-})({"pdf": "slajdy/W01.pdf", "slajdy": {"5": "Intuicja: informacja usuwa niepewność", "6": "Definicja: komunikat jako wybór", "7": "Przykład: gra w 20 pytań", "8": "Mini-zadanie", "9": "Częsty błąd: informacja = liczba bajtów", "12": "Bity a „kawałki” w pamięci krótkotrwałej", "16": "Definicja informatyki", "17": "Problem, algorytm, program, komputer", "18": "Częsty błąd: informatyka = nauka o komputerach", "19": "Trzy paradygmaty informatyki", "21": "Dziewięć obszarów według ACM (1989)", "22": "Dziś: siedem dyscyplin studiów (ACM/IEEE, CC2020)", "23": "Częsty błąd: podział informatyki jest jeden i ostateczny", "25": "System i sprzężenie zwrotne", "26": "Informatyka a nauki o umyśle"}, "mod": {"bauby": "Jak napisać książkę, mrugając okiem?", "galezie": "Do której gałęzi to należy?", "kawalki": "Bity i kawałki", "kompresja": "Ile miejsca zajmuje informacja?", "zgadnij": "Zgadnij liczbę", "smieci": "Śmieci na wejściu"}, "korzen": "informacja", "puste": ["niepewnosc", "bit", "kawalki", "algorytm", "program", "galezie"], "W": {"informacja": {"x": 220, "y": 45, "l": ["Informacja"], "r": ["informacj"], "slajdy": [5, 6], "mod": ["bauby"], "def": "Wskazanie jednej z wielu możliwości; usuwa niepewność odbiorcy. To nie to samo co dane (zapis) ani znaczenie.", "ks": ["p5"]}, "informatyka": {"x": 600, "y": 45, "l": ["Informatyka"], "r": ["informatyk"], "slajdy": [16], "mod": ["galezie"], "def": "Nauka o procesach algorytmicznych, które opisują i przekształcają informację. Pytanie podstawowe: co da się (efektywnie) zautomatyzować?", "ks": ["p16"]}, "niepewnosc": {"x": 90, "y": 170, "l": ["Niepewność", "(N możliwości)"], "r": ["niepewn", "mozliwosc", "wybor"], "slajdy": [5, 6], "mod": ["zgadnij"], "def": "Odbiorca nie wie jeszcze, która z N możliwości zaszła. Im więcej równie możliwych przypadków, tym więcej informacji niesie wskazanie jednego.", "ks": ["p5"]}, "dane": {"x": 340, "y": 170, "l": ["Dane", "(zapis)"], "r": ["dane", "zapis", "bajt"], "slajdy": [9], "mod": ["kompresja"], "def": "Zapis informacji, np. bajty w pliku. Ten sam tekst można zapisać krócej (kompresja), a informacji nie ubywa, więc liczba bajtów to nie miara informacji.", "ks": ["p9"]}, "bit": {"x": 90, "y": 300, "l": ["Bit", "(pytanie tak/nie)"], "r": ["bit"], "slajdy": [6, 7], "mod": ["zgadnij"], "def": "Jednostka informacji: odpowiedź na jedno pytanie tak/nie, które dzieli możliwości na dwie równe części.", "ks": ["p6"]}, "log": {"x": 90, "y": 430, "l": ["⌈log₂ N⌉ pytań"], "r": ["log", "pytan", "20 pytan"], "slajdy": [7, 8], "mod": ["zgadnij"], "def": "Tyle pytań tak/nie trzeba, by wskazać jedną z N możliwości. 20 pytań wystarczy na ponad milion możliwości (2²⁰ = 1 048 576).", "ks": ["p7"]}, "kawalki": {"x": 340, "y": 430, "l": ["Kawałki", "(pamięć krótkotrwała)"], "r": ["kawal", "chunk", "porcj", "pamiec krotkotrwal"], "slajdy": [12], "mod": ["kawalki"], "def": "Pamięć krótkotrwała mieści kilka porcji (Miller 1956: „7 ± 2”), a porcja może nieść wiele bitów. Grupowanie w kawałki pozwala zapamiętać więcej.", "ks": ["p12"]}, "paradygmaty": {"x": 380, "y": 300, "l": ["Trzy paradygmaty", "(teoria, abstrakcja, projekt)"], "r": ["paradygmat", "teori", "abstrakc", "projekt"], "slajdy": [19], "mod": [], "def": "Denning i in. (1989): informatyka łączy teorię (z matematyki), abstrakcję, czyli modelowanie i eksperyment (z nauk empirycznych), oraz projektowanie (z inżynierii).", "ks": ["p19"]}, "problem": {"x": 860, "y": 45, "l": ["Problem"], "r": ["problem"], "slajdy": [17], "mod": [], "def": "Opis zadania: jakie są dane wejściowe i jaki wynik chcemy otrzymać. Jeden problem może mieć wiele algorytmów.", "ks": ["p17"]}, "algorytm": {"x": 860, "y": 170, "l": ["Algorytm"], "r": ["algorytm"], "slajdy": [17], "mod": ["zgadnij"], "def": "Skończony, jednoznaczny przepis rozwiązania problemu, niezależny od języka programowania i od maszyny.", "ks": ["p17", "pb4"]}, "program": {"x": 860, "y": 300, "l": ["Program"], "r": ["program", "kod"], "slajdy": [17], "mod": [], "def": "Zapis algorytmu w konkretnym języku programowania. Ten sam algorytm można zapisać w wielu programach.", "ks": ["p17", "pb2"]}, "komputer": {"x": 860, "y": 430, "l": ["Komputer"], "r": ["komputer", "maszyn"], "slajdy": [17, 18], "mod": [], "def": "Maszyna, która wykonuje programy. Informatyka nie jest nauką o komputerach, tak jak astronomia nie jest nauką o teleskopach.", "ks": ["p17", "pb4"]}, "galezie": {"x": 620, "y": 300, "l": ["Gałęzie informatyki"], "r": ["galez", "obszar", "dyscyplin", "acm"], "slajdy": [21, 22, 23], "mod": ["galezie"], "def": "Podziały są umowne: 9 obszarów według ACM (1989), dziś 7 dyscyplin studiów (ACM/IEEE, CC2020).", "ks": ["p21"]}, "umysl": {"x": 620, "y": 430, "l": ["Nauki o umyśle"], "r": ["umysl", "kognityw", "psycholog"], "slajdy": [26], "mod": ["kawalki"], "def": "Psychologia poznawcza jest podstawą komunikacji człowiek–komputer (HCI). „Umysł to komputer” to hipoteza badawcza i metafora, a nie fakt.", "ks": ["p26"]}, "myslenie": {"x": 600, "y": -80, "l": ["Myślenie", "komputacyjne (Wing)"], "r": ["komputacyjn"], "ks": ["pb3"], "slajdy": [], "mod": [], "def": "Ludzkie sposoby rozwiązywania problemów, które wyrosły z badania obliczeń. Jeannette Wing (2006) przekonywała, że to umiejętność dla każdego, a nie tylko dla informatyków.", "poza": true}, "dekomp": {"x": 340, "y": -80, "l": ["Dekompozycja", "i abstrakcja"], "r": ["dekompoz"], "rw": ["abstrakcj"], "ks": ["pb3"], "slajdy": [], "mod": [], "def": "Dekompozycja: dzielisz problem na części, które da się rozwiązać osobno. Abstrakcja: pomijasz szczegóły, które nie wpływają na wynik, np. liczysz wypowiedziane litery zamiast sekund.", "poza": true}, "ocena": {"x": 880, "y": -80, "l": ["Ocena:", "poprawność i koszt"], "r": ["ocena"], "rw": ["poprawn", "koszt"], "ks": ["pb3"], "slajdy": [], "mod": ["bauby"], "def": "Sprawdzasz, czy rozwiązanie zawsze działa i jak szybko. Czytanie alfabetu po kolei wymaga nawet 26 liter, a dzielenie na pół najwyżej 5 pytań.", "poza": true}, "sledzenie": {"x": 620, "y": 565, "l": ["Śledzenie programu", "krok po kroku"], "r": ["sledzen"], "ks": ["pb2"], "slajdy": [], "mod": [], "def": "Wykonujesz program ręcznie i zapisujesz wartości zmiennych po każdym kroku. W programie zgadującym liczbę widać, jak zakres maleje o połowę przy każdym pytaniu.", "poza": true}, "krosno": {"x": 860, "y": 565, "l": ["Krosno Jacquarda", "(karty z otworami)"], "r": ["krosn", "jacquard"], "ks": ["pb4"], "slajdy": [], "mod": [], "def": "Od 1801 roku wzór tkaniny zależał od kart: żeby go zmienić, wystarczyło wymienić karty, a nie przebudowywać krosno. Od tego pomysłu prowadzi droga do programu.", "poza": true}, "gigo": {"x": 90, "y": -80, "l": ["GIGO", "(śmieci na wejściu)"], "r": ["gigo"], "rw": ["smieci", "garbage"], "ks": ["pb1"], "slajdy": [], "mod": ["smieci"], "poza": true, "def": "Garbage in, garbage out: nawet bezbłędny program z zepsutych danych policzy zły wynik. Duża liczba danych nie pomaga, gdy wszystkie są przesunięte w tę samą stronę."}, "system": {"x": 360, "y": 565, "l": ["System", "(części i powiązania)"], "r": ["granic systemu"], "rw": ["system"], "ks": ["p25"], "slajdy": [25], "mod": [], "def": "Zbiór elementów i powiązań między nimi, wyodrębniony z otoczenia i rozpatrywany jako całość. Gdzie kończy się system, zależy od pytania, które zadajesz."}, "petla": {"x": 105, "y": 565, "l": ["Sprzężenie zwrotne", "(pętla)"], "r": ["sprzezeni zwrotn"], "rw": ["sprzezen", "petl"], "ks": ["pb6"], "slajdy": [25], "mod": [], "def": "Skutek wraca i zmienia swoją przyczynę. Pętla wzmacniająca powiększa zmianę, a równoważąca ją hamuje."}, "cyber": {"x": 230, "y": 690, "l": ["Cybernetyka", "(nauka o sterowaniu)"], "r": ["cybernet"], "rw": ["sterowan"], "ks": ["pb7"], "slajdy": [], "mod": [], "poza": true, "def": "Bada, jak maszyny, organizmy i grupy ludzi korzystają z informacji, żeby dążyć do celu albo utrzymać się w jakimś stanie. Ma wspólną historię z informatyką, ale zadaje inne pytania."}}, "K": [["informacja", "niepewnosc", "usuwa"], ["informacja", "dane", "bywa zapisana jako", {"e": [44, 0]}], ["niepewnosc", "bit", "mierzymy w"], ["bit", "log", "N możliwości wymaga"], ["kawalki", "bit", "porcja może\nmieścić wiele", {"e": [0, 0]}], ["informatyka", "informacja", "bada procesy,\nktóre przekształcają", {"e": [0, -2]}], ["informatyka", "problem", "pyta, co da się\nzautomatyzować"], ["problem", "algorytm", "rozwiązuje go"], ["algorytm", "program", "zapisany w języku to"], ["program", "komputer", "wykonuje go"], ["informatyka", "paradygmaty", "łączy"], ["informatyka", "galezie", "dzieli się\numownie na"], ["galezie", "umysl", "HCI i AI\nsięgają do"], ["umysl", "kawalki", "bada m.in."], ["informatyka", "myslenie", "uczy"], ["myslenie", "dekomp", "obejmuje"], ["myslenie", "ocena", "i"], ["program", "sledzenie", "sprawdzamy\nprzez", {"t": 0.72, "e": [-8, 0]}], ["komputer", "krosno", "ma wśród\nprzodków"], ["informacja", "gigo", "bywa zniekształcona,\nstąd"], ["umysl", "system", "badają też"], ["system", "petla", "często ma"], ["cyber", "system", "opisuje"], ["cyber", "petla", "opiera się na"]], "ksiazka": "skrypt/w01.html", "ksT": {"p5": "Informacja usuwa niepewność", "p16": "Definicja informatyki", "p9": "Dane, informacja i znaczenie", "p6": "Komunikat jako wybór", "p7": "Gra w 20 pytań", "p12": "Bity a „kawałki” w pamięci krótkotrwałej", "p19": "Trzy paradygmaty", "p17": "Problem, algorytm, program, komputer", "pb4": "Krótka historia: kto wykonuje algorytm?", "pb2": "Program krok po kroku", "p21": "Dziewięć obszarów według ACM", "p26": "Informatyka a nauki o umyśle", "pb3": "Myślenie komputacyjne", "pb1": "Dla chętnych: śmieci na wejściu, śmieci na wyjściu", "p25": "System: części, powiązania, granica", "pb6": "Sprzężenie zwrotne: skutek wraca do przyczyny", "pb7": "Skąd te pojęcia: cybernetyka i teoria systemów"}, "widok": {"calosc": "0 -125 1000 865", "wyklad": "0 0 1000 615"}});
+})({"pdf": "slajdy/W01.pdf", "slajdy": {"5": "Intuicja: informacja usuwa niepewność", "6": "Definicja: komunikat jako wybór", "7": "Przykład: gra w 20 pytań", "8": "Mini-zadanie", "9": "Częsty błąd: informacja = liczba bajtów", "12": "Bity a „kawałki” w pamięci krótkotrwałej", "16": "Definicja informatyki", "17": "Problem, algorytm, program, komputer", "18": "Częsty błąd: informatyka = nauka o komputerach", "19": "Trzy paradygmaty informatyki", "21": "Dziewięć obszarów według ACM (1989)", "22": "Dziś: siedem dyscyplin studiów (ACM/IEEE, CC2020)", "23": "Częsty błąd: podział informatyki jest jeden i ostateczny", "25": "System i sprzężenie zwrotne", "26": "Informatyka a nauki o umyśle"}, "mod": {"bauby": "Jak napisać książkę, mrugając okiem?", "galezie": "Do której gałęzi to należy?", "kawalki": "Bity i kawałki", "kompresja": "Ile miejsca zajmuje informacja?", "zgadnij": "Zgadnij liczbę", "smieci": "Śmieci na wejściu"}, "korzen": "informacja", "puste": ["niepewnosc", "bit", "kawalki", "algorytm", "program", "galezie"], "W": {"informacja": {"x": 220, "y": 45, "l": ["Informacja"], "r": ["informacj"], "slajdy": [5, 6], "mod": ["bauby"], "def": "Wskazanie jednej z wielu możliwości; usuwa niepewność odbiorcy. To nie to samo co dane (zapis) ani znaczenie.", "ks": ["p5"]}, "informatyka": {"x": 600, "y": 45, "l": ["Informatyka"], "r": ["informatyk"], "slajdy": [16], "mod": ["galezie"], "def": "Nauka o procesach algorytmicznych, które opisują i przekształcają informację. Pytanie podstawowe: co da się (efektywnie) zautomatyzować?", "ks": ["p16"]}, "niepewnosc": {"x": 90, "y": 170, "l": ["Niepewność", "(N możliwości)"], "r": ["niepewn", "mozliwosc", "wybor"], "slajdy": [5, 6], "mod": ["zgadnij"], "def": "Odbiorca nie wie jeszcze, która z N możliwości zaszła. Im więcej równie możliwych przypadków, tym więcej informacji niesie wskazanie jednego.", "ks": ["p5"]}, "dane": {"x": 340, "y": 170, "l": ["Dane", "(zapis)"], "r": ["dane", "zapis", "bajt"], "slajdy": [9], "mod": ["kompresja"], "def": "Zapis informacji, np. bajty w pliku. Ten sam tekst można zapisać krócej (kompresja), a informacji nie ubywa, więc liczba bajtów to nie miara informacji.", "ks": ["p9"]}, "bit": {"x": 90, "y": 300, "l": ["Bit", "(pytanie tak/nie)"], "r": ["bit", "bity", "bitow", "bitach", "bitem", "bitu"], "slajdy": [6, 7], "mod": ["zgadnij"], "def": "Jednostka informacji: odpowiedź na jedno pytanie tak/nie, które dzieli możliwości na dwie równie prawdopodobne części.", "ks": ["p6"]}, "log": {"x": 90, "y": 430, "l": ["⌈log₂ N⌉ pytań"], "r": ["log", "pytan", "20 pytan"], "slajdy": [7, 8], "mod": ["zgadnij"], "def": "Tyle pytań tak/nie trzeba, by wskazać jedną z N możliwości. 20 pytań wystarczy na ponad milion możliwości (2²⁰ = 1 048 576).", "ks": ["p7"]}, "kawalki": {"x": 340, "y": 430, "l": ["Kawałki", "(pamięć krótkotrwała)"], "r": ["kawal", "chunk", "porcj", "pamiec krotkotrwal"], "slajdy": [12], "mod": ["kawalki"], "def": "Pamięć krótkotrwała mieści kilka porcji (Miller 1956: „7 ± 2”, nowsze szacunki: ok. 4, Cowan 2001), a porcja może nieść wiele bitów. Grupowanie w kawałki pozwala zapamiętać więcej.", "ks": ["p12"]}, "paradygmaty": {"x": 380, "y": 300, "l": ["Trzy paradygmaty", "(teoria, abstrakcja, projekt)"], "r": ["paradygmat", "teori", "abstrakc", "projekt"], "slajdy": [19], "mod": [], "def": "Denning i in. (1989): informatyka łączy teorię (z matematyki), abstrakcję, czyli modelowanie i eksperyment (z nauk empirycznych), oraz projektowanie (z inżynierii).", "ks": ["p19"]}, "problem": {"x": 860, "y": 45, "l": ["Problem"], "r": ["problem"], "slajdy": [17], "mod": [], "def": "Opis zadania: jakie są dane wejściowe i jaki wynik chcemy otrzymać. Jeden problem może mieć wiele algorytmów.", "ks": ["p17"]}, "algorytm": {"x": 860, "y": 170, "l": ["Algorytm"], "r": ["algorytm"], "slajdy": [17], "mod": ["zgadnij"], "def": "Skończony, jednoznaczny przepis rozwiązania problemu, niezależny od języka programowania i od maszyny.", "ks": ["p17", "pb4"]}, "program": {"x": 860, "y": 300, "l": ["Program"], "r": ["program", "kod"], "slajdy": [17], "mod": [], "def": "Zapis algorytmu w konkretnym języku programowania. Ten sam algorytm można zapisać w wielu programach.", "ks": ["p17", "pb2"]}, "komputer": {"x": 860, "y": 430, "l": ["Komputer"], "r": ["komputer", "maszyn"], "slajdy": [17, 18], "mod": [], "def": "Maszyna, która wykonuje programy. Informatyka nie jest nauką o komputerach, tak jak astronomia nie jest nauką o teleskopach.", "ks": ["p17", "pb4"]}, "galezie": {"x": 620, "y": 300, "l": ["Gałęzie informatyki"], "r": ["galez", "obszar", "dyscyplin", "acm"], "slajdy": [21, 22, 23], "mod": ["galezie"], "def": "Podziały są umowne: 9 obszarów według ACM (1989), dziś 7 dyscyplin studiów (ACM/IEEE, CC2020).", "ks": ["p21"]}, "umysl": {"x": 620, "y": 430, "l": ["Nauki o umyśle"], "r": ["umysl", "kognityw", "psycholog"], "slajdy": [26], "mod": ["kawalki"], "def": "Psychologia poznawcza jest podstawą komunikacji człowiek–komputer (HCI). „Umysł to komputer” to hipoteza badawcza i metafora, a nie fakt.", "ks": ["p26"]}, "myslenie": {"x": 600, "y": -80, "l": ["Myślenie", "komputacyjne (Wing)"], "r": ["komputacyjn"], "ks": ["pb3"], "slajdy": [], "mod": [], "def": "Ludzkie sposoby rozwiązywania problemów, które wyrosły z badania obliczeń. Jeannette Wing (2006) przekonywała, że to umiejętność dla każdego, a nie tylko dla informatyków.", "poza": true}, "dekomp": {"x": 340, "y": -80, "l": ["Dekompozycja", "i abstrakcja"], "r": ["dekompoz"], "rw": ["abstrakcj"], "ks": ["pb3"], "slajdy": [], "mod": [], "def": "Dekompozycja: dzielisz problem na części, które da się rozwiązać osobno. Abstrakcja: pomijasz szczegóły, które nie wpływają na wynik, np. liczysz wypowiedziane litery zamiast sekund.", "poza": true}, "ocena": {"x": 880, "y": -80, "l": ["Ocena:", "poprawność i koszt"], "r": ["ocena"], "rw": ["poprawn", "koszt"], "ks": ["pb3"], "slajdy": [], "mod": ["bauby"], "def": "Sprawdzasz, czy rozwiązanie zawsze działa i jak szybko. Czytanie alfabetu po kolei wymaga nawet 26 liter, a dzielenie na pół najwyżej 5 pytań.", "poza": true}, "sledzenie": {"x": 620, "y": 565, "l": ["Śledzenie programu", "krok po kroku"], "r": ["sledzen"], "ks": ["pb2"], "slajdy": [], "mod": [], "def": "Wykonujesz program ręcznie i zapisujesz wartości zmiennych po każdym kroku. W programie zgadującym liczbę widać, jak zakres maleje o połowę przy każdym pytaniu.", "poza": true}, "krosno": {"x": 860, "y": 565, "l": ["Krosno Jacquarda", "(karty z otworami)"], "r": ["krosn", "jacquard"], "ks": ["pb4"], "slajdy": [], "mod": [], "def": "Od 1801 roku wzór tkaniny zależał od kart: żeby go zmienić, wystarczyło wymienić karty, a nie przebudowywać krosno. Od tego pomysłu prowadzi droga do programu.", "poza": true}, "gigo": {"x": 90, "y": -80, "l": ["GIGO", "(śmieci na wejściu)"], "r": ["gigo"], "rw": ["smieci", "garbage"], "ks": ["pb1"], "slajdy": [], "mod": ["smieci"], "poza": true, "def": "Garbage in, garbage out: nawet bezbłędny program z zepsutych danych policzy zły wynik. Duża liczba danych nie pomaga, gdy wszystkie są przesunięte w tę samą stronę."}, "system": {"x": 360, "y": 565, "l": ["System", "(części i powiązania)"], "r": ["granic systemu"], "rw": ["system"], "ks": ["p25"], "slajdy": [25], "mod": [], "def": "Zbiór elementów i powiązań między nimi, wyodrębniony z otoczenia i rozpatrywany jako całość. Gdzie kończy się system, zależy od pytania, które zadajesz."}, "petla": {"x": 105, "y": 565, "l": ["Sprzężenie zwrotne", "(pętla)"], "r": ["sprzezeni zwrotn"], "rw": ["sprzezen", "petl"], "ks": ["p25", "pb6"], "slajdy": [25], "mod": [], "def": "Skutek wraca i zmienia swoją przyczynę. Pętla wzmacniająca powiększa zmianę, a równoważąca ją hamuje."}, "cyber": {"x": 230, "y": 690, "l": ["Cybernetyka", "(nauka o sterowaniu)"], "r": ["cybernet"], "rw": ["sterowan"], "ks": ["pb7"], "slajdy": [], "mod": [], "poza": true, "def": "Bada, jak maszyny, organizmy i grupy ludzi korzystają z informacji, żeby dążyć do celu albo utrzymać się w jakimś stanie. Ma wspólną historię z informatyką, ale zadaje inne pytania."}}, "K": [["informacja", "niepewnosc", "usuwa"], ["informacja", "dane", "bywa zapisana jako", {"e": [44, 0]}], ["niepewnosc", "bit", "mierzymy w"], ["bit", "log", "N możliwości wymaga"], ["kawalki", "bit", "porcja może\nmieścić wiele", {"e": [0, 0]}], ["informatyka", "informacja", "bada procesy,\nktóre przekształcają", {"e": [0, -2]}], ["informatyka", "problem", "pyta, co da się\nzautomatyzować"], ["problem", "algorytm", "rozwiązuje go"], ["algorytm", "program", "zapisany w języku to"], ["program", "komputer", "wykonuje go"], ["informatyka", "paradygmaty", "łączy"], ["informatyka", "galezie", "dzieli się\numownie na"], ["galezie", "umysl", "HCI i AI\nsięgają do"], ["umysl", "kawalki", "bada m.in."], ["informatyka", "myslenie", "uczy"], ["myslenie", "dekomp", "obejmuje"], ["myslenie", "ocena", "i"], ["program", "sledzenie", "sprawdzamy\nprzez", {"t": 0.72, "e": [-8, 0]}], ["komputer", "krosno", "ma wśród\nprzodków"], ["informacja", "gigo", "bywa zniekształcona,\nstąd"], ["umysl", "system", "badają też"], ["system", "petla", "często ma"], ["cyber", "system", "opisuje"], ["cyber", "petla", "opiera się na"]], "ksiazka": "skrypt/w01.html", "ksT": {"p5": "Informacja usuwa niepewność", "p16": "Definicja informatyki", "p9": "Dane, informacja i znaczenie", "p6": "Komunikat jako wybór", "p7": "Gra w 20 pytań", "p12": "Bity a „kawałki” w pamięci krótkotrwałej", "p19": "Trzy paradygmaty", "p17": "Problem, algorytm, program, komputer", "pb4": "Krótka historia: kto wykonuje algorytm?", "pb2": "Program krok po kroku", "p21": "Dziewięć obszarów według ACM", "p26": "Informatyka a nauki o umyśle", "pb3": "Myślenie komputacyjne", "pb1": "Dla chętnych: śmieci na wejściu, śmieci na wyjściu", "p25": "System: części, powiązania, granica", "pb6": "Sprzężenie zwrotne: skutek wraca do przyczyny", "pb7": "Skąd te pojęcia: cybernetyka i teoria systemów"}, "widok": {"calosc": "0 -125 1000 865", "wyklad": "0 0 1000 615"}});
 </script>
 </body>
 </html>
