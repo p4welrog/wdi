@@ -810,7 +810,17 @@ nawiguj();
     if (!t) return false;
     return [...W[id].r, ...(W[id].rw || [])].some((r) => r.length <= 3 ? t.split(' ').includes(r) : t.includes(r));
   }
-  const podp = (id) => !W[id].slajdy.length ? `podręcznik, „${D.ksT[W[id].ks[0]]}”` : W[id].slajdy.map((s) => 'slajd ' + s).join(', ');
+  // podpowiedź: zdanie z mapy do uzupełnienia, potem miejsce w podręczniku i na slajdach
+  function podp(id) {
+    const kr = kraw.filter((k) => (k.a === id && !ukryte(k.b)) || (k.b === id && !ukryte(k.a)));
+    const k = kr.find((x) => x.b === id) || kr[0], out = ['Jeszcze nie. '];
+    if (k) out.push(`Co pasuje w miejsce kropek: ${k.a === id ? '…' : nazwa(k.a)} → ${k.pod} → ${k.b === id ? '…' : nazwa(k.b)}? `);
+    const gdzie = (W[id].ks || []).slice(0, 1).map((s) => mk('a', { href: `${D.ksiazka}#${s}`, text: trafione(id, D.ksT[s]) ? 'podręcznik, fragment o tym pojęciu' : `podręcznik, „${D.ksT[s]}”` })); // tytuł nie może zdradzać odpowiedzi
+    if (!W[id].poza) for (const s of W[id].slajdy) gdzie.push(D.pdf ? mk('a', { href: `${D.pdf}#page=${s}`, target: '_blank', rel: 'noopener', text: `slajd ${s}` }) : `slajd ${s}`);
+    gdzie.forEach((g, i) => out.push(i ? ', ' : 'Zajrzyj tu: ', g));
+    if (gdzie.length) out.push('.');
+    return out;
+  }
   function sprawdz() {
     let ok = 0;
     for (const id of puste) {
@@ -819,7 +829,7 @@ nawiguj();
       const dobrze = trafione(id, inp.value);
       sprawdzone[id] = inp.value.trim() ? (dobrze ? 'dobrze' : 'zle') : undefined;
       inp.classList.toggle('dobrze', dobrze); inp.classList.toggle('zle', !dobrze && !!inp.value.trim());
-      pod.textContent = dobrze ? `Dobrze: ${pelna(id)}.` : (inp.value.trim() ? `Jeszcze nie. Podpowiedź: ${podp(id)}.` : '');
+      pod.replaceChildren(...(dobrze ? [`Dobrze: ${pelna(id)}.`] : inp.value.trim() ? podp(id) : []));
       if (dobrze) ok++;
     }
     const w = q('#mpWynik');
