@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spróbuj na sobie: psychologia i informatyka</title>
+<meta name="description" content="Pięć krótkich ćwiczeń o umyśle i komputerze. Bez wzorów i bez przygotowania.">
+<style>
+:root { --bg: #f6f7f9; --surface: #fff; --surface-2: #eef2f6; --border: #cfd6de; --text: #1a1a1a; --text-2: #46505d; --accent: #1f4e79; --accent-ink: #fff; --accent-soft: #e1eaf3; --good: #2e7d5b; --good-soft: #e1f1e9; --bad: #b3403d; --bad-soft: #fbeceb; --kolo: #2a78d6; --kwad: #d9622b; --umysl: #fbeedb; --umysl-ink: #7a4b0a; --head: #1f4e79; --head-ink: #fff; color-scheme: light; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #111418; --surface: #181c21; --surface-2: #20262d; --border: #39424c; --text: #eceff3; --text-2: #bcc4ce; --accent: #7fb0e0; --accent-ink: #0b1520; --accent-soft: #1c2f42; --good: #6cc49a; --good-soft: #17302a; --bad: #f08a87; --bad-soft: #3a1f1f; --kolo: #5a9ff0; --kwad: #ec7f49; --umysl: #33281a; --umysl-ink: #ecc07a; --head: #182a3f; --head-ink: #eceff3; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg: #111418; --surface: #181c21; --surface-2: #20262d; --border: #39424c; --text: #eceff3; --text-2: #bcc4ce; --accent: #7fb0e0; --accent-ink: #0b1520; --accent-soft: #1c2f42; --good: #6cc49a; --good-soft: #17302a; --bad: #f08a87; --bad-soft: #3a1f1f; --kolo: #5a9ff0; --kwad: #ec7f49; --umysl: #33281a; --umysl-ink: #ecc07a; --head: #182a3f; --head-ink: #eceff3; color-scheme: dark; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; font-size: 17px; }
+@media (min-width: 1500px) and (min-height: 850px) { html { font-size: 21px; } }  /* rzutnik, duży ekran na stoisku */
+body { margin: 0; background: var(--bg); color: var(--text); font: 1rem/1.5 "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; overflow-x: clip; }
+.wrap { max-width: 46rem; margin: 0 auto; padding: 0 16px; }
+h1, h2, h3 { line-height: 1.15; margin: 0 0 .5em; text-wrap: balance; }
+h2 { font-size: 1.75rem; } h3 { font-size: 1.1rem; }
+h2:focus { outline: none; }
+p { margin: 0 0 .8em; text-wrap: pretty; }
+a { color: var(--accent); }
+.male { font-size: .88rem; color: var(--text-2); }
+
+/* otwarcie */
+.hero { background: var(--head); color: var(--head-ink); }
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 24px; align-items: center; padding-top: 36px; padding-bottom: 32px; }
+.hero h1 { font-size: clamp(2.2rem, 8vw, 3.4rem); margin-bottom: .3em; }
+.hero p { font-size: 1.12rem; }
+.hero .btn { background: #ffd166; border-color: #ffd166; color: #1a1a1a; }
+.hero .akson { --ax-g: #bcd4ec; --ax-cien: rgba(255,255,255,.12); }
+.hero .akson .soma, .hero .akson .mielina { stroke: #8fb7e0 !important; }
+.hero .akson { --ax-c: #8fb7e0; }
+@media (max-width: 520px) { .hero .wrap { grid-template-columns: minmax(0, 1fr) 6.6rem; gap: 4px 10px; padding-top: 20px; padding-bottom: 24px; } .hero .tx { display: contents; } .hero .ry { grid-column: 2; grid-row: 1; } .hero p, .hero .cta { grid-column: 1 / -1; } }
+.lista { list-style: none; padding: 0; margin: 20px 0; }
+.lista button { display: grid; grid-template-columns: 3.4rem minmax(0, 1fr) auto; gap: 14px; align-items: center; width: 100%; text-align: left; font: inherit; color: inherit; background: none; border: 0; border-bottom: 1px solid var(--border); padding: 14px 4px; cursor: pointer; }
+.lista button:hover { background: var(--accent-soft); }
+.lista svg { width: 3.4rem; height: 3.4rem; }
+.lista b { display: block; font-size: 1.12rem; }
+.lista .stan { font-size: .88rem; color: var(--text-2); }
+.lista .stan.ok { color: var(--good); font-weight: 600; }
+
+/* pasek ćwiczenia */
+.pasek { background: var(--head); color: var(--head-ink); }
+.pasek .wrap { display: flex; justify-content: space-between; align-items: center; min-height: 52px; gap: 12px; }
+.pasek button { font: inherit; background: none; border: 0; color: inherit; padding: 10px 0; min-height: 44px; cursor: pointer; }
+.pasek button:hover { text-decoration: underline; }
+.kropki { display: flex; gap: 7px; align-items: center; font-size: .88rem; }
+.kropki i { width: 11px; height: 11px; border-radius: 50%; border: 2px solid currentColor; }
+.kropki i.ok { background: currentColor; } .kropki i.tu { background: #ffd166; border-color: #ffd166; }
+main.wrap { padding-top: 26px; padding-bottom: 40px; }
+.lead { font-size: 1.08rem; color: var(--text-2); }
+
+/* wspólne części ćwiczeń */
+.scena { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 20px 18px; margin: 16px 0; }
+.srodek { text-align: center; }
+.btn { font: inherit; font-weight: 600; border: 2px solid var(--accent); background: var(--accent); color: var(--accent-ink); border-radius: 10px; padding: 10px 20px; min-height: 48px; cursor: pointer; touch-action: manipulation; }
+.btn.lekki { background: transparent; color: var(--accent); }
+.btn:disabled { opacity: .45; cursor: default; }
+:is(button, input, a, summary):focus-visible { outline: 3px solid #e0a020; outline-offset: 2px; }
+.rzad { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.srodek .rzad { justify-content: center; }
+.fb { font-size: 1.25rem; font-weight: 700; line-height: 1.3; margin: 0 0 .4em; }
+.slupki { display: grid; gap: 12px; margin: 14px 0; }
+.slupki > div { display: grid; grid-template-columns: minmax(0, 9.5rem) minmax(0, 1fr) 4.6rem; gap: 10px; align-items: center; }
+.slupki .tor { height: 26px; background: var(--surface-2); border-radius: 6px; overflow: hidden; }
+.slupki .tor i { display: block; height: 100%; background: var(--accent); border-radius: 6px; }
+.slupki .w { font-weight: 700; font-variant-numeric: tabular-nums; }
+@media (max-width: 480px) { .slupki > div { grid-template-columns: minmax(0, 1fr) 4.6rem; gap: 2px 10px; } .slupki .et { grid-column: 1 / -1; } }
+.wnioski { margin: 20px 0; }
+.dwa { display: grid; grid-template-columns: 1fr 1fr; border-radius: 14px; overflow: hidden; }
+.dwa > div { padding: 16px 18px; background: var(--accent-soft); }
+.dwa > div:first-child { background: var(--umysl); }
+.dwa h3 { color: var(--accent); margin-bottom: .35em; } .dwa > div:first-child h3 { color: var(--umysl-ink); }
+.dwa p { margin: 0; }
+@media (max-width: 560px) { .dwa { grid-template-columns: 1fr; } }
+.zastrz { margin: 12px 0 0; }
+.dol { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; margin-top: 22px; }
+
+/* 1 pamięć */
+.litery { font: 700 clamp(1.5rem, 7.4vw, 2.9rem)/1.2 ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace; display: flex; flex-wrap: nowrap; justify-content: center; gap: .55em; min-height: 1.3em; margin: 16px 0; white-space: nowrap; }
+.czas { height: 8px; border-radius: 4px; background: var(--surface-2); overflow: hidden; max-width: 22rem; margin: 0 auto 8px; }
+.czas i { display: block; height: 100%; background: var(--accent); transform-origin: 0 0; }
+.czas i.leci { animation: leci 5s linear forwards; }
+@keyframes leci { to { transform: scaleX(0); } }
+#pOdp { font: 700 1.5rem ui-monospace, Menlo, Consolas, monospace; letter-spacing: .12em; text-transform: uppercase; text-align: center; width: 100%; max-width: 22rem; padding: 10px; min-height: 56px; border: 2px solid var(--border); border-radius: 10px; background: var(--surface); color: var(--text); }
+.pokaz { font: 700 1.1rem ui-monospace, Menlo, Consolas, monospace; white-space: nowrap; }
+
+/* 2 uwaga */
+.pyt { font-size: 1.5rem; font-weight: 700; min-height: 1.4em; margin: 6px 0 0; }
+.cyfra { font-size: 6rem; font-weight: 700; line-height: 1.15; min-height: 1.15em; font-variant-numeric: tabular-nums; }
+.cyfra.zle { color: var(--bad); font-size: 2.4rem; line-height: 2.875; min-height: 0; }
+.taknie { display: block; }
+.para { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.para .btn { min-height: 76px; font-size: 1.3rem; user-select: none; -webkit-user-select: none; }
+
+/* 3 litery */
+.zdanie { font: 1.45rem/1.75 ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace; margin: 0 0 6px; overflow-wrap: break-word; }
+.zdanie .odg { color: var(--good); font-weight: 700; } .zdanie .odg.pozno { color: var(--kwad); }
+.zdanie .kur { border-bottom: 3px solid var(--accent); color: transparent; }
+.klaw { display: grid; grid-template-columns: repeat(auto-fill, minmax(42px, 1fr)); gap: 6px; margin: 12px 0; }
+.klaw button { font: 600 1.15rem ui-monospace, Menlo, Consolas, monospace; min-height: 46px; padding: 0; border: 1px solid var(--border); border-radius: 8px; background: var(--surface-2); color: var(--text); cursor: pointer; touch-action: manipulation; }
+.klaw button.sp { grid-column: span 3; font-family: inherit; font-size: .95rem; }
+.klaw button:disabled { opacity: .3; text-decoration: line-through; }
+.rzadlit { display: flex; flex-wrap: wrap; gap: 4px; margin: 4px 0 14px; }
+.rzadlit span { font: 700 1.05rem ui-monospace, Menlo, Consolas, monospace; min-width: 1.75rem; padding: 3px 0; text-align: center; border-radius: 6px; background: var(--surface-2); color: var(--text-2); }
+.rzadlit span.ok { background: var(--good); color: var(--surface); }
+
+/* 4 gust */
+.pios { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.pios button { font: inherit; text-align: left; color: inherit; background: var(--surface); border: 2px solid var(--border); border-radius: 12px; padding: 12px 14px; cursor: pointer; }
+.pios button.gra { box-shadow: 0 0 0 4px #ffd166; }
+.pios button:disabled { cursor: default; }
+.pios b { display: block; font-size: 1.05rem; }
+.pios .ty, .pios .pr { display: block; font-size: .93rem; margin-top: 4px; }
+.pios .pr { color: var(--text-2); }
+.pios [aria-pressed="true"] { background: var(--good-soft); border-color: var(--good); }
+.pios .pr.zle { color: var(--bad); font-weight: 700; } .pios .pr.ok { color: var(--good); font-weight: 700; }
+.wagi { display: grid; gap: 8px; margin: 16px 0 6px; }
+.wagi > div { display: grid; grid-template-columns: 8.2rem minmax(0, 1fr); gap: 10px; align-items: center; }
+.wagi .tor { position: relative; height: 18px; background: var(--surface-2); border-radius: 5px; }
+.wagi .tor::after { content: ""; position: absolute; left: 50%; top: -3px; bottom: -3px; width: 2px; background: var(--text-2); }
+.wagi .tor i { position: absolute; top: 0; bottom: 0; border-radius: 4px; transition: left .25s, width .25s; }
+.wagi .plus { background: var(--good); } .wagi .minus { background: var(--bad); }
+.wagi .skala { display: flex; justify-content: space-between; font-size: .84rem; color: var(--text-2); }
+#gOpis { min-height: 3em; margin: 14px 0; }
+
+/* 5 sąsiedzi */
+.plansza { display: block; width: min(100%, 26rem, 62vh); margin: 12px auto; background: var(--surface-2); border-radius: 8px; }
+.plansza .o { fill: var(--kolo); } .plansza .x { fill: var(--kwad); } .plansza .zly { stroke: var(--text); stroke-width: 2.5; }
+.seg { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 14px; }
+.seg button { font: inherit; font-weight: 600; min-height: 46px; padding: 8px 16px; border: 2px solid var(--border); border-radius: 10px; background: var(--surface); color: var(--text); cursor: pointer; }
+.seg button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+
+.kon li { margin: 0 0 .6em; } .kon ul { padding-left: 1.2em; }
+.kon .gl { display: flex; align-items: center; justify-content: space-between; gap: 16px; } .kon .ax { width: 7rem; flex: none; }
+summary { cursor: pointer; font-weight: 600; min-height: 32px; }
+footer { border-top: 1px solid var(--border); color: var(--text-2); font-size: .84rem; padding: 16px 0 28px; }
+@media (prefers-reduced-motion: reduce) { .wagi .tor i { transition: none; } }
+/* Akson — maskotka WdI. Stany: data-stan = spoczynek | mysli | sukces | zdziwienie | uwaga */
+.akson { --ax-g: #1f4e79; --ax-t: #1a1a1a; --ax-soma: #dde5ec; --ax-mielina: #9aafc3; --ax-c: #1f4e79; --ax-cien: rgba(31,78,121,.12);
+  display: block; width: 100%; height: auto; overflow: visible; }
+.akson .g { fill: none; stroke: var(--ax-g); stroke-linecap: round; stroke-linejoin: round; }
+.akson .t { fill: none; stroke: var(--ax-t); stroke-linecap: round; }
+.akson .c { fill: none; stroke: var(--ax-c); stroke-linecap: round; }
+.akson .tf { fill: var(--ax-t); } .akson .bf { fill: #fff; } .akson .gf { fill: var(--ax-g); }
+.akson .bialko { fill: #fff; stroke: var(--ax-t); }
+.akson .soma { fill: var(--ax-soma); stroke: var(--ax-g); }
+.akson .mielina { fill: var(--ax-mielina); stroke: var(--ax-g); }
+.akson .kolbka { fill: var(--ax-c); stroke: var(--ax-g); }
+.akson .cien { fill: var(--ax-cien); }
+.akson .impuls { fill: none; stroke: #f2b632; stroke-linecap: round; opacity: 0; stroke-dasharray: .16 1.2; }
+.akson .m, .akson .promienie { display: none; }
+.akson[data-stan="spoczynek"] .m-neutralna, .akson[data-stan="mysli"] .m-neutralna,
+.akson[data-stan="sukces"] .m-zadowolona, .akson[data-stan="zdziwienie"] .m-zdziwiona,
+.akson[data-stan="uwaga"] .m-ostrzegajaca { display: inline; }
+.akson[data-stan="sukces"], .akson[data-stan="zdziwienie"], .akson[data-stan="uwaga"] { }
+.akson[data-stan="sukces"] { --ax-c: #2e7d5b; } .akson[data-stan="zdziwienie"] { --ax-c: #b7791f; } .akson[data-stan="uwaga"] { --ax-c: #c0504d; }
+.akson[data-stan="sukces"] .promienie, .akson[data-stan="zdziwienie"] .promienie, .akson[data-stan="uwaga"] .promienie { display: inline; }
+/* ciemny motyw strony: kontury jaśniejsze, twarz i soma bez zmian */
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .akson { --ax-g: #7fb0e0; --ax-cien: rgba(127,176,224,.14); } }
+:root[data-theme="dark"] .akson { --ax-g: #7fb0e0; --ax-cien: rgba(127,176,224,.14); }
+:root[data-theme="dark"] .akson .soma, :root[data-theme="dark"] .akson .mielina { stroke: #8fb7e0; }
+:root[data-theme="dark"] .akson:is([data-stan="spoczynek"], [data-stan="mysli"]) { --ax-c: #8fb7e0; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .akson .soma, :root:not([data-theme="light"]) .akson .mielina { stroke: #8fb7e0; }
+  :root:not([data-theme="light"]) .akson:is([data-stan="spoczynek"], [data-stan="mysli"]) { --ax-c: #8fb7e0; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .akson .oczy, .akson .kolbka, .akson .promienie, .akson .brew, .akson .zr { transform-box: fill-box; transform-origin: center; }
+  .akson .cialo { transform-box: view-box; transform-origin: 0 0; }
+  .akson .ra-l, .akson .ra-p, .akson .antena, .akson .ogon, .akson .cien, .akson .palec { transform-box: view-box; }
+  .akson .ra-l { transform-origin: -72px 5px; } .akson .ra-p { transform-origin: 72px 5px; } .akson .palec { transform-origin: 100px -95px; }
+  .akson .antena { transform-origin: 0 -76px; } .akson .ogon { transform-origin: 50px 60px; } .akson .cien { transform-origin: 20px 140px; }
+  /* ruch „życia” we wszystkich stanach: unoszenie, ręce, antena, ogonek, mruganie (różne okresy, by się nie zgrywały) */
+  .akson .cialo { animation: ax-unos 4.2s ease-in-out infinite; }
+  .akson .cien { animation: ax-cien 4.2s ease-in-out infinite; }
+  .akson .ra-l { animation: ax-reka-l 3.1s ease-in-out infinite; }
+  .akson .ra-p { animation: ax-reka-p 3.7s ease-in-out infinite; }
+  .akson .antena { animation: ax-antena 2.9s ease-in-out infinite; }
+  .akson .ogon { animation: ax-ogon 5.3s ease-in-out infinite; }
+  .akson .m-neutralna .oczy, .akson .m-zdziwiona .oczy, .akson .m-ostrzegajaca .oczy { animation: ax-mrug 6s infinite; }
+  /* myśli: impuls biegnie aksonem, kolbka pulsuje, oczy wędrują */
+  .akson[data-stan="mysli"] .impuls { opacity: 1; animation: ax-impuls 1.3s linear infinite; }
+  .akson[data-stan="mysli"] .kolbka { animation: ax-puls 1.3s ease-in-out infinite; }
+  .akson[data-stan="mysli"] .zr { animation: ax-zerk 2.6s ease-in-out infinite; }
+  /* sukces: radosne podrygiwanie, machanie rękami, promienie świecą */
+  .akson[data-stan="sukces"] .cialo { animation: ax-radosc 1.6s ease-in-out infinite; }
+  .akson[data-stan="sukces"] .ra-l { animation: ax-mach-l 1.3s ease-in-out infinite; }
+  .akson[data-stan="sukces"] .ra-p { animation: ax-mach-p 1.5s ease-in-out infinite; }
+  .akson[data-stan="sukces"] .promienie { animation: ax-swiec 2s ease-in-out infinite; }
+  /* zdziwienie: rozgląda się, promienie migają co jakiś czas */
+  .akson[data-stan="zdziwienie"] .zr { animation: ax-rozgl 3.4s ease-in-out infinite; }
+  .akson[data-stan="zdziwienie"] .promienie { animation: ax-iskry 2.4s linear infinite; }
+  /* uwaga: wolniejsze kołysanie, co kilka sekund pogrozi palcem */
+  .akson[data-stan="uwaga"] .cialo { animation: ax-unos 5s ease-in-out infinite; }
+  .akson[data-stan="uwaga"] .palec { animation: ax-grozi-cicho 3.2s ease-in-out infinite; }
+  .akson[data-stan="uwaga"] .promienie { animation: ax-swiec 1.6s ease-in-out infinite; }
+  /* reakcje jednorazowe (klasa .gra dokładana przez skrypt), potem płynnie stan ciągły */
+  .akson.gra[data-stan="sukces"] .cialo { animation: ax-skok .8s cubic-bezier(.3,.7,.4,1) 1, ax-radosc 1.6s ease-in-out .8s infinite; }
+  .akson.gra[data-stan="sukces"] .promienie { animation: ax-blysk .8s ease-out 1, ax-swiec 2s ease-in-out .8s infinite; }
+  .akson.gra[data-stan="zdziwienie"] .cialo { animation: ax-drgniecie .5s ease-out 1, ax-unos 4.2s ease-in-out .5s infinite; }
+  .akson.gra[data-stan="zdziwienie"] .brew { animation: ax-brwi .6s ease-out 1; }
+  .akson.gra[data-stan="zdziwienie"] .promienie { animation: ax-migot .9s steps(2, end) 1, ax-iskry 2.4s linear .9s infinite; }
+  .akson.gra[data-stan="uwaga"] .cialo { animation: ax-kiw 1s ease-in-out 1, ax-unos 5s ease-in-out 1s infinite; }
+  .akson.gra[data-stan="uwaga"] .palec { animation: ax-grozi .9s ease-in-out 1, ax-grozi-cicho 3.2s ease-in-out .9s infinite; }
+}
+@keyframes ax-mrug { 0%, 93%, 100% { transform: scaleY(1); } 96% { transform: scaleY(.1); } }
+@keyframes ax-unos { 0%, 100% { transform: translateY(0) rotate(0); } 25% { transform: translateY(-3px) rotate(-1.5deg); } 50% { transform: translateY(-5px) rotate(0); } 75% { transform: translateY(-3px) rotate(1.5deg); } }
+@keyframes ax-cien { 0%, 100% { transform: scaleX(1); opacity: 1; } 50% { transform: scaleX(.9); opacity: .75; } }
+@keyframes ax-reka-l { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(7deg); } }
+@keyframes ax-reka-p { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-7deg); } }
+@keyframes ax-antena { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(5deg); } }
+@keyframes ax-ogon { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-5deg); } }
+@keyframes ax-impuls { from { stroke-dashoffset: .16; } to { stroke-dashoffset: -1.05; } }
+@keyframes ax-puls { 0%, 60%, 100% { transform: scale(1); } 80% { transform: scale(1.3); } }
+@keyframes ax-zerk { 0%, 100% { transform: translateX(0); } 30% { transform: translateX(-4px); } 70% { transform: translateX(4px); } }
+@keyframes ax-skok { 0% { transform: translateY(0); } 35% { transform: translateY(-22px); } 60% { transform: translateY(0); } 78% { transform: translateY(-7px); } 100% { transform: translateY(0); } }
+@keyframes ax-blysk { 0% { opacity: 0; transform: scale(.6); } 40% { opacity: 1; transform: scale(1.25); } 100% { opacity: 1; transform: scale(1); } }
+@keyframes ax-drgniecie { 0% { transform: translateY(0) scale(1); } 30% { transform: translateY(-10px) scale(1.03, .98); } 100% { transform: translateY(0) scale(1); } }
+@keyframes ax-brwi { 0% { transform: translateY(0); } 40% { transform: translateY(-5px); } 100% { transform: translateY(0); } }
+@keyframes ax-migot { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+@keyframes ax-kiw { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-4deg); } 60% { transform: rotate(3deg); } }
+@keyframes ax-grozi { 0%, 100% { transform: rotate(0); } 20%, 60% { transform: rotate(-14deg); } 40%, 80% { transform: rotate(12deg); } }
+@keyframes ax-radosc { 0%, 100% { transform: translateY(0) rotate(0); } 30% { transform: translateY(-7px) rotate(-2deg); } 50% { transform: translateY(0) rotate(0); } 80% { transform: translateY(-4px) rotate(2deg); } }
+@keyframes ax-mach-l { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(14deg); } }
+@keyframes ax-mach-p { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-14deg); } }
+@keyframes ax-swiec { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .55; transform: scale(1.12); } }
+@keyframes ax-rozgl { 0%, 15%, 85%, 100% { transform: translate(0, 0); } 25%, 45% { transform: translate(-4px, -2px); } 55%, 75% { transform: translate(4px, -1px); } }
+@keyframes ax-iskry { 0%, 40%, 50%, 60%, 100% { opacity: 1; } 45%, 55% { opacity: .15; } }
+@keyframes ax-grozi-cicho { 0%, 55%, 100% { transform: rotate(0); } 65% { transform: rotate(-10deg); } 75% { transform: rotate(9deg); } 85% { transform: rotate(-6deg); } 92% { transform: rotate(0); } }
+
+</style>
+<script src="licznik.js" defer></script>
+</head>
+<body>
+<div id="w-start">
+  <header class="hero"><div class="wrap">
+    <div class="tx"><h1>Spróbuj na sobie</h1>
+    <p>Pięć krótkich ćwiczeń z pogranicza psychologii i informatyki. Sprawdź swoją pamięć i uwagę, a potem naucz czegoś program.</p></div>
+    <div class="ry"><svg class="akson" viewBox="-150 -185 300 340" data-stan="spoczynek" aria-hidden="true" focusable="false"><ellipse class="cien" cx="20" cy="140" rx="70" ry="7"/><g class="cialo"><g class="ogon"><path class="g" d="M50.0 60.0 C95.0 70.0 75.0 115.0 105.0 120.0" stroke-width="9.38"/><path class="impuls" pathLength="1" d="M50.0 60.0 C95.0 70.0 75.0 115.0 105.0 120.0" stroke-width="13.64"/><rect class="mielina" x="70.0" y="72.0" width="26" height="12" rx="5" transform="rotate(60 83.0 78.0)" stroke-width="4.26"/><rect class="mielina" x="79.0" y="100.0" width="26" height="12" rx="5" transform="rotate(85 92.0 106.0)" stroke-width="4.26"/><path class="g" d="M105.0 120.0 L93.0 132.0" stroke-width="6.82"/><circle class="gf" cx="93.0" cy="132.0" r="4.5"/><path class="g" d="M105.0 120.0 L110.0 132.0" stroke-width="6.82"/><circle class="gf" cx="110.0" cy="132.0" r="4.5"/><path class="g" d="M105.0 120.0 L125.0 132.0" stroke-width="6.82"/><circle class="gf" cx="125.0" cy="132.0" r="4.5"/></g><g class="m m-neutralna"><path class="g" d="M-52.0 -60.0 Q-74.0 -80.0 -62.0 -102.0" stroke-width="6.82"/><path class="g" d="M-62.0 -102.0 L-48.6 -108.7" stroke-width="5.12"/><path class="g" d="M-62.0 -102.0 L-63.7 -116.9" stroke-width="5.12"/><path class="g" d="M50.0 -62.0 Q66.0 -78.0 50.0 -94.0" stroke-width="6.82"/><path class="g" d="M50.0 -94.0 L47.4 -108.8" stroke-width="5.12"/><path class="g" d="M50.0 -94.0 L35.2 -96.6" stroke-width="5.12"/><path class="g" d="M-62.0 50.0 Q-76.0 66.0 -90.0 82.0" stroke-width="6.82"/><path class="g" d="M-90.0 82.0 L-104.6 85.6" stroke-width="5.12"/><path class="g" d="M-90.0 82.0 L-91.6 96.9" stroke-width="5.12"/></g><g class="m m-zadowolona"><path class="g" d="M-50.0 -62.0 Q-62.0 -86.0 -44.0 -106.0" stroke-width="6.82"/><path class="g" d="M-44.0 -106.0 L-29.4 -109.4" stroke-width="5.12"/><path class="g" d="M-44.0 -106.0 L-42.2 -120.9" stroke-width="5.12"/><path class="g" d="M48.0 -64.0 Q60.0 -90.0 52.0 -112.0" stroke-width="6.82"/><path class="g" d="M52.0 -112.0 L55.9 -126.5" stroke-width="5.12"/><path class="g" d="M52.0 -112.0 L39.7 -120.6" stroke-width="5.12"/><path class="g" d="M-66.0 45.0 Q-86.0 50.0 -98.0 66.0" stroke-width="6.82"/><path class="g" d="M-98.0 66.0 L-112.3 70.7" stroke-width="5.12"/><path class="g" d="M-98.0 66.0 L-98.5 81.0" stroke-width="5.12"/></g><g class="m m-zdziwiona"><path class="g" d="M-42.0 -68.0 Q-46.0 -92.0 -40.0 -116.0" stroke-width="6.82"/><path class="g" d="M-40.0 -116.0 L-28.7 -125.8" stroke-width="5.12"/><path class="g" d="M-40.0 -116.0 L-45.4 -130.0" stroke-width="5.12"/><path class="g" d="M44.0 -66.0 Q50.0 -88.0 48.0 -112.0" stroke-width="6.82"/><path class="g" d="M48.0 -112.0 L55.6 -125.0" stroke-width="5.12"/><path class="g" d="M48.0 -112.0 L38.4 -123.5" stroke-width="5.12"/><path class="g" d="M-68.0 42.0 Q-90.0 44.0 -102.0 50.0" stroke-width="6.82"/><path class="g" d="M-102.0 50.0 L-116.8 47.8" stroke-width="5.12"/><path class="g" d="M-102.0 50.0 L-109.1 63.2" stroke-width="5.12"/></g><g class="m m-ostrzegajaca"><path class="g" d="M-54.0 -58.0 Q-78.0 -70.0 -86.0 -90.0" stroke-width="6.82"/><path class="g" d="M-86.0 -90.0 L-82.6 -104.6" stroke-width="5.12"/><path class="g" d="M-86.0 -90.0 L-98.6 -98.2" stroke-width="5.12"/><path class="g" d="M46.0 -64.0 Q56.0 -80.0 42.0 -92.0" stroke-width="6.82"/><path class="g" d="M42.0 -92.0 L38.3 -106.5" stroke-width="5.12"/><path class="g" d="M42.0 -92.0 L27.1 -93.5" stroke-width="5.12"/><path class="g" d="M-60.0 52.0 Q-70.0 72.0 -76.0 92.0" stroke-width="6.82"/><path class="g" d="M-76.0 92.0 L-87.8 101.3" stroke-width="5.12"/><path class="g" d="M-76.0 92.0 L-71.3 106.2" stroke-width="5.12"/></g><g class="antena"><path class="g" d="M0.0 -76.0 C-8.0 -105.0 25.0 -112.0 18.0 -132.0" stroke-width="8.53"/><path class="g" d="M5.0 -100.0 L-16.0 -118.0" stroke-width="6.39"/><circle class="kolbka" cx="18.0" cy="-136.0" r="12.0" stroke-width="4.26"/><g class="promienie"><path class="c" d="M34.5 -145.5 L43.1 -150.5" stroke-width="5.12"/><path class="c" d="M18.0 -155.0 L18.0 -165.0" stroke-width="5.12"/><path class="c" d="M1.5 -145.5 L-7.1 -150.5" stroke-width="5.12"/></g></g><g class="m m-neutralna"><g class="ra-l"><path class="g" d="M-72.0 10.0 C-100.0 25.0 -100.0 25.0 -110.0 50.0" stroke-width="8.53"/><path class="g" d="M-110.0 50.0 L-122.6 58.2" stroke-width="5.97"/><path class="g" d="M-110.0 50.0 L-106.6 64.6" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 10.0 C100.0 20.0 100.0 20.0 112.0 45.0" stroke-width="8.53"/><path class="g" d="M112.0 45.0 L109.6 59.8" stroke-width="5.97"/><path class="g" d="M112.0 45.0 L125.1 52.4" stroke-width="5.97"/></g></g><g class="m m-zadowolona"><g class="ra-l"><path class="g" d="M-72.0 5.0 C-100.0 -10.0 -100.0 -10.0 -105.0 -45.0" stroke-width="8.53"/><path class="g" d="M-105.0 -45.0 L-98.2 -58.4" stroke-width="5.97"/><path class="g" d="M-105.0 -45.0 L-115.3 -55.9" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 5.0 C100.0 -5.0 100.0 -5.0 110.0 -35.0" stroke-width="8.53"/><path class="g" d="M110.0 -35.0 L122.0 -43.9" stroke-width="5.97"/><path class="g" d="M110.0 -35.0 L105.7 -49.4" stroke-width="5.97"/></g></g><g class="m m-zdziwiona"><g class="ra-l"><path class="g" d="M-72.0 -5.0 C-100.0 -50.0 -100.0 -50.0 -95.0 -85.0" stroke-width="8.53"/><path class="g" d="M-95.0 -85.0 L-84.7 -95.9" stroke-width="5.97"/><path class="g" d="M-95.0 -85.0 L-101.8 -98.4" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 -5.0 C100.0 -50.0 100.0 -50.0 95.0 -85.0" stroke-width="8.53"/><path class="g" d="M95.0 -85.0 L101.8 -98.4" stroke-width="5.97"/><path class="g" d="M95.0 -85.0 L84.7 -95.9" stroke-width="5.97"/></g></g><g class="m m-ostrzegajaca"><g class="ra-l"><path class="g" d="M-72.0 10.0 C-100.0 30.0 -100.0 30.0 -110.0 55.0" stroke-width="8.53"/><path class="g" d="M-110.0 55.0 L-122.6 63.2" stroke-width="5.97"/><path class="g" d="M-110.0 55.0 L-106.6 69.6" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 -5.0 C105.0 -20.0 100.0 -60.0 100.0 -95.0" stroke-width="8.53"/><g class="palec"><path class="g" d="M100.0 -95.0 L100.0 -122.0" stroke-width="7.67"/><path class="g" d="M100.0 -95.0 L114.0 -107.0" stroke-width="6.39"/></g></g></g><ellipse class="soma" cx="0" cy="0" rx="80" ry="78" stroke-width="6.39"/><g class="m m-neutralna twarz"><g class="oczy"><g class="zr"><circle class="tf" cx="-32.0" cy="-10.0" r="10.0"/><circle class="bf" cx="-28.5" cy="-14.0" r="3.0"/><circle class="tf" cx="32.0" cy="-10.0" r="10.0"/><circle class="bf" cx="35.5" cy="-14.0" r="3.0"/></g></g><path class="t" d="M-20.0 22.0 C-8.0 32.0 8.0 32.0 20.0 22.0" stroke-width="6.82"/></g><g class="m m-zadowolona twarz"><path class="t" d="M-45.0 -10.0 A13.0 13.0 0 0 1 -19.0 -10.0" stroke-width="7.67"/><path class="t" d="M19.0 -10.0 A13.0 13.0 0 0 1 45.0 -10.0" stroke-width="7.67"/><path class="t" d="M-28.0 20.0 C-12.0 45.0 12.0 45.0 28.0 20.0" stroke-width="7.67"/></g><g class="m m-zdziwiona twarz"><g class="oczy"><circle class="bialko" cx="-32.0" cy="-10.0" r="15.0" stroke-width="5.12"/><g class="zr"><circle class="tf" cx="-32.0" cy="-10.0" r="7.0"/></g><circle class="bialko" cx="32.0" cy="-10.0" r="15.0" stroke-width="5.12"/><g class="zr"><circle class="tf" cx="32.0" cy="-10.0" r="7.0"/></g></g><g class="brew"><path class="t" d="M-47.0 -37.0 A16.0 16.0 0 0 1 -16.9 -37.0" stroke-width="5.97"/></g><g class="brew"><path class="t" d="M17.0 -37.0 A16.0 16.0 0 0 1 47.1 -37.0" stroke-width="5.97"/></g><ellipse class="tf usta-o" cx="0" cy="28" rx="9" ry="12"/></g><g class="m m-ostrzegajaca twarz"><g class="oczy"><circle class="tf" cx="-32.0" cy="-10.0" r="9.0"/><circle class="tf" cx="32.0" cy="-10.0" r="9.0"/></g><path class="t" d="M-49.0 -35.0 L-18.0 -25.0" stroke-width="7.67"/><path class="t" d="M49.0 -35.0 L18.0 -25.0" stroke-width="7.67"/><path class="t" d="M-20.0 28.0 L20.0 28.0" stroke-width="7.67"/></g></g></svg></div>
+    <div class="cta"><button type="button" class="btn" data-idz="pamiec">Zacznij od pierwszego</button></div>
+  </div></header>
+  <main class="wrap">
+    <p>Bez wzorów, bez ocen i bez przygotowania. Całość trwa około 10 minut, a każde ćwiczenie działa też osobno.</p>
+    <ul class="lista" id="lista"></ul>
+  </main>
+</div>
+
+<div id="w-cwiczenie" hidden>
+  <div class="pasek"><div class="wrap"><button type="button" data-idz="start">← Wszystkie ćwiczenia</button><div class="kropki" id="kropki" role="img"></div></div></div>
+  <main class="wrap">
+
+  <section id="c-pamiec" hidden>
+    <h2 tabindex="-1">Dwanaście liter</h2>
+    <p class="lead">Przez 5 sekund zobaczysz 12 liter. Potem wpisz tyle, ile pamiętasz, po kolei. Są dwie rundy.</p>
+    <div class="scena srodek">
+      <div id="pGotow"><p id="pInfo">Runda 1 z 2</p><button type="button" class="btn" id="pStart">Pokaż litery</button></div>
+      <div id="pPokaz" hidden><div class="litery" id="pLit"></div><div class="czas"><i id="pCzas"></i></div></div>
+      <form id="pForm" hidden autocomplete="off"><label for="pOdp">Wpisz litery, które pamiętasz (spacje nie mają znaczenia)</label><p style="margin-top:8px"><input id="pOdp" type="text" maxlength="24" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="done"></p><button class="btn">Gotowe</button></form>
+      <div id="pWyn" hidden style="text-align:left"><p class="fb" id="pFb"></p><div class="slupki" id="pSl"></div><p id="pOdkryj"></p><button type="button" class="btn lekki" id="pJeszcze">Jeszcze raz</button></div>
+    </div>
+    <div class="wnioski" hidden><div class="dwa">
+      <div><h3>O umyśle</h3><p>Na chwilę zapamiętujesz tylko kilka „kawałków”. Kawałkiem może być jedna litera albo cały znany skrót.</p></div>
+      <div><h3>O komputerze</h3><p>Program do kompresji też zapisuje krócej to, co rozpozna jako powtórkę. Dlatego pliki ZIP są mniejsze.</p></div>
+    </div><p class="male zastrz">To zabawa, a nie test pamięci. W drugiej rundzie masz już też odrobinę wprawy.</p></div>
+  </section>
+
+  <section id="c-uwaga" hidden>
+    <h2 tabindex="-1">Dwa pytania na zmianę</h2>
+    <p class="lead">Zobaczysz pytanie i cyfrę. Odpowiadaj TAK albo NIE, szybko, ale bez zgadywania. Najpierw pytanie będzie stale to samo, a na końcu pytania będą się zmieniać.</p>
+    <div class="scena srodek">
+      <div id="uGotow"><p id="uInfo"></p><button type="button" class="btn" id="uStart">Zacznij</button><p class="male" style="margin:12px 0 0">Na komputerze możesz używać strzałek: ← to TAK, → to NIE.</p></div>
+      <div id="uGra" hidden><p class="male" id="uLicz"></p><p class="pyt" id="uPyt"></p><div class="cyfra" id="uCyf"></div><div class="para"><button type="button" class="btn" id="uTak">TAK</button><button type="button" class="btn lekki" id="uNie">NIE</button></div></div>
+      <div id="uWyn" hidden style="text-align:left"><p class="fb" id="uFb"></p><p class="male">Typowy czas jednej odpowiedzi:</p><div class="slupki" id="uSl"></div><p id="uOpis"></p><button type="button" class="btn lekki" id="uJeszcze">Jeszcze raz</button></div>
+    </div>
+    <div class="wnioski" hidden><div class="dwa">
+      <div><h3>O umyśle</h3><p>Każda zmiana zadania kosztuje czas i uwagę, nawet gdy oba zadania są łatwe. „Robienie kilku rzeczy naraz” to często szybkie przełączanie się.</p></div>
+      <div><h3>O komputerze</h3><p>Procesor też przeskakuje między programami i też za to płaci: musi zapisać, gdzie skończył, i odczytać, od czego zacząć.</p></div>
+    </div><p class="male zastrz">Podobieństwo jest tylko w koszcie. Mózg i procesor przełączają się w zupełnie inny sposób.</p></div>
+  </section>
+
+  <section id="c-litery" hidden>
+    <h2 tabindex="-1">Co będzie dalej?</h2>
+    <p class="lead">Dokończ zdanie, zgadując litera po literze. Tę samą końcówkę zgaduje też mały program. Kto częściej trafi za pierwszym razem?</p>
+    <div class="scena">
+      <p class="zdanie" id="lZd"></p>
+      <p id="lStan" aria-live="polite"></p>
+      <div id="lGra"><div class="klaw" id="lKl"></div><button type="button" class="btn lekki" id="lHint">Podpowiedz literę</button></div>
+      <div id="lWyn" hidden><p class="fb" id="lFb"></p><p style="margin:0" id="lTy"></p><div class="rzadlit" id="lRt"></div><p style="margin:0" id="lPr"></p><div class="rzadlit" id="lRp"></div><p class="male">Zielone litery zostały odgadnięte za pierwszym razem. Znak „␣” to odstęp między wyrazami.</p><button type="button" class="btn lekki" id="lJeszcze">Inne zdanie</button></div>
+    </div>
+    <div class="wnioski" hidden><div class="dwa">
+      <div><h3>O umyśle</h3><p>Czytając, cały czas przewidujesz, co będzie dalej, bo znasz język i świat. Dlatego rozumiesz też tekst z literówkami.</p></div>
+      <div><h3>O komputerze</h3><p>Duże modele językowe, na których działają czaty AI, też uczą się przewidywać dalszy ciąg tekstu. Mają tylko ogromnie więcej przykładów.</p></div>
+    </div><p class="male zastrz">Nasz program jest maleńki: przeczytał kilka stron tekstu i pamięta tylko trzy ostatnie znaki.</p></div>
+  </section>
+
+  <section id="c-gust" hidden>
+    <h2 tabindex="-1">Naucz program swojego gustu</h2>
+    <p class="lead">Dotknij piosenek, które Ci się podobają. Program nie zna Twojej reguły. Zgaduje, a po każdej pomyłce trochę się poprawia.</p>
+    <div class="scena">
+      <div class="pios" id="gPios" role="group" aria-label="Cztery piosenki: które Ci się podobają?"></div>
+      <p id="gOpis" aria-live="polite"></p>
+      <div class="rzad"><button type="button" class="btn" id="gUcz">Ucz program</button><button type="button" class="btn lekki" id="gTrudny" hidden>Daj mu trudny gust</button></div>
+      <div class="wagi" id="gWagi"></div>
+    </div>
+    <div class="wnioski" hidden><div class="dwa">
+      <div><h3>O umyśle</h3><p>Uczymy się między innymi na zaskoczeniu, czyli wtedy, gdy dzieje się coś innego, niż przewidujemy. Psychologia opisuje to bardzo podobnym modelem.</p></div>
+      <div><h3>O komputerze</h3><p>Nikt nie wpisał programowi reguły, sam ją ustawił na przykładach. Ten program to jeden sztuczny neuron. Dzisiejsza sztuczna inteligencja łączy ich ogromnie dużo.</p></div>
+    </div></div>
+  </section>
+
+  <section id="c-sasiedzi" hidden>
+    <h2 tabindex="-1">Kto obok kogo zamieszka?</h2>
+    <p class="lead">Na planszy mieszkają wymieszane koła i kwadraty. Każdy zgadza się na sąsiadów innego kształtu. Chce tylko, żeby co najmniej 3 na 10 było takich samych. Komu to nie wychodzi, ten się przeprowadza.</p>
+    <div class="scena">
+      <p style="margin:0" id="sPytL"><b>Najpierw zgadnij:</b> gdy wszyscy będą zadowoleni, ilu sąsiadów będzie średnio takich samych?</p>
+      <div class="seg" id="sTyp" role="group" aria-labelledby="sPytL"><button type="button" data-v="3" aria-pressed="false">3 na 10</button><button type="button" data-v="5" aria-pressed="false">5 na 10</button><button type="button" data-v="7" aria-pressed="false">7 na 10 albo więcej</button></div>
+      <div id="sZas" hidden><p style="margin:0" id="sZasL"><b>Zmień zasadę:</b> każdy chce co najmniej tylu takich samych sąsiadów:</p>
+      <div class="seg" id="sProg" role="group" aria-labelledby="sZasL"><button type="button" data-v="1">1 na 10</button><button type="button" data-v="3">3 na 10</button><button type="button" data-v="5">5 na 10</button><button type="button" data-v="8">8 na 10</button></div></div>
+      <button type="button" class="btn" id="sGraj" disabled>Uruchom</button>
+      <svg class="plansza" id="sSvg" viewBox="0 0 400 400" role="img"></svg>
+      <p class="male" id="sLeg">Ciemna obwódka: ktoś chce się przeprowadzić.</p>
+      <div aria-live="polite"><p class="fb" id="sFb"></p><p id="sOpis"></p></div>
+    </div>
+    <div class="wnioski" hidden><div class="dwa">
+      <div><h3>O umyśle</h3><p>Z zachowania całej grupy nie odczytasz, czego chce każdy z osobna. Łagodne życzenia mogą razem dać ostry podział.</p></div>
+      <div><h3>O komputerze</h3><p>Program pozwala sprawdzić teorię o ludziach: wpisujesz proste zasady i patrzysz, co z nich wyniknie.</p></div>
+    </div><p class="male zastrz">To model, a nie opis prawdziwego miasta. Pomija między innymi ceny mieszkań, dyskryminację i historię.</p></div>
+  </section>
+
+  <section id="c-koniec" class="kon" hidden>
+    <div class="gl"><div><h2 tabindex="-1">To już wszystko</h2><p class="lead" id="kLead"></p></div><div class="ax" id="kAx"></div></div>
+    <ul id="kLista"></ul>
+    <p>Każde ćwiczenie to mała wersja prawdziwego badania albo modelu. W każdym spotykają się te same dwa pytania: jak działa umysł i jak działa program. Tym zajmuje się styk psychologii i informatyki.</p>
+    <h3>Chcesz więcej?</h3>
+    <ul><li><a href="index.html">Ćwiczenia do wykładu „Wprowadzenie do informatyki”</a> na Uniwersytecie SWPS</li>
+    <li><a href="skrypt/index.html">Podręcznik do tego wykładu</a>, do czytania bez logowania</li></ul>
+    <details><summary>Skąd wzięły się te ćwiczenia</summary><ul class="male" style="margin-top:8px">
+      <li>Dwanaście liter: G. A. Miller (1956), <i>The magical number seven, plus or minus two</i>; G. H. Bower, F. Springston (1970), <i>Pauses as recoding points in letter series</i>.</li>
+      <li>Dwa pytania na zmianę: R. D. Rogers, S. Monsell (1995), <i>Costs of a predictable switch between simple cognitive tasks</i>.</li>
+      <li>Co będzie dalej: C. E. Shannon (1951), <i>Prediction and entropy of printed English</i>.</li>
+      <li>Naucz program swojego gustu: F. Rosenblatt (1958), <i>The perceptron</i>; R. A. Rescorla, A. R. Wagner (1972), <i>A theory of Pavlovian conditioning</i>.</li>
+      <li>Kto obok kogo zamieszka: T. C. Schelling (1971), <i>Dynamic models of segregation</i>.</li></ul></details>
+    <div class="dol"><button type="button" class="btn lekki" data-idz="start">Wszystkie ćwiczenia</button><button type="button" class="btn" id="kNowa">Zacznij od nowa dla kolejnej osoby</button></div>
+  </section>
+
+  <div class="dol" id="dalej"><span></span><button type="button" class="btn" id="dalejB"></button></div>
+  </main>
+</div>
+<footer><div class="wrap">Uniwersytet SWPS, Psychologia i informatyka. Twoje odpowiedzi i wyniki zostają w tej karcie przeglądarki i znikają po jej zamknięciu. Strona zbiera anonimowe, zbiorcze statystyki odwiedzin (GoatCounter, bez plików cookie).</div></footer>
+
+<script>
+{
+'use strict';
+const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
+const el = (t, at = {}, ...d) => { const e = document.createElement(t); for (const [k, v] of Object.entries(at)) k === 'text' ? (e.textContent = v) : e.setAttribute(k, v); e.append(...d); return e; };
+const los = (n) => Math.floor(Math.random() * n), tasuj = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = los(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const mediana = (a) => { const b = [...a].sort((x, y) => x - y), m = b.length >> 1; return b.length ? (b.length % 2 ? b[m] : (b[m - 1] + b[m]) / 2) : NaN; };
+const spokojnie = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+const slupki = (host, wiersze) => host.replaceChildren(...wiersze.map(([et, ulamek, w]) => { const i = el('i'); i.style.width = `${Math.max(1, 100 * ulamek)}%`; return el('div', {}, el('span', { class: 'et', text: et }), el('span', { class: 'tor' }, i), el('span', { class: 'w', text: w })); }));
+
+/* ── Lista ćwiczeń i przechodzenie ── */
+const IK = (d) => `<svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="var(--accent-soft)"/><g fill="none" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">${d}</g></svg>`;
+const CW = [
+  { id: 'pamiec', t: 'Dwanaście liter', o: 'Ile zapamiętasz w 5 sekund?', cz: '2 min', ik: IK('<rect x="9" y="17" width="9" height="14" rx="2"/><rect x="20" y="17" width="9" height="14" rx="2"/><rect x="31" y="17" width="9" height="14" rx="2"/>') },
+  { id: 'uwaga', t: 'Dwa pytania na zmianę', o: 'Ile kosztuje zmiana zadania?', cz: '2 min', ik: IK('<path d="M12 18h22l-6-6M36 30H14l6 6"/>') },
+  { id: 'litery', t: 'Co będzie dalej?', o: 'Ty kontra program zgadujący litery', cz: '2 min', ik: IK('<path d="M11 32h6M21 32h6M31 32h6M11 24l3-9 3 9M12 21h4"/>') },
+  { id: 'gust', t: 'Naucz program swojego gustu', o: 'Zobacz, jak uczy się na pomyłkach', cz: '2 min', ik: IK('<path d="M19 33V14l15-3v19"/><circle cx="15.500" cy="33" r="3.500"/><circle cx="30.500" cy="30" r="3.500"/>') },
+  { id: 'sasiedzi', t: 'Kto obok kogo zamieszka?', o: 'Małe życzenia i duży skutek', cz: '2 min', ik: IK('<circle cx="16" cy="17" r="5"/><rect x="27" y="12" width="10" height="10" rx="1"/><rect x="11" y="27" width="10" height="10" rx="1"/><circle cx="32" cy="32" r="5"/>') },
+];
+const wyniki = {}, moduly = {};
+let gdzie = 'start';
+function ukoncz(id, zdanie) { wyniki[id] = zdanie; $(`#c-${id} .wnioski`).hidden = false; kropki(); dalej(); }
+function kropki() {
+  const k = $('#kropki'), n = CW.findIndex((c) => c.id === gdzie); k.hidden = n < 0;
+  k.replaceChildren(el('span', { text: `${n + 1} z 5` }), ...CW.map((c, i) => el('i', { class: i === n ? 'tu' : wyniki[c.id] ? 'ok' : '' })));
+  k.setAttribute('aria-label', `Ćwiczenie ${n + 1} z 5`);
+}
+function dalej() {
+  const n = CW.findIndex((c) => c.id === gdzie), b = $('#dalejB'); $('#dalej').hidden = n < 0; if (n < 0) return;
+  b.textContent = n < 4 ? `${wyniki[gdzie] ? 'Dalej' : 'Pomiń'}: ${CW[n + 1].t}` : wyniki[gdzie] ? 'Zakończ' : 'Pomiń i zakończ'; b.classList.toggle('lekki', !wyniki[gdzie]);
+}
+function lista() {
+  $('#lista').innerHTML = CW.map((c) => `<li><button type="button" data-idz="${c.id}">${c.ik}<span><b>${c.t}</b>${c.o}</span><span class="stan${wyniki[c.id] ? ' ok' : ''}">${wyniki[c.id] ? 'zrobione' : c.cz}</span></button></li>`).join('');
+}
+function koniec() {
+  const z = CW.filter((c) => wyniki[c.id]);
+  $('#kLead').textContent = z.length ? 'Oto Twoje wyniki:' : 'Nie ma jeszcze żadnych wyników. Możesz wrócić do dowolnego ćwiczenia.';
+  $('#kLista').replaceChildren(...z.map((c) => el('li', {}, el('b', { text: c.t + (c.t.endsWith('?') ? ' ' : ': ') }), wyniki[c.id])));
+}
+function pokaz(id) {
+  if (id !== 'koniec' && !CW.some((c) => c.id === id)) id = 'start';
+  moduly[gdzie]?.stop(); gdzie = id;
+  $('#w-start').hidden = id !== 'start'; $('#w-cwiczenie').hidden = id === 'start';
+  for (const s of $$('main > section')) s.hidden = s.id !== `c-${id}`;
+  if (id === 'start') lista(); else { if (id === 'koniec') koniec(); else moduly[id].wejdz(); kropki(); dalej(); $(`#c-${id} h2`).focus({ preventScroll: true }); }
+  scrollTo(0, 0);
+}
+const idz = (id) => { if (location.hash.slice(1) === id) pokaz(id); else location.hash = id; };
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-idz]'); if (b) idz(b.dataset.idz); });
+$('#dalejB').addEventListener('click', () => { const n = CW.findIndex((c) => c.id === gdzie); idz(n < 4 ? CW[n + 1].id : 'koniec'); });
+$('#kNowa').addEventListener('click', () => { for (const k of Object.keys(wyniki)) delete wyniki[k]; for (const w of $$('.wnioski')) w.hidden = true; for (const m of Object.values(moduly)) m.nowa(); idz('start'); });
+
+/* ── 1. Dwanaście liter: te same grupy długości, w rundzie 2 na granicach skrótów ── */
+moduly.pamiec = (() => {
+  const ZEST = [['ZUS', 'PIN', 'GPS', 'DNA'], ['USB', 'PKP', 'SMS', 'VIP'], ['NFZ', 'LOT', 'PDF', 'BMW']];
+  const CIECIA = [[2, 3, 3, 3, 1], [3, 3, 3, 3]];
+  let runda = 0, zest = [], pkt = [], t = [];
+  const tnij = (s, c) => { let i = 0; return c.map((n) => s.slice(i, i += n)); };
+  // Najdłuższy wspólny podciąg: litery w dobrej kolejności, a jedna opuszczona nie psuje reszty.
+  function zgodne(a, b) { const d = Array(b.length + 1).fill(0); for (const x of a) { let p = 0; for (let j = 1; j <= b.length; j++) { const s = d[j]; d[j] = x === b[j - 1] ? p + 1 : Math.max(d[j], d[j - 1]); p = s; } } return d[b.length]; }
+  const widok = (ktory) => { for (const x of ['pGotow', 'pPokaz', 'pForm', 'pWyn']) $('#' + x).hidden = x !== ktory; };
+  function stop() { t.forEach(clearTimeout); t = []; if (!$('#pPokaz').hidden) widok('pGotow'); }
+  function nowa() { stop(); runda = 0; pkt = []; zest = tasuj([...ZEST]).slice(0, 2).map((z) => tasuj([...z])); $('#pInfo').textContent = 'Runda 1 z 2'; widok('pGotow'); }
+  $('#pStart').addEventListener('click', () => {
+    $('#pLit').replaceChildren(...tnij(zest[runda].join(''), CIECIA[runda]).map((k) => el('span', { text: k }))); widok('pPokaz');
+    const c = $('#pCzas'); c.classList.remove('leci'); void c.offsetWidth; c.classList.add('leci');
+    t = [setTimeout(() => { widok('pForm'); $('#pOdp').value = ''; $('#pOdp').focus(); }, 5000)];
+  });
+  $('#pForm').addEventListener('submit', (e) => {
+    e.preventDefault(); pkt.push(zgodne(zest[runda].join(''), $('#pOdp').value.toUpperCase().replace(/[^A-Z]/g, ''))); $('#pOdp').blur();
+    if (++runda < 2) { $('#pInfo').textContent = 'Runda 2 z 2. Nowe litery, też 12.'; widok('pGotow'); $('#pStart').focus(); return; }
+    const [a, b] = pkt; widok('pWyn');
+    $('#pFb').textContent = b > a ? 'Druga runda poszła lepiej.' : a === b ? (a >= 11 ? 'Obie rundy prawie bezbłędne!' : 'Obie rundy wyszły tak samo.') : 'Tym razem lepsza była pierwsza runda.';
+    slupki($('#pSl'), [['Runda 1', a / 12, `${a} z 12`], ['Runda 2', b / 12, `${b} z 12`]]);
+    const g = (k, c) => el('span', { class: 'pokaz', text: tnij(zest[k].join(''), c).join(' ') });
+    $('#pOdkryj').replaceChildren('W pierwszej rundzie litery wyglądały tak: ', g(0, CIECIA[0]), '. Wystarczy przesunąć odstępy: ', g(0, CIECIA[1]), '. Znane skróty były tam od początku. W drugiej rundzie odstępy stały już na właściwych miejscach', b > a ? ', więc było łatwiej.' : '. Większości osób to pomaga.');
+    ukoncz('pamiec', `${a} z 12 liter w pierwszej rundzie i ${b} z 12 w drugiej.`);
+  });
+  $('#pJeszcze').addEventListener('click', nowa); nowa();
+  return { wejdz() {}, stop, nowa, _t: { zgodne, zest: () => zest, runda: () => runda } };
+})();
+
+/* ── 2. Dwa pytania na zmianę: 2 bloki po jednym pytaniu, potem na zmianę ── */
+moduly.uwaga = (() => {
+  const Q = { p: ['Parzysta?', (d) => d % 2 === 0], w: ['Większa od 5?', (d) => d > 5] };
+  const BL = [['Próba, nie liczy się', 'wp', 4], ['Część 1 z 3', 'p', 9], ['Część 2 z 3', 'w', 9], ['Część 3 z 3', 'pw', 17]];
+  const OP = ['Na rozgrzewkę 4 próby, które się nie liczą.', 'Część 1: stale jedno pytanie, „Parzysta?”.', 'Część 2: stale jedno pytanie, „Większa od 5?”.', 'Część 3: pytania na zmianę. Czytaj je uważnie.'];
+  let bl = 0, k = 0, cyf = 0, t0 = 0, czeka = false, dane = [], t = [];
+  const widok = (w) => { for (const x of ['uGotow', 'uGra', 'uWyn']) $('#' + x).hidden = x !== w; };
+  const pyt = () => Q[BL[bl][1][k % BL[bl][1].length]];
+  function przerwa() { $('#uInfo').textContent = OP[bl]; $('#uStart').textContent = bl ? 'Dalej' : 'Zacznij'; widok('uGotow'); }
+  function stop() { t.forEach(clearTimeout); t = []; czeka = false; if (!$('#uGra').hidden) nowa(); }
+  function nowa() { bl = 0; k = 0; dane = []; czeka = false; przerwa(); }
+  function proba() {
+    $('#uLicz').textContent = `${BL[bl][0]} · ${k + 1} z ${BL[bl][2]}`; $('#uCyf').className = 'cyfra'; $('#uCyf').textContent = ''; $('#uPyt').textContent = '';
+    t = [setTimeout(() => {
+      let d; do d = 1 + los(9); while (d === 5 || d === cyf); cyf = d; $('#uPyt').textContent = pyt()[0]; $('#uCyf').textContent = d;
+      requestAnimationFrame(() => { t0 = performance.now(); czeka = true; });
+    }, 350)];
+  }
+  function odp(tak) {
+    if (!czeka) return; czeka = false;
+    const rt = performance.now() - t0, ok = pyt()[1](cyf) === tak;
+    if (bl && k) dane.push({ zm: bl === 3, rt, ok });
+    if (!ok) { $('#uCyf').className = 'cyfra zle'; $('#uCyf').textContent = 'pomyłka'; }
+    t = [setTimeout(() => { if (++k < BL[bl][2]) return proba(); k = 0; if (++bl < 4) { przerwa(); $('#uStart').focus(); } else wynik(); }, ok ? 60 : 650)];
+  }
+  function wynik() {
+    const m = [false, true].map((z) => { const w = dane.filter((x) => x.zm === z), d = w.filter((x) => x.ok); return { n: d.length, zle: w.length - d.length, med: mediana(d.map((x) => x.rt)) }; }), [a, b] = m;
+    widok('uWyn'); const s = (x) => `${(x / 1000).toFixed(2).replace('.', ',')} s`;
+    if (a.n < 8 || b.n < 8) { $('#uFb').textContent = 'Za dużo pomyłek, żeby coś policzyć.'; $('#uSl').replaceChildren(); $('#uOpis').textContent = 'Spróbuj jeszcze raz, trochę wolniej.'; return; }
+    const pr = Math.round(100 * (b.med / a.med - 1)), mx = Math.max(a.med, b.med);
+    $('#uFb').textContent = pr >= 5 ? `Przy zmianach pytania odpowiadasz o ${pr}% dłużej.` : pr <= -5 ? 'U Ciebie na zmianę poszło nawet szybciej.' : 'U Ciebie prawie nie ma różnicy.';
+    slupki($('#uSl'), [['Jedno pytanie', a.med / mx, s(a.med)], ['Na zmianę', b.med / mx, s(b.med)]]);
+    $('#uOpis').textContent = `${pr >= 5 ? 'Pytania były te same, doszła tylko zmiana.' : 'Większość osób zwalnia, ale przy tak krótkim pomiarze wynik jednej osoby bywa przypadkowy.'} Pomyłki: ${a.zle} przy jednym pytaniu, ${b.zle} na zmianę.`;
+    ukoncz('uwaga', `${s(a.med)} przy jednym pytaniu i ${s(b.med)} przy pytaniach na zmianę.`);
+  }
+  $('#uStart').addEventListener('click', () => { widok('uGra'); proba(); });
+  for (const [id, v] of [['#uTak', true], ['#uNie', false]]) { $(id).addEventListener('pointerdown', (e) => { if (e.button === 0) odp(v); }); $(id).addEventListener('click', (e) => { if (e.detail === 0) odp(v); }); }
+  document.addEventListener('keydown', (e) => { if (gdzie !== 'uwaga' || $('#uGra').hidden || !['ArrowLeft', 'ArrowRight'].includes(e.key)) return; e.preventDefault(); if (!e.repeat) odp(e.key === 'ArrowLeft'); });
+  $('#uJeszcze').addEventListener('click', nowa); nowa();
+  return { wejdz() {}, stop, nowa, _t: { dobra: () => pyt()[1](cyf), czeka: () => czeka } };
+})();
+
+/* ── 3. Co będzie dalej? Program pamięta 3 ostatnie znaki (ten sam model co w ćwiczeniu „Zgadnij następną literę”) ── */
+moduly.litery = (() => {
+  const KORPUS = "Rano obudził mnie deszcz. Krople stukały o parapet tak równo, że przez chwilę myślałem, że to zegar. Wstałem, nastawiłem wodę na herbatę i wyjrzałem przez okno. Ulica była prawie pusta, tylko pod przystankiem stało kilka osób z parasolami. Autobus spóźniał się jak zwykle, więc nikt nie wyglądał na zaskoczonego.\n\nW kuchni pachniało jeszcze wczorajszym ciastem. Babcia zawsze mówiła, że najlepsze ciasto to takie, które smakuje następnego dnia. Ukroiłem kawałek, usiadłem przy stole i zacząłem przeglądać notatki z ostatnich zajęć. Wykładowca mówił o tym, jak komputer zapisuje liczby i litery, a ja wtedy myślałem głównie o tym, czy zdążę na pociąg.\n\nDworzec w naszym mieście jest mały, ale bardzo ruchliwy. Rano przyjeżdżają tu ludzie z okolicznych wsi, którzy pracują w fabryce albo w szpitalu. Po południu wszystko odwraca się w drugą stronę. Kasjerka zna większość pasażerów z widzenia i czasem pyta, czy bilet ma być taki sam jak wczoraj.\n\nMoja siostra uczy się grać na skrzypcach. Na początku dźwięki przypominały raczej skrzypienie drzwi niż muzykę, ale po kilku miesiącach coś się zmieniło. Teraz potrafi zagrać prostą melodię bez zatrzymywania się. Mówi, że najtrudniejsze nie są palce, tylko cierpliwość. Codziennie ćwiczy pół godziny, nawet wtedy, gdy nie ma ochoty.\n\nJesień w górach jest najpiękniejsza wtedy, gdy rano leży mgła, a w południe wychodzi słońce. Szlak prowadzi przez las bukowy, potem przez polanę, na której pasą się owce. Z góry widać całą dolinę, rzekę i dachy domów. Schronisko jest otwarte przez cały rok, a gospodarz podaje gorącą zupę i herbatę z sokiem malinowym.\n\nPsychologowie od dawna badają, jak ludzie podejmują decyzje. Okazuje się, że rzadko liczymy wszystkie możliwości. Częściej korzystamy z prostych reguł, które zwykle działają, ale czasem prowadzą nas na manowce. Gdy mamy mało czasu, wybieramy to, co znamy, albo to, co przyszło nam do głowy jako pierwsze. Nie jest to głupota, tylko oszczędzanie wysiłku.\n\nPamięć robocza ma ograniczoną pojemność. Możemy w niej utrzymać tylko kilka elementów naraz, dlatego numer telefonu łatwiej zapamiętać w grupach niż jako długi ciąg cyfr. To samo dotyczy nauki. Lepiej uczyć się krótko i często niż długo i rzadko. Mózg potrzebuje przerw, żeby uporządkować to, co zobaczył i usłyszał.\n\nPierwsze komputery zajmowały całe pokoje i ważyły kilkadziesiąt ton. Programowano je, przełączając kable i przestawiając przełączniki. Dziś w kieszeni nosimy urządzenie, które jest od nich miliony razy szybsze. Zmieniło się prawie wszystko, ale podstawowy pomysł pozostał ten sam: maszyna wykonuje po kolei proste instrukcje zapisane w pamięci.\n\nKiedy piszemy wiadomość na telefonie, klawiatura podpowiada nam kolejne słowa. Robi to na podstawie tego, co napisaliśmy wcześniej, i tego, jak zwykle piszą ludzie. Czasem podpowiedź jest zabawna, czasem trafia w punkt. Program nie rozumie, co chcemy powiedzieć, ale wie, które słowa często stoją obok siebie.\n\nW sobotę poszliśmy na targ. Sprzedawcy wołali, że mają najlepsze jabłka w okolicy, a pani przy stoisku z serami dawała wszystkim do spróbowania małe kawałki. Kupiliśmy ziemniaki, marchew, cebulę i pęczek koperku. Po drodze do domu zatrzymaliśmy się w piekarni, bo zapach świeżego chleba był nie do wytrzymania.\n\nNa obiad była zupa pomidorowa z makaronem. Dzieci zawsze pytają, czy będzie też drugie danie, a potem i tak nie mają siły go zjeść. Po obiedzie dziadek usiadł w fotelu z gazetą i po dziesięciu minutach już spał. Gazeta zsunęła mu się na kolana, a kot natychmiast się na niej położył.\n\nNauka języka obcego przypomina budowanie domu. Najpierw trzeba położyć fundamenty, czyli poznać podstawowe słowa i zasady gramatyki. Potem dokłada się kolejne cegły. Najważniejsze jest jednak to, żeby w tym domu zamieszkać, czyli mówić, słuchać i czytać jak najczęściej. Błędy są częścią nauki i nie warto się ich bać.\n\nBiblioteka uniwersytecka jest otwarta do późnego wieczora. W czasie sesji trudno znaleźć wolne miejsce przy oknie. Studenci siedzą nad książkami, laptopami i kubkami kawy. Ktoś szepcze, ktoś przewraca kartki, ktoś zasnął z głową na zeszycie. Bibliotekarka udaje, że tego nie widzi, bo sama kiedyś była studentką.\n\nWieczorem zadzwoniła mama. Zapytała, czy jem regularnie, czy się wysypiam i czy mam ciepłą kurtkę. Odpowiedziałem, że wszystko jest w porządku, chociaż nie było to do końca prawdą. Rozmawialiśmy jeszcze o sąsiadach, o pogodzie i o tym, kiedy przyjadę na święta. Na koniec powiedziała, żebym na siebie uważał.\n\nRower to najlepszy środek transportu w mieście. Nie trzeba szukać miejsca do parkowania ani stać w korkach. Wystarczy dobry zamek, lampka i trochę odwagi, gdy trzeba przejechać przez ruchliwe skrzyżowanie. Zimą jest trudniej, ale niektórzy jeżdżą przez cały rok, bez względu na śnieg i mróz.\n\nKażdy system informatyczny składa się z danych i z programów, które te dane przetwarzają. Dane mogą być liczbami, tekstem, obrazem albo dźwiękiem, ale w pamięci komputera wszystko jest zapisane jako ciąg zer i jedynek. To, co widzimy na ekranie, zależy od tego, jak program odczyta te bity. Ten sam ciąg może być literą, kolorem albo fragmentem melodii.\n\nNasz pies boi się burzy. Gdy tylko słychać pierwszy grzmot, chowa się pod łóżko i nie chce wyjść nawet po ulubioną kość. Weterynarz powiedział, że to częste u psów i że trzeba po prostu przy nim być i mówić spokojnym głosem. Po burzy pies wychodzi, otrząsa się i zachowuje tak, jakby nic się nie stało.\n\nLatem nad jeziorem jest tłoczno. Rodziny rozkładają koce na trawie, dzieci budują zamki z piasku, a młodzież pływa do pomostu i z powrotem. Ratownik siedzi na wysokim krześle i co jakiś czas gwiżdże na tych, którzy wypływają za daleko. Wieczorem wszyscy zbierają się przy ognisku, pieką kiełbaski i śpiewają piosenki.\n\nW szkole najbardziej lubiłem lekcje historii. Nauczycielka opowiadała o dawnych czasach tak, jakby sama w nich żyła. Pamiętam, jak opisywała życie w średniowiecznym mieście: wąskie uliczki, kupców na rynku, cechy rzemieślnicze i mury obronne. Dopiero po latach zrozumiałem, że historia to przede wszystkim opowieść o zwykłych ludziach.\n\nOgród wymaga dużo pracy, ale daje też dużo radości. Wiosną trzeba przekopać grządki, posiać nasiona i podlewać je codziennie. Latem zbiera się truskawki, groszek i pierwsze ogórki. Jesienią grabi się liście i sadzi cebulki tulipanów, które zakwitną dopiero za kilka miesięcy. Ogrodnik musi umieć czekać.\n\nKiedy uczymy się nowej umiejętności, na początku wszystko wymaga uwagi. Jazda samochodem wydaje się niemożliwa: trzeba patrzeć w lusterka, zmieniać biegi, pilnować prędkości i jeszcze słuchać instruktora. Po kilku miesiącach większość tych czynności dzieje się sama. Mówimy wtedy, że stały się automatyczne i nie obciążają już naszej uwagi.\n\nAlgorytm to przepis, który krok po kroku prowadzi od danych do wyniku. Przepis na ciasto też jest algorytmem, choć niezbyt precyzyjnym, bo szczypta soli dla każdego znaczy coś innego. Komputer potrzebuje instrukcji, które nie zostawiają miejsca na domysły. Dlatego programowanie uczy dokładności i myślenia o wszystkich możliwych przypadkach.\n\nZimą w naszym bloku często psuje się winda. Sąsiedzi z dziesiątego piętra narzekają najgłośniej, ale w końcu i tak chodzą po schodach. Administrator obiecuje, że w przyszłym roku winda zostanie wymieniona. Obiecuje to od pięciu lat, więc nikt już w to nie wierzy. Za to wszyscy mamy lepszą kondycję.\n\nTeatr lalek w naszym mieście istnieje od ponad pięćdziesięciu lat. Przychodzą tu przedszkolaki, uczniowie i dorośli, którzy pamiętają te same przedstawienia ze swojego dzieciństwa. Lalki są robione ręcznie w pracowni na zapleczu. Każda ma swój charakter, a aktorzy mówią, że po kilku spektaklach lalka zaczyna żyć własnym życiem.\n\nWiadomości w telewizji zaczynają się zawsze o tej samej porze. Najpierw polityka, potem wydarzenia z kraju i ze świata, na końcu sport i pogoda. Mój ojciec ogląda je codziennie, choć twierdzi, że i tak wie, co powiedzą. Może właśnie dlatego je ogląda: lubi sprawdzać, czy miał rację.\n\nNa studiach poznałem ludzi z różnych stron kraju. Jedni przyjechali z dużych miast, inni z małych miasteczek i wsi. Na początku trzymaliśmy się w grupach, które znały się wcześniej, ale wspólne projekty szybko to zmieniły. Okazało się, że najlepiej pracuje się z kimś, kto myśli trochę inaczej niż my.\n\nKażdego dnia podejmujemy setki drobnych decyzji. Co zjeść na śniadanie, którą drogą pójść do pracy, czy odpisać na wiadomość od razu, czy później. Większości z nich nawet nie zauważamy. Gdyby każda wymagała długiego namysłu, nie zdążylibyśmy zrobić niczego innego. Nawyki są więc nie tylko wygodne, ale wręcz niezbędne.\n\nMorze zimą wygląda zupełnie inaczej niż latem. Plaża jest pusta, wiatr jest zimny i wilgotny, a fale są szare i wysokie. Po brzegu spacerują tylko ludzie z psami i ci, którzy szukają bursztynu po sztormie. W kawiarni na deptaku siedzi kilka osób, które grzeją ręce o kubki z gorącą czekoladą.\n\nKiedy przeprowadzałem się do nowego mieszkania, okazało się, że mam znacznie więcej rzeczy, niż myślałem. Książki, ubrania, naczynia, stare zeszyty i kable, o których nie wiedziałem, do czego służą. Część oddałem znajomym, część wyrzuciłem, a resztę zapakowałem do kartonów. Niektóre kartony stoją nierozpakowane do dziś.\n\nSieć komputerowa łączy urządzenia, które wymieniają między sobą dane. Wiadomość wysłana z telefonu jest dzielona na małe pakiety, które wędrują różnymi drogami i składają się w całość dopiero u odbiorcy. Dzięki temu awaria jednego połączenia nie przerywa całej rozmowy. Sieć po prostu znajduje inną drogę.\n\nDziadek opowiadał, że kiedy był mały, do szkoły chodził pieszo przez las. Zimą droga zajmowała mu prawie godzinę. W klasie stał piec, w którym palił woźny, a uczniowie przynosili drewno z domu. Mimo to dziadek wspominał szkołę bardzo dobrze. Mówił, że najważniejsze było to, że ktoś go nauczył czytać.\n\nW poniedziałek zaczyna się nowy semestr. Plan zajęć jest już gotowy, choć jak zwykle kilka sal trzeba będzie jeszcze zmienić. Pierwsze tygodnie są zawsze spokojne, potem wszystko przyspiesza. Kolokwia, projekty i prezentacje pojawiają się nagle w tym samym tygodniu. Kto zaczyna wcześniej, ten śpi spokojniej.\n";
+  const ALF = 'aąbcćdeęfghijklłmnńoóprsśtuwyzźż ', K = 3, licz = Array.from({ length: K + 1 }, () => new Map());
+  const norm = (s) => [...s.toLowerCase().normalize('NFC').replace(/[^\p{L}\p{N}]+/gu, ' ')].filter((c) => ALF.includes(c)).join('').replace(/ +/g, ' ').trim();
+  { const P = '   ' + norm(KORPUS); for (let i = K; i < P.length; i++) for (let k = 0; k <= K; k++) { const c = P.slice(i - k, i); let a = licz[k].get(c); if (!a) licz[k].set(c, a = Array(ALF.length).fill(0)); a[ALF.indexOf(P[i])]++; } }
+  const typ = (kon) => { const r = []; for (let k = K; k >= 0; k--) { const a = licz[k].get(k ? kon.slice(-k) : ''); if (a) r.push(a); } let n = 0; for (let i = 1; i < ALF.length; i++) for (const a of r) if (a[i] !== a[n]) { if (a[i] > a[n]) n = i; break; } return ALF[n]; };
+  const ZD = [['kiedy spadł śnieg dzieci ul', 'epiły bałwana'], ['na śniadanie jem chleb z m', 'asłem i serem'], ['nocą na niebie świeci ks', 'iężyc i gwiazdy'], ['pada deszcz więc weź ze sobą par', 'asol i kurtkę'], ['w bibliotece trzeba mówić bar', 'dzo cicho']];
+  let kol = [], pocz = '', cel = '', poz = 0, zle = new Set(), pierwsze = [];
+  const zn = (c) => (c === ' ' ? '␣' : c);
+  function rysuj() {
+    const z = $('#lZd'); z.replaceChildren(pocz, ...[...cel.slice(0, poz)].map((c, i) => el('span', { class: 'odg' + (pierwsze[i] ? '' : ' pozno'), text: c })));
+    if (poz < cel.length) z.append(el('span', { class: 'kur', text: '_' }));
+    for (const b of $$('#lKl button')) b.disabled = zle.has(b.dataset.c);
+    $('#lStan').textContent = poz >= cel.length ? '' : zle.size ? `To nie „${zn([...zle].pop())}”. Próbuj dalej.` : poz ? `Dobrze. Zostało znaków: ${cel.length - poz}.` : `Jaka będzie następna litera? Do końca brakuje ${cel.length} znaków.`;
+  }
+  function przyjmij(raz) { pierwsze.push(raz); poz++; zle = new Set(); rysuj(); if (poz >= cel.length) wynik(); }
+  function zgadnij(c) { if (poz >= cel.length || zle.has(c)) return; if (c === cel[poz]) przyjmij(!zle.size); else { zle.add(c); rysuj(); } }
+  function wynik() {
+    const calosc = pocz + cel, m = [...cel].map((c, i) => typ(calosc.slice(0, pocz.length + i)) === c), a = pierwsze.filter(Boolean).length, b = m.filter(Boolean).length, n = cel.length;
+    $('#lGra').hidden = true; $('#lWyn').hidden = false;
+    $('#lFb').textContent = a > b ? 'Wygrywasz z programem.' : a === b ? 'Remis z programem.' : 'Tym razem wygrywa program.';
+    const rz = (h, t) => h.replaceChildren(...[...cel].map((c, i) => el('span', { class: t[i] ? 'ok' : '', text: zn(c) })));
+    $('#lTy').textContent = `Ty: ${a} z ${n} za pierwszym razem`; rz($('#lRt'), pierwsze); $('#lPr').textContent = `Program: ${b} z ${n}`; rz($('#lRp'), m);
+    ukoncz('litery', `Ty ${a} z ${n} trafień za pierwszym razem, program ${b} z ${n}.`);
+  }
+  function nowa() { if (!kol.length) kol = tasuj([...ZD]); [pocz, cel] = kol.pop(); poz = 0; zle = new Set(); pierwsze = []; $('#lGra').hidden = false; $('#lWyn').hidden = true; rysuj(); }
+  $('#lKl').append(...[...ALF].map((c) => { const b = el('button', { type: 'button', 'data-c': c, class: c === ' ' ? 'sp' : '', text: c === ' ' ? 'odstęp' : c }); b.addEventListener('click', () => zgadnij(c)); return b; }));
+  $('#lHint').addEventListener('click', () => { if (poz < cel.length) przyjmij(false); });
+  $('#c-litery .scena').addEventListener('click', (e) => { if (e.detail > 0) document.activeElement?.blur(); });  // żeby spacja znaczyła „odstęp”, a nie ponowne kliknięcie
+  $('#lJeszcze').addEventListener('click', nowa);
+  document.addEventListener('keydown', (e) => { if (gdzie !== 'litery' || $('#lGra').hidden || e.ctrlKey || e.metaKey || e.repeat) return; const c = e.key.toLowerCase(); if (c === ' ' && e.target.closest?.('button')) return; if (c.length === 1 && ALF.includes(c)) { e.preventDefault(); zgadnij(c); } });
+  nowa();
+  return { wejdz() {}, stop() {}, nowa, _t: { ZD, norm, KORPUS, typ, cel: () => cel, poz: () => poz } };
+})();
+
+/* ── 4. Gust: reguła perceptronu, jak w ćwiczeniu „Neuron, który się uczy” ── */
+moduly.gust = (() => {
+  const X = [[0, 0], [0, 1], [1, 0], [1, 1]], N = ['wolna, bez śpiewu', 'wolna, ze śpiewem', 'szybka, bez śpiewu', 'szybka, ze śpiewem'];
+  let cele, w, prog, i, pom, wObiegu, byly, uczy = false, ile = 0, stan = '', t = 0, umie = false;
+  const mowi = (k) => (X[k][0] * w[0] + X[k][1] * w[1] >= prog ? 1 : 0);
+  function zero() { w = [0, 0]; prog = 1; i = 0; pom = 0; wObiegu = 0; byly = new Set(['0,0,1']); ile = 0; stan = ''; }
+  function krok() {
+    const y = mowi(i), b = cele[i] - y, nr = i; w = w.map((v, k) => v + b * X[i][k]); prog -= b; pom += Math.abs(b); wObiegu += Math.abs(b); i++;
+    if (i === 4) { const kl = [...w, prog].join(); if (!wObiegu) stan = 'umie'; else if (byly.has(kl)) stan = 'petla'; byly.add(kl); i = 0; wObiegu = 0; }
+    ile++; return { nr, y, b };
+  }
+  const slowo = (v) => (v ? 'podoba się' : 'nie podoba się');
+  function rysuj(r) {
+    $('#gPios').replaceChildren(...N.map((n, k) => {
+      const zna = stan === 'umie', pr = r && r.nr === k ? el('span', { class: 'pr ' + (r.b ? 'zle' : 'ok'), text: `Program: ${slowo(r.y)}${r.b ? ' ✗' : ' ✓'}` }) : el('span', { class: 'pr' + (zna ? ' ok' : ''), text: zna ? `Program: ${slowo(cele[k])} ✓` : 'Program: ?' });
+      const b = el('button', { type: 'button', 'aria-pressed': String(!!cele[k]), class: r && r.nr === k && uczy ? 'gra' : '' }, el('b', { text: n[0].toUpperCase() + n.slice(1) }), el('span', { class: 'ty', text: `Ty: ${slowo(cele[k])}` }), pr);
+      b.disabled = uczy; b.addEventListener('click', () => { cele[k] = 1 - cele[k]; zero(); rysuj(); opis(); $('#gPios').children[k].focus(); }); return b;
+    }));
+    const tor = (et, v) => { const e = el('i', { class: v < 0 ? 'minus' : 'plus' }), s = Math.min(Math.abs(v), 4) * 12.5; e.style.width = s + '%'; e.style.left = (v < 0 ? 50 - s : 50) + '%'; return el('div', { role: 'img', 'aria-label': `${et}: ${v > 0 ? 'na plus' : v < 0 ? 'na minus' : 'obojętne'}` }, el('span', { text: et }), el('span', { class: 'tor' }, e)); };
+    $('#gWagi').replaceChildren(el('p', { style: 'margin:0', class: 'male', text: 'Co program na razie myśli o Twoim guście:' }), tor('szybkie tempo', w[0]), tor('śpiew', w[1]), el('div', {}, el('span'), el('span', { class: 'skala' }, el('span', { text: 'nie lubi' }), el('span', { text: 'lubi' }))));
+    $('#gUcz').textContent = uczy ? 'Przerwij' : 'Ucz program'; $('#gUcz').disabled = !!stan; $('#gTrudny').hidden = uczy || !umie;
+  }
+  function opis(s = 'Zaznacz swój gust i kliknij „Ucz program”.') { $('#gOpis').textContent = s; }
+  function koniecN() {
+    uczy = false; umie = true; rysuj();
+    if (stan === 'umie') {
+      const ile = pom === 1 ? 'po jednej pomyłce' : `po ${pom} pomyłkach`;
+      opis(pom ? `Program zna już Twój gust. Nauczył się ${ile}, a reguły nikt mu nie podał.` : 'Program od razu odpowiadał dobrze, bo na początku nic mu się nie podoba. Zaznacz inny gust, żeby miał się czego uczyć.');
+      if (pom) ukoncz('gust', `Program poznał Twój gust ${ile}.`);
+    } else { opis('Tego gustu program nie nauczy się nigdy, bo kręci się w kółko. Nie umie zapisać reguły „jedno albo drugie, ale nie razem” ani „oba albo żadne”. Do tego potrzeba kilku połączonych neuronów.'); ukoncz('gust', wyniki.gust && !wyniki.gust.includes('nie do') ? wyniki.gust : 'Udało Ci się znaleźć gust nie do nauczenia dla jednego neuronu.'); }
+  }
+  function tyk() {
+    const r = krok(); rysuj(r); opis(r.b ? 'Pomyłka! Program przesuwa swoje ustawienia.' : 'Trafnie, więc nic nie zmienia.');
+    t = setTimeout(() => (stan ? koniecN() : tyk()), ile <= 4 ? (r.b ? 1100 : 700) : r.b ? 350 : 200);
+  }
+  function stop() { clearTimeout(t); if (uczy) { uczy = false; zero(); rysuj(); opis(); } }
+  function nowa() { clearTimeout(t); uczy = false; umie = false; cele = [0, 0, 0, 1]; zero(); rysuj(); opis(); }
+  $('#gUcz').addEventListener('click', () => { if (uczy) return stop(); zero(); uczy = true; tyk(); });
+  $('#gTrudny').addEventListener('click', () => { cele = los(2) ? [0, 1, 1, 0] : [1, 0, 0, 1]; zero(); uczy = true; tyk(); });
+  nowa();
+  return { wejdz() {}, stop, nowa, _t: { sprawdz(c) { cele = c; zero(); let n = 0; while (!stan) { krok(); n++; } const z = { stan, n, pom }; nowa(); return z; } } };
+})();
+
+/* ── 5. Sąsiedzi: model Schellinga z ćwiczenia do wykładu 10 ── */
+moduly.sasiedzi = (() => {
+  const S = 20, P = S * S, WOLNE = 40, LIMIT = 4000;
+  const G = Array.from({ length: P }, (_, p) => { const r = [], y = Math.floor(p / S), x = p % S; for (let i = y - 1; i <= y + 1; i++) for (let j = x - 1; j <= x + 1; j++) if ((i !== y || j !== x) && i >= 0 && j >= 0 && i < S && j < S) r.push(i * S + j); return r; });
+  let kto, zli, prog = 0.3, ruchy = 0, gra = 0, typ = 0, raz = false, pocz = 0;
+  const ud = (p) => { let o = 0, n = 0; for (const q of G[p]) if (kto[q]) { n++; if (kto[q] === kto[p]) o++; } return n ? o / n : null; };
+  const zly = (p) => { if (!kto[p]) return false; const u = ud(p); return u !== null && u < prog - 1e-9; };
+  function wymieszaj() { const m = (P - WOLNE) / 2; kto = tasuj([...Array(m).fill(1), ...Array(m).fill(2), ...Array(WOLNE).fill(0)]); ruchy = 0; zli = new Set(); for (let p = 0; p < P; p++) if (zly(p)) zli.add(p); pocz = srednio(); }
+  function ruch() { const p = [...zli][los(zli.size)], w = []; for (let q = 0; q < P; q++) if (!kto[q]) w.push(q); const q = w[los(w.length)]; kto[q] = kto[p]; kto[p] = 0; ruchy++; for (const x of [p, q, ...G[p], ...G[q]]) zly(x) ? zli.add(x) : zli.delete(x); }
+  const srednio = () => { const u = []; for (let p = 0; p < P; p++) if (kto[p]) { const v = ud(p); if (v !== null) u.push(v); } return u.reduce((a, b) => a + b) / u.length; };
+  const ks = Array.from({ length: P }, () => document.createElementNS('http://www.w3.org/2000/svg', 'path')); $('#sSvg').append(...ks);
+  const na10 = (v) => { const x = Math.round(v * 10); return `${x} na 10`; };
+  function rysuj() {
+    ks.forEach((e, p) => { const x = (p % S) * 20, y = Math.floor(p / S) * 20, t = kto[p]; e.setAttribute('d', t === 1 ? `M${x + 2} ${y + 10}a8 8 0 1 0 16 0a8 8 0 1 0-16 0` : t ? `M${x + 3} ${y + 3}h14v14h-14z` : ''); e.setAttribute('class', (t === 1 ? 'o' : 'x') + (zli.has(p) ? ' zly' : '')); });
+    $('#sSvg').setAttribute('aria-label', `Plansza z kołami i kwadratami. Takich samych sąsiadów jest średnio ${na10(srednio())}.`);
+    $('#sGraj').textContent = gra ? 'Zatrzymaj' : raz ? 'Uruchom jeszcze raz' : 'Uruchom'; $('#sGraj').disabled = !typ;
+  }
+  const napis = (a = '', b = '') => { $('#sFb').textContent = a; $('#sOpis').textContent = b; };
+  function wynik() {
+    const v = srednio(), j = na10(v), chc = Math.round(prog * 10); gra = 0;
+    if (zli.size) napis('Nikt nie zaznał spokoju.', `Po ${ruchy} przeprowadzkach wielu mieszkańców dalej szuka lepszego miejsca, bo miejsc spełniających tak wysokie wymaganie prawie nie ma. Program przerwał, bo sam mógłby się nie skończyć.`);
+    else if (!raz) { const traf = typ === (v < 0.4 ? 3 : v < 0.6 ? 5 : 7); napis(traf ? `Dobry typ! Wyszło ${j}.` : `Wyszło aż ${j}.`, `Po wymieszaniu było ${na10(pocz)} i każdemu wystarczyłoby 3. Mimo to powstały osobne dzielnice, choć nikt ich nie planował. Teraz zmień zasadę i sprawdź, co się stanie.`); ukoncz('sasiedzi', `Każdy chciał 3 na 10 takich samych sąsiadów, a wyszło ${j}.`); $('#sZas').hidden = false; seg(); }
+    else napis(`Każdy chciał co najmniej ${chc} na 10, wyszło ${j}.`, v - pocz > 0.1 ? `Po wymieszaniu było ${na10(pocz)}. Podział narósł sam, krok po kroku.` : `Po wymieszaniu było ${na10(pocz)}, więc prawie nic się nie zmieniło. Przy tak małym wymaganiu mało kto się przeprowadza.`);
+    raz = true; rysuj();
+  }
+  function klatka() { const n = spokojnie() ? LIMIT : 1 + Math.floor(ruchy / 60); for (let i = 0; i < n && zli.size && ruchy < LIMIT; i++) ruch(); if (!zli.size || ruchy >= LIMIT) return wynik(); gra = requestAnimationFrame(klatka); rysuj(); }
+  function stop() { cancelAnimationFrame(gra); if (gra) { gra = 0; wymieszaj(); rysuj(); } }
+  const seg = () => { for (const b of $$('#sProg button')) b.setAttribute('aria-pressed', String(+b.dataset.v === Math.round(prog * 10))); for (const b of $$('#sTyp button')) { b.setAttribute('aria-pressed', String(+b.dataset.v === typ)); b.disabled = !!gra || raz; } $('#sPytL').hidden = $('#sTyp').hidden = !$('#sZas').hidden; };
+  function nowa() { stop(); typ = 0; raz = false; prog = 0.3; $('#sZas').hidden = true; wymieszaj(); napis(); rysuj(); seg(); }
+  $('#sTyp').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b || gra) return; typ = +b.dataset.v; seg(); rysuj(); });
+  $('#sProg').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; stop(); prog = +b.dataset.v / 10; wymieszaj(); napis(); seg(); rysuj(); });
+  $('#sGraj').addEventListener('click', () => { if (gra) { stop(); return; } if (raz || ruchy) wymieszaj(); napis(); gra = requestAnimationFrame(klatka); rysuj(); });
+  nowa();
+  return { wejdz() {}, stop, nowa, _t: { proba(q) { prog = q; wymieszaj(); while (zli.size && ruchy < LIMIT) ruch(); const r = [srednio(), ruchy, zli.size]; nowa(); return r; } } };
+})();
+
+$('#kAx').append($('.hero .akson').cloneNode(true)); $('#kAx .akson').dataset.stan = 'sukces';
+const zAdresu = () => pokaz(location.hash.slice(1) || 'start');
+addEventListener('hashchange', zAdresu); zAdresu();
+window.__t = moduly;
+}
+</script>
+</body>
+</html>
