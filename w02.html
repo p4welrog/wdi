@@ -336,6 +336,7 @@ footer a { color: var(--muted); }
 .bits { display: flex; flex-wrap: wrap; gap: 6px 10px; font-family: var(--mono); }
 .blk { display: inline-flex; gap: 1px; }
 .bit { font: 600 .95rem var(--mono); width: 1.35em; height: 1.75em; padding: 0; border: 1px solid var(--border); border-radius: 3px; background: var(--surface-2); color: var(--text); cursor: pointer; }
+@media (max-width: 560px) { .bit { width: 24px; height: 30px; } }
 .bit.red { color: var(--muted); font-style: italic; background: transparent; }
 .bit.flip { background: var(--bad); border-color: var(--bad); color: #fff; font-style: normal; }
 .bit.fix { outline: 2px solid var(--good); outline-offset: 1px; }
@@ -401,6 +402,7 @@ footer a { color: var(--muted); }
 .dcod.st .aa { color: var(--bad); font-weight: 700; }
 .dfree { display: inline-flex; flex-wrap: wrap; opacity: .45; padding-top: 3px; }
 .db { font: inherit; font-size: 1.12rem; line-height: 1.35; border: 0; background: transparent; color: inherit; padding: 0 1px; min-width: .85em; border-radius: 3px; cursor: pointer; touch-action: manipulation; }
+@media (max-width: 560px) { .db { min-width: 24px; min-height: 30px; } }
 .db:hover, .db:focus-visible { background: color-mix(in srgb, var(--s1) 22%, transparent); }
 .db.sub { color: var(--s2); font-weight: 700; text-decoration: underline; }
 .db.ins { color: var(--s2); font-weight: 700; background: color-mix(in srgb, var(--s2) 18%, transparent); }
@@ -764,6 +766,16 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
   <h2>1. Piaskownica entropii</h2>
   <p class="lead">Źródło nadaje komunikaty A, B, C… z różnymi prawdopodobieństwami. Przesuwaj suwaki (strona sama dba, żeby prawdopodobieństwa sumowały się do 1) i obserwuj informację własną <span class="mono">I(p) = log₂ 1/p</span> każdego komunikatu oraz entropię <span class="mono">H = Σ p·I(p)</span>.</p>
   <aside class="pulapka" aria-label="Pułapka"><div><p class="pul-tyt">Pułapka! <span>czego entropia nie mierzy</span></p><p>Większa entropia nie oznacza bardziej wiarygodnego źródła. Entropia mierzy nieprzewidywalność, a nie prawdziwość.</p><p class="pul-zr">Wykład 2, slajd 15</p></div></aside>
+  <div class="todo">
+    <h3>Co zrobić</h3>
+    <ol>
+      <li>Zanim klikniesz: źródło B ze slajdu ma 8 komunikatów o nierównych szansach. Czy jego entropia będzie większa niż 3 bity, równa 3 czy mniejsza? Kliknij „Źródło B ze slajdu” i sprawdź.</li>
+      <li>Ustaw 4 komunikaty i dobierz suwaki tak, żeby H wyniosła ok. 1 bitu, choć wszystkie cztery komunikaty są możliwe. Strona powie, kiedy się uda.</li>
+      <li>Na wykresie monety znajdź p, przy którym rzut niesie najwięcej informacji. Potem sprawdź, ile zostaje przy p = 0,99.</li>
+    </ol>
+    <p><b>Na co zwrócić uwagę:</b> pasek informacji własnej jest najdłuższy przy rzadkim komunikacie, a wkład do entropii wcale nie.</p>
+  </div>
+
   <details class="przyp">
     <summary>Przypomnienie: logarytm i znak Σ</summary>
     <ul>
@@ -791,6 +803,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
       <div class="stat big"><div class="k">H jako część maksimum</div><div class="v" id="ePct">—</div></div>
     </div>
     <p class="small muted" id="eNote"></p>
+    <p class="st-ok" id="eCel" role="status"></p>
   </div>
 
   <div class="card">
@@ -905,6 +918,16 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
   <h2>3. Pracownia kodów</h2>
   <p class="lead">Wpisz słowa kodowe (z zer i jedynek) dla każdego symbolu. Strona na bieżąco sprawdza, czy kod jest prefiksowy (warunek Fano) i czy da się go jednoznacznie odczytać, liczy sumę Krafta, średnią długość L i redundancję R.</p>
   <aside class="pulapka" aria-label="Pułapka"><div><p class="pul-tyt">Pułapka! <span>długość „odwrotnie proporcjonalna” do p</span></p><p>Długości słów kodowych nie są odwrotnie proporcjonalne do prawdopodobieństw.</p><p class="pul-zr">Wykład 2, slajd 24</p></div></aside>
+  <div class="todo">
+    <h3>Co zrobić</h3>
+    <ol>
+      <li>Wczytaj <b>Kod III</b>. Zanim rozwiniesz „Diagnozę”, zdecyduj: czy któreś słowo jest początkiem innego? Czy kod jest prefiksowy? Dopiero potem rozwiń diagnozę.</li>
+      <li>Zrób to samo z <b>Kodem II</b> i z kontrprzykładem {0, 01, 11}. Który z nich da się zawsze odczytać na jeden sposób?</li>
+      <li>Zbuduj własny kod prefiksowy dla tych samych pięciu prawdopodobieństw. Jak małe L uda Ci się osiągnąć?</li>
+    </ol>
+    <p><b>Na co zwrócić uwagę:</b> kod prefiksowy zawsze da się odczytać jednoznacznie, ale w drugą stronę to nie działa.</p>
+  </div>
+
   <details class="przyp">
     <summary>Przypomnienie: suma Krafta, średnia długość, redundancja</summary>
     <ul>
@@ -926,11 +949,11 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
     <p class="small muted" style="margin-top:8px">Prawdopodobieństwa wpisuj jako ułamek (1/8) albo liczbę (0,125). Jeśli nie sumują się do 1, strona je przeskaluje.</p>
   </div>
 
-  <div class="card">
-    <h3>Diagnoza</h3>
+  <details class="card" id="prDiag">
+    <summary><strong>Diagnoza</strong> <span class="small muted">(najpierw zdecyduj samodzielnie, potem rozwiń)</span></summary>
     <div class="verdicts" id="prVerdicts"></div>
     <div class="stats" id="prStats"></div>
-  </div>
+  </details>
 
   <div class="card">
     <h3>Odczytaj ciąg bitów</h3>
@@ -969,6 +992,16 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 <section id="v-szum" hidden>
   <h2>5. Szum i pożądana redundancja</h2>
   <p class="lead">Kompresja usuwa redundancję. Tutaj dodajemy ją celowo: wysyłamy dodatkowe bity, żeby odbiorca mógł wykryć albo nawet poprawić przekłamania. Kliknij dowolny bit w kanale, żeby go przekłamać.</p>
+  <div class="todo">
+    <h3>Co zrobić</h3>
+    <ol>
+      <li>Zanim zaczniesz: przy 3% przekłamań wyślemy słowo TAK 1000 razy każdą z czterech metod. Która najczęściej dostarczy je bez błędu? A która zrobi to najtaniej?</li>
+      <li>Kliknij „Wyślij przez szum” kilka razy i zobacz, co każda metoda zauważa, a co poprawia.</li>
+      <li>Kliknij „Symuluj” i porównaj tabelę ze swoją odpowiedzią.</li>
+      <li>Zwiększ przekłamania do 10% i powtórz. Czy kolejność metod się zmieniła?</li>
+    </ol>
+    <p><b>Na co zwrócić uwagę:</b> liczba wysłanych bitów stoi w tabeli obok skuteczności. Lepsza ochrona zwykle kosztuje więcej bitów.</p>
+  </div>
 
   <div class="card">
     <div class="row">
@@ -1020,7 +1053,18 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
   <p class="lead">Czas reakcji z wyborem rośnie wraz z entropią zbioru bodźców. Zmierz to na sobie: gdy zapali się światło, naciśnij odpowiadający mu klawisz tak szybko, jak potrafisz, starając się nie pomylić.</p>
   <p class="note" id="hDevice" hidden>Na telefonie pomiar jest mniej dokładny: ekran dotykowy dodaje własne opóźnienia. Jeśli możesz, użyj komputera z klawiaturą.</p>
 
+  <div class="todo">
+    <h3>Co zrobić</h3>
+    <ol>
+      <li>Najpierw przewidź. W serii „4 nierówno” jedno z czterech świateł zapala się w ok. 70% prób, a pozostałe rzadko. Zaznacz poniżej, czy Twój czas będzie bliższy serii z 2 światłami, czy z 4.</li>
+      <li>Przejdź pięć serii. Reaguj szybko, ale staraj się nie mylić.</li>
+      <li>Porównaj wynik ze swoim przewidywaniem.</li>
+    </ol>
+    <p><b>Na co zwrócić uwagę:</b> na czas reakcji wpływają też przypadek i wprawa. Liczy się układ punktów na wykresie, a pojedyncza różnica kilkunastu milisekund nic nie znaczy.</p>
+  </div>
+
   <div class="card">
+    <div class="row" style="margin-bottom:12px"><span id="hPrzewL">„4 nierówno” wypadnie bliżej serii:</span><div class="seg" id="hPrzew" role="group" aria-labelledby="hPrzewL"><button type="button" data-v="n2" aria-pressed="false">2 bodźce</button><button type="button" data-v="n4" aria-pressed="false">4 bodźce</button></div></div>
     <div class="hstage" id="hStage">
       <div class="hstatus" id="hStatus" aria-live="polite"></div>
       <div class="lights" id="hLights" aria-hidden="true"></div>
@@ -1035,22 +1079,24 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 
   <div class="card" id="hRes" hidden>
     <h3>Twoje wyniki</h3>
-    <div class="scroll-x"><table class="t" id="hTable"><thead><tr><th>Warunek</th><th class="n">H (bity)</th><th class="n">Mediana czasu reakcji</th><th class="n">Pomyłki</th></tr></thead><tbody></tbody></table></div>
+    <div class="scroll-x"><table class="t" id="hTable"><thead><tr><th>Warunek</th><th class="n">H (bity)</th><th class="n">Średni czas reakcji</th><th class="n">Pomyłki</th></tr></thead><tbody></tbody></table></div>
     <div class="chart" id="hChart"></div>
     <p id="hFit"></p>
-    <p class="small muted" id="hCmp"></p>
+    <p id="hCmp"></p>
+    <p class="small muted" id="hKol"></p>
+    <p class="small muted">Jak liczymy: dla każdego światła bierzemy medianę czasów poprawnych reakcji, a potem średnią tych median, ważoną tym, jak często światło się zapalało. Prawo Hicka–Hymana dotyczy średniego czasu. Zwykła mediana całej serii „4 nierówno” pokazałaby prawie tylko najczęstsze światło.</p>
   </div>
 
   <div id="grupa-hick"></div>
 
-  <div class="note"><strong>Demonstracja, a nie eksperyment:</strong> jedna krótka sesja, przeglądarka i ekran dodają kilkadziesiąt milisekund, a kolejność warunków jest stała (efekt wprawy). Liczy się kształt zależności, nie dokładne wartości.</div>
+  <div class="note"><strong>To demonstracja.</strong> W eksperymencie każda osoba wykonuje tysiące prób, a tutaj najwyżej sto. Przeglądarka i ekran dodają kilkadziesiąt milisekund. Serie „4 bodźce” i „4 nierówno” idą w losowej kolejności, żeby wprawa nie faworyzowała zawsze tej samej, ale u jednej osoby kolejność i tak ma znaczenie.</div>
 
   <div class="think">
     <h3>Do przemyślenia</h3>
     <ol>
       <li>Warunek „4 bodźce, nierówno” ma tyle samo bodźców co „4 bodźce”, ale mniejszą entropię. Jak wypadł Twój czas reakcji? O tym był eksperyment Hymana.
-        <details class="odp"><summary>Wskazówka</summary><div>Porównaj medianę z warunkiem „2 bodźce” i „4 bodźce”. Gdzie wypada „4 bodźce, nierówno”?</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Według Hymana czas reakcji zależy od entropii, a nie od samej liczby bodźców. „4 bodźce, nierówno” powinno więc wypaść szybciej niż „4 bodźce” i bliżej warunku o podobnej entropii. Jeśli u Ciebie tak nie wyszło, przyczyną może być mała liczba prób, efekt wprawy (stała kolejność warunków) albo opóźnienia ekranu.</div></details>
+        <details class="odp"><summary>Wskazówka</summary><div>Porównaj średni czas z warunkiem „2 bodźce” i „4 bodźce”. Gdzie wypada „4 bodźce, nierówno”?</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Według Hymana czas reakcji zależy od entropii, a nie od samej liczby bodźców. „4 bodźce, nierówno” powinno więc wypaść szybciej niż „4 bodźce” i bliżej warunku o podobnej entropii. Jeśli u Ciebie tak nie wyszło, przyczyną może być mała liczba prób, wprawa albo kolejność serii. Rzadkie światła pojawiają się tylko 1–2 razy, więc jedna wolna reakcja mocno zmienia wynik.</div></details>
       </li>
       <li>Hick najlepiej dopasował dane do log₂(n + 1), a nie log₂ n. Co oznacza „+1”? (Podpowiedź: czy przy jednym bodźcu nie ma żadnej niepewności?)
         <details class="odp"><summary>Wskazówka</summary><div>Czy przy jednym bodźcu wiesz z góry, kiedy się pojawi?</div></details>
@@ -1069,6 +1115,15 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 <section id="v-litera" hidden>
   <h2>4. Zgadnij następną literę</h2>
   <p class="lead">Ile informacji niesie jedna litera polskiego tekstu? Claude Shannon zmierzył to w 1951 r. grą: ktoś zgaduje kolejne znaki ukrytego tekstu, a ktoś inny zapisuje, za którym razem padła trafna odpowiedź. Zagraj. Tekst ma tylko małe litery i spacje, bez interpunkcji, czyli 33 możliwe znaki.</p>
+  <div class="todo">
+    <h3>Co zrobić</h3>
+    <ol>
+      <li>Zanim zaczniesz, zapisz dwie liczby: jaki procent znaków trafisz za pierwszym razem i jaki procent trafi maszyna, która pamięta tylko 3 poprzednie znaki.</li>
+      <li>Odgadnij co najmniej kilkadziesiąt znaków i kliknij „Zakończ i policz”.</li>
+      <li>Porównaj wynik z zapisanymi liczbami. Potem poszukaj w tekście miejsc, w których maszyna była lepsza od Ciebie.</li>
+    </ol>
+    <p><b>Na co zwrócić uwagę:</b> trafienia za pierwszym razem skupiają się w pewnych miejscach wyrazów. W których?</p>
+  </div>
 
   <div class="card">
     <div class="row">
@@ -1114,7 +1169,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 
   <div id="grupa-litera"></div>
 
-  <div class="note"><strong>To szacunek, nie pomiar.</strong> Przy ok. 100 znakach kilka szczęśliwych lub pechowych trafień przesuwa wynik o kilka dziesiątych bitu. Shannon dla angielskiego (27 znaków, kontekst do 100 liter) otrzymał od ok. 0,6 do ok. 1,3 bitu na znak. Dla polskiego z 33 znakami wyniki nie muszą być takie same.</div>
+  <div class="note"><strong>To szacunek, nie pomiar.</strong> Przy ok. 100 znakach kilka szczęśliwych lub pechowych trafień przesuwa wynik o kilka dziesiątych bitu. Przy krótkim tekście entropia wychodzi przy tym raczej za niska, a redundancja za wysoka, bo wiele rzadkich wyników jeszcze się nie zdarzyło. Shannon dla angielskiego (27 znaków, kontekst do 100 liter) otrzymał od ok. 0,6 do ok. 1,3 bitu na znak. Dla polskiego z 33 znakami wyniki nie muszą być takie same.</div>
 
   <div class="think">
     <h3>Do przemyślenia</h3>
@@ -1140,7 +1195,16 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 <section id="v-dna" hidden>
   <h2>6. Kod genetyczny: DNA → białko</h2>
   <p class="lead">Kod genetyczny to kod blokowy: każde słowo (kodon) ma 3 litery z alfabetu A, C, G, T. Daje to 64 słowa na 21 znaczeń: 20 aminokwasów i sygnał „stop”. Wybierz sekwencję, a potem ją uszkodź: kliknij literę, żeby ją zamienić, wstawić przed nią nową albo ją usunąć.</p>
-  <p class="small muted">64 kodony to L = 6 bitów na kodon. Do zapisania jednego z 21 znaczeń wystarczy log₂ 21 ≈ 4,39 bitu, więc redundancja wynosi co najmniej 6 − log₂ 21 ≈ 1,61 bitu na kodon.</p>
+  <p class="small muted">64 kodony to L = 6 bitów na kodon. Do zapisania jednego z 21 znaczeń wystarczy log₂ 21 ≈ 4,39 bitu, więc redundancja wynosi co najmniej 6 − log₂ 21 ≈ 1,61 bitu na kodon.</p>
+  <div class="todo">
+    <h3>Co zrobić</h3>
+    <ol>
+      <li>Najpierw przewidź: jeśli usuniesz z genu jedną literę tuż za początkowym ATG, zmieni się jeden aminokwas czy więcej?</li>
+      <li>Wczytaj „Przykład”, zaznacz „usuwa ją” i sprawdź. Potem usuń jeszcze dwie sąsiednie litery.</li>
+      <li>Przywróć oryginał i tym razem zamień jedną literę. Porównaj oba uszkodzenia.</li>
+    </ol>
+    <p><b>Na co zwrócić uwagę:</b> zamiana litery zostawia podział na trójki bez zmian, a usunięcie przesuwa wszystkie dalsze trójki.</p>
+  </div>
 
   <div class="card">
     <div class="row" id="dPresets">
@@ -1209,7 +1273,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 
 <!-- ═══════════════════ 8. ILE BITÓW MA TWÓJ GŁOS ═══════════════════ -->
 <section id="v-glos" hidden>
-  <h2>8. Ile bitów ma Twój głos?</h2>
+  <h2>8. Ile bitów ma Twój głos? <span class="small muted">(poza wykładem)</span></h2>
   <p class="lead">Każda próbka dźwięku zajmuje 16 bitów. Czy tyle naprawdę potrzeba? Zmierz entropię melodii, szumu albo własnego głosu i zobacz, jak nagranie skrócić bez utraty choćby jednego bitu.</p>
   <div class="todo">
     <h3>Co zrobić</h3>
@@ -1285,7 +1349,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
       <li>W części B ustaw 64 kb/s i porównaj zapis z modelem słuchu i bez niego. Liczba bitów jest ta sama.</li>
       <li>Zejdź do 24 kb/s. Co psuje się najpierw?</li>
     </ol>
-    <p><b>Na co zwrócić uwagę:</b> na wykresie liczy się to, czy błąd zapisu mieści się pod progiem słyszalności, a nie to, jak jest duży.</p>
+    <p><b>Na co zwrócić uwagę:</b> na wykresie liczy się to, czy błąd zapisu mieści się pod progiem słyszalności i o ile go przekracza.</p>
   </div>
 
   <div class="card">
@@ -2041,7 +2105,7 @@ const Entropia = (() => {
   function odswiez() {
     const n = wagi.length; const sum = wagi.reduce((a, b) => a + b, 0);
     const rows = $$('#eRows .erow');
-    if (sum === 0) { $('#eH').textContent = '—'; $('#eMax').textContent = $('#ePct').textContent = '—'; rows.forEach((r) => { $('.p', r).textContent = '0%'; $('.bI', r).style.width = $('.bW', r).style.width = '0%'; $('.over', r).hidden = true; $('.vals', r).textContent = 'p = 0: nigdy nie wystąpi'; }); $('#eNote').textContent = 'Wszystkie wagi są zerowe. Ustaw przynajmniej jedną.'; return; }
+    if (sum === 0) { $('#eCel').textContent = ''; $('#eH').textContent = '—'; $('#eMax').textContent = $('#ePct').textContent = '—'; rows.forEach((r) => { $('.p', r).textContent = '0%'; $('.bI', r).style.width = $('.bW', r).style.width = '0%'; $('.over', r).hidden = true; $('.vals', r).textContent = 'p = 0: nigdy nie wystąpi'; }); $('#eNote').textContent = 'Wszystkie wagi są zerowe. Ustaw przynajmniej jedną.'; return; }
     const ps = wagi.map((w) => w / sum);
     ps.forEach((p, i) => {
       const r = rows[i]; const ii = I(p); const wk = p > 0 ? p * ii : 0;
@@ -2053,6 +2117,8 @@ const Entropia = (() => {
     });
     const Hv = Hof(ps); const mx = Math.log2(n);
     $('#eH').textContent = bity(Hv); $('#eMax').textContent = bity(mx); $('#ePct').textContent = `${fmt(100 * Hv / mx, 1)}%`;
+    const wCelu = n === 4 && Math.abs(Hv - 1) <= 0.05, cel = !wCelu ? '' : ps.every((p) => p > 0) ? 'Cel osiągnięty: cztery możliwe komunikaty, a średnio tylko ok. 1 bit, jak przy rzucie monetą.' : 'H to ok. 1 bit, ale któryś komunikat nigdy nie wystąpi. Spróbuj, gdy możliwe są wszystkie cztery.';
+    if ($('#eCel').textContent !== cel) $('#eCel').textContent = cel;
     const iMax = ps.reduce((k, p, i) => (p > 0 && p < ps[k] ? i : k), ps.findIndex((p) => p > 0));
     const mozliwe = ps.filter((p) => p > 0);
     $('#eNote').textContent = mozliwe.length === 1 ? 'Możliwy jest tylko jeden komunikat, więc nic nie zaskakuje i H = 0.' : Math.max(...mozliwe) - Math.min(...mozliwe) < 1e-9 ? `Wszystkie możliwe komunikaty zaskakują tak samo (${bity(I(ps[iMax]), 2)}), więc H jest równe tej liczbie.` : `Najbardziej zaskakujący komunikat: ${SYM[iMax]} (${bity(I(ps[iMax]), 2)}). Entropia to średnie zaskoczenie, więc rzadki komunikat mało do niej wnosi.`;
@@ -2398,7 +2464,7 @@ const Pracownia = (() => {
     out.append(h('ol', { class: 'parses' }, przyk.map((pp) => h('li', {}, pp.map((k, j) => [j ? h('span', { class: 'sep', text: ' | ' }) : null, `${k.k}→${k.s}`]).flat(), h('span', { class: 'sep', text: `   = ${pp.map((k) => k.s).join('')}` })))));
   }
   function init() {
-    for (const pr of PRESETY) $('#prPresets').append(h('button', { class: 'btn ghost small', text: pr.nazwa, onclick: () => ustaw(pr) }));
+    for (const pr of PRESETY) $('#prPresets').append(h('button', { class: 'btn ghost small', text: pr.nazwa, onclick: () => { $('#prDiag').open = false; ustaw(pr); } }));
     $('#prAdd').addEventListener('click', () => { if (wiersze.length >= 8) return; const used = new Set(wiersze.map((w) => w.s)); const s0 = SYM.find((x) => !used.has(x)) || '?'; wiersze.push({ s: s0, p: '1/8', k: '' }); budujTabele(); analiza(); });
     $('#prDel').addEventListener('click', () => { if (wiersze.length <= 2) return; wiersze.pop(); budujTabele(); analiza(); odczytaj(); });
     $('#prDecode').addEventListener('click', odczytaj);
@@ -2534,7 +2600,7 @@ const Hick = (() => {
   for (const w of WARUNKI) w.H = w.p.reduce((a, p) => a + p * Math.log2(1 / p), 0);
   const PRAKTYKA = 2;
   const dotyk = !!(window.matchMedia && matchMedia('(pointer: coarse)').matches);
-  let gen = 0, biegnie = false, przerwano = false, odbiorca = null, startowy = null, wyniki = [], panel = null;
+  let gen = 0, biegnie = false, przerwano = false, odbiorca = null, startowy = null, wyniki = [], panel = null, przew = null, kolejnosc = [];
   const zyje = (g) => { if (g !== gen) throw new Error('stop'); };
   const status = (t, k = '') => { const e = $('#hStatus'); e.textContent = t; e.className = `hstatus ${k}`; };
   function swiatla(aktywne = [], on = null) {
@@ -2545,7 +2611,8 @@ const Hick = (() => {
   function sekwencja(w, n) {
     // dokładne proporcje (metoda największych reszt), potem tasowanie
     const raw = w.p.map((p) => p * n); const c = raw.map(Math.floor); let rest = n - c.reduce((a, b) => a + b, 0);
-    raw.map((r, i) => [r - Math.floor(r), i]).sort((a, b) => b[0] - a[0]).slice(0, rest).forEach(([, i]) => { c[i]++; });
+    // przy równych resztach o dodatkowej próbie decyduje los, a nie numer światła
+    raw.map((r, i) => [r - Math.floor(r), i, Math.random()]).sort((a, b) => (Math.abs(b[0] - a[0]) > 1e-9 ? b[0] - a[0] : a[2] - b[2])).slice(0, rest).forEach(([, i]) => { c[i]++; });
     const seq = []; c.forEach((k, i) => { for (let j = 0; j < k; j++) seq.push(w.sw[i]); });
     for (let i = seq.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [seq[i], seq[j]] = [seq[j], seq[i]]; }
     return seq;
@@ -2576,44 +2643,66 @@ const Hick = (() => {
     const b = h('button', { class: 'btn', text: tekst });
     return new Promise((res) => { const go = () => { startowy = null; ctl.innerHTML = ''; fn && fn(); res(); }; b.addEventListener('click', go); startowy = go; ctl.append(b); if (!dotyk) ctl.append(h('div', { class: 'small muted', style: 'margin-top:6px', text: 'albo naciśnij spację' })); });
   }
+  /** Średni czas warunku: mediana dla każdego światła, a potem średnia ważona częstością świateł (sama mediana serii „nierówno” opisałaby tylko najczęstsze światło). */
+  function podsumuj(w, seq, rts) {
+    const ile = {}; for (const i of seq) ile[i] = (ile[i] || 0) + 1;
+    let s = 0, wag = 0, H = 0;
+    for (const [i, k] of Object.entries(ile)) { H += k / seq.length * Math.log2(seq.length / k); if (rts[i]) { s += k * mediana(rts[i]); wag += k; } }
+    return { czas: wag ? s / wag : null, H: w.id === 'nier' ? H : w.H };
+  }
   async function warunek(w, k, g) {
     const N = $('#hShort').checked ? 12 : 20;
     swiatla(w.sw);
     status(`Warunek ${k + 1}/${WARUNKI.length}: ${w.nazwa}. ${dotyk ? 'Przyciski' : 'Klawisze'}: ${w.sw.map((i) => ETYK[i]).join(' ')}`);
     await przycisk('Start warunku'); zyje(g);
-    const seq = [...sekwencja(w, PRAKTYKA), ...sekwencja(w, N)];
-    const rts = []; let bledy = 0;
+    const glowna = sekwencja(w, N), seq = [...sekwencja(w, PRAKTYKA), ...glowna];
+    const rts = {}; let bledy = 0;
     for (let t = 0; t < seq.length; t++) {
       const r = await proba(w, seq[t], g);
       if (t < PRAKTYKA) continue;
-      if (r.ok && r.rt >= 150 && r.rt <= 2500) rts.push(r.rt); else if (!r.ok) bledy++;
+      if (r.ok && r.rt >= 150 && r.rt <= 2500) (rts[seq[t]] ||= []).push(r.rt); else if (!r.ok) bledy++;
     }
-    return { w, med: mediana(rts), n: rts.length, bledy };
+    return { w, bledy, ...podsumuj(w, glowna, rts) };
   }
   async function bieg() {
     const g = ++gen; biegnie = true; wyniki = []; $('#hRes').hidden = true; if (panel) panel.gotowe(null);
+    const war = (id) => WARUNKI.find((w) => w.id === id);
+    kolejnosc = [war('n1'), war('n2'), ...(Math.random() < 0.5 ? [war('n4'), war('nier')] : [war('nier'), war('n4')]), war('n8')];
+    for (const b of $$('#hPrzew button')) b.disabled = true;
     try {
-      for (let k = 0; k < WARUNKI.length; k++) {
-        const r = await warunek(WARUNKI[k], k, g); wyniki.push(r);
-        status(`${WARUNKI[k].nazwa}: mediana ${r.med == null ? '—' : `${fmtInt(Math.round(r.med))} ms`}${r.bledy ? `, pomyłki: ${r.bledy}` : ''}`);
-      }
-      swiatla([]); pokazWyniki(); intro('Zmierz jeszcze raz');
+      for (let k = 0; k < kolejnosc.length; k++) wyniki.push(await warunek(kolejnosc[k], k, g));
+      wyniki.sort((a, b) => WARUNKI.indexOf(a.w) - WARUNKI.indexOf(b.w));
+      swiatla([]); status('Koniec pomiaru. Wyniki są poniżej.'); pokazWyniki(); intro('Zmierz jeszcze raz');
     } catch (e) { if (e.message !== 'stop') throw e; }
-    finally { if (g === gen) biegnie = false; }
+    finally { if (g === gen) biegnie = false; if (!biegnie) for (const b of $$('#hPrzew button')) b.disabled = false; }
   }
   function pokazWyniki() {
     $('#hRes').hidden = false;
+    const ms = (v) => `${fmtInt(Math.round(v))} ms`;
     const tb = $('#hTable tbody'); tb.innerHTML = '';
-    for (const r of wyniki) tb.append(h('tr', {}, h('td', { text: r.w.nazwa }), h('td', { class: 'n', text: fmt(r.w.H, 2) }), h('td', { class: 'n', text: r.med == null ? '—' : `${fmtInt(Math.round(r.med))} ms` }), h('td', { class: 'n', text: String(r.bledy) })));
-    const pts = wyniki.filter((r) => r.med != null).map((r) => ({ x: r.w.H, y: r.med, lab: r.w.id === 'nier' ? '4 nierówno' : r.w.nazwa.split(' ')[0] }));
+    for (const r of wyniki) tb.append(h('tr', {}, h('td', { text: r.w.nazwa }), h('td', { class: 'n', text: fmt(r.H, 2) }), h('td', { class: 'n', text: r.czas == null ? '—' : ms(r.czas) }), h('td', { class: 'n', text: String(r.bledy) })));
+    const pts = wyniki.filter((r) => r.czas != null).map((r) => ({ x: r.H, y: r.czas, lab: r.w.id === 'nier' ? '4 nierówno' : r.w.nazwa.split(' ')[0] }));
     const lin = regresja(pts);
     wykresRT($('#hChart'), { glowne: pts, linia: lin, opis: 'Twój czas reakcji względem entropii' });
     $('#hFit').innerHTML = '';
-    if (lin) $('#hFit').append('Prosta dopasowana do Twoich wyników: ', h('strong', { text: `RT ≈ ${fmtInt(Math.round(lin.a))} ms + ${fmtInt(Math.round(lin.b))} ms × H` }), `. Każdy dodatkowy bit niepewności kosztował Cię ok. ${fmtInt(Math.round(lin.b))} ms.`);
-    const n4 = wyniki.find((r) => r.w.id === 'n4'), ni = wyniki.find((r) => r.w.id === 'nier');
-    if (n4 && ni && n4.med != null && ni.med != null) $('#hCmp').textContent = `4 bodźce po równo (H = 2 bity): ${fmtInt(Math.round(n4.med))} ms. 4 bodźce nierówno (H ≈ ${fbit(ni.w.H, 2)}): ${fmtInt(Math.round(ni.med))} ms. Hyman: liczy się entropia, a nie sama liczba bodźców.`;
+    if (lin && Math.round(lin.b) > 0) $('#hFit').append('Prosta dopasowana do Twoich wyników: ', h('strong', { text: `RT ≈ ${ms(lin.a)} + ${ms(lin.b)} × H` }), `. W tej sesji każdy dodatkowy bit niepewności kosztował Cię średnio ok. ${ms(lin.b)}.`);
+    else if (lin) $('#hFit').append('W tej sesji czas nie rósł z entropią, więc kosztu jednego bitu nie da się z niej odczytać. Przy tak małej liczbie prób to się zdarza. Spróbuj jeszcze raz.');
+    const [n2, n4, ni] = ['n2', 'n4', 'nier'].map((id) => wyniki.find((r) => r.w.id === id));
+    const cmp = $('#hCmp'); cmp.innerHTML = ''; $('#hKol').textContent = '';
+    if (n4.czas != null && ni.czas != null) {
+      const d = n4.czas - ni.czas;
+      cmp.append(`4 bodźce po równo (H = 2 bity): ${ms(n4.czas)}. 4 bodźce nierówno (H ≈ ${fbit(ni.H, 2)}): ${ms(ni.czas)}. `,
+        d >= 25 ? `Seria nierówna poszła szybciej o ${ms(d)}, zgodnie z tym, co zmierzył Hyman: przy tej samej liczbie bodźców mniejsza entropia oznacza krótszy średni czas. Jedna krótka sesja jeszcze tego nie dowodzi. U Hymana cztery osoby wykonały po ok. 15 000 reakcji.`
+          : d > -25 ? 'Różnica jest mniejsza niż 25 ms, więc ta sesja niczego nie rozstrzyga. Hyman potrzebował ok. 15 000 reakcji od każdej z czterech osób.'
+            : `Seria nierówna poszła wolniej o ${ms(-d)}, czyli odwrotnie, niż przewiduje prawo Hicka–Hymana. Możliwe przyczyny to mała liczba prób, wprawa i kolejność serii. Zmierz jeszcze raz i sprawdź, czy wynik się powtórzy.`);
+      if (przew && n2.czas != null) {
+        const [a, b] = [Math.abs(ni.czas - n2.czas), Math.abs(ni.czas - n4.czas)], blizej = a < b ? 'n2' : 'n4', naz = { n2: '2 bodźce', n4: '4 bodźce' };
+        cmp.append(h('br'), Math.abs(a - b) < 10 ? `Twoje przewidywanie: bliżej serii „${naz[przew]}”. Wyszło mniej więcej pośrodku.` : `Twoje przewidywanie: bliżej serii „${naz[przew]}”. Wyszło bliżej serii „${naz[blizej]}”, więc ${przew === blizej ? 'zgadza się' : 'tym razem się nie zgadza'}.`, ' Z samej entropii wynikałoby, że bliżej serii „2 bodźce”: ' + `H = 1, ${fmt(ni.H, 2)} i 2 bity.`);
+      }
+      $('#hKol').textContent = `Najpierw była seria „${kolejnosc.indexOf(n4.w) < kolejnosc.indexOf(ni.w) ? '4 bodźce' : '4 bodźce, nierówno'}”, więc druga z tych dwóch mogła trochę zyskać na wprawie.`;
+    }
     if (panel) {
-      const p = wyniki.filter((r) => r.med != null).map((r) => ({ wariant: r.w.id, wynik: Math.round(r.med) }));
+      const p = wyniki.filter((r) => r.czas != null).map((r) => ({ wariant: r.w.id, wynik: Math.round(r.czas) }));
       panel.gotowe(p.length ? p : null);
     }
   }
@@ -2633,7 +2722,7 @@ const Hick = (() => {
   function intro(tekst = 'Start') {
     swiatla([]);
     if (!wyniki.length) status('');
-    przycisk(tekst, bieg, 'Pięć krótkich serii: 1, 2, 4 i 8 równie prawdopodobnych bodźców, potem 4 bodźce z nierównymi prawdopodobieństwami. Na początku każdej serii są 2 próby rozgrzewkowe. Całość trwa ok. 3–5 minut.');
+    przycisk(tekst, bieg, 'Pięć krótkich serii: 1, 2, 4 i 8 równie prawdopodobnych bodźców oraz seria „4 nierówno”, w której jedno światło zapala się dużo częściej. Na początku każdej serii są 2 próby rozgrzewkowe. Całość trwa ok. 3–5 minut.');
   }
   function init() {
     for (let i = 0; i < 8; i++) {
@@ -2650,6 +2739,7 @@ const Hick = (() => {
       if (i >= 0) { e.preventDefault(); nacisk(i, e.timeStamp); }
       else if (e.code === 'Space' && startowy) { e.preventDefault(); startowy(); }
     });
+    for (const b of $$('#hPrzew button')) b.addEventListener('click', () => { przew = b.dataset.v; for (const c of $$('#hPrzew button')) c.setAttribute('aria-pressed', String(c === b)); b.blur(); });
     panel = panelGrupy($('#grupa-hick'), { aplikacja: 'hick', tytul: 'Czas reakcji w grupie', rysuj: rysujGrupe });
     intro();
   }
@@ -2902,7 +2992,7 @@ const Litera = (() => {
     for (const m of maszyny) { const o = oszacowanie(rozklad(m.g)); wiersz(opis[m.k], `${fmt(100 * o.p1, 0)}%`, przedzial(o)); gwiazdka ||= o.dol > o.gora; }
     wiersz('Ty', `${fmt(100 * ty.p1, 0)}%`, przedzial(ty), true); gwiazdka ||= ty.dol > ty.gora;
     $('#lGw').hidden = !gwiazdka;
-    $('#lRed').textContent = `Twoje górne oszacowanie: H ≤ ${bnz(ty.gora)} bitu na znak. Redundancja tego tekstu wynosi więc co najmniej 1 − ${bnz(ty.gora)}/${bnz(HMAX)} ≈ ${fmt(100 * Math.max(0, 1 - ty.gora / HMAX), 0)}%: tyle „pojemności” znaków dało się przewidzieć.`;
+    $('#lRed').textContent = `Twoje górne oszacowanie: H ≤ ${bnz(ty.gora)} bitu na znak. Redundancja tego tekstu to więc ok. 1 − ${bnz(ty.gora)}/${bnz(HMAX)} ≈ ${fmt(100 * Math.max(0, 1 - ty.gora / HMAX), 0)}%: tyle „pojemności” znaków dało się przewidzieć.`;
     const m3 = maszyny[3].g;
     rysujTekst($('#lPor'), poz, [{ g: proby, m: false }, { g: m3, m: true }], false);
     $('#lOdtw').textContent = '';
@@ -3260,7 +3350,7 @@ const Stratne = (() => {
     const kl = k + (mod ? 'm' : 'b'); if (wyn.has(kl)) return wyn.get(kl);
     const w = dobierz(X, P, k * 1000 * x.length / FS, !mod), R = X.length / N, B = new Float32Array(R * PASMA.length); let nad = 0, suma = 0;
     for (let r = 0; r < R; r++) PASMA.forEach(([a, b], i) => { let e = 0; for (let j = a; j < b; j++) e += (X[r * N + j] - w.Q[r * N + j]) ** 2; const d = B[r * PASMA.length + i] = 10 * Math.log10(e + 1e-12) + PELNA, o = d - P[r * PASMA.length + i]; if (o > .5) nad++; suma += Math.max(0, o); });
-    const o = { y: synteza(w.Q, x.length), B, zera: w.zera, kbs: w.bity / x.length * FS / 1000, nad: nad / B.length, sr: nad ? suma / nad : 0 }; wyn.set(kl, o); return o;
+    const o = { y: synteza(w.Q, x.length), B, zera: w.zera, kbs: w.bity / x.length * FS / 1000, nad: nad / B.length, sr: nad ? suma / nad : 0, srW: suma / B.length }; wyn.set(kl, o); return o;
   }
   function licz() {
     const n = ++nr; ucisz(); wczytaj(); $('#stBrak').hidden = !!x; for (const b of $$('#v-stratne [data-g]')) b.disabled = true;
@@ -3270,7 +3360,7 @@ const Stratne = (() => {
     setTimeout(() => {
       if (n !== nr) return; const w = wynik(kb, model); const st = (k, v) => h('div', { class: 'stat' }, h('div', { class: 'k', text: k }), h('div', { class: 'v', text: v }));
       $('#stStat').replaceChildren(st('przepływność', nf(w.kbs) + ' kb/s'), st('krócej niż bez kompresji', nf(768 / w.kbs) + ' razy'), st('zera po zaokrągleniu', nf(100 * w.zera) + '%'), st('błąd ponad progiem', nf(100 * w.nad) + '% miejsc'));
-      const mal = w.nad < .005; $('#stOpis').textContent = (mal ? 'Według modelu błędu zapisu prawie nigdzie nie słychać.' : `Błąd wystaje ponad próg w ${nf(100 * w.nad)}% miejsc, średnio o ${nf(w.sr)} dB.`) + (w.kbs < kb * .8 ? ' Dokładniejszy zapis nic już by nie dał, więc koder zużył mniej bitów, niż wolno.' : '') + ' Porównaj to z własnym słuchem, najlepiej w słuchawkach.';
+      const mal = w.nad < .005; $('#stOpis').textContent = (mal ? 'Według modelu błędu zapisu prawie nigdzie nie słychać.' : `Błąd wystaje ponad próg w ${nf(100 * w.nad)}% miejsc, w tych miejscach średnio o ${nf(w.sr, 1)} dB. Średnio po wszystkich miejscach przekroczenie wynosi ${nf(w.srW, 1)} dB.`) + (!mal && model && kb <= 24 ? ' Model słuchu nie chowa błędu w całości, gdy bitów jest mało. Rozkłada go wtedy cienko na wiele miejsc, dlatego procent miejsc może być większy niż bez modelu, choć samo przekroczenie jest mniejsze.' : '') + (w.kbs < kb * .8 ? ' Dokładniejszy zapis nic już by nie dał, więc koder zużył mniej bitów, niż wolno.' : '') + ' Porównaj to z własnym słuchem, najlepiej w słuchawkach.';
       for (const b of $$('#v-stratne [data-g]')) b.disabled = false; rysuj();
     }, 40);
   }
@@ -3913,6 +4003,7 @@ function nawiguj() {
   if (biezacy && biezacy !== v && MODULY[biezacy] && MODULY[biezacy].wyjscie) MODULY[biezacy].wyjscie();
   for (const w of WIDOKI) $('#v-' + w).hidden = w !== v;
   for (const a of $$('.tabs a')) a.setAttribute('aria-current', a.getAttribute('href') === '#' + v ? 'page' : 'false');
+  const zak = $('.tabs a[aria-current="page"]'); if (zak) { const pas = zak.parentElement; pas.scrollLeft = zak.offsetLeft - pas.offsetLeft - (pas.clientWidth - zak.offsetWidth) / 2; }
   if (MODULY[v] && MODULY[v].wejscie) MODULY[v].wejscie();
   if (biezacy !== null) window.scrollTo(0, 0);
   biezacy = v;
