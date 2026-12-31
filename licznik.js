@@ -59,7 +59,7 @@
 
   /* ── Podręcznik: podrozdział na środku ekranu przez 5 s ── */
   if (podrecznik && nr && 'IntersectionObserver' in window) {
-    const INNE = { 'Podsumowanie': 'podsumowanie', 'Zadania do rozdziału': 'zadania', 'Zakończenie książki': 'zakonczenie' };
+    const INNE = { 'Podsumowanie': 'podsumowanie', 'Zadania do rozdziału': 'zadania', 'Zakończenie wykładu': 'zakonczenie' };
     let obecny = null, czas = 0;
     const licz = () => {
       clearTimeout(czas);
