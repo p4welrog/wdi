@@ -53,6 +53,11 @@
 .uw-cel { outline: 3px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
 .uw-ankieta { margin: 2.6em 0 0; padding: 18px 20px 20px; background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius); }
 .uw-dalej { margin: 1em 0 0; }
+.uw-podp { display: flex; align-items: center; gap: 6px 14px; margin: 1em 0; padding: 8px 8px 8px 14px; border-radius: 8px; background: var(--accent-soft); font-size: .95rem; }
+.uw-podp p { flex: 1; margin: 0; }
+.uw-podp button { flex: none; min-height: 44px; padding: 0 14px; font: 600 .95rem/1.2 var(--font); color: var(--accent); background: none; border: 0; border-radius: 6px; cursor: pointer; }
+.uw-podp button:hover { text-decoration: underline; }
+.uw-podp button:focus-visible { outline: 2px solid var(--accent); }
 .uw-ankieta h2 { margin: 0 0 .2em; padding: 0; border: 0; font-size: 1.3rem; }
 .uw-ankieta > p { margin: 0 0 1em; color: var(--text-2); font-size: .95rem; }
 .uw-ankieta fieldset { margin: 0 0 1.4em; padding: 0; border: 0; min-width: 0; }
@@ -80,7 +85,7 @@
 .uw-ankieta .uw-stan.zle { color: var(--bad); }
 .uw-ankieta .uw-stan.ok { color: var(--good); }
 .uw-ankieta pre { margin: .8em 0 0; padding: 10px; overflow: auto; font: .84rem/1.45 var(--mono); background: var(--surface); border-radius: 8px; white-space: pre-wrap; overflow-wrap: anywhere; }
-@media print { .uw-menu, .uw-przycisk, .uw-link, .uw-ankieta { display: none; } }`;
+@media print { .uw-menu, .uw-przycisk, .uw-link, .uw-ankieta, .uw-podp { display: none; } }`;
   document.head.append(styl);
 
   const el = (tag, wl = {}, ...dzieci) => {
@@ -215,7 +220,7 @@
       };
       slij.disabled = true; stan.textContent = 'Wysyłam…';
       try {
-        if (ADRES) await wyslij(dane);
+        if (ADRES) { await wyslij(dane); schowajPodpowiedz(); }
         stan.classList.add('ok');
         stan.textContent = ADRES ? 'Dziękujemy, uwaga zapisana.' : 'Tryb pokazowy: nic nie wysłano. Tak wyglądałoby zgłoszenie:';
         wybor.disabled = pole.disabled = true; slij.remove(); anuluj.textContent = 'Zamknij'; anuluj.focus();
@@ -315,6 +320,24 @@
     link.addEventListener('click', () => otworz(zRozdzialu(), ''));
     stary.replaceChildren('Błąd albo niejasność w tekście? Zaznacz fragment i kliknij go prawym przyciskiem myszy, a na telefonie dotknij „Zgłoś uwagę”. Tak samo zgłosisz uwagę do rysunku, tabeli i kodu. ', el('br'), link);
     link.style.marginTop = '.6em';
+  }
+
+  // ---- podpowiedź na początku rozdziału: znika na stałe po zamknięciu albo po pierwszej wysłanej uwadze ----
+  const PODPOWIEDZ = 'wdi-uwagi-podpowiedz';
+  let podpowiedzUwag = null;
+  const schowajPodpowiedz = () => {
+    podpowiedzUwag?.remove(); podpowiedzUwag = null;
+    try { localStorage.setItem(PODPOWIEDZ, '1'); } catch { /* pamięć niedostępna */ }
+  };
+  const schowana = (() => { try { return localStorage.getItem(PODPOWIEDZ); } catch { return null; } })();
+  const otwarcie = document.querySelector('.otw');
+  if (otwarcie && document.querySelector('.numer') && !schowana) {
+    const zamknij = el('button', { type: 'button', textContent: 'Rozumiem' });
+    zamknij.addEventListener('click', schowajPodpowiedz);
+    podpowiedzUwag = el('div', { className: 'uw-podp' }, el('p', {}, el('b', { textContent: 'Coś jest niejasne albo błędne?' }), dotyk
+      ? ' Zaznacz fragment albo dotknij rysunku, a potem „Zgłoś uwagę”.'
+      : ' Zaznacz fragment albo wskaż rysunek i kliknij prawym przyciskiem myszy.'), zamknij);
+    otwarcie.after(podpowiedzUwag);
   }
 
   // ---- ankiety ----
