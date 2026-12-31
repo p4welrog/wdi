@@ -2339,7 +2339,7 @@ nawiguj();
   function trafione(id, txt) {
     const t = norm(txt);
     if (!t) return false;
-    return [...W[id].r, ...(W[id].rw || [])].some((r) => r.length <= 3 ? t.split(' ').includes(r) : t.includes(r));
+    return [...W[id].r, ...(W[id].rw || [])].some((r) => r.length <= 3 ? ` ${t} `.includes(` ${r} `) : t.includes(r));
   }
   // podpowiedź: zdanie z mapy do uzupełnienia, potem miejsce w podręczniku i na slajdach
   function podp(id) {
