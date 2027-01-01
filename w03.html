@@ -324,7 +324,7 @@ table.t th.n { text-align: right; }
 .ieblok.ce .ib { border-color: color-mix(in srgb, var(--s1) 55%, var(--border)); }
 .ieblok.ma .ib { border-color: color-mix(in srgb, var(--good) 55%, var(--border)); }
 .ieblok.ma { flex: 1 1 420px; }
-@media (max-width: 560px) { .ib { width: 1.1rem; height: 1.6rem; font-size: .86rem; } }
+@media (max-width: 560px) { .ib { width: 1.7rem; height: 1.9rem; } .iebits { max-width: calc(8 * 1.7rem + 14px); } }   /* rzędy po 8 bitów, pole co najmniej 24 px */
 .iewzor { font-family: var(--mono); font-size: 1.05rem; margin: 10px 0; padding: 8px 12px; background: var(--surface-2); border-radius: 8px; overflow-x: auto; white-space: nowrap; }
 #ieTab th { color: var(--muted); font-weight: 600; font-size: .86rem; vertical-align: top; }
 #ieTab td { word-break: break-word; }
@@ -696,9 +696,18 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
     <ul>
       <li>p⁰ = 1 dla każdej podstawy p, p¹ = p, p² = p · p, p³ = p · p · p.</li>
       <li>Potęgi dwójki warto znać na pamięć: 1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024.</li>
-      <li>2ᵏ zapisane dwójkowo to jedynka i k zer (8 = 1000₂), a 2ᵏ − 1 to k jedynek (7 = 111₂, 255 = 11111111₂).</li>
+      <li>2ᵏ zapisane dwójkowo to jedynka i k zer (8 = 1000₂), a 2ᵏ − 1 to k jedynek (7 = 111₂, 255 = 11111111₂).</li>
     </ul>
   </details>
+  <div class="todo">
+    <h3>Co zrobić</h3>
+    <ol>
+      <li>Zgadnij, które bity trzeba zapalić, żeby dostać 100. Wyzeruj liczbę przyciskiem „0”, kliknij te bity i sprawdź sumę.</li>
+      <li>W „Krok po kroku” przejdź dzielenie przez 2. Przed ostatnim krokiem zapisz wynik na kartce.</li>
+      <li>Rozwiąż trzy zadania w „Sprawdź się”.</li>
+    </ol>
+    <p><b>Na co zwrócić uwagę:</b> zmienia się tylko zapis. Liczba jest cały czas ta sama.</p>
+  </div>
 
   <div class="card">
     <div class="row" style="justify-content: space-between">
@@ -719,10 +728,10 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
     <div class="zakres"><label for="pzRange" class="small muted">Suwak</label><input id="pzRange" type="range" min="0" max="255" value="53"><span class="small muted mono" id="pzMax"></span></div>
 
     <div class="nfields" style="margin-top:10px">
-      <div class="nfield"><label for="pz2">Dwójkowy <span class="sub">(2)</span></label><input id="pz2" data-p="2" type="text" inputmode="numeric" autocomplete="off" spellcheck="false"><span class="err" id="pz2e"></span></div>
-      <div class="nfield"><label for="pz8">Ósemkowy <span class="sub">(8)</span></label><input id="pz8" data-p="8" type="text" inputmode="numeric" autocomplete="off" spellcheck="false"><span class="err" id="pz8e"></span></div>
-      <div class="nfield"><label for="pz10">Dziesiętny <span class="sub">(10)</span></label><input id="pz10" data-p="10" type="text" inputmode="numeric" autocomplete="off" spellcheck="false"><span class="err" id="pz10e"></span></div>
-      <div class="nfield"><label for="pz16">Szesnastkowy <span class="sub">(16)</span></label><input id="pz16" data-p="16" type="text" autocomplete="off" spellcheck="false" autocapitalize="characters"><span class="err" id="pz16e"></span></div>
+      <div class="nfield"><label for="pz2">Dwójkowy <span class="sub">(2)</span></label><input id="pz2" aria-describedby="pz2e" data-p="2" type="text" inputmode="numeric" autocomplete="off" spellcheck="false"><span class="err" id="pz2e" role="status"></span></div>
+      <div class="nfield"><label for="pz8">Ósemkowy <span class="sub">(8)</span></label><input id="pz8" aria-describedby="pz8e" data-p="8" type="text" inputmode="numeric" autocomplete="off" spellcheck="false"><span class="err" id="pz8e" role="status"></span></div>
+      <div class="nfield"><label for="pz10">Dziesiętny <span class="sub">(10)</span></label><input id="pz10" aria-describedby="pz10e" data-p="10" type="text" inputmode="numeric" autocomplete="off" spellcheck="false"><span class="err" id="pz10e" role="status"></span></div>
+      <div class="nfield"><label for="pz16">Szesnastkowy <span class="sub">(16)</span></label><input id="pz16" aria-describedby="pz16e" data-p="16" type="text" autocomplete="off" spellcheck="false" autocapitalize="characters"><span class="err" id="pz16e" role="status"></span></div>
     </div>
 
     <div class="scroll-x"><div class="bitrow" id="pzBitRow" aria-label="Bity liczby — kliknij, aby przełączyć"></div></div>
@@ -850,9 +859,9 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
     </div>
     <div class="row" style="margin-top:10px">
       <label for="kolHex">Zapis CSS</label>
-      <input id="kolHex" type="text" value="#FF5733" maxlength="7" autocomplete="off" spellcheck="false" style="font-family: var(--mono); width: 9em">
+      <input id="kolHex" aria-describedby="kolErr" type="text" value="#FF5733" maxlength="7" autocomplete="off" spellcheck="false" style="font-family: var(--mono); width: 9em">
       <input id="kolPicker" type="color" value="#ff5733" aria-label="Wybierz kolor">
-      <span class="err" id="kolErr"></span>
+      <span class="err" id="kolErr" role="status"></span>
     </div>
     <p class="small muted" id="kolLiczba" style="margin-top:8px"></p>
   </div>
@@ -863,9 +872,9 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
     <div class="scroll-x"><table class="t uprawn" id="chTab"></table></div>
     <div class="row" style="margin-top:10px">
       <label for="chOct">chmod</label>
-      <input id="chOct" type="text" value="755" maxlength="3" inputmode="numeric" autocomplete="off" spellcheck="false" style="font-family: var(--mono); width: 5em">
+      <input id="chOct" aria-describedby="chErr" type="text" value="755" maxlength="3" inputmode="numeric" autocomplete="off" spellcheck="false" style="font-family: var(--mono); width: 5em">
       <span class="mono chsym" id="chSym"></span>
-      <span class="err" id="chErr"></span>
+      <span class="err" id="chErr" role="status"></span>
     </div>
     <div class="row" id="chPresety" style="margin-top:10px"></div>
     <p class="small muted" id="chOpis" style="margin-top:8px"></p>
@@ -899,7 +908,17 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 <section id="v-u2" hidden>
   <h2>3. Licznik U2</h2>
   <p class="lead">W kodzie U2 najstarszy bit ma wagę ujemną. Bity można sobie wyobrazić jako licznik kilometrów zwinięty w koło: cofając od 0000, trafiamy na 1111, czyli −1. Tu zobaczysz, gdzie na tym kole leży <em>przeniesienie</em>, a gdzie <em>nadmiar</em>, i dlaczego to nie to samo.</p>
-  <aside class="pulapka" aria-label="Pułapka"><div><p class="pul-tyt">Pułapka! <span>przeniesienie to nie nadmiar</span></p><p>Przeniesienie poza bit znaku to nie to samo co nadmiar: w (−3) + (−2) przeniesienie jest, nadmiaru nie ma. Zakres jest asymetryczny: w 4 bitach −(−8) daje znowu −8.</p><p class="pul-zr">Wykład 3, slajd 18</p></div></aside>
+  <aside class="pulapka" aria-label="Pułapka"><div><p class="pul-tyt">Pułapka! <span>przeniesienie to nie nadmiar</span></p><p>Przeniesienie poza bit znaku to nie to samo co nadmiar: w (−3) + (−2) przeniesienie jest, nadmiaru nie ma.</p><p class="pul-zr">Wykład 3, slajd 18</p></div></aside>
+  <div class="todo">
+    <h3>Co zrobić</h3>
+    <ol>
+      <li>Ustaw na kole liczbę 7 i zgadnij, co da +1. Kliknij „+1”.</li>
+      <li>Ustaw −1 i znowu zgadnij, co da +1. Kliknij.</li>
+      <li>W sumatorze porównaj 7 + 2 i −3 + (−2). Gdzie jest przeniesienie (C), a gdzie nadmiar (OF)?</li>
+      <li>Rozwiąż trzy zadania w „Sprawdź się” i zapisz dwie liczby w „Zapisz liczbę ujemną”.</li>
+    </ol>
+    <p><b>Na co zwrócić uwagę:</b> najmniejsza liczba jest wyjątkiem. W 4 bitach −(−8) daje znowu −8, bo 8 nie mieści się w zakresie.</p>
+  </div>
 
   <div class="card">
     <h3>Koło liczb</h3>
@@ -934,9 +953,9 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
       <div class="row" id="suPresety"></div>
     </div>
     <div class="row" style="margin-top:10px">
-      <label for="suA">A =</label><input id="suA" type="number" style="width:6.5em">
-      <label for="suB">B =</label><input id="suB" type="number" style="width:6.5em">
-      <span class="err" id="suErr"></span>
+      <label for="suA">A =</label><input id="suA" aria-describedby="suErr" type="number" style="width:6.5em">
+      <label for="suB">B =</label><input id="suB" aria-describedby="suErr" type="number" style="width:6.5em">
+      <span class="err" id="suErr" role="status"></span>
     </div>
     <div class="scroll-x"><div class="slup" id="suSlup"></div></div>
     <div class="flagi" id="suFlagi"></div>
@@ -972,10 +991,10 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
     <p class="small muted">Te same 8 bitów, cztery umowy. Wpisz, jaką liczbę oznacza słowo w każdym kodzie (jak na slajdzie „Jedno słowo — cztery liczby”).</p>
     <div class="qtask" id="jsSlowo"></div>
     <div class="nfields" style="margin-top:10px">
-      <div class="nfield"><label for="jsU">bez znaku</label><input id="jsU" type="text" inputmode="numeric" autocomplete="off"><span class="err" id="jsUe"></span></div>
-      <div class="nfield"><label for="jsZ">znak–moduł (ZM)</label><input id="jsZ" type="text" inputmode="numeric" autocomplete="off"><span class="err" id="jsZe"></span></div>
-      <div class="nfield"><label for="jsD">U2</label><input id="jsD" type="text" inputmode="numeric" autocomplete="off"><span class="err" id="jsDe"></span></div>
-      <div class="nfield"><label for="jsB">z nadmiarem 127</label><input id="jsB" type="text" inputmode="numeric" autocomplete="off"><span class="err" id="jsBe"></span></div>
+      <div class="nfield"><label for="jsU">bez znaku</label><input id="jsU" aria-describedby="jsUe" type="text" inputmode="numeric" autocomplete="off"><span class="err" id="jsUe" role="status"></span></div>
+      <div class="nfield"><label for="jsZ">znak–moduł (ZM)</label><input id="jsZ" aria-describedby="jsZe" type="text" inputmode="numeric" autocomplete="off"><span class="err" id="jsZe" role="status"></span></div>
+      <div class="nfield"><label for="jsD">U2</label><input id="jsD" aria-describedby="jsDe" type="text" inputmode="numeric" autocomplete="off"><span class="err" id="jsDe" role="status"></span></div>
+      <div class="nfield"><label for="jsB">z nadmiarem 127</label><input id="jsB" aria-describedby="jsBe" type="text" inputmode="numeric" autocomplete="off"><span class="err" id="jsBe" role="status"></span></div>
     </div>
     <div class="row" style="margin-top:8px">
       <button class="btn" id="jsCheck">Sprawdź</button>
@@ -983,6 +1002,20 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
       <button class="btn ghost" id="jsSlajd">Słowo ze slajdu</button>
     </div>
     <div class="qfb" id="jsFb" aria-live="polite" style="margin-top:8px"></div>
+  </div>
+
+  <div class="card">
+    <h3>Zapisz liczbę ujemną</h3>
+    <div class="quiz">
+      <div class="qtask" id="znQ"></div>
+      <div class="row">
+        <input id="znA" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Osiem bitów" style="font-family: var(--mono); flex: 1; min-width: 180px">
+        <button class="btn" id="znCheck">Sprawdź</button>
+        <button class="btn ghost" id="znNew">Nowa liczba</button>
+        <button class="btn ghost" id="znShow" hidden>Pokaż rozwiązanie</button>
+      </div>
+      <div class="qfb" id="znFb" aria-live="polite"></div>
+    </div>
   </div>
 
   <div class="think">
@@ -1012,7 +1045,26 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 <!-- ═══════════════════ 4. MIKROSKOP ═══════════════════ -->
 <section id="v-os" hidden>
   <h2>4. Mikroskop na oś liczb</h2>
-  <p class="lead">Komputer nie zapisuje dowolnej liczby rzeczywistej, tylko wybraną ze <em>skończonego zbioru</em>. Tu widać ten zbiór na osi. Porównaj format zmiennoprzecinkowy z wykładu (<span class="mono">s eee mmmm</span>, nadmiar 3) z zapisem stałoprzecinkowym. Przybliżaj, oddalaj i klikaj w oś.</p>
+  <p class="lead">Komputer nie zapisuje dowolnej liczby rzeczywistej, tylko wybraną ze <em>skończonego zbioru</em>. Tu widać ten zbiór na osi. Porównaj format zmiennoprzecinkowy z wykładu (<span class="mono">s eee ffff</span>, nadmiar 3) z zapisem stałoprzecinkowym. Przybliżaj, oddalaj i klikaj w oś.</p>
+  <div class="todo">
+    <h3>Co zrobić</h3>
+    <ol>
+      <li>Odpowiedz na dwa pytania w „Najpierw przewidź”.</li>
+      <li>Obejrzyj na osi widoki 0–8 i 16–32. Gdzie kreski formatu zmiennoprzecinkowego stoją gęściej?</li>
+      <li>W „Zapisz liczbę” porównaj błędy dla 0,1, 5,3 i 30.</li>
+    </ol>
+    <p><b>Na co zwrócić uwagę:</b> w zapisie stałoprzecinkowym odstęp jest wszędzie taki sam. W zmiennoprzecinkowym rośnie razem z liczbą.</p>
+  </div>
+
+  <div class="card">
+    <h3>Najpierw przewidź</h3>
+    <p id="opQ1">Format zmiennoprzecinkowy <span class="mono">s eee ffff</span> ma zapisać liczbę 9,25. Jaka liczba zostanie zapisana?</p>
+    <div class="row" id="opO1" role="group" aria-labelledby="opQ1"></div>
+    <div class="qfb" id="opF1" aria-live="polite" style="margin-top:8px"></div>
+    <p id="opQ2" style="margin-top:14px">Gdzie odstęp między sąsiednimi liczbami tego formatu jest większy?</p>
+    <div class="row" id="opO2" role="group" aria-labelledby="opQ2"></div>
+    <div class="qfb" id="opF2" aria-live="polite" style="margin-top:8px"></div>
+  </div>
 
   <div class="card">
     <div class="row" style="justify-content: space-between">
@@ -1032,7 +1084,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
       <button class="btn ghost small" id="osPrawo" aria-label="Przesuń w prawo">→</button>
     </div>
     <div class="chart osch" id="osOs"></div>
-    <div class="legend"><span><i style="background: var(--s2)"></i>zmiennoprzecinkowy s eee mmmm</span><span><i style="background: var(--s1)"></i><span id="osLegFix">stałoprzecinkowy Q4.4</span></span><span><i style="background: var(--text-2)"></i>liczba, którą chcesz zapisać</span></div>
+    <div class="legend"><span><i style="background: var(--s2)"></i>zmiennoprzecinkowy s eee ffff</span><span><i style="background: var(--s1)"></i><span id="osLegFix">stałoprzecinkowy Q4.4</span></span><span><i style="background: var(--text-2)"></i>liczba, którą chcesz zapisać</span></div>
     <div class="stats" id="osIle"></div>
   </div>
 
@@ -1040,10 +1092,10 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
     <h3>Zapisz liczbę</h3>
     <div class="row">
       <label for="osX">x =</label>
-      <input id="osX" type="text" value="9,25" inputmode="decimal" autocomplete="off" style="font-family: var(--mono); width: 9em">
+      <input id="osX" aria-describedby="osErr" type="text" value="5,3" inputmode="decimal" autocomplete="off" style="font-family: var(--mono); width: 9em">
       <div class="row" id="osPresety"></div>
     </div>
-    <p class="err" id="osErr"></p>
+    <p class="err" id="osErr" role="status"></p>
     <div class="scroll-x"><table class="t" id="osTab"></table></div>
     <p class="small muted" style="margin-top:8px">Zaokrąglamy do najbliższej liczby formatu. Przy remisie wybieramy tę z parzystą ostatnią cyfrą (zasada IEEE 754). Pokazujemy liczby dodatnie; ujemne są lustrzanym odbiciem.</p>
   </div>
@@ -1076,7 +1128,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 <section id="v-ieee" hidden>
   <h2>5. Rentgen IEEE 754</h2>
   <p class="lead">Tak wyglądają w pamięci liczby <span class="mono">float</span> i <span class="mono">double</span> (w Pythonie <span class="mono">float</span> to <span class="mono">double</span>). Klikaj bity albo wpisz liczbę i zobacz, co komputer przechowuje <em>dokładnie</em>.</p>
-  <aside class="pulapka" aria-label="Pułapka"><div><p class="pul-tyt">Pułapka! <span>porównywanie liczb zmiennoprzecinkowych</span></p><p>Porównując wyniki obliczeń, użyj tolerancji względnej (<code>math.isclose</code>). Stałe epsilon = 10<sup>−9</sup> zawodzi dla bardzo dużych i bardzo małych liczb.</p><p class="pul-zr">Wykład 3, slajd 33</p></div></aside>
+  <aside class="pulapka" aria-label="Pułapka"><div><p class="pul-tyt">Pułapka! <span>porównywanie liczb zmiennoprzecinkowych</span></p><p>Porównując wyniki obliczeń, użyj tolerancji względnej (<code>math.isclose</code>). Stałe epsilon = 10<sup>−9</sup> zawodzi dla bardzo dużych i bardzo małych liczb. Przy zerze dodaj <code>abs_tol</code>.</p><p class="pul-zr">Wykład 3, slajd 33</p></div></aside>
   <div class="todo">
     <h3>Co zrobić</h3>
     <ol>
@@ -1084,6 +1136,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
       <li>Kliknij przykład „−5,75” i sprawdź, jak wzór pod bitami składa tę liczbę ze znaku, cechy i mantysy.</li>
       <li>Wpisz 1 i kliknij „następna →”, a potem to samo dla 16 777 216. Porównaj odstępy.</li>
       <li>Obejrzyj tabelę „Dlaczego 0.1 + 0.2 ≠ 0.3” najpierw dla float, potem dla double.</li>
+      <li>Na koniec odczytaj samodzielnie dwa słowa w „Sprawdź się”.</li>
     </ol>
     <p><b>Na co zwrócić uwagę:</b> większość ułamków dziesiętnych nie ma dokładnego zapisu dwójkowego. Komputer przechowuje najbliższą liczbę formatu, a odstępy między takimi liczbami rosną razem z liczbą.</p>
   </div>
@@ -1098,8 +1151,8 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
     </div>
     <div class="row" id="iePresety" style="margin-top:10px"></div>
     <div class="nfields ie2" style="margin-top:10px">
-      <div class="nfield"><label for="ieDec">liczba (dziesiętnie)</label><input id="ieDec" type="text" inputmode="decimal" autocomplete="off" spellcheck="false"><span class="err" id="ieDecE"></span></div>
-      <div class="nfield"><label for="ieHex">bity szesnastkowo</label><input id="ieHex" type="text" autocomplete="off" spellcheck="false"><span class="err" id="ieHexE"></span></div>
+      <div class="nfield"><label for="ieDec">liczba (dziesiętnie)</label><input id="ieDec" aria-describedby="ieDecE" type="text" inputmode="decimal" autocomplete="off" spellcheck="false"><span class="err" id="ieDecE" role="status"></span></div>
+      <div class="nfield"><label for="ieHex">bity szesnastkowo</label><input id="ieHex" aria-describedby="ieHexE" type="text" autocomplete="off" spellcheck="false"><span class="err" id="ieHexE" role="status"></span></div>
     </div>
     <div class="iebity" id="ieBity" aria-label="Bity liczby — kliknij, aby przełączyć"></div>
     <div class="legend"><span><i style="background: var(--s2)"></i>znak</span><span><i style="background: var(--s1)"></i>cecha (z nadmiarem)</span><span><i style="background: var(--good)"></i>mantysa (bez ukrytej jedynki)</span></div>
@@ -1112,6 +1165,24 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
     <h3>Dlaczego 0.1 + 0.2 ≠ 0.3</h3>
     <div class="scroll-x"><table class="t" id="ieSuma"></table></div>
     <p class="small muted" id="ieSumaOpis" style="margin-top:8px"></p>
+  </div>
+
+  <div class="card">
+    <h3>Sprawdź się: odczytaj słowo</h3>
+    <p class="small muted">Te same zasady w formacie zabawkowym z wykładu: bit znaku <span class="mono">s</span>, 3 bity cechy z nadmiarem 3 i 4 bity mantysy po przecinku. Wartość to (−1)ˢ · m · 2ᶜ.</p>
+    <div class="qtask" id="odQ"></div>
+    <div class="nfields" style="margin-top:10px">
+      <div class="nfield"><label for="odC">cecha c (po odjęciu nadmiaru)</label><input id="odC" type="text" autocomplete="off" spellcheck="false" aria-describedby="odCe"><span class="err" id="odCe" role="status"></span></div>
+      <div class="nfield"><label for="odM">mantysa m (dziesiętnie)</label><input id="odM" type="text" autocomplete="off" spellcheck="false" aria-describedby="odMe"><span class="err" id="odMe" role="status"></span></div>
+      <div class="nfield"><label for="odL">wartość liczby</label><input id="odL" type="text" autocomplete="off" spellcheck="false" aria-describedby="odLe"><span class="err" id="odLe" role="status"></span></div>
+    </div>
+    <div class="row" style="margin-top:8px">
+      <button class="btn" id="odCheck">Sprawdź</button>
+      <button class="btn ghost" id="odNew">Nowe słowo</button>
+      <button class="btn ghost" id="odShow" hidden>Pokaż rozwiązanie</button>
+    </div>
+    <div class="qfb" id="odFb" aria-live="polite" style="margin-top:8px"></div>
+    <p class="small muted">Możesz wpisać ułamek dziesiętny (1,25) albo zwykły (5/4).</p>
   </div>
 
   <div class="think">
@@ -1127,7 +1198,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
       </li>
       <li>Ustaw same zera w cesze i jedynkę na ostatnim bicie mantysy. Ile to jest i dlaczego ta liczba nie ma ukrytej jedynki?
         <details class="odp"><summary>Wskazówka</summary><div>Cecha 0 oznacza w IEEE 754 liczby zdenormalizowane. Jaki jest wtedy wykładnik?</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>To 2⁻¹⁴⁹ ≈ 1,4 · 10⁻⁴⁵, najmniejsza dodatnia liczba float. Przy cesze 0 liczba jest zdenormalizowana: mantysa jest odczytywana jako 0,mmm…, a nie 1,mmm…. Dzięki temu da się zapisać zero i liczby bliższe zeru niż najmniejsza znormalizowana, a odstępy przy zerze nie mają „dziury”.</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>To 2⁻¹⁴⁹ ≈ 1,4 · 10⁻⁴⁵, najmniejsza dodatnia liczba float. Przy cesze 0 liczba jest zdenormalizowana: mantysa jest odczytywana jako 0,f zamiast 1,f (f to bity mantysy). Dzięki temu da się zapisać zero i liczby bliższe zeru niż najmniejsza znormalizowana, a odstępy przy zerze nie mają „dziury”.</div></details>
       </li>
       <li>W tabeli „0.1 + 0.2” suma różni się od 0.3 o ile kroków? Czy <span class="mono">math.isclose(0.1 + 0.2, 0.3)</span> powinno dać <span class="mono">True</span>?
         <details class="odp"><summary>Wskazówka</summary><div>Porównaj w tabeli bity sumy i bity 0.3, najpierw dla float, potem dla double.</div></details>
@@ -1212,7 +1283,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 
   <div class="card">
     <h3>Detektyw kodowań</h3>
-    <p class="small muted">Ktoś zapisał tekst w jednym kodowaniu, a program odczytał go w innym. Co się stało?</p>
+    <p class="small muted">Ktoś zapisał tekst w jednym kodowaniu, a program odczytał go w innym. Odgadnij słowo i sprawdź swój domysł w „Fabryce krzaczków” wyżej.</p>
     <div class="quiz">
       <div class="qtask" id="dtQ"></div>
       <div class="row" id="dtOpcje"></div>
@@ -1939,8 +2010,9 @@ const Quiz = (() => {
   }
   function sprawdz() {
     if (!z || zaliczone) return;
-    const odp = norm($('#pzA').value, z.z2); if (!odp) return;
-    const r = parsuj(odp, z.z2); const fb = $('#pzFb'); fb.innerHTML = '';
+    const odp = norm($('#pzA').value, z.z2); const fb = $('#pzFb'); fb.innerHTML = '';
+    if (!odp) { fb.className = 'qfb bad'; fb.textContent = 'Najpierw wpisz odpowiedź.'; return; }
+    const r = parsuj(odp, z.z2);
     if (r.err) { fb.className = 'qfb bad'; fb.textContent = r.err; return; }
     if (r.v === z.v) {
       zaliczone = true; ok++; $('#pzOk').textContent = ok;
@@ -2033,7 +2105,7 @@ const Grupy = (() => {
     const p = P(); const fb = $('#grFb2'); fb.innerHTML = '';
     let t = $('#grWynik').value.trim().replace(/[\s_]/g, '').toUpperCase();
     const pref = p === 16 ? '0X' : '0O'; if (t.startsWith(pref)) t = t.slice(2);
-    t = t.replace(/^0+(?=.)/, ''); if (!t) return;
+    t = t.replace(/^0+(?=.)/, ''); if (!t) { fb.className = 'qfb bad'; fb.textContent = 'Najpierw wpisz odpowiedź.'; return; }
     const r = parsuj(t, p);
     if (r.err) { fb.className = 'qfb bad'; fb.textContent = r.err; return; }
     const v = parseInt(s, 2), dobra = naP(v, p);
@@ -2385,6 +2457,8 @@ const JednoSlowo = (() => {
       let hint = 'Jeszcze nie.';
       if (k === 'D' && msb && u === v.Z) hint = 'To odczyt jak w ZM. W U2 najstarszy bit to −128, a reszta dodaje się normalnie.';
       else if (k === 'D' && msb && u === -(255 - w)) hint = 'To odczyt jak w U1. W U2 po odwróceniu bitów trzeba jeszcze dodać 1.';
+      else if (k === 'D' && msb && u === v.U) hint = 'To odczyt bez znaku. W U2 najstarszy bit ma wagę −128.';
+      else if (k === 'D' && msb && u === -v.D) hint = 'Dobra wartość, zgubiony minus.';
       else if (k === 'Z' && msb && u === v.D) hint = 'To odczyt jak w U2. W ZM najstarszy bit to tylko znak, a moduł to pozostałe 7 bitów.';
       else if (k === 'B' && u === 127 - w) hint = 'Odwrotnie: liczba = wartość słowa − 127.';
       else if (k === 'B' && u === w + 127) hint = 'Nadmiar się odejmuje, a nie dodaje: liczba = wartość słowa − 127.';
@@ -2405,14 +2479,50 @@ const JednoSlowo = (() => {
   return { init };
 })();
 
+/* ─────────── 3c. Zapisz liczbę ujemną w U2 ─────────── */
+const ZapisU2 = (() => {
+  let n = 0, proby = 0, koniec = false;
+  const b8 = (x) => (x & 255).toString(2).padStart(8, '0');
+  const ladnie = (t) => t.replace(/(....)(....)/, '$1 $2');
+  const droga = () => `${n} = ${ladnie(b8(n))}, po odwróceniu bitów ${ladnie(b8(~n))}, po dodaniu 1 ${ladnie(b8(-n))}`;
+  function nowa(x) {
+    const st = n; do { n = x ?? 3 + Math.floor(Math.random() * 124); } while (x == null && (n === st || n === 20 || n === 64));   // −64 wygląda tak samo w ZM
+    proby = 0; koniec = false;
+    $('#znQ').replaceChildren('Zapisz ', h('span', { class: 'mono', text: '−' + n }), ' w 8-bitowym kodzie U2.');
+    $('#znA').value = ''; $('#znFb').className = 'qfb'; $('#znFb').textContent = ''; $('#znShow').hidden = true;
+  }
+  function sprawdz() {
+    if (koniec) return;
+    const t = $('#znA').value.replace(/[\s_]/g, ''), fb = $('#znFb');
+    const zle = (a, b, pul) => { fb.className = 'qfb bad' + (pul ? ' pul' : ''); fb.replaceChildren(a, h('span', { class: 'hint', text: b })); };
+    if (!t) { fb.className = 'qfb bad'; fb.textContent = 'Najpierw wpisz odpowiedź.'; return; }
+    if (!/^[01]{8}$/.test(t)) return zle('Potrzeba dokładnie 8 bitów.', /^[01]+$/.test(t) ? `Masz ich ${t.length}. Zera z lewej też się liczą.` : 'Używaj tylko cyfr 0 i 1.');
+    if (t === b8(-n)) { koniec = true; fb.className = 'qfb good'; fb.textContent = `Dobrze: ${droga()}.`; $('#znShow').hidden = true; return; }
+    proby++; if (proby >= 2) $('#znShow').hidden = false;
+    const w = parseInt(t, 2);
+    if (w === (128 | n)) return zle('Jeszcze nie.', 'To zapis znak–moduł (ZM): bit znaku i zwykły zapis liczby. W U2 trzeba odwrócić bity i dodać 1.', true);
+    if (t === b8(~n)) return zle('Jeszcze nie.', 'Bity są odwrócone, brakuje ostatniego kroku. Dodaj 1.', true);
+    if (w === n) return zle('Jeszcze nie.', `To zapis +${n}. Teraz odwróć wszystkie bity i dodaj 1.`);
+    zle('Jeszcze nie.', `Twoje słowo oznacza w U2 ${w & 128 ? '−' + (256 - w) : w}. Zacznij od zapisu +${n} na 8 bitach, odwróć bity i dodaj 1.`);
+  }
+  function init() {
+    $('#znCheck').addEventListener('click', sprawdz);
+    $('#znA').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); koniec ? nowa() : sprawdz(); } });
+    $('#znNew').addEventListener('click', () => nowa());
+    $('#znShow').addEventListener('click', () => { koniec = true; $('#znFb').className = 'qfb'; $('#znFb').textContent = `Rozwiązanie: ${droga()}.`; $('#znShow').hidden = true; });
+    nowa(37);
+  }
+  return { init, liczba: () => n };
+})();
+
 /* ═════════════════════ 4. Mikroskop na oś liczb ═════════════════════ */
 const Os = (() => {
   const fmtD = (x, d = 10) => Number(x).toLocaleString('pl-PL', { maximumFractionDigits: d, useGrouping: false });
-  // format zabawkowy: s eee mmmm, nadmiar 3, ukryta jedynka (tylko dodatnie, bez zera)
+  // format zabawkowy: s eee ffff, nadmiar 3, ukryta jedynka (tylko dodatnie, bez zera)
   const TOY = []; for (let e = 0; e < 8; e++) for (let m = 0; m < 16; m++) TOY.push({ v: (1 + m / 16) * 2 ** (e - 3), e, m });
   const TOYMAX = TOY[TOY.length - 1].v, TOYMIN = TOY[0].v;
   const FIX = { q44: { sc: 16, kmax: 127, nazwa: 'Q4.4', bity: 8 }, q88: { sc: 256, kmax: 32767, nazwa: 'Q8.8', bity: 16 } };
-  let fix = 'q44', lo = 0, hi = 32, x = 9.25;
+  let fix = 'q44', lo = 0, hi = 32, x = 5.3;
 
   function zaokrToy(x) {
     if (x >= TOYMAX + 0.5) return { nad: true }; // połowa odstępu przy maksimum (odstęp 1)
@@ -2499,7 +2609,7 @@ const Os = (() => {
     };
     const ty = zaokrToy(x), tf = zaokrFix(x);
     const kodT = ty.nad ? '' : `0 ${ty.e.toString(2).padStart(3, '0')} ${ty.m.toString(2).padStart(4, '0')}`;
-    const kodF = tf.nad ? '' : (() => { const b = tf.k.toString(2).padStart(f.bity, '0'); return b.slice(0, f.bity / 2) + '.' + b.slice(f.bity / 2); })();
+    const kodF = tf.nad ? '' : (() => { const b = tf.k.toString(2).padStart(f.bity, '0'); return b.slice(0, f.bity / 2) + ',' + b.slice(f.bity / 2); })();
     t.append(h('thead', {}, h('tr', {}, h('th', { text: 'format' }), h('th', { class: 'n', text: 'bity' }), h('th', { class: 'n', text: 'zapis' }), h('th', { class: 'n', text: 'zapisana wartość' }), h('th', { class: 'n', text: 'błąd' }), h('th', { class: 'n', text: 'błąd względny' }), h('th', { class: 'n', text: 'odstęp w okolicy' }))),
       h('tbody', {}, wiersz('zmiennoprzecinkowy', '8', ty, odstepToy(x), kodT), wiersz(f.nazwa, String(f.bity), tf, 1 / f.sc, kodF)));
   }
@@ -2525,6 +2635,24 @@ const Os = (() => {
     for (const p of ['0,1', '9,25', '5,3', '30', '1/3', '0,2']) $('#osPresety').append(h('button', { class: 'btn ghost small', type: 'button', text: p, onclick: () => { $('#osX').value = p; wpis(); } }));
     $('#osX').addEventListener('input', wpis);
     rysuj(); tabela();
+    przewidz('1', [
+      ['9', true, 'Liczba 9,25 to 1,00101₂ · 2³, a w formacie są tylko 4 bity po przecinku. Leży dokładnie w połowie między 9 a 9,5. Przy remisie wygrywa liczba z parzystą ostatnią cyfrą mantysy, czyli 9.', ['Pokaż 9,25 na osi', '9,25', 8, 10]],
+      ['9,25', false, '9,25 to 1,00101₂ · 2³. Po przecinku jest 5 bitów, a format mieści 4. Jakie liczby tego formatu leżą najbliżej?'],
+      ['9,5', false, 'Blisko: 9,5 jest tak samo daleko jak 9. O remisie decyduje ostatnia cyfra mantysy. Która z tych liczb ma tam zero: 9 = 1,0010₂ · 2³ czy 9,5 = 1,0011₂ · 2³?']]);
+    przewidz('2', [
+      ['przy 3', false, 'Między 2 a 4 mieści się 16 liczb formatu i między 16 a 32 też 16. W którym z tych przedziałów stoją rzadziej?'],
+      ['przy 20', true, 'Przy 3 odstęp wynosi 1/8, a przy 20 już 1. W każdym przedziale od 2ᶜ do 2ᶜ⁺¹ jest 16 liczb, więc w szerszym przedziale stoją rzadziej.', ['Pokaż okolice 20 na osi', '20', 16, 32]],
+      ['wszędzie taki sam', false, 'Tak jest w zapisie stałoprzecinkowym. Tu przecinek się przesuwa: między 2 a 4 mieści się 16 liczb i między 16 a 32 też 16.']]);
+  }
+  /** Pytanie przed obejrzeniem osi: odpowiedzi [napis, czy dobra, komentarz, [przycisk, x, od, do]]. */
+  function przewidz(nr, odp) {
+    const fb = $('#opF' + nr);
+    for (const [nap, dobra, kom, pokaz] of odp) $('#opO' + nr).append(h('button', { class: 'btn ghost', type: 'button', 'aria-pressed': 'false', text: nap, onclick: (e) => {
+      for (const b of $$('#opO' + nr + ' button')) b.setAttribute('aria-pressed', String(b === e.currentTarget));
+      fb.className = 'qfb ' + (dobra ? 'good' : 'bad');
+      fb.replaceChildren(dobra ? 'Tak.' : 'Nie.', h('span', { class: 'hint', text: kom }));
+      if (pokaz) fb.append(h('button', { class: 'btn ghost small', type: 'button', text: pokaz[0], onclick: () => { $('#osX').value = pokaz[1]; wpis(); okno(pokaz[2], pokaz[3]); $('#osOs').scrollIntoView({ behavior: 'smooth', block: 'center' }); } }));
+    } }));
   }
   return { init, wejscie: () => rysuj() };
 })();
@@ -2711,7 +2839,12 @@ const IEEE = (() => {
       : `Suma różni się od zapisanego 0.3 o ${Math.abs(d)} ${Math.abs(d) === 1 ? 'krok' : 'kroki'} (sąsiednia liczba formatu). Dlatego w double 0.1 + 0.2 == 0.3 daje False, a math.isclose daje True.`;
   }
   function init() {
-    for (const b of $$('#ieF button')) b.addEventListener('click', () => { ustawF(+b.dataset.f); notka(''); rysuj(); });
+    for (const b of $$('#ieF button')) b.addEventListener('click', () => {
+      const v = naLiczbe(raw), t = f === 32 && b.dataset.f === '64' && Number.isFinite(v) ? najkrotszy(v) : '', tp = t.replace('.', ',').replace('-', '−');
+      ustawF(+b.dataset.f);
+      notka(t && t !== '−0' && Number(t) !== v ? `To ${tp} zaokrąglone wcześniej do float. Zgubionych cyfr double już nie odzyska. ${t === '0.1' ? 'Kliknij „0,1”' : `Wpisz ${tp} jeszcze raz`}, żeby zapisać tę liczbę od razu w double.` : '');
+      rysuj();
+    });
     $('#ieNext').addEventListener('click', () => { const n = sasiad(1); if (n != null) { raw = n; notka(''); rysuj(); } });
     $('#iePrev').addEventListener('click', () => { const n = sasiad(-1); if (n != null) { raw = n; notka(''); rysuj(); } });
     $('#ieDec').addEventListener('change', wpisDec);
@@ -2723,6 +2856,52 @@ const IEEE = (() => {
   return { init };
 })();
 
+
+/* ─────────── 5b. Odczytaj słowo formatu zabawkowego ─────────── */
+const Odczyt = (() => {
+  let w = null, proby = 0, koniec = false;
+  const nb = (x) => String(x).replace('.', ',').replace('-', '−');
+  const slowo = (q) => `${q.s} ${q.e.toString(2).padStart(3, '0')} ${q.f.toString(2).padStart(4, '0')}`;
+  const wart = (q) => { const c = q.e - 3, m = 1 + q.f / 16; return { c, m, L: (q.s ? -1 : 1) * m * 2 ** c }; };
+  const liczba = (t) => {
+    t = t.trim().replace(/\s/g, '').replace(/−/g, '-').replace(',', '.'); if (!t) return null;
+    const u = /^(-?\d+)\/(\d+)$/.exec(t); if (u) return Number(u[1]) / Number(u[2]);
+    return /^[+-]?(\d+\.?\d*|\.\d+)$/.test(t) ? Number(t) : NaN;
+  };
+  function nowe(q) {
+    const st = w && slowo(w);
+    do { w = q || { s: Math.random() < .5 ? 1 : 0, e: Math.floor(Math.random() * 8), f: 2 * Math.floor(Math.random() * 8) }; } while (!q && (slowo(w) === st || slowo(w) === '0 101 1000' || w.e === 3));
+    proby = 0; koniec = false;
+    $('#odQ').replaceChildren('Słowo: ', h('span', { class: 'mono', text: slowo(w) }));
+    for (const k of 'CML') { $('#od' + k).value = ''; $('#od' + k).classList.remove('zly'); $('#od' + k + 'e').textContent = ''; }
+    $('#odFb').className = 'qfb'; $('#odFb').textContent = ''; $('#odShow').hidden = true;
+  }
+  const rozw = () => { const { c, m, L } = wart(w), b = w.f.toString(2).padStart(4, '0'); return `c = ${w.e} − 3 = ${nb(c)}, m = 1,${b}₂ = ${nb(m)}, wartość: ${w.s ? '−' : ''}${nb(m)} · 2^${c < 0 ? `(${nb(c)})` : c} = ${nb(L)}`; };
+  function sprawdz() {
+    if (koniec) return;
+    const d = wart(w), C = liczba($('#odC').value), M = liczba($('#odM').value), L = liczba($('#odL').value), fb = $('#odFb');
+    if (C === null && M === null && L === null) { fb.className = 'qfb bad'; fb.textContent = 'Najpierw wpisz odpowiedź.'; return; }
+    const ust = (k, t) => { $('#od' + k + 'e').textContent = t; $('#od' + k).classList.toggle('zly', !!t); };
+    const rowne = (a, b) => Math.abs(a - b) < 1e-9, zle = 'Wpisz liczbę, np. −2, 1,25 albo 5/4.';
+    ust('C', C === null || rowne(C, d.c) ? '' : Number.isNaN(C) ? zle : C === w.e ? 'To zapisana cecha. Odejmij jeszcze nadmiar 3.' : C === w.e + 3 ? 'Przy odczycie nadmiar się odejmuje.' : `Odczytaj bity ${w.e.toString(2).padStart(3, '0')} jako liczbę i odejmij 3.`);
+    const dwM = Number('1.' + w.f.toString(2).padStart(4, '0'));
+    ust('M', M === null || rowne(M, d.m) ? '' : Number.isNaN(M) ? zle : rowne(M, w.f / 16) ? 'Brakuje ukrytej jedynki: mantysa to 1,…, a zapisane bity stoją po przecinku.' : rowne(M, dwM) ? 'To zapis dwójkowy. Zamień go na dziesiętny: bity po przecinku ważą 1/2, 1/4, 1/8 i 1/16.' : M === w.f ? 'Te bity stoją po przecinku, więc ważą 1/2, 1/4, 1/8 i 1/16. Dodaj jeszcze ukrytą jedynkę.' : 'Zapisane bity po przecinku ważą 1/2, 1/4, 1/8 i 1/16. Dodaj do nich ukrytą jedynkę.');
+    const a = Math.abs(d.L), zn = w.s ? -1 : 1, x = Math.abs(L);
+    ust('L', L === null || rowne(L, d.L) ? '' : Number.isNaN(L) ? zle : rowne(L, -d.L) ? (w.s ? 'Dobra wartość, zgubiony minus: bit znaku to 1.' : 'Bit znaku to 0, więc liczba jest dodatnia.')
+      : rowne(x, d.m * 2 ** w.e) ? 'Nieodjęty nadmiar: wykładnik to zapisana cecha minus 3.' : rowne(x, w.f / 16 * 2 ** d.c) ? 'Zapomniana ukryta jedynka: mantysa to 1,…' : C !== null && M !== null && rowne(x, Math.abs(M) * 2 ** C) ? 'Wartość pasuje do Twojej cechy i mantysy. Popraw najpierw te pola.' : 'Pomnóż mantysę przez 2 do potęgi c i ustaw znak.');
+    const ok = [[C, d.c], [M, d.m], [L, d.L]].filter(([p, q]) => p !== null && rowne(p, q)).length;
+    if (ok === 3) { koniec = true; fb.className = 'qfb good'; fb.textContent = `Dobrze: ${rozw()}.`; $('#odShow').hidden = true; return; }
+    proby++; if (proby >= 2) $('#odShow').hidden = false;
+    fb.className = 'qfb'; fb.textContent = `Dobrze: ${ok} z 3.`;
+  }
+  function init() {
+    $('#odCheck').addEventListener('click', sprawdz); $('#odNew').addEventListener('click', () => nowe());
+    for (const k of 'CML') $('#od' + k).addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); koniec ? nowe() : sprawdz(); } });
+    $('#odShow').addEventListener('click', () => { koniec = true; $('#odFb').className = 'qfb'; $('#odFb').textContent = `Rozwiązanie: ${rozw()}.`; $('#odShow').hidden = true; });
+    nowe();
+  }
+  return { init, slowo: () => w };
+})();
 
 /* ═════════════════════ 6. Rentgen tekstu ═════════════════════ */
 const Tekst = (() => {
@@ -2865,8 +3044,8 @@ const Tekst = (() => {
   }
   function sprawdz() {
     if (!zn || zal) return;
-    const r = parsujBajty($('#u8A').value); if (!r) return;
-    const fb = $('#u8Fb'); fb.innerHTML = '';
+    const r = parsujBajty($('#u8A').value); const fb = $('#u8Fb'); fb.innerHTML = '';
+    if (!r) { fb.className = 'qfb bad'; fb.textContent = 'Najpierw wpisz odpowiedź.'; return; }
     const cp0 = zn.codePointAt(0);
     if (r.t !== undefined && r.t.replace(/^0+/, '') === cp0.toString(16).toUpperCase() && cp0 >= 0x80) {
       proby++; fb.className = 'qfb bad pul'; fb.append('Pułapka!', h('span', { class: 'hint', text: diagnoza([], [0, 0], cp0, true) })); return;
@@ -2943,17 +3122,22 @@ const Tekst = (() => {
       p = PARY[Math.floor(Math.random() * PARY.length)];
       wyn = krzak(s, p[0], p[1]);
       if (wyn === s) continue;
+      if (p[1] !== 'utf8' && wyn.includes('�')) continue;   // � ma zawsze znaczyć to samo: nieudany odczyt jako UTF-8
       // dystraktory dają inny wynik dla tego słowa
       const inne = PARY.filter((q) => (q[0] !== p[0] || q[1] !== p[1]) && krzak(s, q[0], q[1]) !== wyn);
       if (inne.length < 3) continue;
       // preferuj dystraktory z tym samym kodowaniem zapisu albo odczytu (wiarygodne)
       inne.sort(() => Math.random() - 0.5).sort((a, b) => ((b[0] === p[0] || b[1] === p[1]) - (a[0] === p[0] || a[1] === p[1])));
-      opcje = [p, ...inne.slice(0, 3)].sort(() => Math.random() - 0.5);
+      // odczyt jako UTF-8 tylko w jednej odpowiedzi, bo dwóch takich nie da się rozróżnić po znakach �
+      let u8 = p[1] === 'utf8' ? 1 : 0;
+      const wybrane = inne.filter((q) => q[1] !== 'utf8' || u8++ === 0).slice(0, 3);
+      if (wybrane.length < 3) continue;
+      opcje = [p, ...wybrane].sort(() => Math.random() - 0.5);
       break;
     }
     dt = { s, p, wyn, opcje, proby: 0, kon: false }; dile++;
     const q = $('#dtQ'); q.innerHTML = '';
-    q.append('Na ekranie widać: ', h('br'), h('span', { class: 'dtnapis' }, pokazNapis(wyn)), h('br'), 'Jakie słowo ktoś zapisał i jaka pomyłka do tego doprowadziła?');
+    q.append('Na ekranie widać: ', h('br'), h('span', { class: 'dtnapis' }, pokazNapis(wyn)), h('br'), 'Jaka pomyłka do tego doprowadziła?');
     const o = $('#dtOpcje'); o.innerHTML = '';
     for (const op of opcje) o.append(h('button', { class: 'btn ghost', type: 'button', text: `zapis ${ENC[op[0]]} → odczyt ${ENC[op[1]]}`, onclick: (e) => dWybierz(op, e.currentTarget) }));
     $('#dtFb').className = 'qfb'; $('#dtFb').textContent = '';
@@ -2970,8 +3154,13 @@ const Tekst = (() => {
       return;
     }
     dt.proby++; btn.disabled = true; fb.className = 'qfb bad';
+    if (dt.proby === 1) {
+      fb.append('Nie.', h('span', { class: 'hint', text: dt.wyn.includes('�') ? 'Znak � pojawia się, gdy program czyta jako UTF-8 bajty, które nie są poprawnym UTF-8.' : 'Policz obce znaki obok siebie. Z jednej polskiej litery w UTF-8 powstają zwykle dwa, a przy pomyłce między kodowaniami jednobajtowymi tylko jeden.' }),
+        h('span', { class: 'hint', text: 'Odgadnij słowo, wpisz je w „Fabryce krzaczków” wyżej i sprawdź, która para kodowań daje taki napis.' }));
+      return;
+    }
     const daje = krzak(dt.s, op[0], op[1]);
-    fb.append('Nie. ', h('span', { class: 'hint' }, `Gdyby „${dt.s}” zapisano w ${ENC[op[0]]} i odczytano jako ${ENC[op[1]]}, na ekranie byłoby: `, pokazNapis(daje), '. Wskazówka: z jednej litery UTF-8 powstają zwykle dwa obce znaki, a pomyłka między kodowaniami jednobajtowymi zamienia literę na jeden znak.'));
+    fb.append('Nie. ', h('span', { class: 'hint' }, `Gdyby „${dt.s}” zapisano w ${ENC[op[0]]} i odczytano jako ${ENC[op[1]]}, na ekranie byłoby: `, pokazNapis(daje), '.'));
   }
 
   function init() {
@@ -3682,6 +3871,8 @@ const Kultury = (() => {
     if (n === cel) { F.classList.add('ok'); F.textContent = `Dobrze: ${rozpisz(c, p)} = ${fmtInt(cel)}.`; }
     else if (n === c.reduce((a, b) => a * 10 + b, 0) || n === Number(c.join(''))) F.textContent = `Cyfry się zgadzają, ale miejsca ważą tu ${p}, a nie 10.`;
     else if (n === c.reduce((a, b) => a + b, 0)) F.textContent = `To suma cyfr. Pierwsza cyfra liczy się po ${p}.`;
+    else if (Math.floor(n / p) === c[0]) F.textContent = `Jeszcze nie. Pierwsza cyfra jest odczytana dobrze. Policz jeszcze raz jedności w ostatniej.`;
+    else if (n % p === c[1]) F.textContent = `Jeszcze nie. Jedności są odczytane dobrze. Sprawdź pierwszą cyfrę: liczy się po ${p}.`;
     else F.textContent = `Jeszcze nie. Pierwsza cyfra to ${c[0]}. Ile razy trzeba ją policzyć?`;
   }
 
@@ -3706,13 +3897,14 @@ function nawiguj() {
   const v = WIDOKI.includes(location.hash.slice(1).split(':')[0]) ? location.hash.slice(1).split(':')[0] : 'start';
   for (const w of WIDOKI) $('#v-' + w).hidden = w !== v;
   for (const a of $$('.tabs a')) a.setAttribute('aria-current', a.getAttribute('href') === '#' + v ? 'page' : 'false');
+  const zak = $('.tabs a[aria-current="page"]'); if (zak) { const pas = zak.parentElement; pas.scrollLeft = zak.offsetLeft - pas.offsetLeft - (pas.clientWidth - zak.offsetWidth) / 2; }
   if (biezacy !== v && MODULY[biezacy] && MODULY[biezacy].wyjscie) MODULY[biezacy].wyjscie();
   if (MODULY[v] && MODULY[v].wejscie) MODULY[v].wejscie();
   if (biezacy !== null) window.scrollTo(0, 0);
   biezacy = v;
   document.title = { mapa: 'Mapa pojęć · W3', start: 'Wykład 3 · ćwiczenia', pozycyjny: 'Jedna liczba, cztery zapisy · W3', grupy: 'Grupuj od prawej · W3', u2: 'Licznik U2 · W3', os: 'Mikroskop na oś liczb · W3', ieee: 'Rentgen IEEE 754 · W3', tekst: 'Rentgen tekstu · W3', dzwiek: 'Dźwięk w liczbach · W3', prog: 'Ile bitów słyszysz? · W3', mora: 'Mora w obrazie i dźwięku · W3', potencjometr: 'Potencjometr · W3', kultury: 'Jak liczyli inni · W3' }[v];
 }
-Pozycyjny.init(); Grupy.init(); U2.init(); JednoSlowo.init(); Os.init(); IEEE.init(); Tekst.init(); Dzwiek.init(); Prog.init(); Mora.init(); Potencjometr.init(); Kultury.init();
+Pozycyjny.init(); Grupy.init(); U2.init(); JednoSlowo.init(); ZapisU2.init(); Os.init(); IEEE.init(); Odczyt.init(); Tekst.init(); Dzwiek.init(); Prog.init(); Mora.init(); Potencjometr.init(); Kultury.init();
 let resizeT = null, szer = window.innerWidth;
 window.addEventListener('resize', () => { clearTimeout(resizeT); resizeT = setTimeout(() => { if (biezacy === 'os') Os.wejscie(); if (window.innerWidth !== szer) { szer = window.innerWidth; if (biezacy === 'dzwiek') Dzwiek.wejscie(); if (biezacy === 'prog') Prog.wejscie(); } }, 150); });
 window.addEventListener('hashchange', nawiguj);
@@ -3990,7 +4182,7 @@ nawiguj();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(rysuj);
   }
   init();
-})({"pdf": "slajdy/W03.pdf", "slajdy": {"6": "Ta sama liczba, różne zapisy", "7": "Dlaczego komputer liczy dwójkowo?", "9": "Z dziesiętnego na dwójkowy: dzielenie przez 2", "10": "Z dwójkowego na dziesiętny: schemat Hornera", "11": "Ósemkowy i szesnastkowy: grupowanie bitów", "12": "Przypomnienie z W1: kawałki Millera", "13": "Mini-zadanie: szesnastkowy w praktyce", "15": "Pierwszy pomysł: znak i moduł (ZM)", "16": "Kod uzupełnień do dwóch (U2)", "17": "Negacja i dodawanie w U2", "18": "Nadmiar: gdy wynik nie mieści się w słowie", "19": "Cztery kody na jednym obrazku (8 bitów)", "21": "Jedno słowo — cztery liczby", "26": "Od notacji naukowej do zmiennego przecinka", "28": "Liczby zmiennoprzecinkowe mają „luki”", "29": "Logarytmiczna oś liczb w głowie", "30": "Standard IEEE 754", "31": "IEEE 754 w praktyce: odczyt i zapis", "33": "Rozwiązanie zagadki: 0.1 + 0.2", "36": "ASCII: 128 znaków, 7 bitów", "37": "Ósmy bit: każdy region po swojemu", "38": "Unicode: jeden numer dla każdego znaku", "39": "UTF-8: od 1 do 4 bajtów na znak", "40": "Częste błędy przy tekście", "41": "Mini-zadanie: bajty i litery"}, "mod": {"grupy": "Grupuj od prawej", "ieee": "Rentgen IEEE 754", "os": "Mikroskop na oś liczb", "pozycyjny": "Jedna liczba, cztery zapisy", "tekst": "Rentgen tekstu", "u2": "Licznik U2"}, "korzen": "slowo", "puste": ["dwojkowy", "hex", "u2", "nadmiar", "luki", "utf8"], "W": {"slowo": {"x": 500, "y": 45, "l": ["Słowo", "(ciąg bitów)"], "r": ["slowo", "bit"], "slajdy": [21], "mod": ["u2"], "def": "Ciąg bitów w pamięci nie ma znaczenia sam w sobie. Znaczenie nadaje umowa o kodzie: to samo słowo bywa liczbą bez znaku, liczbą w U2, ułamkiem albo znakiem.", "ks": ["p19"]}, "zapis": {"x": 150, "y": 170, "l": ["Zapis pozycyjny"], "r": ["pozycyjn"], "slajdy": [6], "mod": ["pozycyjny"], "def": "Wartość cyfry zależy od jej pozycji: cyfra razy potęga podstawy, np. 101₂ = 1·4 + 0·2 + 1·1 = 5.", "ks": ["p6"]}, "dwojkowy": {"x": 150, "y": 300, "l": ["System dwójkowy"], "r": ["dwojkow", "binarn"], "slajdy": [7, 9, 10], "mod": ["pozycyjny"], "def": "Podstawa 2, cyfry 0 i 1. Komputer liczy dwójkowo, bo elementy dwustanowe są proste i odporne na zakłócenia. Zamiana: dzielenie przez 2 albo schemat Hornera.", "ks": ["p7", "pb1"]}, "hex": {"x": 150, "y": 430, "l": ["System", "szesnastkowy"], "r": ["szesnast", "heks", "hex"], "slajdy": [11, 13], "mod": ["grupy"], "def": "Każda cyfra szesnastkowa to 4 bity, grupowane od prawej: 1010 1111₂ = AF₁₆. To ten sam zapis dwójkowy, tylko wygodniejszy dla człowieka.", "ks": ["p11"]}, "kawalki": {"x": 150, "y": 555, "l": ["Kawałki Millera", "(W1)"], "r": ["kawal", "miller", "porcj"], "slajdy": [12], "mod": ["grupy"], "def": "Grupowanie bitów po 4 zmniejsza liczbę porcji do zapamiętania, tak jak kawałki w pamięci krótkotrwałej (W1).", "ks": ["p12"]}, "zm": {"x": 330, "y": 300, "l": ["Znak i moduł", "(ZM)"], "r": ["znak i modul", "zm"], "slajdy": [15], "mod": ["u2"], "def": "Pierwszy bit to znak, reszta to moduł. Ma dwa zera (+0 i −0) i wymaga osobnych reguł dodawania, dlatego w procesorach go nie używamy.", "ks": ["p15"]}, "u2": {"x": 600, "y": 300, "l": ["Kod U2"], "r": ["u2", "uzupelnien do dwoch", "uzupelnien"], "slajdy": [16, 17, 19], "mod": ["u2"], "def": "Najstarszy bit ma wagę ujemną (−2ⁿ⁻¹). Jedno zero i ten sam sumator dla liczb dodatnich i ujemnych. Negacja: odwróć bity i dodaj 1.", "ks": ["p16"]}, "nadmiar": {"x": 600, "y": 430, "l": ["Nadmiar", "(overflow)"], "r": ["nadmiar", "overflow", "przepeln"], "nie": ["kod z", "bias"], "slajdy": [18], "mod": ["u2"], "def": "Wynik nie mieści się w słowie i „przewija się” na drugi koniec zakresu, np. w 8 bitach U2: 127 + 1 = −128.", "ks": ["p18", "pb5"]}, "zmienny": {"x": 860, "y": 170, "l": ["Zmienny przecinek", "(IEEE 754)"], "r": ["zmienn", "ieee", "float"], "slajdy": [26, 30, 31], "mod": ["ieee"], "def": "Znak, cecha zapisana z nadmiarem i mantysa z ukrytą jedynką — jak notacja naukowa w systemie dwójkowym. Ogromny zakres, ale stała liczba cyfr znaczących.", "ks": ["p26"]}, "luki": {"x": 860, "y": 300, "l": ["Luki między", "liczbami"], "r": ["luki", "luka", "luk ", "zaokragl", "dokladn", "precyzj"], "slajdy": [28, 29, 33], "mod": ["os"], "def": "Liczby zmiennoprzecinkowe są gęste przy zerze i rzadkie daleko od niego. Dlatego 0.1 + 0.2 ≠ 0.3: porównuj z tolerancją względną.", "ks": ["p28", "pb3"]}, "unicode": {"x": 420, "y": 430, "l": ["Unicode"], "r": ["unicode", "unikod"], "slajdy": [38], "mod": ["tekst"], "def": "Jeden numer (punkt kodowy) dla każdego znaku ze wszystkich pism, np. „ą” to U+0105.", "ks": ["p38"]}, "utf8": {"x": 420, "y": 555, "l": ["UTF-8"], "r": ["utf"], "slajdy": [39, 40, 41], "mod": ["tekst"], "def": "Zapisuje numery Unicode w 1–4 bajtach; znaki ASCII zajmują 1 bajt. „Krzaczki” to bajty odczytane według innej umowy.", "ks": ["p39", "pb7"]}, "ascii": {"x": 700, "y": 555, "l": ["ASCII", "(7 bitów)"], "r": ["ascii"], "slajdy": [36, 37], "mod": ["tekst"], "def": "128 znaków zapisanych w 7 bitach: litery łacińskie, cyfry, znaki przestankowe i sterujące. Ósmy bit każdy region wykorzystywał po swojemu.", "ks": ["p36"]}, "probk": {"x": 500, "y": -80, "l": ["Próbkowanie", "(44 100 razy na sekundę)"], "r": ["probkowan"], "ks": ["pb4"], "slajdy": [7], "mod": [], "def": "Pomiar dźwięku w równych odstępach czasu. Jeśli częstotliwość próbkowania jest ponad dwa razy większa od najwyższej częstotliwości w sygnale, próbki wyznaczają cały sygnał."}, "kwant": {"x": 850, "y": -80, "l": ["Kwantyzacja", "(2ᵇ poziomów)"], "r": ["kwantyzac"], "ks": ["pb5"], "slajdy": [7], "mod": [], "def": "Zaokrąglenie próbki do najbliższego z ustalonych poziomów. Tego błędu nie da się cofnąć; każdy dodatkowy bit zmniejsza go dwukrotnie."}, "alias": {"x": 160, "y": -80, "l": ["Aliasing"], "r": ["aliasing"], "ks": ["pb4"], "slajdy": [], "mod": [], "def": "Zbyt wysokie dźwięki dają te same próbki co niższe, więc po pomiarze nie da się ich odróżnić. Dlatego przed próbkowaniem usuwa je filtr.", "poza": true}, "arytm": {"x": 150, "y": 45, "l": ["Dodawanie i mnożenie", "w słupku"], "r": ["arytmetyka dwoj", "dodawanie w slup", "przesunieci"], "rw": ["dodawan", "mnozen", "slupk"], "ks": ["pb1"], "slajdy": [], "mod": [], "def": "Działa jak w systemie dziesiętnym, tylko przeniesienie pojawia się już przy sumie 2. Dopisanie zera na końcu mnoży liczbę przez 2, a mnożenie to przesunięcia i dodawanie.", "poza": true}, "bledy": {"x": 860, "y": 430, "l": ["Błędy zaokrągleń", "w analizie danych"], "r": ["bledy zaokr", "zaokragl"], "ks": ["pb3"], "slajdy": [], "mod": [], "def": "Małe błędy kumulują się przy sumowaniu i rosną, gdy odejmujesz bliskie duże liczby, np. przy naiwnym liczeniu wariancji. Porównuj z tolerancją, nie przez ==.", "poza": true}, "ident": {"x": 890, "y": 690, "l": ["Długie identyfikatory", "zapisuj jako tekst"], "r": ["identyfikator"], "ks": ["pb3"], "slajdy": [], "mod": [], "def": "Typ double dokładnie zapisuje każdą liczbę całkowitą tylko do 2⁵³. Excel zachowuje najwyżej 15 cyfr, a pandas może zamienić kolumnę na float64, więc ostatnie cyfry numeru przepadają.", "poza": true}, "csv": {"x": 420, "y": 690, "l": ["Pliki CSV", "(kodowanie, separator)"], "r": ["csv"], "rw": ["bom", "plik"], "ks": ["pb7"], "slajdy": [], "mod": [], "def": "W pliku CSV nie zapisano, jakiego kodowania użyto. Podawaj je jawnie (utf-8, a dla Excela utf-8-sig) i sprawdzaj separator oraz przecinek dziesiętny.", "poza": true}}, "K": [["zapis", "dwojkowy", "o podstawie 2 to"], ["slowo", "dwojkowy", "to liczba\nw systemie", {"e": [10, 0]}], ["dwojkowy", "hex", "grupy po 4 bity\ndają"], ["hex", "kawalki", "mniej porcji, jak"], ["slowo", "u2", "jako liczba\ncałkowita", {"e": [42, 0]}], ["zm", "u2", "zastąpiony przez", {"t": 0.62, "e": [0, 13]}], ["u2", "nadmiar", "ma ograniczony\nzakres:"], ["slowo", "zmienny", "jako liczba\nniecałkowita", {"e": [0, -14]}], ["zmienny", "luki", "zostawia"], ["slowo", "unicode", "jako numer\nznaku", {"t": 0.42, "e": [-34, 0]}], ["utf8", "unicode", "zapisuje numery\nw 1–4 bajtach", {"e": [-62, 0]}], ["unicode", "ascii", "pierwsze 128\nnumerów to", {"e": [36, -10]}], ["slowo", "probk", "zapisze też dźwięk,\ngdy zrobimy"], ["probk", "kwant", "potem następuje"], ["probk", "alias", "zbyt rzadkie daje"], ["dwojkowy", "arytm", "pozwala na", {"k": -230, "e": [8, 0]}], ["luki", "bledy", "powodują"], ["luki", "ident", "psują też", {"k": -200, "t": 0.8, "e": [-6, 0]}], ["utf8", "csv", "to dobry wybór dla"]], "ksiazka": "skrypt/w03.html", "ksT": {"p19": "Cztery kody liczb całkowitych", "p6": "Ta sama liczba, różne zapisy", "p7": "Dlaczego dwójkowo?", "pb1": "Arytmetyka dwójkowa", "p11": "Ósemkowy i szesnastkowy", "p12": "Szesnastkowy a kawałki Millera", "p15": "Znak i moduł", "p16": "Kod U2", "p18": "Nadmiar", "pb5": "Droga piosenki: poziomy i szum", "p26": "Zmienny przecinek", "p28": "Luki między liczbami", "pb3": "Liczby zmiennoprzecinkowe w analizie danych", "p38": "Unicode", "p39": "UTF-8", "pb7": "Kodowanie w plikach z danymi", "p36": "ASCII", "pb4": "Droga piosenki: od fali do próbek"}, "widok": {"calosc": "0 -125 1000 865", "wyklad": "0 -125 1000 730"}});
+})({"pdf": "slajdy/W03.pdf", "slajdy": {"6": "Ta sama liczba, różne zapisy", "7": "Dlaczego komputer liczy dwójkowo?", "9": "Z dziesiętnego na dwójkowy: dzielenie przez 2", "10": "Z dwójkowego na dziesiętny: schemat Hornera", "11": "Ósemkowy i szesnastkowy: grupowanie bitów", "12": "Przypomnienie z W1: kawałki Millera", "13": "Mini-zadanie: szesnastkowy w praktyce", "15": "Pierwszy pomysł: znak i moduł (ZM)", "16": "Kod uzupełnień do dwóch (U2)", "17": "Negacja i dodawanie w U2", "18": "Nadmiar: gdy wynik nie mieści się w słowie", "19": "Cztery kody na jednym obrazku (8 bitów)", "21": "Jedno słowo — cztery liczby", "26": "Od notacji naukowej do zmiennego przecinka", "28": "Liczby zmiennoprzecinkowe mają „luki”", "29": "Logarytmiczna oś liczb w głowie", "30": "Standard IEEE 754", "31": "IEEE 754 w praktyce: odczyt i zapis", "33": "Rozwiązanie zagadki: 0.1 + 0.2", "36": "ASCII: 128 znaków, 7 bitów", "37": "Ósmy bit: każdy region po swojemu", "38": "Unicode: jeden numer dla każdego znaku", "39": "UTF-8: od 1 do 4 bajtów na znak", "40": "Częste błędy przy tekście", "41": "Mini-zadanie: bajty i litery"}, "mod": {"grupy": "Grupuj od prawej", "ieee": "Rentgen IEEE 754", "os": "Mikroskop na oś liczb", "pozycyjny": "Jedna liczba, cztery zapisy", "tekst": "Rentgen tekstu", "u2": "Licznik U2"}, "korzen": "slowo", "puste": ["dwojkowy", "hex", "u2", "nadmiar", "luki", "utf8"], "W": {"slowo": {"x": 500, "y": 45, "l": ["Słowo", "(ciąg bitów)"], "r": ["slowo", "bit"], "slajdy": [21], "mod": ["u2"], "def": "Ciąg bitów w pamięci nie ma znaczenia sam w sobie. Znaczenie nadaje umowa o kodzie: to samo słowo bywa liczbą bez znaku, liczbą w U2, ułamkiem albo znakiem.", "ks": ["p19"]}, "zapis": {"x": 150, "y": 170, "l": ["Zapis pozycyjny"], "r": ["pozycyjn"], "slajdy": [6], "mod": ["pozycyjny"], "def": "Wartość cyfry zależy od jej pozycji: cyfra razy potęga podstawy, np. 101₂ = 1·4 + 0·2 + 1·1 = 5.", "ks": ["p6"]}, "dwojkowy": {"x": 150, "y": 300, "l": ["System dwójkowy"], "r": ["dwojkow", "binarn"], "slajdy": [7, 9, 10], "mod": ["pozycyjny"], "def": "Podstawa 2, cyfry 0 i 1. Komputer liczy dwójkowo, bo elementy dwustanowe są proste i odporne na zakłócenia. Zamiana: dzielenie przez 2 albo schemat Hornera.", "ks": ["p7", "pb1"]}, "hex": {"x": 150, "y": 430, "l": ["System", "szesnastkowy"], "r": ["szesnast", "heks", "hex"], "slajdy": [11, 13], "mod": ["grupy"], "def": "Każda cyfra szesnastkowa to 4 bity, grupowane od prawej: 1010 1111₂ = AF₁₆. To ten sam zapis dwójkowy, tylko wygodniejszy dla człowieka.", "ks": ["p11"]}, "kawalki": {"x": 150, "y": 555, "l": ["Kawałki Millera", "(W1)"], "r": ["kawal", "miller", "porcj"], "slajdy": [12], "mod": ["grupy"], "def": "Grupowanie bitów po 4 zmniejsza liczbę porcji do zapamiętania, tak jak kawałki w pamięci krótkotrwałej (W1).", "ks": ["p12"]}, "zm": {"x": 330, "y": 300, "l": ["Znak i moduł", "(ZM)"], "r": ["znak i modul", "zm"], "slajdy": [15], "mod": ["u2"], "def": "Pierwszy bit to znak, reszta to moduł. Ma dwa zera (+0 i −0) i wymaga osobnych reguł dodawania, dlatego w procesorach go nie używamy.", "ks": ["p15"]}, "u2": {"x": 600, "y": 300, "l": ["Kod U2"], "r": ["u2", "uzupelnien do dwoch", "uzupelnien"], "slajdy": [16, 17, 19], "mod": ["u2"], "def": "Najstarszy bit ma wagę ujemną (−2ⁿ⁻¹). Jedno zero i ten sam sumator dla liczb dodatnich i ujemnych. Negacja: odwróć bity i dodaj 1.", "ks": ["p16"]}, "nadmiar": {"x": 600, "y": 430, "l": ["Nadmiar", "(overflow)"], "r": ["nadmiar", "overflow", "przepeln"], "nie": ["kod z", "bias"], "slajdy": [18], "mod": ["u2"], "def": "Wynik nie mieści się w słowie i „przewija się” na drugi koniec zakresu, np. w 8 bitach U2: 127 + 1 = −128.", "ks": ["p18", "pb5"]}, "zmienny": {"x": 860, "y": 170, "l": ["Zmienny przecinek", "(IEEE 754)"], "r": ["zmienn", "ieee", "float"], "slajdy": [26, 30, 31], "mod": ["ieee"], "def": "Znak, cecha zapisana z nadmiarem i mantysa z ukrytą jedynką — jak notacja naukowa w systemie dwójkowym. Ogromny zakres, ale stała liczba cyfr znaczących.", "ks": ["p26"]}, "luki": {"x": 860, "y": 300, "l": ["Luki między", "liczbami"], "r": ["luki", "luka", "luk ", "zaokragl", "dokladn", "precyzj"], "slajdy": [28, 29, 33], "mod": ["os"], "def": "Liczby zmiennoprzecinkowe są gęste przy zerze i rzadkie daleko od niego. Dlatego 0.1 + 0.2 ≠ 0.3: porównuj z tolerancją względną.", "ks": ["p28", "pb3"]}, "unicode": {"x": 420, "y": 430, "l": ["Unicode"], "r": ["unicode", "unikod"], "slajdy": [38], "mod": ["tekst"], "def": "Jeden numer (punkt kodowy) dla każdego znaku ze wszystkich pism, np. „ą” to U+0105.", "ks": ["p38"]}, "utf8": {"x": 420, "y": 555, "l": ["UTF-8"], "r": ["utf"], "slajdy": [39, 40, 41], "mod": ["tekst"], "def": "Zapisuje numery Unicode w 1–4 bajtach; znaki ASCII zajmują 1 bajt. „Krzaczki” to bajty odczytane według innej umowy.", "ks": ["p39", "pb7"]}, "ascii": {"x": 700, "y": 555, "l": ["ASCII", "(7 bitów)"], "r": ["ascii"], "slajdy": [36, 37], "mod": ["tekst"], "def": "128 znaków zapisanych w 7 bitach: litery łacińskie, cyfry, znaki przestankowe i sterujące. Ósmy bit każdy region wykorzystywał po swojemu.", "ks": ["p36"]}, "probk": {"x": 500, "y": -80, "l": ["Próbkowanie", "(44 100 razy na sekundę)"], "r": ["probkowan"], "ks": ["pb4"], "slajdy": [7], "mod": [], "def": "Pomiar dźwięku w równych odstępach czasu. Jeśli częstotliwość próbkowania jest ponad dwa razy większa od najwyższej częstotliwości w sygnale, próbki wyznaczają cały sygnał."}, "kwant": {"x": 850, "y": -80, "l": ["Kwantyzacja", "(2ᵇ poziomów)"], "r": ["kwantyzac"], "ks": ["pb5"], "slajdy": [7], "mod": [], "def": "Zaokrąglenie próbki do najbliższego z ustalonych poziomów. Tego błędu nie da się cofnąć; każdy dodatkowy bit zmniejsza go dwukrotnie."}, "alias": {"x": 160, "y": -80, "l": ["Aliasing"], "r": ["aliasing"], "ks": ["pb4"], "slajdy": [], "mod": [], "def": "Zbyt wysokie dźwięki dają te same próbki co niższe, więc po pomiarze nie da się ich odróżnić. Dlatego przed próbkowaniem usuwa je filtr.", "poza": true}, "arytm": {"x": 150, "y": 45, "l": ["Dodawanie i mnożenie", "w słupku"], "r": ["arytmetyka dwoj", "dodawanie w slup", "przesunieci"], "rw": ["dodawan", "mnozen", "slupk"], "ks": ["pb1"], "slajdy": [], "mod": [], "def": "Działa jak w systemie dziesiętnym, tylko przeniesienie pojawia się już przy sumie 2. Dopisanie zera na końcu mnoży liczbę przez 2, a mnożenie to przesunięcia i dodawanie.", "poza": true}, "bledy": {"x": 860, "y": 430, "l": ["Błędy zaokrągleń", "w analizie danych"], "r": ["bledy zaokr", "zaokragl"], "ks": ["pb3"], "slajdy": [], "mod": [], "def": "Małe błędy kumulują się przy sumowaniu i rosną, gdy odejmujesz bliskie duże liczby, np. przy naiwnym liczeniu wariancji. Porównuj z tolerancją, nie przez ==.", "poza": true}, "ident": {"x": 890, "y": 690, "l": ["Długie", "identyfikatory"], "r": ["identyfikator"], "ks": ["pb3"], "slajdy": [], "mod": [], "def": "Typ double dokładnie zapisuje każdą liczbę całkowitą tylko do 2⁵³. Excel zachowuje najwyżej 15 cyfr, a pandas może zamienić kolumnę na float64, więc ostatnie cyfry numeru przepadają. Dlatego takie identyfikatory zapisuj jako tekst.", "poza": true}, "csv": {"x": 420, "y": 690, "l": ["Pliki CSV", "(kodowanie, separator)"], "r": ["csv"], "rw": ["bom", "plik"], "ks": ["pb7"], "slajdy": [], "mod": [], "def": "W pliku CSV nie zapisano, jakiego kodowania użyto. Podawaj je jawnie (utf-8, a dla Excela utf-8-sig) i sprawdzaj separator oraz przecinek dziesiętny.", "poza": true}}, "K": [["zapis", "dwojkowy", "o podstawie 2 to"], ["slowo", "dwojkowy", "to liczba\nw systemie", {"e": [10, 0]}], ["dwojkowy", "hex", "grupy po 4 bity\ndają"], ["hex", "kawalki", "mniej porcji, jak"], ["slowo", "u2", "jako liczba\ncałkowita", {"e": [42, 0]}], ["zm", "u2", "zastąpiony przez", {"t": 0.62, "e": [0, 13]}], ["u2", "nadmiar", "ma ograniczony\nzakres:"], ["slowo", "zmienny", "jako liczba\nniecałkowita", {"e": [0, -14]}], ["zmienny", "luki", "zostawia"], ["slowo", "unicode", "jako numer\nznaku", {"t": 0.42, "e": [-34, 0]}], ["utf8", "unicode", "zapisuje numery\nw 1–4 bajtach", {"e": [-62, 0]}], ["unicode", "ascii", "pierwsze 128\nnumerów to", {"e": [36, -10]}], ["slowo", "probk", "zapisze też dźwięk,\ngdy zrobimy"], ["probk", "kwant", "potem następuje"], ["probk", "alias", "zbyt rzadkie daje"], ["dwojkowy", "arytm", "pozwala na", {"k": -230, "e": [8, 0]}], ["luki", "bledy", "powodują"], ["luki", "ident", "psują też", {"k": -200, "t": 0.8, "e": [-6, 0]}], ["utf8", "csv", "najlepiej koduje"]], "ksiazka": "skrypt/w03.html", "ksT": {"p19": "Cztery kody liczb całkowitych", "p6": "Ta sama liczba, różne zapisy", "p7": "Dlaczego dwójkowo?", "pb1": "Arytmetyka dwójkowa", "p11": "Ósemkowy i szesnastkowy", "p12": "Szesnastkowy a kawałki Millera", "p15": "Znak i moduł", "p16": "Kod U2", "p18": "Nadmiar", "pb5": "Droga piosenki: poziomy i szum", "p26": "Zmienny przecinek", "p28": "Luki między liczbami", "pb3": "Liczby zmiennoprzecinkowe w analizie danych", "p38": "Unicode", "p39": "UTF-8", "pb7": "Kodowanie w plikach z danymi", "p36": "ASCII", "pb4": "Droga piosenki: od fali do próbek"}, "widok": {"calosc": "0 -125 1000 865", "wyklad": "0 -125 1000 730"}});
 </script>
 </body>
 </html>
