@@ -509,7 +509,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
     <a class="tile" href="#stop"><span class="num">3</span><h3>Czy to się zatrzyma?</h3><p>Dwanaście krótkich programów w Pythonie i jedno pytanie: zakończy się czy nie? Mierzymy trafność i czas odpowiedzi. Na końcu dwa programy, o których nie wie tego nikt.</p><div class="meta">ok. 10 min · slajdy „Problem stopu”, „Nierozstrzygalny ≠ beznadziejny” i „Czy umysł jest maszyną Turinga?”</div></a>
     <a class="tile" href="#przekora"><span class="num">4</span><h3>Przekora</h3><p>Wybierz sposób wykrywania pętli nieskończonych i sprawdź go na zwykłych programach. Potem zbuduj program, który go oszuka — dla każdego detektora, nawet po kolejnych łatkach. Argument Turinga krok po kroku.</p><div class="meta">ok. 10 min · slajdy „Problem stopu” i „Nierozstrzygalny ≠ beznadziejny”</div></a>
     <a class="tile" href="#wieze"><span class="num">5</span><h3>Wieże Knutha</h3><p>Kalkulator notacji strzałkowej: a↑b, a↑↑b, a↑↑↑b. Liczba cyfr, porównanie z liczbą atomów we Wszechświecie i z pamięcią komputera — aż do liczb, których nie da się nawet opisać cyframi.</p><div class="meta">ok. 5 min · slajdy „Czy to rekord? Znane wartości” i „Co znaczy 2↑↑↑5?”</div></a>
-    <a class="tile" href="#jezyki"><span class="num">6</span><h3>Gramatyki i automaty</h3><p>Poza wykładem. Wyprowadzaj słowa z gramatyki i sprawdzaj, czy zdanie należy do języka. Porównaj pamięć automatu skończonego i licznika, a potem przyporządkuj dwanaście języków do klas hierarchii Chomsky’ego.</p><div class="meta">ok. 10 min · sekcja „Dla chętnych: języki formalne”</div></a>
+    <a class="tile" href="#jezyki"><span class="num">6</span><h3>Gramatyki i automaty</h3><p>Poza wykładem. Wyprowadzaj słowa z gramatyki i sprawdzaj, czy zdanie należy do języka. Porównaj pamięć automatu skończonego i licznika, a potem przyporządkuj dziesięć języków do klas hierarchii Chomsky’ego.</p><div class="meta">ok. 10 min · sekcja „Dla chętnych: języki formalne”</div></a>
   </div>
 </section>
 
@@ -655,7 +655,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
     <ol>
       <li>Uruchom „Dodawanie 1” na <span class="mono">1</span>, <span class="mono">11</span>, <span class="mono">111</span>. Ile kroków potrzeba dla słowa z <em>n</em> samych jedynek? A dla <span class="mono">1000</span>?
         <details class="odp"><summary>Wskazówka</summary><div>Policz osobno kroki stanu A (droga w prawo) i kroki stanu B (droga w lewo z przeniesieniem).</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Dla słowa z n jedynek stan A idzie n kroków w prawo i jeden krok na symbol pusty, a stan B zamienia n jedynek na zera i jednym krokiem zapisuje 1: razem 2n + 2 kroki (4, 6, 8 dla 1, 11, 111). Dla 1000 wystarczy 6 kroków, bo ostatnia cyfra to 0 i nie ma przeniesienia. Liczba kroków zależy od tego, ile jedynek jest na końcu słowa.</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Dla słowa z n jedynek stan A idzie n kroków w prawo i jeden krok na symbol pusty, a stan B zamienia n jedynek na zera i jednym krokiem zapisuje 1: razem 2n + 2 kroki (4, 6, 8 dla 1, 11, 111). Dla 1000 wystarczy 6 kroków, bo ostatnia cyfra to 0 i nie ma przeniesienia. Liczba kroków to długość słowa plus liczba jedynek na jego końcu plus 2.</div></details>
       </li>
       <li>W „Dodawaniu 1” ustaw w komórce (B, _) „—”. Na jakich wejściach maszyna nadal działa dobrze? Jak się zatrzymuje na pozostałych?
         <details class="odp"><summary>Wskazówka</summary><div>Kiedy stan B w ogóle dochodzi do symbolu pustego na lewym końcu?</div></details>
@@ -1515,6 +1515,10 @@ const Warsztat = (() => {
     $('#twEnd').disabled = !!B.koniec || !!timer;
     $('#twRun').textContent = timer ? '⏸ Pauza' : '▶ Uruchom';
     $('#twRun').disabled = !!B.koniec && !timer;
+    if ($('#twInErr').textContent) {   // złe słowo: nie uruchamiaj maszyny na pustej taśmie
+      for (const id of ['#twStep', '#twEnd', '#twRun']) $(id).disabled = true;
+      st.textContent = 'popraw słowo';
+    }
   }
 
   function rysujDiagram() {
@@ -1548,7 +1552,7 @@ const Warsztat = (() => {
 
   function sprawdzWejscie(slowo) {
     const zle = [...slowo].filter(c => !M.symbols.includes(c));
-    $('#twInErr').textContent = zle.length ? `Symbolu „${zle[0]}” nie ma w Γ.` : '';
+    $('#twInErr').textContent = zle.length ? `Symbolu „${zle[0]}” nie ma w Γ. Popraw słowo albo dodaj ten symbol do Γ.` : '';
     return !zle.length;
   }
 
@@ -1640,6 +1644,13 @@ const Warsztat = (() => {
     const wiersze = [];
     let wszystkie = true;
     const naszeM = M;
+    if (zad.bobr) {
+      // zasady bobra: 2 stany zwykłe, alfabet {0, 1}, pusta taśma z zer, ruch zawsze w lewo albo w prawo
+      const zle = M.states.length > 2 ? `To zadanie jest dla maszyn z 2 stanami zwykłymi, a Twoja ma ${M.states.length}. Usuń nadmiarowe stany w „Definicji maszyny”.`
+        : M.symbols.some(x => x !== '0' && x !== '1') || M.blank !== '0' ? 'W tym zadaniu alfabet taśmy to {0, 1}, a symbolem pustym jest 0.'
+        : Object.values(M.rules).some(x => x.m === 0) ? 'W grze w pracowitego bobra głowica w każdym kroku idzie w lewo albo w prawo. Zmień reguły z ruchem ↓.' : '';
+      if (zle) { box.querySelector('.wyniki').replaceChildren(el('p', { class: 'err', text: zle, role: 'status' })); return; }
+    }
     for (const [we, ocz] of zad.testy) {
       const Bt = TM.uruchom(naszeM, we, lim);
       const wyn = TM.wynik(naszeM, Bt);
@@ -1648,7 +1659,7 @@ const Warsztat = (() => {
         const j = TM.ileJedynek(Bt);
         ok = Bt.koniec === 'final' && j >= zad.bobr;
         oczTxt = `${zad.bobr} jedynki, zatrzymanie`;
-        wynTxt = Bt.koniec === 'final' ? `${j} jedynek, ${Bt.kroki} kroków` : '—';
+        wynTxt = Bt.koniec === 'final' ? `jedynki: ${j}, kroki: ${Bt.kroki}` : '—';
       } else {
         ok = Bt.koniec === 'final' && porownaj(zad, wyn, ocz);
         oczTxt = ocz === '' ? '(pusto)' : ocz;
@@ -1759,8 +1770,9 @@ const Warsztat = (() => {
     rysujZadania();
     wybierzPreset('inc');
   }
+  function wejscie() { if (B) rysujTasme(); }   // dopiero widoczną taśmę da się wyśrodkować
   function wyjscie() { stop(); if (B) rysujStan(); }
-  return { init, wyjscie };
+  return { init, wejscie, wyjscie };
 })();
 
 
@@ -1870,7 +1882,7 @@ const Bobry = (() => {
         sw.value = r.w; sm.value = String(r.m); ss.value = r.s;
         const zmien = () => { M.rules[TM.klucz(st, sym)] = { w: sw.value, s: ss.value, m: Number(sm.value) }; przelicz(); };
         for (const s of [sw, ss, sm]) s.addEventListener('change', zmien);
-        tr.append(el('td', {}, el('div', { class: 'trio' }, sw, sm, ss)));
+        tr.append(el('td', {}, el('div', { class: 'trio' }, sw, ss, sm)));
       }
       return tr;
     });
@@ -2119,7 +2131,7 @@ const PROGRAMY_STOP = [
   { id: 'p6', nazwa: 'x += 0.1 aż do 1.0', klucz: 'N', kod: 'x = 0.0\nwhile x != 1.0:\n    x += 0.1',
     wyj: 'Dziesiąte dodanie daje 0.9999999999999999, a jedenaste 1.0999999999999999 — dokładnie 1.0 nie pojawia się nigdy (0,1 nie ma skończonego zapisu dwójkowego, wykład 3). Porównuj z tolerancją albo licz na liczbach całkowitych.' },
   { id: 'p7', nazwa: 'ciąg Collatza od 27', klucz: 'T', kod: 'n = 27\nwhile n != 1:\n    if n % 2 == 0:\n        n = n // 2\n    else:\n        n = 3 * n + 1',
-    wyj: 'Zatrzyma się, ale dopiero po 111 krokach — po drodze n dochodzi do 9232. To ciąg Collatza. Dla każdej sprawdzonej liczby startowej (do ok. 2⁶⁸) kończy się na 1, ale dowodu, że tak jest zawsze, nie ma.' },
+    wyj: 'Zatrzyma się, ale dopiero po 111 krokach — po drodze n dochodzi do 9232. To ciąg Collatza. Dla każdej sprawdzonej liczby startowej (do 2⁷¹) kończy się na 1, ale dowodu, że tak jest zawsze, nie ma.' },
   { id: 'p8', nazwa: 'n += 2, czekaj na parzyste', klucz: 'N', kod: 'n = 1\nwhile True:\n    n += 2\n    if n % 2 == 0:\n        break',
     wyj: 'n jest zawsze nieparzyste (1, 3, 5, …), więc warunek przerwania nigdy nie jest spełniony. Tę pętlę rozstrzyga proste rozumowanie, a nie uruchomienie.' },
   { id: 'p9', nazwa: 'odliczanie od 2⁶⁴', klucz: 'T', kod: 'n = 2 ** 64\nwhile n > 0:\n    n -= 1',
@@ -2525,6 +2537,10 @@ const Knuth = (() => {
         const bity = l.x * Math.log2(10);
         return { cyfry: l.x < 1e15 ? `ok. ${grupuj(String(Math.floor(l.x) + 1))}` : `ok. 10^${fmtX(lg(l.x))}`, atomy: l.x > ATOMY, pamiec: bity <= BITY_16GB, bity: bity < 1e15 ? `ok. ${grupuj(String(Math.round(bity)))}` : `ok. 10^${fmtX(lg(bity))}` };
       }
+      if (l.L === 1) {                      // v = 10^(10^x): liczba bitów to 10^x · log2(10)
+        const lgb = l.x + lg(Math.log2(10));
+        return { cyfry: opis(l), atomy: true, pamiec: lgb <= lg(BITY_16GB), bity: `ok. 10^${fmtX(lgb)}` };
+      }
       return { cyfry: opis(l), atomy: true, pamiec: false, bity: 'nieopisywalnie dużo' };
     }
     return { cyfry: 'tak dużo, że nawet liczby cyfr nie da się zapisać', atomy: true, pamiec: false, bity: 'nieopisywalnie dużo' };
@@ -2664,6 +2680,7 @@ const Jezyki = (() => {
     }
   }
   function losuj() {
+    if (!G) return;
     let f = [G.start]; wypr = [f]; wybrany = null;
     for (let k = 0; k < 40; k++) {
       const i = f.findIndex(czyN); if (i < 0) break;
@@ -2692,13 +2709,15 @@ const Jezyki = (() => {
   }
   function rysujSlowa() {
     const max = +$('#grMax').value; $('#grMaxV').textContent = max;
+    if (!G) return;
     const { lista, uciete } = slowa(max);
     $('#grIle').textContent = `${lista.length} ${lista.length === 1 ? 'słowo' : (lista.length % 10 >= 2 && lista.length % 10 <= 4 && (lista.length % 100 < 10 || lista.length % 100 >= 20)) ? 'słowa' : 'słów'} o długości do ${max} symboli` + (lista.length > 120 ? ' (pokazujemy pierwsze 120)' : '') + (uciete ? '. Przeszukiwanie przerwano — lista może być niepełna.' : '.');
     $('#grSlowa').replaceChildren(...lista.slice(0, 120).map((s) => el('span', { class: 'sl', text: s === '' ? 'ε' : s })));
   }
   /** Czy słowo należy do L(G)? Zwraca wyprowadzenie albo null. */
   function nalezy(txt) {
-    const cel = G.jedno && !/\s/.test(txt.trim()) ? [...txt.trim()] : txt.trim().split(/\s+/).filter(Boolean);
+    const cel = G.jedno && !/\s/.test(txt.trim()) ? [...txt.trim()] : txt.trim().split(/\s+/).filter(Boolean)
+      .flatMap((x) => { const m = x.match(/^(.+)([.,!?])$/); return m && !G.T.has(x) && G.T.has(m[2]) ? [m[1], m[2]] : [x]; });   // „psa.” → „psa” i „.”
     const n = cel.length; const ojciec = new Map(); const start = [G.start];
     const klucz = (f) => f.join('\u0001'); ojciec.set(klucz(start), null);
     const kol = [start]; let ile = 0;
@@ -2724,7 +2743,7 @@ const Jezyki = (() => {
   }
   function test() {
     const fb = $('#grTestFb'), ol = $('#grTestWypr'); ol.replaceChildren();
-    if (!G) return;
+    if (!G) { fb.className = 'fbline zle'; fb.textContent = 'Najpierw popraw gramatykę.'; return; }
     const r = nalezy($('#grTest').value);
     if (r.limit) { fb.className = 'fbline otw'; fb.textContent = 'Przeszukiwanie trwa za długo — skróć słowo.'; return; }
     if (r.droga) {
@@ -2732,13 +2751,17 @@ const Jezyki = (() => {
       r.droga.forEach((f, k) => ol.append(el('li', { class: 'mono', text: (k ? '⇒ ' : '') + forma(f) })));
     } else {
       fb.className = 'fbline zle';
-      fb.textContent = 'Nie należy do L(G): żadne wyprowadzenie nie daje tego słowa.' + (G.jedno ? '' : ' (Symbole oddzielaj spacjami, także kropkę.)');
+      fb.textContent = 'Nie należy do L(G): żadne wyprowadzenie nie daje tego słowa.' + (G.jedno ? '' : ' (Symbole oddzielaj spacjami.)');
     }
   }
   function zaladuj() {
     const r = parsuj($('#grTekst').value);
     $('#grErr').textContent = r.err || '';
-    if (r.err) { G = null; return; }
+    if (r.err) {   // nie zostawiaj wyników poprzedniej gramatyki
+      G = null; wypr = []; wybrany = null;
+      for (const id of ['#grWypr', '#grWybor', '#grSlowa', '#grIle', '#grTestFb', '#grTestWypr']) $(id).replaceChildren();
+      return;
+    }
     G = r; wypr = [[G.start]]; wybrany = null;
     rysujWypr(); rysujSlowa(); $('#grTestFb').textContent = ''; $('#grTestWypr').replaceChildren();
   }
@@ -2799,7 +2822,7 @@ const Jezyki = (() => {
     else if (ok) fb.textContent = 'Słowo należy do języka.';
     else {
       let pow = 'Słowo nie należy do języka';
-      if (jz === 'anbn') pow += R.zle ? `: symbol „${R.w[R.i - 1]}” na pozycji ${R.i - 1} psuje wzorzec.` : R.licz > 0 ? `: zabrakło ${R.licz} liter b.` : !R.w.length ? ' (słowo puste, a n ≥ 1).' : '.';
+      if (jz === 'anbn') pow += R.zle ? `: symbol „${R.w[R.i - 1]}” na pozycji ${R.i - 1} psuje wzorzec.` : R.licz > 0 ? `: za mało liter b (brakuje: ${R.licz}).` : !R.w.length ? ' (słowo puste, a n ≥ 1).' : '.';
       else pow += R.s === '✗' ? `: symbol „${R.w[R.i - 1]}” na pozycji ${R.i - 1} prowadzi do stanu odrzucenia.` : `: koniec słowa w stanie ${R.s}, który nie jest akceptujący.`;
       fb.textContent = pow;
     }
@@ -2837,7 +2860,7 @@ const Jezyki = (() => {
     ['Słowa nad {a, b} kończące się na „ab”.', 3, 'Wystarczy pamiętać dwa ostatnie symbole: kilka stanów.'],
     ['{aⁿbⁿ : 1 ≤ n ≤ 1000}', 3, 'Ten język jest skończony (1000 słów), a każdy język skończony jest regularny: automat może mieć osobny stan na każde n ≤ 1000. Ograniczenie n zmienia klasę.', [2], 'Ograniczenie n ≤ 1000 robi z niego język skończony, a więc regularny.'],
     ['aⁿbᵐ: najpierw co najmniej jedno a, potem co najmniej jedno b (n i m dowolne, niezależne).', 3, 'Nie trzeba porównywać n z m, więc nie trzeba liczyć. Wystarczą stany „czytam a” i „czytam b”. Porównaj z aⁿbⁿ.', [2], 'Wygląda jak aⁿbⁿ, ale nie trzeba porównywać n z m.'],
-    ['aᵖ, gdzie p jest liczbą pierwszą (a, aa, aaa, aaaaa, …).', 1, 'Nie jest bezkontekstowy (bez dowodu; dla alfabetu jednoliterowego języki bezkontekstowe są regularne, a ten nie jest). Sprawdzenie pierwszości długości mieści się w pamięci proporcjonalnej do długości słowa.'],
+    ['aᵖ, gdzie p jest liczbą pierwszą (aa, aaa, aaaaa, aaaaaaa, …).', 1, 'Nie jest bezkontekstowy (bez dowodu; dla alfabetu jednoliterowego języki bezkontekstowe są regularne, a ten nie jest). Sprawdzenie pierwszości długości mieści się w pamięci proporcjonalnej do długości słowa.'],
     ['a^(n²): słowa, których długość jest kwadratem liczby naturalnej (a, aaaa, aaaaaaaaa, …).', 1, 'Jak przy liczbach pierwszych: to nie jest język bezkontekstowy (bez dowodu), ale da się go rozpoznać w pamięci liniowej względem długości słowa.'],
     ['Programy w Pythonie, które zatrzymują się po uruchomieniu bez danych wejściowych.', 0, 'To język stopu. Maszyna Turinga potwierdzi zatrzymanie, uruchamiając program, ale dla programów zapętlonych nie da odpowiedzi „nie”. Klasa 0 i nierozstrzygalny (W4).'],
     ['Wszystkie słowa nad {a, b} (Σ*), łącznie ze słowem pustym.', 3, 'Automat z jednym stanem akceptującym wszystko. Większy język nie znaczy trudniejszy: Σ* zawiera każdy inny język nad {a, b}.', [0, 1], 'Większy język nie znaczy trudniejszy.'],
@@ -2990,6 +3013,7 @@ function nawiguj() {
   if (v === 'stop' && biezacy !== 'stop') Stop.wejscie();
   for (const w of WIDOKI) $('#v-' + w).hidden = w !== v;
   for (const a of $$('.tabs a')) a.setAttribute('aria-current', a.getAttribute('href') === '#' + v ? 'page' : 'false');
+  if (v === 'warsztat' && biezacy !== 'warsztat') Warsztat.wejscie();
   if (biezacy !== null) window.scrollTo(0, 0);
   biezacy = v;
   document.title = { mapa: 'Mapa pojęć · W4', start: 'Wykład 4 · ćwiczenia', warsztat: 'Warsztat maszyny Turinga · W4', wyscig: 'Wyścig bobrów · W4', stop: 'Czy to się zatrzyma? · W4', przekora: 'Przekora · W4', wieze: 'Wieże Knutha · W4', jezyki: 'Gramatyki i automaty · W4', ustawienia: 'Ustawienia prowadzącego · W4' }[v];
@@ -3277,7 +3301,7 @@ nawiguj();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(rysuj);
   }
   init();
-})({"pdf": "slajdy/W04.pdf", "slajdy": {"6": "Pytanie Hilberta: czy jest metoda na wszystko?", "9": "Intuicja: rachmistrz z kartką", "10": "Jeden krok maszyny", "11": "Definicja formalna", "12": "Determinizm i niedeterminizm", "13": "Warianty — wszystkie równoważne", "14": "Trzy zapisy sterowania", "15": "Przykład: dodawanie 1 w systemie dwójkowym", "16": "Diagram postępu: 1011 + 1", "19": "Problem pracowitego bobra (busy beaver)", "21": "Kandydat dla n = 3", "22": "Diagram postępu pracowitego bobra", "23": "Czy to rekord? Znane wartości", "24": "Co znaczy 2 ↑↑↑ 5? Notacja strzałkowa Knutha", "25": "Dlaczego bóbr jest ważny", "27": "Uniwersalna maszyna Turinga", "28": "Teza Churcha–Turinga", "29": "Uwaga na skróty myślowe", "30": "Problem stopu", "31": "Nierozstrzygalny ≠ beznadziejny, nierozstrzygalny ≠ trudny", "32": "Inne problemy nierozstrzygalne", "33": "Czy umysł jest maszyną Turinga?"}, "mod": {"przekora": "Przekora", "stop": "Czy to się zatrzyma?", "warsztat": "Warsztat maszyny Turinga", "wieze": "Wieże Knutha", "wyscig": "Wyścig bobrów"}, "korzen": "mt", "puste": ["tasma", "umt", "teza", "stop", "bobr", "nierozstrz"], "W": {"mt": {"x": 500, "y": 45, "l": ["Maszyna Turinga"], "r": ["maszyna turinga", "turing"], "slajdy": [9, 10, 11], "mod": ["warsztat"], "def": "Matematyczny model algorytmu: skończone sterowanie, nieograniczona taśma i jednoznaczne reguły (stan, symbol) ↦ (zapis, nowy stan, ruch).", "ks": ["p9"]}, "tasma": {"x": 150, "y": 170, "l": ["Taśma", "(nieograniczona)"], "r": ["tasm"], "slajdy": [10, 11], "mod": ["warsztat"], "def": "Ciąg komórek z symbolami, nieograniczony w obie strony. Głowica czyta jedną komórkę, zapisuje symbol i przesuwa się o jedną pozycję.", "ks": ["p10"]}, "reguly": {"x": 390, "y": 170, "l": ["Stany i reguły", "(funkcja przejścia)"], "r": ["regul", "stan", "przejsc", "sterowan"], "slajdy": [11, 14, 15, 16], "mod": ["warsztat"], "def": "Dla pary (stan, czytany symbol) reguła mówi: co zapisać, dokąd przejść i w którą stronę ruszyć. Zapis: tabela, lista reguł albo diagram stanów.", "ks": ["p11"]}, "umt": {"x": 640, "y": 300, "l": ["Uniwersalna", "maszyna Turinga"], "r": ["uniwersaln"], "slajdy": [27], "mod": [], "def": "Czyta z taśmy opis innej maszyny i jej dane, a potem ją wykonuje: program jest danymi. Na tym opiera się komputer z programem w pamięci (W5).", "ks": ["p27", "pb1"]}, "warianty": {"x": 880, "y": 45, "l": ["Warianty", "(wiele taśm, ND)"], "r": ["wariant", "niedeterminist", "wiele tasm"], "slajdy": [12, 13], "mod": [], "def": "Maszyny z wieloma taśmami, taśmą jednostronną czy niedeterministyczne obliczają to samo co zwykła maszyna; różnią się co najwyżej szybkością.", "ks": ["p12"]}, "teza": {"x": 880, "y": 300, "l": ["Teza", "Churcha–Turinga"], "r": ["church", "teza"], "slajdy": [28, 29], "mod": [], "def": "Wszystko, co obliczalne algorytmem, jest obliczalne maszyną Turinga. To teza, a nie twierdzenie, bo „algorytm” jest pojęciem nieformalnym.", "ks": ["p28"]}, "hilbert": {"x": 150, "y": 300, "l": ["Pytanie Hilberta", "(metoda na wszystko?)"], "r": ["hilbert", "entscheidung"], "slajdy": [6], "mod": [], "def": "Czy istnieje mechaniczna metoda, która rozstrzygnie każde zdanie matematyczne? Turing (1936) i Church pokazali, że nie.", "ks": ["p6"]}, "stop": {"x": 500, "y": 430, "l": ["Problem stopu"], "r": ["stopu", "stop", "halting"], "slajdy": [30], "mod": ["stop", "przekora"], "def": "Nie istnieje program, który dla każdego programu i danych rozstrzygnie, czy ten się zatrzyma. Dowód: program-przekora robi odwrotnie, niż przewidział detektor.", "ks": ["p30", "pb2"]}, "nierozstrz": {"x": 500, "y": 555, "l": ["Nierozstrzygalność"], "r": ["nierozstrzyg"], "slajdy": [31, 32], "mod": ["stop"], "def": "Brak algorytmu działającego dla wszystkich przypadków. To nie to samo co „trudny” ani „jeszcze nieznany”: pojedyncze przypadki bywają rozstrzygnięte.", "ks": ["p31"]}, "bobr": {"x": 150, "y": 430, "l": ["Pracowity bóbr", "S(n)"], "r": ["bobr", "busy beaver", "pracowit"], "slajdy": [19, 21, 22, 23, 25], "mod": ["wyscig"], "def": "Najwięcej kroków, jakie wykona zatrzymująca się maszyna o n stanach. S(5) = 47 176 870 udowodniono w 2024 r., ale funkcji S(n) nie da się ogólnie obliczyć.", "ks": ["p19", "pb3"]}, "knuth": {"x": 150, "y": 555, "l": ["Notacja strzałkowa", "Knutha"], "r": ["knuth", "strzalk"], "slajdy": [24], "mod": ["wieze"], "def": "Zapis gigantycznych liczb: 2↑↑3 = 2^(2^2), a każda kolejna strzałka to powtarzanie poprzedniej operacji. Rekordy bobrów są tak wielkie.", "ks": ["p24"]}, "umysl": {"x": 880, "y": 430, "l": ["Czy umysł jest", "maszyną Turinga?"], "r": ["umysl", "mozg"], "slajdy": [33], "mod": ["stop"], "def": "Otwarte pytanie filozofii i kognitywistyki. Z tezy Churcha–Turinga nie wynika, że umysł jest maszyną Turinga ani że nie jest.", "ks": ["p33"]}, "symul": {"x": 345, "y": 300, "l": ["Symulator w Pythonie", "(reguły jako słownik)"], "r": ["symulator"], "ks": ["pb1"], "slajdy": [], "mod": ["warsztat"], "def": "Tablica reguł to słownik: (stan, symbol) → (zapis, nowy stan, ruch). Jedna funkcja wykonuje dowolną maszynę, bo jej tablica jest zwykłymi danymi, jak w maszynie uniwersalnej.", "poza": true}, "przek": {"x": 720, "y": 555, "l": ["Argument", "przekątniowy"], "r": ["przekatn"], "ks": ["pb2"], "slajdy": [], "mod": ["przekora"], "def": "Ustaw wszystkie programy w tabeli. Program przekora na każdym polu przekątnej robi odwrotnie niż program z tego wiersza, więc nie może być żadnym z nich. Podobnie rozumował Cantor (1891).", "poza": true}, "redukcja": {"x": 500, "y": 690, "l": ["Redukcja"], "r": ["redukcj"], "ks": ["pb2"], "slajdy": [], "mod": [], "def": "Pokazujesz, że algorytm dla nowego problemu dałby algorytm dla problemu stopu. Skoro tego drugiego nie ma, nie ma i pierwszego.", "poza": true}, "rice": {"x": 800, "y": 690, "l": ["Twierdzenie", "Rice’a"], "r": ["rice"], "ks": ["pb2"], "slajdy": [32], "mod": [], "def": "Każda nietrywialna własność tego, co program oblicza, jest nierozstrzygalna. Nie dotyczy to własności samego tekstu programu, np. liczby wierszy.", "poza": true}, "collatz": {"x": 160, "y": 690, "l": ["Problem Collatza", "(otwarty)"], "r": ["collatz"], "ks": ["pb3"], "slajdy": [23], "mod": [], "def": "Parzyste n dziel przez 2, nieparzyste zamień na 3n + 1. Czy zawsze dojdziesz do 1? Nikt nie wie. To pytanie nieznane, a nie nierozstrzygalne: ma odpowiedź „tak” albo „nie”.", "poza": true}, "eliza": {"x": 905, "y": 555, "l": ["Wrażenie", "rozumienia (ELIZA)"], "r": ["wrazenie roz", "eliz"], "rw": ["wrazen", "rozumien"], "ks": ["pb4"], "slajdy": [], "mod": [], "poza": true, "def": "Ludzie łatwo przypisują umysł temu, co płynnie rozmawia. Tak było już z prostym programem ELIZA z 1966 roku. To wrażenie mówi o oceniających, a nie o tym, co dzieje się w programie."}, "emocje": {"x": 905, "y": 815, "l": ["Emocje", "funkcjonalne"], "r": ["emocj funkcjonaln", "emocje funkcjonaln"], "rw": ["emocj"], "ks": ["pb5"], "slajdy": [], "mod": [], "poza": true, "def": "Wzorce w stanach ukrytych modelu językowego, które odpowiadają emocjom i wpływają na jego zachowanie. Nie wynika z nich, że model coś przeżywa, ani że nie przeżywa."}}, "K": [["mt", "tasma", "czyta i zapisuje", {"e": [-20, -6]}], ["mt", "reguly", "działa według"], ["umt", "mt", "symuluje\nkażdą", {"e": [-34, 0]}], ["warianty", "mt", "obliczają to samo co"], ["teza", "mt", "utożsamia\nalgorytm z", {"e": [36, 0]}], ["mt", "stop", "żadna nie rozwiąże", {"t": 0.62}], ["stop", "hilbert", "daje odpowiedź\n„nie” na", {"e": [0, 4]}], ["stop", "nierozstrz", "jest przykładem"], ["bobr", "stop", "znając S(n),\nrozwiązalibyśmy"], ["bobr", "knuth", "rekordy zapisuje się"], ["umysl", "teza", "pyta o zasięg"], ["reguly", "symul", "wykonuje"], ["przek", "stop", "dowodzi, że nie da się\nrozstrzygnąć", {"t": 0.42, "e": [50, -8]}], ["redukcja", "nierozstrz", "przenosi na\nnowe problemy"], ["redukcja", "rice", "pozwala udowodnić"], ["collatz", "nierozstrz", "to co innego niż"], ["eliza", "umysl", "nie rozstrzyga"], ["emocje", "eliza", "to co innego niż", {"t": 0.3}]], "ksiazka": "skrypt/w04.html", "ksT": {"p9": "Rachmistrz z kartką", "p10": "Jeden krok maszyny", "p11": "Definicja formalna", "p27": "Uniwersalna maszyna Turinga", "pb1": "Maszyna Turinga w Pythonie", "p12": "Determinizm i niedeterminizm", "p28": "Teza Churcha–Turinga", "p6": "Pytanie Hilberta", "p30": "Problem stopu", "pb2": "Argument przekątniowy i redukcje", "p31": "Nierozstrzygalny to nie beznadziejny ani trudny", "p19": "Pracowity bóbr", "pb3": "Problem Collatza: nieznane, a nie nierozstrzygalne", "p24": "Notacja strzałkowa Knutha", "p33": "Czy umysł jest maszyną Turinga?", "pb4": "Dlaczego wydaje się, że program rozumie?", "pb5": "Czy program może mieć emocje?"}, "widok": {"calosc": "0 0 1000 865", "wyklad": "0 0 1000 605"}});
+})({"pdf": "slajdy/W04.pdf", "slajdy": {"6": "Pytanie Hilberta: czy jest metoda na wszystko?", "9": "Intuicja: rachmistrz z kartką", "10": "Jeden krok maszyny", "11": "Definicja formalna", "12": "Determinizm i niedeterminizm", "13": "Warianty — wszystkie równoważne", "14": "Trzy zapisy sterowania", "15": "Przykład: dodawanie 1 w systemie dwójkowym", "16": "Diagram postępu: 1011 + 1", "19": "Problem pracowitego bobra (busy beaver)", "21": "Kandydat dla n = 3", "22": "Diagram postępu pracowitego bobra", "23": "Czy to rekord? Znane wartości", "24": "Co znaczy 2 ↑↑↑ 5? Notacja strzałkowa Knutha", "25": "Dlaczego bóbr jest ważny", "27": "Uniwersalna maszyna Turinga", "28": "Teza Churcha–Turinga", "29": "Uwaga na skróty myślowe", "30": "Problem stopu", "31": "Nierozstrzygalny ≠ beznadziejny, nierozstrzygalny ≠ trudny", "32": "Inne problemy nierozstrzygalne", "33": "Czy umysł jest maszyną Turinga?"}, "mod": {"przekora": "Przekora", "stop": "Czy to się zatrzyma?", "warsztat": "Warsztat maszyny Turinga", "wieze": "Wieże Knutha", "wyscig": "Wyścig bobrów"}, "korzen": "mt", "puste": ["tasma", "umt", "teza", "stop", "bobr", "nierozstrz"], "W": {"mt": {"x": 500, "y": 45, "l": ["Maszyna Turinga"], "r": ["maszyna turinga", "turing"], "slajdy": [9, 10, 11], "mod": ["warsztat"], "def": "Matematyczny model algorytmu: skończone sterowanie, nieograniczona taśma i jednoznaczne reguły (stan, symbol) ↦ (zapis, nowy stan, ruch).", "ks": ["p9"]}, "tasma": {"x": 150, "y": 170, "l": ["Taśma", "(nieograniczona)"], "r": ["tasm"], "slajdy": [10, 11], "mod": ["warsztat"], "def": "Ciąg klatek z symbolami, nieograniczony w obie strony. Głowica czyta jedną klatkę, zapisuje symbol i przesuwa się o jedną pozycję.", "ks": ["p10"]}, "reguly": {"x": 390, "y": 170, "l": ["Stany i reguły", "(funkcja przejścia)"], "r": ["regul", "stan", "przejsc", "sterowan"], "slajdy": [11, 14, 15, 16], "mod": ["warsztat"], "def": "Dla pary (stan, czytany symbol) reguła mówi: co zapisać, dokąd przejść i w którą stronę ruszyć. Zapis: tabela, lista reguł albo diagram stanów.", "ks": ["p11"]}, "umt": {"x": 640, "y": 300, "l": ["Uniwersalna", "maszyna Turinga"], "r": ["uniwersaln"], "slajdy": [27], "mod": [], "def": "Czyta z taśmy opis innej maszyny i jej dane, a potem ją wykonuje: program jest danymi. Na tym opiera się komputer z programem w pamięci (W5).", "ks": ["p27", "pb1"]}, "warianty": {"x": 880, "y": 45, "l": ["Warianty", "(wiele taśm, ND)"], "r": ["wariant", "niedeterminist", "wiele tasm"], "slajdy": [12, 13], "mod": [], "def": "Maszyny z wieloma taśmami, taśmą jednostronną czy niedeterministyczne obliczają to samo co zwykła maszyna; różnią się co najwyżej szybkością.", "ks": ["p12"]}, "teza": {"x": 880, "y": 300, "l": ["Teza", "Churcha–Turinga"], "r": ["church", "teza"], "slajdy": [28, 29], "mod": [], "def": "Wszystko, co obliczalne algorytmem, jest obliczalne maszyną Turinga. To teza, a nie twierdzenie, bo „algorytm” jest pojęciem nieformalnym.", "ks": ["p28"]}, "hilbert": {"x": 150, "y": 300, "l": ["Pytanie Hilberta", "(metoda na wszystko?)"], "r": ["hilbert", "entscheidung"], "slajdy": [6], "mod": [], "def": "Czy istnieje mechaniczna metoda, która dla każdego zdania logiki pierwszego rzędu rozstrzygnie, czy jest ono twierdzeniem logiki? Church i Turing (1936) pokazali, że nie.", "ks": ["p6"]}, "stop": {"x": 500, "y": 430, "l": ["Problem stopu"], "r": ["stopu", "stop", "halting"], "slajdy": [30], "mod": ["stop", "przekora"], "def": "Nie istnieje program, który dla każdego programu i danych rozstrzygnie, czy ten się zatrzyma. Dowód: program-przekora robi odwrotnie, niż przewidział detektor.", "ks": ["p30", "pb2"]}, "nierozstrz": {"x": 500, "y": 555, "l": ["Nierozstrzygalność"], "r": ["nierozstrzyg"], "slajdy": [31, 32], "mod": ["stop"], "def": "Brak algorytmu działającego dla wszystkich przypadków. To nie to samo co „trudny” ani „jeszcze nieznany”: pojedyncze przypadki bywają rozstrzygnięte.", "ks": ["p31"]}, "bobr": {"x": 150, "y": 430, "l": ["Pracowity bóbr", "S(n)"], "r": ["bobr", "busy beaver", "pracowit"], "slajdy": [19, 21, 22, 23, 25], "mod": ["wyscig"], "def": "Najwięcej kroków, jakie wykona zatrzymująca się maszyna o n stanach. S(5) = 47 176 870 udowodniono w 2024 r., ale funkcji S(n) nie da się ogólnie obliczyć.", "ks": ["p19", "pb3"]}, "knuth": {"x": 150, "y": 555, "l": ["Notacja strzałkowa", "Knutha"], "r": ["knuth", "strzalk"], "slajdy": [24], "mod": ["wieze"], "def": "Zapis gigantycznych liczb: 2↑↑3 = 2^(2^2), a każda kolejna strzałka to powtarzanie poprzedniej operacji. Rekordy bobrów są tak wielkie.", "ks": ["p24"]}, "umysl": {"x": 880, "y": 430, "l": ["Czy umysł jest", "maszyną Turinga?"], "r": ["umysl", "mozg"], "slajdy": [33], "mod": ["stop"], "def": "Otwarte pytanie filozofii i kognitywistyki. Z tezy Churcha–Turinga nie wynika, że umysł jest maszyną Turinga ani że nie jest.", "ks": ["p33"]}, "symul": {"x": 345, "y": 300, "l": ["Symulator w Pythonie", "(reguły jako słownik)"], "r": ["symulator"], "ks": ["pb1"], "slajdy": [], "mod": ["warsztat"], "def": "Tablica reguł to słownik: (stan, symbol) → (zapis, nowy stan, ruch). Jedna funkcja wykonuje dowolną maszynę, bo jej tablica jest zwykłymi danymi, jak w maszynie uniwersalnej.", "poza": true}, "przek": {"x": 720, "y": 555, "l": ["Argument", "przekątniowy"], "r": ["przekatn"], "ks": ["pb2"], "slajdy": [], "mod": ["przekora"], "def": "Ustaw wszystkie programy w tabeli. Program przekora na każdym polu przekątnej robi odwrotnie niż program z tego wiersza, więc nie może być żadnym z nich. Podobnie rozumował Cantor (1891).", "poza": true}, "redukcja": {"x": 500, "y": 690, "l": ["Redukcja"], "r": ["redukcj"], "ks": ["pb2"], "slajdy": [], "mod": [], "def": "Pokazujesz, że algorytm dla nowego problemu dałby algorytm dla problemu stopu. Skoro tego drugiego nie ma, nie ma i pierwszego.", "poza": true}, "rice": {"x": 800, "y": 690, "l": ["Twierdzenie", "Rice’a"], "r": ["rice"], "ks": ["pb2"], "slajdy": [32], "mod": [], "def": "Każda nietrywialna własność tego, co program oblicza, jest nierozstrzygalna. Nie dotyczy to własności samego tekstu programu, np. liczby wierszy.", "poza": true}, "collatz": {"x": 160, "y": 690, "l": ["Problem Collatza", "(otwarty)"], "r": ["collatz"], "ks": ["pb3"], "slajdy": [23], "mod": [], "def": "Parzyste n dziel przez 2, nieparzyste zamień na 3n + 1. Czy zawsze dojdziesz do 1? Nikt nie wie. To pytanie nieznane, a nie nierozstrzygalne: ma odpowiedź „tak” albo „nie”.", "poza": true}, "eliza": {"x": 905, "y": 555, "l": ["Wrażenie", "rozumienia (ELIZA)"], "r": ["wrazenie roz", "eliz"], "rw": ["wrazen", "rozumien"], "ks": ["pb4"], "slajdy": [], "mod": [], "poza": true, "def": "Ludzie łatwo przypisują umysł temu, co płynnie rozmawia. Tak było już z prostym programem ELIZA z 1966 roku. To wrażenie mówi o oceniających, a nie o tym, co dzieje się w programie."}, "emocje": {"x": 905, "y": 815, "l": ["Emocje", "funkcjonalne"], "r": ["emocj funkcjonaln", "emocje funkcjonaln"], "rw": ["emocj"], "ks": ["pb5"], "slajdy": [], "mod": [], "poza": true, "def": "Wzorce w stanach ukrytych modelu językowego, które odpowiadają emocjom i wpływają na jego zachowanie. Nie wynika z nich, że model coś przeżywa, ani że nie przeżywa."}}, "K": [["mt", "tasma", "czyta i zapisuje", {"e": [-20, -6]}], ["mt", "reguly", "działa według"], ["umt", "mt", "symuluje\nkażdą", {"e": [-34, 0]}], ["warianty", "mt", "obliczają to samo co"], ["teza", "mt", "utożsamia\nalgorytm z", {"e": [36, 0]}], ["mt", "stop", "żadna nie rozstrzygnie", {"t": 0.62}], ["stop", "hilbert", "daje odpowiedź\n„nie” na", {"e": [0, 4]}], ["stop", "nierozstrz", "jest przykładem"], ["bobr", "stop", "znając S(n),\nrozwiązalibyśmy"], ["bobr", "knuth", "rekordy zapisuje się"], ["umysl", "teza", "pyta o zasięg"], ["reguly", "symul", "wykonuje"], ["przek", "stop", "dowodzi, że nie da się\nrozstrzygnąć", {"t": 0.42, "e": [50, -8]}], ["redukcja", "nierozstrz", "przenosi na\nnowe problemy"], ["redukcja", "rice", "pozwala udowodnić"], ["collatz", "nierozstrz", "to co innego niż"], ["eliza", "umysl", "nie rozstrzyga"], ["emocje", "eliza", "to co innego niż", {"t": 0.3}]], "ksiazka": "skrypt/w04.html", "ksT": {"p9": "Rachmistrz z kartką", "p10": "Jeden krok maszyny", "p11": "Definicja formalna", "p27": "Uniwersalna maszyna Turinga", "pb1": "Maszyna Turinga w Pythonie", "p12": "Determinizm i niedeterminizm", "p28": "Teza Churcha–Turinga", "p6": "Pytanie Hilberta", "p30": "Problem stopu", "pb2": "Argument przekątniowy i redukcje", "p31": "Nierozstrzygalny to nie beznadziejny ani trudny", "p19": "Pracowity bóbr", "pb3": "Problem Collatza: nieznane, a nie nierozstrzygalne", "p24": "Notacja strzałkowa Knutha", "p33": "Czy umysł jest maszyną Turinga?", "pb4": "Dlaczego wydaje się, że program rozumie?", "pb5": "Czy program może mieć emocje?"}, "widok": {"calosc": "0 0 1000 865", "wyklad": "0 0 1000 605"}});
 </script>
 </body>
 </html>
