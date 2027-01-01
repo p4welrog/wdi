@@ -79,6 +79,7 @@ html { scroll-padding-top: 96px; }
 .tabs a { color: inherit; text-decoration: none; padding: 6px 12px; border-radius: 99px; white-space: nowrap; font-size: .92rem; opacity: .85; }
 .tabs a[aria-current="page"] { background: var(--head-ink); color: var(--head-bg); opacity: 1; font-weight: 600; }
 .tabs a:focus-visible { outline: 2px solid var(--head-ink); outline-offset: 2px; }
+@media (min-width: 761px) { .tabs { flex-wrap: wrap; overflow-x: visible; } html { scroll-padding-top: 136px; } }
 
 main.wrap { padding-top: 28px; padding-bottom: 40px; }
 body > footer { border-top: 1px solid var(--border); color: var(--muted); font-size: .9rem; padding: 18px 0 28px; }
@@ -586,7 +587,6 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 <section id="v-schemat" hidden>
   <h2>1. Schemat i kod</h2>
   <p class="lead">Ten sam algorytm w dwóch zapisach naraz. Każdy krok podświetla blok schematu i odpowiadające mu miejsce w kodzie. Obserwuj, jak zmieniają się zmienne. Python możesz przełączyć na pseudokod albo na jego graficzną odmianę, kolorowe klocki.</p>
-  <aside class="pulapka" aria-label="Pułapka"><div><p class="pul-tyt">Pułapka! <span>kolejność przypisań</span></p><p>Zapis <code>a = b</code>, a potem <code>b = a % b</code> psuje NWD: w drugim wierszu <code>a</code> jest już zmienione, więc reszta wychodzi 0. Dla (252, 105) wersja błędna zwraca 105 zamiast 21. Poprawnie: <code>a, b = b, a % b</code>.</p><p class="pul-zr">Wykład 6, slajd 11</p></div></aside>
 
   <div class="card">
     <div class="row"><span class="small muted" id="skWarLab">Wersja</span>
@@ -621,6 +621,10 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
           <div class="box" id="skVo"><div class="k">obiegi pętli</div><div class="v">0</div></div>
           <div class="box" id="skVk"><div class="k">kroki (bloki)</div><div class="v">0</div></div>
         </div>
+        <div class="field" style="margin-top: 12px">
+          <label for="skTyp">Zanim uruchomisz: ile obiegów wykona pętla? <span class="muted">(nieobowiązkowo)</span></label>
+          <input id="skTyp" class="liczba" type="text" inputmode="numeric" autocomplete="off" style="width: 7em">
+        </div>
         <div class="ctrl">
           <button type="button" class="btn" id="skKrok">Krok</button>
           <button type="button" class="btn ghost" id="skGraj">Uruchom</button>
@@ -632,6 +636,11 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
     </div>
     <details style="margin-top: 10px"><summary>Ślad wykonania</summary><div class="tracebox"><table class="t" id="skSlad"></table></div></details>
   </div>
+
+  <details class="card">
+    <summary><strong>Częsta pułapka</strong> <span class="small muted">(zajrzyj po uruchomieniu wersji z błędem)</span></summary>
+    <aside class="pulapka" aria-label="Pułapka"><div><p class="pul-tyt">Pułapka! <span>kolejność przypisań</span></p><p>Zapis <code>a = b</code>, a potem <code>b = a % b</code> psuje NWD: w drugim wierszu <code>a</code> jest już zmienione, więc reszta wychodzi 0. Dla (252, 105) wersja błędna zwraca 105 zamiast 21. Poprawnie: <code>a, b = b, a % b</code>.</p><p class="pul-zr">Wykład 6, slajd 11</p></div></aside>
+  </details>
 
   <div class="think">
     <h3>Do przemyślenia</h3>
@@ -761,7 +770,6 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 <section id="v-binarne" hidden>
   <h2>4. Binarne krok po kroku</h2>
   <p class="lead">Kandydaci to przedział A[lewy..prawy]. Każdy obieg porównuje x ze środkiem i odrzuca połowę. Poprawności pilnuje <em>niezmiennik pętli</em>: jeśli x jest na liście, to leży w A[lewy..prawy]. Obok wersji poprawnej są dwie z typowym błędem „o jeden”.</p>
-  <aside class="pulapka" aria-label="Pułapka"><div><p class="pul-tyt">Pułapka! <span>błąd „o jeden”</span></p><p><code>while lewy &lt; prawy</code> albo <code>lewy = srodek</code> zamiast <code>srodek + 1</code>: pominięty element albo pętla bez końca.</p><p class="pul-zr">Wykład 6, slajd 34</p></div></aside>
 
   <div class="card">
     <div class="row"><span class="small muted" id="bsWarLab">Wersja</span>
@@ -808,6 +816,11 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
     </div>
     <div class="scroll-x" style="margin-top: 8px"><table class="t" id="bsSlad"></table></div>
   </div>
+
+  <details class="card">
+    <summary><strong>Częsta pułapka</strong> <span class="small muted">(zajrzyj po uruchomieniu wersji z błędem)</span></summary>
+    <aside class="pulapka" aria-label="Pułapka"><div><p class="pul-tyt">Pułapka! <span>błąd „o jeden”</span></p><p><code>while lewy &lt; prawy</code> albo <code>lewy = srodek</code> zamiast <code>srodek + 1</code>: pominięty element albo pętla bez końca.</p><p class="pul-zr">Wykład 6, slajd 34</p></div></aside>
+  </details>
 
   <div class="think">
     <h3>Do przemyślenia</h3>
@@ -872,12 +885,14 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
     <h3>Twój wynik: średnia liczba otwarć</h3>
     <div class="hbars" id="slWykres"></div>
     <p class="small" id="slWniosek"></p>
+    <p class="small" style="margin-bottom: 4px"><strong>Jakie to były półki?</strong></p>
+    <ol class="small" id="slKolej" style="margin-top: 0"></ol>
     <button type="button" class="btn ghost small" id="slJeszcze">Jeszcze raz</button>
   </div>
 
   <div id="grupa-slownik"></div>
 
-  <div class="card most">
+  <div class="card most" id="slMost" hidden>
     <h3>Psychologia ↔ informatyka: wiedza o danych to przewaga — albo pułapka</h3>
     <ul>
       <li>Szukając w słowniku hasła na „ż”, nikt nie otwiera środka. Korzystamy z wiedzy o rozkładzie danych: to idea <strong>wyszukiwania interpolacyjnego</strong>. Dla danych rozłożonych równomiernie potrzebuje ono średnio ok. log₂ log₂ n prób — przy 1000 tomach mniej niż 4 (Perl, Itai, Avni 1978).</li>
@@ -1365,6 +1380,7 @@ const Schemat = (() => {
     S.zmiana = [];
     const przed = { a: S.a, b: S.b };
     let nast = n.nast;
+    if (S.kroki === 0) S.typ = parsujInt($('#skTyp').value);
     if (n.k === 'wczyt') { S.a = S.we.a; S.b = S.we.b; }
     else if (n.k === 'war') { const v = n.war(S); nast = v ? n.tak : n.nie; if (n.petla && v) S.obiegi++; }
     else if (n.k === 'dzial') n.dz(S);
@@ -1407,6 +1423,12 @@ const Schemat = (() => {
         st.className = 'alert ok';
         st.textContent = `Wynik: NWD(${liczba(S.we.a)}, ${liczba(S.we.b)}) = ${liczba(S.wynik)}. Obiegi pętli: ${liczba(S.obiegi)}, wykonane bloki: ${liczba(S.kroki)}.`;
       }
+      if (S.typ) {
+        const t = Number(S.typ);
+        st.textContent += S.przerwano ? (S.we.a === 0 || S.we.b === 0 ? ` Twoje przewidywanie: ${liczba(t)}. Ta pętla się nie kończy, więc żadna liczba nie byłaby dobra.` : ` Twoje przewidywanie: ${liczba(t)}. Do przerwania pętla zdążyła wykonać ${liczba(S.obiegi)} obiegów.`) :
+          t === S.obiegi ? ` Twoje przewidywanie (${liczba(t)}) się sprawdziło.` :
+          ` Twoje przewidywanie: ${liczba(t)}, a obiegów było ${liczba(S.obiegi)}. Otwórz „Ślad wykonania” i znajdź miejsce, w którym Twoje obliczenia się z nim rozeszły.`;
+      }
     } else st.hidden = true;
     $('#skSlad').replaceChildren(el('thead', {}, el('tr', {}, el('th', { text: 'krok' }), el('th', { text: 'blok' }), el('th', { text: 'a po' }), el('th', { text: 'b po' }))),
       el('tbody', {}, ...S.slad.map((r) => el('tr', {}, el('td', { class: 'n', text: String(r[0]) }), el('td', { class: 'm', text: r[1] }), el('td', { class: 'n', text: r[2] === null ? '—' : liczba(r[2]) }), el('td', { class: 'n', text: r[3] === null ? '—' : liczba(r[3]) })))));
@@ -1420,13 +1442,14 @@ const Schemat = (() => {
   }
   function init() {
     zapis = zapisKodu($('#skKod'), $('#skZapis'));
-    seg($('#skWar'), (w) => { war = w; rysujSchemat(); reset(); });
+    const noweDane = () => { $('#skTyp').value = ''; reset(); };
+    seg($('#skWar'), (w) => { war = w; rysujSchemat(); noweDane(); });
     $('#skPrzyk').replaceChildren(...PRZYK.map(([a, b]) => {
       const btn = el('button', { type: 'button', class: 'btn ghost small', text: `${liczba(a)}, ${b}` });
-      btn.addEventListener('click', () => { $('#skA').value = a; $('#skB').value = b; reset(); });
+      btn.addEventListener('click', () => { $('#skA').value = a; $('#skB').value = b; noweDane(); });
       return btn;
     }));
-    for (const id of ['#skA', '#skB']) $(id).addEventListener('change', reset);
+    for (const id of ['#skA', '#skB']) $(id).addEventListener('change', noweDane);
     $('#skKrok').addEventListener('click', () => { stopGraj(); krok(); rysujStan(); });
     $('#skGraj').addEventListener('click', graj);
     $('#skKoniec').addEventListener('click', () => { stopGraj(); while (!S.koniec && !S.blad) krok(); rysujStan(); });
@@ -1531,7 +1554,7 @@ const Lowca = (() => {
     $('#tsTesty').textContent = String(testy);
   }
   function karta(z) {
-    stan[z.id] = { testy: 0, wykryty: false };
+    stan[z.id] = { testy: 0, wykryty: false, byly: new Set() };
     const pola = z.pola.map((p) => el('div', { class: 'field' }, el('label', { for: `ts-${z.id}-${p.id}`, text: p.lab }),
       el('input', { id: `ts-${z.id}-${p.id}`, type: 'text', placeholder: p.ph, style: `font-family: var(--mono); width: ${p.w || '16em'}`, autocomplete: 'off', ...(p.opis ? { 'aria-describedby': `ts-${z.id}-${p.id}-opis` } : {}) }), ...(p.opis ? [el('span', { class: 'small muted', id: `ts-${z.id}-${p.id}-opis`, text: p.opis })] : [])));
     const btn = el('button', { type: 'button', class: 'btn small', text: 'Testuj' });
@@ -1549,6 +1572,8 @@ const Lowca = (() => {
       const r = z.wykonaj(v);
       if (r.zleDane) { wyn.className = 'wynik warn'; wyn.textContent = r.zleDane; return; }
       if (r.warunek) { wyn.className = 'wynik warn'; wyn.textContent = r.warunek; return; }
+      if (stan[z.id].byly.has(r.opis)) { wyn.className = 'wynik warn'; wyn.textContent = 'Ten test już był, więc go nie liczę. Zmień w danych coś istotnego.'; return; }
+      stan[z.id].byly.add(r.opis);
       testy++; stan[z.id].testy++;
       hist.prepend(el('li', { text: `${r.blad ? '✗' : '✓'} ${r.opis} → ${r.dostal}` }));
       if (r.blad) {
@@ -1753,6 +1778,10 @@ const Binarne = (() => {
       else if (S.wynik >= 0) { st.className = 'alert ok'; st.textContent = `Znaleziono x = ${x} na pozycji ${S.wynik} po ${S.obiegi} ${S.obiegi === 1 ? 'obiegu' : 'obiegach'}. Liczba porównań w wyszukiwaniu liniowym: ${j + 1}.`; }
       else if (j >= 0) { st.className = 'alert bad'; st.textContent = `Funkcja zwraca −1, a x = ${x} JEST na liście (pozycja ${j}). ${posort ? 'To błąd algorytmu.' : 'Lista nie była posortowana — wynik nic nie znaczy.'}`; }
       else { st.className = 'alert ok'; st.textContent = `Brak x = ${x} na liście: zwraca −1 po ${S.obiegi} ${S.obiegi === 1 ? 'obiegu' : 'obiegach'}. Liczba porównań w wyszukiwaniu liniowym: ${A.length}.`; }
+      if (st.className === 'alert ok' && (war !== 'ok' || !posort)) {
+        st.className = 'alert warn';
+        st.textContent += war !== 'ok' ? ' Wynik jest poprawny, ale ta wersja ma błąd, który przy tych danych się nie ujawnił. Jeden udany test nie dowodzi poprawności.' : ' Wynik jest poprawny, ale lista nie jest posortowana, więc to przypadek.';
+      }
     } else st.hidden = true;
     $('#bsSlad').replaceChildren(el('thead', {}, el('tr', {}, ...['obieg', 'lewy', 'prawy', 'srodek', 'A[srodek]', 'decyzja', 'kandydaci po', 'niezmiennik'].map((h) => el('th', { text: h })))),
       el('tbody', {}, ...S.slad.map((r) => el('tr', {}, ...r.map((c, i) => el('td', { class: i === 5 ? 'm' : 'n', text: String(c) }))))));
@@ -1912,7 +1941,7 @@ const Slownik = (() => {
     const b = binarneProby(R.A, R.x), it = interpolacyjneProby(R.A, R.x), ty = R.otwarte.length;
     wyniki.push({ rodzaj: R.rodzaj, ty, b, it });
     $('#slFb').hidden = false;
-    $('#slFbLine').textContent = `Znaleziony po ${ty} ${ty === 1 ? 'otwarciu' : 'otwarciach'}. Wyszukiwanie binarne: ${b}, interpolacyjne: ${it}. To była ${NAZWA[R.rodzaj]}.`;
+    $('#slFbLine').textContent = `Znaleziony po ${ty} ${ty === 1 ? 'otwarciu' : 'otwarciach'}. Wyszukiwanie binarne: ${b}, interpolacyjne: ${it}.`;
     $('#slDalej').textContent = nr === rundy.length - 1 ? 'Zobacz wynik →' : 'Dalej →';
     $('#slDalej').focus();
   }
@@ -1934,6 +1963,8 @@ const Slownik = (() => {
         { lab: `interpolacyjne · ${NAZWA[r]}`, v: srednia(w.map((x) => x.it)) });
     }
     wykres($('#slWykres'), gr);
+    $('#slKolej').replaceChildren(...wyniki.map((w) => el('li', { text: `${NAZWA[w.rodzaj]}: Ty ${w.ty}, binarne ${w.b}, interpolacyjne ${w.it}` })));
+    $('#slMost').hidden = false;
     const tyR = srednia(wyniki.filter((x) => x.rodzaj === 'rown').map((x) => x.ty)), tyN = srednia(wyniki.filter((x) => x.rodzaj === 'nier').map((x) => x.ty));
     const roz = tyN - tyR, jakBin = wyniki.every((x) => Math.abs(x.ty - x.b) <= 1);
     $('#slWniosek').textContent = jakBin ? 'W każdej rundzie liczba otwarć była prawie taka jak w wyszukiwaniu binarnym. Taka strategia nie korzysta z tego, jak rozłożone są liczby, więc oba rodzaje półek są dla niej równie trudne.' :
@@ -1943,7 +1974,9 @@ const Slownik = (() => {
     if (panel) panel.gotowe(wyniki);
   }
   function start() {
-    rundy = [...RUNDY]; nr = 0; wyniki = [];
+    rundy = [...RUNDY];
+    for (let i = rundy.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [rundy[i], rundy[j]] = [rundy[j], rundy[i]]; }
+    nr = 0; wyniki = [];
     $('#slIntro').hidden = true; $('#slWynik').hidden = true; $('#slGra').hidden = false;
     nowaRunda();
   }
@@ -2208,6 +2241,8 @@ function nawiguj() {
   if (v === 'slownik' && biezacy !== 'slownik') Slownik.wejscie();
   for (const w of WIDOKI) $('#v-' + w).hidden = w !== v;
   for (const a of $$('.tabs a')) a.setAttribute('aria-current', a.getAttribute('href') === '#' + v ? 'page' : 'false');
+  const zak = $('.tabs a[aria-current="page"]');
+  if (zak) { const pas = zak.parentElement; pas.scrollLeft = zak.offsetLeft - pas.offsetLeft - (pas.clientWidth - zak.offsetWidth) / 2; }
   if (biezacy !== null) window.scrollTo(0, 0);
   biezacy = v;
   document.title = TYTULY[v];

@@ -196,7 +196,7 @@ figure, .tab, .fr > *, .akson > div { min-width: 0; max-width: 100%; }
 figcaption { font-size: .94rem; color: var(--text-2); margin-top: .4em; }
 figcaption .nr { font-weight: 700; color: var(--text); }
 figure.tabela figcaption { margin: 0 0 .4em; }
-.tab { overflow-x: auto; }
+.tab { overflow-x: auto; } .przesun { font-size: .88rem; color: var(--muted); margin: .3em 0 0; }
 th code { overflow-wrap: normal; }
 .tab table:has(th:nth-child(12)) :is(th, td) { padding-inline: 4px; } .tab table:has(th:nth-child(12)) code { background: none; padding: 0; }
 table { border-collapse: collapse; font-size: .93rem; min-width: 60%; }
@@ -584,6 +584,18 @@ re.fullmatch(w, <span class="kt">"abcabc"</span>)  <span class="kk"># None</span
     a.append(b, (dzial ? dzial + ' · ' : '') + miejsce.linki[1].textContent);
     document.querySelector('.pod').after(a);
   }
+
+  // tabela szersza niż ekran: podpowiedź i przewijanie z klawiatury
+  const mierz = new ResizeObserver(w => w.forEach(({ target: t }) => {
+    const szersza = t.scrollWidth > t.clientWidth + 4, pod = t.nextElementSibling;
+    const jest = pod?.classList.contains('przesun');
+    if (szersza && !jest) {
+      const p = document.createElement('p');
+      p.className = 'przesun'; p.textContent = 'Przesuń tabelę w bok →';
+      t.after(p); t.tabIndex = 0;
+    } else if (!szersza && jest) { pod.remove(); t.removeAttribute('tabindex'); }
+  }));
+  document.querySelectorAll('.tab').forEach(t => mierz.observe(t));
 
   // przewija tylko sam spis, nigdy stronę
   const pokaz = (menu, a) => {
