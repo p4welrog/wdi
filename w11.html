@@ -635,12 +635,25 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
   <div class="todo">
     <h3>Co zrobić</h3>
     <ol>
+      <li>Zacznij od karty „Najpierw przewidź”: ułóż przebieg reguły rotacyjnej i policz czas oczekiwania, zanim zobaczysz wykres.</li>
       <li>Zostaw zestaw „Slajd: P1–P4” i porównaj cztery wykresy Gantta z tabelą pod nimi. Która reguła ma najmniejszy średni czas oczekiwania?</li>
       <li>W „Ułóż kolejkę samodzielnie” klikaj zadania w swojej kolejności i spróbuj wypaść lepiej niż SJF.</li>
       <li>Zmieniaj kwant q i koszt przełączenia c, a potem obejrzyj tabelę „Jaki kwant wybrać?”.</li>
-      <li>Wybierz zestaw „Konwój: długie na początku” i zobacz, jak wypada FCFS. Na koniec w karcie „Zagłodzenie i starzenie” włącz i wyłącz starzenie.</li>
+      <li>Wybierz zestaw „Konwój: długie na początku” i zobacz, jak wypada FCFS. Na koniec w karcie „Zagłodzenie i starzenie” przewidź, co zmieni starzenie, a potem je włącz i wyłącz.</li>
     </ol>
     <p><b>Na co zwrócić uwagę:</b> czas oczekiwania to chwila zakończenia minus czas pracy. Reguła najlepsza w jednej mierze (średnie czekanie) bywa słaba w innej (czas do pierwszego uruchomienia, los długich zadań).</p>
+  </div>
+
+  <div class="card" id="pwKarta">
+    <h3>Najpierw przewidź</h3>
+    <p>Trzy zadania są gotowe w chwili 0 i stoją w kolejce A, B, C. Czasy pracy: <b>A = 5 ms, B = 2 ms, C = 3 ms</b>. Działa reguła rotacyjna z kwantem 2 ms, a przełączanie nic nie kosztuje.</p>
+    <p class="zad" id="pwQ"></p>
+    <p class="mono" id="pwCiag"></p>
+    <div class="row" id="pwOdp"></div>
+    <p class="fbline" id="pwFb" role="status"></p>
+    <div id="pwGantt"></div>
+    <p id="pwWyj"></p>
+    <div class="row"><button type="button" class="btn" id="pwDalej" hidden>Dalej →</button></div>
   </div>
 
   <div class="card">
@@ -687,6 +700,11 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
       <span class="row"><label for="agK">pilne zadanie co</label><input type="range" id="agK" min="2" max="6" value="2"><span class="mono" id="agKv">2</span><span class="small muted">ms</span></span>
       <span class="row"><span class="small muted" id="agLab">starzenie:</span><span class="seg" id="agTryb" role="group" aria-labelledby="agLab"><button type="button" data-a="0" aria-pressed="true">wyłączone</button><button type="button" data-a="1" aria-pressed="false">włączone</button></span><span class="small muted">co 4 ms czekania priorytet o 1 wyższy</span></span>
     </div>
+    <div id="agPyt" class="pytag" hidden>
+      <p class="zad">Zanim włączysz: starzenie podnosi priorytet D o 1 co 4 ms czekania. Czy D dostanie procesor w ciągu 40 ms?</p>
+      <div class="row"><button type="button" class="btn ghost" data-o="tak">tak</button><button type="button" class="btn ghost" data-o="nie">nie</button></div>
+    </div>
+    <p class="fbline" id="agFb" role="status"></p>
     <div id="agGantt"></div>
     <div class="stats" id="agStaty"></div>
     <p class="small muted" id="agOpis"></p>
@@ -732,7 +750,9 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
       <li>Trzy części: tylko parzystość (16 prób), tylko wielkość (16 prób), a potem zadania na zmianę: dwa razy parzystość, dwa razy wielkość i tak dalej (40 prób). Na początku 8 prób na rozgrzewkę.</li>
       <li>Całość trwa ok. 3 minut. Wynik zobaczysz na końcu.</li>
     </ul>
-    <button type="button" class="btn" id="tsStart">Zaczynamy</button>
+    <p class="zad" id="tsPQ">Najpierw przewidź: o ile wolniej odpowiesz tuż po zmianie zadania niż po jego powtórzeniu?</p>
+    <div class="row"><span class="seg" id="tsPrzew" role="group" aria-labelledby="tsPQ"><button type="button" aria-pressed="false">wcale</button><button type="button" aria-pressed="false">do 50 ms</button><button type="button" aria-pressed="false">50–200 ms</button><button type="button" aria-pressed="false">ponad 200 ms</button></span></div>
+    <div class="row" style="margin-top: 12px"><button type="button" class="btn" id="tsStart" disabled>Zaczynamy</button><span class="small muted" id="tsPInfo">Przycisk zadziała, gdy wybierzesz odpowiedź.</span></div>
   </div>
 
   <div class="card" id="tsTest" hidden>
@@ -856,7 +876,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 <!-- ═══════════════════ 5. ARCHITEKTURY ═══════════════════ -->
 <section id="v-architektury" hidden>
   <h2>5. Gdzie to działa?</h2>
-  <p class="lead">System zapisów na zajęcia w architekturze trójwarstwowej: prezentacja (przeglądarka, aplikacja), logika (serwer aplikacji) i dane (baza danych). Do której warstwy należy każdy element? Potem: klient–serwer czy peer-to-peer?</p>
+  <p class="lead">System zapisów na zajęcia w architekturze trójwarstwowej: prezentacja (przeglądarka, aplikacja), logika (serwer aplikacji) i dane (baza danych). Do której warstwy należy każdy element? W innych pytaniach wybierasz: klient–serwer czy peer-to-peer, monolit czy mikroserwisy (to ostatnie na NST dla chętnych).</p>
 
   <div class="card">
     <div class="trzywarstwy" aria-hidden="true"><div class="wa wa-p">prezentacja</div><span>⇄</span><div class="wa wa-l">logika</div><span>⇄</span><div class="wa wa-d">dane</div></div>
@@ -1340,7 +1360,7 @@ const Stany = (() => {
     { id: 'wyk-ocz', d: 'M500,80 L500,210 L445,210', lab: [510, 150], t: 'czeka na dysk, sieć…', a: 'start' },
     { id: 'ocz-gotowy', d: 'M305,210 L250,210 L250,80', lab: [240, 150], t: 'dane gotowe', a: 'end' },
   ];
-  const OPIS = { 'nowy-gotowy': 'nowy → gotowy', 'gotowy-wyk': 'gotowy → wykonywany', 'wyk-gotowy': 'wykonywany → gotowy', 'wyk-kon': 'wykonywany → zakończony', 'wyk-ocz': 'wykonywany → oczekujący', 'ocz-gotowy': 'oczekujący → gotowy' };
+  const OPIS = { 'nowy-gotowy': 'nowy → gotowy', 'gotowy-wyk': 'gotowy → wykonywany', 'wyk-gotowy': 'wykonywany → gotowy', 'wyk-kon': 'wykonywany → zakończony', 'wyk-ocz': 'wykonywany → oczekujący', 'ocz-gotowy': 'oczekujący → gotowy', 'ocz-wyk': 'oczekujący → wykonywany' }; // ostatniego przejścia nie ma: tylko jako błędna odpowiedź
   const ZDARZ = [
     ['Klikasz ikonę programu. System tworzy proces, przydziela mu pamięć i wstawia go do kolejki.', 'nowy-gotowy', 'Nowy proces najpierw trafia do kolejki gotowych. Procesor dostanie, gdy wybierze go planista.'],
     ['Planista wybiera proces z początku kolejki gotowych i ładuje jego rejestry.', 'gotowy-wyk', 'Przydział procesora: przełączenie kontekstu wczytuje zapisany licznik rozkazów i rejestry procesu.'],
@@ -1393,14 +1413,18 @@ const Stany = (() => {
     const [, ok, wyj] = kol[nr]; const z = { [ok]: 'dobra' };
     const fb = $('#snFb');
     if (id === ok) { dobre++; fb.className = 'fbline dobrze'; fb.textContent = `Dobrze: ${OPIS[ok]}.`; }
+    else if (id === 'ocz-wyk') {
+      fb.className = 'fbline zle';
+      fb.textContent = `Takiego przejścia nie ma. ${ok === 'ocz-gotowy' ? 'Dane przyszły, ale procesor może być zajęty, więc proces najpierw staje w kolejce gotowych.' : 'Proces, który na coś czekał, zawsze najpierw staje w kolejce gotowych.'} Poprawnie: ${OPIS[ok]}.`;
+    }
     else { z[id] = 'zla'; fb.className = 'fbline zle'; fb.textContent = `Nie — to przejście ${OPIS[ok]}.`; }
     $('#snWyj').textContent = wyj; $('#snWynik').textContent = `poprawne: ${dobre}`;
     rysuj(z); $('#snDalej').hidden = false;
   }
   function init() {
-    $('#snPrzyciski').replaceChildren(el('span', { class: 'small muted', text: 'albo wybierz:' }), ...PR.map((p) => {
-      const b = el('button', { type: 'button', class: 'btn ghost small', text: OPIS[p.id] });
-      b.addEventListener('click', () => wybierzP(p.id));
+    $('#snPrzyciski').replaceChildren(el('span', { class: 'small muted', text: 'albo wybierz:' }), ...[...PR.map((p) => p.id), 'ocz-wyk'].map((id) => {
+      const b = el('button', { type: 'button', class: 'btn ghost small', text: OPIS[id] });
+      b.addEventListener('click', () => wybierzP(id));
       return b;
     }));
     $('#snDalej').addEventListener('click', () => { if (nr >= kol.length) { kol = tasuj([...ZDARZ]).slice(0, 10); nr = 0; dobre = 0; } else nr++; pokaz(); });
@@ -1566,7 +1590,65 @@ const Planista = (() => {
     else op = 'Między pilnymi zadaniami zostają przerwy, więc D w końcu dostaje procesor. Zagłodzenie grozi wtedy, gdy zadania o wyższym priorytecie zajmują procesor bez przerwy.';
     $('#agOpis').textContent = op;
   }
+  /* karta „Najpierw przewidź”: A = 5, B = 2, C = 3, kwant 2 */
+  const PZ = [['A', 5], ['B', 2], ['C', 3]].map(([n, t]) => ({ n, t, p: 1 }));
+  const PKOL = ['A', 'B', 'C', 'A', 'C', 'A'];
+  const PCZAS = ['0–2', '2–4', '4–6', '6–8', '8–9', '9–10'], PSTOI = ['A, B, C', 'B, C, A', 'C, A', 'A, C', 'C, A', 'A'];
+  const pwFb = (ok, t) => { $('#pwFb').className = 'fbline ' + (ok ? 'dobrze' : 'zle'); $('#pwFb').textContent = t; };
+  function pwEtap(nr) {
+    const host = $('#pwOdp'), dalej = $('#pwDalej');
+    $('#pwFb').textContent = ''; $('#pwWyj').textContent = ''; dalej.hidden = true; dalej.onclick = () => pwEtap(nr === 3 ? 1 : nr + 1); dalej.textContent = nr === 3 ? 'Jeszcze raz' : 'Dalej →';
+    if (nr === 1) {
+      let k = 0, zle = 0;
+      $('#pwGantt').replaceChildren();
+      const ciag = () => { $('#pwCiag').textContent = k ? PKOL.slice(0, k).map((x, i) => `${x} (${PCZAS[i]})`).join(', ') : ' '; };
+      $('#pwQ').textContent = '1 z 3. Klikaj zadania w kolejności, w jakiej dostają procesor, kwant po kwancie.';
+      ciag();
+      host.replaceChildren(...PZ.map((z) => {
+        const b = el('button', { type: 'button', class: 'btn ghost', text: z.n });
+        b.addEventListener('click', () => {
+          if (k >= PKOL.length) return;
+          if (z.n === PKOL[k]) {
+            k++; zle = 0; ciag(); $('#pwFb').textContent = '';
+            if (k === PKOL.length) { for (const x of $$('#pwOdp button')) x.disabled = true; pwFb(true, 'Dobrze: A, B, C, A, C, A.'); gantt($('#pwGantt'), 'rotacyjna (RR), q = 2', symuluj('rr', PZ, 2, 0), PZ); $('#pwWyj').textContent = 'C w drugim kwancie pracuje tylko 1 ms, bo tyle mu zostało.'; dalej.hidden = false; }
+            return;
+          }
+          zle++;
+          const kon = z.n === 'B' && k >= 2;
+          pwFb(false, (k === 4 && z.n === 'A' ? 'W kolejce czeka C, więc A wraca na jej koniec.' : kon ? 'B skończyło pracę w chwili 4 i nie wraca do kolejki.' : 'Nie. Zadanie, które nie skończyło, wraca na koniec kolejki. Kto stoi teraz pierwszy?') + (zle > 1 ? ` W kolejce stoją: ${PSTOI[k]}.` : ''));
+        });
+        return b;
+      }));
+    } else if (nr === 2) {
+      $('#pwCiag').textContent = '';
+      $('#pwQ').textContent = '2 z 3. Ile milisekund zadanie A było gotowe, ale czekało na procesor?';
+      const inp = el('input', { type: 'number', id: 'pwIn', min: '0', max: '20', style: 'width: 6em' }), b = el('button', { type: 'button', class: 'btn', text: 'Sprawdź' });
+      const spr = () => {
+        const v = inp.value.trim() === '' ? NaN : +inp.value;
+        if (v === 5) { inp.disabled = b.disabled = true; pwFb(true, 'Dobrze: 10 − 5 = 5 ms.'); $('#pwWyj').textContent = 'A kończy w chwili 10, a pracuje 5 ms. Na wykresie widać te same 5 ms: od 2 do 6 i od 8 do 9.'; dalej.hidden = false; return; }
+        pwFb(false, Number.isNaN(v) ? 'Wpisz liczbę.' : v === 10 ? 'To chwila zakończenia. Odejmij czas pracy: 10 − 5.' : v === 0 ? 'Tyle A czeka na pierwszy kwant. Policz też przerwy między jego kwantami.' : v === 4 ? 'To tylko pierwsza przerwa, od 2 do 6. A czeka jeszcze raz, gdy drugi kwant dostaje C.' : 'Jeszcze nie. Od chwili zakończenia A odejmij jego czas pracy.');
+      };
+      b.addEventListener('click', spr); inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') spr(); });
+      host.replaceChildren(el('label', { for: 'pwIn', text: 'A czeka (ms):' }), inp, b);
+    } else {
+      $('#pwQ').textContent = '3 z 3. Która reguła da tym zadaniom najmniejszy średni czas oczekiwania?';
+      host.replaceChildren(...[['FCFS', 'fcfs'], ['SJF', 'sjf'], ['rotacyjna (RR)', 'rr']].map(([t, id]) => {
+        const b = el('button', { type: 'button', class: 'btn ghost', text: t });
+        b.addEventListener('click', () => {
+          for (const x of $$('#pwOdp button')) { x.disabled = true; if (x.textContent === 'SJF') x.className = 'btn dobra'; }
+          if (id !== 'sjf') b.className = 'btn zla';
+          pwFb(id === 'sjf', id === 'sjf' ? 'Dobrze: SJF.' : id === 'rr' ? 'Nie, SJF. Przerywanie pomaga szybko zacząć, ale przedłuża czekanie na koniec pracy.' : 'Nie, SJF. Przy FCFS wszyscy czekają, aż skończy długie A.');
+          $('#pwGantt').replaceChildren();
+          for (const [n, a] of [['FCFS', 'fcfs'], ['SJF', 'sjf'], ['rotacyjna (RR), q = 2', 'rr']]) { const w = symuluj(a, PZ, 2, 0); gantt($('#pwGantt'), n, w, PZ, `średnie czekanie ${sredniaU(czekanie(PZ, w), 3)} ms`); }
+          $('#pwWyj').textContent = 'SJF przepuszcza najpierw krótkie zadania, więc mało kto czeka długo. Poniżej sprawdzisz to samo dla innych zadań.';
+          dalej.hidden = false;
+        });
+        return b;
+      }));
+    }
+  }
   function init() {
+    pwEtap(1);
     $('#plPrzyk').replaceChildren(el('span', { class: 'small muted', text: 'Zestawy:' }), ...PRZYK.map((p) => {
       const b = el('button', { type: 'button', class: 'btn ghost small', text: p.n }); b.addEventListener('click', () => ustaw(p)); return b;
     }), (() => {
@@ -1578,8 +1660,20 @@ const Planista = (() => {
     $('#plQ').addEventListener('input', () => { q = +$('#plQ').value; $('#plQv').textContent = q; przelicz(); });
     $('#plC').addEventListener('input', () => { c = +$('#plC').value; $('#plCv').textContent = c; przelicz(); });
     $('#ukReset').addEventListener('click', () => { uk = []; rysujUk(); });
-    $('#agK').addEventListener('input', () => { agK = +$('#agK').value; $('#agKv').textContent = agK; rysujAg(); });
-    for (const b of $$('#agTryb button')) b.addEventListener('click', () => { agS = b.dataset.a === '1'; for (const x of $$('#agTryb button')) x.setAttribute('aria-pressed', String(x === b)); rysujAg(); });
+    $('#agK').addEventListener('input', () => { agK = +$('#agK').value; $('#agKv').textContent = agK; $('#agFb').textContent = ''; rysujAg(); });
+    let agWie = false;
+    const agUstaw = (v) => { agS = v; for (const x of $$('#agTryb button')) x.setAttribute('aria-pressed', String((x.dataset.a === '1') === v)); rysujAg(); };
+    for (const b of $$('#agTryb button')) b.addEventListener('click', () => {
+      const v = b.dataset.a === '1';
+      if (v && !agWie) { $('#agPyt').hidden = false; $('#agPyt button').focus(); return; } // przed pierwszym włączeniem: przewidywanie
+      $('#agPyt').hidden = true; $('#agFb').textContent = ''; agUstaw(v);
+    });
+    for (const b of $$('#agPyt button')) b.addEventListener('click', () => {
+      agWie = true; $('#agPyt').hidden = true; agUstaw(true);
+      const t = glodzenie(agK, true).startD, ok = b.dataset.o === 'tak';
+      $('#agFb').className = 'fbline ' + (ok ? 'dobrze' : 'zle');
+      $('#agFb').textContent = `${ok ? 'Dobrze' : 'A jednak tak'}: D dostaje procesor w chwili ${t}.${t === 16 ? ' Ma już wtedy priorytet 5, taki jak pilne zadania, a czeka najdłużej.' : ''}`;
+    });
     rysujAg();
     ustaw(PRZYK[0]);
   }
@@ -1591,7 +1685,9 @@ const Przelaczanie = (() => {
   const APLIKACJA = 'w11-przelaczanie';
   const CYFRY = [1, 2, 3, 4, 6, 7, 8, 9];
   const ZAD = { parz: 'PARZYSTOŚĆ', wiel: 'WIELKOŚĆ' };
-  let proby = [], i = 0, t0 = 0, czeka = false, wyniki = [], timerTo = null, panel = null, biegnie = false;
+  let proby = [], i = 0, t0 = 0, czeka = false, wyniki = [], timerTo = null, panel = null, biegnie = false, przew = null;
+  const PROG_TRAF = 75; // poniżej tej trafności czasy to w dużej części zgadywanie
+  const PRZEDZ = ['wcale', 'do 50 ms', '50–200 ms', 'ponad 200 ms'];
   function plan() {
     const bl = [];
     const blok = (faza, n, f) => { let pop = null; for (let k = 0; k < n; k++) { let d; do { d = wybierz(CYFRY); } while (d === pop); pop = d; bl.push({ faza, k, d, z: f(k) }); } };
@@ -1649,15 +1745,24 @@ const Przelaczanie = (() => {
     biegnie = false;
     $('#tsTest').hidden = true; $('#tsWynik').hidden = false;
     const C = podsumuj('czyste'), P = podsumuj('powt'), Z = podsumuj('zmiana');
+    const slabo = [C, P, Z].some((x) => !(x.traf >= PROG_TRAF));
     const ms = (x) => Number.isFinite(x) ? `${Math.round(x)} ms` : '—';
     const st = $('#tsStaty'); st.replaceChildren();
     const stat = (k, v) => st.append(el('div', { class: 'stat' }, el('div', { class: 'k', text: k }), el('div', { class: 'v', text: v })));
-    stat('koszt przełączenia (zmiana − powtórzenie)', Number.isFinite(Z.med - P.med) ? `${Math.round(Z.med - P.med)} ms` : '—');
-    stat('koszt mieszania (powtórzenie − blok czysty)', Number.isFinite(P.med - C.med) ? `${Math.round(P.med - C.med)} ms` : '—');
+    stat('koszt przełączenia (zmiana − powtórzenie)', !slabo && Number.isFinite(Z.med - P.med) ? `${Math.round(Z.med - P.med)} ms` : '—');
+    stat('koszt mieszania (powtórzenie − blok czysty)', !slabo && Number.isFinite(P.med - C.med) ? `${Math.round(P.med - C.med)} ms` : '—');
     const mx = Math.max(C.med, P.med, Z.med) || 1;
     slupki($('#tsSlupki'), [['bloki jednorodne', C], ['mieszany: powtórzenie', P], ['mieszany: zmiana', Z]].map(([lab, x]) => ({ lab, pc: Number.isFinite(x.med) ? (100 * x.med) / mx : null, tekst: `mediana ${ms(x.med)} · trafność ${Number.isFinite(x.traf) ? Math.round(x.traf) + '%' : '—'} (${x.n} prób)` })));
     let opis = 'Mediana liczona z poprawnych odpowiedzi; pierwsza próba każdej części nie wchodzi do wyniku. ';
     const roz = Z.med - P.med;
+    if (slabo) {
+      $('#tsOpis').textContent = `W co najmniej jednej części trafność była niższa niż ${PROG_TRAF}%. Przy tylu błędach część odpowiedzi to zgadywanie, a zgadywanie jest szybkie, więc czasy niczego nie mówią. Dlatego nie podajemy kosztu i nie wysyłamy tego wyniku do grupy. Spróbuj jeszcze raz, trochę wolniej.`;
+      return;
+    }
+    if (Number.isFinite(roz) && przew !== null) {
+      const m = Math.round(roz), prz = m <= 0 ? 0 : m <= 50 ? 1 : m <= 200 ? 2 : 3;
+      opis = `Twoje przewidywanie: „${PRZEDZ[przew]}”. Wynik: ${m} ms, czyli ${prz === przew ? 'zgodnie z przewidywaniem' : prz > przew ? 'więcej, niż zakładało przewidywanie' : 'mniej, niż zakładało przewidywanie'}. ` + opis;
+    }
     if (Number.isFinite(roz)) opis += roz > 20 ? 'U Ciebie odpowiedzi po zmianie zadania były wolniejsze niż po powtórzeniu — tak jak w badaniach. ' : roz < -20 ? 'U Ciebie odpowiedzi po zmianie były nawet szybsze niż po powtórzeniu. Pojedynczy pomiar jest zaszumiony: porównaj z wynikiem sali albo spróbuj jeszcze raz. ' : 'U Ciebie różnica między zmianą a powtórzeniem jest niewielka — w granicach szumu pojedynczego pomiaru. Porównaj z wynikiem sali. ';
     if (Number.isFinite(Z.traf) && Number.isFinite(P.traf) && Z.traf < P.traf) opis += 'Po zmianie zadania było też więcej błędów.';
     $('#tsOpis').textContent = opis;
@@ -1665,11 +1770,13 @@ const Przelaczanie = (() => {
   }
   function start() {
     proby = plan(); i = 0; wyniki = []; biegnie = true; przerwaAkt = false; czeka = false;
+    clearTimeout(timerTo);
     $('#tsIntro').hidden = true; $('#tsWynik').hidden = true; $('#tsTest').hidden = false;
     pokazBodziec();
   }
   function stop() { biegnie = false; czeka = false; clearTimeout(timerTo); }
   function init() {
+    for (const [n, b] of $$('#tsPrzew button').entries()) b.addEventListener('click', () => { przew = n; for (const x of $$('#tsPrzew button')) x.setAttribute('aria-pressed', String(x === b)); $('#tsStart').disabled = false; $('#tsPInfo').textContent = ''; });
     $('#tsStart').addEventListener('click', start);
     $('#tsAgain').addEventListener('click', start);
     $('#tsF').addEventListener('click', () => odpowiedz('F'));
@@ -1811,7 +1918,7 @@ const Pamiec = (() => {
 
 /* ═════════════════════ Ćwiczenie 5: architektury ═════════════════════ */
 const Architektury = (() => {
-  const W3 = ['prezentacja', 'logika', 'dane'], KS = ['klient–serwer', 'peer-to-peer'];
+  const W3 = ['prezentacja', 'logika', 'dane'], KS = ['klient–serwer', 'peer-to-peer'], MM = ['monolit', 'mikroserwisy'];
   const POZ = [
     { q: 'Przycisk „Zapisz się” i komunikat „Zapisano!” w przeglądarce.', ok: 'prezentacja', opcje: W3, wyj: 'To, co widzi i klika student, to warstwa prezentacji.' },
     { q: 'Sprawdzenie, czy w grupie jest jeszcze miejsce (najwyżej 30 osób).', ok: 'logika', opcje: W3, wyj: 'Reguła biznesowa należy do logiki na serwerze. Przeglądarkę użytkownik może obejść, serwera — nie.', pul: [['prezentacja'], 'Sprawdzenie w przeglądarce da się obejść; regułę musi pilnować serwer.'] },
@@ -1826,6 +1933,8 @@ const Architektury = (() => {
     { q: 'Jupyter: przeglądarka i jądro Pythona działają na tym samym laptopie.', ok: 'klient–serwer', opcje: KS, wyj: '„Serwer” to rola programu, nie rodzaj sprzętu. Jądro Pythona jest serwerem dla przeglądarki, choć oba działają na jednym komputerze.' },
     { q: 'Aplikacja bankowa w telefonie pokazuje saldo.', ok: 'klient–serwer', opcje: KS, wyj: 'Saldo przechowuje i pilnuje serwer banku; aplikacja jest klientem.' },
     { q: 'Komputery sieci kryptowaluty przekazują sobie nowe bloki bez centralnego serwera.', ok: 'peer-to-peer', opcje: KS, wyj: 'Węzły są równorzędne i wymieniają dane bezpośrednio. Brak jednego punktu awarii, ale trudniej kontrolować dane.' },
+    { q: 'Cała aplikacja zapisów to jeden program. Żeby zmienić tekst na ekranie logowania, zespół wdraża całość od nowa.', ok: 'monolit', opcje: MM, wyj: 'Jeden program wdraża się w całości. Dla małej aplikacji to często zaleta, bo mniej rzeczy może się zepsuć.' },
+    { q: 'Logowanie, zapisy i płatności to osobne programy. Płatności przestały działać, ale zapisać się nadal można.', ok: 'mikroserwisy', opcje: MM, wyj: 'Każda usługa działa i jest wdrażana osobno. Ceną jest komunikacja przez sieć, która bywa wolna i zawodna.' },
   ];
   function init() { quizWyboru('ar', POZ, W3, 10); }
   return { init };
@@ -1853,12 +1962,19 @@ const Wirtualizacja = (() => {
       : 'Każda maszyna wirtualna ma własny system gościa z własnym jądrem: silniejsza izolacja i dowolny system, ale więcej pamięci i dłuższy start. Kontenery to procesy jednego jądra: lżejsze i szybsze, za to słabiej odizolowane.';
   }
   /* tabela odpowiedzialności */
-  const WARSTWY = ['aplikacja (Twój program)', 'dane', 'środowisko uruchomieniowe (Python, biblioteki)', 'system operacyjny', 'wirtualizacja', 'serwery i dyski', 'sieć i budynek'];
+  const WARSTWY = ['aplikacja (Twój program)', 'dane', 'środowisko uruchomieniowe (np. interpreter Pythona)', 'system operacyjny', 'wirtualizacja', 'serwery i dyski', 'sieć i budynek'];
   const KOL = ['własny serwer', 'IaaS', 'PaaS', 'SaaS'];
   // true = Ty
   const DOBRE = [
     [true, true, true, false], [true, true, true, true], [true, true, false, false], [true, true, false, false], [true, false, false, false], [true, false, false, false], [true, false, false, false],
   ];
+  const dlaczego = (r, k) => {
+    if (r === 1) return 'Dane są Twoje w każdym modelu: to Ty decydujesz, co wpisujesz i komu dajesz dostęp.';
+    if (k === 3) return 'W SaaS korzystasz z gotowej aplikacji. Wszystkim poza danymi zajmuje się dostawca.';
+    if (r >= 4) return 'Sprzęt, sieć i wirtualizacja to w chmurze zawsze praca dostawcy.';
+    if (k === 1) return 'W IaaS dostajesz maszynę wirtualną. Wszystko, co w niej działa, jest Twoje, razem z systemem.';
+    return r === 0 ? 'W PaaS aplikacja to Twój kod, który wgrywasz na platformę.' : 'W PaaS oddajesz tylko kod. Platforma sama uruchamia go we własnym systemie i środowisku.';
+  };
   let stan = null;
   function resetOd() { stan = WARSTWY.map((_, r) => KOL.map((_, k) => (k === 0 ? true : null))); rysujOd(); $('#odFb').textContent = ''; }
   function rysujOd(zle = new Set()) {
@@ -1884,7 +2000,8 @@ const Wirtualizacja = (() => {
     const fb = $('#odFb');
     if (puste) { fb.className = 'fbline zle'; fb.textContent = `Uzupełnij wszystkie komórki (zostało ${puste}).`; return; }
     if (!zle.size) { fb.className = 'fbline dobrze'; fb.textContent = 'Wszystko dobrze. Im dalej w prawo, tym mniej zostaje po Twojej stronie — ale dane są Twoje zawsze.'; return; }
-    fb.className = 'fbline zle'; fb.textContent = `Błędne komórki: ${zle.size} (zaznaczone). Wskazówka: IaaS — dostajesz maszynę wirtualną; PaaS — wgrywasz tylko swój kod; SaaS — korzystasz z gotowej aplikacji.`;
+    const [pr, pk] = [...zle][0].split(',').map(Number);
+    fb.className = 'fbline zle'; fb.textContent = `Błędne komórki: ${zle.size} (zaznaczone). Zacznij od tej: „${WARSTWY[pr]}”, ${KOL[pk]}. ${dlaczego(pr, pk)}`;
   }
   /* scenariusze */
   const VKE = ['maszyna wirtualna', 'kontener', 'emulacja (np. QEMU)'], CH = ['IaaS', 'PaaS', 'SaaS', 'to nie jest chmura'];
@@ -2256,6 +2373,20 @@ nawiguj();
   function trafione(id, txt) {
     const t = norm(txt);
     if (!t) return false;
+    if (pasuje(id, t)) return true;
+    // jedna literówka w dłuższym pojęciu, o ile wpis nie pasuje do innego
+    const cel = norm(nazwa(id));
+    return t.length >= 6 && cel.length >= 6 && jednaLit(t, cel) && !Object.keys(W).some((x) => x !== id && (pasuje(x, t) || norm(nazwa(x)) === t));
+  }
+  // czy słowa różnią się jedną literą (zła, brak, nadmiar) albo zamianą dwóch sąsiednich
+  function jednaLit(a, b) {
+    if (a.length > b.length) [a, b] = [b, a];
+    if (b.length - a.length > 1) return false;
+    let i = 0; while (i < a.length && a[i] === b[i]) i++;
+    if (a.length < b.length) return a.slice(i) === b.slice(i + 1);
+    return a.slice(i + 1) === b.slice(i + 1) || (a[i] === b[i + 1] && a[i + 1] === b[i] && a.slice(i + 2) === b.slice(i + 2));
+  }
+  function pasuje(id, t) {
     if ((W[id].nie || []).some((r) => new RegExp(r).test(t))) return false;
     return (W[id].tylko || [...W[id].r, ...(W[id].rw || [])]).some((r) => new RegExp('\\b' + r + (r.split(' ').pop().length <= 3 ? '\\b' : '')).test(t));
   }

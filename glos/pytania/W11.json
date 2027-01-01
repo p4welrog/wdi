@@ -15,6 +15,18 @@
    ]
   },
   {
+   "id": "stany-siec",
+   "typ": "wybor",
+   "slajd": "Stany procesu",
+   "tresc": "Komunikator czekał na wiadomość z sieci. Wiadomość właśnie przyszła. Co dzieje się z jego procesem?",
+   "opcje": [
+    "od razu dostaje procesor",
+    "staje w kolejce gotowych",
+    "system uruchamia go od początku"
+   ],
+   "poprawna": 1
+  },
+  {
    "id": "fcfs",
    "typ": "liczba",
    "slajd": "Mini-zadanie: zaplanuj procesor",
@@ -63,6 +75,18 @@
     "RR, q = 2"
    ],
    "poprawna": 0
+  },
+  {
+   "id": "pw-wymiana",
+   "typ": "wybor",
+   "slajd": "Pamięć wirtualna",
+   "tresc": "Wyłączasz w systemie plik wymiany. Czy programy nadal używają pamięci wirtualnej?",
+   "opcje": [
+    "nie, używają wtedy wprost adresów RAM",
+    "tak, adresy nadal są tłumaczone",
+    "tylko wtedy, gdy zabraknie RAM"
+   ],
+   "poprawna": 1
   },
   {
    "id": "vm-1",
