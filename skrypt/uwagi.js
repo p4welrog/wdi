@@ -99,7 +99,7 @@
   const element = w => w && (w.nodeType === 1 ? w : w.parentElement);
 
   // ---- opis miejsca: rozdział, podrozdział, kotwica, slajd ----
-  const ROZDZIAL = document.querySelector('.numer')?.textContent.trim() || location.pathname.match(/(\w+)\.html$/)?.[1] || '';
+  const ROZDZIAL = document.querySelector('.numer')?.textContent.trim() || location.pathname.match(/(\w+)\.html$/)?.[1] || 'index';
   const miejsce = e => {
     let naglowek = null;
     for (const h of main.querySelectorAll('h2, h3')) {
