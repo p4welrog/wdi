@@ -392,6 +392,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 /* ───────── W13 ───────── */
 /* ───────── W13: Gra w życie ───────── */
 .gzpole { display: block; width: min(100%, 480px); height: auto; aspect-ratio: 1; margin: 12px auto 6px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface-2); touch-action: manipulation; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.ukr { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .gzpole:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 /* ───────── W13: wybór skali ───────── */
 .skpary { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 12px; }
@@ -449,7 +450,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
     <a href="skrypt/w13.html"><svg aria-hidden="true"><use href="#i-ksiazka"/></svg><span><b>Podręcznik, rozdział 13</b> <small>Tekst do czytania, zadania z odpowiedziami</small></span></a>
   </div>
   <div class="grid2">
-    <a class="tile" href="#zycie"><span class="num">1</span><h3>Gra w życie</h3><p>Narysuj układ, wytypuj jego los i sprawdź. Czasem nawet komputer musi odpowiedzieć „nie wiem”.</p><div class="meta">ok. 7 min · podręcznik: „Komputer z komórek i powrót problemu stopu”</div></a>
+    <a class="tile" href="#zycie"><span class="num">1</span><h3>Gra w życie</h3><p>Narysuj układ, wytypuj jego los i sprawdź. Czy program zawsze zna odpowiedź?</p><div class="meta">ok. 7 min · podręcznik: „Komputer z komórek i powrót problemu stopu”</div></a>
     <a class="tile" href="#rada"><span class="num">2</span><h3>Rada agentów</h3><p>Ustaw liczbę agentów, ich trafność i to, jak często powtarzają tę samą opinię. Kiedy dziesięciu nowych nic nie daje?</p><div class="meta">ok. 6 min · podręcznik: „Zespoły agentów: kiedy dziesięciu to nie więcej niż jeden”</div></a>
     <a class="tile" href="#osobowosc"><span class="num">3</span><h3>Zbadaj osobowość modelu</h3><p>Troje respondentów wypełniło kwestionariusz, a jeden z nich nie czyta pytań. Znajdź go.</p><div class="meta">ok. 6 min · podręcznik: „Kwestionariusz, który zgadza się sam ze sobą”</div></a>
     <a class="tile" href="#skala"><span class="num">4</span><h3>Wybierz skalę</h3><p>Połącz komórki w bloki i sprawdź, czy bloki mają własną regułę. Kiedy z daleka widać porządek, a kiedy opis gubi coś ważnego?</p><div class="meta">ok. 7 min · podręcznik: „Wybór skali: co widać, gdy zmrużysz oczy”</div></a>
@@ -508,7 +509,8 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
     <ol>
       <li>Wybierz gotowy układ albo narysuj własny: dotknij pola, żeby zapalić lub zgasić komórkę.</li>
       <li>Wytypuj, co się z nim stanie, i naciśnij „Uruchom”. Swój typ sprawdzisz przyciskiem „Policz los układu”.</li>
-      <li>Znajdź rząd, który znika, i rząd, który pulsuje bez końca. Potem spróbuj zbudować coś, co zmienia się dłużej niż 100 kroków, zanim się uspokoi.</li>
+      <li>Wytypuj i sprawdź los rzędu ośmiu i rzędu dziewięciu komórek. W podręczniku ich nie ma.</li>
+      <li>Spróbuj zbudować coś, co zmienia się dłużej niż 100 kroków, zanim się uspokoi. Na koniec policz los siedmiu komórek z listy. Co odpowie program?</li>
     </ol>
     <p><b>Reguły:</b> żywa komórka przeżywa, gdy ma dwóch lub trzech żywych sąsiadów. Martwa ożywa, gdy ma ich dokładnie trzech. Sąsiadów jest ośmiu, także po skosie.</p>
   </div>
@@ -523,6 +525,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
         <button type="button" data-w="rosnie" aria-pressed="false">będzie rosło bez końca</button>
       </div></div>
     <canvas id="gzPole" class="gzpole" width="600" height="600" tabindex="0" role="img" aria-label="Plansza Gry w życie" aria-describedby="gzKlaw"></canvas>
+    <p class="ukr" id="gzKurs" aria-live="polite"></p>
     <p class="small muted" id="gzKlaw">Klawiatura: strzałki przesuwają kursor, spacja zapala lub gasi komórkę. Plansza nie ma brzegu, widzisz jej środek.</p>
     <div class="ctrl">
       <button type="button" class="btn" id="gzGraj">Uruchom</button>
@@ -539,7 +542,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
       <div class="stat"><div class="k">krok</div><div class="v" id="gzN">0</div></div>
       <div class="stat"><div class="k">żywe komórki</div><div class="v" id="gzZ">0</div></div>
     </div>
-    <button type="button" class="btn ghost" id="gzLos">Policz los układu (do 2000 kroków)</button>
+    <div class="ctrl"><button type="button" class="btn ghost" id="gzLos" disabled>Policz los układu (do 2000 kroków)</button> <span class="small muted" id="gzNajp">Najpierw wybierz swój typ.</span></div>
     <p class="fbline" id="gzFb" role="status"></p>
     <p class="small" id="gzWyj"></p>
   </div>
@@ -588,7 +591,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
         <button type="button" data-w="0" aria-pressed="false">prawie nic</button>
         <button type="button" data-w="-1" aria-pressed="false">zaszkodzi</button>
       </div></div>
-    <button type="button" class="btn" id="raDodaj" disabled>Dodaj 10 i sprawdź</button>
+    <div class="ctrl"><button type="button" class="btn" id="raDodaj" disabled>Dodaj 10 i sprawdź</button> <span class="small muted" id="raNajp">Najpierw wybierz swój typ.</span></div>
     <p class="fbline" id="raFb" role="status"></p>
     <p class="small" id="raWyj"></p>
     <p class="small muted">„Wyraźnie” to tutaj zmiana o co najmniej 2 punkty procentowe. Liczba agentów jest nieparzysta, żeby nie było remisów.</p>
@@ -637,7 +640,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
         <button type="button" data-w="1" aria-pressed="false">B</button>
         <button type="button" data-w="2" aria-pressed="false">C</button>
       </div></div>
-    <div class="ctrl"><button type="button" class="btn" id="osSpr" disabled>Sprawdź</button>
+    <div class="ctrl"><button type="button" class="btn" id="osSpr" disabled>Sprawdź</button> <span class="small muted" id="osNajp">Najpierw wybierz swój typ.</span>
       <button type="button" class="btn ghost" id="osNowi">Nowi respondenci</button></div>
     <p class="fbline" id="osFb" role="status"></p>
     <p class="small" id="osWyj"></p>
@@ -652,8 +655,8 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
   <div class="think">
     <h3>Do przemyślenia</h3>
     <ol>
-      <li>Dlaczego w teście bez pozycji odwróconych nie da się znaleźć respondenta, który nie czyta pytań?
-        <details class="odp"><summary>Odpowiedź</summary><div>Bo stały nawyk wygląda tam tak samo jak cecha: same wysokie albo same niskie odpowiedzi. Taki test może mieć nawet wysoką rzetelność, choć mierzy nawyk, a nie towarzyskość.</div></details></li>
+      <li>Ile pozycji odwróconych tu wystarczyło? Czy tyle samo dasz w prawdziwej ankiecie?
+        <details class="odp"><summary>Odpowiedź</summary><div>Tu zwykle wystarcza jedna, bo nasi respondenci są sztuczni i bardzo konsekwentni. Prawdziwa osoba może jedną pozycję źle przeczytać albo odpowiedzieć na nią nietypowo. Rozjazd z jednej pozycji niewiele wtedy znaczy. Dlatego w ankiecie daje się ich kilka.</div></details></li>
       <li>Wynik 3 przy pięciu pozycjach odwróconych może oznaczać dwie różne rzeczy. Jakie?
         <details class="odp"><summary>Odpowiedź</summary><div>Albo ktoś naprawdę jest w połowie skali i na większość pozycji odpowiada 3, albo odpowiada tak samo na wszystko, a zamiana zniosła jego nawyk. Rozróżnisz je po rozjeździe: w pierwszym przypadku jest mały, w drugim duży. Jest wyjątek: kto wszędzie zaznacza 3, też ma rozjazd 0, więc pozycje odwrócone go nie wykryją.</div></details></li>
       <li>Czy pozycje odwrócone mają wady?
@@ -690,7 +693,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
         <button type="button" data-w="tak" aria-pressed="false">tak</button>
         <button type="button" data-w="nie" aria-pressed="false">nie</button>
       </div>
-      <button type="button" class="btn" id="skSpr">Sprawdź</button></div>
+      <button type="button" class="btn" id="skSpr" disabled>Sprawdź</button> <span class="small muted" id="skNajp">Najpierw wybierz swój typ.</span></div>
     <p class="fbline" id="skFb" role="status"></p>
     <p class="small" id="skWyj"></p>
     <div class="skdowod" id="skDowod" hidden></div>
@@ -867,8 +870,9 @@ const Zycie = (() => {
   }
   const zTekstu = (t) => { const w = t.split('/'), h = w.length, s = Math.max(...w.map((r) => r.length)), z = new Set(); w.forEach((r, y) => [...r].forEach((c, x) => { if (c === '#') z.add(kl(x - (s >> 1), y - (h >> 1))); })); return z; };
   const UKL = [
-    ['Szybowiec', '.#./..#/###', 20], ...[3, 4, 5, 6, 7, 10].map((n) => [`Rząd ${n} komórek`.replace('3 komórek', '3 komórki').replace('4 komórek', '4 komórki'), '#'.repeat(n), 20]),
+    ['Szybowiec', '.#./..#/###', 20], ...[3, 4, 5, 6, 7, 8, 9, 10].map((n) => [`Rząd ${n} komórek`.replace('3 komórek', '3 komórki').replace('4 komórek', '4 komórki'), '#'.repeat(n), 20]),
     ['Pięć komórek, które długo nie dają spokoju', '.##/##./.#.', 120],
+    ['Siedem komórek: czy program zdąży?', '.#...../...#.../##..###', 120],
     ['Działo Gospera', '........................#.../......................#.#.../............##......##............##/...........#...#....##............##/##........#.....#...##/##........#...#.##....#.#/..........#.....#.......#/...........#...#/............##', 50],
   ];
   let z, start, n = 0, bok = 20, gra = 0, typ = null, kx = 0, ky = 0, fokus = false;
@@ -881,12 +885,13 @@ const Zycie = (() => {
     for (const q of z) { const [x, y] = xy(q), i = x + prawa(), j = y + prawa(); if (i >= 0 && j >= 0 && i < bok && j < bok) g.fillRect(i * a + o, j * a + o, a - 2 * o, a - 2 * o); }
     if (fokus) { g.strokeStyle = k('--amber'); g.lineWidth = 4; g.strokeRect((kx + prawa()) * a, (ky + prawa()) * a, a, a); }
     $('#gzN').textContent = n; $('#gzZ').textContent = z.size;
-    $('#gzGraj').textContent = gra ? 'Zatrzymaj' : 'Uruchom'; $('#gzGraj').disabled = !gra && !z.size; $('#gzKrok').disabled = !!gra || !z.size; $('#gzLos').disabled = !start.size;
+    $('#gzGraj').textContent = gra ? 'Zatrzymaj' : 'Uruchom'; $('#gzGraj').disabled = !gra && !z.size; $('#gzKrok').disabled = !!gra || !z.size; $('#gzLos').disabled = !start.size || !typ; $('#gzNajp').hidden = !!typ;
     c.setAttribute('aria-label', `Plansza Gry w życie, krok ${n}, żywe komórki: ${z.size}`);
   }
   function napis(k, t, w = '') { const f = $('#gzFb'); f.className = 'fbline ' + k; f.textContent = t; $('#gzWyj').textContent = w; }
   function stop() { clearTimeout(gra); gra = 0; }
   function nowy(s) { stop(); start = s; z = new Set(s); n = 0; napis('', ''); rysuj(); }
+  function kursor() { $('#gzKurs').textContent = `Kolumna ${kx + prawa() + 1}, wiersz ${ky + prawa() + 1}, ${z.has(kl(kx, ky)) ? 'żywa' : 'martwa'}`; } /* dla czytnika ekranu */
   function bezTypu() { typ = null; for (const b of $$('#gzTyp button')) b.setAttribute('aria-pressed', 'false'); } /* typ dotyczy tylko jednego ustawienia */
   function dalej() { z = krok(z); n++; if (!z.size) { stop(); napis('', `Po ${n} ${odm(n, 'kroku', 'krokach', 'krokach')} nie została żadna komórka.`); } }
   function petla() { dalej(); if (z.size) gra = setTimeout(petla, matchMedia('(prefers-reduced-motion: reduce)').matches ? 500 : bok > 50 ? 60 : 140); rysuj(); }
@@ -897,17 +902,17 @@ const Zycie = (() => {
       : r.los === 'stabil' ? (r.okres === 1 ? (r.t ? `Po ${K(r.t)} układ zamiera w bezruchu.` : 'Układ w ogóle się nie zmienia.') : `${r.t ? `Po ${K(r.t)} układ` : 'Układ od razu'} zaczyna się powtarzać co ${r.okres} ${odm(r.okres, 'krok', 'kroki', 'kroków')}.`)
       : r.los === 'wedruje' ? (r.t > 0 ? `Po ${K(r.t)} liczba komórek już się nie zmienia albo tylko pulsuje, a coś odlatuje w dal.` : 'Układ zachowuje kształt, ale się przemieszcza.')
       : r.los === 'rosnie' ? `Rośnie: co ${r.co} kroków przybywa ${r.ile} ${odm(r.ile, 'komórka', 'komórki', 'komórek')}.` : 'Nie wiem.';
-    const w = r.los === 'nie wiem' ? 'Po 2000 kroków układ nadal się zmienia. Może uspokoi się w następnym kroku, a może nigdy.' : r.los === 'rosnie' ? 'To wniosek z regularności, którą program widział przez ponad 180 kroków, a nie dowód.' : r.los === 'znika' ? '' : `Zostaje ${r.ile} ${odm(r.ile, 'żywa komórka', 'żywe komórki', 'żywych komórek')}.`;
+    const w = r.los === 'nie wiem' ? 'Po 2000 kroków układ nadal się zmienia. Może uspokoi się w następnym kroku, a może nigdy.' : r.los === 'rosnie' ? 'To wniosek z regularności, którą program widział przez ponad 180 kroków, a nie dowód.' : r.los === 'znika' ? '' : `${odm(r.ile, 'Zostaje', 'Zostają', 'Zostaje')} ${r.ile} ${odm(r.ile, 'żywa komórka', 'żywe komórki', 'żywych komórek')}.`;
     napis(typ && gr ? (typ === gr ? 'dobrze' : 'zle') : '', t + (typ && gr ? (typ === gr ? ' Dobry typ!' : ' Twój typ był inny.') : ''), w);
   }
   function init() {
     const s = $('#gzUklad'); s.append(new Option('własny', '')); UKL.forEach((u, i) => s.append(new Option(u[0], i)));
     const widok = (b) => { bok = b; for (const q of $$('#gzWid button')) q.setAttribute('aria-pressed', String(+q.dataset.w === b)); kx = Math.max(-prawa(), Math.min(prawa() - 1, kx)); ky = Math.max(-prawa(), Math.min(prawa() - 1, ky)); };
     s.addEventListener('change', () => { bezTypu(); if (s.value === '') return nowy(new Set()); const u = UKL[+s.value]; widok(u[2]); nowy(zTekstu(u[1])); });
-    seg($('#gzTyp'), (w) => { typ = w; napis('', ''); }); seg($('#gzWid'), (w) => { widok(+w); rysuj(); });
+    seg($('#gzTyp'), (w) => { typ = w; napis('', ''); rysuj(); }); seg($('#gzWid'), (w) => { widok(+w); rysuj(); });
     const c = pole();
     c.addEventListener('click', (e) => { const r = c.getBoundingClientRect(), b = c.clientLeft; kx = Math.min(bok - 1, Math.max(0, Math.floor((e.clientX - r.left - b) / c.clientWidth * bok))) - prawa(); ky = Math.min(bok - 1, Math.max(0, Math.floor((e.clientY - r.top - b) / c.clientHeight * bok))) - prawa(); zmien(kx, ky); });
-    c.addEventListener('keydown', (e) => { const r = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (r) { e.preventDefault(); fokus = true; kx = Math.max(-prawa(), Math.min(bok - 1 - prawa(), kx + r[0])); ky = Math.max(-prawa(), Math.min(bok - 1 - prawa(), ky + r[1])); rysuj(); } else if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); fokus = true; zmien(kx, ky); } });
+    c.addEventListener('keydown', (e) => { const r = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (r) { e.preventDefault(); fokus = true; kx = Math.max(-prawa(), Math.min(bok - 1 - prawa(), kx + r[0])); ky = Math.max(-prawa(), Math.min(bok - 1 - prawa(), ky + r[1])); rysuj(); kursor(); } else if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); fokus = true; zmien(kx, ky); kursor(); } });
     c.addEventListener('blur', () => { fokus = false; rysuj(); });
     $('#gzGraj').addEventListener('click', () => { if (gra) { stop(); rysuj(); } else { napis('', ''); petla(); } });
     $('#gzKrok').addEventListener('click', () => { dalej(); rysuj(); }); $('#gzPocz').addEventListener('click', () => nowy(start));
@@ -926,14 +931,14 @@ const Rada = (() => {
   let typ = null; const st = () => ({ p: +$('#raP').value / 100, c: +$('#raC').value / 100, n: +$('#raN').value });
   const pr = (v) => (Math.round(v * 1000) / 10).toFixed(1).replace('.', ',') + '%', pkt = (v) => { const r = Math.round(v * 1000) / 10; return (r > 0 ? '+' : r < 0 ? '−' : '') + Math.abs(r).toFixed(1).replace('.', ',') + ' pkt proc.'; };
   function wykres({ p, c, n }) {
-    const X = (m) => 72 + (m - 1) * 4.6, Y = (v) => 250 - v * 230; let d = ''; for (let m = 1; m <= 101; m += 2) d += `${X(m).toFixed(1)},${Y(rada(m, p, c)).toFixed(1)} `;
+    const X = (m) => 72 + (m - 1) * 4.6, Y = (v) => 250 - v * 230; let d = ''; for (let m = 1; m <= n; m += 2) d += `${X(m).toFixed(1)},${Y(rada(m, p, c)).toFixed(1)} `;
     const T = 'font-family="inherit" font-size="22" fill="var(--text)"';
-    return `<svg viewBox="0 0 560 312" role="img" aria-label="Wykres: trafność rady w zależności od liczby agentów. Teraz ${n} i ${pr(rada(n, p, c))}.">` + [0, .5, 1].map((v) => `<line x1="72" x2="545" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--border)"/><text x="64" y="${Y(v) + 7}" text-anchor="end" ${T}>${v * 100}%</text>`).join('') + [1, 51, 101].map((m) => `<text x="${X(m)}" y="276" text-anchor="middle" ${T}>${m}</text>`).join('') + `<text x="302" y="304" text-anchor="middle" ${T}>liczba agentów</text><line x1="72" x2="545" y1="${Y(p)}" y2="${Y(p)}" stroke="var(--muted)" stroke-dasharray="6 5" stroke-width="2"/><polyline points="${d}" fill="none" stroke="var(--accent)" stroke-width="3"/><circle cx="${X(n)}" cy="${Y(rada(n, p, c))}" r="7" fill="var(--amber)" stroke="var(--surface)" stroke-width="2"/></svg><p class="small muted">Linia przerywana: trafność jednego agenta. Kropka: Twoja rada.</p>`;
+    return `<svg viewBox="0 0 560 312" role="img" aria-label="Wykres: trafność rady w zależności od liczby agentów. Teraz ${n} i ${pr(rada(n, p, c))}.">` + [0, .5, 1].map((v) => `<line x1="72" x2="545" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--border)"/><text x="64" y="${Y(v) + 7}" text-anchor="end" ${T}>${v * 100}%</text>`).join('') + [1, 51, 101].map((m) => `<text x="${X(m)}" y="276" text-anchor="middle" ${T}>${m}</text>`).join('') + `<text x="302" y="304" text-anchor="middle" ${T}>liczba agentów</text><line x1="72" x2="545" y1="${Y(p)}" y2="${Y(p)}" stroke="var(--muted)" stroke-dasharray="6 5" stroke-width="2"/><polyline points="${d}" fill="none" stroke="var(--accent)" stroke-width="3"/><circle cx="${X(n)}" cy="${Y(rada(n, p, c))}" r="7" fill="var(--amber)" stroke="var(--surface)" stroke-width="2"/></svg><p class="small muted">Linia przerywana: trafność jednego agenta. Kropka: Twoja rada. Krzywa kończy się na niej, a dalszy ciąg zobaczysz, gdy dodasz agentów.</p>`;
   }
   function rysuj() {
     const s = st(), w = rada(s.n, s.p, s.c);
     $('#raPv').textContent = Math.round(s.p * 100) + '%'; $('#raCv').textContent = Math.round(s.c * 100) + '%'; $('#raNv').textContent = s.n;
-    $('#raW').textContent = pr(w); $('#raZ').textContent = pkt(w - s.p); $('#raWyk').innerHTML = wykres(s); $('#raDodaj').disabled = typ === null || s.n > 91;
+    $('#raW').textContent = pr(w); $('#raZ').textContent = pkt(w - s.p); $('#raWyk').innerHTML = wykres(s); $('#raDodaj').disabled = typ === null || s.n > 91; $('#raNajp').hidden = typ !== null && s.n <= 91; $('#raNajp').textContent = s.n > 91 ? 'Więcej niż 101 agentów się tu nie zmieści. Zmniejsz ich liczbę.' : 'Najpierw wybierz swój typ.';
   }
   function napis(k, t, w = '') { const f = $('#raFb'); f.className = 'fbline ' + k; f.textContent = t; $('#raWyj').textContent = w; }
   function bezTypu() { typ = null; for (const b of $$('#raTyp button')) b.setAttribute('aria-pressed', 'false'); } /* typ dotyczy tylko jednego ustawienia */
@@ -969,7 +974,7 @@ const Osobowosc = (() => {
     $('#osWyn').innerHTML = osoby.map((o, i) => { const w = licz(o, k); return `<div class="osr"><b>${'ABC'[i]}</b><div class="tor"><i style="width:${(w.wynik - 1) * 25}%"></i></div><span class="w">${f1(w.wynik)}</span><span class="rj">rozjazd: ${w.rozjazd === null ? 'nie da się policzyć' : f1(w.rozjazd)}</span></div>`; }).join('');
     const wiersz = (t, a, i) => `<tr${a === 'od' ? ' class="odw"' : ''}><td>${a === 'od' ? '↺ ' : ''}${t}</td>${osoby.map((o) => `<td>${o[a][i]}</td>`).join('')}</tr>`;
     $('#osTab').innerHTML = P.slice(0, 10 - k).map((t, i) => wiersz(t, 'zw', i)).join('') + R.slice(0, k).map((t, i) => wiersz(t, 'od', i)).join('');
-    $('#osSpr').disabled = typ === null;
+    $('#osSpr').disabled = typ === null; $('#osNajp').hidden = typ !== null;
   }
   function napis(kl, t, w = '') { const f = $('#osFb'); f.className = 'fbline ' + kl; f.textContent = t; $('#osWyj').textContent = w; }
   function sprawdz() {
@@ -1033,7 +1038,9 @@ const Skala = (() => {
     $('#skOpisR').textContent = n === 1 ? 'Blok ma jedną komórkę, więc niczego jeszcze nie upraszczasz.' : `Zamiast ${SZER} komórek zapisujesz w rzędzie ${SZER / n} ${odm(SZER / n, 'blok', 'bloki', 'bloków')}, i to tylko w co ${['', 'drugim', 'trzecim', 'czwartym'][n - 1]} kroku.`;
     A.setAttribute('aria-label', `Reguła ${r}: ${KROKI} kolejnych kroków rzędu ${SZER} komórek`); B.setAttribute('aria-label', `To samo w blokach po ${n}: pełny, gdy ${o[1]}`);
   }
-  function czysc() { typ = null; for (const b of $$('#skTyp button')) b.setAttribute('aria-pressed', 'false'); const f = $('#skFb'); f.className = 'fbline'; f.textContent = ''; $('#skWyj').textContent = ''; $('#skDowod').hidden = true; }
+  function gotowe() { $('#skSpr').disabled = !typ; $('#skNajp').hidden = !!typ; }
+  function czysc() { typ = null; gotowe(); for (const b of $$('#skTyp button')) b.setAttribute('aria-pressed', 'false'); czyscOcene(); }
+  function czyscOcene() { const f = $('#skFb'); f.className = 'fbline'; f.textContent = ''; $('#skWyj').textContent = ''; $('#skDowod').hidden = true; }
   /* Rysunek jednego układu trzech bloków: na górze początek, na dole los środkowego bloku */
   function uklad(v, n, r, f, nr) {
     const c = 264 / (3 * n), m = 2 ** n, B = [v >> (2 * n), (v >> n) & (m - 1), v & (m - 1)], k = los(r, n, v), S = [];
@@ -1052,7 +1059,7 @@ const Skala = (() => {
   function init() {
     REG.forEach(([r, t]) => $('#skReg').append(new Option(t, r))); OPISY.forEach((o) => $('#skOpis').append(new Option(o[1], o[0])));
     for (const id of ['#skReg', '#skN', '#skOpis']) $(id).addEventListener('input', () => { czysc(); rysuj(); });
-    seg($('#skTyp'), (w) => { typ = w; }); $('#skSpr').addEventListener('click', pokaz); $('#skLos').addEventListener('click', () => { losuj(); rysuj(); });
+    seg($('#skTyp'), (w) => { czyscOcene(); typ = w; gotowe(); }); $('#skSpr').addEventListener('click', pokaz); $('#skLos').addEventListener('click', () => { losuj(); rysuj(); });
     matchMedia('(prefers-color-scheme: dark)').addEventListener('change', rysuj);
     losuj(); rysuj();
   }
