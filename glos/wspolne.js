@@ -110,6 +110,9 @@ export function normalizujTekst(t) {
     .replace(/^[\s.,;:!?"'„”«»()\-–—]+|[\s.,;:!?"'„”«»()\-–—]+$/g, "");
 }
 
+// `tylkoLitery: true` w pytaniu (np. trasa w grafie): „A-C-F-E”, „A → C → F → E” i „acfe” to ta sama odpowiedź.
+const doPorownania = (p) => (t) => p.tylkoLitery ? normalizujTekst(t).replace(/[^\p{L}]/gu, "") : normalizujTekst(t);
+
 // Liczba wpisana z przecinkiem albo kropką.
 export function parsujLiczbe(t) {
   const s = String(t).trim().replace(/\s/g, "").replace(",", ".");
@@ -125,8 +128,8 @@ export function czyPoprawna(p, w) {
   if (p.poprawna === undefined || p.poprawna === null) return null;
   if (p.typ === "liczba") return Math.abs(w - p.poprawna) <= (p.tolerancja ?? 0) + 1e-12;
   if (p.typ === "tekst") {
-    const dobre = [].concat(p.poprawna).map(normalizujTekst);
-    return String(w).split("\n").some((x) => dobre.includes(normalizujTekst(x)));
+    const nt = doPorownania(p), dobre = [].concat(p.poprawna).map(nt);
+    return String(w).split("\n").some((x) => dobre.includes(nt(x)));
   }
   return w === p.poprawna;
 }
@@ -199,9 +202,9 @@ export function rysujWyniki(el, p, s, { odslona = false, pelne = null, naUkryj =
     }).join("") + `</div>`;
   } else if (s.slowa) {
     const max = Math.max(1, ...s.slowa.map((w) => w.k));
-    const dobre = odslona && pp.poprawna != null ? [].concat(pp.poprawna).map(normalizujTekst) : [];
+    const nt = doPorownania(pp), dobre = odslona && pp.poprawna != null ? [].concat(pp.poprawna).map(nt) : [];
     h += `<div class="chmura">` + s.slowa.map((w) =>
-      `<span class="slowo${dobre.includes(w.e) ? " dobry" : ""}${naUkryj ? " klik" : ""}" data-s="${esc(w.e)}"
+      `<span class="slowo${dobre.includes(nt(w.e)) ? " dobry" : ""}${naUkryj ? " klik" : ""}" data-s="${esc(w.e)}"
         style="font-size:${(0.9 + 2.3 * Math.sqrt(w.k / max)).toFixed(2)}em" title="${w.k}">${esc(w.e)}</span>`).join(" ") + `</div>`;
   }
   const st = [`odpowiedzi: <b>${s.n}</b>`];
