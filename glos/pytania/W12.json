@@ -57,12 +57,14 @@
    "id": "co-szybciej",
    "typ": "wybor",
    "slajd": "Mini-zadanie: policz opóźnienie",
-   "tresc": "Co bardziej przyspieszy wysyłkę zdjęcia?",
+   "tresc": "Wysyłasz z Warszawy do Sydney łączem 20 Mb/s zdjęcie 4 MB, a potem wiadomość 100 B. Co bardziej skróci każdą z wysyłek: łącze 2 razy szybsze czy serwer 2 razy bliżej?",
    "opcje": [
-    "łącze 2 razy szybsze",
-    "serwer 2 razy bliżej"
+    "w obu przypadkach szybsze łącze",
+    "w obu przypadkach bliższy serwer",
+    "zdjęcie: szybsze łącze, wiadomość: bliższy serwer",
+    "zdjęcie: bliższy serwer, wiadomość: szybsze łącze"
    ],
-   "poprawna": 0
+   "poprawna": 2
   }
  ]
 }
