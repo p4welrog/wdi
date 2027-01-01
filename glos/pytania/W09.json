@@ -16,6 +16,20 @@
    "poprawna": 2
   },
   {
+   "id": "bst-daty",
+   "typ": "wybor",
+   "numeracja": "1",
+   "slajd": "Kolejność wstawiania ma znaczenie",
+   "tresc": "Daty kolejnych dni wstawiasz do zwykłego BST od najstarszej do najnowszej. Jak rośnie koszt znalezienia najnowszej daty?",
+   "opcje": [
+    "O(1)",
+    "O(log n)",
+    "O(n)",
+    "O(n log n)"
+   ],
+   "poprawna": 2
+  },
+  {
    "id": "bst-wys",
    "typ": "liczba",
    "slajd": "Mini-zadanie: zbuduj drzewo",
@@ -62,6 +76,20 @@
    "tresc": "Ile wynosi α po wstawieniu wszystkich kluczy? (dwa miejsca po przecinku)",
    "poprawna": 0.55,
    "tolerancja": 0.011
+  },
+  {
+   "id": "wybor-struktury",
+   "typ": "wybor",
+   "numeracja": "1",
+   "slajd": "BST czy haszowanie?",
+   "tresc": "Czasy reakcji stale dochodzą, a Ty co chwilę chcesz wypisać wszystkie krótsze niż 300 ms. Co wybierzesz?",
+   "opcje": [
+    "tablicę z haszowaniem (dict)",
+    "zrównoważone BST",
+    "listę nieposortowaną",
+    "tablicę posortowaną"
+   ],
+   "poprawna": 1
   }
  ]
 }
