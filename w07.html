@@ -143,7 +143,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible, button:focus-
 .hbar .track { position: relative; height: 22px; }
 .hbar .fill { position: absolute; left: 0; top: 3px; height: 16px; background: var(--s1); border-radius: 0 4px 4px 0; min-width: 2px; }
 .hbar .val { position: absolute; top: 0; font-size: .86rem; font-variant-numeric: tabular-nums; color: var(--text); white-space: nowrap; line-height: 22px; }
-@media (max-width: 560px) { .hbar { grid-template-columns: 1fr; gap: 2px; } }
+@media (max-width: 560px) { .hbar { grid-template-columns: 1fr; gap: 2px; } .hbar .track { height: auto; } .hbar .fill, .hbar .val { position: static; } .hbar .val { display: block; white-space: normal; } }
 
 /* Tabela */
 table.t { border-collapse: collapse; width: 100%; font-size: .90rem; }
@@ -550,19 +550,19 @@ svg.pz .naj { fill: var(--good); stroke: var(--surface); stroke-width: 2; }
 <!-- ═══════════════════ START ═══════════════════ -->
 <section id="v-start">
   <h1>Struktury danych i techniki projektowania: ćwiczenia</h1>
-  <div class="ax-powitanie"><div class="ax-postac"><svg class="akson" viewBox="-150 -185 300 340" data-stan="spoczynek" aria-hidden="true" focusable="false"><ellipse class="cien" cx="20" cy="140" rx="70" ry="7"/><g class="cialo"><g class="ogon"><path class="g" d="M50.0 60.0 C95.0 70.0 75.0 115.0 105.0 120.0" stroke-width="9.38"/><path class="impuls" pathLength="1" d="M50.0 60.0 C95.0 70.0 75.0 115.0 105.0 120.0" stroke-width="13.64"/><rect class="mielina" x="70.0" y="72.0" width="26" height="12" rx="5" transform="rotate(60 83.0 78.0)" stroke-width="4.26"/><rect class="mielina" x="79.0" y="100.0" width="26" height="12" rx="5" transform="rotate(85 92.0 106.0)" stroke-width="4.26"/><path class="g" d="M105.0 120.0 L93.0 132.0" stroke-width="6.82"/><circle class="gf" cx="93.0" cy="132.0" r="4.5"/><path class="g" d="M105.0 120.0 L110.0 132.0" stroke-width="6.82"/><circle class="gf" cx="110.0" cy="132.0" r="4.5"/><path class="g" d="M105.0 120.0 L125.0 132.0" stroke-width="6.82"/><circle class="gf" cx="125.0" cy="132.0" r="4.5"/></g><g class="m m-neutralna"><path class="g" d="M-52.0 -60.0 Q-74.0 -80.0 -62.0 -102.0" stroke-width="6.82"/><path class="g" d="M-62.0 -102.0 L-48.6 -108.7" stroke-width="5.12"/><path class="g" d="M-62.0 -102.0 L-63.7 -116.9" stroke-width="5.12"/><path class="g" d="M50.0 -62.0 Q66.0 -78.0 50.0 -94.0" stroke-width="6.82"/><path class="g" d="M50.0 -94.0 L47.4 -108.8" stroke-width="5.12"/><path class="g" d="M50.0 -94.0 L35.2 -96.6" stroke-width="5.12"/><path class="g" d="M-62.0 50.0 Q-76.0 66.0 -90.0 82.0" stroke-width="6.82"/><path class="g" d="M-90.0 82.0 L-104.6 85.6" stroke-width="5.12"/><path class="g" d="M-90.0 82.0 L-91.6 96.9" stroke-width="5.12"/></g><g class="m m-zadowolona"><path class="g" d="M-50.0 -62.0 Q-62.0 -86.0 -44.0 -106.0" stroke-width="6.82"/><path class="g" d="M-44.0 -106.0 L-29.4 -109.4" stroke-width="5.12"/><path class="g" d="M-44.0 -106.0 L-42.2 -120.9" stroke-width="5.12"/><path class="g" d="M48.0 -64.0 Q60.0 -90.0 52.0 -112.0" stroke-width="6.82"/><path class="g" d="M52.0 -112.0 L55.9 -126.5" stroke-width="5.12"/><path class="g" d="M52.0 -112.0 L39.7 -120.6" stroke-width="5.12"/><path class="g" d="M-66.0 45.0 Q-86.0 50.0 -98.0 66.0" stroke-width="6.82"/><path class="g" d="M-98.0 66.0 L-112.3 70.7" stroke-width="5.12"/><path class="g" d="M-98.0 66.0 L-98.5 81.0" stroke-width="5.12"/></g><g class="m m-zdziwiona"><path class="g" d="M-42.0 -68.0 Q-46.0 -92.0 -40.0 -116.0" stroke-width="6.82"/><path class="g" d="M-40.0 -116.0 L-28.7 -125.8" stroke-width="5.12"/><path class="g" d="M-40.0 -116.0 L-45.4 -130.0" stroke-width="5.12"/><path class="g" d="M44.0 -66.0 Q50.0 -88.0 48.0 -112.0" stroke-width="6.82"/><path class="g" d="M48.0 -112.0 L55.6 -125.0" stroke-width="5.12"/><path class="g" d="M48.0 -112.0 L38.4 -123.5" stroke-width="5.12"/><path class="g" d="M-68.0 42.0 Q-90.0 44.0 -102.0 50.0" stroke-width="6.82"/><path class="g" d="M-102.0 50.0 L-116.8 47.8" stroke-width="5.12"/><path class="g" d="M-102.0 50.0 L-109.1 63.2" stroke-width="5.12"/></g><g class="m m-ostrzegajaca"><path class="g" d="M-54.0 -58.0 Q-78.0 -70.0 -86.0 -90.0" stroke-width="6.82"/><path class="g" d="M-86.0 -90.0 L-82.6 -104.6" stroke-width="5.12"/><path class="g" d="M-86.0 -90.0 L-98.6 -98.2" stroke-width="5.12"/><path class="g" d="M46.0 -64.0 Q56.0 -80.0 42.0 -92.0" stroke-width="6.82"/><path class="g" d="M42.0 -92.0 L38.3 -106.5" stroke-width="5.12"/><path class="g" d="M42.0 -92.0 L27.1 -93.5" stroke-width="5.12"/><path class="g" d="M-60.0 52.0 Q-70.0 72.0 -76.0 92.0" stroke-width="6.82"/><path class="g" d="M-76.0 92.0 L-87.8 101.3" stroke-width="5.12"/><path class="g" d="M-76.0 92.0 L-71.3 106.2" stroke-width="5.12"/></g><g class="antena"><path class="g" d="M0.0 -76.0 C-8.0 -105.0 25.0 -112.0 18.0 -132.0" stroke-width="8.53"/><path class="g" d="M5.0 -100.0 L-16.0 -118.0" stroke-width="6.39"/><circle class="kolbka" cx="18.0" cy="-136.0" r="12.0" stroke-width="4.26"/><g class="promienie"><path class="c" d="M34.5 -145.5 L43.1 -150.5" stroke-width="5.12"/><path class="c" d="M18.0 -155.0 L18.0 -165.0" stroke-width="5.12"/><path class="c" d="M1.5 -145.5 L-7.1 -150.5" stroke-width="5.12"/></g></g><g class="m m-neutralna"><g class="ra-l"><path class="g" d="M-72.0 10.0 C-100.0 25.0 -100.0 25.0 -110.0 50.0" stroke-width="8.53"/><path class="g" d="M-110.0 50.0 L-122.6 58.2" stroke-width="5.97"/><path class="g" d="M-110.0 50.0 L-106.6 64.6" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 10.0 C100.0 20.0 100.0 20.0 112.0 45.0" stroke-width="8.53"/><path class="g" d="M112.0 45.0 L109.6 59.8" stroke-width="5.97"/><path class="g" d="M112.0 45.0 L125.1 52.4" stroke-width="5.97"/></g></g><g class="m m-zadowolona"><g class="ra-l"><path class="g" d="M-72.0 5.0 C-100.0 -10.0 -100.0 -10.0 -105.0 -45.0" stroke-width="8.53"/><path class="g" d="M-105.0 -45.0 L-98.2 -58.4" stroke-width="5.97"/><path class="g" d="M-105.0 -45.0 L-115.3 -55.9" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 5.0 C100.0 -5.0 100.0 -5.0 110.0 -35.0" stroke-width="8.53"/><path class="g" d="M110.0 -35.0 L122.0 -43.9" stroke-width="5.97"/><path class="g" d="M110.0 -35.0 L105.7 -49.4" stroke-width="5.97"/></g></g><g class="m m-zdziwiona"><g class="ra-l"><path class="g" d="M-72.0 -5.0 C-100.0 -50.0 -100.0 -50.0 -95.0 -85.0" stroke-width="8.53"/><path class="g" d="M-95.0 -85.0 L-84.7 -95.9" stroke-width="5.97"/><path class="g" d="M-95.0 -85.0 L-101.8 -98.4" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 -5.0 C100.0 -50.0 100.0 -50.0 95.0 -85.0" stroke-width="8.53"/><path class="g" d="M95.0 -85.0 L101.8 -98.4" stroke-width="5.97"/><path class="g" d="M95.0 -85.0 L84.7 -95.9" stroke-width="5.97"/></g></g><g class="m m-ostrzegajaca"><g class="ra-l"><path class="g" d="M-72.0 10.0 C-100.0 30.0 -100.0 30.0 -110.0 55.0" stroke-width="8.53"/><path class="g" d="M-110.0 55.0 L-122.6 63.2" stroke-width="5.97"/><path class="g" d="M-110.0 55.0 L-106.6 69.6" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 -5.0 C105.0 -20.0 100.0 -60.0 100.0 -95.0" stroke-width="8.53"/><g class="palec"><path class="g" d="M100.0 -95.0 L100.0 -122.0" stroke-width="7.67"/><path class="g" d="M100.0 -95.0 L114.0 -107.0" stroke-width="6.39"/></g></g></g><ellipse class="soma" cx="0" cy="0" rx="80" ry="78" stroke-width="6.39"/><g class="m m-neutralna twarz"><g class="oczy"><g class="zr"><circle class="tf" cx="-32.0" cy="-10.0" r="10.0"/><circle class="bf" cx="-28.5" cy="-14.0" r="3.0"/><circle class="tf" cx="32.0" cy="-10.0" r="10.0"/><circle class="bf" cx="35.5" cy="-14.0" r="3.0"/></g></g><path class="t" d="M-20.0 22.0 C-8.0 32.0 8.0 32.0 20.0 22.0" stroke-width="6.82"/></g><g class="m m-zadowolona twarz"><path class="t" d="M-45.0 -10.0 A13.0 13.0 0 0 1 -19.0 -10.0" stroke-width="7.67"/><path class="t" d="M19.0 -10.0 A13.0 13.0 0 0 1 45.0 -10.0" stroke-width="7.67"/><path class="t" d="M-28.0 20.0 C-12.0 45.0 12.0 45.0 28.0 20.0" stroke-width="7.67"/></g><g class="m m-zdziwiona twarz"><g class="oczy"><circle class="bialko" cx="-32.0" cy="-10.0" r="15.0" stroke-width="5.12"/><g class="zr"><circle class="tf" cx="-32.0" cy="-10.0" r="7.0"/></g><circle class="bialko" cx="32.0" cy="-10.0" r="15.0" stroke-width="5.12"/><g class="zr"><circle class="tf" cx="32.0" cy="-10.0" r="7.0"/></g></g><g class="brew"><path class="t" d="M-47.0 -37.0 A16.0 16.0 0 0 1 -16.9 -37.0" stroke-width="5.97"/></g><g class="brew"><path class="t" d="M17.0 -37.0 A16.0 16.0 0 0 1 47.1 -37.0" stroke-width="5.97"/></g><ellipse class="tf usta-o" cx="0" cy="28" rx="9" ry="12"/></g><g class="m m-ostrzegajaca twarz"><g class="oczy"><circle class="tf" cx="-32.0" cy="-10.0" r="9.0"/><circle class="tf" cx="32.0" cy="-10.0" r="9.0"/></g><path class="t" d="M-49.0 -35.0 L-18.0 -25.0" stroke-width="7.67"/><path class="t" d="M49.0 -35.0 L18.0 -25.0" stroke-width="7.67"/><path class="t" d="M-20.0 28.0 L20.0 28.0" stroke-width="7.67"/></g></g></svg></div><p class="lead">Ćwiczenia pomagają zrozumieć wykład 7. Nie są obowiązkowe. Dopisek „poza wykładem” oznacza, że ćwiczenie wykracza poza materiał z wykładu. Działają w przeglądarce, także bez internetu. Twoje odpowiedzi w niej zostają, chyba że prowadzący włączy tryb grupowy.</p></div>
+  <div class="ax-powitanie"><div class="ax-postac"><svg class="akson" viewBox="-150 -185 300 340" data-stan="spoczynek" aria-hidden="true" focusable="false"><ellipse class="cien" cx="20" cy="140" rx="70" ry="7"/><g class="cialo"><g class="ogon"><path class="g" d="M50.0 60.0 C95.0 70.0 75.0 115.0 105.0 120.0" stroke-width="9.38"/><path class="impuls" pathLength="1" d="M50.0 60.0 C95.0 70.0 75.0 115.0 105.0 120.0" stroke-width="13.64"/><rect class="mielina" x="70.0" y="72.0" width="26" height="12" rx="5" transform="rotate(60 83.0 78.0)" stroke-width="4.26"/><rect class="mielina" x="79.0" y="100.0" width="26" height="12" rx="5" transform="rotate(85 92.0 106.0)" stroke-width="4.26"/><path class="g" d="M105.0 120.0 L93.0 132.0" stroke-width="6.82"/><circle class="gf" cx="93.0" cy="132.0" r="4.5"/><path class="g" d="M105.0 120.0 L110.0 132.0" stroke-width="6.82"/><circle class="gf" cx="110.0" cy="132.0" r="4.5"/><path class="g" d="M105.0 120.0 L125.0 132.0" stroke-width="6.82"/><circle class="gf" cx="125.0" cy="132.0" r="4.5"/></g><g class="m m-neutralna"><path class="g" d="M-52.0 -60.0 Q-74.0 -80.0 -62.0 -102.0" stroke-width="6.82"/><path class="g" d="M-62.0 -102.0 L-48.6 -108.7" stroke-width="5.12"/><path class="g" d="M-62.0 -102.0 L-63.7 -116.9" stroke-width="5.12"/><path class="g" d="M50.0 -62.0 Q66.0 -78.0 50.0 -94.0" stroke-width="6.82"/><path class="g" d="M50.0 -94.0 L47.4 -108.8" stroke-width="5.12"/><path class="g" d="M50.0 -94.0 L35.2 -96.6" stroke-width="5.12"/><path class="g" d="M-62.0 50.0 Q-76.0 66.0 -90.0 82.0" stroke-width="6.82"/><path class="g" d="M-90.0 82.0 L-104.6 85.6" stroke-width="5.12"/><path class="g" d="M-90.0 82.0 L-91.6 96.9" stroke-width="5.12"/></g><g class="m m-zadowolona"><path class="g" d="M-50.0 -62.0 Q-62.0 -86.0 -44.0 -106.0" stroke-width="6.82"/><path class="g" d="M-44.0 -106.0 L-29.4 -109.4" stroke-width="5.12"/><path class="g" d="M-44.0 -106.0 L-42.2 -120.9" stroke-width="5.12"/><path class="g" d="M48.0 -64.0 Q60.0 -90.0 52.0 -112.0" stroke-width="6.82"/><path class="g" d="M52.0 -112.0 L55.9 -126.5" stroke-width="5.12"/><path class="g" d="M52.0 -112.0 L39.7 -120.6" stroke-width="5.12"/><path class="g" d="M-66.0 45.0 Q-86.0 50.0 -98.0 66.0" stroke-width="6.82"/><path class="g" d="M-98.0 66.0 L-112.3 70.7" stroke-width="5.12"/><path class="g" d="M-98.0 66.0 L-98.5 81.0" stroke-width="5.12"/></g><g class="m m-zdziwiona"><path class="g" d="M-42.0 -68.0 Q-46.0 -92.0 -40.0 -116.0" stroke-width="6.82"/><path class="g" d="M-40.0 -116.0 L-28.7 -125.8" stroke-width="5.12"/><path class="g" d="M-40.0 -116.0 L-45.4 -130.0" stroke-width="5.12"/><path class="g" d="M44.0 -66.0 Q50.0 -88.0 48.0 -112.0" stroke-width="6.82"/><path class="g" d="M48.0 -112.0 L55.6 -125.0" stroke-width="5.12"/><path class="g" d="M48.0 -112.0 L38.4 -123.5" stroke-width="5.12"/><path class="g" d="M-68.0 42.0 Q-90.0 44.0 -102.0 50.0" stroke-width="6.82"/><path class="g" d="M-102.0 50.0 L-116.8 47.8" stroke-width="5.12"/><path class="g" d="M-102.0 50.0 L-109.1 63.2" stroke-width="5.12"/></g><g class="m m-ostrzegajaca"><path class="g" d="M-54.0 -58.0 Q-78.0 -70.0 -86.0 -90.0" stroke-width="6.82"/><path class="g" d="M-86.0 -90.0 L-82.6 -104.6" stroke-width="5.12"/><path class="g" d="M-86.0 -90.0 L-98.6 -98.2" stroke-width="5.12"/><path class="g" d="M46.0 -64.0 Q56.0 -80.0 42.0 -92.0" stroke-width="6.82"/><path class="g" d="M42.0 -92.0 L38.3 -106.5" stroke-width="5.12"/><path class="g" d="M42.0 -92.0 L27.1 -93.5" stroke-width="5.12"/><path class="g" d="M-60.0 52.0 Q-70.0 72.0 -76.0 92.0" stroke-width="6.82"/><path class="g" d="M-76.0 92.0 L-87.8 101.3" stroke-width="5.12"/><path class="g" d="M-76.0 92.0 L-71.3 106.2" stroke-width="5.12"/></g><g class="antena"><path class="g" d="M0.0 -76.0 C-8.0 -105.0 25.0 -112.0 18.0 -132.0" stroke-width="8.53"/><path class="g" d="M5.0 -100.0 L-16.0 -118.0" stroke-width="6.39"/><circle class="kolbka" cx="18.0" cy="-136.0" r="12.0" stroke-width="4.26"/><g class="promienie"><path class="c" d="M34.5 -145.5 L43.1 -150.5" stroke-width="5.12"/><path class="c" d="M18.0 -155.0 L18.0 -165.0" stroke-width="5.12"/><path class="c" d="M1.5 -145.5 L-7.1 -150.5" stroke-width="5.12"/></g></g><g class="m m-neutralna"><g class="ra-l"><path class="g" d="M-72.0 10.0 C-100.0 25.0 -100.0 25.0 -110.0 50.0" stroke-width="8.53"/><path class="g" d="M-110.0 50.0 L-122.6 58.2" stroke-width="5.97"/><path class="g" d="M-110.0 50.0 L-106.6 64.6" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 10.0 C100.0 20.0 100.0 20.0 112.0 45.0" stroke-width="8.53"/><path class="g" d="M112.0 45.0 L109.6 59.8" stroke-width="5.97"/><path class="g" d="M112.0 45.0 L125.1 52.4" stroke-width="5.97"/></g></g><g class="m m-zadowolona"><g class="ra-l"><path class="g" d="M-72.0 5.0 C-100.0 -10.0 -100.0 -10.0 -105.0 -45.0" stroke-width="8.53"/><path class="g" d="M-105.0 -45.0 L-98.2 -58.4" stroke-width="5.97"/><path class="g" d="M-105.0 -45.0 L-115.3 -55.9" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 5.0 C100.0 -5.0 100.0 -5.0 110.0 -35.0" stroke-width="8.53"/><path class="g" d="M110.0 -35.0 L122.0 -43.9" stroke-width="5.97"/><path class="g" d="M110.0 -35.0 L105.7 -49.4" stroke-width="5.97"/></g></g><g class="m m-zdziwiona"><g class="ra-l"><path class="g" d="M-72.0 -5.0 C-100.0 -50.0 -100.0 -50.0 -95.0 -85.0" stroke-width="8.53"/><path class="g" d="M-95.0 -85.0 L-84.7 -95.9" stroke-width="5.97"/><path class="g" d="M-95.0 -85.0 L-101.8 -98.4" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 -5.0 C100.0 -50.0 100.0 -50.0 95.0 -85.0" stroke-width="8.53"/><path class="g" d="M95.0 -85.0 L101.8 -98.4" stroke-width="5.97"/><path class="g" d="M95.0 -85.0 L84.7 -95.9" stroke-width="5.97"/></g></g><g class="m m-ostrzegajaca"><g class="ra-l"><path class="g" d="M-72.0 10.0 C-100.0 30.0 -100.0 30.0 -110.0 55.0" stroke-width="8.53"/><path class="g" d="M-110.0 55.0 L-122.6 63.2" stroke-width="5.97"/><path class="g" d="M-110.0 55.0 L-106.6 69.6" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 -5.0 C105.0 -20.0 100.0 -60.0 100.0 -95.0" stroke-width="8.53"/><g class="palec"><path class="g" d="M100.0 -95.0 L100.0 -122.0" stroke-width="7.67"/><path class="g" d="M100.0 -95.0 L114.0 -107.0" stroke-width="6.39"/></g></g></g><ellipse class="soma" cx="0" cy="0" rx="80" ry="78" stroke-width="6.39"/><g class="m m-neutralna twarz"><g class="oczy"><g class="zr"><circle class="tf" cx="-32.0" cy="-10.0" r="10.0"/><circle class="bf" cx="-28.5" cy="-14.0" r="3.0"/><circle class="tf" cx="32.0" cy="-10.0" r="10.0"/><circle class="bf" cx="35.5" cy="-14.0" r="3.0"/></g></g><path class="t" d="M-20.0 22.0 C-8.0 32.0 8.0 32.0 20.0 22.0" stroke-width="6.82"/></g><g class="m m-zadowolona twarz"><path class="t" d="M-45.0 -10.0 A13.0 13.0 0 0 1 -19.0 -10.0" stroke-width="7.67"/><path class="t" d="M19.0 -10.0 A13.0 13.0 0 0 1 45.0 -10.0" stroke-width="7.67"/><path class="t" d="M-28.0 20.0 C-12.0 45.0 12.0 45.0 28.0 20.0" stroke-width="7.67"/></g><g class="m m-zdziwiona twarz"><g class="oczy"><circle class="bialko" cx="-32.0" cy="-10.0" r="15.0" stroke-width="5.12"/><g class="zr"><circle class="tf" cx="-32.0" cy="-10.0" r="7.0"/></g><circle class="bialko" cx="32.0" cy="-10.0" r="15.0" stroke-width="5.12"/><g class="zr"><circle class="tf" cx="32.0" cy="-10.0" r="7.0"/></g></g><g class="brew"><path class="t" d="M-47.0 -37.0 A16.0 16.0 0 0 1 -16.9 -37.0" stroke-width="5.97"/></g><g class="brew"><path class="t" d="M17.0 -37.0 A16.0 16.0 0 0 1 47.1 -37.0" stroke-width="5.97"/></g><ellipse class="tf usta-o" cx="0" cy="28" rx="9" ry="12"/></g><g class="m m-ostrzegajaca twarz"><g class="oczy"><circle class="tf" cx="-32.0" cy="-10.0" r="9.0"/><circle class="tf" cx="32.0" cy="-10.0" r="9.0"/></g><path class="t" d="M-49.0 -35.0 L-18.0 -25.0" stroke-width="7.67"/><path class="t" d="M49.0 -35.0 L18.0 -25.0" stroke-width="7.67"/><path class="t" d="M-20.0 28.0 L20.0 28.0" stroke-width="7.67"/></g></g></svg></div><p class="lead">Ćwiczenia pomagają zrozumieć wykład 7. Nie są obowiązkowe. Dopisek „poza wykładem” albo „dodatek dla chętnych” oznacza, że ćwiczenie wykracza poza materiał obowiązkowy. Działają w przeglądarce, także bez internetu. Twoje odpowiedzi w niej zostają, chyba że prowadzący włączy tryb grupowy.</p></div>
   <div class="material">
     <a href="#mapa"><svg aria-hidden="true"><use href="#i-mapa"/></svg><span><b>Mapa pojęć</b> <small>Co z czym się łączy, z wersją do uzupełnienia</small></span></a>
     <a href="skrypt/w07.html"><svg aria-hidden="true"><use href="#i-ksiazka"/></svg><span><b>Podręcznik, rozdział 7</b> <small>Tekst do czytania, zadania z odpowiedziami</small></span></a>
   </div>
   <div class="grid2">
-    <a class="tile jedno" href="#struktury"><span class="num">1</span><span class="jt">Jeśli zrobisz tylko jedno, zrób to</span><h3>Stos czy kolejka?</h3><p>Wkładaj i wyjmuj elementy, a stos i kolejka pokażą, co z nich wychodzi. Potem sześć zagadek: przewidź wyjście albo rozpoznaj strukturę po tym, co z niej wyszło.</p><div class="meta">ok. 6 min · slajdy od „Cofnij i drukuj” do „Mini-zadania: stos czy kolejka?”</div></a>
+    <a class="tile" href="#struktury"><span class="num">1</span><h3>Stos czy kolejka?</h3><p>Wkładaj i wyjmuj elementy, a stos i kolejka pokażą, co z nich wychodzi. Potem sześć zagadek: przewidź wyjście albo rozpoznaj strukturę po tym, co z niej wyszło.</p><div class="meta">ok. 6 min · slajdy od „Cofnij i drukuj” do „Mini-zadania: stos czy kolejka?”</div></a>
     <a class="tile" href="#nawiasy"><span class="num">2</span><h3>Nawiasy i zdania</h3><p>Sprawdzanie nawiasów krok po kroku ze stosem na widoku. Potem pomiar: zdania z coraz głębiej zagnieżdżonymi zdaniami podrzędnymi — trafność i czas czytania, także dla całej sali.</p><div class="meta">ok. 8 min · slajdy „Przykład: czy nawiasy są poprawne?” i „Zdania jak nawiasy”</div></a>
     <a class="tile" href="#pamiec"><span class="num">3</span><h3>Pamięć pod lupą</h3><p>Ta sama lista liczb jako tablica i jako lista wiązana, komórka po komórce, z adresami jak w PMC. Licznik pokazuje, ile kosztuje każda operacja.</p><div class="meta">ok. 6 min · slajdy od „Częstych błędów” do „Tablicy a listy wiązanej”</div></a>
     <a class="tile" href="#rekurencja"><span class="num">4</span><h3>Drzewo wywołań</h3><p>Rekurencyjne fib(n) jako drzewo: przejdź je krok po kroku ze stosem wywołań obok i zobacz, ile razy liczy to samo. Potem ta sama funkcja z pamięcią i szybkie potęgowanie: ile mnożeń naprawdę trzeba?</p><div class="meta">ok. 8 min · slajdy od „Rekurencji i stosu wywołań” do „Zapamiętaj, zamiast liczyć ponownie”, w tym „Przykład: szybkie potęgowanie”</div></a>
-    <a class="tile" href="#reszta"><span class="num">5</span><h3>Kasjer</h3><p>Wydawanie reszty dla dowolnych nominałów: metoda zachłanna kontra programowanie dynamiczne, tabela M(s) wypełniana komórka po komórce i poszukiwanie najmniejszego kontrprzykładu.</p><div class="meta">ok. 7 min · slajdy od „Bierz to, co teraz najlepsze” do „Mini-zadania: policz tabelę”</div></a>
+    <a class="tile jedno" href="#reszta"><span class="num">5</span><span class="jt">Jeśli zrobisz tylko jedno, zrób to</span><h3>Kasjer</h3><p>Wydawanie reszty dla dowolnych nominałów. Przewidź, ile monet wyda metoda zachłanna, a ile wystarczy. Potem programowanie dynamiczne: tabela M(s) wypełniana komórka po komórce i poszukiwanie najmniejszego kontrprzykładu.</p><div class="meta">ok. 7 min · slajdy od „Bierz to, co teraz najlepsze” do „Mini-zadania: policz tabelę”</div></a>
     <a class="tile" href="#plan"><span class="num">6</span><h3>Plan sali</h3><p>Ułóż w jednej sali jak najwięcej zajęć. Trzy plany, czas i porównanie z trzema regułami zachłannymi. Czy szukasz optimum, czy zadowalasz się „wystarczająco dobrym”?</p><div class="meta">ok. 7 min · slajdy „Plan sali”, „Wynik: trzy reguły zachłanne” i „Ograniczona racjonalność”</div></a>
-    <a class="tile" href="#onp"><span class="num">7</span><h3>Stacja rozrządowa i ONP</h3><p>Poza wykładem. Zapis szkolny przełożony na odwrotną notację polską krok po kroku, obliczanie ONP stosem i zadania z podpowiedziami przy typowych błędach (łączność, kolejność argumentów).</p><div class="meta">ok. 10 min · sekcja „Dla chętnych: odwrotna notacja polska”</div></a>
+    <a class="tile" href="#onp"><span class="num">7</span><h3>Stacja rozrządowa i ONP</h3><p>Dodatek dla chętnych. Zapis szkolny przełożony na odwrotną notację polską krok po kroku, obliczanie ONP stosem i zadania z podpowiedziami przy typowych błędach (łączność, kolejność argumentów).</p><div class="meta">ok. 10 min · sekcja „Dla chętnych: odwrotna notacja polska”</div></a>
     <a class="tile" href="#echo"><span class="num">8</span><h3>Echo i pogłos</h3><p>Poza wykładem. Ostatnie próbki dźwięku czekają w kolejce i wracają jako echo. Ustaw opóźnienie, sprawdź, kiedy echo nie wygasa, i zmierz, od jakiej przerwy słyszysz dwa dźwięki.</p><div class="meta">ok. 8 min · podręcznik, rozdział 6: „Droga piosenki: echo, pogłos i cena algorytmu”</div></a>
     <a class="tile" href="#pizzerie"><span class="num">9</span><h3>Trzy pizzerie</h3><p>Poza wykładem. Co wieczór wybierasz jedną z trzech pizzerii i nie wiesz, która jest najlepsza. Porównaj swój wynik z programem zachłannym i policz, kiedy ciekawość się opłaca.</p><div class="meta">ok. 6 min · podręcznik: „Szukać dalej czy zostać przy sprawdzonym?”</div></a>
   </div>
@@ -684,6 +684,8 @@ svg.pz .naj { fill: var(--good); stroke: var(--surface); stroke-width: 2; }
       <button type="button" class="btn ghost small" id="nwReset">Od nowa</button>
     </div>
     <div class="row" style="margin-top: 6px" id="nwPrzyk"></div>
+    <div class="row" style="margin-top: 10px"><span class="small" id="nwPLab">Najpierw przewidź wynik (można pominąć):</span>
+      <div class="seg" id="nwP" role="group" aria-labelledby="nwPLab"><button type="button" data-w="tak" aria-pressed="false">poprawne</button><button type="button" data-w="nie" aria-pressed="false">niepoprawne</button></div></div>
     <div class="znaki" id="nwZnaki"></div>
     <div class="row" style="align-items: flex-end; gap: 18px">
       <div><div class="small muted">stos (wierzch po prawej)</div><div class="stospoz" id="nwStos"></div></div>
@@ -724,8 +726,9 @@ svg.pz .naj { fill: var(--good); stroke: var(--surface); stroke-width: 2; }
 
   <div id="grupa-zdania"></div>
 
-  <div class="card most">
-    <h3>Psychologia ↔ informatyka: zagnieżdżanie w języku</h3>
+  <p class="small muted" id="zdPotem">Po pomiarze pojawi się tu komentarz: co o takich zdaniach mówią badania.</p>
+  <div class="card most" id="zdRamka" hidden>
+    <h3>Psychologia ↔ informatyka: zagnieżdżanie w języku</h3>
     <ul>
       <li>Żeby zrozumieć zdanie z zagnieżdżonym zdaniem podrzędnym, trzeba pamiętać wszystkie otwarte, niedokończone zdania; ostatnie otwarte zamyka się pierwsze — jak nawiasy na stosie.</li>
       <li>Zdania wielokrotnie zagnieżdżone szybko stają się trudne, a potem niezrozumiałe (Miller i Chomsky 1963). W tekstach pisanych znaleziono najwyżej trzy poziomy, a w mowie już dwa są skrajnie rzadkie (Karlsson 2007).</li>
@@ -772,6 +775,9 @@ svg.pz .naj { fill: var(--good); stroke: var(--surface); stroke-width: 2; }
       <button type="button" class="btn small ghost" data-op="czyt">Odczytaj</button>
       <button type="button" class="btn small ghost" id="pmReset">Od nowa</button>
     </div>
+    <div class="row" style="margin-top: 10px"><span class="small" id="pmPLab">Zanim klikniesz operację: gdzie będzie taniej? (można pominąć)</span>
+      <div class="seg" id="pmP" role="group" aria-labelledby="pmPLab"><button type="button" data-w="t" aria-pressed="false">w tablicy</button><button type="button" data-w="l" aria-pressed="false">na liście</button><button type="button" data-w="r" aria-pressed="false">tyle samo</button></div></div>
+    <p class="fbline" id="pmPFb" role="status"></p>
     <p class="err" id="pmErr" role="alert"></p>
   </div>
 
@@ -840,12 +846,14 @@ svg.pz .naj { fill: var(--good); stroke: var(--surface); stroke-width: 2; }
       </div>
       <label for="rkN">n =</label><input type="range" id="rkN" min="1" max="7" value="5"><span class="mono" id="rkNv">5</span>
     </div>
+    <div class="row" id="rkPBox" style="margin-top: 10px"><label for="rkP" class="small">Zanim ruszysz: ile razy zostanie wywołane fib(2)? (można pominąć)</label><input id="rkP" class="liczba" type="text" inputmode="numeric" style="width: 4em" autocomplete="off"></div>
     <div class="ctrl">
       <button type="button" class="btn" id="rkKrok">Krok</button>
       <button type="button" class="btn ghost" id="rkGraj">Uruchom</button>
       <button type="button" class="btn ghost" id="rkKoniec">Do końca</button>
       <button type="button" class="btn ghost small" id="rkReset">Od nowa</button>
     </div>
+    <p class="fbline" id="rkPFb" role="status"></p>
     <div class="sk-grid" style="margin-top: 12px">
       <div><pre class="kod" id="rkKod"></pre></div>
       <div>
@@ -885,9 +893,9 @@ svg.pz .naj { fill: var(--good); stroke: var(--surface); stroke-width: 2; }
   <div class="think">
     <h3>Do przemyślenia</h3>
     <ol>
-      <li>Dla n = 5: ile razy liczone jest fib(2) bez pamięci? Znajdź te węzły w drzewie.
-        <details class="odp"><summary>Wskazówka</summary><div>Rozpisz: fib(5) wywołuje fib(4) i fib(3), a fib(4) wywołuje fib(3) i fib(2).</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>3 razy: raz bezpośrednio z fib(4) i po razie w każdym z dwóch wywołań fib(3). Ta sama praca jest wykonywana wielokrotnie i to właśnie usuwa pamięć.</div></details>
+      <li>Dla n = 5: ile razy bez pamięci wywołane zostanie fib(1)? Skąd bierze się ta liczba?
+        <details class="odp"><summary>Wskazówka</summary><div>Które wywołania wywołują fib(1) bezpośrednio? Policz w drzewie, ile razy pojawia się fib(3), a ile razy fib(2).</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>5 razy. fib(1) wywołują fib(2) i fib(3), a fib(2) pojawia się w drzewie 3 razy, fib(3) 2 razy: 3 + 2 = 5. Ta sama praca jest wykonywana wielokrotnie i to właśnie usuwa pamięć.</div></details>
       </li>
       <li>Jaka jest największa głębokość stosu dla fib(n)? Czy zależy od tego, czy używamy pamięci?
         <details class="odp"><summary>Wskazówka</summary><div>Która ścieżka w drzewie jest najdłuższa? Czy pamięć ją skraca?</div></details>
@@ -914,11 +922,21 @@ svg.pz .naj { fill: var(--good); stroke: var(--surface); stroke-width: 2; }
     </div>
     <div class="row" style="margin-top: 6px" id="ksPrzyk"></div>
     <p class="err" id="ksErr" role="alert"></p>
-    <div class="sk-grid" style="margin-top: 8px">
+    <div id="ksPrzew" style="margin-top: 12px">
+      <p class="prpyt">Najpierw przewidź, na kartce albo w głowie.</p>
+      <div class="row">
+        <div class="field"><label for="ksPZ">Ile monet wyda metoda zachłanna?</label><input id="ksPZ" class="liczba" type="text" autocomplete="off" style="width: 5em"></div>
+        <div class="field"><label for="ksPO">Ile monet wystarczy?</label><input id="ksPO" class="liczba" type="text" autocomplete="off" style="width: 5em"></div>
+      </div>
+      <p class="small muted">Jeśli całej kwoty nie da się wydać, wpisz kreskę (-).</p>
+      <div class="row"><button type="button" class="btn" id="ksPSpr">Sprawdź</button><button type="button" class="btn ghost small" id="ksPPok">Pokaż wynik</button></div>
+    </div>
+    <p class="fbline" id="ksPFb" role="status"></p>
+    <div class="sk-grid" id="ksWyn" style="margin-top: 8px" hidden>
       <div class="card" style="margin: 0"><h3>Zachłannie</h3><p class="wynikduzy" id="ksZach"></p></div>
       <div class="card" style="margin: 0"><h3>Programowanie dynamiczne</h3><p class="wynikduzy" id="ksDp"></p></div>
     </div>
-    <p class="fbline" id="ksFb"></p>
+    <div id="ksFbBox" hidden><p class="fbline" id="ksFb"></p></div>
     <div class="row"><button type="button" class="btn ghost small" id="ksKontr">Znajdź najmniejszą kwotę, dla której zachłanność zawodzi</button><span class="small" id="ksKontrOut"></span></div>
   </div>
 
@@ -941,7 +959,7 @@ svg.pz .naj { fill: var(--good); stroke: var(--surface); stroke-width: 2; }
         <details class="odp"><summary>Wskazówka</summary><div>Zachłannie: zacznij od 9. W DP sprawdź, które dwie monety dają razem 11.</div></details>
         <details class="odp"><summary>Odpowiedź</summary><div>Zachłannie 9 + 1 + 1, czyli 3 monety. Programowanie dynamiczne znajduje 5 + 6, czyli 2 monety. Pierwszy wybór największej monety (9) okazał się zły i metoda zachłanna nie umie się z niego wycofać.</div></details>
       </li>
-      <li>Dla złotówek (1, 2, 5, 10, 20, 50 gr, 1, 2, 5 zł) przycisk nie znajduje kontrprzykładu. Dodaj monetę 4 gr — co się zmienia?
+      <li>Dla złotówek (1, 2, 5, 10, 20, 50 gr, 1, 2, 5 zł) przycisk nie znajduje kontrprzykładu. Dodaj monetę 4 gr — co się zmienia?
         <details class="odp"><summary>Wskazówka</summary><div>Wpisz nominały z monetą 4 gr i kliknij przycisk szukania kontrprzykładu.</div></details>
         <details class="odp"><summary>Odpowiedź</summary><div>Pojawia się kontrprzykład: przy kwocie 8 gr metoda zachłanna bierze 5 + 2 + 1 (3 monety), a wystarczą 4 + 4 (2 monety). To samo dzieje się potem przy 18, 28 gr itd. Metoda zachłanna jest poprawna tylko dla niektórych zestawów nominałów, a dodanie jednej monety może to zepsuć.</div></details>
       </li>
@@ -987,7 +1005,8 @@ svg.pz .naj { fill: var(--good); stroke: var(--surface); stroke-width: 2; }
 
   <div id="grupa-plan"></div>
 
-  <div class="card most">
+  <p class="small muted" id="plPotem">Po ostatnim planie pojawi się tu komentarz: co ma z tym wspólnego ludzkie podejmowanie decyzji.</p>
+  <div class="card most" id="plRamka" hidden>
     <h3>Psychologia ↔ informatyka: ograniczona racjonalność</h3>
     <ul>
       <li>H. Simon: ludzie rzadko przeglądają wszystkie możliwości. Zwykle przyjmują pierwszą „wystarczająco dobrą” (<em>satisficing</em>) — z braku czasu, informacji i mocy obliczeniowej.</li>
@@ -1017,7 +1036,7 @@ svg.pz .naj { fill: var(--good); stroke: var(--surface); stroke-width: 2; }
 
 <!-- ═══════════════════ 7. ONP ═══════════════════ -->
 <section id="v-onp" hidden>
-  <h2>7. Stacja rozrządowa i ONP <span class="small muted">(poza wykładem)</span></h2>
+  <h2>7. Stacja rozrządowa i ONP <span class="small muted">(dodatek dla chętnych)</span></h2>
   <p class="lead">W odwrotnej notacji polskiej (ONP) operator stoi <em>za</em> argumentami: <span class="mono">(3 + 4) * 2</span> to <span class="mono">3 4 + 2 *</span>. Nie potrzeba nawiasów ani priorytetów, a do obliczenia wystarczy stos. Algorytm stacji rozrządowej (Dijkstra, 1961) przekłada zwykły zapis na ONP — też za pomocą stosu.</p>
 
   <div class="card">
@@ -1475,11 +1494,11 @@ const Struktury = (() => {
   let zg = null, nrZ = 0, punkty = 0;
   function generuj() {
     for (;;) {
-      const ops = []; let w = 0, k = 1;
+      const ops = [], liczby = tasuj([1, 2, 3, 4, 5, 6, 7, 8, 9]); let w = 0;
       const dl = losuj(7, 9);
       for (let i = 0; i < dl; i++) {
         const pop = w > 0 && (Math.random() < 0.45 || (dl - i) <= w - 1) && !(i === 0);
-        if (pop) { ops.push('wyjmij'); w--; } else { ops.push(k++); w++; }
+        if (pop) { ops.push('wyjmij'); w--; } else { ops.push(liczby.pop()); w++; }
       }
       const s = [], q = [], oS = [], oQ = [];
       for (const o of ops) { if (o === 'wyjmij') { oS.push(s.pop()); oQ.push(q.shift()); } else { s.push(o); q.push(o); } }
@@ -1521,7 +1540,10 @@ const Struktury = (() => {
     $('#zgOdp').disabled = true;
     const inna = zg.str === 'stos' ? zg.oQ : zg.oS;
     const pul = t.join() !== ocz.join() && t.join() === inna.join();
-    ocen(t.join() === ocz.join(), (pul ? `To kolejność ${zg.str === 'stos' ? 'kolejki' : 'stosu'}. Stos oddaje najpierw element włożony ostatni (LIFO), kolejka — włożony pierwszy (FIFO). ` : '') + `${zg.str === 'stos' ? 'Ze stosu' : 'Z kolejki'} wychodzi: ${ocz.join(', ')}. (${zg.str === 'stos' ? 'Kolejka dałaby' : 'Stos dałby'}: ${inna.join(', ')}.)`, pul);
+    let k = 0; while (k < t.length && k < ocz.length && Number(t[k]) === ocz[k]) k++; // pierwsze złe miejsce
+    const gdzie = pul || (k === ocz.length && k === t.length) ? '' : (k ? `Początek się zgadza: ${ocz.slice(0, k).join(', ')}. ` : '')
+      + (k === ocz.length ? 'Dalej nic już nie wychodzi: liczb jest tyle, ile operacji „wyjmij”. ' : `Przy ${k + 1}. „wyjmij” ${zg.str === 'stos' ? 'na wierzchu stosu leży' : 'na początku kolejki stoi'} ${ocz[k]}. `);
+    ocen(t.join() === ocz.join(), gdzie + (pul ? `To kolejność ${zg.str === 'stos' ? 'kolejki' : 'stosu'}. Stos oddaje najpierw element włożony ostatni (LIFO), kolejka — włożony pierwszy (FIFO). ` : '') + `${zg.str === 'stos' ? 'Ze stosu' : 'Z kolejki'} wychodzi: ${ocz.join(', ')}. (${zg.str === 'stos' ? 'Kolejka dałaby' : 'Stos dałby'}: ${inna.join(', ')}.)`, pul);
   }
   function wybor(s, b) {
     if (!zg || zg.done) return;
@@ -1547,10 +1569,11 @@ const Struktury = (() => {
 /* ═════════════════════ Ćwiczenie 2A: Nawiasy ═════════════════════ */
 const Nawiasy = (() => {
   const PARA = { ')': '(', ']': '[', '}': '{' };
-  let t = '', S = null;
+  let t = '', S = null, typ = null;
   function reset() {
     t = $('#nwTekst').value.slice(0, 60);
     S = { i: 0, stos: [], koniec: false, ok: null, zly: -1, powod: '' };
+    typ = null; for (const b of $$('#nwP button')) b.setAttribute('aria-pressed', 'false');
     rysuj();
   }
   function krok() {
@@ -1578,7 +1601,8 @@ const Nawiasy = (() => {
     $('#nwStos').replaceChildren(...(S.stos.length ? S.stos.map((x, k) => el('div', { class: 'el' + (k === S.stos.length - 1 ? ' wierzch' : ''), text: x.ch })) : [el('div', { class: 'pusty', text: 'pusty' })]));
     const fb = $('#nwFb');
     fb.className = 'fbline' + (S.ok === true ? ' dobrze' : S.ok === false ? ' zle' : '');
-    fb.textContent = S.koniec ? S.powod : '';
+    fb.textContent = S.koniec ? S.powod + (typ ? ` Twoje przewidywanie: ${typ === 'tak' ? 'poprawne' : 'niepoprawne'}. ${(typ === 'tak') === S.ok ? 'Zgadza się.' : 'Tym razem się nie sprawdziło.'}` : '') : '';
+    for (const b of $$('#nwP button')) b.disabled = S.koniec;
     $('#nwKrok').disabled = S.koniec; $('#nwKoniec').disabled = S.koniec;
   }
   function init() {
@@ -1589,6 +1613,7 @@ const Nawiasy = (() => {
       return b;
     }));
     $('#nwTekst').addEventListener('input', reset);
+    seg($('#nwP'), (w) => { typ = w; });
     $('#nwKrok').addEventListener('click', krok);
     $('#nwKoniec').addEventListener('click', () => { let g = 0; while (!S.koniec && g++ < 100) krok(); });
     $('#nwReset').addEventListener('click', reset);
@@ -1756,7 +1781,7 @@ const Zdania = (() => {
     }));
   }
   function podsumuj() {
-    $('#zdProba').hidden = true; $('#zdWynik').hidden = false;
+    $('#zdProba').hidden = true; $('#zdWynik').hidden = false; $('#zdRamka').hidden = false; $('#zdPotem').hidden = true;
     wykres($('#zdWykres'), wyniki);
     const m = [0, 1, 2].map((d) => mediana(wyniki.filter((w) => w.d === d).map((w) => w.czas)));
     const tr = (d) => wyniki.filter((w) => w.d === d && w.ok).length;
@@ -1789,13 +1814,16 @@ const Zdania = (() => {
 /* ═════════════════════ Ćwiczenie 3: Pamięć pod lupą ═════════════════════ */
 const Pamiec = (() => {
   const MAX = 12, BAZA_T = 100, PULA = Array.from({ length: 18 }, (_, i) => 200 + 4 * i);
-  let tab = [], wezly = new Map(), glowa = null, ogon = null, nast = 1, sumT = 0, sumL = 0, zm = { t: {}, l: {} }, ostatnie = null;
+  let tab = [], wezly = new Map(), glowa = null, ogon = null, nast = 1, sumT = 0, sumL = 0, zm = { t: {}, l: {} }, ostatnie = null, typ = null;
+  const GDZIE = { t: 'w tablicy', l: 'na liście', r: 'tyle samo' };
+  function typReset() { typ = null; for (const b of $$('#pmP button')) b.setAttribute('aria-pressed', 'false'); }
   const dlugosc = () => tab.length;
   function wolnyAdres() { const wolne = PULA.filter((a) => !wezly.has(a)); return wybierz(wolne); }
   function reset() {
     tab = []; wezly = new Map(); glowa = null; ogon = null; nast = 1; sumT = 0; sumL = 0; zm = { t: {}, l: {} }; ostatnie = null;
     for (const v of [7, 3, 9]) wstawKon(v, true);
     sumT = 0; sumL = 0; zm = { t: {}, l: {} }; nast = 10;
+    typReset(); $('#pmPFb').textContent = ''; $('#pmPFb').className = 'fbline';
     $('#pmTabKoszt').textContent = ''; $('#pmListaKoszt').textContent = ''; $('#pmEksp').hidden = true;
     rysuj();
   }
@@ -1849,6 +1877,11 @@ const Pamiec = (() => {
       r = czytaj(Number(s));
     }
     sumT += r.kT; sumL += r.kL; ostatnie = op;
+    const wyn = r.kT < r.kL ? 't' : r.kL < r.kT ? 'l' : 'r', fb = $('#pmPFb');
+    fb.className = 'fbline' + (typ ? (typ === wyn ? ' dobrze' : ' zle') : '');
+    fb.textContent = !typ ? '' : `${typ === wyn ? 'Zgadza się' : `Twoje przewidywanie: ${GDZIE[typ]}. Wyszło inaczej`}: tablica ${r.kT}, lista ${r.kL}.`
+      + (op === 'kon' ? ' Oba koszty są stałe, niezależnie od liczby elementów.' : op === 'pocz' ? ' W tablicy koszt rośnie z liczbą elementów, na liście jest zawsze taki sam.' : op === 'usun' ? ' W tablicy trzeba przesunąć wszystkie pozostałe elementy, a na liście zmienia się tylko głowa.' : ' W tablicy adres da się obliczyć, a na liście trzeba przejść od głowy.');
+    typReset();
     $('#pmTabKoszt').innerHTML = r.opisT; $('#pmListaKoszt').innerHTML = r.opisL;
     rysuj();
   }
@@ -1882,6 +1915,7 @@ const Pamiec = (() => {
   }
   function init() {
     for (const b of $$('[data-op]', $('#v-pamiec'))) b.addEventListener('click', () => wykonaj(b.dataset.op));
+    seg($('#pmP'), (w) => { typ = w; });
     $('#pmReset').addEventListener('click', reset);
     $('#pmTysiac').addEventListener('click', () => eksperyment('pocz'));
     $('#pmTysiacK').addEventListener('click', () => eksperyment('kon'));
@@ -1934,20 +1968,29 @@ const Drzewo = (() => {
     for (const w of wezly) if (w.rodzic !== null) svg.append(sv('line', { x1: X(wezly[w.rodzic]), y1: Y(wezly[w.rodzic]), x2: X(w), y2: Y(w), opacity: stan[w.id] === 'ukryty' ? 0.25 : 1 }));
     for (const w of wezly) {
       const g = sv('g', { class: `w ${stan[w.id]}${stan[w.id] === 'done' && w.mem ? ' mem' : ''}` });
-      g.append(sv('circle', { cx: X(w), cy: Y(w), r: 15 }), sv('text', { x: X(w), y: Y(w) + 4, 'text-anchor': 'middle' }, String(w.k)));
-      g.append(sv('title', {}, `fib(${w.k})${w.mem ? ' — z pamięci' : ''}`));
+      g.append(sv('circle', { cx: X(w), cy: Y(w), r: 15 }), sv('text', { x: X(w), y: Y(w) + 4, 'text-anchor': 'middle' }, stan[w.id] === 'ukryty' ? '' : String(w.k)));
+      if (stan[w.id] !== 'ukryty') g.append(sv('title', {}, `fib(${w.k})${w.mem ? ' — z pamięci' : ''}`));
       svg.append(g);
     }
     const wej = zdarz.slice(0, krokNr).filter((z) => z[0] === 'we').length;
     $('#rkIle').textContent = String(wej);
-    $('#rkLacznie').textContent = String(wezly.length);
+    $('#rkLacznie').textContent = krokNr >= zdarz.length ? String(wezly.length) : '?';
     $('#rkGl').textContent = String(stos.length);
     $('#rkStos').replaceChildren(...(stos.length ? [...stos].reverse().map((id, i) => el('div', { class: 'el' + (i === 0 ? ' wierzch nowy' : ''), text: `fib(${wezly[id].k})${wezly[id].mem ? ' — z pamięci' : ''}` })) : [el('div', { class: 'pusty', text: krokNr ? 'pusty — wynik gotowy' : 'pusty' })]));
     const kon = krokNr >= zdarz.length;
     $('#rkKrok').disabled = kon; $('#rkGraj').disabled = kon; $('#rkKoniec').disabled = kon;
     if (kon) stopGraj();
+    // przewidywanie: liczba wywołań fib(2)
+    $('#rkPBox').hidden = n < 3; $('#rkP').disabled = krokNr > 0;
+    const fb = $('#rkPFb'); fb.className = 'fbline'; fb.textContent = '';
+    if (kon && n >= 3) {
+      const ile = wezly.filter((w) => w.k === 2).length, p = parsujInt($('#rkP').value), ok = p !== null && Number(p) === ile;
+      const dlaczego = ile === 1 ? 'Wywołuje je tylko fib(3).' : war === 'z' ? 'Tylko pierwsze wywołanie liczy wynik, drugie bierze go z pamięci.' : 'Wywołuje je osobno każde fib(4) i każde fib(3).';
+      if (p !== null) fb.className = 'fbline ' + (ok ? 'dobrze' : 'zle');
+      fb.textContent = `${p === null ? '' : ok ? 'Zgadza się. ' : `Twoje przewidywanie: ${Number(p)}. `}fib(2) zostało wywołane ${ile} ${ile === 1 ? 'raz' : 'razy'}. ${dlaczego}`;
+    }
   }
-  function reset() { stopGraj(); krokNr = 0; buduj(); $('#rkStos').style.minHeight = `${n * 42 + 20}px`; $('#rkKod').replaceChildren(...KOD[war].map((t) => el('span', {}, ...koloruj(t)))); rysuj(); }
+  function reset() { stopGraj(); krokNr = 0; $('#rkP').value = ''; buduj(); $('#rkStos').style.minHeight = `${n * 42 + 20}px`; $('#rkKod').replaceChildren(...KOD[war].map((t) => el('span', {}, ...koloruj(t)))); rysuj(); }
   function stopGraj() { clearInterval(timer); timer = null; $('#rkGraj').textContent = 'Uruchom'; }
   function tabela() {
     const F = [0, 1]; for (let i = 2; i <= 45; i++) F.push(F[i - 1] + F[i - 2]);
@@ -1976,7 +2019,7 @@ const Drzewo = (() => {
 /* ═════════════════════ Ćwiczenie 5: Kasjer ═════════════════════ */
 const Kasjer = (() => {
   const POKAZ = 150; // tyle komórek tabeli rysujemy
-  let nom = [], kwota = 0, M = [], C = [], krok = 0;
+  let nom = [], kwota = 0, M = [], C = [], krok = 0, ileZ = null;
   function zachlannie(nm, s) {
     const out = []; let r = s;
     for (const c of [...nm].sort((a, b) => b - a)) while (r >= c) { out.push(c); r -= c; }
@@ -2002,17 +2045,38 @@ const Kasjer = (() => {
     nom = [...new Set(cz.map(Number))].sort((a, b) => a - b); kwota = Number(kw);
     return true;
   }
+  function odslon(tak) { $('#ksPrzew').hidden = tak; $('#ksWyn').hidden = !tak; $('#ksFbBox').hidden = !tak; }
+  /** Sprawdza dwie przewidywane liczby. Kreska znaczy „nie da się wydać” (null). */
+  function sprawdz() {
+    const czyt = (id) => { const t = $(id).value.trim(); return /^[-–—−]$/.test(t) ? null : parsujInt(t) === null ? undefined : Number(t); };
+    const pz = czyt('#ksPZ'), po = czyt('#ksPO'), opt = M[kwota] === Infinity ? null : M[kwota], fb = $('#ksPFb');
+    if (pz === undefined || po === undefined) { fb.className = 'fbline'; fb.textContent = 'Wpisz dwie liczby. Jeśli kwoty nie da się wydać, wpisz kreskę.'; return; }
+    if (pz === ileZ && po === opt) { fb.className = 'fbline dobrze'; fb.textContent = 'Dobrze, zgadza się jedno i drugie.'; odslon(true); return; }
+    const rz = pz === ileZ ? 'Metoda zachłanna: dobrze.'
+      : ileZ === null ? 'Metoda zachłanna: nie wyda tu całej kwoty. Sprawdź, ile zostaje na końcu.'
+        : pz === null ? 'Metoda zachłanna: wyda całą kwotę. Licz dalej, aż zostanie 0.'
+          : 'Metoda zachłanna: jeszcze nie. Bierz zawsze największą monetę, która się mieści, aż zostanie 0.';
+    const ro = po === opt ? 'Najmniejsza liczba: dobrze.'
+      : opt === null ? 'Najmniejsza liczba: tej kwoty nie da się wydać tymi monetami.'
+        : po === null ? 'Najmniejsza liczba: tę kwotę da się wydać. Spróbuj zacząć od innej monety.'
+          : po < opt ? 'Najmniejsza liczba: tak małą liczbą monet się nie da. Wypisz, z czego składa się Twoje rozwiązanie.'
+            : po === ileZ ? 'Najmniejsza liczba: tyle wydaje metoda zachłanna, a da się mniej. Spróbuj nie zaczynać od największej monety.'
+              : 'Najmniejsza liczba: da się mniej.';
+    fb.className = 'fbline zle'; fb.textContent = `${rz} ${ro}`;
+  }
   function licz() {
+    odslon(false); $('#ksPZ').value = ''; $('#ksPO').value = ''; $('#ksPFb').textContent = ''; $('#ksPFb').className = 'fbline'; $('#ksPrzew').hidden = false;
     if (!wczytaj()) { // błędne dane: nie zostawiaj wyniku dla poprzednich
       for (const id of ['#ksZach', '#ksDp', '#ksFb', '#ksObl', '#ksKontrOut']) $(id).textContent = '';
       $('#ksFb').className = 'fbline'; $('#ksTab').replaceChildren();
       for (const id of ['#ksKrok', '#ksCala', '#ksTabReset']) $(id).disabled = true;
+      $('#ksPrzew').hidden = true;
       return;
     }
     for (const id of ['#ksCala', '#ksTabReset']) $(id).disabled = false;
     const z = zachlannie(nom, kwota), d = dp(nom, kwota);
     M = d.m; C = d.c;
-    const opt = M[kwota];
+    const opt = M[kwota]; ileZ = z.reszta ? null : z.monety.length;
     $('#ksZach').innerHTML = z.reszta ? `utknęła: zostało ${z.reszta} do wydania<br><span class="small">(${z.monety.map(zl).join(' + ') || '—'})</span>` : `<b>${z.monety.length}</b> ${odm(z.monety.length, 'moneta', 'monety', 'monet')}<br><span class="small">${z.monety.map(zl).join(' + ') || '—'}</span>`;
     $('#ksDp').innerHTML = opt === Infinity ? 'tej kwoty nie da się wydać' : `<b>${opt}</b> ${odm(opt, 'moneta', 'monety', 'monet')}<br><span class="small">${rozklad(C, kwota).map(zl).join(' + ') || '—'}</span>`;
     const fb = $('#ksFb');
@@ -2048,7 +2112,7 @@ const Kasjer = (() => {
       const z = zachlannie(nom, s);
       if (d.m[s] !== Infinity && (z.reszta || z.monety.length !== d.m[s])) {
         $('#ksKontrOut').textContent = `Najmniejsza taka kwota: ${s}. Zachłannie: ${z.reszta ? `utyka (zostaje ${z.reszta})` : `${z.monety.length} (${z.monety.join(' + ')})`}; optimum: ${d.m[s]} (${rozklad(d.c, s).join(' + ')}).`;
-        $('#ksKw').value = String(s); licz(); $('#ksKontrOut').textContent = `Najmniejsza taka kwota: ${s} — wpisana powyżej.`;
+        $('#ksKw').value = String(s); licz(); $('#ksKontrOut').textContent = `Najmniejsza taka kwota: ${s}. Jest wpisana powyżej: przewidź, ile monet zaoszczędzisz.`;
         return;
       }
     }
@@ -2066,6 +2130,9 @@ const Kasjer = (() => {
     $('#ksCala').addEventListener('click', () => { krok = Math.min(kwota, POKAZ) + 1; rysujTab(); });
     $('#ksTabReset').addEventListener('click', () => { krok = 0; rysujTab(); });
     $('#ksKontr').addEventListener('click', kontrprzyklad);
+    $('#ksPSpr').addEventListener('click', sprawdz);
+    $('#ksPPok').addEventListener('click', () => { $('#ksPFb').textContent = ''; $('#ksPFb').className = 'fbline'; odslon(true); });
+    for (const id of ['#ksPZ', '#ksPO']) $(id).addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); sprawdz(); } });
     licz();
   }
   return { init, _t: { zachlannie, dp } };
@@ -2131,7 +2198,7 @@ const Plan = (() => {
     $('#plDalej').focus();
   }
   function podsumuj() {
-    $('#plGra').hidden = true; $('#plWynik').hidden = false; faza = '';
+    $('#plGra').hidden = true; $('#plWynik').hidden = false; $('#plRamka').hidden = false; $('#plPotem').hidden = true; faza = '';
     $('#plTab').replaceChildren(el('thead', {}, el('tr', {}, ...['plan', 'Ty', 'optimum', 'czas'].map((h, i) => el('th', { class: i ? 'n' : '', text: h })))),
       el('tbody', {}, ...wyniki.map((w) => el('tr', {}, el('td', { text: String(w.plan) }), el('td', { class: 'n', text: String(w.ty) }), el('td', { class: 'n', text: String(w.opt) }), el('td', { class: 'n', text: sek(w.czas) })))));
     const traf = wyniki.filter((w) => w.ok).length;
