@@ -708,6 +708,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 
   <div class="card">
     <h3>Tablica sterująca</h3>
+    <p class="small muted" style="margin: 0 0 8px">Komórka: zapis, nowy stan, ruch, tak jak w podręczniku.</p>
     <div class="scroll-x"><table class="delta" id="bbDelta"></table></div>
     <div class="row" style="margin-top: 12px">
       <div class="field" style="margin:0"><label for="bbKod" class="small">Kod maszyny (zapis jak w projekcie bbchallenge)</label><input type="text" id="bbKod" autocomplete="off" spellcheck="false" style="font-family: var(--mono); width: 20em"></div>
@@ -715,7 +716,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
       <button type="button" class="btn small ghost" id="bbKodCopy">Kopiuj</button>
       <span class="small" id="bbKodMsg" role="status"></span>
     </div>
-    <p class="small muted" style="margin: 6px 0 0">Kod: dla każdego stanu po kolei dwie trójki (dla odczytu 0 i 1) „zapis, ruch, nowy stan”, stany rozdzielone podkreśleniem. Np. <span class="mono">1RB1LC_1LA1RB_1LB1RZ</span> to maszyna ze slajdu „Kandydat dla n = 3”.</p>
+    <p class="small muted" style="margin: 6px 0 0">Kod: dla każdego stanu po kolei dwie trójki (dla odczytu 0 i 1) „zapis, ruch, nowy stan”, stany rozdzielone podkreśleniem. Ruch stoi tu przed stanem, odwrotnie niż w tablicy. Np. <span class="mono">1RB1LC_1LA1RB_1LB1RZ</span> to maszyna ze slajdu „Kandydat dla n = 3”.</p>
   </div>
 
   <div class="card">
