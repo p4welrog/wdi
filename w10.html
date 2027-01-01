@@ -236,6 +236,11 @@ svg.graf .w.cur circle { fill: var(--amber); stroke: var(--amber); stroke-width:
 svg.graf .w.cur text:not(.et) { fill: #fff; }
 svg.graf .w.gotowy circle { fill: var(--good-soft); stroke: var(--good); }
 svg.graf .w.start circle { stroke-width: 4; }
+svg.graf .klikw { cursor: pointer; }
+svg.graf .klikw:focus { outline: none; }
+svg.graf .klikw:hover circle, svg.graf .klikw:focus-visible circle { stroke: var(--amber); stroke-width: 5; }
+.seg button:disabled { cursor: default; opacity: .75; }
+.pytanie-kroku { font-weight: 600; margin: 8px 0 4px; }
 svg.graf .strz { fill: var(--muted); }
 .statusl { min-height: 2.8em; font-size: .95rem; margin: 8px 0 0; }
 .dwie { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 16px; align-items: start; }
@@ -608,7 +613,7 @@ svg.mapa-tsp .w:focus-visible circle:not(.pole) { stroke: var(--s2); stroke-widt
 <!-- ═══════════════════ 1. BFS i DFS ═══════════════════ -->
 <section id="v-przeszukiwanie" hidden>
   <h2>1. BFS i DFS krok po kroku</h2>
-  <p class="lead">Graf z wykładu: A–B, A–C, B–D, C–E, D–F, E–F, G–H. Sąsiadów sprawdzamy w kolejności alfabetycznej, jak na listach sąsiedztwa ze slajdu.</p>
+  <p class="lead">Graf z wykładu: A–B, A–C, B–D, C–E, D–F, E–F, G–H. Sąsiadów sprawdzamy w kolejności alfabetycznej, jak na listach sąsiedztwa ze slajdu. Najpierw obejrzyj przebieg, a potem włącz „Przewiduj” i sam wskazuj następny wierzchołek.</p>
   <aside class="pulapka" aria-label="Pułapka"><div><p class="pul-tyt">Pułapka! <span>„BFS znajduje najkrótszą drogę”</span></p><p>Tylko w liczbie krawędzi. Jeśli krawędzie mają różne długości, ścieżka z najmniejszą liczbą krawędzi nie musi być najkrótsza. Do tego służy algorytm Dijkstry.</p><p class="pul-zr">Wykład 10, slajd 13</p></div></aside>
   <div class="card">
     <div class="row">
@@ -619,11 +624,20 @@ svg.mapa-tsp .w:focus-visible circle:not(.pole) { stroke: var(--s2); stroke-widt
       </div>
       <span class="small muted" id="bfStLab">Start</span>
       <div class="seg" id="bfSt" role="group" aria-labelledby="bfStLab"></div>
+      <span class="small muted" id="bfTrLab">Tryb</span>
+      <div class="seg" id="bfTr" role="group" aria-labelledby="bfTrLab">
+        <button type="button" data-w="ogladaj" aria-pressed="true">Oglądaj</button>
+        <button type="button" data-w="przewiduj" aria-pressed="false">Przewiduj</button>
+      </div>
     </div>
     <div class="ctrl">
       <button type="button" class="btn" id="bfKrok">Krok</button>
       <button type="button" class="btn ghost" id="bfKoniec">Do końca</button>
       <button type="button" class="btn ghost small" id="bfReset">Od nowa</button>
+    </div>
+    <div>
+    <p class="pytanie-kroku" id="bfPyt" hidden></p>
+    <p class="fbline" id="bfFb" role="status"></p>
     </div>
     <div class="dwie">
       <svg class="graf" id="bfGraf" viewBox="0 0 420 330" role="img" aria-label="Graf z wykładu"></svg>
@@ -640,7 +654,7 @@ svg.mapa-tsp .w:focus-visible circle:not(.pole) { stroke: var(--s2); stroke-widt
   <div class="think">
     <h3>Do przemyślenia</h3>
     <ol>
-      <li>Mini-zadanie ze slajdu: BFS z F. Zapisz kolejność i odległości, potem sprawdź.
+      <li>Mini-zadanie ze slajdu: BFS z F. Zapisz kolejność i odległości, a potem sprawdź się w trybie „Przewiduj” ze startem w F.
         <details class="odp"><summary>Wskazówka</summary><div>BFS z F: najpierw sąsiedzi F w kolejności alfabetycznej, potem ich sąsiedzi.</div></details>
         <details class="odp"><summary>Odpowiedź</summary><div>Kolejność: F, D, E, B, C, A. Odległości: F 0, D i E 1, B i C 2, A 3. G i H nie zostaną odwiedzone, bo nie są połączone z resztą grafu.</div></details>
       </li>
@@ -660,29 +674,33 @@ svg.mapa-tsp .w:focus-visible circle:not(.pole) { stroke: var(--s2); stroke-widt
 <!-- ═══════════════════ 2. LABIRYNT ═══════════════════ -->
 <section id="v-labirynt" hidden>
   <h2>2. Labirynt</h2>
-  <p class="lead">Każde pole to wierzchołek, a sąsiednie wolne pola łączy krawędź. Start w lewym górnym rogu, wyjście w prawym dolnym. Kliknij pole, żeby postawić albo zburzyć ścianę.</p>
+  <p class="lead">Każde pole to wierzchołek, a sąsiednie wolne pola łączy krawędź. Start jest w lewym górnym rogu, wyjście w prawym dolnym. Kliknij pole, żeby postawić albo zburzyć ścianę.</p>
   <div class="card">
+    <div class="ctrl"><span class="small" id="lbTyp1Lab">Zanim zaczniesz: kto odwiedzi mniej pól?</span>
+      <div class="seg" id="lbTyp1" role="group" aria-labelledby="lbTyp1Lab"><button type="button" data-w="bfs" aria-pressed="false">BFS</button><button type="button" data-w="dfs" aria-pressed="false">DFS</button><button type="button" data-w="nw" aria-pressed="false">nie wiem</button></div></div>
+    <div class="ctrl"><span class="small" id="lbTyp2Lab">A kto na pewno znajdzie najkrótszą drogę?</span>
+      <div class="seg" id="lbTyp2" role="group" aria-labelledby="lbTyp2Lab"><button type="button" data-w="bfs" aria-pressed="false">BFS</button><button type="button" data-w="dfs" aria-pressed="false">DFS</button><button type="button" data-w="oba" aria-pressed="false">oba</button><button type="button" data-w="nw" aria-pressed="false">nie wiem</button></div></div>
     <div class="row">
-      <button type="button" class="btn" id="lbBfs">Szukaj BFS</button>
-      <button type="button" class="btn" id="lbDfs">Szukaj DFS</button>
+      <button type="button" class="btn" id="lbBfs" disabled>Szukaj BFS</button>
+      <button type="button" class="btn" id="lbDfs" disabled>Szukaj DFS</button>
       <button type="button" class="btn ghost small" id="lbNowy">Nowy labirynt</button>
       <button type="button" class="btn ghost small" id="lbPusty">Pusta plansza</button>
+      <button type="button" class="btn ghost small" id="lbCel" aria-pressed="false">Przenieś wyjście blisko startu</button>
       <span class="speed small muted"><label for="lbTempo">tempo</label> <input type="range" id="lbTempo" min="1" max="10" value="6"></span>
     </div>
     <div class="lab" id="lbPlansza" style="margin-top: 12px" aria-label="Labirynt"></div>
-    <div class="stats" style="margin-top: 10px">
-      <div class="stat"><div class="k">odwiedzone pola</div><div class="v" id="lbOdw">—</div></div>
-      <div class="stat"><div class="k">długość znalezionej drogi</div><div class="v" id="lbDroga">—</div></div>
-      <div class="stat"><div class="k">najkrótsza możliwa</div><div class="v" id="lbMin">—</div></div>
-    </div>
+    <div class="scroll-x" style="margin-top: 10px"><table class="t"><thead><tr><th>algorytm</th><th>odwiedzone pola</th><th>długość drogi</th></tr></thead>
+      <tbody><tr><td>BFS</td><td class="n" id="lbOdwbfs">—</td><td class="n" id="lbDrogabfs">—</td></tr><tr><td>DFS</td><td class="n" id="lbOdwdfs">—</td><td class="n" id="lbDrogadfs">—</td></tr></tbody></table></div>
+    <p class="small muted">Najkrótsza możliwa droga: <b id="lbMin">—</b></p>
+    <p class="fbline" id="lbFb" role="status"></p>
     <p class="small" id="lbOpis" aria-live="polite"></p>
   </div>
   <div class="think">
     <h3>Do przemyślenia</h3>
     <ol>
       <li>Na pustej planszy uruchom oba. Który znalazł najkrótszą drogę? Który odwiedził mniej pól?
-        <details class="odp"><summary>Wskazówka</summary><div>Porównaj liczniki „odwiedzone pola” i „długość znalezionej drogi” po obu uruchomieniach.</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Na pustej planszy oba znajdują drogę najkrótszą (34 kroki), ale BFS odwiedza ok. 315 pól, a DFS tylko ok. 35. BFS rozchodzi się falą we wszystkich kierunkach, a DFS idzie prosto w jedną stronę i tu akurat od razu trafia do wyjścia.</div></details>
+        <details class="odp"><summary>Wskazówka</summary><div>Porównaj wiersze BFS i DFS w tabeli pod planszą. Potem przenieś wyjście blisko startu i uruchom oba jeszcze raz.</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Na pustej planszy oba znajdują drogę najkrótszą (34 kroki), ale BFS odwiedza ok. 315 pól, a DFS tylko ok. 35. BFS rozchodzi się falą we wszystkich kierunkach, a DFS idzie prosto w jedną stronę i tu akurat od razu trafia do wyjścia. Gdy wyjście leży blisko startu, jest odwrotnie: BFS dochodzi do niego po kilku polach, a DFS może najpierw obejść dużą część planszy.</div></details>
       </li>
       <li>Czy DFS może znaleźć najkrótszą drogę? Czy może odwiedzić mniej pól niż BFS? Zbuduj taki labirynt.
         <details class="odp"><summary>Wskazówka</summary><div>Spróbuj labiryntu, w którym pierwszy kierunek wybierany przez DFS prowadzi długim objazdem.</div></details>
@@ -703,6 +721,7 @@ svg.mapa-tsp .w:focus-visible circle:not(.pole) { stroke: var(--s2); stroke-widt
   <p class="lead">Zadania projektu badawczego i ich zależności ze slajdu „Sortowanie topologiczne”. Klikaj zadania w kolejności, w jakiej je wykonasz.</p>
   <div class="card">
     <div class="row">
+      <button type="button" class="btn ghost small" id="tpPodp">Podpowiedz</button>
       <button type="button" class="btn ghost small" id="tpReset">Od nowa</button>
       <label class="small"><input type="checkbox" id="tpCykl"> dodaj zależność „analiza → hipotezy” (cykl)</label>
     </div>
@@ -712,7 +731,7 @@ svg.mapa-tsp .w:focus-visible circle:not(.pole) { stroke: var(--s2); stroke-widt
   </div>
   <div class="card">
     <h3>Algorytm Kahna</h3>
-    <p class="small muted">Liczba w rogu to stopień wejściowy: na ile niewykonanych zadań zadanie jeszcze czeka. Do kolejki trafiają te z zerem.</p>
+    <p class="small muted">Po pierwszym kroku w rogu każdego zadania pojawi się jego stopień wejściowy: liczba niewykonanych zadań, na które jeszcze czeka. Do kolejki trafiają te z zerem.</p>
     <div class="ctrl">
       <button type="button" class="btn" id="tpKrok">Krok</button>
       <button type="button" class="btn ghost" id="tpKoniec">Do końca</button>
@@ -731,7 +750,7 @@ svg.mapa-tsp .w:focus-visible circle:not(.pole) { stroke: var(--s2); stroke-widt
         <details class="odp"><summary>Odpowiedź</summary><div>8 kolejności. Przegląd literatury i hipotezy są zawsze pierwsze, a analiza i raport ostatnie. W środku zbieranie danych musi być po ankiecie i zgodzie komisji, a plan analizy może być gdziekolwiek. Ankieta, komisja i zbieranie danych dają 2 kolejności (ankieta i komisja w dowolnym porządku), a plan analizy można wstawić w jedno z 4 miejsc: 2 · 4 = 8.</div></details>
       </li>
       <li>Włącz cykl. Na którym zadaniu utkniesz Ty, a na którym algorytm?
-        <details class="odp"><summary>Wskazówka</summary><div>Zobacz, które zadania mają w rogu zero po zrobieniu przeglądu literatury.</div></details>
+        <details class="odp"><summary>Wskazówka</summary><div>Uruchom algorytm Kahna i zobacz, które zadania mają w rogu zero po zdjęciu przeglądu literatury.</div></details>
         <details class="odp"><summary>Odpowiedź</summary><div>Z cyklem utkniesz zaraz po przeglądzie literatury: hipotezy czekają na analizę, a analiza (pośrednio) na hipotezy. Algorytm Kahna kończy się w tym samym miejscu: po przeglądzie literatury kolejka jest pusta, choć zostały niewykonane zadania. Tak algorytm wykrywa cykl: nie wszystkie zadania trafiły do kolejki.</div></details>
       </li>
       <li>Gdy w kolejce algorytmu Kahna czeka kilka zadań naraz, wybiera jedno z nich. Czy Twoja kolejność musiała się zgadzać z kolejnością algorytmu, żeby była poprawna? Które zadania mógłby robić równocześnie zespół kilku osób?
@@ -746,8 +765,7 @@ svg.mapa-tsp .w:focus-visible circle:not(.pole) { stroke: var(--s2); stroke-widt
 <!-- ═══════════════════ 4. DIJKSTRA ═══════════════════ -->
 <section id="v-dijkstra" hidden>
   <h2>4. Dijkstra krok po kroku</h2>
-  <p class="lead">Krok = zdejmij z kopca wierzchołek o najmniejszej odległości i popraw odległości jego sąsiadów (relaksacja).</p>
-  <aside class="pulapka" aria-label="Pułapka"><div><p class="pul-tyt">Pułapka! <span>„Dijkstra działa dla każdych wag”</span></p><p>Dowód poprawności zakłada, że dokładanie krawędzi nie skraca drogi. Przy wagach ujemnych używa się algorytmu Bellmana–Forda — wolniejszego, O(V · E).</p><p class="pul-zr">Wykład 10, slajd 20</p></div></aside>
+  <p class="lead">Krok = zdejmij z kopca wierzchołek o najmniejszej odległości i popraw odległości jego sąsiadów (relaksacja). W trybie „Przewiduj” Ty wskazujesz wierzchołek i liczysz nową odległość, a program od razu mówi, co się nie zgadza.</p>
   <div class="card">
     <div class="row">
       <span class="small muted" id="djGLab">Graf</span>
@@ -756,16 +774,28 @@ svg.mapa-tsp .w:focus-visible circle:not(.pole) { stroke: var(--s2); stroke-widt
         <button type="button" data-w="mini" aria-pressed="false">mini-zadanie (A…F)</button>
         <button type="button" data-w="ujemna" aria-pressed="false">ujemna waga</button>
       </div>
+      <span class="small muted" id="djTrLab">Tryb</span>
+      <div class="seg" id="djTr" role="group" aria-labelledby="djTrLab">
+        <button type="button" data-w="przewiduj" aria-pressed="true">Przewiduj</button>
+        <button type="button" data-w="ogladaj" aria-pressed="false">Oglądaj</button>
+      </div>
     </div>
+    <div class="ctrl" id="djUjBox" hidden><span class="small" id="djUjLab">Zanim zaczniesz: czy Dijkstra poda tu poprawną odległość C?</span>
+      <div class="seg" id="djUj" role="group" aria-labelledby="djUjLab"><button type="button" data-w="tak" aria-pressed="false">tak</button><button type="button" data-w="nie" aria-pressed="false">nie</button><button type="button" data-w="nw" aria-pressed="false">nie wiem</button></div></div>
     <div class="ctrl">
       <button type="button" class="btn" id="djKrok">Krok</button>
       <button type="button" class="btn ghost" id="djKoniec">Do końca</button>
       <button type="button" class="btn ghost small" id="djReset">Od nowa</button>
     </div>
+    <div>
+    <p class="pytanie-kroku" id="djPyt"></p>
+    <div class="row" id="djOdpBox" hidden><label class="small" for="djOdp">odległość:</label><input type="text" inputmode="text" id="djOdp" autocomplete="off" style="width: 6em"><button type="button" class="btn small" id="djOk">Sprawdź</button></div>
+    <p class="fbline" id="djFb" role="status"></p>
+    </div>
     <div class="dwie">
       <div><p class="small muted tylko-tel">Na telefonie przesuń graf w bok.</p><div class="scroll-x"><svg class="graf" id="djGraf" viewBox="0 0 520 320" role="img" aria-label="Graf ważony"></svg></div></div>
       <div>
-        <div class="small muted">kopiec (wpisy: odległość, wierzchołek)</div>
+        <div class="small muted" id="djKopNazwa"></div>
         <div class="struktura kopiec-l" id="djKopiec"></div>
         <div class="scroll-x" style="margin-top: 10px"><table class="t" id="djTab"></table></div>
       </div>
@@ -773,6 +803,7 @@ svg.mapa-tsp .w:focus-visible circle:not(.pole) { stroke: var(--s2); stroke-widt
     <p class="statusl" id="djStatus" aria-live="polite"></p>
     <div class="row" id="djCelBox" hidden><span class="small muted" id="djCelLab">Pokaż najkrótszą drogę do</span><div class="seg" id="djCel" role="group" aria-labelledby="djCelLab"></div></div>
   </div>
+  <aside class="pulapka" id="djPul" hidden aria-label="Pułapka"><div><p class="pul-tyt">Pułapka! <span>„Dijkstra działa dla każdych wag”</span></p><p>Dowód poprawności zakłada, że dokładanie krawędzi nie skraca drogi. Przy wagach ujemnych używa się algorytmu Bellmana–Forda — wolniejszego, O(V · E).</p><p class="pul-zr">Wykład 10, slajd 20</p></div></aside>
   <div class="think">
     <h3>Do przemyślenia</h3>
     <ol>
@@ -863,7 +894,7 @@ svg.mapa-tsp .w:focus-visible circle:not(.pole) { stroke: var(--s2); stroke-widt
     <h3>Co zrobić</h3>
     <ol>
       <li>Najpierw wytypuj: ile losowych znajomości wystarczy, żeby średnia liczba pośredników spadła o połowę?</li>
-      <li>Dodawaj znajomości po jednej i patrz na zieloną drogę od A do B oraz na średnią.</li>
+      <li>Gdy wybierzesz typ albo „nie wiem”, przyciski się odblokują. Dodawaj znajomości po jednej i patrz na zieloną drogę od A do B oraz na średnią.</li>
       <li>Kliknij dwie osoby w kręgu, żeby sprawdzić inną parę. Potem policz to samo dla tysiąca osób.</li>
     </ol>
     <p><b>Na co zwrócić uwagę:</b> liczba pośredników to odległość w grafie minus 1. Droga o trzech krawędziach prowadzi przez dwie osoby.</p>
@@ -874,10 +905,11 @@ svg.mapa-tsp .w:focus-visible circle:not(.pole) { stroke: var(--s2); stroke-widt
         <button type="button" data-w="6" aria-pressed="false">ok. 6</button>
         <button type="button" data-w="20" aria-pressed="false">ok. 20</button>
         <button type="button" data-w="60" aria-pressed="false">ok. 60</button>
+        <button type="button" data-w="0" aria-pressed="false">nie wiem</button>
       </div></div>
     <div class="ctrl">
-      <button type="button" class="btn" id="stPlus1">+1 znajomość</button>
-      <button type="button" class="btn ghost" id="stPlus5">+5</button>
+      <button type="button" class="btn" id="stPlus1" disabled>+1 znajomość</button>
+      <button type="button" class="btn ghost" id="stPlus5" disabled>+5</button>
       <button type="button" class="btn ghost" id="stPara">Losowa para</button>
       <button type="button" class="btn ghost" id="stNowa">Od nowa</button>
     </div>
@@ -894,7 +926,7 @@ svg.mapa-tsp .w:focus-visible circle:not(.pole) { stroke: var(--s2); stroke-widt
   <div class="card">
     <h3>Większy świat: 1000 osób</h3>
     <p>Teraz każdy zna dziesięć najbliższych osób, po pięć z każdej strony. Razem to 5000 znajomości. Przeglądarka uruchomi BFS z każdej z tysiąca osób i policzy średnią dla wszystkich par.</p>
-    <button type="button" class="btn" id="stDuzy">Policz</button>
+    <button type="button" class="btn" id="stDuzy" disabled>Policz</button>
     <div id="stSlupki" style="margin-top: 12px" aria-live="polite"></div>
     <p class="small" id="stDuzyOp"></p>
   </div>
@@ -999,7 +1031,7 @@ svg.mapa-tsp .w:focus-visible circle:not(.pole) { stroke: var(--s2); stroke-widt
   <div class="todo">
     <h3>Co zrobić</h3>
     <ol>
-      <li>Wytypuj wynik przy progu 30%, a potem uruchom model.</li>
+      <li>Wytypuj wynik przy progu 30% albo wybierz „nie wiem”, a potem uruchom model.</li>
       <li>Zmieniaj próg. Znajdź taki, przy którym plansza nigdy się nie uspokoi.</li>
       <li>Dodaj drugie życzenie, „chcę też innych sąsiadów”, i zobacz, co się zmieni.</li>
     </ol>
@@ -1011,6 +1043,7 @@ svg.mapa-tsp .w:focus-visible circle:not(.pole) { stroke: var(--s2); stroke-widt
         <button type="button" data-w="30" aria-pressed="false">ok. 30%</button>
         <button type="button" data-w="50" aria-pressed="false">ok. 50%</button>
         <button type="button" data-w="75" aria-pressed="false">ok. 75%</button>
+        <button type="button" data-w="0" aria-pressed="false">nie wiem</button>
       </div></div>
     <div class="ctrl"><label class="speed" for="shProg">Każdy chce podobnych co najmniej: <b id="shProgV"></b></label><input type="range" id="shProg" min="0" max="80" step="5" value="30" style="width: min(100%, 280px)"></div>
     <div class="ctrl"><label class="speed"><input type="checkbox" id="shInni"> Chcę też innych sąsiadów: podobnych najwyżej 75%</label></div>
@@ -1070,7 +1103,7 @@ svg.mapa-tsp .w:focus-visible circle:not(.pole) { stroke: var(--s2); stroke-widt
   <div class="todo">
     <h3>Co zrobić</h3>
     <ol>
-      <li>Wytypuj, która sieć najczęściej dojdzie do odkrycia. Potem uruchom każdą kilka razy.</li>
+      <li>Wytypuj, która sieć najczęściej dojdzie do odkrycia, albo wybierz „nie wiem”. Potem uruchom każdą kilka razy.</li>
       <li>Porównaj sieci na 300 próbach, dla zadania złożonego i dla prostego.</li>
       <li>Zbuduj własną sieć: wybierz dwie osoby, żeby dodać albo usunąć kontakt. Spróbuj pobić „grupy z mostami”.</li>
     </ol>
@@ -1082,6 +1115,7 @@ svg.mapa-tsp .w:focus-visible circle:not(.pole) { stroke: var(--s2); stroke-widt
         <button type="button" data-w="osobne" aria-pressed="false">osobne grupy</button>
         <button type="button" data-w="mosty" aria-pressed="false">grupy z mostami</button>
         <button type="button" data-w="pelna" aria-pressed="false">wszyscy ze wszystkimi</button>
+        <button type="button" data-w="nw" aria-pressed="false">nie wiem</button>
       </div></div>
     <div class="ctrl"><span class="small muted" id="zmSiecLab">Sieć:</span>
       <div class="seg" id="zmSiec" role="group" aria-labelledby="zmSiecLab">
@@ -1428,7 +1462,10 @@ function panelGrupy(host, o) {
 /* ═════════════════════ wspólne W10: rysowanie grafu ═════════════════════ */
 // G = { poz: {v: [x, y]}, kr: [[u, v, w?]], skier: bool }
 // st = { w: {v: klasa}, et: {v: tekst}, k: {indeks: klasa}, klik: (indeks) => void }
+// st.klikW = (v) => void: wierzchołki stają się przyciskami (tryb „Przewiduj”)
 function rysujGraf(svg, G, st = {}) {
+  const fokus = svg.contains(document.activeElement) ? document.activeElement.dataset.v : null;
+  svg.setAttribute('role', st.klikW || st.klik ? 'group' : 'img');
   svg.replaceChildren();
   if (G.skier) {
     const defs = sv('defs'), mk = sv('marker', { id: svg.id + 'Strz', viewBox: '0 0 10 10', refX: 10, refY: 5, markerWidth: 7, markerHeight: 7, orient: 'auto-start-reverse' });
@@ -1459,11 +1496,19 @@ function rysujGraf(svg, G, st = {}) {
   for (const [v, [x, y]] of Object.entries(G.poz)) {
     const g = sv('g', { class: 'w ' + ((st.w || {})[v] || '') });
     g.append(sv('circle', { cx: x, cy: y, r: R }), sv('text', { x, y }, v));
+    if (st.klikW) {
+      g.classList.add('klikw'); g.setAttribute('tabindex', 0); g.setAttribute('role', 'button'); g.setAttribute('aria-label', `wierzchołek ${v}`); g.dataset.v = v;
+      g.addEventListener('click', () => st.klikW(v));
+      g.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); st.klikW(v); } });
+    }
     const e = (st.et || {})[v];
     if (e !== undefined && e !== null) g.append(sv('text', { x: x + 24, y: y - 20, class: 'et' }, String(e)));
     svg.append(g);
   }
+  if (fokus && st.klikW) $(`[data-v="${fokus}"]`, svg)?.focus({ preventScroll: true });
 }
+// Typ w ćwiczeniach 2, 6, 8 i 9: po pierwszym wyniku nie da się go już zmienić
+const zamknijTyp = (host) => { for (const b of $$('button', host)) b.disabled = true; };
 const elStr = (t, kl = '') => el('div', { class: 'el ' + kl, text: t });
 const pustaStr = (t = 'pusta') => el('div', { class: 'pusty', text: t });
 
@@ -1476,8 +1521,9 @@ const Przeszukiwanie = (() => {
   const sas = {}; for (const v of Object.keys(G.poz)) sas[v] = [];
   for (const [u, v] of G.kr) { sas[u].push(v); sas[v].push(u); }
   for (const v of Object.keys(sas)) sas[v].sort();
-  let alg = 'bfs', start = 'A', S = null;
+  let alg = 'bfs', start = 'A', tryb = 'ogladaj', S = null, pkt = null;
   function reset() {
+    pkt = { razem: 0, dobre: 0, zle: false };
     S = alg === 'bfs'
       ? { odl: { [start]: 0 }, kolejka: [start], kol: [], cur: null, koniec: false }
       : { odw: new Set(), stos: [], kol: [], cur: null, koniec: false, plan: [] };
@@ -1497,7 +1543,55 @@ const Przeszukiwanie = (() => {
       dfs(start);
     }
     $('#bfStatus').textContent = alg === 'bfs' ? `odl = {${start}: 0}, kolejka = [${start}]. Kliknij „Krok”.` : `Wywołujemy dfs(G, "${start}", odw). Kliknij „Krok”.`;
-    $('#bfStrNazwa').textContent = alg === 'bfs' ? 'kolejka (wyjście z lewej)' : 'stos wywołań (wierzch z prawej)';
+    $('#bfStrNazwa').textContent = tryb === 'przewiduj' ? (alg === 'bfs' ? 'kolejka (zakryta: pamiętaj, co w niej jest)' : 'stos wywołań (zakryty: pamiętaj, co na nim leży)') : alg === 'bfs' ? 'kolejka (wyjście z lewej)' : 'stos wywołań (wierzch z prawej)';
+    $('#bfKoniec').hidden = tryb === 'przewiduj'; $('#bfKrok').textContent = tryb === 'przewiduj' ? 'Pokaż ten krok' : 'Krok';
+    $('#bfFb').className = 'fbline'; $('#bfFb').textContent = '';
+    if (tryb === 'przewiduj') krok(); // start jest znany, więc pierwszy krok robi program
+    rysuj();
+  }
+  /* Tryb „Przewiduj”: wierzchołek, który BFS zdejmie teraz z kolejki albo do którego DFS wejdzie lub wróci */
+  function cel() {
+    if (S.koniec) return null;
+    if (alg === 'bfs') return S.kolejka[0] ?? null;
+    const e = S.plan.find((x) => x.t !== 'pomin');
+    return !e ? null : e.t === 'wejdz' ? e.v : e.stos[e.stos.length - 1] ?? null;
+  }
+  function komentarz(v) {
+    const nowi = (x) => sas[x].filter((w) => !S.odw.has(w));
+    if (alg === 'bfs') {
+      if (S.kol.includes(v)) return `${v} już zdjęto z kolejki. Każdy wierzchołek wychodzi z niej tylko raz.`;
+      if (!(v in S.odl)) return `${v} nie ma jeszcze w kolejce. Trafi tam dopiero wtedy, gdy zdejmiesz któregoś z jego sąsiadów.`;
+      return `${v} czeka w kolejce, ale ktoś inny wszedł do niej wcześniej. Kolejka oddaje najpierw tego, kto czeka najdłużej.`;
+    }
+    const tu = S.cur;
+    if (nowi(tu).length) {
+      if (v === tu) return `W ${tu} już stoisz. Masz stąd jeszcze dokąd iść.`;
+      if (S.odw.has(v)) return `${v} jest już odwiedzony, a ${tu} ma jeszcze nieodwiedzonego sąsiada. DFS cofa się dopiero wtedy, gdy takiego sąsiada nie ma.`;
+      if (sas[tu].includes(v)) return `${v} to dobry kandydat, ale na liście sąsiadów ${tu} wcześniej stoi inny nieodwiedzony. Sprawdzasz ich alfabetycznie.`;
+      const skad = S.stos.slice(0, -1).find((x) => sas[x].includes(v));
+      return skad ? `${v} jest sąsiadem ${skad}, ale stoisz w ${tu} i masz tu jeszcze nieodwiedzonego sąsiada. DFS idzie dalej, zanim się cofnie.` : `Z ${tu} nie ma krawędzi do ${v}. DFS chodzi tylko po krawędziach.`;
+    }
+    if (v === tu) return `W ${tu} nie ma już nic do zrobienia: wszyscy sąsiedzi są odwiedzeni. Trzeba się cofnąć.`;
+    if (!S.odw.has(v)) return `Z ${tu} nie ma krawędzi do ${v}.`;
+    return `${tu} nie ma nowych sąsiadów, więc DFS się cofa, ale tylko tą samą drogą, którą przyszedł. Skąd DFS wszedł do ${tu}?`;
+  }
+  function wskaz(v) {
+    const c = cel(); if (c === null) return;
+    const fb = $('#bfFb');
+    if (v !== c) { pkt.zle = true; fb.className = 'fbline zle'; fb.textContent = komentarz(v); return; }
+    dalej(true);
+  }
+  function dalej(sam) {
+    const fb = $('#bfFb'), c = cel(); if (c === null) return;
+    const wraca = alg === 'dfs' && S.odw.has(c);
+    pkt.razem++; if (sam && !pkt.zle) pkt.dobre++;
+    pkt.zle = false;
+    if (alg === 'dfs') while (S.plan[0].t === 'pomin') krok();
+    krok();
+    // po ostatnim powrocie do startu DFS nie ma już czego wybierać
+    if (alg === 'dfs' && !S.koniec && cel() === null) while (!S.koniec && krok());
+    fb.className = 'fbline' + (sam ? ' dobrze' : '');
+    fb.textContent = (sam ? 'Dobrze' : 'Odpowiedź') + `: ${wraca ? 'powrót do ' : ''}${c}.` + (S.koniec ? ` Koniec. Za pierwszym razem: ${pkt.dobre} z ${pkt.razem}.` : '');
     rysuj();
   }
   function krok() {
@@ -1512,7 +1606,7 @@ const Przeszukiwanie = (() => {
     } else {
       const e = S.plan.shift();
       if (!e) { zakoncz(); return false; }
-      S.stos = e.stos; S.cur = e.v;
+      S.stos = e.stos; S.cur = e.t === 'wyjdz' && tryb === 'przewiduj' ? e.stos[e.stos.length - 1] : e.v;
       if (e.t === 'wejdz') { S.odw.add(e.v); S.kol.push(e.v); $('#bfStatus').textContent = `dfs(${e.v}): oznaczamy ${e.v} jako odwiedzony i przeglądamy sąsiadów: ${sas[e.v].join(', ')}.`; }
       else if (e.t === 'pomin') $('#bfStatus').textContent = `W ${e.v}: sąsiad ${e.w} już odwiedzony — pomijamy.`;
       else $('#bfStatus').textContent = `dfs(${e.v}) kończy się — wszyscy sąsiedzi sprawdzeni. ${e.stos.length ? `Wracamy do ${e.stos[e.stos.length - 1]}.` : 'Stos wywołań pusty.'}`;
@@ -1535,9 +1629,13 @@ const Przeszukiwanie = (() => {
     w[start] = (w[start] || '') + ' start';
     const k = {};
     G.kr.forEach(([u, v], i) => { if (S.cur && (u === S.cur || v === S.cur)) k[i] = 'akt'; });
-    rysujGraf($('#bfGraf'), G, { w, et, k });
+    const zgaduj = tryb === 'przewiduj' && !S.koniec;
+    rysujGraf($('#bfGraf'), G, { w, et, k, klikW: zgaduj ? wskaz : null });
+    $('#bfPyt').hidden = !zgaduj;
+    $('#bfPyt').textContent = alg === 'bfs' ? 'Kliknij na grafie wierzchołek, który BFS zdejmie teraz z kolejki.' : `DFS stoi w ${S.cur}. Kliknij wierzchołek, do którego teraz wejdzie albo wróci.`;
     const t = alg === 'bfs' ? S.kolejka : (S.stos || []);
     $('#bfStr').replaceChildren(...(t.length ? t.map((v, i) => elStr(alg === 'bfs' ? v : `dfs(${v})`, (alg === 'bfs' ? i === 0 : i === t.length - 1) ? 'wierzch' : '')) : [pustaStr(alg === 'bfs' ? 'pusta' : 'pusty')]));
+    if (zgaduj) $('#bfStr').replaceChildren(pustaStr(alg === 'bfs' ? `czeka: ${t.length}` : `na stosie: ${t.length}`));
     $('#bfKol').textContent = S.kol.length ? S.kol.join(', ') : '—';
     $('#bfKrok').disabled = S.koniec;
   }
@@ -1546,7 +1644,8 @@ const Przeszukiwanie = (() => {
     for (const v of Object.keys(G.poz)) st.append(el('button', { type: 'button', 'data-w': v, 'aria-pressed': v === 'A' ? 'true' : 'false', text: v }));
     seg(st, (v) => { start = v; reset(); });
     seg($('#bfAlg'), (w) => { alg = w; reset(); });
-    $('#bfKrok').addEventListener('click', krok);
+    seg($('#bfTr'), (w) => { tryb = w; reset(); });
+    $('#bfKrok').addEventListener('click', () => { if (tryb === 'przewiduj') dalej(false); else krok(); });
     $('#bfKoniec').addEventListener('click', () => { let g = 0; while (!S.koniec && g++ < 200) { if (!krok()) break; } if (!S.koniec) zakoncz(); });
     $('#bfReset').addEventListener('click', reset);
     reset();
@@ -1558,7 +1657,8 @@ const Przeszukiwanie = (() => {
 const Labirynt = (() => {
   const W = 21, H = 15;
   let sciana = [], timer = null, stan = null;
-  const id = (x, y) => y * W + x, S0 = id(0, 0), CEL = id(W - 1, H - 1);
+  const id = (x, y) => y * W + x, S0 = id(0, 0), DALEKO = id(W - 1, H - 1);
+  let CEL = DALEKO, wyn = {}, typ1 = null, typ2 = null, typy = null;
   function generuj() {
     sciana = Array(W * H).fill(true);
     const stos = [[0, 0]]; sciana[S0] = false;
@@ -1570,7 +1670,7 @@ const Labirynt = (() => {
       sciana[id(x + dx / 2, y + dy / 2)] = false; sciana[id(x + dx, y + dy)] = false; stos.push([x + dx, y + dy]);
     }
     for (let k = 0; k < 18; k++) { const x = losuj(1, W - 2), y = losuj(1, H - 2); if ((x + y) % 2 === 1) sciana[id(x, y)] = false; }
-    sciana[CEL] = false; sciana[id(W - 2, H - 1)] = false;
+    sciana[DALEKO] = false; sciana[id(W - 2, H - 1)] = false;
   }
   const sasiedzi = (c) => { const x = c % W, y = Math.floor(c / W), out = []; for (const [dx, dy] of [[1, 0], [0, 1], [-1, 0], [0, -1]]) { const nx = x + dx, ny = y + dy; if (nx >= 0 && nx < W && ny >= 0 && ny < H && !sciana[id(nx, ny)]) out.push(id(nx, ny)); } return out; };
   function najkrotsza() { const d = new Map([[S0, 0]]), q = [S0]; while (q.length) { const c = q.shift(); for (const n of sasiedzi(c)) if (!d.has(n)) { d.set(n, d.get(c) + 1); q.push(n); } } return d.has(CEL) ? d.get(CEL) : null; }
@@ -1589,12 +1689,46 @@ const Labirynt = (() => {
     if (c === S0 || c === CEL || timer) return;
     sciana[c] = !sciana[c]; stan = null; opisz(); rysuj();
   }
-  function opisz() { const m = najkrotsza(); $('#lbMin').textContent = m === null ? 'brak drogi' : String(m); if (!stan) { $('#lbOdw').textContent = '—'; $('#lbDroga').textContent = '—'; $('#lbOpis').textContent = ''; } }
+  function opisz() { const m = najkrotsza(); $('#lbMin').textContent = m === null ? 'brak drogi' : String(m); if (!stan) { wyn = {}; for (const a of ['bfs', 'dfs']) { $('#lbOdw' + a).textContent = '—'; $('#lbDroga' + a).textContent = '—'; } $('#lbOpis').textContent = ''; $('#lbFb').className = 'fbline'; $('#lbFb').textContent = ''; } }
+  /* Wyjście blisko startu: pole o 4–26 kroków od startu, do którego DFS dochodzi najbardziej okrężnie */
+  function ile(alg, cel) {
+    const odw = new Set(alg === 'bfs' ? [S0] : []), q = [S0];
+    while (q.length) {
+      const c = alg === 'bfs' ? q.shift() : q.pop();
+      if (alg === 'dfs') { if (odw.has(c)) continue; odw.add(c); }
+      if (c === cel) return odw.size;
+      for (const n of alg === 'dfs' ? sasiedzi(c).reverse() : sasiedzi(c)) if (!odw.has(n)) { q.push(n); if (alg === 'bfs') odw.add(n); }
+    }
+    return odw.size;
+  }
+  function blisko() {
+    const d = new Map([[S0, 0]]), q = [S0];
+    while (q.length) { const c = q.shift(); if (d.get(c) < 26) for (const n of sasiedzi(c)) if (!d.has(n)) { d.set(n, d.get(c) + 1); q.push(n); } }
+    const k = [...d.keys()].filter((c) => d.get(c) >= 4 && c !== DALEKO).map((c) => [c, ile('dfs', c) - ile('bfs', c)]).sort((a, b) => b[1] - a[1]);
+    return k.length ? k[0][0] : id(0, 4);
+  }
+  const gotoweTypy = () => { $('#lbBfs').disabled = $('#lbDfs').disabled = !(typ1 && typ2); };
+  function porownaj() {
+    const { bfs: a, dfs: b } = wyn; if (!a || !b) return;
+    const fb = $('#lbFb');
+    if (a.dl === null) { fb.className = 'fbline'; fb.textContent = 'Wyjścia nie da się osiągnąć, więc oba algorytmy przeszły całą składową startu.'; return; }
+    const mniej = a.odw < b.odw ? 'bfs' : a.odw > b.odw ? 'dfs' : 'rowno', krocej = a.dl < b.dl ? 'bfs' : 'rowno', N = { bfs: 'BFS', dfs: 'DFS' };
+    let t = (mniej === 'rowno' ? `Oba odwiedziły po ${a.odw} pól.` : `Mniej pól odwiedził ${N[mniej]}. BFS: ${a.odw}, DFS: ${b.odw}.`) + (krocej === 'bfs' ? ` Krótszą drogę znalazł BFS: ${a.dl}, a DFS ${b.dl}.` : ` Obie drogi mają długość ${a.dl}.`), kl = '';
+    if (!typy) { // oceniamy tylko typ postawiony przed pierwszym porównaniem
+      typy = true; zamknijTyp($('#lbTyp1')); zamknijTyp($('#lbTyp2'));
+      const o1 = typ1 === 'nw' ? null : typ1 === mniej, o2 = typ2 === 'nw' ? null : typ2 === 'bfs';
+      if (o1 !== null || o2 !== null) { kl = o1 !== false && o2 !== false ? ' dobrze' : ' zle'; t = `Twój typ: ${[o1 === null ? '' : `pola ${o1 ? 'dobrze' : 'inaczej'}`, o2 === null ? '' : `droga ${o2 ? 'dobrze' : 'inaczej'}`].filter(Boolean).join(', ')}. ` + t; }
+    }
+    fb.className = 'fbline' + kl;
+    fb.textContent = t + (CEL === DALEKO ? ' Liczba pól zależy od położenia wyjścia. Przenieś je blisko startu i porównaj jeszcze raz.' : mniej === 'bfs' ? ' Gdy wyjście jest blisko, BFS dochodzi do niego szybko, a DFS może najpierw pójść daleko w złą stronę.' : ' Tym razem DFS od razu dobrze skręcił. Wylosuj nowy labirynt i sprawdź jeszcze raz.') + ' Najkrótszą drogę gwarantuje tylko BFS.';
+  }
   function szukaj(alg) {
     stop();
     const odw = new Set(), skad = new Map(), q = [S0];
     if (alg === 'bfs') odw.add(S0);
     stan = { odw, front: [S0], droga: null };
+    for (const a of ['bfs', 'dfs']) if ($('#lbDroga' + a).textContent === '…') { $('#lbDroga' + a).textContent = '—'; $('#lbOdw' + a).textContent = '—'; } // przerwane szukanie
+    $('#lbDroga' + alg).textContent = '…'; $('#lbOpis').textContent = ''; $('#lbFb').className = 'fbline'; $('#lbFb').textContent = '';
     const t = Number($('#lbTempo').value), co = Math.round(260 / t);
     timer = setInterval(() => {
       for (let r = 0; r < (t >= 9 ? 3 : 1); r++) {
@@ -1609,7 +1743,7 @@ const Labirynt = (() => {
         }
         stan.front = alg === 'bfs' ? [...q] : q.filter((x) => !odw.has(x));
       }
-      $('#lbOdw').textContent = String(odw.size);
+      $('#lbOdw' + alg).textContent = String(odw.size);
       rysuj();
     }, co);
   }
@@ -1617,23 +1751,28 @@ const Labirynt = (() => {
     stop();
     stan.front = []; stan.droga = d;
     const ile = stan.odw.size;
-    $('#lbOdw').textContent = String(ile);
+    $('#lbOdw' + alg).textContent = String(ile); wyn[alg] = { odw: ile, dl: d ? d.length - 1 : null };
     const m = najkrotsza();
-    if (!d) { $('#lbDroga').textContent = 'brak'; $('#lbOpis').textContent = 'Wyjście jest nieosiągalne — przeszukaliśmy całą składową startu.'; }
+    if (!d) { $('#lbDroga' + alg).textContent = 'brak'; $('#lbOpis').textContent = 'Wyjście jest nieosiągalne — przeszukaliśmy całą składową startu.'; }
     else {
-      const dl = d.length - 1; $('#lbDroga').textContent = String(dl);
+      const dl = d.length - 1; $('#lbDroga' + alg).textContent = String(dl);
       $('#lbOpis').textContent = alg === 'bfs'
         ? `BFS: droga długości ${dl} — najkrótsza, bo BFS odwiedza pola w kolejności rosnącej odległości. Odwiedzonych pól: ${ile}.`
         : `DFS: droga długości ${dl}${dl === m ? ' — tym razem akurat najkrótsza' : `, a najkrótsza ma ${m}`}. DFS znajduje jakąś drogę, nie najkrótszą. Odwiedzonych pól: ${ile}.`;
     }
-    rysuj();
+    porownaj(); rysuj();
   }
   function stop() { clearInterval(timer); timer = null; }
   function init() {
+    seg($('#lbTyp1'), (w) => { typ1 = w; gotoweTypy(); }); seg($('#lbTyp2'), (w) => { typ2 = w; gotoweTypy(); });
+    $('#lbCel').addEventListener('click', () => {
+      stop(); stan = null; CEL = CEL === DALEKO ? blisko() : DALEKO; sciana[CEL] = false;
+      $('#lbCel').textContent = CEL === DALEKO ? 'Przenieś wyjście blisko startu' : 'Przenieś wyjście daleko'; opisz(); rysuj();
+    });
     $('#lbBfs').addEventListener('click', () => szukaj('bfs'));
     $('#lbDfs').addEventListener('click', () => szukaj('dfs'));
-    $('#lbNowy').addEventListener('click', () => { stop(); stan = null; generuj(); opisz(); rysuj(); });
-    $('#lbPusty').addEventListener('click', () => { stop(); stan = null; sciana = Array(W * H).fill(false); opisz(); rysuj(); });
+    $('#lbNowy').addEventListener('click', () => { stop(); stan = null; generuj(); if (CEL !== DALEKO) CEL = blisko(); opisz(); rysuj(); });
+    $('#lbPusty').addEventListener('click', () => { stop(); stan = null; sciana = Array(W * H).fill(false); if (CEL !== DALEKO) CEL = blisko(); opisz(); rysuj(); });
     generuj(); opisz(); rysuj();
   }
   return { init, wyjscie: stop };
@@ -1646,13 +1785,13 @@ const Topo = (() => {
     plan: 'plan analizy', dane: 'zbieranie danych', analiza: 'analiza', raport: 'raport',
   };
   const KR = [['lit', 'hip'], ['hip', 'ank'], ['hip', 'etyka'], ['hip', 'plan'], ['ank', 'dane'], ['etyka', 'dane'], ['dane', 'analiza'], ['plan', 'analiza'], ['analiza', 'raport']];
-  let cykl = false, zrob = [], zly = null, K = null;
+  let cykl = false, zrob = [], zly = null, K = null, podp = false;
   const kraw = () => cykl ? [...KR, ['analiza', 'hip']] : KR;
   const poprz = (v) => kraw().filter(([, b]) => b === v).map(([a]) => a);
   function rysujZad() {
     $('#tpZad').replaceChildren(...Object.keys(Z).map((v) => {
       const p = poprz(v), gotowe = !zrob.includes(v) && p.every((x) => zrob.includes(x));
-      const b = el('button', { type: 'button', class: 'zad' + (zrob.includes(v) ? ' zrob' : gotowe ? ' gotowe' : '') + (zly === v ? ' zle' : '') },
+      const b = el('button', { type: 'button', class: 'zad' + (zrob.includes(v) ? ' zrob' : gotowe && podp ? ' gotowe' : '') + (zly === v ? ' zle' : '') },
         el('b', { text: Z[v] }), el('small', { text: p.length ? 'po: ' + p.map((x) => Z[x]).join(', ') : 'bez zależności' }));
       if (zrob.includes(v)) b.append(el('span', { class: 'st', text: String(zrob.indexOf(v) + 1) }));
       b.disabled = zrob.includes(v);
@@ -1662,24 +1801,30 @@ const Topo = (() => {
     $('#tpKol').textContent = zrob.length ? zrob.map((v, i) => `${i + 1}. ${Z[v]}`).join(' · ') : '';
     if (K) rysujK();
   }
+  const moznaTeraz = () => Object.keys(Z).filter((x) => !zrob.includes(x) && poprz(x).every((y) => zrob.includes(y)));
   function klik(v) {
     const brak = poprz(v).filter((x) => !zrob.includes(x));
-    if (brak.length) { zly = v; $('#tpStatus').textContent = `Jeszcze nie: „${Z[v]}” czeka na: ${brak.map((x) => Z[x]).join(', ')}.`; rysujZad(); return; }
-    zly = null; zrob.push(v);
+    if (brak.length) { zly = v; podp = true; $('#tpStatus').textContent = `Jeszcze nie: „${Z[v]}” czeka na: ${brak.map((x) => Z[x]).join(', ')}.${moznaTeraz().length ? ' Zadania, które można teraz zrobić, mają wyraźną ramkę.' : ''}`; rysujZad(); return; }
+    zly = null; podp = false; zrob.push(v);
     const zostalo = Object.keys(Z).filter((x) => !zrob.includes(x));
     const dostepne = zostalo.filter((x) => poprz(x).every((y) => zrob.includes(y)));
-    $('#tpStatus').textContent = !zostalo.length ? 'Gotowe — to poprawny porządek topologiczny.' : dostepne.length ? `Można teraz zrobić: ${dostepne.map((x) => Z[x]).join(', ')}.` : `Utknęliśmy: każde z pozostałych zadań (${zostalo.map((x) => Z[x]).join(', ')}) czeka na inne z nich. To cykl — porządku nie ma.`;
+    $('#tpStatus').textContent = !zostalo.length ? 'Gotowe — to poprawny porządek topologiczny.' : dostepne.length ? `Dobrze: „${Z[v]}” gotowe. Które zadanie nie czeka już na nic?` : `Utknęliśmy: każde z pozostałych zadań (${zostalo.map((x) => Z[x]).join(', ')}) czeka na inne z nich. To cykl — porządku nie ma.`;
     rysujZad();
   }
   function resetK() {
     const wej = Object.fromEntries(Object.keys(Z).map((v) => [v, 0]));
     for (const [, b] of kraw()) wej[b]++;
-    K = { wej, kolejka: Object.keys(Z).filter((v) => wej[v] === 0), wynik: [], koniec: false };
-    $('#tpKStatus').textContent = `Na start do kolejki trafiają zadania bez zależności: ${K.kolejka.map((v) => Z[v]).join(', ')}.`;
+    K = { wej, kolejka: [], wynik: [], koniec: false, start: false };
+    $('#tpKStatus').textContent = 'Kliknij „Krok”, żeby policzyć, na ile zadań czeka każde z nich.';
     rysujK();
   }
   function krokK() {
     if (K.koniec) return false;
+    if (!K.start) {
+      K.start = true; K.kolejka = Object.keys(Z).filter((v) => K.wej[v] === 0);
+      $('#tpKStatus').textContent = `Liczniki są w rogach zadań. Do kolejki trafiają zadania z zerem: ${K.kolejka.map((v) => Z[v]).join(', ')}.`;
+      rysujK(); return true;
+    }
     if (!K.kolejka.length) {
       K.koniec = true;
       const n = Object.keys(Z).length;
@@ -1700,11 +1845,15 @@ const Topo = (() => {
     for (const [i, v] of Object.keys(Z).entries()) {
       const karta = $('#tpZad').children[i]; if (!karta) continue;
       let s = karta.querySelector('.wej'); if (!s) { s = el('span', { class: 'wej' }); karta.append(s); }
-      s.textContent = `wej: ${K.wynik.includes(v) ? '✓' : K.wej[v]}`;
+      s.textContent = !K.start ? '' : `wej: ${K.wynik.includes(v) ? '✓' : K.wej[v]}`;
     }
   }
-  function reset() { zrob = []; zly = null; $('#tpStatus').textContent = 'Zacznij od zadania, które nie czeka na nic.'; rysujZad(); resetK(); }
+  function reset() { zrob = []; zly = null; podp = false; $('#tpStatus').textContent = 'Zacznij od zadania, które nie czeka na nic.'; rysujZad(); resetK(); }
   function init() {
+    $('#tpPodp').addEventListener('click', () => {
+      const d = moznaTeraz(); if (zrob.length === Object.keys(Z).length) return;
+      podp = true; zly = null; $('#tpStatus').textContent = d.length ? `Można teraz zrobić: ${d.map((x) => Z[x]).join(', ')}.` : 'Żadnego zadania nie da się teraz zrobić: każde czeka na inne.'; rysujZad();
+    });
     $('#tpReset').addEventListener('click', reset);
     $('#tpCykl').addEventListener('change', () => { cykl = $('#tpCykl').checked; reset(); });
     $('#tpKrok').addEventListener('click', krokK);
@@ -1725,22 +1874,70 @@ const Dijkstra = (() => {
     ujemna: { poz: { S: [60, 160], A: [280, 60], B: [280, 260], C: [470, 60] }, kr: [['S', 'A', 2], ['S', 'B', 3], ['B', 'A', -2], ['A', 'C', 1]], start: 'S', skier: true,
       opis: 'Graf skierowany ze slajdu „Kontrprzykład: ujemna waga”, start w S.' },
   };
-  let nazwa = 'wyklad', G = null, sas = {}, D = null;
+  let nazwa = 'wyklad', tryb = 'przewiduj', G = null, sas = {}, D = null, Q = null, nrWpisu = 0, ujemnaTyp = null;
   function przygotuj() {
     G = GRAFY[nazwa]; sas = {};
     for (const v of Object.keys(G.poz)) sas[v] = [];
     for (const [u, v, w] of G.kr) { sas[u].push([v, w]); if (!G.skier) sas[v].push([u, w]); }
     for (const v of Object.keys(sas)) sas[v].sort((a, b) => a[0].localeCompare(b[0]));
-    D = { odl: { [G.start]: 0 }, pop: {}, gotowe: [], kopiec: [[0, G.start]], cur: null, zmiany: [], koniec: false, cel: null };
+    nrWpisu = 0; Q = { etap: 'w', v: null, w: null, razem: 0, dobre: 0, zle: false };
+    D = { odl: { [G.start]: 0 }, pop: {}, gotowe: [], kopiec: [[0, G.start, 0]], cur: null, zmiany: [], koniec: false, cel: null };
     $('#djStatus').textContent = `${G.opis} odl = {${G.start}: 0}, kopiec = [(0, ${G.start})].`;
     $('#djCelBox').hidden = true;
-    rysuj();
+    $('#djKoniec').hidden = tryb === 'przewiduj'; $('#djKrok').textContent = tryb === 'przewiduj' ? 'Pokaż ten krok' : 'Krok';
+    $('#djKopNazwa').textContent = tryb === 'przewiduj' ? 'wpisy w kopcu: odległość, wierzchołek (w kolejności dodania)' : 'kopiec (wpisy: odległość, wierzchołek)';
+    $('#djUjBox').hidden = nazwa !== 'ujemna'; $('#djPul').hidden = true;
+    fb(''); rysuj();
+  }
+  const fb = (t, kl = '') => { $('#djFb').className = 'fbline' + kl; $('#djFb').textContent = t; };
+  const czeka = () => nazwa === 'ujemna' && !ujemnaTyp; // najpierw typ przy ujemnej wadze
+  /* ── Tryb „Przewiduj” ── */
+  const wazne = () => D.kopiec.filter(([, v]) => !D.gotowe.includes(v));
+  const najmniejsza = () => Math.min(...wazne().map(([d]) => d));
+  function wskaz(v) {
+    if (Q.etap !== 'w' || D.koniec) return;
+    const m = najmniejsza();
+    if (!D.gotowe.includes(v) && D.odl[v] === m) { zaliczone(v); return; }
+    Q.zle = true;
+    if (D.gotowe.includes(v)) return fb(`${v} jest już ukończony. Jego odległość jest ostateczna.`, ' zle');
+    if (!(v in D.odl)) return fb(`Do ${v} nie znamy jeszcze żadnej drogi, więc nie ma go w kopcu.`, ' zle');
+    const ost = wazne().reduce((a, b) => (b[2] > a[2] ? b : a));
+    fb(ost[1] === v && wazne().length > 1 ? `${v} odkryto lub poprawiono jako ostatni, ale to nie ma znaczenia. Tak wybierałby DFS. Dijkstra bierze najmniejszą odległość od startu.` : `${v} ma odległość ${D.odl[v]}, a w kopcu czeka wierzchołek bliższy startu.`, ' zle');
+  }
+  function zaliczone(v) {
+    Q.razem++; if (!Q.zle) Q.dobre++; Q.zle = false; Q.v = v;
+    const d = D.odl[v], kand = sas[v].filter(([w]) => !D.gotowe.includes(w));
+    const lepsze = kand.filter(([w, c]) => w in D.odl), cel = lepsze[0] || kand[0];
+    if (!cel) { fb(`Dobrze: ${v} z odległością ${d}.${podliczenie(true)}`, ' dobrze'); wykonaj(); return; }
+    Q.etap = 'o'; Q.w = cel; fb(`Dobrze: ${v} ma najmniejszą odległość, ${d}. Staje się ostateczna.`, ' dobrze');
+    rysuj(); $('#djOdp').value = ''; $('#djOdp').focus({ preventScroll: true });
+  }
+  function odpowiedz() {
+    const t = $('#djOdp').value.trim().replace(/[−–]/g, '-').replace(/\s/g, ''); if (!/^-?\d+$/.test(t)) return fb('Wpisz liczbę całkowitą.');
+    const x = Number(t), [w, c] = Q.w, d = D.odl[Q.v], nowa = d + c, stara = D.odl[w], dobra = stara === undefined ? nowa : Math.min(nowa, stara);
+    if (x === dobra) { Q.razem++; if (!Q.zle) Q.dobre++; const s = `Dobrze: ${plus(d, c)} = ${nowa}` + (stara === undefined ? '.' : nowa < stara ? `, mniej niż zapisane ${stara}.` : `, a zapisane ${stara} nie jest gorsze, więc zostaje.`); wykonaj(); fb(s + podliczenie(), ' dobrze'); return; }
+    Q.zle = true;
+    if (x === c) return fb(`To waga samej krawędzi. Dodaj odległość wierzchołka, z którego idziesz: ${plus(d, c)}.`, ' zle');
+    if (x === nowa) return fb(`Droga przez ${Q.v} ma długość ${nowa}, ale do ${w} znamy już krótszą. Która liczba zostaje?`, ' zle');
+    if (x === stara) return fb(`${stara} to dotychczasowa odległość. Sprawdź, czy droga przez ${Q.v} nie jest krótsza: ${plus(d, c)}.`, ' zle');
+    fb(`Dodaj wagę krawędzi ${Q.v}–${w} do odległości ${Q.v} i porównaj z odległością zapisaną przy ${w}.`, ' zle');
+  }
+  const podliczenie = (koniec = D.koniec) => koniec && !wazne().some(([, v]) => v !== Q.v) ? `${nazwa !== 'ujemna' || ujemnaTyp === 'nw' ? '' : ujemnaTyp === 'nie' ? ' Twój typ był trafny: odległość C jest zła.' : ' Wbrew Twojemu typowi odległość C jest zła.'} Koniec. Za pierwszym razem: ${Q.dobre} z ${Q.razem}.` : '';
+  function wykonaj() {
+    const v = Q.v; Q.etap = 'w'; Q.v = null; Q.w = null; Q.zle = false;
+    krok(v); if (!wazne().length) krok();
+  }
+  function pokaz() {
+    if (Q.etap === 'w') { Q.v = wazne().reduce((a, b) => (b[0] < a[0] || (b[0] === a[0] && b[1] < a[1]) ? b : a))[1]; Q.razem++; } else Q.razem++;
+    const v = Q.v, w = Q.w?.[0]; wykonaj(); fb((w ? `Pokazano: przy ${w} jest teraz odległość ${D.odl[w]}.` : `Pokazano: Dijkstra zdejmuje ${v}, bo ma najmniejszą odległość, ${D.odl[v]}.`) + podliczenie());
   }
   const plus = (d, w) => `${d} + ${w < 0 ? `(−${-w})` : w}`;
   const sortKopiec = () => D.kopiec.sort((a, b) => a[0] - b[0] || a[1].localeCompare(b[1]));
-  function krok() {
+  function krok(ktory) {
     if (D.koniec) return false;
     sortKopiec();
+    const wyb = D.kopiec.findIndex(([, v]) => v === ktory && !D.gotowe.includes(v)); // przy remisie liczy się wybór studenta
+    if (wyb > 0) D.kopiec.unshift(...D.kopiec.splice(wyb, 1));
     let pomin = [];
     while (D.kopiec.length && D.gotowe.includes(D.kopiec[0][1])) pomin.push(D.kopiec.shift());
     if (!D.kopiec.length) { zakoncz(pomin); return false; }
@@ -1751,7 +1948,7 @@ const Dijkstra = (() => {
       const nowa = d + waga;
       if (!(w in D.odl) || nowa < D.odl[w]) {
         opis.push(`${w}: ${plus(d, waga)} = ${nowa}${w in D.odl ? ` < ${D.odl[w]} — poprawiamy` : ''}`);
-        D.odl[w] = nowa; D.pop[w] = v; D.kopiec.push([nowa, w]); D.zmiany.push(w);
+        D.odl[w] = nowa; D.pop[w] = v; D.kopiec.push([nowa, w, ++nrWpisu]); D.zmiany.push(w);
       } else opis.push(`${w}: ${plus(d, waga)} = ${nowa} ≥ ${D.odl[w]} — bez zmian`);
     }
     $('#djStatus').textContent = `${pomin.length ? `Pomijamy nieaktualne wpisy ${pomin.map(([a, b]) => `(${a}, ${b})`).join(', ')}. ` : ''}Zdejmujemy (${d}, ${v}): odległość ${v} = ${d} jest ostateczna. ${opis.length ? 'Relaksacja: ' + opis.join('; ') + '.' : 'Brak sąsiadów.'}`;
@@ -1768,6 +1965,7 @@ const Dijkstra = (() => {
       if (zle.length) txt += ` Ale prawdziwa odległość: ${zle.map((v) => `${v} = ${bf[v]} (Dijkstra podał ${D.odl[v]})`).join(', ')}. A zdjęto jako „ostateczny” z odległością 2 i od niej policzono C. Później S → B → A dało 3 + (−2) = 1 i kod poprawił odl[A], ale A był już gotowy, więc krawędzi A → C nikt nie sprawdził ponownie.`;
     }
     $('#djStatus').textContent = txt;
+    if (nazwa === 'ujemna') { $('#djPul').hidden = false; if (tryb === 'ogladaj' && ujemnaTyp !== 'nw') fb(ujemnaTyp === 'nie' ? 'Dobry typ: odległość C jest zła.' : 'Jednak nie: odległość C jest zła. Przeczytaj dlaczego.', ujemnaTyp === 'nie' ? ' dobrze' : ' zle'); }
     $('#djCelBox').hidden = false;
     const c = $('#djCel'); c.replaceChildren(...Object.keys(G.poz).filter((v) => v !== G.start && v in D.odl).map((v) => el('button', { type: 'button', 'data-w': v, 'aria-pressed': 'false', text: v })));
     seg(c, (v) => { D.cel = v; const s = [v]; let x = v; let suma = 0; while (D.pop[x]) { const p = D.pop[x]; suma += sas[p].find(([y]) => y === x)[1]; x = p; s.push(x); } $('#djStatus').textContent = `Droga do ${v} według algorytmu: ${s.reverse().join(' → ')}, zapisana długość ${D.odl[v]}. Odtwarzamy ją po poprzednikach, od końca.${suma !== D.odl[v] ? ` Uwaga: suma wag na tej drodze to ${suma}, a nie ${D.odl[v]}. Droga do A skróciła się z 2 do 1 już po tym, jak policzono z niej C. A był wtedy gotowy, więc krawędzi A → C nikt nie sprawdził ponownie.` : ''}`; rysuj(); });
@@ -1787,16 +1985,24 @@ const Dijkstra = (() => {
       else if (D.pop[v] === u || (!G.skier && D.pop[u] === v)) k[i] = 'drzewo';
       if (D.cur && D.zmiany.length && ((u === D.cur && D.zmiany.includes(v)) || (!G.skier && v === D.cur && D.zmiany.includes(u)))) k[i] = 'akt';
     });
-    rysujGraf($('#djGraf'), G, { w, et, k });
-    sortKopiec();
-    $('#djKopiec').replaceChildren(...(D.kopiec.length ? D.kopiec.map(([d, v], i) => elStr(`(${d}, ${v})`, (D.gotowe.includes(v) ? 'pusty ' : '') + (i === 0 ? 'wierzch' : ''))) : [pustaStr('pusty')]));
+    const zgaduj = tryb === 'przewiduj' && !D.koniec && !czeka();
+    if (zgaduj && Q.etap === 'o') { w[Q.v] = 'cur'; G.kr.forEach(([u, v], i) => { if ((u === Q.v && v === Q.w[0]) || (!G.skier && v === Q.v && u === Q.w[0])) k[i] = 'akt'; }); }
+    rysujGraf($('#djGraf'), G, { w, et, k, klikW: zgaduj && Q.etap === 'w' ? wskaz : null });
+    $('#djPyt').textContent = czeka() ? '' : !zgaduj ? '' : Q.etap === 'w' ? 'Kliknij na grafie wierzchołek, który Dijkstra teraz zdejmie.' : `Zdejmujesz ${Q.v}. Jaka odległość będzie po tym kroku zapisana przy ${Q.w[0]}?`;
+    $('#djOdpBox').hidden = !(zgaduj && Q.etap === 'o');
+    if (tryb === 'przewiduj' && !D.koniec) D.kopiec.sort((a, b) => a[2] - b[2]); else sortKopiec();
+    $('#djKopiec').replaceChildren(...(D.kopiec.length ? D.kopiec.map(([d, v], i) => elStr(`(${d}, ${v})`, (D.gotowe.includes(v) ? 'pusty ' : '') + (i === 0 && (tryb === 'ogladaj' || D.koniec) ? 'wierzch' : ''))) : [pustaStr('pusty')]));
     $('#djTab').replaceChildren(el('thead', {}, el('tr', {}, ...['', 'odl', 'poprzednik', 'stan'].map((t) => el('th', { text: t })))),
       el('tbody', {}, ...Object.keys(G.poz).map((v) => el('tr', {}, el('td', { class: 'mono', text: v }), el('td', { class: 'n', text: v in D.odl ? String(D.odl[v]) : '∞' }), el('td', { class: 'mono', text: D.pop[v] || '—' }), el('td', { text: D.gotowe.includes(v) ? 'ostateczna' : v in D.odl ? 'w kopcu' : '—' })))));
-    $('#djKrok').disabled = D.koniec;
+    $('#djKrok').disabled = D.koniec || czeka(); $('#djKoniec').disabled = czeka();
   }
   function init() {
     seg($('#djG'), (w) => { nazwa = w; przygotuj(); });
-    $('#djKrok').addEventListener('click', () => { if (!krok() && !D.koniec) zakoncz(); });
+    seg($('#djTr'), (w) => { tryb = w; przygotuj(); });
+    seg($('#djUj'), (w) => { ujemnaTyp = w; zamknijTyp($('#djUj')); rysuj(); });
+    $('#djOk').addEventListener('click', odpowiedz);
+    $('#djOdp').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); odpowiedz(); } });
+    $('#djKrok').addEventListener('click', () => { if (tryb === 'przewiduj') pokaz(); else if (!krok() && !D.koniec) zakoncz(); });
     $('#djKoniec').addEventListener('click', () => { let g = 0; while (!D.koniec && g++ < 100) krok(); });
     $('#djReset').addEventListener('click', przygotuj);
     przygotuj();
@@ -1849,13 +2055,26 @@ const MST = (() => {
     const cykl = new Set([...zb].filter((i) => { const q = polacz(i); return znajdz(q, G.kr[i][0]) === znajdz(q, G.kr[i][1]); }));
     return { skl, cykl };
   }
+  const grupy = (G, zb) => { const p = Object.fromEntries(Object.keys(G.poz).map((v) => [v, v])), m = {}; for (const i of zb) { const a = znajdz(p, G.kr[i][0]), b = znajdz(p, G.kr[i][1]); if (a !== b) p[a] = b; } for (const v of Object.keys(G.poz)) (m[znajdz(p, v)] ||= []).push(v); return Object.values(m).sort((a, b) => b.length - a.length); };
+  function opisCzesci(G, zb) {
+    const g = grupy(G, zb), sami = g.filter((x) => x.length === 1).map((x) => x[0]), wiele = g.filter((x) => x.length > 1);
+    return (wiele.length > 1 ? `Osobne części: ${wiele.map((x) => x.join(', ')).join(' | ')}.` : '') + (sami.length ? `${wiele.length > 1 ? ' ' : ''}Bez połączenia: ${sami.join(', ')}.` : '');
+  }
+  /* Jedno zdanie o tym, co poprawić w za drogiej sieci */
+  function rada(G, zb) {
+    const { cykl } = analiza(G, zb), n = (i) => `${G.kr[i][0]}–${G.kr[i][1]} (${G.kr[i][2]})`;
+    if (cykl.size) { const i = [...cykl].sort((a, b) => G.kr[b][2] - G.kr[a][2])[0]; return ` Krawędź ${n(i)} jest zbędna: bez niej wszystko nadal jest połączone.`; }
+    let naj = null;
+    for (const i of zb) { const bez = new Set(zb); bez.delete(i); const g = grupy(G, bez), a = new Set(g[1]); G.kr.forEach(([u, v, c], j) => { if (a.has(u) !== a.has(v) && G.kr[i][2] - c > (naj?.zysk || 0)) naj = { i, j, zysk: G.kr[i][2] - c, mala: g[1] }; }); }
+    return naj ? ` Zamiast ${n(naj.i)} wystarczy ${n(naj.j)}: obie łączą ${naj.mala.join(', ')} z resztą sieci.` : '';
+  }
   function rysujGre() {
     const G = PLANSZE[nr], { skl, cykl } = analiza(G, wyb);
     const k = {}; for (const i of wyb) k[i] = cykl.has(i) ? 'cykl' : 'wyb';
     rysujGraf($('#msGraf'), G, { k, klik: (i) => { if (wyb.has(i)) wyb.delete(i); else wyb.add(i); rysujGre(); } });
     $('#msNr').textContent = `Plansza ${nr + 1} z ${PLANSZE.length}`;
     $('#msLicz').textContent = `wybrane: ${wyb.size} ${odm(wyb.size, 'krawędź', 'krawędzie', 'krawędzi')} · koszt: ${koszt(G, wyb)}`;
-    $('#msInfo').textContent = skl > 1 ? `Osobnych części sieci: ${skl}.` : cykl.size ? 'Wszystko połączone, ale czerwone krawędzie tworzą cykl — któraś jest zbędna.' : 'Wszystko połączone, bez cykli.';
+    $('#msInfo').textContent = !wyb.size ? 'Żadne osiedle nie jest jeszcze połączone.' : skl > 1 ? opisCzesci(G, wyb) : cykl.size ? 'Wszystko połączone, ale czerwone krawędzie tworzą cykl — któraś jest zbędna.' : 'Wszystko połączone, bez cykli.';
     $('#msGotowe').disabled = skl > 1;
   }
   function start() { nr = 0; wyniki = []; $('#msIntro').hidden = true; $('#msWynik').hidden = true; plansza(); }
@@ -1867,7 +2086,7 @@ const MST = (() => {
     $('#msGra').hidden = true; $('#msPorown').hidden = false;
     $('#msPorTyt').textContent = `Plansza ${nr + 1}: Twój koszt ${k}, najmniejszy możliwy ${opt}`;
     $('#msFb').className = 'fbline ' + (k === opt ? 'dobrze' : 'zle');
-    $('#msFb').textContent = k === opt ? `Optimum! Czas: ${sek(czas)}.` : `Drożej o ${k - opt} (${nad}%). Czas: ${sek(czas)}.${analiza(G, wyb).cykl.size ? ' Twoja sieć ma cykl — można było coś usunąć.' : ''}`;
+    $('#msFb').textContent = k === opt ? `Optimum! Czas: ${sek(czas)}.` : `Drożej o ${k - opt} (${nad}%). Czas: ${sek(czas)}.${rada(G, wyb)}`;
     $('#msDalej').textContent = nr < PLANSZE.length - 1 ? 'Następna plansza →' : 'Podsumowanie';
     resetAlg();
   }
@@ -1966,8 +2185,10 @@ const Stopnie = (() => {
   function ocena() {
     const fb = $('#stFb'), w = $('#stWyj');
     if (polowa === null) { fb.className = 'fbline'; fb.textContent = ''; w.textContent = skroty.length ? `Na początku było średnio ${ulamek(bazowa)}. Połowa to ${ulamek(bazowa / 2)}.` : ''; return; }
-    fb.className = 'fbline' + (typ === 6 ? ' dobrze' : typ ? ' zle' : '');
-    fb.textContent = `Średnia spadła o połowę już po ${polowa} ${odm(polowa, 'znajomości', 'znajomościach', 'znajomościach')}.` + (typ ? ` Twój typ: ok. ${typ}.` : '');
+    zamknijTyp($('#stTyp'));
+    const trafny = [6, 20, 60].reduce((a, b) => (Math.abs(b - polowa) < Math.abs(a - polowa) ? b : a));
+    fb.className = 'fbline' + (typ === trafny ? ' dobrze' : typ ? ' zle' : '');
+    fb.textContent = `Średnia spadła o połowę już po ${polowa} ${odm(polowa, 'znajomości', 'znajomościach', 'znajomościach')}.` + (typ ? ` Twój typ: ok. ${typ}.` : '') + (typ === 60 ? ' To tyle, ile znajomości było na początku. Wystarczyło dużo mniej, bo z jednego skrótu korzystają też sąsiedzi obu jego końców.' : typ === 20 && trafny === 6 ? ' Wystarczyło mniej, bo z jednego skrótu korzystają też sąsiedzi obu jego końców.' : '');
     w.textContent = 'W 300 próbnych losowaniach wystarczało zwykle od 4 do 8 nowych znajomości, przy 60, które były od początku.';
   }
   function plus(ile) {
@@ -1992,7 +2213,7 @@ const Stopnie = (() => {
     }, 30);
   }
   function init() {
-    seg($('#stTyp'), (w) => { typ = Number(w); ocena(); });
+    seg($('#stTyp'), (w) => { typ = Number(w); for (const b of ['#stPlus1', '#stPlus5', '#stDuzy']) $(b).disabled = false; });
     $('#stPlus1').addEventListener('click', () => plus(1));
     $('#stPlus5').addEventListener('click', () => plus(5));
     $('#stNowa').addEventListener('click', nowa);
@@ -2151,7 +2372,7 @@ const Schelling = (() => {
     return { sr: s / n, sami: sami / n, dz };
   }
 
-  let S, zli, prog = 0.3, gora = 1, gra = 0, wyb = null, typ = null, ksz = [], bylo = [], wszystko = null;
+  let S, zli, prog = 0.3, gora = 1, gra = 0, wyb = null, typ = null, liczy = false, ksz = [], bylo = [], wszystko = null;
   const pc = (x) => `${Math.round(100 * x)}%`;
   function pole(p) {
     const w = Math.floor(p / N) * B, k = (p % N) * B, t = S.kto[p], stan = t * 2 + (zli.has(p) ? 1 : 0); if (bylo[p] === stan) return; bylo[p] = stan;
@@ -2164,7 +2385,7 @@ const Schelling = (() => {
     const m = miary(S.kto), osob = POLA - PUSTE;
     $('#shSr').textContent = pc(m.sr); $('#shZli').textContent = `${zli.size} z ${osob}`; $('#shSam').textContent = pc(m.sami); $('#shDz').textContent = m.dz; $('#shRuchy').textContent = liczba(S.ruchy);
     $('#shSvg').setAttribute('aria-label', `Plansza 20 na 20. Średnio podobnych sąsiadów: ${pc(m.sr)}, osobne dzielnice: ${m.dz}`);
-    $('#shGraj').textContent = gra ? 'Zatrzymaj' : 'Uruchom'; $('#shKrok').disabled = !!gra; $('#shGraj').disabled = !gra && !zli.size;
+    $('#shGraj').textContent = gra ? 'Zatrzymaj' : 'Uruchom'; $('#shKrok').disabled = !!gra || typ === null; $('#shGraj').disabled = typ === null || (!gra && !zli.size); if (!liczy) $('#shWsz').disabled = typ === null;
     zaznacz(); return m;
   }
   function zaznacz() {
@@ -2179,6 +2400,7 @@ const Schelling = (() => {
   }
   function napis(k, t, w = '') { const f = $('#shFb'); f.className = 'fbline ' + k; f.textContent = t; $('#shWyj').textContent = w; }
   function koniec(m) {
+    zamknijTyp($('#shTyp'));
     const chce = pc(prog), jest = pc(m.sr);
     if (zli.size) return napis('zle', 'Plansza się nie uspokaja.', `Po ${liczba(S.ruchy)} przeprowadzkach nadal ${zli.size} z ${liczba(POLA - PUSTE)} osób chce się przenieść. Program przerwano, bo sam mógłby się nie skończyć.`);
     if (!S.ruchy) return napis('', 'Wszyscy są zadowoleni od razu.', 'Przy takim progu nikt nie ma powodu się przenosić.');
@@ -2197,13 +2419,13 @@ const Schelling = (() => {
   function zasady() { stop(); prog = +$('#shProg').value / 100; gora = $('#shInni').checked ? 0.75 : 1; $('#shProgV').textContent = pc(prog); zli = wszyscyZli(S.kto, prog, gora); napis('', ''); rysuj(); }
 
   async function wszystkie() {
-    const b = $('#shWsz'); b.disabled = true; const w = [];
+    const b = $('#shWsz'); b.disabled = liczy = true; zamknijTyp($('#shTyp')); const w = [];
     for (let k = 0; k <= 7; k++) {
       const t = []; $('#shWszOp').textContent = `Liczę próg ${10 * k}%…`;
       for (let i = 0; i < 5; i++) { await new Promise((r) => setTimeout(r)); const s = plansza(), z = wszyscyZli(s.kto, k / 10, 1); while (z.size && s.ruchy < LIMIT) ruch(s, z, k / 10, 1); t.push(miary(s.kto).sr); }
       w.push(t.reduce((x, y) => x + y) / t.length);
     }
-    wszystko = w; b.disabled = false; b.textContent = 'Policz jeszcze raz'; wykres();
+    wszystko = w; b.disabled = liczy = false; b.textContent = 'Policz jeszcze raz'; wykres();
     $('#shWszOp').textContent = `Niebieska linia to wynik modelu, szara to samo życzenie. Przy progu 20% wychodzi ${pc(w[2])}, przy 30% już ${pc(w[3])}, a przy 50% ${pc(w[5])}. Odstęp między liniami to coś, o co nikt nie prosił.`;
   }
   function wykres() {
@@ -2226,7 +2448,7 @@ const Schelling = (() => {
       const d = { ArrowLeft: [0, -1], ArrowRight: [0, 1], ArrowUp: [-1, 0], ArrowDown: [1, 0] }[e.key]; if (!d) return; e.preventDefault();
       const p = wyb ?? 210, w = Math.max(0, Math.min(N - 1, Math.floor(p / N) + d[0])), k = Math.max(0, Math.min(N - 1, p % N + d[1])); wyb = w * N + k; zaznacz();
     });
-    seg($('#shTyp'), (w) => { typ = +w; });
+    seg($('#shTyp'), (w) => { typ = +w; rysuj(); });
     $('#shProg').addEventListener('input', zasady); $('#shInni').addEventListener('change', zasady);
     $('#shGraj').addEventListener('click', graj); $('#shNowa').addEventListener('click', nowa);
     $('#shKrok').addEventListener('click', () => { const r = ruch(S, zli, prog, gora); if (r) wyb = r[1]; const m = rysuj(); if (!zli.size) koniec(m); });
@@ -2275,7 +2497,7 @@ const Mozg = (() => {
   /* Most, także lokalny (Granovetter): bez tej krawędzi odległość między końcami > 2 */
   const most = (G, a, b) => { const o = odl(G, a, [a, b])[b]; return o < 0 || o > 2; };
 
-  let S, G, rodz = 'mosty', drog = 2, nas = 1, typ = null, wyb = null, gra = 0, os = [], linie = new Map();
+  let S, G, rodz = 'mosty', drog = 2, nas = 1, typ = null, liczy = false, wyb = null, gra = 0, os = [], linie = new Map();
   const XY = Array.from({ length: N }, (_, v) => {
     const k = v >> 2, i = v & 3, cx = [100, 300, 300, 100][k], cy = [100, 100, 300, 300][k], kat = [90, 180, 270, 0][i] + 90 * k + 9, R = 62;
     return [cx + R * Math.cos(kat * Math.PI / 180), cy + R * Math.sin(kat * Math.PI / 180)];
@@ -2301,7 +2523,7 @@ const Mozg = (() => {
     $('#zmR').textContent = S.r; $('#zmK').textContent = ile(); $('#zmA').textContent = a; $('#zmB').textContent = b; $('#zmO').textContent = `${o} z ${N}`;
     $('#zmBst').hidden = $('#zmLegB').hidden = drog === 1;
     const kon = o === N || utknela(S, G, drog) || S.r >= LIMIT;
-    $('#zmGraj').textContent = gra ? 'Zatrzymaj' : 'Uruchom'; $('#zmGraj').disabled = !gra && kon; $('#zmKrok').disabled = !!gra || kon;
+    $('#zmGraj').textContent = gra ? 'Zatrzymaj' : 'Uruchom'; $('#zmGraj').disabled = !typ || (!gra && kon); $('#zmKrok').disabled = !typ || !!gra || kon; if (!liczy) $('#zmPor').disabled = !typ;
     $('#zmOs').textContent = wyb === null ? 'Wybierz dwie osoby, żeby dodać albo usunąć kontakt między nimi.' : `Osoba ${wyb + 1}: ${stanOs(wyb)}, stopień ${G[wyb].size}. Wybierz drugą osobę.`;
     return { o, kon };
   }
@@ -2324,18 +2546,18 @@ const Mozg = (() => {
   }
   async function porownaj() {
     const b = $('#zmPor'), D = drog, Q = nas, w = [], lista = ['osobne', 'mosty', 'pelna']; if (rodz === 'wlasna') lista.push('wlasna');
-    b.disabled = true;
+    b.disabled = liczy = true; zamknijTyp($('#zmTyp'));
     for (const t of lista) {
       const H = t === 'wlasna' ? G.map((s) => new Set(s)) : siec(t); let k = 0, su = 0, ws = 0; $('#zmPorOp').textContent = `Liczę: ${NAZWY[t]}…`;
       for (let i = 0; i < PROBY; i++) { if (i % 25 === 0) await new Promise((r) => setTimeout(r)); const x = przebieg(H, D, Q); if (x.kto) k++; if (x.wszyscy) { ws++; su += x.wszyscy; } }
       w.push({ t, odk: k / PROBY, sr: ws ? su / ws : null, ws: ws / PROBY });
     }
-    b.disabled = false; b.textContent = 'Porównaj jeszcze raz';
+    b.disabled = liczy = false; b.textContent = 'Porównaj jeszcze raz';
     const naj = Math.max(...w.map((x) => x.sr || 0)), h = $('#zmWyk'); h.replaceChildren();
     $('#zmPorT').textContent = (D === 2 ? 'Zadanie złożone: w ilu próbach na sto ktoś doszedł do odkrycia' : 'Zadanie proste: po ilu rundach odkrycie znali wszyscy (średnio, mniej znaczy szybciej)') + (Q < 1 ? `. Lepszy pomysł przejmują ${Q === 0.5 ? 'w połowie rozmów' : 'w co piątej rozmowie'}.` : '.');
     for (const x of w) { const u = D === 2 ? x.odk : (x.sr || 0) / naj, i = el('i'); i.style.width = 100 * u + '%'; h.append(el('span', { class: 'et', text: NAZWY[x.t] }), el('div', { class: 'tor' }, i), el('b', { text: D === 2 ? `${Math.round(100 * x.odk)}%` : x.ws === 1 ? ulamek(x.sr) : x.ws ? `${ulamek(x.sr)}*` : 'nigdy' })); }
     let t = '';
-    if (D === 2) { const best = w.slice(0, 3).reduce((x, y) => y.odk > x.odk ? y : x); t = `Z trzech gotowych sieci najczęściej: ${NAZWY[best.t]}.` + (typ ? (typ === best.t ? ' Dobry typ!' : ` Twój typ: ${NAZWY[typ]}.`) : '');
+    if (D === 2) { const best = w.slice(0, 3).reduce((x, y) => y.odk > x.odk ? y : x); t = `Z trzech gotowych sieci najczęściej: ${NAZWY[best.t]}.` + (typ && typ !== 'nw' ? (typ === best.t ? ' Dobry typ!' : ` Twój typ: ${NAZWY[typ]}.`) : '');
       if (w[3]) t += w[3].odk > w[1].odk + 0.08 ? ' Twoja sieć jest lepsza od gotowych mostów.' : w[3].odk < w[1].odk - 0.08 ? ' Twoja sieć wypadła słabiej niż grupy z mostami.' : ' Twoja sieć i grupy z mostami wypadły prawie tak samo; przy 300 próbach różnica do kilku punktów to może być przypadek.'; }
     else { t = 'Teraz nie trzeba niczego łączyć, więc liczy się szybkość.'; if (w.some((x) => x.ws < 1)) t += ' Gwiazdka lub „nigdy”: nie we wszystkich próbach wiadomość dotarła do każdego.'; }
     $('#zmPorOp').textContent = t;
@@ -2346,7 +2568,7 @@ const Mozg = (() => {
       const e = sv('g', { class: 'os', tabindex: 0, role: 'button' }); e.append(sv('circle', { cx: x, cy: y, r: 18 }), sv('rect', { x: x - 17, y: y - 17, width: 34, height: 34, rx: 3 }), sv('text', { x, y: y + 5.5 }));
       e.addEventListener('click', () => klik(v)); e.addEventListener('keydown', (z) => { if (z.key === 'Enter' || z.key === ' ') { z.preventDefault(); klik(v); } }); os.push(e); svg.append(e);
     });
-    seg($('#zmTyp'), (w) => { typ = w; }); seg($('#zmSiec'), ustaw);
+    seg($('#zmTyp'), (w) => { typ = w; rysuj(); }); seg($('#zmSiec'), ustaw);
     seg($('#zmZad'), (w) => { drog = +w; nowa(); }); seg($('#zmNas'), (w) => { nas = +w; nowa(); });
     $('#zmGraj').addEventListener('click', () => { if (gra) { stop(); rysuj(); } else { gra = 1; napis('', ''); petla(); } });
     $('#zmKrok').addEventListener('click', krok); $('#zmNowa').addEventListener('click', nowa); $('#zmPor').addEventListener('click', porownaj);
@@ -2737,7 +2959,7 @@ nawiguj();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(rysuj);
   }
   init();
-})({"pdf": "slajdy/W10.pdf", "slajdy": {"6": "Graf", "7": "Graf w Pythonie: listy sąsiedztwa", "9": "Przeszukiwanie wszerz (BFS)", "10": "Przeszukiwanie w głąb (DFS)", "11": "Zastosowania BFS i DFS", "12": "Sortowanie topologiczne", "15": "Sześć stopni oddalenia", "17": "Algorytm Dijkstry: idea", "18": "Dijkstra w Pythonie", "19": "Śledzenie Dijkstry", "20": "Kontrprzykład: ujemna waga", "23": "Drzewo rozpinające", "24": "Algorytm Kruskala", "25": "Algorytm Prima", "26": "Częsty błąd: MST to nie najkrótsze ścieżki", "27": "Łatwe i trudne: MST a komiwojażer"}, "mod": {"stopnie": "Sześć stopni oddalenia", "komiwojazer": "Komiwojażer", "dijkstra": "Dijkstra krok po kroku", "labirynt": "Labirynt", "mst": "Połącz osiedla", "przeszukiwanie": "BFS i DFS krok po kroku", "topo": "Plan badania", "schelling": "Model Schellinga", "mozg": "Zbiorowy mózg"}, "korzen": "graf", "puste": ["bfs", "dfs", "dijkstra", "mst", "topo", "najkr"], "W": {"graf": {"x": 500, "y": 45, "l": ["Graf", "(wierzchołki, krawędzie)"], "r": ["graf"], "slajdy": [6], "mod": ["przeszukiwanie"], "def": "Wierzchołki połączone krawędziami, skierowanymi albo nie, z wagami albo bez. Model sieci dróg, znajomości, zależności.", "ks": ["p6"]}, "listy": {"x": 860, "y": 45, "l": ["Listy sąsiedztwa", "O(V + E) pamięci"], "r": ["list", "sasiedztw"], "nie": ["macierz", "wiaz", "posortow"], "wsk": [["macierz", "To drugi sposób zapisu. Zajmuje pamięć O(V²), a tu chodzi o O(V + E)."]], "slajdy": [7], "mod": ["przeszukiwanie"], "def": "W Pythonie słownik: wierzchołek → lista sąsiadów. Zajmuje pamięć proporcjonalną do liczby wierzchołków i krawędzi.", "ks": ["p7"]}, "bfs": {"x": 160, "y": 170, "l": ["BFS", "(kolejka, warstwami)"], "r": ["bfs", "wszerz"], "nie": ["dfs", "w ?glab"], "slajdy": [9, 11], "mod": ["przeszukiwanie", "labirynt"], "def": "Przeszukiwanie wszerz: kolejka FIFO, odwiedza wierzchołki warstwami według odległości od startu. Czas O(V + E).", "ks": ["p9"]}, "dfs": {"x": 400, "y": 170, "l": ["DFS", "(stos, w głąb)"], "r": ["dfs", "w glab"], "rw": ["wglab"], "nie": ["bfs", "wszerz"], "slajdy": [10, 11], "mod": ["przeszukiwanie", "labirynt"], "def": "Przeszukiwanie w głąb: stos albo rekurencja, idzie jak najdalej i wraca. Czas O(V + E).", "ks": ["p10"]}, "dijkstra": {"x": 640, "y": 170, "l": ["Algorytm Dijkstry"], "r": ["dijkstr"], "rw": ["dikstr", "dijsktr"], "slajdy": [17, 18, 19], "mod": ["dijkstra"], "def": "Najkrótsze ścieżki z jednego źródła w grafie ważonym. Zawsze rozwija najbliższy nieodwiedzony wierzchołek; z kopcem działa w czasie O((V + E) log V).", "ks": ["p17", "pb6"]}, "mst": {"x": 870, "y": 170, "l": ["Minimalne drzewo", "rozpinające (MST)"], "r": ["drzewo rozpinaj", "rozpinaj", "mst"], "rw": ["minimalne drzewo"], "nie": ["maksym", "najkrotsz"], "slajdy": [23, 26], "mod": ["mst"], "def": "Najtańszy zbiór krawędzi łączący wszystkie wierzchołki, bez cykli. To nie to samo co najkrótsze ścieżki z jednego miejsca.", "ks": ["p23"]}, "najkr": {"x": 400, "y": 430, "l": ["Najkrótsze ścieżki"], "r": ["najkrotsz", "sciezk", "odleglosc"], "nie": ["najdluz", "cykl", "drzewo"], "slajdy": [9, 17], "mod": ["dijkstra", "przeszukiwanie"], "def": "BFS daje je w liczbie krawędzi, Dijkstra — w sumie wag.", "ks": ["p17", "pb6"]}, "milgram": {"x": 140, "y": 430, "l": ["Sześć stopni", "oddalenia"], "r": ["szesc stopni", "milgram", "maly swiat"], "slajdy": [15], "mod": ["stopnie"], "rw": ["6 stopni", "malego swiata"], "def": "Travers i Milgram (1969): udane łańcuchy listów miały średnio 5,2 pośrednika. Uczestnicy działali zachłannie, znając tylko znajomych — to nie BFS.", "ks": ["p15"]}, "topo": {"x": 400, "y": 300, "l": ["Sortowanie", "topologiczne"], "r": ["topolog"], "slajdy": [12], "mod": ["topo"], "def": "Kolejność zadań zgodna z zależnościami (graf skierowany bez cykli). Algorytm Kahna bierze po kolei zadania, które na nic już nie czekają, i trzyma je w kolejce. Inny sposób, oparty na DFS, pomijamy.", "ks": ["p12"]}, "wagi": {"x": 640, "y": 300, "l": ["Wagi nieujemne"], "r": ["nieujemn", "ujemn", "wag"], "tak": ["nie ?ujemn", "bez ujemn", "nie ma ujemn", "wieksze (lub|albo) rown"], "nie": ["\\bujemn", "dodatni", "^wag[ia]?$"], "wsk": [["ujemn", "Odwrotnie: przy ujemnych wagach Dijkstra może się pomylić."], ["dodatni", "Prawie: waga zero też nie szkodzi. Jak nazwać wagi dodatnie i zero razem?"], ["wag", "Dobry kierunek, ale jakie mają być te wagi?"]], "slajdy": [20], "mod": ["dijkstra"], "def": "Z ujemną wagą Dijkstra może dać zły wynik, bo zakłada, że dłuższa ścieżka nie stanie się później krótsza.", "ks": ["p20", "pb6"]}, "kp": {"x": 870, "y": 300, "l": ["Kruskal i Prim", "(zachłannie, W7)"], "r": ["kruskal", "prim"], "slajdy": [24, 25], "mod": ["mst"], "def": "Kruskal dodaje najtańsze krawędzie, które nie tworzą cyklu; Prim rozrasta drzewo od jednego wierzchołka. Oba są zachłanne i dają optimum.", "ks": ["p24", "p25", "pb7"]}, "tsp": {"x": 870, "y": 430, "l": ["Komiwojażer", "(P vs NP)"], "r": ["komiwojazer", "tsp", "p vs np", "np"], "slajdy": [27], "mod": ["komiwojazer"], "def": "Najkrótsza trasa przez wszystkie miasta z powrotem. Nie znamy algorytmu wielomianowego; czy istnieje — to otwarty problem P vs NP.", "ks": ["p27"]}, "skladowe": {"x": 160, "y": 45, "l": ["Spójne składowe"], "r": ["skladow"], "slajdy": [11], "mod": ["przeszukiwanie"], "ks": ["p11", "pb1"], "def": "Osobne „kawałki” grafu: między wierzchołkami jednej składowej zawsze jest ścieżka, między różnymi składowymi nie ma żadnej. Uruchamiasz BFS albo DFS z każdego nieodwiedzonego jeszcze wierzchołka i liczysz uruchomienia."}, "siec": {"x": 500, "y": -80, "l": ["Sieć objawów", "(psychologia)"], "r": ["siec objaw", "sieci objaw", "objawow", "sieciow"], "slajdy": [], "mod": [], "ks": ["pb1"], "poza": true, "def": "Podejście sieciowe do psychopatologii: objawy są wierzchołkami, a krawędzie związkami między nimi. Krawędź opisuje związek po uwzględnieniu pozostałych objawów, a nie kierunek wpływu."}, "stopien": {"x": 860, "y": -80, "l": ["Stopień wierzchołka"], "r": ["stopien", "stopnia"], "slajdy": [], "mod": [], "ks": ["pb1"], "poza": true, "def": "Liczba sąsiadów wierzchołka. Objaw o najwyższym stopniu bywa nazywany centralnym, ale wysoki stopień nie dowodzi, że jest przyczyną innych."}, "artykul": {"x": 160, "y": -80, "l": ["Punkt artykulacji"], "r": ["artykulac", "pomost"], "slajdy": [], "mod": [], "ks": ["pb1"], "poza": true, "def": "Wierzchołek, którego usunięcie rozspaja graf. W przykładzie z podręcznika są nimi bezsenność, zmęczenie, smutek i niepokój. Objaw pomostowy to co innego: łączy objawy dwóch zaburzeń, tak jak tu bezsenność."}, "poprz": {"x": 400, "y": 565, "l": ["Drzewo najkrótszych", "ścieżek (poprzednicy)"], "r": ["poprzedni", "drzewo najkrotsz"], "slajdy": [], "mod": ["dijkstra"], "ks": ["pb6"], "poza": true, "def": "Przy każdej poprawie odległości zapamiętujesz poprzednika, czyli skąd przyszła lepsza droga. Trasę odczytujesz od celu do startu. To inne drzewo niż MST: liczą się odległości od startu, a nie suma wszystkich krawędzi."}, "astar": {"x": 640, "y": 430, "l": ["Algorytm A*"], "r": ["algorytm a", "a star", "a gwiazd"], "slajdy": [], "mod": [], "ks": ["pb6"], "poza": true, "def": "Odmiana algorytmu Dijkstry używana w nawigacji. Dokłada do odległości oszacowanie, ile zostało do celu, np. w linii prostej, więc szuka głównie w stronę celu.", "rw": ["a"]}, "uf": {"x": 640, "y": 565, "l": ["Zbiory rozłączne", "(union–find)"], "r": ["rozlaczn", "union", "find"], "slajdy": [], "mod": ["mst"], "ks": ["pb7"], "poza": true, "def": "Każdy „kawałek” lasu ma przedstawiciela. Jeśli oba końce krawędzi mają tego samego, krawędź utworzyłaby cykl i Kruskal ją pomija."}, "dwudz": {"x": 500, "y": -205, "l": ["Graf dwudzielny", "(słuchacze i piosenki)"], "r": ["dwudzieln"], "ks": ["pb4"], "slajdy": [], "mod": [], "poza": true, "def": "Wierzchołki są dwóch rodzajów, a krawędzie łączą tylko różne rodzaje, np. słuchacza z piosenką, której słuchał."}, "filtr": {"x": 860, "y": -205, "l": ["Filtrowanie", "społecznościowe"], "r": ["filtrowan", "spolecznosciow"], "ks": ["pb4"], "slajdy": [], "mod": [], "poza": true, "def": "Poleca to, czego słuchają osoby podobne do Ciebie. Liczy w grafie drogi o trzech krawędziach: Ty, wspólna piosenka, inny słuchacz, nowa piosenka."}, "schelling": {"x": 400, "y": 690, "l": ["Model Schellinga"], "r": ["schelling"], "ks": ["pb2"], "slajdy": [], "mod": ["schelling"], "poza": true, "def": "Każdy przenosi się, gdy podobnych sąsiadów ma mniej, niż wynosi próg. Już przy łagodnym progu 30% powstają wyraźne podziały. Model pokazuje, co wystarczy do podziału, a nie co naprawdę podzieliło miasto."}, "emerg": {"x": 140, "y": 565, "l": ["Emergencja", "(wyłanianie się)"], "r": ["emergenc", "wylani"], "ks": ["pb2"], "slajdy": [], "mod": ["schelling"], "poza": true, "def": "Własność całości, której nie widać w regule dla jednej osoby. Podziału w modelu Schellinga nikt nie chciał ani nie planował, a krótkie łańcuchy znajomości są własnością całej sieci."}, "mozg": {"x": 500, "y": -330, "l": ["Zbiorowy mózg", "(wiedza krąży po grafie)"], "r": ["zbiorow mozg"], "rw": ["mozg"], "ks": ["pb3"], "slajdy": [], "mod": ["mozg"], "poza": true, "def": "Społeczeństwo i jego sieci kontaktów, po których krążą pomysły. Nowe wynalazki często składają się z części, które już ktoś znał. To metafora: społeczeństwo niczego nie przeżywa."}, "most": {"x": 160, "y": -205, "l": ["Most", "(słabe więzi)"], "r": ["most", "slab wiez"], "rw": ["wiez"], "ks": ["pb3"], "slajdy": [], "mod": ["mozg"], "poza": true, "def": "Krawędź, której usunięcie rozspaja graf. W sieciach znajomości prawie nigdy nie jest nią bliska przyjaźń. Mostami, częściej lokalnymi, bywają słabe więzi, które przynoszą wiadomości z innej części sieci."}, "cytow": {"x": 860, "y": -330, "l": ["Sieć cytowań"], "r": ["siec cytowan"], "rw": ["cytowan"], "ks": ["pb3"], "slajdy": [], "mod": [], "poza": true, "def": "Graf skierowany: krawędź prowadzi od pracy do tej, na którą się ona powołuje. Praktycznie nie ma cykli, więc można go uporządkować topologicznie. Wiele ścieżek do jednego badania to wciąż jeden dowód."}}, "K": [["graf", "listy", "zapisujemy jako"], ["graf", "bfs", "przeszukujemy\nwarstwami przez", {"e": [-44, -8]}], ["graf", "dfs", "a w głąb\nprzez", {"e": [-8, 0]}], ["graf", "dijkstra", "z wagami", {"e": [16, 0]}], ["graf", "mst", "połączymy\nnajtaniej przez", {"t": 0.6, "e": [16, -16]}], ["bfs", "najkr", "wyznacza\n(w krawędziach)", {"t": 0.4, "e": [-40, 0]}], ["dijkstra", "najkr", "wyznacza\n(w wagach)", {"t": 0.65, "e": [44, 0]}], ["milgram", "najkr", "szuka\nzachłannie"], ["graf", "topo", "skierowany bez cykli\nporządkuje", {"k": -60, "t": 0.66, "e": [0, 0]}], ["dijkstra", "wagi", "wymaga"], ["kp", "mst", "budują"], ["kp", "tsp", "nie rozwiążą"], ["graf", "skladowe", "dzieli się na"], ["bfs", "skladowe", "znajduje"], ["graf", "siec", "opisuje np."], ["siec", "stopien", "wyróżnia objawy przez"], ["siec", "artykul", "może mieć"], ["artykul", "skladowe", "po usunięciu\nzwiększa liczbę"], ["najkr", "poprz", "odczytujemy z"], ["dijkstra", "astar", "ma odmianę", {"k": -175, "t": 0.62, "e": [4, 0]}], ["kp", "uf", "Kruskal sprawdza\ncykle przez", {"t": 0.72, "e": [18, 6]}], ["filtr", "dwudz", "liczy drogi w"], ["filtr", "stopien", "chętniej poleca\nto, co ma duży"], ["schelling", "emerg", "jest przykładem"], ["milgram", "emerg", "też są\nprzykładem"], ["mozg", "most", "łączy grupy przez"], ["mozg", "cytow", "w nauce\nwidać go jako"], ["most", "artykul", "krawędziowy\nodpowiednik"]], "ksiazka": "skrypt/w10.html", "ksT": {"p6": "Graf", "p7": "Graf w Pythonie", "p9": "Przeszukiwanie wszerz (BFS)", "p10": "Przeszukiwanie w głąb (DFS)", "p17": "Algorytm Dijkstry", "pb6": "Którędy jechać i dlaczego Dijkstra się nie myli", "p23": "Drzewo rozpinające", "p15": "Sześć stopni oddalenia", "p12": "Sortowanie topologiczne", "p20": "Ujemna waga", "p24": "Algorytm Kruskala", "p25": "Algorytm Prima", "pb7": "Kruskal w Pythonie: zbiory rozłączne", "p27": "Łatwe i trudne problemy", "p11": "Zastosowania", "pb1": "Sieci w psychologii: stopień, odległość i składowe", "pb4": "Droga piosenki: co polecić dalej?", "pb2": "Dla chętnych: model Schellinga, czyli podział, którego nikt nie planował", "pb3": "Dla chętnych: zbiorowy mózg, czyli wiedza, która krąży po grafie"}, "widok": {"calosc": "0 -375 1000 1115", "wyklad": "0 0 1000 480"}});
+})({"pdf": "slajdy/W10.pdf", "slajdy": {"6": "Graf", "7": "Graf w Pythonie: listy sąsiedztwa", "9": "Przeszukiwanie wszerz (BFS)", "10": "Przeszukiwanie w głąb (DFS)", "11": "Zastosowania BFS i DFS", "12": "Sortowanie topologiczne", "15": "Sześć stopni oddalenia", "17": "Algorytm Dijkstry: idea", "18": "Dijkstra w Pythonie", "19": "Śledzenie Dijkstry", "20": "Kontrprzykład: ujemna waga", "23": "Drzewo rozpinające", "24": "Algorytm Kruskala", "25": "Algorytm Prima", "26": "Częsty błąd: MST to nie najkrótsze ścieżki", "27": "Łatwe i trudne: MST a komiwojażer"}, "mod": {"stopnie": "Sześć stopni oddalenia", "komiwojazer": "Komiwojażer", "dijkstra": "Dijkstra krok po kroku", "labirynt": "Labirynt", "mst": "Połącz osiedla", "przeszukiwanie": "BFS i DFS krok po kroku", "topo": "Plan badania", "schelling": "Model Schellinga", "mozg": "Zbiorowy mózg"}, "korzen": "graf", "puste": ["bfs", "dfs", "dijkstra", "mst", "topo", "najkr"], "W": {"graf": {"x": 500, "y": 45, "l": ["Graf", "(wierzchołki, krawędzie)"], "r": ["graf"], "slajdy": [6], "mod": ["przeszukiwanie"], "def": "Wierzchołki połączone krawędziami, skierowanymi albo nie, z wagami albo bez. Model sieci dróg, znajomości, zależności.", "ks": ["p6"]}, "listy": {"x": 860, "y": 45, "l": ["Listy sąsiedztwa", "O(V + E) pamięci"], "r": ["list", "sasiedztw"], "nie": ["macierz", "wiaz", "posortow"], "wsk": [["macierz", "To drugi sposób zapisu. Zajmuje pamięć O(V²), a tu chodzi o O(V + E)."]], "slajdy": [7], "mod": ["przeszukiwanie"], "def": "W Pythonie słownik: wierzchołek → lista sąsiadów. Zajmuje pamięć proporcjonalną do liczby wierzchołków i krawędzi.", "ks": ["p7"]}, "bfs": {"x": 160, "y": 170, "l": ["BFS", "(kolejka, warstwami)"], "r": ["bfs", "wszerz"], "nie": ["dfs", "w ?glab"], "slajdy": [9, 11], "mod": ["przeszukiwanie", "labirynt"], "def": "Przeszukiwanie wszerz: kolejka FIFO, odwiedza wierzchołki warstwami według odległości od startu. Czas O(V + E).", "ks": ["p9"]}, "dfs": {"x": 400, "y": 170, "l": ["DFS", "(stos, w głąb)"], "r": ["dfs", "w glab"], "rw": ["wglab"], "nie": ["bfs", "wszerz"], "slajdy": [10, 11], "mod": ["przeszukiwanie", "labirynt"], "def": "Przeszukiwanie w głąb: stos albo rekurencja, idzie jak najdalej i wraca. Czas O(V + E).", "ks": ["p10"]}, "dijkstra": {"x": 640, "y": 170, "l": ["Algorytm Dijkstry"], "r": ["dijkstr"], "rw": ["dikstr", "dijsktr"], "slajdy": [17, 18, 19], "mod": ["dijkstra"], "def": "Najkrótsze ścieżki z jednego źródła w grafie ważonym. Zawsze rozwija najbliższy nieodwiedzony wierzchołek; z kopcem działa w czasie O((V + E) log V).", "ks": ["p17", "pb6"]}, "mst": {"x": 870, "y": 170, "l": ["Minimalne drzewo", "rozpinające (MST)"], "r": ["drzewo rozpinaj", "rozpinaj", "mst"], "rw": ["minimalne drzewo"], "nie": ["maksym", "najkrotsz"], "slajdy": [23, 26], "mod": ["mst"], "def": "Najtańszy zbiór krawędzi łączący wszystkie wierzchołki, bez cykli. To nie to samo co najkrótsze ścieżki z jednego miejsca.", "ks": ["p23"]}, "najkr": {"x": 400, "y": 430, "l": ["Najkrótsze ścieżki"], "r": ["najkrotsz", "sciezk", "odleglosc"], "nie": ["najdluz", "cykl", "drzewo"], "wsk": [["", "Jeszcze nie. Jeden z algorytmów wyznacza to w krawędziach, a drugi w wagach. Czego oba szukają między startem a celem? Zajrzyj na slajdy 9 i 17."]], "slajdy": [9, 17], "mod": ["dijkstra", "przeszukiwanie"], "def": "BFS daje je w liczbie krawędzi, Dijkstra — w sumie wag.", "ks": ["p17", "pb6"]}, "milgram": {"x": 140, "y": 430, "l": ["Sześć stopni", "oddalenia"], "r": ["szesc stopni", "milgram", "maly swiat"], "slajdy": [15], "mod": ["stopnie"], "rw": ["6 stopni", "malego swiata"], "def": "Travers i Milgram (1969): udane łańcuchy listów miały średnio 5,2 pośrednika. Uczestnicy działali zachłannie, znając tylko znajomych — to nie BFS.", "ks": ["p15"]}, "topo": {"x": 400, "y": 300, "l": ["Sortowanie", "topologiczne"], "r": ["topolog"], "slajdy": [12], "mod": ["topo"], "def": "Kolejność zadań zgodna z zależnościami (graf skierowany bez cykli). Algorytm Kahna bierze po kolei zadania, które na nic już nie czekają, i trzyma je w kolejce. Inny sposób, oparty na DFS, pomijamy.", "ks": ["p12"]}, "wagi": {"x": 640, "y": 300, "l": ["Wagi nieujemne"], "r": ["nieujemn", "ujemn", "wag"], "tak": ["nie ?ujemn", "bez ujemn", "nie ma ujemn", "wieksze (lub|albo) rown"], "nie": ["\\bujemn", "dodatni", "^wag[ia]?$"], "wsk": [["ujemn", "Odwrotnie: przy ujemnych wagach Dijkstra może się pomylić."], ["dodatni", "Prawie: waga zero też nie szkodzi. Jak nazwać wagi dodatnie i zero razem?"], ["wag", "Dobry kierunek, ale jakie mają być te wagi?"]], "slajdy": [20], "mod": ["dijkstra"], "def": "Z ujemną wagą Dijkstra może dać zły wynik, bo zakłada, że dłuższa ścieżka nie stanie się później krótsza.", "ks": ["p20", "pb6"]}, "kp": {"x": 870, "y": 300, "l": ["Kruskal i Prim", "(zachłannie, W7)"], "r": ["kruskal", "prim"], "slajdy": [24, 25], "mod": ["mst"], "def": "Kruskal dodaje najtańsze krawędzie, które nie tworzą cyklu; Prim rozrasta drzewo od jednego wierzchołka. Oba są zachłanne i dają optimum.", "ks": ["p24", "p25", "pb7"]}, "tsp": {"x": 870, "y": 430, "l": ["Komiwojażer", "(P vs NP)"], "r": ["komiwojazer", "tsp", "p vs np", "np"], "slajdy": [27], "mod": ["komiwojazer"], "def": "Najkrótsza trasa przez wszystkie miasta z powrotem. Nie znamy algorytmu wielomianowego; czy istnieje — to otwarty problem P vs NP.", "ks": ["p27"]}, "skladowe": {"x": 160, "y": 45, "l": ["Spójne składowe"], "r": ["skladow"], "slajdy": [11], "mod": ["przeszukiwanie"], "ks": ["p11", "pb1"], "def": "Osobne „kawałki” grafu: między wierzchołkami jednej składowej zawsze jest ścieżka, między różnymi składowymi nie ma żadnej. Uruchamiasz BFS albo DFS z każdego nieodwiedzonego jeszcze wierzchołka i liczysz uruchomienia."}, "siec": {"x": 500, "y": -80, "l": ["Sieć objawów", "(psychologia)"], "r": ["siec objaw", "sieci objaw", "objawow", "sieciow"], "slajdy": [], "mod": [], "ks": ["pb1"], "poza": true, "def": "Podejście sieciowe do psychopatologii: objawy są wierzchołkami, a krawędzie związkami między nimi. Krawędź opisuje związek po uwzględnieniu pozostałych objawów, a nie kierunek wpływu."}, "stopien": {"x": 860, "y": -80, "l": ["Stopień wierzchołka"], "r": ["stopien", "stopnia"], "slajdy": [], "mod": [], "ks": ["pb1"], "poza": true, "def": "Liczba sąsiadów wierzchołka. Objaw o najwyższym stopniu bywa nazywany centralnym, ale wysoki stopień nie dowodzi, że jest przyczyną innych."}, "artykul": {"x": 160, "y": -80, "l": ["Punkt artykulacji"], "r": ["artykulac", "pomost"], "slajdy": [], "mod": [], "ks": ["pb1"], "poza": true, "def": "Wierzchołek, którego usunięcie rozspaja graf. W przykładzie z podręcznika są nimi bezsenność, zmęczenie, smutek i niepokój. Objaw pomostowy to co innego: łączy objawy dwóch zaburzeń, tak jak tu bezsenność."}, "poprz": {"x": 400, "y": 565, "l": ["Drzewo najkrótszych", "ścieżek (poprzednicy)"], "r": ["poprzedni", "drzewo najkrotsz"], "slajdy": [], "mod": ["dijkstra"], "ks": ["pb6"], "poza": true, "def": "Przy każdej poprawie odległości zapamiętujesz poprzednika, czyli skąd przyszła lepsza droga. Trasę odczytujesz od celu do startu. To inne drzewo niż MST: liczą się odległości od startu, a nie suma wszystkich krawędzi."}, "astar": {"x": 640, "y": 430, "l": ["Algorytm A*"], "r": ["algorytm a", "a star", "a gwiazd"], "slajdy": [], "mod": [], "ks": ["pb6"], "poza": true, "def": "Odmiana algorytmu Dijkstry używana w nawigacji. Dokłada do odległości oszacowanie, ile zostało do celu, np. w linii prostej, więc szuka głównie w stronę celu.", "rw": ["a"]}, "uf": {"x": 640, "y": 565, "l": ["Zbiory rozłączne", "(union–find)"], "r": ["rozlaczn", "union", "find"], "slajdy": [], "mod": ["mst"], "ks": ["pb7"], "poza": true, "def": "Każdy „kawałek” lasu ma przedstawiciela. Jeśli oba końce krawędzi mają tego samego, krawędź utworzyłaby cykl i Kruskal ją pomija."}, "dwudz": {"x": 500, "y": -205, "l": ["Graf dwudzielny", "(słuchacze i piosenki)"], "r": ["dwudzieln"], "ks": ["pb4"], "slajdy": [], "mod": [], "poza": true, "def": "Wierzchołki są dwóch rodzajów, a krawędzie łączą tylko różne rodzaje, np. słuchacza z piosenką, której słuchał."}, "filtr": {"x": 860, "y": -205, "l": ["Filtrowanie", "społecznościowe"], "r": ["filtrowan", "spolecznosciow"], "ks": ["pb4"], "slajdy": [], "mod": [], "poza": true, "def": "Poleca to, czego słuchają osoby podobne do Ciebie. Liczy w grafie drogi o trzech krawędziach: Ty, wspólna piosenka, inny słuchacz, nowa piosenka."}, "schelling": {"x": 400, "y": 690, "l": ["Model Schellinga"], "r": ["schelling"], "ks": ["pb2"], "slajdy": [], "mod": ["schelling"], "poza": true, "def": "Każdy przenosi się, gdy podobnych sąsiadów ma mniej, niż wynosi próg. Już przy łagodnym progu 30% powstają wyraźne podziały. Model pokazuje, co wystarczy do podziału, a nie co naprawdę podzieliło miasto."}, "emerg": {"x": 140, "y": 565, "l": ["Emergencja", "(wyłanianie się)"], "r": ["emergenc", "wylani"], "ks": ["pb2"], "slajdy": [], "mod": ["schelling"], "poza": true, "def": "Własność całości, której nie widać w regule dla jednej osoby. Podziału w modelu Schellinga nikt nie chciał ani nie planował, a krótkie łańcuchy znajomości są własnością całej sieci."}, "mozg": {"x": 500, "y": -330, "l": ["Zbiorowy mózg", "(wiedza krąży po grafie)"], "r": ["zbiorow mozg"], "rw": ["mozg"], "ks": ["pb3"], "slajdy": [], "mod": ["mozg"], "poza": true, "def": "Społeczeństwo i jego sieci kontaktów, po których krążą pomysły. Nowe wynalazki często składają się z części, które już ktoś znał. To metafora: społeczeństwo niczego nie przeżywa."}, "most": {"x": 160, "y": -205, "l": ["Most", "(słabe więzi)"], "r": ["most", "slab wiez"], "rw": ["wiez"], "ks": ["pb3"], "slajdy": [], "mod": ["mozg"], "poza": true, "def": "Krawędź, której usunięcie rozspaja graf. W sieciach znajomości prawie nigdy nie jest nią bliska przyjaźń. Mostami, częściej lokalnymi, bywają słabe więzi, które przynoszą wiadomości z innej części sieci."}, "cytow": {"x": 860, "y": -330, "l": ["Sieć cytowań"], "r": ["siec cytowan"], "rw": ["cytowan"], "ks": ["pb3"], "slajdy": [], "mod": [], "poza": true, "def": "Graf skierowany: krawędź prowadzi od pracy do tej, na którą się ona powołuje. Praktycznie nie ma cykli, więc można go uporządkować topologicznie. Wiele ścieżek do jednego badania to wciąż jeden dowód."}}, "K": [["graf", "listy", "zapisujemy jako"], ["graf", "bfs", "przeszukujemy\nwarstwami przez", {"e": [-44, -8]}], ["graf", "dfs", "a w głąb\nprzez", {"e": [-8, 0]}], ["graf", "dijkstra", "z wagami", {"e": [16, 0]}], ["graf", "mst", "połączymy\nnajtaniej przez", {"t": 0.6, "e": [16, -16]}], ["bfs", "najkr", "wyznacza\n(w krawędziach)", {"t": 0.4, "e": [-40, 0]}], ["dijkstra", "najkr", "wyznacza\n(w wagach)", {"t": 0.65, "e": [44, 0]}], ["milgram", "najkr", "szuka\nzachłannie"], ["graf", "topo", "skierowany bez cykli\nporządkuje", {"k": -60, "t": 0.66, "e": [0, 0]}], ["dijkstra", "wagi", "wymaga"], ["kp", "mst", "budują"], ["kp", "tsp", "nie rozwiążą"], ["graf", "skladowe", "dzieli się na"], ["bfs", "skladowe", "znajduje"], ["graf", "siec", "opisuje np."], ["siec", "stopien", "wyróżnia objawy przez"], ["siec", "artykul", "może mieć"], ["artykul", "skladowe", "po usunięciu\nzwiększa liczbę"], ["najkr", "poprz", "odczytujemy z"], ["dijkstra", "astar", "ma odmianę", {"k": -175, "t": 0.62, "e": [4, 0]}], ["kp", "uf", "Kruskal sprawdza\ncykle przez", {"t": 0.72, "e": [18, 6]}], ["filtr", "dwudz", "liczy drogi w"], ["filtr", "stopien", "chętniej poleca\nto, co ma duży"], ["schelling", "emerg", "jest przykładem"], ["milgram", "emerg", "też są\nprzykładem"], ["mozg", "most", "łączy grupy przez"], ["mozg", "cytow", "w nauce\nwidać go jako"], ["most", "artykul", "krawędziowy\nodpowiednik"]], "ksiazka": "skrypt/w10.html", "ksT": {"p6": "Graf", "p7": "Graf w Pythonie", "p9": "Przeszukiwanie wszerz (BFS)", "p10": "Przeszukiwanie w głąb (DFS)", "p17": "Algorytm Dijkstry", "pb6": "Którędy jechać i dlaczego Dijkstra się nie myli", "p23": "Drzewo rozpinające", "p15": "Sześć stopni oddalenia", "p12": "Sortowanie topologiczne", "p20": "Ujemna waga", "p24": "Algorytm Kruskala", "p25": "Algorytm Prima", "pb7": "Kruskal w Pythonie: zbiory rozłączne", "p27": "Łatwe i trudne problemy", "p11": "Zastosowania", "pb1": "Sieci w psychologii: stopień, odległość i składowe", "pb4": "Droga piosenki: co polecić dalej?", "pb2": "Dla chętnych: model Schellinga, czyli podział, którego nikt nie planował", "pb3": "Dla chętnych: zbiorowy mózg, czyli wiedza, która krąży po grafie"}, "widok": {"calosc": "0 -375 1000 1115", "wyklad": "0 0 1000 480"}});
 </script>
 </body>
 </html>
