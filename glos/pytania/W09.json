@@ -52,14 +52,14 @@
    "id": "bst-7",
    "typ": "liczba",
    "slajd": "Mini-zadanie: zbuduj drzewo",
-   "tresc": "Ile porównań wykona znajdz(7)?",
+   "tresc": "Ile porównań wykona znajdz(drzewo, 7)?",
    "poprawna": 4
   },
   {
    "id": "bst-5",
    "typ": "liczba",
    "slajd": "Mini-zadanie: zbuduj drzewo",
-   "tresc": "A znajdz(5)?",
+   "tresc": "A znajdz(drzewo, 5)?",
    "poprawna": 4
   },
   {
