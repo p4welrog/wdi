@@ -35,6 +35,8 @@ telefon studenta ── index.html ──┐                        ┌── pr
 | `skala` | `min`, `max`, `etykiety: [lewa, prawa]` | słupki, średnia |
 
 Pola wspólne: `id` (unikalne w pliku), `tresc`, opcjonalnie `slajd` (podpowiedź dla prowadzącego).
+W pytaniach `tekst` z poprawną odpowiedzią pole `tylkoLitery: true` porównuje same litery (pomija strzałki,
+myślniki, przecinki i odstępy), np. przy kolejności wierzchołków „A → C → F → E”.
 W pytaniach `wybor` pole `numeracja: "1"` oznacza opcje cyframi 1, 2, 3… zamiast liter (jak na slajdzie).
 Zestawy W01–W12 (96 pytań) powstały z ramek `#pytanie` w slajdach i odpowiedzi w notatkach; po zmianie
 pytania na slajdzie trzeba poprawić też odpowiedni plik JSON.
