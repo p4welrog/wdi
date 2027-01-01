@@ -519,7 +519,7 @@ svg.sm line { stroke: var(--muted); }
   <div class="grid2">
     <a class="tile jedno" href="#bst"><span class="num">1</span><span class="jt">Jeśli zrobisz tylko jedno, zrób to</span><h3>Ogród BST</h3><p>Wstawiaj, szukaj i usuwaj klucze w drzewie poszukiwań binarnych, krok po kroku. Węzły stoją w kolejności kluczy, więc przejście w porządku widać gołym okiem.</p><div class="meta">ok. 8 min · slajdy od „Drzewa BST” do „Mini-zadania: zbuduj drzewo”</div></a>
     <a class="tile" href="#kolejnosc"><span class="num">2</span><h3>Kolejność ma znaczenie</h3><p>Te same klucze, różne kolejności wstawiania. Setki losowych drzew w sekundę: jak wysokie są zwykle, a jak wysokie mogą być?</p><div class="meta">ok. 4 min · slajd „Kolejność wstawiania ma znaczenie”</div></a>
-    <a class="tile" href="#siec"><span class="num">3</span><h3>Kanarek ma skórę?</h3><p>Odpowiadaj jak najszybciej, czy zdanie jest prawdziwe. Mierzymy czas, jak w eksperymencie Collinsa i Quilliana. Czy dłużej myślisz nad tym, co leży „wyżej” w hierarchii?</p><div class="meta">ok. 4 min · slajd „Pamięć jako drzewo?”</div></a>
+    <a class="tile" href="#siec"><span class="num">3</span><h3>Kanarek ma skórę?</h3><p>Odpowiadaj jak najszybciej, czy zdanie jest prawdziwe. Potem zobaczysz, co mierzyliśmy i jak to się łączy z drzewami.</p><div class="meta">ok. 4 min · slajd „Pamięć jako drzewo?”</div></a>
     <a class="tile" href="#urodziny"><span class="num">4</span><h3>Paradoks urodzin</h3><p>Ile kluczy trzeba wrzucić do tablicy o m miejscach, zanim dwa trafią w to samo? Symulacja i wzór — dla dni roku i dla tablic.</p><div class="meta">ok. 3 min · slajd „Kolizje są nieuniknione”</div></a>
     <a class="tile" href="#hasz"><span class="num">5</span><h3>Tablica z haszowaniem</h3><p>Wstawiaj i szukaj kluczy łańcuchowo albo z próbkowaniem liniowym. Licznik prób, współczynnik zapełnienia i bloki, które same się sklejają.</p><div class="meta">ok. 8 min · slajdy od „Dwóch sposobów na kolizje” do „Mini-zadania: wstaw do tablicy”</div></a>
     <a class="tile" href="#melodia"><span class="num">6</span><h3>Rozpoznaj melodię</h3><p>Poza wykładem. Kilka sekund muzyki zamienia się w setki kluczy, a tablica z haszowaniem podaje tytuł. Dodaj szum, zmień tonację albo dorzuć własne nagranie.</p><div class="meta">ok. 8 min · działa też bez mikrofonu · podręcznik: „Droga piosenki: co to za utwór?”</div></a>
@@ -562,7 +562,10 @@ svg.sm line { stroke: var(--muted); }
   <div class="think">
     <h3>Do przemyślenia</h3>
     <ol>
-      <li>Po której stronie mapy jest porządek kluczy, a po której średnio O(1)? Kiedy lepiej wybrać BST, a kiedy haszowanie?</li>
+      <li>Po której stronie mapy jest porządek kluczy, a po której średnio O(1)? Kiedy lepiej wybrać BST, a kiedy haszowanie?
+        <details class="odp"><summary>Wskazówka</summary><div>Pomyśl o pytaniu, które zadajesz danym: o jeden konkretny klucz czy o klucze po kolei?</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Porządek kluczy jest po lewej stronie, przy drzewie BST, a średnio O(1) po prawej, przy tablicy z haszowaniem. Haszowanie wybierz, gdy pytasz o dokładny klucz, np. o wyniki osoby o danym kodzie. Zrównoważone BST wybierz, gdy potrzebujesz kluczy w kolejności: najmniejszego, następnego albo wszystkich z zakresu.</div></details>
+      </li>
       <li>Które pojęcie ma najwięcej połączeń? Co to mówi o jego roli w tym wykładzie?</li>
       <li>Zrób własną mapę na kartce z pamięci, a dopiero potem porównaj ją z tą. Czego zabrakło, a co masz ponad nią?</li>
     </ol>
@@ -574,7 +577,7 @@ svg.sm line { stroke: var(--muted); }
 <!-- ═══════════════════ 1. BST ═══════════════════ -->
 <section id="v-bst" hidden>
   <h2>1. Ogród BST</h2>
-  <p class="lead">W każdym węźle: klucze w lewym poddrzewie są mniejsze, w prawym — większe. Węzły rysujemy w kolejności kluczy od lewej do prawej, a w dół według głębokości.</p>
+  <p class="lead">W każdym węźle: klucze w lewym poddrzewie są mniejsze, w prawym — większe. Węzły rysujemy w kolejności kluczy od lewej do prawej, a w dół według głębokości. Przed każdym porównaniem zdecyduj, dokąd iść dalej.</p>
 
   <div class="card">
     <div class="row">
@@ -596,7 +599,10 @@ svg.sm line { stroke: var(--muted); }
       <button type="button" class="btn" id="bsKrok" disabled>Następny krok</button>
       <button type="button" class="btn ghost" id="bsKoniec" disabled>Do końca</button>
     </div>
+    <label class="small" style="font-weight: 400"><input type="checkbox" id="bsPytaj" checked> pytaj mnie przed każdym porównaniem</label>
     <p class="statusl" id="bsStatus" aria-live="polite"></p>
+    <div id="bsPyt" hidden><p class="prpyt" id="bsPytT"></p><div class="row" role="group" aria-labelledby="bsPytT"><button type="button" class="btn opbtn" data-o="l">w lewo</button><button type="button" class="btn opbtn" data-o="r">w prawo</button><button type="button" class="btn opbtn" data-o="k">koniec, jest klucz</button></div><p class="small muted">„Następny krok” pokazuje odpowiedź bez zgadywania.</p></div>
+    <p class="fbline" id="bsFb" role="status"></p>
     <p class="err" id="bsErr" role="alert"></p>
     <div class="scroll-x" data-srodek><svg class="drz" id="bsDrzewo" viewBox="0 0 720 200" role="img" aria-label="Drzewo BST"></svg></div>
     <div class="stats">
@@ -632,7 +638,6 @@ svg.sm line { stroke: var(--muted); }
 <section id="v-kolejnosc" hidden>
   <h2>2. Kolejność ma znaczenie</h2>
   <p class="lead">Wstawiamy klucze 1, 2, …, n do pustego BST w losowej kolejności i mierzymy wysokość drzewa. Powtarzamy wiele razy.</p>
-  <aside class="pulapka" aria-label="Pułapka"><div><p class="pul-tyt">Pułapka! <span>„BST = zawsze O(log n)”</span></p><p>Tylko gdy drzewo jest zrównoważone. Dla danych posortowanych zwykłe BST jest tak wolne jak wyszukiwanie liniowe.</p><p class="pul-zr">Wykład 9, slajd 12</p></div></aside>
   <details class="przyp">
     <summary>Przypomnienie: ile węzłów mieści się na poziomach</summary>
     <ul>
@@ -641,6 +646,15 @@ svg.sm line { stroke: var(--muted); }
     </ul>
   </details>
 
+  <div class="card" id="koPrzew">
+    <h3>Najpierw przewidź</h3>
+    <p class="prpyt" id="koPyt">Najniższe drzewo z 1000 kluczy ma wysokość 9, a najwyższe 999. Jaka będzie średnia wysokość przy losowej kolejności wstawiania?</p>
+    <div class="row"><label for="koTyp">Twoja liczba</label><input id="koTyp" class="liczba" type="text" inputmode="numeric" style="width: 6em" autocomplete="off"><button type="button" class="btn" id="koSpr">Sprawdź w symulacji</button><button type="button" class="btn ghost small" id="koPom">Pomiń i pokaż wynik</button></div>
+    <p class="err" id="koErr" role="alert"></p>
+    <p class="fbline" id="koFb" role="status"></p>
+  </div>
+
+  <div id="koReszta" hidden>
   <div class="card">
     <div class="row">
       <span class="small muted" id="koNLab">Liczba kluczy n</span>
@@ -662,12 +676,13 @@ svg.sm line { stroke: var(--muted); }
     <div class="histos"><span id="koOsL"></span><span class="muted">wysokość drzewa</span><span id="koOsP"></span></div>
     <p class="small" id="koOpis"></p>
   </div>
+  <aside class="pulapka" aria-label="Pułapka"><div><p class="pul-tyt">Pułapka! <span>„BST = zawsze O(log n)”</span></p><p>Tylko gdy drzewo jest zrównoważone. Dla danych posortowanych zwykłe BST jest tak wolne jak wyszukiwanie liniowe.</p><p class="pul-zr">Wykład 9, slajd 12</p></div></aside>
   <div class="think">
     <h3>Do przemyślenia</h3>
     <ol>
-      <li>Średnia wysokość dla 1000 kluczy to ok. 21, a dla 10 000 — ok. 30. O ile rośnie wysokość, gdy n rośnie dziesięciokrotnie? Jak rośnie log₂ n?
+      <li>Zmień n z 1000 na 10 000. O ile urosła średnia wysokość, a o ile urosło log₂ n?
         <details class="odp"><summary>Wskazówka</summary><div>Porównaj przyrost wysokości z przyrostem log₂ n przy dziesięciokrotnie większym n.</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Wysokość rośnie o ok. 9, gdy n rośnie dziesięciokrotnie. log₂ n rośnie wtedy o log₂ 10 ≈ 3,3. Losowe drzewo jest więc ok. 2–3 razy wyższe od najniższego możliwego, ale też rośnie logarytmicznie: każde dziesięciokrotne powiększenie n dodaje podobną liczbę poziomów. To nadal bardzo dobrze w porównaniu z drzewem-listą.</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Wysokość rośnie o ok. 9: z ok. 21 do ok. 30. log₂ n rośnie wtedy o log₂ 10 ≈ 3,3. Losowe drzewo jest więc ok. 2–3 razy wyższe od najniższego możliwego, ale też rośnie logarytmicznie: każde dziesięciokrotne powiększenie n dodaje podobną liczbę poziomów. To nadal bardzo dobrze w porównaniu z drzewem-listą.</div></details>
       </li>
       <li>Jaka jest szansa, że losowa kolejność da drzewo-listę? Ile jest takich kolejności dla n kluczy?
         <details class="odp"><summary>Wskazówka</summary><div>Drzewo jest listą, gdy każdy kolejny klucz jest najmniejszy albo największy spośród pozostałych. Ile to wyborów?</div></details>
@@ -678,6 +693,7 @@ svg.sm line { stroke: var(--muted); }
         <details class="odp"><summary>Odpowiedź</summary><div>Dane posortowane albo prawie posortowane dają drzewo bardzo wysokie, bliskie listy, i szukanie staje się liniowe. Dlatego w praktyce używa się drzew samorównoważących (np. AVL, czerwono-czarnych), które po każdym wstawieniu przebudowują się tak, by wysokość została rzędu log₂ n.</div></details>
       </li>
     </ol>
+  </div>
   </div>
   <p class="src">Średnia wysokość losowego BST rośnie jak ok. 4,31 ln n (B. Reed, J. ACM 50(3), 2003); dla małych n liczby z symulacji są mniejsze niż ten wzór. Drzewa samorównoważące: Cormen i in., rozdz. 13.</p>
 </section>
@@ -702,11 +718,13 @@ svg.sm line { stroke: var(--muted); }
     <div class="odpowiedzi"><button type="button" class="btn" id="swTak">Prawda <span class="small">(F)</span></button><button type="button" class="btn ghost" id="swNie">Fałsz <span class="small">(J)</span></button></div>
   </div>
   <div class="card" id="swWynik" hidden>
-    <h3>Twoje czasy (mediana poprawnych odpowiedzi „prawda”)</h3>
+    <h3 id="swTyt">Twoje czasy (mediana poprawnych odpowiedzi „prawda”)</h3>
     <div class="hbars" id="swWykres"></div>
     <p class="small" id="swWniosek"></p>
     <button type="button" class="btn ghost small" id="swJeszcze">Jeszcze raz</button>
   </div>
+  <p class="small" id="swCzeka">Wyjaśnienie, pytania i wyniki sali pojawią się po teście. <button type="button" class="btn ghost small" id="swPomin">Pokaż je bez testu</button></p>
+  <div id="swReszta" hidden>
   <div id="grupa-siec"></div>
 
   <div class="card most">
@@ -735,12 +753,22 @@ svg.sm line { stroke: var(--muted); }
     </ol>
   </div>
   <p class="src">A. M. Collins, M. R. Quillian, <em>Retrieval Time from Semantic Memory</em>, J. Verb. Learn. Verb. Behav. 8, 1969, s. 240–247; C. Conrad, <em>Cognitive Economy in Semantic Memory</em>, J. Exp. Psychol. 92(2), 1972, s. 149–154; L. J. Rips, E. J. Shoben, E. E. Smith, J. Verb. Learn. Verb. Behav. 12, 1973, s. 1–20.</p>
+  </div>
 </section>
 
 <!-- ═══════════════════ 4. URODZINY ═══════════════════ -->
 <section id="v-urodziny" hidden>
   <h2>4. Paradoks urodzin</h2>
   <p class="lead">Wrzucamy losowe klucze do tablicy o m miejscach, aż dwa trafią w to samo miejsce. Ile kluczy to zwykle trwa?</p>
+  <div class="card" id="urPrzew">
+    <h3>Najpierw przewidź</h3>
+    <p class="prpyt">Ile osób musi być na sali, żeby wspólny dzień urodzin był bardziej prawdopodobny niż jego brak?</p>
+    <div class="row"><label for="urTyp">Twoja liczba</label><input id="urTyp" class="liczba" type="text" inputmode="numeric" style="width: 6em" autocomplete="off"><button type="button" class="btn" id="urSpr">Sprawdź</button><button type="button" class="btn ghost small" id="urPom">Pomiń i pokaż wynik</button></div>
+    <p class="err" id="urErr" role="alert"></p>
+    <p class="fbline" id="urFb" role="status"></p>
+  </div>
+
+  <div id="urReszta" hidden>
   <details class="przyp">
     <summary>Przypomnienie: „choć jedna”, mnożenie i liczba par</summary>
     <ul>
@@ -794,6 +822,7 @@ svg.sm line { stroke: var(--muted); }
       </li>
     </ol>
   </div>
+  </div>
   <p class="src">P(choć jedna kolizja) = 1 − (m/m)·((m − 1)/m)·…·((m − n + 1)/m), przy założeniu, że wszystkie miejsca są jednakowo prawdopodobne (realne urodziny nie są). T. H. Cormen i in., rozdz. 5.4.1.</p>
 </section>
 
@@ -801,8 +830,6 @@ svg.sm line { stroke: var(--muted); }
 <section id="v-hasz" hidden>
   <h2>5. Tablica z haszowaniem</h2>
   <p class="lead">h(k) = k mod m. Klucz trafia do komórki h(k); gdy jest zajęta — dopisujemy go do listy w tej komórce (łańcuchowo) albo próbujemy kolejnych komórek (adresowanie otwarte, próbkowanie liniowe).</p>
-  <aside class="pulapka" aria-label="Pułapka"><div><p class="pul-tyt">Pułapka! <span>„haszowanie jest zawsze O(1)”</span></p><p>Średnio — przy dobrej funkcji haszującej. Pesymistycznie wszystkie klucze trafiają w jedną komórkę: O(n).</p><p class="pul-zr">Wykład 9, slajd 21</p></div></aside>
-  <aside class="pulapka" aria-label="Pułapka"><div><p class="pul-tyt">Pułapka! <span>„kluczem może być wszystko”</span></p><p>Klucz nie może się zmieniać — inaczej zmieniłby się jego adres. W Pythonie <code>{[1, 2]: "a"}</code> daje <code>TypeError: unhashable type: 'list'</code>; krotka <code>(1, 2)</code> działa, bo jej elementy też są niezmienne.</p><p class="pul-zr">Wykład 9, slajd 21</p></div></aside>
   <details class="przyp">
     <summary>Przypomnienie: reszta z dzielenia</summary>
     <ul>
@@ -822,6 +849,7 @@ svg.sm line { stroke: var(--muted); }
     </div>
     <div class="row" style="margin-top: 8px">
       <label for="hsKlucz">Klucz</label><input id="hsKlucz" class="liczba" type="text" style="width: 6em" autocomplete="off">
+      <span style="white-space: nowrap"><label for="hsGdzie">Gdzie trafi? Komórka</label> <input id="hsGdzie" class="liczba" type="text" inputmode="numeric" style="width: 4em" autocomplete="off"></span>
       <button type="button" class="btn" id="hsWstaw">Wstaw</button>
       <button type="button" class="btn ghost" id="hsZnajdz">Znajdź</button>
       <button type="button" class="btn ghost small" id="hsLos">+ 5 losowych</button>
@@ -834,6 +862,7 @@ svg.sm line { stroke: var(--muted); }
       <button type="button" class="btn ghost small" id="hsCzysc">wyczyść</button>
     </div>
     <p class="statusl" id="hsStatus" aria-live="polite"></p>
+    <p class="fbline" id="hsFb" role="status"></p>
     <p class="err" id="hsErr" role="alert"></p>
     <div class="ht" id="hsTab"></div>
     <div class="stats">
@@ -845,6 +874,7 @@ svg.sm line { stroke: var(--muted); }
     </div>
     <p class="small muted">Tabela w podręczniku („Koszt szukania”) podaje próby przy szukaniu <em>nieudanym</em>. Przy adresowaniu otwartym jest ich zwykle więcej, bo trzeba dojść do pustej komórki. Tabela opisuje model idealny, więc wynik w tej tablicy będzie inny.</p>
   </div>
+  <aside class="pulapka" id="hsPul" hidden aria-label="Pułapka"><div><p class="pul-tyt">Pułapka! <span>„haszowanie jest zawsze O(1)”</span></p><p>Średnio — przy dobrej funkcji haszującej. Pesymistycznie wszystkie klucze trafiają w jedną komórkę: O(n).</p><p class="pul-zr">Wykład 9, slajd 21</p></div></aside>
 
   <div class="think">
     <h3>Do przemyślenia</h3>
@@ -863,6 +893,7 @@ svg.sm line { stroke: var(--muted); }
       </li>
     </ol>
   </div>
+  <aside class="pulapka" aria-label="Pułapka"><div><p class="pul-tyt">Pułapka! <span>„kluczem może być wszystko”</span></p><p>Klucz nie może się zmieniać — inaczej zmieniłby się jego adres. W Pythonie <code>{[1, 2]: "a"}</code> daje <code>TypeError: unhashable type: 'list'</code>; krotka <code>(1, 2)</code> działa, bo jej elementy też są niezmienne.</p><p class="pul-zr">Wykład 9, slajd 21</p></div></aside>
   <p class="src">Przykłady jak na slajdach W9. T. H. Cormen i in., <em>Wprowadzenie do algorytmów</em>, rozdz. 11; A. Bhargava, <em>Algorytmy</em>, rozdz. 5.</p>
 </section>
 
@@ -889,7 +920,7 @@ svg.sm line { stroke: var(--muted); }
       <div class="row"><button type="button" class="btn" id="meNowy">Wylosuj fragment</button><button type="button" class="btn ghost" id="meGraj" aria-pressed="false">▶ Posłuchaj</button></div>
       <div class="zakres"><label for="meSz">Szum</label><input id="meSz" type="range" min="0" max="20" value="2"><output id="meSzv" for="meSz"></output></div>
       <div class="row"><div class="seg" id="meZm" role="group" aria-label="Zmiana melodii"><button type="button" data-w="0" aria-pressed="true">To samo nagranie</button><button type="button" data-w="1" aria-pressed="false">Inna tonacja</button><button type="button" data-w="2" aria-pressed="false">Szybsze tempo</button></div></div>
-      <div class="row"><button type="button" class="btn" id="meSpr">Co mówi program?</button></div>
+      <div class="row"><label for="meTyt">Co to za utwór?</label><select id="meTyt" style="width: auto; max-width: 100%"></select><button type="button" class="btn" id="meSpr">Co mówi program?</button></div>
     </div>
     <div id="meMik" hidden>
       <p class="small">Zagraj utwór z katalogu (część D) na drugim urządzeniu i zbliż je do mikrofonu. Możesz też odtworzyć piosenkę, której nagranie zostało wcześniej dodane do katalogu.</p>
@@ -900,6 +931,7 @@ svg.sm line { stroke: var(--muted); }
     <div class="zakres"><label for="meVol">Głośność</label><input id="meVol" type="range" min="0" max="100" value="50"><output id="meVolv" for="meVol">50%</output></div>
     <div id="meWyn" hidden>
       <p class="werdykt" id="meWer" role="status"></p>
+      <p class="small" id="meTy"></p>
       <p class="small">Ile kluczy zgodnie wskazuje jedno miejsce utworu:</p>
       <div class="hbars" id="meSlup"></div>
       <p class="note" id="meOpis"></p>
@@ -1302,7 +1334,7 @@ function panelGrupy(host, o) {
 /* ═════════════════════ Ćwiczenie 1: Ogród BST ═════════════════════ */
 const BST = (() => {
   const MAXN = 25, WASKI = matchMedia('(max-width: 600px)');
-  let korzen = null, kroki = [], hl = {}, porownania = null, kolejnoscTxt = '';
+  let korzen = null, kroki = [], hl = {}, porownania = null, kolejnoscTxt = '', kolejka = [], pyt = null, traf = 0, ile = 0;
   const wezel = (k) => ({ k, l: null, r: null });
   const wszystkie = (w, out = []) => { if (w) { wszystkie(w.l, out); out.push(w); wszystkie(w.r, out); } return out; };
   const wys = (w) => w ? 1 + Math.max(wys(w.l), wys(w.r)) : 0;
@@ -1311,7 +1343,7 @@ const BST = (() => {
     let w = korzen;
     for (;;) { if (k === w.k) return; const s = k < w.k ? 'l' : 'r'; if (!w[s]) { w[s] = wezel(k); return; } w = w[s]; }
   }
-  function zbuduj(t, opis) { korzen = null; for (const k of t) wstawCicho(k); hl = {}; porownania = null; kolejnoscTxt = ''; $('#bsStatus').textContent = opis; rysuj(); }
+  function zbuduj(t, opis) { korzen = null; kolejka = []; ocena('', ''); $('#bsKlucz').value = ''; for (const k of t) wstawCicho(k); hl = {}; porownania = null; kolejnoscTxt = ''; $('#bsStatus').textContent = opis; rysuj(); }
   function rysuj() {
     const s = $('#bsDrzewo'); s.replaceChildren();
     const lista = wszystkie(korzen), n = lista.length, h = wys(korzen);
@@ -1346,7 +1378,38 @@ const BST = (() => {
     $('#bsKrok').disabled = !busy; $('#bsKoniec').disabled = !busy;
     for (const id of ['#bsWstaw', '#bsZnajdz', '#bsUsun', '#bsInorder', '#bsPrzW', '#bsPrzM', '#bsPrzR', '#bsLos', '#bsCzysc']) $(id).disabled = busy;
   }
-  function krok() { const f = kroki.shift(); if (f) { f(); rysuj(); } }
+  function ocena(kl, txt) { $('#bsFb').className = 'fbline' + kl; $('#bsFb').textContent = txt; }
+  // Krok z porównaniem ma pole pyt: { k, w, sciezka }. W trybie pytań najpierw odpowiada student.
+  function zapytaj() {
+    pyt = kroki.length && $('#bsPytaj').checked ? kroki[0].pyt || null : null;
+    $('#bsPyt').hidden = !pyt;
+    if (!pyt) return;
+    hl = { sciezka: [...pyt.sciezka, pyt.w], cur: pyt.w };
+    $('#bsPytT').textContent = `Klucz ${pyt.k}, węzeł ${pyt.w.k}. Co dalej?`;
+  }
+  function krok() {
+    const f = kroki.shift(); if (!f) return;
+    f();
+    if (!kroki.length) koniecOperacji();
+    zapytaj(); rysuj();
+  }
+  function zacznij() { traf = ile = 0; ocena('', ''); zapytaj(); if (pyt) { $('#bsStatus').textContent = ''; porownania = 0; rysuj(); } else krok(); }
+  function koniecOperacji() {
+    if (ile) { const s = ` Twoje trafne decyzje: ${traf} z ${ile}.`; $('#bsFb').textContent += s; }
+    ile = traf = 0;
+    if (kolejka.length) { $('#bsKlucz').value = String(kolejka[0]); $('#bsStatus').textContent += ` Następny klucz: ${kolejka[0]}. Kliknij „Wstaw”.`; }
+  }
+  function odpowiedz(o) {
+    if (!pyt) return;
+    const { k, w } = pyt, dobra = k === w.k ? 'k' : k < w.k ? 'l' : 'r', ok = o === dobra;
+    ile++; if (ok) traf++;
+    const txt = dobra === 'k' ? `${k} to szukany klucz, więc dalej nie idziemy.`
+      : `${k} jest ${dobra === 'l' ? 'mniejsze' : 'większe'} od ${w.k}, więc całe ${dobra === 'l' ? 'prawe' : 'lewe'} poddrzewo można pominąć. Idziemy w ${dobra === 'l' ? 'lewo' : 'prawo'}.`;
+    ocena(ok ? ' dobrze' : ' zle', (ok ? 'Dobrze. ' : 'Nie tędy. ') + txt);
+    krok();
+    while (kroki.length && !kroki[0].pyt && kroki[0].wynik) krok(); // wynik szukania pokazujemy od razu po ostatniej decyzji
+    (pyt ? $('#bsPyt button') : kroki.length ? $('#bsKrok') : $('#bsKlucz')).focus({ preventScroll: true });
+  }
   function klucz() {
     const t = $('#bsKlucz').value.trim();
     if (!/^\d{1,3}$/.test(t)) { $('#bsErr').textContent = 'Wpisz liczbę naturalną od 0 do 999.'; return null; }
@@ -1356,15 +1419,17 @@ const BST = (() => {
   function szukaj(k, cb) {
     const sciezka = []; let w = korzen, rodzic = null, strona = null; porownania = 0; kolejnoscTxt = '';
     if (!w) { kroki.push(() => { hl = {}; cb(null, null, null, sciezka); }); return; }
+    const wynik = (f) => Object.assign(f, { wynik: true });
+    const porownanie = () => Object.assign(() => dalej(), { pyt: { k, w, sciezka: [...sciezka] } });
     const dalej = () => {
       porownania++; sciezka.push(w); hl = { sciezka: [...sciezka], cur: w };
-      if (k === w.k) { $('#bsStatus').textContent = `${k} = ${w.k}: znalezione (porównań: ${porownania}).`; const z = w; kroki.push(() => cb(rodzic, strona, z, sciezka)); return; }
+      if (k === w.k) { $('#bsStatus').textContent = `${k} = ${w.k}: znalezione (porównań: ${porownania}).`; const z = w; kroki.push(wynik(() => cb(rodzic, strona, z, sciezka))); return; }
       const s = k < w.k ? 'l' : 'r';
       $('#bsStatus').textContent = `${k} ${k < w.k ? '<' : '>'} ${w.k} → idziemy w ${k < w.k ? 'lewo' : 'prawo'}${w[s] ? '' : ', ale tam nic nie ma'}.`;
       rodzic = w; strona = s; w = w[s];
-      kroki.push(w ? dalej : () => cb(rodzic, strona, null, sciezka));
+      kroki.push(w ? porownanie() : wynik(() => cb(rodzic, strona, null, sciezka)));
     };
-    kroki.push(dalej);
+    kroki.push(porownanie());
   }
   function wstaw() {
     const k = klucz(); if (k === null) return;
@@ -1377,8 +1442,9 @@ const BST = (() => {
       hl = { sciezka: sc, ok: [nw] };
       $('#bsStatus').textContent = rodzic ? `${k} wstawiamy jako ${strona === 'l' ? 'lewe' : 'prawe'} dziecko ${rodzic.k}. Porównań: ${porownania}.` : `Drzewo było puste: ${k} zostaje korzeniem.`;
     });
+    if (kolejka.length && kolejka[0] === k) kolejka.shift();
     $('#bsKlucz').value = '';
-    krok();
+    zacznij();
   }
   function znajdz() {
     const k = klucz(); if (k === null) return;
@@ -1387,7 +1453,7 @@ const BST = (() => {
       if (z) { hl = { sciezka: sc, ok: [z] }; $('#bsStatus').textContent = `Znalezione: ${k}. Porównań: ${porownania}.`; }
       else { hl = { sciezka: sc }; $('#bsStatus').textContent = `Brak klucza ${k}. Porównań: ${porownania}.${rodzic ? ` Przy wstawianiu trafiłby jako ${strona === 'l' ? 'lewe' : 'prawe'} dziecko ${rodzic.k}.` : ''}`; }
     });
-    krok();
+    zacznij();
   }
   function usun() {
     const k = klucz(); if (k === null) return;
@@ -1419,18 +1485,19 @@ const BST = (() => {
         kroki.push(dalej);
       }
     });
-    krok();
+    zacznij();
   }
   function wPorzadku() {
     const lista = wszystkie(korzen); if (!lista.length) return;
-    kroki = []; porownania = null; let i = 0;
+    kroki = []; porownania = null; let i = 0; ocena('', '');
+    const klucze = (w) => wszystkie(w).map((x) => x.k).join(', ');
     const nast = () => {
       hl = { ok: lista.slice(0, i + 1), cur: lista[i] };
       kolejnoscTxt = lista.map((w, j) => j < i ? `${w.k}, ` : j === i ? el('b', { text: String(w.k) }) : '').filter((x) => x !== '');
-      $('#bsStatus').textContent = `Odwiedzamy ${lista[i].k}: najpierw całe lewe poddrzewo, potem węzeł, potem prawe.`;
+      $('#bsStatus').textContent = `${lista[i].k}: ${lista[i].l ? `lewe poddrzewo gotowe (${klucze(lista[i].l)})` : 'lewego poddrzewa nie ma'}, więc wypisujemy węzeł. ${lista[i].r ? `Potem prawe poddrzewo (${klucze(lista[i].r)}).` : 'Prawego też nie ma, więc wracamy wyżej.'}`.replace(/Prawego też nie ma/, lista[i].l ? 'Prawego nie ma' : 'Prawego też nie ma');
       i++;
       if (i < lista.length) kroki.push(nast);
-      else kroki.push(() => { hl = { ok: lista }; kolejnoscTxt = [lista.map((w) => w.k).join(', ')]; $('#bsStatus').textContent = 'Klucze wyszły rosnąco — tak samo, jak stoją węzły od lewej do prawej.'; });
+      else kroki.push(() => { hl = { ok: lista }; kolejnoscTxt = [lista.map((w) => w.k).join(', ')]; $('#bsStatus').textContent = 'Klucze wyszły rosnąco, tak samo, jak stoją węzły od lewej do prawej.'; });
     };
     kroki.push(nast); krok();
   }
@@ -1442,8 +1509,13 @@ const BST = (() => {
     $('#bsKlucz').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !kroki.length) { e.preventDefault(); wstaw(); } });
     $('#bsKrok').addEventListener('click', krok);
     $('#bsKoniec').addEventListener('click', () => { let g = 0; while (kroki.length && g++ < 300) krok(); });
+    for (const b of $$('#bsPyt button')) b.addEventListener('click', () => odpowiedz(b.dataset.o));
+    $('#bsPytaj').addEventListener('change', () => { zapytaj(); rysuj(); });
     $('#bsPrzW').addEventListener('click', () => zbuduj([50, 30, 70, 20, 40, 60, 80], 'Drzewo ze slajdu „Drzewo BST”. Spróbuj znaleźć 60 i 65 albo usunąć 50.'));
-    $('#bsPrzM').addEventListener('click', () => zbuduj([8, 3, 10, 1, 6, 14, 4, 7, 13], 'Drzewo z mini-zadania. Sprawdź znajdź(7) i znajdź(5).'));
+    $('#bsPrzM').addEventListener('click', () => {
+      zbuduj([], 'Mini-zadanie: wstaw kolejno 8, 3, 10, 1, 6, 14, 4, 7, 13. Klucze wpisują się same, klikaj „Wstaw” i decyduj, dokąd idą. Na końcu sprawdź znajdź(7) i znajdź(5).');
+      kolejka = [8, 3, 10, 1, 6, 14, 4, 7, 13]; $('#bsKlucz').value = '8';
+    });
     $('#bsPrzR').addEventListener('click', () => zbuduj([20, 30, 40, 50, 60, 70, 80], 'Te same klucze co na slajdzie, ale wstawione rosnąco: drzewo jest listą.'));
     $('#bsLos').addEventListener('click', () => { const t = tasuj([...Array(99).keys()].map((x) => x + 1)).slice(0, 12); zbuduj(t, `Wstawiono kolejno: ${t.join(', ')}.`); });
     $('#bsCzysc').addEventListener('click', () => zbuduj([], 'Puste drzewo. Wstaw pierwszy klucz.'));
@@ -1482,13 +1554,32 @@ const Kolejnosc = (() => {
     $('#koHist').replaceChildren(...licz.map((c, i) => el('div', { class: a + i === min ? 'zaz' : '', style: `height: ${(100 * c) / m}%`, title: `wysokość ${a + i}: ${c} drzew` })));
     $('#koOsL').textContent = String(a); $('#koOsP').textContent = String(b);
     $('#koOpis').textContent = `${R} losowych kolejności ${liczba(n)} kluczy. Pomarańczowy słupek (jeśli widoczny) to najmniejsza możliwa wysokość ${min}. Drzewo wstawione rosnąco ma wysokość ${liczba(n - 1)} — ${ulamek((n - 1) / sr, 0)} razy więcej niż średnio przy losowej kolejności.`;
+    return sr;
   }
   function init() {
     seg($('#koN'), (w) => { n = Number(w); start(); });
     $('#koStart').addEventListener('click', start);
+    const pokaz = (x) => {
+      $('#koErr').textContent = ''; $('#koReszta').hidden = false;
+      const sr = start(), s = ulamek(sr, 1), fb = $('#koFb');
+      for (const i of ['#koTyp', '#koSpr', '#koPom']) $(i).disabled = true;
+      fb.className = 'fbline' + (x === null ? '' : Math.abs(x - sr) <= 6 ? ' dobrze' : ' zle');
+      fb.textContent = x === null ? `Średnia z 200 losowych drzew to ${s}.`
+        : Math.abs(x - sr) <= 6 ? `Blisko! Średnia z 200 losowych drzew to ${s}.`
+        : x < sr ? `Średnia wyszła ${s}. Losowy klucz rzadko dzieli resztę dokładnie na pół, więc drzewo jest wyższe od najniższego możliwego.`
+        : x <= 100 ? `Średnia wyszła ${s}. Losowe drzewo jest niższe, niż się wydaje, bo większość kluczy dzieli resztę na dwie sporej wielkości części.`
+        : `Średnia wyszła ${s}. Drzewo bliskie listy wymaga wyjątkowej kolejności, dlatego przy losowaniu prawie się nie trafia.`;
+    };
+    const spr = () => {
+      const t = parsujInt($('#koTyp').value), x = Number(t);
+      if (t === null || x < 9 || x > 999) { $('#koErr').textContent = 'Wpisz liczbę od 9 do 999.'; return; }
+      pokaz(x);
+    };
+    $('#koSpr').addEventListener('click', spr);
+    $('#koTyp').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); spr(); } });
+    $('#koPom').addEventListener('click', () => pokaz(null));
   }
-  let pierwszy = true;
-  return { init, wejscie: () => { if (pierwszy) { pierwszy = false; start(); } } };
+  return { init };
 })();
 
 /* ═════════════════════ Ćwiczenie 3: Kanarek ma skórę? ═════════════════════ */
@@ -1515,7 +1606,7 @@ const Siec = (() => {
   function start() {
     proby = [...ROZGRZEWKA.map(([w, z]) => ({ w, z, rozgrz: true })), ...tasuj(ZDANIA.map(([w, z]) => ({ w, z, rozgrz: false })))];
     nr = 0; wyniki = [];
-    $('#swIntro').hidden = true; $('#swWynik').hidden = true; $('#swProba').hidden = false;
+    $('#swIntro').hidden = true; $('#swWynik').hidden = true; $('#swCzeka').hidden = true; $('#swProba').hidden = false;
     nastepna();
   }
   function nastepna() {
@@ -1551,6 +1642,13 @@ const Siec = (() => {
     faza = 'nic';
     $('#swProba').hidden = true; $('#swWynik').hidden = false;
     const med = mediany(wyniki);
+    const zle = wyniki.filter((x) => !x.ok).length;
+    if (zle > 5 || mediana(wyniki.map((x) => x.czas)) < 200) { // klikanie bez czytania: czasów nie pokazujemy ani nie wysyłamy
+      $('#swWykres').replaceChildren(); $('#swTyt').hidden = true; $('#swCzeka').hidden = !$('#swReszta').hidden;
+      $('#swWniosek').textContent = `Błędów: ${zle} z ${wyniki.length}. Odpowiedzi były bardzo szybkie lub często błędne, więc tych czasów nie interpretujemy. Spróbuj jeszcze raz i przeczytaj każde zdanie.`;
+      return;
+    }
+    $('#swTyt').hidden = false; $('#swReszta').hidden = false;
     wykres($('#swWykres'), med);
     const bledy = wyniki.filter((x) => !x.ok).length;
     const d = (a, b) => med[a] !== undefined && med[b] !== undefined ? Math.round(med[b] - med[a]) : null;
@@ -1564,6 +1662,7 @@ const Siec = (() => {
   function init() {
     $('#swStart').addEventListener('click', start);
     $('#swJeszcze').addEventListener('click', start);
+    $('#swPomin').addEventListener('click', () => { $('#swCzeka').hidden = true; $('#swReszta').hidden = false; });
     $('#swTak').addEventListener('click', () => odp(true));
     $('#swNie').addEventListener('click', () => odp(false));
     document.addEventListener('keydown', (e) => {
@@ -1579,7 +1678,7 @@ const Siec = (() => {
       opis: (rows) => `Wyników: ${rows.length} (ok. ${Math.round(rows.length / 5)} ${odm(Math.round(rows.length / 5), 'osoba', 'osoby', 'osób')}). Słupki: mediana indywidualnych median.`,
     });
   }
-  function wyjscie() { clearTimeout(timer); if (faza === 'zdanie' || faza === 'krzyz' || faza === 'przerwa') { faza = 'nic'; $('#swProba').hidden = true; $('#swIntro').hidden = false; } panel?.stop(); }
+  function wyjscie() { clearTimeout(timer); if (faza === 'zdanie' || faza === 'krzyz' || faza === 'przerwa') { faza = 'nic'; $('#swProba').hidden = true; $('#swIntro').hidden = false; $('#swCzeka').hidden = !$('#swReszta').hidden; } panel?.stop(); }
   return { init, wejscie: () => panel?.start(), wyjscie };
 })();
 
@@ -1619,6 +1718,24 @@ const Urodziny = (() => {
     });
     $('#urTys').addEventListener('click', () => { for (let i = 0; i < 1000; i++) wyn.push(proba().n); $('#urProba').textContent = `Dołożono 1000 prób.`; rysuj(); });
     $('#urN').addEventListener('input', kalk);
+    const pokaz = (x) => {
+      $('#urErr').textContent = ''; $('#urReszta').hidden = false;
+      for (const i of ['#urTyp', '#urSpr', '#urPom']) $(i).disabled = true;
+      const dobrze = x >= 20 && x <= 26;
+      $('#urFb').className = 'fbline' + (x === null ? '' : dobrze ? ' dobrze' : ' zle');
+      $('#urFb').textContent = x === 23 ? 'Dokładnie! Próg to 23 osoby. Sprawdź to w symulacji.'
+        : x !== null && dobrze ? 'Blisko. Dokładny próg to 23.'
+        : x !== null && x >= 150 && x <= 260 ? 'Próg to tylko 23 osoby. Liczysz pewnie osoby, które mają urodziny tego samego dnia co Ty. Tu liczy się każda para, a w grupie 23 osób par jest 253.'
+        : 'Próg to 23 osoby. Sprawdź to w symulacji i policz pary.';
+    };
+    const spr = () => {
+      const t = parsujInt($('#urTyp').value), x = Number(t);
+      if (t === null || x < 2 || x > 100000) { $('#urErr').textContent = 'Wpisz liczbę osób, co najmniej 2.'; return; }
+      pokaz(x);
+    };
+    $('#urSpr').addEventListener('click', spr);
+    $('#urTyp').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); spr(); } });
+    $('#urPom').addEventListener('click', () => pokaz(null));
     rysuj(); kalk();
   }
   return { init };
@@ -1691,12 +1808,20 @@ const Hasz = (() => {
     if (!/^\d{1,3}$/.test(t)) { $('#hsErr').textContent = 'Wpisz liczbę naturalną od 0 do 999.'; return null; }
     $('#hsErr').textContent = ''; return Number(t);
   }
+  function ocena(kl = '', txt = '') { $('#hsFb').className = 'fbline' + kl; $('#hsFb').textContent = txt; }
   function wstaw(k) {
-    const r = wstawK(k, false);
+    const t = $('#hsGdzie').value.trim(), typ = t ? parsujInt(t) : null;
+    if (t && (typ === null || Number(typ) >= m)) { $('#hsErr').textContent = `Komórki mają numery od 0 do ${m - 1}.`; return false; }
+    const r = wstawK(k, false); ocena();
+    if (t && !r.juz && !r.pelna) {
+      const c = r.prob.at(-1), ok = Number(typ) === c, zaj = r.prob.slice(0, -1);
+      ocena(ok ? ' dobrze' : ' zle', `${ok ? 'Dobrze' : 'Nie'}: h(${k}) = ${r.h}${!zaj.length ? '' : zaj.length === 1 ? `, ale komórka ${zaj[0]} jest zajęta` : `, ale komórki ${zaj.join(', ')} są zajęte`}. Klucz ląduje w ${c}.`);
+    }
+    $('#hsGdzie').value = '';
     if (r.juz) { zazn = { prob: r.prob, nowy: null, znal: k }; $('#hsStatus').textContent = `${k} już jest w tablicy.`; }
     else if (r.pelna) { zazn = { prob: [], nowy: null, znal: null }; $('#hsStatus').textContent = `Tablica jest pełna (α = 1). Przy adresowaniu otwartym nie zmieścimy już nic — trzeba ją powiększyć.`; }
     else { zazn = { prob: r.prob, nowy: k, znal: null }; $('#hsStatus').textContent = r.txt; }
-    rysuj();
+    rysuj(); return true;
   }
   function przyklad(mm, t, metoda, opis) {
     m = mm; $('#hsM').value = String(mm); $('#hsMv').textContent = String(mm);
@@ -1718,8 +1843,11 @@ const Hasz = (() => {
       m = nm; $('#hsMv').textContent = String(m); $('#hsErr').textContent = ''; odbuduj(); zazn = { prob: [], nowy: null, znal: null };
       $('#hsStatus').textContent = `m = ${m}: wszystkie klucze rozmieszczone od nowa (tak robi Python, gdy powiększa tablicę).`; rysuj();
     });
-    $('#hsWstaw').addEventListener('click', () => { const k = klucz(); if (k !== null) { wstaw(k); $('#hsKlucz').value = ''; } });
-    $('#hsKlucz').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); const k = klucz(); if (k !== null) { wstaw(k); $('#hsKlucz').value = ''; } } });
+    $('#hsWstaw').addEventListener('click', () => { const k = klucz(); if (k !== null && wstaw(k)) $('#hsKlucz').value = ''; });
+    for (const pole of ['#hsKlucz', '#hsGdzie']) $(pole).addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); const k = klucz(); if (k !== null && wstaw(k)) { $('#hsKlucz').value = ''; $('#hsKlucz').focus(); } } });
+    for (const b of ['#hsZnajdz', '#hsLos', '#hsPrzS', '#hsPrzM', '#hsPrzZ', '#hsCzysc', '#hsMet']) $(b).addEventListener('click', () => ocena());
+    $('#hsM').addEventListener('input', () => ocena());
+    $('#hsPrzZ').addEventListener('click', () => { $('#hsPul').hidden = false; });
     $('#hsZnajdz').addEventListener('click', () => {
       const k = klucz(); if (k === null) return;
       const r = znajdzK(k);
@@ -1827,7 +1955,7 @@ const Melodia = (() => {
 
   /* ── Fragment z katalogu ── */
   const losowy = (z) => () => ((z = Math.imul(z ^ z >>> 15, 1 | z) + 0x6D2B79F5 | 0, (z ^ z >>> 14) >>> 0) / 4294967296);
-  function losujFr() { let u; do u = Math.floor(Math.random() * NUTY.length); while (fr && u === fr.u); fr = { u, od: Math.random() * (CZAS - 6), z: Math.floor(Math.random() * 1e9) }; widoczny = false; ukryj(); przelicz(); }
+  function losujFr() { let u; do u = Math.floor(Math.random() * NUTY.length); while (fr && u === fr.u); fr = { u, od: Math.random() * (CZAS - 6), z: Math.floor(Math.random() * 1e9) }; widoczny = false; $('#meTyt').value = ''; ukryj(); przelicz(); }
   function przelicz() {
     cisza(); const zm = $('#meZm [aria-pressed="true"]').dataset.w, r = losowy(fr.z), s = $('#meSz').value * .025; fr.y = zagraj(fr.u, fr.od / (zm === '2' ? 1.3 : 1), 5, 24000, zm === '1' ? 6 : 0, zm === '2' ? 1.3 : 1).map((v) => v * .6 + s * Math.sqrt(-2 * Math.log(1 - r())) * Math.cos(2 * Math.PI * r())); fr.zm = zm;
     $('#meSzv').textContent = s === 0 ? 'brak' : s < .12 ? 'mały' : s < .3 ? 'średni' : 'duży'; $('#meStan').textContent = widoczny ? '' : 'Fragment gotowy. Posłuchaj i odgadnij tytuł, zanim zapytasz program.'; if (widoczny) pokaz(fr.y, 24000);
@@ -1838,6 +1966,8 @@ const Melodia = (() => {
   function pokaz(y, fs) {
     const w = wynik = rozpoznaj(y, fs), a = w.o[0], mik = zrodlo === 'mik'; $('#meWyn').hidden = $('#meB').hidden = $('#meKlB').hidden = false; $('#meStan').textContent = '';
     $('#meWer').textContent = w.pewny ? `Program: „${tytul(a.u)}”, ${sekundy(a.p)}` : 'Program: nie wiem';
+    const typ = mik ? '' : $('#meTyt').value, ty = typ !== '' && Number(typ) === fr?.u, pr = w.pewny && a.u === fr?.u;
+    $('#meTy').textContent = !typ ? '' : `Ty: ${typ === '-1' ? 'nie wiem' : ty ? 'dobrze' : `„${tytul(Number(typ))}”, a to inny utwór`}. Program: ${pr ? 'dobrze' : w.pewny ? 'pomyłka' : 'nie wie'}.${ty && !pr && fr.zm !== '0' ? ' Ty korzystasz z relacji między dźwiękami, a program z ich dokładnych częstotliwości i odstępów.' : ''}`;
     const mx = Math.max(1, a.v); slupki($('#meSlup'), w.o.slice(0, 5).map((o) => ({ lab: tytul(o.u), pc: 100 * o.v / mx, tekst: String(o.v) })));
     $('#meOpis').textContent = `Fragment ma ${w.sz.length} ${odm(w.sz.length, 'szczyt', 'szczyty', 'szczytów')} i ${liczba(w.kl.length)} ${odm(w.kl.length, 'klucz', 'klucze', 'kluczy')}. `
       + (mik ? '' : `To „${NUTY[fr.u][0]}” (${NUTY[fr.u][1]}). ${w.pewny ? (a.u === fr.u ? 'Program ma rację. ' : 'Program się myli. ') : ''}${fr.zm === '1' ? 'Melodię podnieśliśmy o sześć półtonów, więc wszystkie częstotliwości są inne niż w katalogu. Trafienia są przypadkowe.' : fr.zm === '2' ? 'Melodia gra o 30% szybciej, więc odstępy między szczytami są inne niż w katalogu. ' : ''} `)
@@ -1904,7 +2034,7 @@ const Melodia = (() => {
 
   function init() {
     seg($('#meZ'), (w) => { zrodlo = w; cisza(); stopMik(); $('#meLos').hidden = w !== 'los'; $('#meMik').hidden = w !== 'mik'; ukryj(); widoczny = false; $('#meStan').textContent = ''; if (w === 'los') przelicz(); });
-    seg($('#meZm'), () => przelicz()); seg($('#meM'), (w) => { m = +w; zbuduj(); if (wynik) kluczO(); });
+    seg($('#meZm'), () => przelicz()); $('#meTyt').append(el('option', { value: '', text: 'wybierz tytuł' }), ...NUTY.map(([n], i) => el('option', { value: String(i), text: n })), el('option', { value: '-1', text: 'nie wiem' })); seg($('#meM'), (w) => { m = +w; zbuduj(); if (wynik) kluczO(); });
     $('#meSz').addEventListener('input', przelicz); $('#meNowy').addEventListener('click', losujFr); $('#meGraj').addEventListener('click', () => graj(() => fr.y, $('#meGraj'))); $('#meSpr').addEventListener('click', () => { widoczny = true; pokaz(fr.y, 24000); }); $('#meKl').addEventListener('click', () => { nrKl++; kluczO(); });
     $('#meVol').addEventListener('input', () => { $('#meVolv').textContent = $('#meVol').value + '%'; if (gra) gra.g.gain.setTargetAtTime(glosnosc(), ctx.currentTime, .02); });
     $('#meSluch').addEventListener('click', () => nagraj(6, $('#meSluch'), $('#meStan'), zMikrofonu)); $('#meDodaj').addEventListener('click', () => nagraj(10, $('#meDodaj'), $('#meDodO'), doKatalogu));
@@ -2356,6 +2486,8 @@ nawiguj();
   function podp(id) {
     const kr = kraw.filter((k) => (k.a === id && !ukryte(k.b)) || (k.b === id && !ukryte(k.a)));
     const k = kr.find((x) => x.b === id) || kr[0], out = ['Jeszcze nie. '];
+    const wsk = (W[id].wsk || []).find(([r]) => norm(q('#mpIn-' + id).value).includes(r));
+    if (wsk) return [wsk[1]];
     if (k) out.push(`Co pasuje w miejsce kropek: ${k.a === id ? '…' : nazwa(k.a)} → ${k.pod} → ${k.b === id ? '…' : nazwa(k.b)}? `);
     const gdzie = (W[id].ks || []).slice(0, 1).map((s) => mk('a', { href: `${D.ksiazka}#${s}`, text: trafione(id, D.ksT[s]) ? 'podręcznik, fragment o tym pojęciu' : `podręcznik, „${D.ksT[s]}”` })); // tytuł nie może zdradzać odpowiedzi
     if (!W[id].poza) for (const s of W[id].slajdy) gdzie.push(D.pdf ? mk('a', { href: `${D.pdf}#page=${s}`, target: '_blank', rel: 'noopener', text: `slajd ${s}` }) : `slajd ${s}`);
@@ -2435,7 +2567,7 @@ nawiguj();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(rysuj);
   }
   init();
-})({"pdf": "slajdy/W09.pdf", "slajdy": {"6": "Słownik", "7": "Implementacje, które już znamy", "9": "Drzewo BST", "10": "Szukanie i wstawianie", "11": "Przejście w porządku (inorder)", "12": "Kolejność wstawiania ma znaczenie", "14": "Mini-zadanie: zbuduj drzewo", "15": "Pamięć jako drzewo?", "17": "Adres obliczony z klucza", "18": "Kolizje są nieuniknione", "19": "Dwa sposoby na kolizje", "20": "Ile kosztuje szukanie?", "23": "BST czy haszowanie?", "24": "Podsumowanie"}, "mod": {"bst": "Ogród BST", "hasz": "Tablica z haszowaniem", "kolejnosc": "Kolejność ma znaczenie", "siec": "Kanarek ma skórę?", "urodziny": "Paradoks urodzin", "slowa": "Mapa słów", "melodia": "Rozpoznaj melodię"}, "korzen": "slownik", "puste": ["bst", "hasz", "wysokosc", "kolizje", "porzadek", "rozw"], "W": {"slownik": {"x": 500, "y": 45, "l": ["Słownik", "(klucz → wartość)"], "r": ["slownik", "dict", "klucz"], "slajdy": [6, 7], "mod": ["hasz"], "def": "Przechowuje pary (klucz, wartość): wstaw, szukaj, usuń. Lista szybko wstawia, ale wolno szuka. Posortowana tablica szybko szuka, ale wolno wstawia.", "ks": ["p6", "pb1"]}, "siec": {"x": 110, "y": 45, "l": ["Sieć semantyczna", "(Collins, Quillian)"], "r": ["siec semantyczn", "collins", "quillian", "kanarek"], "slajdy": [15], "mod": ["siec"], "def": "Pojęcia w hierarchii: kanarek → ptak → zwierzę. Weryfikacja trwa dłużej, im więcej poziomów. To model, nie BST: nie ma porządku kluczy.", "ks": ["p15"]}, "bst": {"x": 250, "y": 170, "l": ["Drzewo BST"], "r": ["bst", "drzewo poszukiwan"], "slajdy": [9, 10], "mod": ["bst"], "def": "Drzewo poszukiwań binarnych: w lewym poddrzewie klucze mniejsze, w prawym większe. Szukanie idzie jedną ścieżką od korzenia.", "ks": ["p9"]}, "hasz": {"x": 750, "y": 170, "l": ["Haszowanie"], "r": ["hasz", "hash", "mieszan"], "slajdy": [17, 20], "mod": ["hasz"], "def": "Funkcja haszująca oblicza z klucza numer komórki tablicy. Szybkie, ale nie daje porządku kluczy.", "ks": ["p17"], "nie": ["paradoks", "zla", "dobra"]}, "o1": {"x": 920, "y": 170, "l": ["Średnio O(1)"], "r": ["o 1", "staly"], "slajdy": [20, 23], "mod": ["hasz"], "def": "Przy rozsądnym zapełnieniu tablicy szukanie kosztuje średnio O(1). Gdy tablica się zapełnia, rośnie liczba kolizji i trzeba ją powiększyć.", "ks": ["p20", "pb4"], "rw": ["srednio o 1", "o 1", "stal"]}, "porzadek": {"x": 100, "y": 300, "l": ["Przejście w porządku", "→ klucze posortowane"], "r": ["porzadk", "inorder", "posortowan"], "slajdy": [11], "mod": ["bst"], "def": "Lewe poddrzewo, korzeń, prawe poddrzewo. W BST daje klucze rosnąco, czego haszowanie nie potrafi.", "ks": ["p11"], "rw": ["porzadek", "rosnac"], "nie": ["tablic", "list"]}, "wysokosc": {"x": 360, "y": 300, "l": ["Wysokość h", "(od log₂ n do n − 1)"], "r": ["wysokosc", "wysokos", "glebok"], "slajdy": [10, 12], "mod": ["kolejnosc"], "def": "Operacje w BST kosztują O(h). Drzewo zrównoważone ma h ≈ log₂ n, a wstawianie posortowanych kluczy daje „listę” o h = n − 1.", "ks": ["p10"]}, "kolejnosc": {"x": 360, "y": 430, "l": ["Kolejność", "wstawiania"], "r": ["kolejnosc"], "slajdy": [12, 14], "mod": ["kolejnosc"], "def": "Te same klucze w innej kolejności dają inne drzewo. Klucze rosnące tworzą najgorsze, zdegenerowane drzewo.", "ks": ["p12"]}, "rownowazace": {"x": 110, "y": 430, "l": ["Drzewa", "samorównoważące"], "r": ["rownowaz", "avl", "czerwono"], "slajdy": [24], "mod": ["kolejnosc"], "def": "Np. AVL lub czerwono-czarne: po wstawieniu przebudowują się tak, żeby h pozostało O(log n).", "ks": ["p12", "pb3"], "poza": true, "rw": ["samorownowaz", "zrownowaz"], "nie": ["niezrownowaz"]}, "kolizje": {"x": 650, "y": 300, "l": ["Kolizje"], "r": ["kolizj"], "slajdy": [18], "mod": ["urodziny", "hasz"], "def": "Dwa różne klucze trafiają do tej samej komórki. Gdy kluczy jest więcej niż komórek, kolizja jest pewna; w praktyce pojawia się dużo wcześniej.", "ks": ["p18"], "nie": ["brak", "paradoks"]}, "urodziny": {"x": 880, "y": 300, "l": ["Paradoks urodzin"], "r": ["urodzin"], "slajdy": [18], "mod": ["urodziny"], "def": "Wystarczą 23 osoby, by z prawdopodobieństwem ponad 1/2 dwie miały urodziny tego samego dnia. Tak samo szybko pojawiają się kolizje.", "ks": ["p18"]}, "rozw": {"x": 650, "y": 430, "l": ["Łańcuchy albo", "adresowanie otwarte"], "r": ["lancuch", "list", "adresowanie otwarte", "otwart"], "slajdy": [19], "mod": ["hasz"], "def": "Dwa sposoby: w komórce trzymamy listę elementów albo szukamy następnej wolnej komórki według ustalonej reguły.", "ks": ["p19"], "nie": ["posortow"]}, "dane": {"x": 500, "y": -80, "l": ["Liczenie, grupowanie,", "łączenie tabel"], "r": ["liczenie", "grupowan", "laczenie"], "ks": ["pb1"], "slajdy": [], "mod": [], "def": "Trzy typowe zastosowania słownika w analizie danych: Counter liczy, defaultdict(list) grupuje, a słownik z kodami osób łączy dwie tabele w czasie O(n + m) zamiast n · m.", "poza": true}, "fhasz": {"x": 800, "y": 45, "l": ["Dobra funkcja", "haszująca"], "r": ["dobra funkcja", "funkcja haszuj"], "ks": ["p17", "pb4"], "slajdy": [17], "mod": ["hasz"], "def": "Rozrzuca klucze równomiernie. Przy metodzie dzielenia wybiera się rozmiar tablicy będący liczbą pierwszą; suma kodów znaków jest zła, bo „kot” i „tok” dają ten sam wynik.", "poza": true, "nie": ["zla"]}, "bloki": {"x": 650, "y": 565, "l": ["Zlepianie bloków", "(próbkowanie liniowe)"], "r": ["zlepian", "blok"], "rw": ["liniow"], "ks": ["pb4"], "slajdy": [], "mod": [], "def": "Przy sprawdzaniu komórek po kolei zajęte miejsca tworzą bloki, a sąsiednie bloki łączą się w jeden. Przy zapełnieniu 0,9 nieudane szukanie wymaga średnio ok. 50 prób, dlatego tablicę powiększa się wcześnie.", "poza": true, "nie": ["wyszukiwan"]}, "rotacja": {"x": 110, "y": 565, "l": ["Rotacja"], "r": ["rotacj"], "ks": ["pb3"], "slajdy": [], "mod": [], "def": "Lokalna zmiana kilku wskaźników, która obniża drzewo, a zachowuje porządek kluczy. Kosztuje O(1).", "poza": true}, "avl": {"x": 380, "y": 565, "l": ["Drzewo AVL"], "r": ["avl"], "ks": ["pb3"], "slajdy": [], "mod": [], "def": "W każdym węźle wysokości poddrzew różnią się najwyżej o 1. Drzewo z 1000 kluczami ma wtedy wysokość co najwyżej 13.", "poza": true}, "odcisk": {"x": 190, "y": -80, "l": ["Odcisk nagrania", "(pary szczytów)"], "r": ["odcisk"], "ks": ["pb5"], "slajdy": [], "mod": ["melodia"], "poza": true, "def": "Klucz z pary szczytów, czyli miejsc głośniejszych od otoczenia: dwie częstotliwości i odstęp czasu między nimi. Jedno nagranie daje bardzo wiele takich kluczy, więc wystarczy, że szum oszczędzi ich część. Zwykły hasz nagrania się nie nadaje, bo zmiana jednej próbki daje zupełnie inny adres."}, "wektor": {"x": 715, "y": -80, "l": ["Wektor słowa", "(osadzenie)"], "r": ["osadzeni", "wektor slow"], "rw": ["wektor"], "ks": ["pb2"], "slajdy": [], "mod": ["slowa"], "poza": true, "def": "Lista liczb, która opisuje, w jakim otoczeniu występuje słowo. Słowa używane podobnie dostają podobne listy, więc na „mapie słów” leżą blisko siebie. Lista przejmuje też uprzedzenia obecne w tekstach."}, "uwagam": {"x": 920, "y": -80, "l": ["Uwaga modelu", "(transformer)"], "r": ["uwaga"], "rw": ["uwag", "transformer"], "ks": ["pb2"], "slajdy": [], "mod": [], "poza": true, "def": "Mechanizm, dzięki któremu wektor słowa zależy od zdania: „zamek” obok „kurtki” znaczy co innego niż obok „oblężenia”. To średnia ważona z otoczenia, a nie uwaga w sensie psychologicznym."}}, "K": [["slownik", "bst", "jako", {"e": [-14, -6]}], ["slownik", "hasz", "jako", {"e": [14, -6]}], ["siec", "bst", "hierarchią\nprzypomina", {"e": [-44, 0]}], ["hasz", "o1", "daje"], ["bst", "porzadek", "daje przez", {"e": [-34, 0]}], ["bst", "wysokosc", "kosztuje O(h);\nh to", {"e": [44, 0]}], ["kolejnosc", "wysokosc", "decyduje o"], ["rownowazace", "wysokosc", "trzymają\nh ≈ log n", {"e": [-6, 14]}], ["hasz", "kolizje", "musi obsłużyć", {"e": [-44, 0]}], ["urodziny", "kolizje", "tłumaczy\nczęstość", {"e": [0, -6]}], ["kolizje", "rozw", "rozwiązujemy\nprzez"], ["slownik", "dane", "w analizie danych\nułatwia"], ["hasz", "fhasz", "wymaga"], ["rozw", "bloki", "adresowanie otwarte\ngrozi"], ["rownowazace", "rotacja", "poprawiają\nkształt przez"], ["rownowazace", "avl", "np.", {"t": 0.55}], ["avl", "rotacja", "używa"], ["odcisk", "slownik", "jest kluczem w"], ["wektor", "slownik", "najprościej\npoliczy go"], ["uwagam", "wektor", "zmienia"]], "ksiazka": "skrypt/w09.html", "ksT": {"p6": "Słownik", "pb1": "Słowniki w pracy z danymi", "p15": "Pamięć jako drzewo?", "p9": "Drzewo BST", "p17": "Adres obliczony z klucza", "p20": "Koszt szukania", "pb4": "Dobra funkcja haszująca i koszt próbkowania liniowego", "p11": "Przejście w porządku", "p10": "Szukanie i wstawianie", "p12": "Kolejność wstawiania", "pb3": "Drzewa zrównoważone: rotacja i AVL", "p18": "Kolizje", "p19": "Dwa sposoby na kolizje", "pb5": "Droga piosenki: co to za utwór?", "pb2": "Dla chętnych: słowa jako punkty, czyli skąd program wie, że kot jest bliżej psa niż śruby"}, "widok": {"calosc": "0 -125 1000 740", "wyklad": "0 0 1000 480"}});
+})({"pdf": "slajdy/W09.pdf", "slajdy": {"6": "Słownik", "7": "Implementacje, które już znamy", "9": "Drzewo BST", "10": "Szukanie i wstawianie", "11": "Przejście w porządku (inorder)", "12": "Kolejność wstawiania ma znaczenie", "14": "Mini-zadanie: zbuduj drzewo", "15": "Pamięć jako drzewo?", "17": "Adres obliczony z klucza", "18": "Kolizje są nieuniknione", "19": "Dwa sposoby na kolizje", "20": "Ile kosztuje szukanie?", "23": "BST czy haszowanie?", "24": "Podsumowanie"}, "mod": {"bst": "Ogród BST", "hasz": "Tablica z haszowaniem", "kolejnosc": "Kolejność ma znaczenie", "siec": "Kanarek ma skórę?", "urodziny": "Paradoks urodzin", "slowa": "Mapa słów", "melodia": "Rozpoznaj melodię"}, "korzen": "slownik", "puste": ["bst", "hasz", "wysokosc", "kolizje", "porzadek", "rozw"], "W": {"slownik": {"x": 500, "y": 45, "l": ["Słownik", "(klucz → wartość)"], "r": ["slownik", "dict", "klucz"], "slajdy": [6, 7], "mod": ["hasz"], "def": "Przechowuje pary (klucz, wartość): wstaw, szukaj, usuń. Lista szybko wstawia, ale wolno szuka. Posortowana tablica szybko szuka, ale wolno wstawia.", "ks": ["p6", "pb1"]}, "siec": {"x": 110, "y": 45, "l": ["Sieć semantyczna", "(Collins, Quillian)"], "r": ["siec semantyczn", "collins", "quillian", "kanarek"], "slajdy": [15], "mod": ["siec"], "def": "Pojęcia w hierarchii: kanarek → ptak → zwierzę. Weryfikacja trwa dłużej, im więcej poziomów. To model, nie BST: nie ma porządku kluczy.", "ks": ["p15"]}, "bst": {"x": 250, "y": 170, "l": ["Drzewo BST"], "r": ["bst", "drzewo poszukiwan"], "slajdy": [9, 10], "mod": ["bst"], "def": "Drzewo poszukiwań binarnych: w lewym poddrzewie klucze mniejsze, w prawym większe. Szukanie idzie jedną ścieżką od korzenia.", "ks": ["p9"]}, "hasz": {"x": 750, "y": 170, "l": ["Haszowanie"], "r": ["hasz", "hash", "mieszan"], "slajdy": [17, 20], "mod": ["hasz"], "def": "Funkcja haszująca oblicza z klucza numer komórki tablicy. Szybkie, ale nie daje porządku kluczy.", "ks": ["p17"], "nie": ["paradoks", "zla", "dobra"]}, "o1": {"x": 920, "y": 170, "l": ["Średnio O(1)"], "r": ["o 1", "staly"], "slajdy": [20, 23], "mod": ["hasz"], "def": "Przy rozsądnym zapełnieniu tablicy szukanie kosztuje średnio O(1). Gdy tablica się zapełnia, rośnie liczba kolizji i trzeba ją powiększyć.", "ks": ["p20", "pb4"], "rw": ["srednio o 1", "o 1", "stal"]}, "porzadek": {"x": 100, "y": 300, "l": ["Przejście w porządku", "→ klucze posortowane"], "r": ["porzadk", "inorder", "posortowan"], "slajdy": [11], "mod": ["bst"], "def": "Lewe poddrzewo, korzeń, prawe poddrzewo. W BST daje klucze rosnąco, czego haszowanie nie potrafi.", "ks": ["p11"], "rw": ["porzadek", "rosnac"], "nie": ["tablic", "list"]}, "wysokosc": {"x": 360, "y": 300, "l": ["Wysokość h", "(od log₂ n do n − 1)"], "r": ["wysokosc", "wysokos", "glebok"], "slajdy": [10, 12], "mod": ["kolejnosc"], "def": "Operacje w BST kosztują O(h). Drzewo zrównoważone ma h ≈ log₂ n, a wstawianie posortowanych kluczy daje „listę” o h = n − 1.", "ks": ["p10"]}, "kolejnosc": {"x": 360, "y": 430, "l": ["Kolejność", "wstawiania"], "r": ["kolejnosc"], "slajdy": [12, 14], "mod": ["kolejnosc"], "def": "Te same klucze w innej kolejności dają inne drzewo. Klucze rosnące tworzą najgorsze, zdegenerowane drzewo.", "ks": ["p12"]}, "rownowazace": {"x": 110, "y": 430, "l": ["Drzewa", "samorównoważące"], "r": ["rownowaz", "avl", "czerwono"], "slajdy": [24], "mod": ["kolejnosc"], "def": "Np. AVL lub czerwono-czarne: po wstawieniu przebudowują się tak, żeby h pozostało O(log n).", "ks": ["p12", "pb3"], "poza": true, "rw": ["samorownowaz", "zrownowaz"], "nie": ["niezrownowaz"]}, "kolizje": {"x": 650, "y": 300, "l": ["Kolizje"], "r": ["kolizj"], "slajdy": [18], "mod": ["urodziny", "hasz"], "def": "Dwa różne klucze trafiają do tej samej komórki. Gdy kluczy jest więcej niż komórek, kolizja jest pewna; w praktyce pojawia się dużo wcześniej.", "ks": ["p18"], "nie": ["brak", "paradoks"]}, "urodziny": {"x": 880, "y": 300, "l": ["Paradoks urodzin"], "r": ["urodzin"], "slajdy": [18], "mod": ["urodziny"], "def": "Wystarczą 23 osoby, by z prawdopodobieństwem ponad 1/2 dwie miały urodziny tego samego dnia. Tak samo szybko pojawiają się kolizje.", "ks": ["p18"]}, "rozw": {"x": 650, "y": 430, "l": ["Łańcuchy albo", "adresowanie otwarte"], "r": ["lancuch", "list", "adresowanie otwarte", "otwart"], "slajdy": [19], "mod": ["hasz"], "def": "Dwa sposoby: w komórce trzymamy listę elementów albo szukamy następnej wolnej komórki według ustalonej reguły.", "ks": ["p19"], "nie": ["posortow"], "wsk": [["probkowanie", "Blisko: to odmiana adresowania otwartego. Podaj nazwę ogólną."]]}, "dane": {"x": 500, "y": -80, "l": ["Liczenie, grupowanie,", "łączenie tabel"], "r": ["liczenie", "grupowan", "laczenie"], "ks": ["pb1"], "slajdy": [], "mod": [], "def": "Trzy typowe zastosowania słownika w analizie danych: Counter liczy, defaultdict(list) grupuje, a słownik z kodami osób łączy dwie tabele w czasie O(n + m) zamiast n · m.", "poza": true}, "fhasz": {"x": 800, "y": 45, "l": ["Dobra funkcja", "haszująca"], "r": ["dobra funkcja", "funkcja haszuj"], "ks": ["p17", "pb4"], "slajdy": [17], "mod": ["hasz"], "def": "Rozrzuca klucze równomiernie. Przy metodzie dzielenia wybiera się rozmiar tablicy będący liczbą pierwszą; suma kodów znaków jest zła, bo „kot” i „tok” dają ten sam wynik.", "poza": true, "nie": ["zla"]}, "bloki": {"x": 650, "y": 565, "l": ["Zlepianie bloków", "(próbkowanie liniowe)"], "r": ["zlepian", "blok"], "rw": ["liniow"], "ks": ["pb4"], "slajdy": [], "mod": [], "def": "Przy sprawdzaniu komórek po kolei zajęte miejsca tworzą bloki, a sąsiednie bloki łączą się w jeden. Przy zapełnieniu 0,9 nieudane szukanie wymaga średnio ok. 50 prób, dlatego tablicę powiększa się wcześnie.", "poza": true, "nie": ["wyszukiwan"]}, "rotacja": {"x": 110, "y": 565, "l": ["Rotacja"], "r": ["rotacj"], "ks": ["pb3"], "slajdy": [], "mod": [], "def": "Lokalna zmiana kilku wskaźników, która obniża drzewo, a zachowuje porządek kluczy. Kosztuje O(1).", "poza": true}, "avl": {"x": 380, "y": 565, "l": ["Drzewo AVL"], "r": ["avl"], "ks": ["pb3"], "slajdy": [], "mod": [], "def": "W każdym węźle wysokości poddrzew różnią się najwyżej o 1. Drzewo z 1000 kluczami ma wtedy wysokość co najwyżej 13.", "poza": true}, "odcisk": {"x": 190, "y": -80, "l": ["Odcisk nagrania", "(pary szczytów)"], "r": ["odcisk"], "ks": ["pb5"], "slajdy": [], "mod": ["melodia"], "poza": true, "def": "Klucz z pary szczytów, czyli miejsc głośniejszych od otoczenia: dwie częstotliwości i odstęp czasu między nimi. Jedno nagranie daje bardzo wiele takich kluczy, więc wystarczy, że szum oszczędzi ich część. Zwykły hasz nagrania się nie nadaje, bo zmiana jednej próbki daje zupełnie inny adres."}, "wektor": {"x": 715, "y": -80, "l": ["Wektor słowa", "(osadzenie)"], "r": ["osadzeni", "wektor slow"], "rw": ["wektor"], "ks": ["pb2"], "slajdy": [], "mod": ["slowa"], "poza": true, "def": "Lista liczb, która opisuje, w jakim otoczeniu występuje słowo. Słowa używane podobnie dostają podobne listy, więc na „mapie słów” leżą blisko siebie. Lista przejmuje też uprzedzenia obecne w tekstach."}, "uwagam": {"x": 920, "y": -80, "l": ["Uwaga modelu", "(transformer)"], "r": ["uwaga"], "rw": ["uwag", "transformer"], "ks": ["pb2"], "slajdy": [], "mod": [], "poza": true, "def": "Mechanizm, dzięki któremu wektor słowa zależy od zdania: „zamek” obok „kurtki” znaczy co innego niż obok „oblężenia”. To średnia ważona z otoczenia, a nie uwaga w sensie psychologicznym."}}, "K": [["slownik", "bst", "jako", {"e": [-14, -6]}], ["slownik", "hasz", "jako", {"e": [14, -6]}], ["siec", "bst", "hierarchią\nprzypomina", {"e": [-44, 0]}], ["hasz", "o1", "daje"], ["bst", "porzadek", "daje przez", {"e": [-34, 0]}], ["bst", "wysokosc", "kosztuje O(h);\nh to", {"e": [44, 0]}], ["kolejnosc", "wysokosc", "decyduje o"], ["rownowazace", "wysokosc", "trzymają\nh ≈ log n", {"e": [-6, 14]}], ["hasz", "kolizje", "musi obsłużyć", {"e": [-44, 0]}], ["urodziny", "kolizje", "tłumaczy\nczęstość", {"e": [0, -6]}], ["kolizje", "rozw", "rozwiązujemy\nprzez"], ["slownik", "dane", "w analizie danych\nułatwia"], ["hasz", "fhasz", "wymaga"], ["rozw", "bloki", "adresowanie otwarte\ngrozi"], ["rownowazace", "rotacja", "poprawiają\nkształt przez"], ["rownowazace", "avl", "np.", {"t": 0.55}], ["avl", "rotacja", "używa"], ["odcisk", "slownik", "jest kluczem w"], ["wektor", "slownik", "najprościej\npoliczy go"], ["uwagam", "wektor", "zmienia"]], "ksiazka": "skrypt/w09.html", "ksT": {"p6": "Słownik", "pb1": "Słowniki w pracy z danymi", "p15": "Pamięć jako drzewo?", "p9": "Drzewo BST", "p17": "Adres obliczony z klucza", "p20": "Koszt szukania", "pb4": "Dobra funkcja haszująca i koszt próbkowania liniowego", "p11": "Przejście w porządku", "p10": "Szukanie i wstawianie", "p12": "Kolejność wstawiania", "pb3": "Drzewa zrównoważone: rotacja i AVL", "p18": "Kolizje", "p19": "Dwa sposoby na kolizje", "pb5": "Droga piosenki: co to za utwór?", "pb2": "Dla chętnych: słowa jako punkty, czyli skąd program wie, że kot jest bliżej psa niż śruby"}, "widok": {"calosc": "0 -125 1000 740", "wyklad": "0 0 1000 480"}});
 </script>
 </body>
 </html>
