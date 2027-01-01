@@ -144,7 +144,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible, button:focus-
 .hbar .track { position: relative; height: 22px; }
 .hbar .fill { position: absolute; left: 0; top: 3px; height: 16px; background: var(--s1); border-radius: 0 4px 4px 0; min-width: 2px; }
 .hbar .val { position: absolute; top: 0; font-size: .86rem; font-variant-numeric: tabular-nums; color: var(--text); white-space: nowrap; line-height: 22px; }
-@media (max-width: 560px) { .hbar { grid-template-columns: 1fr; gap: 2px; } }
+@media (max-width: 560px) { .hbar { grid-template-columns: 1fr; gap: 2px; } #tsSlupki .track { height: auto; padding-top: 22px; } #tsSlupki .val { position: static; display: block; white-space: normal; } }
 
 /* Tabela */
 table.t { border-collapse: collapse; width: 100%; font-size: .90rem; }
@@ -649,8 +649,9 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
     <div class="scroll-x"><table class="t" id="plZad"></table></div>
     <div class="row" style="margin-top: 8px">
       <button type="button" class="btn ghost small" id="plDodaj">+ zadanie</button>
-      <span class="small muted">Czas pracy w ms (1–20). Priorytet: 1 = najważniejsze.</span>
+      <span class="small muted">Czas pracy w ms (1–20). Priorytet (1–20): większa liczba = ważniejsze zadanie.</span>
     </div>
+    <p class="err" id="plErr" role="status"></p>
     <div class="row" style="margin-top: 12px; gap: 18px">
       <span class="row"><label for="plQ">kwant q =</label><input type="range" id="plQ" min="1" max="10" value="2"><span class="mono" id="plQv">2</span></span>
       <span class="row"><label for="plC">koszt przełączenia c =</label><input type="range" id="plC" min="0" max="3" value="0"><span class="mono" id="plCv">0</span><span class="small muted">ms</span></span>
@@ -681,10 +682,10 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 
   <div class="card">
     <h3>Zagłodzenie i starzenie</h3>
-    <p class="small muted">Długie zadanie D (6 ms, priorytet 5) czeka od chwili 0. Co jakiś czas przychodzi nowe pilne zadanie (2 ms, priorytet 1). Reguła priorytetowa bez wywłaszczania: procesor dostaje zadanie o najlepszym priorytecie, przy remisie — to, które czeka dłużej.</p>
+    <p class="small muted">Długie zadanie D (6 ms, priorytet 1) czeka od chwili 0. Co jakiś czas przychodzi nowe pilne zadanie (2 ms, priorytet 5). Reguła priorytetowa bez wywłaszczania: procesor dostaje zadanie o najwyższym priorytecie, przy remisie — to, które czeka dłużej.</p>
     <div class="row" style="gap: 18px">
       <span class="row"><label for="agK">pilne zadanie co</label><input type="range" id="agK" min="2" max="6" value="2"><span class="mono" id="agKv">2</span><span class="small muted">ms</span></span>
-      <span class="row"><span class="small muted" id="agLab">starzenie:</span><span class="seg" id="agTryb" role="group" aria-labelledby="agLab"><button type="button" data-a="0" aria-pressed="true">wyłączone</button><button type="button" data-a="1" aria-pressed="false">włączone</button></span><span class="small muted">co 4 ms czekania priorytet o 1 lepszy</span></span>
+      <span class="row"><span class="small muted" id="agLab">starzenie:</span><span class="seg" id="agTryb" role="group" aria-labelledby="agLab"><button type="button" data-a="0" aria-pressed="true">wyłączone</button><button type="button" data-a="1" aria-pressed="false">włączone</button></span><span class="small muted">co 4 ms czekania priorytet o 1 wyższy</span></span>
     </div>
     <div id="agGantt"></div>
     <div class="stats" id="agStaty"></div>
@@ -708,7 +709,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
       </li>
       <li>W karcie „Zagłodzenie i starzenie” ustaw pilne zadanie co 2 ms. Kiedy D dostaje procesor bez starzenia, a kiedy ze starzeniem? Co starzenie kosztuje pilne zadania? Starzenie to sprzężenie zwrotne: co jest tu skutkiem, a co przyczyną?
         <details class="odp"><summary>Wskazówka</summary><div>Porównaj wykres dla trybu „wyłączone” i „włączone”, a potem przeczytaj opis pod wykresem.</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Bez starzenia D nie dostaje procesora wcale (w 40 ms symulacji), bo zawsze czeka jakieś pilne zadanie z lepszym priorytetem. Ze starzeniem dostaje go w chwili 16, a najdłuższe czekanie pilnego zadania rośnie z 0 do 6 ms. Przyczyną jest czas czekania D, a skutkiem poprawa jego priorytetu. Lepszy priorytet daje procesor, a to kończy czekanie, więc pętla się równoważy.</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Bez starzenia D nie dostaje procesora wcale (w 40 ms symulacji), bo zawsze czeka jakieś pilne zadanie z wyższym priorytetem. Ze starzeniem dostaje go w chwili 16, a najdłuższe czekanie pilnego zadania rośnie z 0 do 6 ms. Przyczyną jest czas czekania D, a skutkiem wzrost jego priorytetu. Wyższy priorytet daje procesor, a to kończy czekanie, więc pętla się równoważy.</div></details>
       </li>
     </ol>
   </div>
@@ -833,7 +834,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
     <ol>
       <li>Wpisz ten sam adres dla procesu A i B. Dlaczego adresy fizyczne są różne i co to daje?
         <details class="odp"><summary>Wskazówka</summary><div>Porównaj kolumnę „ramka w RAM” w tablicach stron procesu A i B.</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Każdy proces ma własną tablicę stron, więc ten sam numer strony wskazuje inną ramkę w RAM. Np. 0x00403A7C to w A adres fizyczny 0x00590A7C, a w B 0x01273A7C. Dzięki temu procesy nie widzą i nie psują nawzajem swojej pamięci, a każdy program może używać tych samych adresów, nie wiedząc o innych.</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Każdy proces ma własną tablicę stron, więc ten sam numer strony wskazuje inną ramkę w RAM. Np. 0x00403A7C to w A adres fizyczny 0x002B1A7C, a w B 0x005E0A7C. Dzięki temu procesy nie widzą i nie psują nawzajem swojej pamięci, a każdy program może używać tych samych adresów, nie wiedząc o innych.</div></details>
       </li>
       <li>Przy stronach 4 KiB przesunięcie to dokładnie trzy ostatnie cyfry szesnastkowe. Dlaczego? Co się zmienia przy stronach 1 KiB?
         <details class="odp"><summary>Wskazówka</summary><div>4 KiB = 2¹² bajtów, a jedna cyfra szesnastkowa to 4 bity.</div></details>
@@ -845,7 +846,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
       </li>
       <li>Strona „na dysku” nie jest błędem programu. Kto i jak naprawia tę sytuację? Dlaczego program tego nie zauważa — poza czasem?
         <details class="odp"><summary>Wskazówka</summary><div>Co robi procesor, gdy w tablicy stron zamiast ramki jest „na dysku”?</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>To błąd strony (page fault). Procesor przerywa program i oddaje sterowanie systemowi operacyjnemu. System wczytuje stronę z dysku do wolnej ramki, wpisuje ją do tablicy stron i wznawia program od tego samego rozkazu. Program widzi tylko, że ten jeden dostęp do pamięci trwał bardzo długo.</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>To brak strony (page fault). Procesor przerywa program i oddaje sterowanie systemowi operacyjnemu. System wczytuje stronę z dysku do wolnej ramki, wpisuje ją do tablicy stron i wznawia program od tego samego rozkazu. Program widzi tylko, że ten jeden dostęp do pamięci trwał bardzo długo.</div></details>
       </li>
     </ol>
   </div>
@@ -1411,8 +1412,8 @@ const Stany = (() => {
 /* ═════════════════════ Ćwiczenie 2: planista ═════════════════════ */
 const Planista = (() => {
   const PRZYK = [
-    { n: 'Slajd: P1–P4', z: [['P1', 8, 3], ['P2', 4, 1], ['P3', 1, 2], ['P4', 2, 4]] },
-    { n: 'Konwój: długie na początku', z: [['D', 12, 2], ['a', 1, 1], ['b', 1, 1], ['c', 1, 1], ['d', 1, 1]] },
+    { n: 'Slajd: P1–P4', z: [['P1', 8, 3], ['P2', 4, 5], ['P3', 1, 4], ['P4', 2, 2]] },
+    { n: 'Konwój: długie na początku', z: [['D', 12, 4], ['a', 1, 5], ['b', 1, 5], ['c', 1, 5], ['d', 1, 5]] },
     { n: 'Równe zadania', z: [['A', 4, 1], ['B', 4, 1], ['C', 4, 1]] },
   ];
   let zad = [], q = 2, c = 0, uk = [];
@@ -1435,7 +1436,7 @@ const Planista = (() => {
     } else {
       let ord = idx;
       if (alg === 'sjf') ord = [...idx].sort((a, b) => Z[a].t - Z[b].t || a - b);
-      if (alg === 'prio') ord = [...idx].sort((a, b) => Z[a].p - Z[b].p || a - b);
+      if (alg === 'prio') ord = [...idx].sort((a, b) => Z[b].p - Z[a].p || a - b);
       if (Array.isArray(alg)) ord = alg;
       for (const i of ord) { uruchom(i, Z[i].t); kon[i] = t; }
     }
@@ -1468,9 +1469,15 @@ const Planista = (() => {
         if (typ === 'number') { e.min = '1'; e.max = '20'; }
         e.addEventListener('input', () => {
           if (pole === 'n') z.n = e.value.trim().slice(0, 4) || `Z${i + 1}`;
-          else { const v = Math.round(+e.value); if (v >= 1 && v <= 20) z[pole] = v; else return; }
+          else {
+            const v = +e.value, dobre = Number.isInteger(v) && v >= 1 && v <= 20;
+            $('#plErr').textContent = dobre ? '' : `Wpisz liczbę całkowitą od 1 do 20. Wykres używa poprzedniej wartości: ${z[pole]}.`;
+            if (!dobre) return;
+            z[pole] = v;
+          }
           uk = []; przelicz();
         });
+        if (pole !== 'n') e.addEventListener('change', () => { e.value = String(z[pole]); });
         return e;
       };
       const usun = el('button', { type: 'button', class: 'btn ghost small', text: 'usuń', 'aria-label': `usuń zadanie ${z.n}` });
@@ -1520,17 +1527,17 @@ const Planista = (() => {
       else { fb.className = 'fbline zle'; fb.textContent = `Średnie czekanie ${sredniaU(w, zad.length)}, a SJF daje ${sredniaU(ws, zad.length)}. Spróbuj inaczej: kto czeka na długie zadanie postawione wcześnie?`; }
     }
   }
-  function ustaw(p) { zad = p.z.map(([n, t, pr]) => ({ n, t, p: pr })); uk = []; rysujZad(); przelicz(); }
-  /** Zagłodzenie: D (6 ms, prio 5) od chwili 0, pilne (2 ms, prio 1) co k ms; bez wywłaszczania; starzenie: co 4 ms czekania priorytet o 1 lepszy. */
+  function ustaw(p) { $('#plErr').textContent = ''; zad = p.z.map(([n, t, pr]) => ({ n, t, p: pr })); uk = []; rysujZad(); przelicz(); }
+  /** Zagłodzenie: D (6 ms, prio 1) od chwili 0, pilne (2 ms, prio 5) co k ms; bez wywłaszczania; starzenie: co 4 ms czekania priorytet o 1 wyższy, najwyżej 5. */
   function glodzenie(k, starzenie, H = 40) {
-    const Z = [{ n: 'D', przy: 0, t: 6, p: 5 }];
-    for (let a = 0, i = 1; a < H; a += k, i++) Z.push({ n: 'p' + i, przy: a, t: 2, p: 1 });
+    const Z = [{ n: 'D', przy: 0, t: 6, p: 1 }];
+    for (let a = 0, i = 1; a < H; a += k, i++) Z.push({ n: 'p' + i, przy: a, t: 2, p: 5 });
     const kon = {}, start = {}, seg = []; let t = 0;
-    const ef = (i) => (starzenie ? Math.max(1, Z[i].p - Math.floor((t - Z[i].przy) / 4)) : Z[i].p);
+    const ef = (i) => (starzenie ? Math.min(5, Z[i].p + Math.floor((t - Z[i].przy) / 4)) : Z[i].p);
     while (t < H) {
       const got = Z.map((_, i) => i).filter((i) => Z[i].przy <= t && kon[i] === undefined);
       if (!got.length) { const nast = Z.filter((z, i) => kon[i] === undefined).map((z) => z.przy); if (!nast.length) break; t = Math.min(...nast); continue; }
-      got.sort((a, b) => ef(a) - ef(b) || Z[a].przy - Z[b].przy || a - b);
+      got.sort((a, b) => ef(b) - ef(a) || Z[a].przy - Z[b].przy || a - b);
       const i = got[0]; start[i] = t; seg.push({ p: i, s: t, e: t + Z[i].t }); t += Z[i].t; kon[i] = t;
     }
     const pilne = Z.map((_, i) => i).filter((i) => i > 0 && start[i] !== undefined);
@@ -1553,9 +1560,10 @@ const Planista = (() => {
     stat('D dostaje procesor', r.startD === undefined ? `nie w ${T} ms` : `w chwili ${r.startD}`);
     stat('najdłuższe czekanie pilnego', `${r.maxCz} ms`);
     let op;
-    if (r.startD === undefined) op = 'Pilne zadania przychodzą tak często, że zawsze któreś czeka, a ma lepszy priorytet niż D. D jest zagłodzone: czeka bez końca, choć nic nie jest „zepsute”.';
-    else if (agS) op = 'Im dłużej D czeka, tym lepszy ma priorytet, aż w końcu wyprzedza pilne zadania. To sprzężenie zwrotne równoważące. Cena: pilne zadania czekają dłużej.';
-    else op = 'Między pilnymi zadaniami zostają przerwy, więc D w końcu dostaje procesor. Zagłodzenie grozi wtedy, gdy zadania o lepszym priorytecie zajmują procesor bez przerwy.';
+    if (r.startD === undefined) op = 'Pilne zadania przychodzą tak często, że zawsze któreś czeka, a ma wyższy priorytet niż D. D jest zagłodzone: czeka bez końca, choć nic nie jest „zepsute”.';
+    else if (agS && glodzenie(agK, false).startD === r.startD) op = `Tu starzenie niczego nie zmienia: między pilnymi zadaniami jest przerwa, więc D i tak dostaje procesor w chwili ${r.startD}. Ustaw pilne zadanie co 2 ms, żeby zobaczyć różnicę.`;
+    else if (agS) op = 'Im dłużej D czeka, tym wyższy ma priorytet, aż w końcu wyprzedza pilne zadania. To sprzężenie zwrotne równoważące. Cena: pilne zadania czekają dłużej.';
+    else op = 'Między pilnymi zadaniami zostają przerwy, więc D w końcu dostaje procesor. Zagłodzenie grozi wtedy, gdy zadania o wyższym priorytecie zajmują procesor bez przerwy.';
     $('#agOpis').textContent = op;
   }
   function init() {
@@ -1710,6 +1718,8 @@ const Pamiec = (() => {
         T.push({ s, ramka: f, upr, region: nazwa, dysk: false });
       }
     }
+    // strona ze slajdu ma te same ramki co w tabeli w podręczniku
+    if (b === 12) T.find((x) => x.s === 0x403).ramka = pr === 'A' ? 0x2B1 : 0x5E0;
     // jedna strona danych „na dysku”
     const d = T.filter((x) => x.region === 'dane'); if (d.length > 1) d[d.length - 1].dysk = true;
     return T;
@@ -1746,7 +1756,7 @@ const Pamiec = (() => {
       const nx = dost === 'x' ? ' To działanie bitu NX: strony z danymi nie wolno wykonywać, więc dane wstrzyknięte przez atakującego (W5) nie zostaną uruchomione jak rozkazy.' : dost === 'w' ? ' Kod programu jest tylko do odczytu i wykonania: program nie może przypadkiem (ani celowo) nadpisać własnych rozkazów.' : '';
       box('bad', 'Błąd ochrony: brak uprawnienia', rozklad, linia(`Strona należy do regionu „${r.region}” z uprawnieniami ${r.upr}, a proces próbuje: ${DOST[dost]}.${nx} System kończy proces.`)); return;
     }
-    if (r.dysk) { box('warn', 'Błąd strony (page fault) — to nie jest błąd programu', rozklad, linia('Strona jest w tablicy, ale leży na dysku (w pliku wymiany). System wstrzymuje proces (stan „oczekujący”), wczytuje stronę do wolnej ramki, poprawia tablicę i powtarza dostęp. Program niczego nie zauważa — poza tym, że ten dostęp trwał tysiące razy dłużej.')); return; }
+    if (r.dysk) { box('warn', 'Brak strony (page fault): to nie jest błąd programu', rozklad, linia('Strona jest w tablicy, ale leży na dysku (w pliku wymiany). System wstrzymuje proces (stan „oczekujący”), wczytuje stronę do wolnej ramki, poprawia tablicę i powtarza dostęp. Program niczego nie zauważa — poza tym, że ten dostęp trwał setki albo tysiące razy dłużej.')); return; }
     const fiz = r.ramka * 2 ** bity + off;
     box('ok', `Dostęp dozwolony: ${DOST[dost]}`, rozklad,
       el('p', { class: 'mono', text: `adres fizyczny = ${hx(r.ramka, 4)} × ${2 ** (bity - 10)} KiB + ${hx(off, cyfrP)} = ${hx(fiz, 8)}` }),
@@ -1773,7 +1783,10 @@ const Pamiec = (() => {
     if (s === null || p === null) { fb.className = 'fbline zle'; fb.textContent = 'Wpisz obie liczby szesnastkowo.'; return; }
     if (s === Z.s && p === Z.p) { Z.zal = true; ok++; $('#pzIleOk').textContent = ok; fb.className = 'fbline dobrze'; fb.textContent = `Dobrze: strona ${hx(Z.s, 5)}, przesunięcie ${hx(Z.p, 3)}.`; hn.textContent = 'Wpisz ten adres w kalkulator powyżej, żeby zobaczyć adres fizyczny.'; return; }
     Z.proby++; fb.className = 'fbline zle'; fb.textContent = 'Jeszcze nie.';
-    if (p === Z.a % 256 || p === Z.a % 65536) { fb.classList.add('pul'); hn.textContent = 'Pułapka: strona ma 4 KiB = 2¹² B, więc przesunięcie to 12 bitów = dokładnie 3 ostatnie cyfry szesnastkowe.'; }
+    const dP = p === Z.p, dS = s === Z.s;
+    if (dS) fb.textContent = 'Numer strony jest dobry. Popraw przesunięcie.';
+    if (dP) fb.textContent = 'Przesunięcie jest dobre. Popraw numer strony.';
+    if (!dP && (p === Z.a % 256 || p === Z.a % 65536)) { fb.classList.add('pul'); hn.textContent = 'Pułapka: strona ma 4 KiB = 2¹² B, więc przesunięcie to 12 bitów = dokładnie 3 ostatnie cyfry szesnastkowe.'; }
     else if (s === Z.a) { fb.classList.add('pul'); hn.textContent = 'Pułapka: to cały adres. Numer strony to adres bez 3 ostatnich cyfr szesnastkowych.'; }
     else if (s === Math.floor(Z.a / 256) || s === Math.floor(Z.a / 65536)) { fb.classList.add('pul'); hn.textContent = 'Pułapka: odcinasz złą liczbę cyfr: 12 bitów przesunięcia to 3 cyfry szesnastkowe.'; }
     else hn.textContent = Z.proby >= 2 ? `Odpowiedź: strona ${hx(Z.s, 5)}, przesunięcie ${hx(Z.p, 3)}.` : 'Podziel adres: wszystko poza 3 ostatnimi cyframi szesnastkowymi to numer strony.';
@@ -1821,7 +1834,7 @@ const Architektury = (() => {
 /* ═════════════════════ Ćwiczenie 6: wirtualizacja ═════════════════════ */
 const Wirtualizacja = (() => {
   function warstwy() {
-    const n = +$('#wzN').value; $('#wzNv').textContent = n; const win = $('#wzWin').checked && n >= 2;
+    const n = +$('#wzN').value; $('#wzNv').textContent = n; $('#wzWin').disabled = n < 2; const win = $('#wzWin').checked && n >= 2;
     const app = (i) => String.fromCharCode(65 + i);
     const rz = (...w) => el('div', { class: 'rz' }, ...w);
     const w = (kl, t) => el('div', { class: 'w ' + kl, text: t });
@@ -2239,15 +2252,19 @@ nawiguj();
       return mk('label', { class: 'field', for: 'mpIn-' + id }, mk('span', { text: `Pole ${i + 1}` }), inp, mk('span', { class: 'pod', id: 'mpPod-' + id }));
     }));
   }
+  // tylko: wzorce samej mapy (r steruje też odnośnikami w podręczniku), nie: odpowiedzi odrzucane, wsk: własne podpowiedzi
   function trafione(id, txt) {
     const t = norm(txt);
     if (!t) return false;
-    return [...W[id].r, ...(W[id].rw || [])].some((r) => r.length <= 3 ? t.split(' ').includes(r) : t.includes(r));
+    if ((W[id].nie || []).some((r) => new RegExp(r).test(t))) return false;
+    return (W[id].tylko || [...W[id].r, ...(W[id].rw || [])]).some((r) => new RegExp('\\b' + r + (r.split(' ').pop().length <= 3 ? '\\b' : '')).test(t));
   }
   // podpowiedź: zdanie z mapy do uzupełnienia, potem miejsce w podręczniku i na slajdach
   function podp(id) {
     const kr = kraw.filter((k) => (k.a === id && !ukryte(k.b)) || (k.b === id && !ukryte(k.a)));
     const k = kr.find((x) => x.b === id) || kr[0], out = ['Jeszcze nie. '];
+    const wsk = (W[id].wsk || []).find(([r]) => norm(q('#mpIn-' + id).value).includes(r));
+    if (wsk) return [wsk[1]];
     if (k) out.push(`Co pasuje w miejsce kropek: ${k.a === id ? '…' : nazwa(k.a)} → ${k.pod} → ${k.b === id ? '…' : nazwa(k.b)}? `);
     const gdzie = (W[id].ks || []).slice(0, 1).map((s) => mk('a', { href: `${D.ksiazka}#${s}`, text: trafione(id, D.ksT[s]) ? 'podręcznik, fragment o tym pojęciu' : `podręcznik, „${D.ksT[s]}”` })); // tytuł nie może zdradzać odpowiedzi
     if (!W[id].poza) for (const s of W[id].slajdy) gdzie.push(D.pdf ? mk('a', { href: `${D.pdf}#page=${s}`, target: '_blank', rel: 'noopener', text: `slajd ${s}` }) : `slajd ${s}`);
@@ -2327,7 +2344,7 @@ nawiguj();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(rysuj);
   }
   init();
-})({"pdf": "slajdy/W11.pdf", "slajdy": {"6": "System operacyjny: pośrednik", "7": "Wywołanie systemowe: program prosi jądro", "8": "Systemy według przeznaczenia", "11": "Program a proces", "12": "Stany procesu", "13": "Przełączanie kontekstu: iluzja równoczesności", "14": "Planista: kto następny?", "15": "Przykład: cztery zadania, trzy reguły", "16": "Przełączanie się między zadaniami u ludzi", "19": "Pamięć wirtualna", "20": "Ochrona: izolacja, uprawnienia, bit NX", "22": "Klient–serwer i peer-to-peer", "23": "Architektura trójwarstwowa", "24": "Monolit czy mikroserwisy?", "26": "Maszyna wirtualna: komputer w komputerze", "27": "Kontener: osobne „mieszkanie” w tym samym bloku", "28": "Maszyna wirtualna a kontener", "29": "Maszyna wirtualna czy kontener?", "30": "Chmura obliczeniowa", "31": "Częste błędy o chmurze"}, "mod": {"architektury": "Gdzie to działa?", "pamiec": "Pamięć wirtualna", "planista": "Planista procesora", "przelaczanie": "Przełączanie zadań u ludzi", "stany": "Stany procesu", "wirtualizacja": "Maszyna wirtualna, kontener, chmura"}, "korzen": "so", "puste": ["proces", "planista", "pw", "przelaczanie", "kontener", "chmura"], "W": {"so": {"x": 300, "y": 45, "l": ["System operacyjny"], "r": ["system operacyjn", "jadro", "os"], "slajdy": [6, 8], "mod": ["stany"], "def": "Pośrednik między programami a sprzętem: zarządza procesorem, pamięcią, plikami i urządzeniami. Jego rdzeń to jądro.", "ks": ["p6"]}, "wywolania": {"x": 90, "y": 45, "l": ["Wywołanie", "systemowe"], "r": ["wywolanie systemow", "syscall", "wywolan"], "slajdy": [7], "mod": [], "def": "Program prosi jądro o usługę, np. odczyt pliku. Procesor przechodzi wtedy w tryb jądra, a potem wraca do programu.", "ks": ["p7"]}, "proces": {"x": 110, "y": 170, "l": ["Proces", "(program w ruchu)"], "r": ["proces"], "slajdy": [11], "mod": ["stany"], "def": "Wykonujący się program z własną pamięcią, rejestrami i stanem. Jeden program może działać jako wiele procesów.", "ks": ["p11"]}, "planista": {"x": 300, "y": 170, "l": ["Planista", "procesora"], "r": ["planist", "scheduler"], "slajdy": [14, 15], "mod": ["planista"], "def": "Decyduje, który gotowy proces dostanie procesor i na jak długo.", "ks": ["p14"]}, "pw": {"x": 480, "y": 170, "l": ["Pamięć wirtualna"], "r": ["wirtualn", "pamiec"], "slajdy": [19, 20], "mod": ["pamiec"], "def": "Każdy proces widzi własną przestrzeń adresów, a system tłumaczy je na adresy fizyczne. Dzięki temu procesy są od siebie odizolowane.", "ks": ["p19", "pb4"]}, "vm": {"x": 670, "y": 170, "l": ["Maszyna wirtualna", "(cały komputer)"], "r": ["maszyna wirtualn", "vm"], "slajdy": [26, 28, 29], "mod": ["wirtualizacja"], "def": "Program udający cały komputer, na którym działa osobny system operacyjny. Mocna izolacja, ale duży narzut.", "ks": ["p26"]}, "kontener": {"x": 915, "y": 170, "l": ["Kontener"], "r": ["kontener", "docker"], "slajdy": [27, 28, 29], "mod": ["wirtualizacja"], "def": "Odizolowana grupa procesów, która współdzieli jądro systemu gospodarza. Lżejszy i szybciej startuje niż maszyna wirtualna.", "ks": ["p27"]}, "stany": {"x": 100, "y": 300, "l": ["Stany procesu"], "r": ["stan"], "slajdy": [12], "mod": ["stany"], "def": "Nowy, gotowy, wykonywany, oczekujący, zakończony. Na jednym rdzeniu tylko jeden proces naraz jest wykonywany.", "ks": ["p12"]}, "przelaczanie": {"x": 300, "y": 300, "l": ["Przełączanie", "kontekstu"], "r": ["przelaczan", "kontekst"], "slajdy": [13], "mod": ["stany", "planista"], "def": "Zapis rejestrów jednego procesu i wczytanie drugiego. Tysiące razy na sekundę dają iluzję równoczesności, ale każde przełączenie kosztuje.", "ks": ["p13"]}, "reguly": {"x": 500, "y": 300, "l": ["Reguły: FCFS, SJF,", "rotacyjna, priorytety"], "r": ["fcfs", "sjf", "rotacyjn", "priorytet", "regul"], "slajdy": [14, 15], "mod": ["planista"], "def": "Każda reguła to inny kompromis: średni czas oczekiwania, sprawiedliwość, szybkość reakcji. Starzenie priorytetów chroni przed zagłodzeniem.", "ks": ["p14", "pb1"]}, "ludzie": {"x": 300, "y": 430, "l": ["Przełączanie zadań", "u ludzi"], "r": ["ludz", "czlowiek", "zadan"], "slajdy": [16], "mod": ["przelaczanie"], "def": "Po zmianie zadania reagujemy wolniej i mniej trafnie niż po jego powtórzeniu. To tylko analogia: wspólna lekcja to, że przełączanie nie jest darmowe.", "ks": ["p16"]}, "chmura": {"x": 790, "y": 300, "l": ["Chmura", "(IaaS, PaaS, SaaS)"], "r": ["chmur", "iaas", "paas", "saas", "cloud"], "slajdy": [30, 31], "mod": ["wirtualizacja"], "def": "Zasoby obliczeniowe udostępniane na żądanie przez sieć: sama infrastruktura, platforma albo gotowa aplikacja.", "ks": ["p30", "pb6"]}, "arch": {"x": 790, "y": 430, "l": ["Architektury: klient–serwer,", "P2P, warstwy, mikroserwisy"], "r": ["architektur", "klient", "serwer", "p2p", "mikroserwis", "warstw"], "slajdy": [22, 23, 24], "mod": ["architektury"], "def": "Sposoby podziału systemu na części, które komunikują się przez sieć. Każda architektura to inny kompromis.", "ks": ["p22", "pb6"]}, "wywl": {"x": 510, "y": 430, "l": ["Wywłaszczanie"], "r": ["wywlaszcz"], "ks": ["pb1"], "slajdy": [], "mod": ["planista"], "def": "Planista może przerwać działające zadanie, np. gdy minie kwant albo przyjdzie ważniejsze. W przykładzie z podręcznika skraca to średnie oczekiwanie z 4 do 3 ms.", "poza": true}, "glod": {"x": 300, "y": 565, "l": ["Zagłodzenie", "(lek: starzenie)"], "r": ["zaglodz", "starzen"], "ks": ["p14", "pb1"], "slajdy": [14], "mod": [], "def": "Zadanie o niskim priorytecie może nigdy nie dostać procesora. Starzenie temu zapobiega: priorytet rośnie z czasem oczekiwania."}, "mlfq": {"x": 590, "y": 565, "l": ["Kolejki", "wielopoziomowe"], "r": ["wielopoziom"], "ks": ["pb1"], "slajdy": [], "mod": [], "def": "Zadanie, które zużywa cały kwant, spada do niższej kolejki, a takie, które często czeka na klawiaturę, zostaje wysoko. Planista uczy się zachowania zadań.", "poza": true}, "tstron": {"x": 480, "y": 45, "l": ["Tablica stron"], "r": ["tablica stron", "tablice stron"], "ks": ["pb4"], "slajdy": [], "mod": ["pamiec"], "def": "Dla każdej strony procesu podaje numer ramki w RAM i uprawnienia. Każdy proces ma własną tablicę, dlatego nie sięgnie do pamięci innego.", "poza": true}, "brak": {"x": 480, "y": -80, "l": ["Brak strony", "(page fault)"], "r": ["brak strony", "page fault"], "ks": ["pb4"], "slajdy": [], "mod": [], "def": "Strony nie ma w RAM, więc jądro wczytuje ją z dysku i wznawia proces. Trwa to co najmniej tysiąc razy dłużej niż zwykły dostęp; gdy zdarza się bez przerwy, mamy szamotanie.", "poza": true}, "tlb": {"x": 760, "y": 45, "l": ["TLB"], "r": ["tlb"], "ks": ["pb4"], "slajdy": [], "mod": [], "def": "Mała pamięć podręczna procesora z ostatnio użytymi tłumaczeniami adresów. Działa dzięki lokalności, tak jak pamięć podręczna z W5.", "poza": true}, "badanie": {"x": 850, "y": 565, "l": ["Badanie online", "(czas mierzy przeglądarka)"], "r": ["badanie online", "badanie psych"], "ks": ["pb6"], "slajdy": [], "mod": [], "def": "Strona z eksperymentem, serwer i baza to trzy warstwy. Czas reakcji mierzy się u klienta, bo pomiar na serwerze doliczałby zmienny czas przesyłu przez sieć.", "poza": true}, "dzwiek": {"x": 430, "y": 690, "l": ["Odtwarzanie dźwięku", "(twardy termin)"], "r": ["odtwarzan"], "rw": ["odtwarzacz", "dzwiek", "termin"], "ks": ["pb2"], "slajdy": [], "mod": [], "poza": true, "def": "Odtwarzacz musi przygotować kolejną porcję próbek, zanim skończy się poprzednia; inaczej usłyszysz trzask. Pomaga większy bufor (kosztem opóźnienia) albo wyższy priorytet, dzięki któremu odtwarzacz wywłaszcza inne programy."}}, "K": [["proces", "wywolania", "prosi jądro\nprzez", {"e": [-44, 0]}], ["so", "proces", "zarządza", {"e": [-20, -6]}], ["so", "planista", "dzieli czas\nprzez", {"e": [40, 0]}], ["so", "pw", "izoluje\nprzez", {"e": [28, -6]}], ["proces", "stany", "przechodzi\nprzez"], ["planista", "przelaczanie", "zmienia\nproces przez", {"e": [-44, 0]}], ["planista", "reguly", "wybiera\nwedług", {"e": [34, -4]}], ["ludzie", "przelaczanie", "analogia:\nteż kosztuje"], ["vm", "so", "uruchamia\nwłasny", {"t": 0.3, "e": [14, -10]}], ["kontener", "vm", "lżejszy niż", {"e": [0, -14]}], ["chmura", "vm", "udostępnia", {"e": [-34, 0]}], ["chmura", "kontener", "i", {"e": [12, 0]}], ["arch", "chmura", "często działa w"], ["reguly", "wywl", "mogą dopuszczać"], ["reguly", "glod", "priorytety\ngrożą", {"t": 0.68, "e": [-6, 0]}], ["mlfq", "wywl", "stosują"], ["pw", "tstron", "działa\ndzięki", {"e": [30, 0]}], ["tstron", "brak", "może zgłosić"], ["tlb", "tstron", "przyspiesza odczyt"], ["badanie", "arch", "jest przykładem"], ["dzwiek", "wywl", "na czas\ndzięki", {"t": 0.35}]], "ksiazka": "skrypt/w11.html", "ksT": {"p6": "System operacyjny jako pośrednik", "p7": "Wywołanie systemowe", "p11": "Program a proces", "p14": "Planista", "p19": "Pamięć wirtualna", "pb4": "Pamięć wirtualna od środka: tablica stron i brak strony", "p26": "Maszyna wirtualna", "p27": "Kontener", "p12": "Stany procesu", "p13": "Przełączanie kontekstu", "pb1": "Planowanie w praktyce: wywłaszczanie, zagłodzenie i starzenie", "p16": "Przełączanie zadań u ludzi", "p30": "Chmura obliczeniowa", "pb6": "Studium przypadku: badanie psychologiczne online", "p22": "Klient–serwer i P2P", "pb2": "Droga piosenki: dlaczego dźwięk się zacina?"}, "widok": {"calosc": "0 -125 1000 865", "wyklad": "0 0 1000 615"}});
+})({"pdf": "slajdy/W11.pdf", "slajdy": {"6": "System operacyjny: pośrednik", "7": "Wywołanie systemowe: program prosi jądro", "8": "Systemy według przeznaczenia", "11": "Program a proces", "12": "Stany procesu", "13": "Przełączanie kontekstu: iluzja równoczesności", "14": "Planista: kto następny?", "15": "Przykład: cztery zadania, trzy reguły", "16": "Przełączanie się między zadaniami u ludzi", "19": "Pamięć wirtualna", "20": "Ochrona: izolacja, uprawnienia, bit NX", "22": "Klient–serwer i peer-to-peer", "23": "Architektura trójwarstwowa", "24": "Monolit czy mikroserwisy?", "26": "Maszyna wirtualna: komputer w komputerze", "27": "Kontener: osobne „mieszkanie” w tym samym bloku", "28": "Maszyna wirtualna a kontener", "29": "Maszyna wirtualna czy kontener?", "30": "Chmura obliczeniowa", "31": "Częste błędy o chmurze"}, "mod": {"architektury": "Gdzie to działa?", "pamiec": "Pamięć wirtualna", "planista": "Planista procesora", "przelaczanie": "Przełączanie zadań u ludzi", "stany": "Stany procesu", "wirtualizacja": "Maszyna wirtualna, kontener, chmura", "wywolania": "Program prosi jądro"}, "korzen": "so", "puste": ["proces", "planista", "pw", "przelaczanie", "kontener", "chmura"], "W": {"so": {"x": 300, "y": 45, "l": ["System operacyjny"], "r": ["system operacyjn", "jadro", "os"], "slajdy": [6, 8], "mod": ["stany"], "def": "Pośrednik między programami a sprzętem: zarządza procesorem, pamięcią, plikami i urządzeniami. Jego rdzeń to jądro.", "ks": ["p6"]}, "wywolania": {"tylko": ["wywolani\\w* systemow", "syscall", "system call"], "x": 90, "y": 45, "l": ["Wywołanie", "systemowe"], "r": ["wywolanie systemow", "syscall", "wywolan"], "slajdy": [7], "mod": ["wywolania"], "def": "Program prosi jądro o usługę, np. odczyt pliku. Procesor przechodzi wtedy w tryb jądra, a potem wraca do programu.", "ks": ["p7"]}, "proces": {"tylko": ["proces(y|u|ow|em|ie)?\\b", "process(es)?\\b", "program\\w* w (ruchu|trakcie)", "uruchomion\\w* program", "dzialajac\\w* program"], "nie": ["stan", "przelacz", "watk", "watek", "tablic", "planow", "glod"], "wsk": [["procesor", "Procesor to sprzęt, który wykonuje rozkazy. Tu chodzi o program w trakcie wykonania."]], "x": 110, "y": 170, "l": ["Proces", "(program w ruchu)"], "r": ["proces"], "slajdy": [11], "mod": ["stany"], "def": "Wykonujący się program z własną pamięcią, rejestrami i stanem. Jeden program może działać jako wiele procesów.", "ks": ["p11"]}, "planista": {"x": 300, "y": 170, "l": ["Planista", "procesora"], "r": ["planist", "scheduler"], "slajdy": [14, 15], "mod": ["planista"], "def": "Decyduje, który gotowy proces dostanie procesor i na jak długo.", "ks": ["p14"]}, "pw": {"tylko": ["pamiec wirtualn", "wirtualna pamiec", "virtual memory"], "wsk": [["podreczn", "Pamięć podręczna to szybka pamięć przy procesorze. Tu chodzi o własne adresy każdego procesu."], ["maszyn", "Maszyna wirtualna udaje cały komputer. Tu chodzi o własne adresy każdego procesu."], ["pamiec ram", "RAM to pamięć fizyczna. Tu chodzi o adresy, które widzi proces."]], "x": 480, "y": 170, "l": ["Pamięć wirtualna"], "r": ["wirtualn", "pamiec"], "slajdy": [19, 20], "mod": ["pamiec"], "def": "Każdy proces widzi własną przestrzeń adresów, a system tłumaczy je na adresy fizyczne. Dzięki temu procesy są od siebie odizolowane.", "ks": ["p19", "pb4"]}, "vm": {"tylko": ["maszyn\\w* wirtualn", "wirtualn\\w* maszyn", "virtual machine", "vm"], "x": 670, "y": 170, "l": ["Maszyna wirtualna", "(cały komputer)"], "r": ["maszyna wirtualn", "vm"], "slajdy": [26, 28, 29], "mod": ["wirtualizacja"], "def": "Program udający cały komputer, na którym działa osobny system operacyjny. Mocna izolacja, ale duży narzut.", "ks": ["p26"]}, "kontener": {"x": 915, "y": 170, "l": ["Kontener"], "r": ["kontener", "docker"], "slajdy": [27, 28, 29], "mod": ["wirtualizacja"], "def": "Odizolowana grupa procesów, która współdzieli jądro systemu gospodarza. Lżejszy i szybciej startuje niż maszyna wirtualna.", "ks": ["p27"]}, "stany": {"tylko": ["stany?\\b", "stan(ow|ami|y)? proces"], "x": 100, "y": 300, "l": ["Stany procesu"], "r": ["stan"], "slajdy": [12], "mod": ["stany"], "def": "Nowy, gotowy, wykonywany, oczekujący, zakończony. Na jednym rdzeniu tylko jeden proces naraz jest wykonywany.", "ks": ["p12"]}, "przelaczanie": {"tylko": ["kontekst", "context switch"], "wsk": [["zadan", "Zadania przełączają ludzie. Co zapisuje i wczytuje system, gdy zmienia proces?"]], "x": 300, "y": 300, "l": ["Przełączanie", "kontekstu"], "r": ["przelaczan", "kontekst"], "slajdy": [13], "mod": ["stany", "planista"], "def": "Zapis rejestrów jednego procesu i wczytanie drugiego. Tysiące razy na sekundę dają iluzję równoczesności, ale każde przełączenie kosztuje.", "ks": ["p13"]}, "reguly": {"rw": ["algorytm\\w* planowan", "round robin"], "x": 500, "y": 300, "l": ["Reguły: FCFS, SJF,", "rotacyjna, priorytety"], "r": ["fcfs", "sjf", "rotacyjn", "priorytet", "regul"], "slajdy": [14, 15], "mod": ["planista"], "def": "Każda reguła to inny kompromis: średni czas oczekiwania, sprawiedliwość, szybkość reakcji. Starzenie priorytetów chroni przed zagłodzeniem.", "ks": ["p14", "pb1"]}, "ludzie": {"nie": ["kontekst"], "x": 300, "y": 430, "l": ["Przełączanie zadań", "u ludzi"], "r": ["ludz", "czlowiek", "zadan"], "slajdy": [16], "mod": ["przelaczanie"], "def": "Po zmianie zadania reagujemy wolniej i mniej trafnie niż po jego powtórzeniu. To tylko analogia: wspólna lekcja to, że przełączanie nie jest darmowe.", "ks": ["p16"]}, "chmura": {"x": 790, "y": 300, "l": ["Chmura", "(IaaS, PaaS, SaaS)"], "r": ["chmur", "iaas", "paas", "saas", "cloud"], "slajdy": [30, 31], "mod": ["wirtualizacja"], "def": "Zasoby obliczeniowe udostępniane na żądanie przez sieć: sama infrastruktura, platforma albo gotowa aplikacja.", "ks": ["p30", "pb6"]}, "arch": {"x": 790, "y": 430, "l": ["Architektury: klient–serwer,", "P2P, warstwy, mikroserwisy"], "r": ["architektur", "klient", "serwer", "p2p", "mikroserwis", "warstw"], "slajdy": [22, 23, 24], "mod": ["architektury"], "def": "Sposoby podziału systemu na części, które komunikują się przez sieć. Każda architektura to inny kompromis.", "ks": ["p22", "pb6"]}, "wywl": {"x": 510, "y": 430, "l": ["Wywłaszczanie"], "r": ["wywlaszcz"], "ks": ["pb1"], "slajdy": [], "mod": ["planista"], "def": "Planista może przerwać działające zadanie, np. gdy minie kwant albo przyjdzie ważniejsze. W przykładzie z podręcznika skraca to średnie oczekiwanie z 4 do 3 ms.", "poza": true}, "glod": {"rw": ["glodzeni", "starvation"], "x": 300, "y": 565, "l": ["Zagłodzenie", "(lek: starzenie)"], "r": ["zaglodz", "starzen"], "ks": ["p14", "pb1"], "slajdy": [14], "mod": ["planista"], "def": "Zadanie o niskim priorytecie może nigdy nie dostać procesora. Starzenie temu zapobiega: priorytet rośnie z czasem oczekiwania."}, "mlfq": {"rw": ["mlfq", "sprzezeniem zwrotn"], "x": 590, "y": 565, "l": ["Kolejki", "wielopoziomowe"], "r": ["wielopoziom"], "ks": ["pb1"], "slajdy": [], "mod": [], "def": "Zadanie, które zużywa cały kwant, spada do niższej kolejki, a takie, które często czeka na klawiaturę, zostaje wysoko. Planista uczy się zachowania zadań.", "poza": true}, "tstron": {"rw": ["tabel\\w* stron", "page table"], "x": 480, "y": 45, "l": ["Tablica stron"], "r": ["tablica stron", "tablice stron"], "ks": ["pb4"], "slajdy": [], "mod": ["pamiec"], "def": "Dla każdej strony procesu podaje numer ramki w RAM i uprawnienia. Każdy proces ma własną tablicę, dlatego nie sięgnie do pamięci innego.", "poza": true}, "brak": {"rw": ["blad strony"], "x": 480, "y": -80, "l": ["Brak strony", "(page fault)"], "r": ["brak strony", "page fault"], "ks": ["pb4"], "slajdy": [], "mod": ["pamiec"], "def": "Strony nie ma w RAM, więc jądro wczytuje ją z dysku i wznawia proces. Trwa to setki do tysięcy razy dłużej niż zwykły dostęp; gdy zdarza się bez przerwy, mamy szamotanie.", "poza": true}, "tlb": {"x": 760, "y": 45, "l": ["TLB"], "r": ["tlb"], "ks": ["pb4"], "slajdy": [], "mod": [], "def": "Mała pamięć podręczna procesora z ostatnio użytymi tłumaczeniami adresów. Działa dzięki lokalności, tak jak pamięć podręczna z W5.", "poza": true}, "badanie": {"x": 850, "y": 565, "l": ["Badanie online", "(czas mierzy przeglądarka)"], "r": ["badanie online", "badanie psych"], "ks": ["pb6"], "slajdy": [], "mod": [], "def": "Strona z eksperymentem, serwer i baza to trzy warstwy. Czas reakcji mierzy się u klienta, bo pomiar na serwerze doliczałby zmienny czas przesyłu przez sieć.", "poza": true}, "dzwiek": {"x": 430, "y": 690, "l": ["Odtwarzanie dźwięku", "(twardy termin)"], "r": ["odtwarzan"], "rw": ["odtwarzacz", "dzwiek", "termin"], "ks": ["pb2"], "slajdy": [], "mod": [], "poza": true, "def": "Odtwarzacz musi przygotować kolejną porcję próbek, zanim skończy się poprzednia; inaczej usłyszysz trzask. Pomaga większy bufor (kosztem opóźnienia) albo wyższy priorytet, dzięki któremu odtwarzacz wywłaszcza inne programy."}}, "K": [["proces", "wywolania", "prosi jądro\nprzez", {"e": [-44, 0]}], ["so", "proces", "zarządza", {"e": [-20, -6]}], ["so", "planista", "dzieli czas\nprzez", {"e": [40, 0]}], ["so", "pw", "izoluje\nprzez", {"e": [28, -6]}], ["proces", "stany", "przechodzi\nprzez"], ["planista", "przelaczanie", "zmienia\nproces przez", {"e": [-44, 0]}], ["planista", "reguly", "wybiera\nwedług", {"e": [34, -4]}], ["ludzie", "przelaczanie", "analogia:\nteż kosztuje"], ["vm", "so", "uruchamia\nwłasny", {"t": 0.3, "e": [14, -10]}], ["kontener", "vm", "lżejszy niż", {"e": [0, -14]}], ["chmura", "vm", "udostępnia", {"e": [-34, 0]}], ["chmura", "kontener", "udostępnia\nteż", {"e": [12, 0]}], ["arch", "chmura", "często działa w"], ["reguly", "wywl", "mogą dopuszczać"], ["reguly", "glod", "priorytety\ngrożą", {"t": 0.68, "e": [-6, 0]}], ["mlfq", "wywl", "stosują"], ["pw", "tstron", "działa\ndzięki", {"e": [30, 0]}], ["tstron", "brak", "może zgłosić"], ["tlb", "tstron", "przyspiesza odczyt"], ["badanie", "arch", "jest przykładem"], ["dzwiek", "wywl", "na czas\ndzięki", {"t": 0.35}]], "ksiazka": "skrypt/w11.html", "ksT": {"p6": "System operacyjny jako pośrednik", "p7": "Wywołanie systemowe", "p11": "Program a proces", "p14": "Planista", "p19": "Pamięć wirtualna", "pb4": "Pamięć wirtualna od środka: tablica stron i brak strony", "p26": "Maszyna wirtualna", "p27": "Kontener", "p12": "Stany procesu", "p13": "Przełączanie kontekstu", "pb1": "Planowanie w praktyce: wywłaszczanie, zagłodzenie i starzenie", "p16": "Przełączanie zadań u ludzi", "p30": "Chmura obliczeniowa", "pb6": "Studium przypadku: badanie psychologiczne online", "p22": "Klient–serwer i P2P", "pb2": "Droga piosenki: dlaczego dźwięk się zacina?"}, "widok": {"calosc": "0 -125 1000 865", "wyklad": "0 0 1000 615"}});
 </script>
 </body>
 </html>
