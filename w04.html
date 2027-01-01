@@ -3142,7 +3142,7 @@ nawiguj();
   const mieszaj = (t) => { for (let i = t.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [t[i], t[j]] = [t[j], t[i]]; } return t; };
   const norm = (s) => String(s).toLowerCase().replace(/ł/g, 'l').replace(/ω/g, 'omega').replace(/θ/g, 'theta').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
   const W = D.W, K = D.K;
-  const nazwa = (id) => W[id].l.join(' ').replace(/\s*\(.*\)$/, '');
+  const nazwa = (id) => W[id].l.join(' ').replace(/\s+\(.*\)$/, '').replace(/(?<!^Średnio)\s+(?:średnio )?O\(.*\)$/, ''); // bez dopisku w nawiasie i bez kosztu
   const pelna = (id) => W[id].l.join(' ');
   let tryb = 'poznaj', zakres = 'calosc', wyb = null, puste = [...D.puste], sprawdzone = {};
   const wezly = {}, kraw = [];

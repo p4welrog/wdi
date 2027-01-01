@@ -61,7 +61,7 @@
    "id": "dobierz-4",
    "typ": "wybor",
    "slajd": "Mini-zadanie: dobierz algorytm",
-   "tresc": "10 milionów numerów albumów (6 cyfr).",
+   "tresc": "10 milionów wypożyczeń z biblioteki; sortujemy według numeru albumu (6 cyfr).",
    "opcje": [
     "wstawianie",
     "scalanie",
