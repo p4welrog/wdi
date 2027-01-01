@@ -702,7 +702,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 <!-- ═══════════════════ 2. WARSTWY ═══════════════════ -->
 <section id="v-warstwy" hidden>
   <h2>2. Koperta w kopercie</h2>
-  <p class="lead">Laptop wysyła wiadomość do serwera przez jeden router. Każda warstwa dokleja swój nagłówek, a odbiorca zdejmuje je w odwrotnej kolejności — jak ze stosu. Przechodź krok po kroku.</p>
+  <p class="lead">Laptop wysyła wiadomość do serwera przez jeden router. Kolejne warstwy doklejają nagłówki, a odbiorca zdejmuje je w odwrotnej kolejności — jak ze stosu. Przechodź krok po kroku.</p>
   <aside class="pulapka" aria-label="Pułapka"><div><p class="pul-tyt">Pułapka! <span>„Internet działa według 7 warstw OSI”</span></p><p>Internet działa według stosu TCP/IP. Szyfrowanie czy kodowanie znaków (W3), które OSI przypisuje warstwie prezentacji, w Internecie realizują aplikacje i biblioteki (np. TLS).</p><p class="pul-zr">Wykład 12, slajd 13</p></div></aside>
 
   <div class="card">
@@ -719,6 +719,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
     <div class="pakiet" id="enPakiet"></div>
     <p class="fbline" id="enFb" role="status"></p>
     <div class="stats" id="enStaty"></div>
+    <p class="small" id="enUwaga"></p>
     <p class="small muted">Rozmiary to minimalne nagłówki bez opcji: TCP 20 B, IPv4 20 B, Ethernet 14 B nagłówka + 4 B sumy kontrolnej na końcu ramki. Adresy są przykładowe (pule do dokumentacji).</p>
   </div>
 
@@ -740,8 +741,8 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
         <details class="odp"><summary>Odpowiedź</summary><div>Router zdejmuje ramkę Ethernet i pakuje datagram w nową, z adresami MAC następnego odcinka. Nagłówek IP zostaje (poza TTL i sumą kontrolną), bo adres celu się nie zmienia. Do TCP router nie zagląda, bo jest urządzeniem warstwy sieciowej: wystarcza mu adres IP. Porty i kolejność danych to sprawa obu końców połączenia.</div></details>
       </li>
       <li>Wyślij wiadomość „ok”. Ile procent ramki to treść, a ile koperty? Co by było przy pliku 1 MB podzielonym na pakiety?
-        <details class="odp"><summary>Wskazówka</summary><div>Odczytaj liczby pod schematem: treść, nagłówki w ramce, narzut.</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Przy „ok” treść to 2 B, a nagłówki 58 B (TCP 20, IP 20, Ethernet 14 + 4). Treść to tylko ok. 3% ramki, a narzut 97%. Plik 1 MB dzieli się na pakiety po ok. 1460 B treści i każdy dostaje te same 58 B nagłówków, więc narzut spada do ok. 4%.</div></details>
+        <details class="odp"><summary>Wskazówka</summary><div>Odczytaj liczby pod schematem: treść, nagłówki w ramce, dopełnienie, narzut.</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Przy „ok” treść to 2 B, a nagłówki 58 B (TCP 20, IP 20, Ethernet 14 + 4). To 60 B, więc karta sieciowa dopełnia ramkę do najmniejszego rozmiaru, 64 B. Treść to tylko ok. 3% ramki, a narzut 97%. Plik 1 MB dzieli się na pakiety po ok. 1460 B treści i każdy dostaje te same 58 B nagłówków, więc narzut spada do ok. 4%.</div></details>
       </li>
       <li>Ta sama strona działa przez Wi-Fi, Ethernet i 5G. Która warstwa się zmienia, a których przeglądarka „nie widzi”?
         <details class="odp"><summary>Wskazówka</summary><div>Która warstwa opisuje kabel, radio i ramki? Z której warstwy korzysta przeglądarka?</div></details>
@@ -849,7 +850,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
         <details class="odp"><summary>Odpowiedź</summary><div>Bo OSPF szuka najmniejszego kosztu, a nie najmniejszej liczby przeskoków. A–B–D–F kosztuje 2 + 7 + 3 = 12, a trasa przez C, E i D tylko 11. Koszt łącza może odzwierciedlać np. jego przepustowość albo opóźnienie, więc krótsza liczbą przeskoków trasa nie musi być najlepsza.</div></details>
       </li>
       <li>Zepsuj łącze D–E. Które wpisy w tablicy routera A się zmieniły? A które zostały, choć zmienił się ich koszt?
-        <details class="odp"><summary>Wskazówka</summary><div>Porównaj tablicę A przed awarią i po niej: kolumnę „przez którego sąsiada” i kolumnę kosztu osobno.</div></details>
+        <details class="odp"><summary>Wskazówka</summary><div>Porównaj tablicę A przed awarią i po niej: kolumnę „wyślij przez” i kolumnę kosztu osobno.</div></details>
         <details class="odp"><summary>Odpowiedź</summary><div>Kolumna „wyślij przez” się nie zmienia: do każdego celu A nadal wysyła przez B. Zmieniają się tylko koszty: D z 8 na 9 (teraz przez B–D) i F z 11 na 12. Router A nie musi nic zmieniać u siebie, choć dalsza część trasy biegnie inaczej. Decyduje o niej router B.</div></details>
       </li>
       <li>Zepsuj tyle łączy, żeby F stał się nieosiągalny. Co wtedy zrobi router z pakietem do F?
@@ -970,7 +971,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
       </li>
       <li>Nawet w próżni (3·10⁸ m/s) RTT do Tokio przekracza próg 0,1 s, gdy otwarcie strony wymaga kilku RTT. Co mogą zrobić duże serwisy?
         <details class="odp"><summary>Wskazówka</summary><div>Czego nie da się przyspieszyć, a co da się skrócić albo usunąć?</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Prędkości światła nie da się zwiększyć, więc trzeba skrócić drogę albo zmniejszyć liczbę wymian. Duże serwisy stawiają serwery i kopie treści blisko użytkowników (CDN), utrzymują otwarte połączenia, łączą uzgodnienia w jedno (QUIC, HTTP/3) i zapamiętują odpowiedzi DNS. Tokio w próżni to ok. 57 ms RTT, więc 4 RTT to ok. 230 ms.</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Prędkości światła nie da się zwiększyć, więc trzeba skrócić drogę albo zmniejszyć liczbę wymian. Duże serwisy stawiają serwery i kopie treści blisko użytkowników (CDN), utrzymują otwarte połączenia, łączą uzgodnienia w jedno (QUIC, HTTP/3) i zapamiętują odpowiedzi DNS. Tokio w próżni to ok. 57 ms RTT, więc 3 RTT (TCP, TLS i HTTP) to ok. 170 ms.</div></details>
       </li>
       <li>Polecenie traceroute z otwarcia pokazało rzeczywiste czasy. Dlaczego są większe niż wynik kalkulatora?
         <details class="odp"><summary>Wskazówka</summary><div>Czego kalkulator nie liczy i jaką drogą naprawdę biegną kable?</div></details>
@@ -1007,7 +1008,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
     <div class="otos" id="otOs"></div>
     <ol class="otleg" id="otLeg"></ol>
     <p id="otOpis" aria-live="polite"></p>
-    <p class="small muted">Uproszczenie jak na slajdzie: każdy krok to 1 RTT do serwera w wybranym mieście (światłowód, 2·10⁸ m/s, po kole wielkim). Pomijamy transmisję, kolejki i przetwarzanie, więc prawdziwy czas jest dłuższy. Lokalny serwer DNS jest zwykle bliżej niż serwer strony, ale bywa, że sam musi pytać dalej.</p>
+    <p class="small muted">Uproszczenie: TCP, TLS i HTTP to po 1 RTT do serwera w wybranym mieście (światłowód, 2·10⁸ m/s, po kole wielkim). Zapytanie DNS trafia zwykle do pobliskiego serwera dostawcy, więc przyjmujemy dla niego 10 ms niezależnie od miasta. Naprawdę bywa krótsze (odpowiedź z pamięci) albo dłuższe (serwer dostawcy musi pytać dalej). Pomijamy transmisję, kolejki i przetwarzanie, więc prawdziwy czas strony jest dłuższy.</p>
   </div>
 
   <div class="think">
@@ -1015,15 +1016,15 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
     <ol>
       <li>Dla Nowego Jorku szybsze łącze nie skróci żadnego z tych kroków. Dlaczego? Co by pomogło?
         <details class="odp"><summary>Wskazówka</summary><div>Z czego składa się jeden RTT i co z tego zależy od przepustowości?</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Każdy krok to krótka wiadomość tam i z powrotem, a jej czas to prawie sama propagacja (68,5 ms RTT), a nie transmisja. Szybsze łącze skraca transmisję, której tu prawie nie ma. Pomaga bliższy serwer (CDN) albo mniej wymian: zapamiętany adres z DNS i HTTP/3, które łączy TCP i TLS.</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Każdy krok to krótka wiadomość tam i z powrotem, a jej czas to prawie sama propagacja (do Nowego Jorku 68,5 ms RTT). Szybsze łącze skraca transmisję, której tu prawie nie ma. Pomaga bliższy serwer (CDN) albo mniej wymian: zapamiętany adres z DNS i HTTP/3, które łączy TCP i TLS.</div></details>
       </li>
       <li>Duże serwisy trzymają kopie stron w wielu miastach (CDN). Wybierz Frankfurt zamiast Nowego Jorku: ile razy krócej czekasz?
-        <details class="odp"><summary>Wskazówka</summary><div>Porównaj liczby „strona po co najmniej” dla obu miast.</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Frankfurt jest ok. 890 km od Warszawy, a Nowy Jork 6854 km. Otwarcie trwa ok. 36 ms zamiast 274 ms, czyli ok. 7,7 razy krócej. To poniżej progu 0,1 s, więc strona wydaje się natychmiastowa.</div></details>
+        <details class="odp"><summary>Wskazówka</summary><div>Porównaj liczby „strona po ok.” dla obu miast.</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Frankfurt jest ok. 890 km od Warszawy, a Nowy Jork 6854 km. Otwarcie trwa ok. 37 ms zamiast 216 ms, czyli ok. 6 razy krócej. To poniżej progu 0,1 s, więc strona wydaje się natychmiastowa.</div></details>
       </li>
       <li>Które dwa ustawienia razem zbijają otwarcie strony z Nowego Jorku najbliżej progu 0,1 s? Czy udaje się zejść poniżej?
         <details class="odp"><summary>Wskazówka</summary><div>Zaznacz oba pola wyboru i odczytaj liczbę RTT oraz czas.</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Zapamiętany adres z DNS i HTTP/3 razem zostawiają 2 RTT zamiast 4, czyli ok. 137 ms. To połowa wcześniejszego czasu, ale nadal ponad 0,1 s. Żeby zejść poniżej progu, potrzebny jest bliższy serwer.</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Zapamiętany adres usuwa zapytanie DNS, a HTTP/3 jeden RTT. Zostają 2 RTT, czyli ok. 137 ms zamiast 216 ms, ale to nadal ponad 0,1 s. Żeby zejść poniżej progu, potrzebny jest bliższy serwer.</div></details>
       </li>
     </ol>
   </div>
@@ -1079,9 +1080,9 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
         <details class="odp"><summary>Wskazówka</summary><div>Odczytaj w wyniku, przy jakim czasie „natychmiast” przestało być najczęstszą oceną.</div></details>
         <details class="odp"><summary>Odpowiedź</summary><div>To zależy od Twojego wyniku. U wielu osób granica „natychmiast” wypada w okolicy 0,1–0,3 s, czyli bliżej 0,1 s. Wynik zależy jednak od zadania, nastawienia i tego, jakie czasy pojawiły się wcześniej w pomiarze.</div></details>
       </li>
-      <li>Otwarcie strony z Nowego Jorku to co najmniej 4 RTT ≈ 274 ms. Jak oceniasz takie czekanie? A z serwera w Polsce?
-        <details class="odp"><summary>Wskazówka</summary><div>274 ms leży między dwoma progami. Ile RTT do serwera w Polsce?</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>274 ms jest powyżej progu 0,1 s i poniżej 1 s, więc zwykle odbiera się je jako „zauważalnie, ale nie przeszkadza”. Serwer w Polsce ma RTT kilka milisekund, więc 4 RTT to wciąż mniej niż 0,1 s, a otwarcie wydaje się natychmiastowe (jeśli serwer szybko odpowiada).</div></details>
+      <li>Otwarcie strony z Nowego Jorku to zapytanie DNS i 3 RTT, razem ponad 200 ms. Jak oceniasz takie czekanie? A z serwera w Polsce?
+        <details class="odp"><summary>Wskazówka</summary><div>200 ms leży między dwoma progami. Ile trwa RTT do serwera w Polsce?</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Takie czekanie jest powyżej progu 0,1 s i poniżej 1 s, więc zwykle odbiera się je jako „zauważalnie, ale nie przeszkadza”. Serwer w Polsce ma RTT kilka milisekund, więc całość to wciąż mniej niż 0,1 s, a otwarcie wydaje się natychmiastowe (jeśli serwer szybko odpowiada).</div></details>
       </li>
       <li>Kręcący się wskaźnik ładowania nie skraca czekania. Dlaczego mimo to projektanci go dodają?
         <details class="odp"><summary>Wskazówka</summary><div>Co użytkownik wie bez wskaźnika, gdy nic się nie dzieje?</div></details>
@@ -1207,7 +1208,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
         <details class="odp"><summary>Wskazówka</summary><div>Ile kosztuje każde rozwiązanie i czy problem wróci, gdy studentów przybędzie?</div></details>
         <details class="odp"><summary>Odpowiedź</summary><div>Zależy od przyczyny i kosztów. Jeśli kod robi coś zbędnego przy każdym żądaniu albo przeglądarki same co kilka sekund odświeżają stronę, poprawka w kodzie jest tania i usuwa przyczynę. Drugi serwer pomaga szybko, jeśli architektura pozwala dodać go bez zmian, ale kosztuje stale i może tylko przesunąć problem. Rozsądnie jest najpierw zmierzyć, gdzie procesor traci czas.</div></details>
       </li>
-      <li>Wskaż w tej historii: wąskie gardło, kompromis, sprzężenie zwrotne i warstwy (strona główna: „Siedem idei, które wracają”).
+      <li>Wskaż w tej historii: wąskie gardło, kompromis, sprzężenie zwrotne i warstwy (strona główna: „Siedem myśli, które wracają”).
         <details class="odp"><summary>Wskazówka</summary><div>Szukaj kolejno: co jest pełne, co się wymienia, co się samo nakręca, w której warstwie jest problem.</div></details>
         <details class="odp"><summary>Odpowiedź</summary><div>Wąskie gardło: procesor serwera aplikacji (98%). Kompromis: koszt drugiego serwera wobec czasu na poprawkę kodu. Sprzężenie zwrotne: wolna strona sprawia, że studenci odświeżają ją co kilka sekund, żądań przybywa (300 → 520 na sekundę) i strona zwalnia jeszcze bardziej, czyli pętla wzmacniająca. Warstwy: problem leży w warstwie logiki, a nie w sieci, DNS czy bazie danych.</div></details>
       </li>
@@ -1294,7 +1295,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 
 <section id="v-ustawienia" hidden>
   <h2>Dla prowadzącego: wspólne wyniki grupy</h2>
-  <p class="lead">Ćwiczenie 6 („Ile czekania zniesiesz?”) może wysyłać anonimowe wyniki do Formularza Google i pokazywać wyniki całej sali. Bez tej konfiguracji strona działa samodzielnie i nie wysyła wyników. Można użyć tego samego formularza co w poprzednich wykładach.</p>
+  <p class="lead">Ćwiczenie 8 („Ile czekania zniesiesz?”) może wysyłać anonimowe wyniki do Formularza Google i pokazywać wyniki całej sali. Bez tej konfiguracji strona działa samodzielnie i nie wysyła wyników. Można użyć tego samego formularza co w poprzednich wykładach.</p>
 
   <div class="card">
     <h3>Jednorazowe przygotowanie (ok. 10 min)</h3>
@@ -1705,8 +1706,9 @@ const Pakiety = (() => {
     if (M < N) { const x = L + (M + 1) * sz; svg.append(sv('line', { x1: x, y1: T - 6, x2: x, y2: B, class: 'gr' }), sv('text', { x: Math.min(x + 4, W - 60), y: T + 4, class: 'gr', style: 'text-anchor: start' }, `łącze: ${M}`)); }
     svg.append(sv('text', { x: W / 2, y: H - 2 }, 'liczba użytkowników nadających w tej samej chwili'));
     let op = `Obwody: każdy z użytkowników dostaje stałe ${r} kb/s, więc łącze ${R} kb/s pomieści ${M} — nawet gdy milczą. `;
-    if (N <= M) op += `Przy ${N} użytkownikach łącze nigdy nie jest przeciążone.`;
-    else op += `Pakiety: ${N} użytkowników; łącze jest przeciążone w ok. ${pp < 1e-4 ? fmtP(pp) : ulamek(pp * 100, 2) + '%'} chwil (czerwone słupki). To ${ulamek(N / Math.max(M, 1), 1)} razy więcej użytkowników niż przy obwodach.`;
+    if (M === 0) op = `Jeden użytkownik potrzebuje ${r} kb/s, a całe łącze ma ${R} kb/s. Nie pomieści nikogo ani przy obwodach, ani przy pakietach.`;
+    else if (N <= M) op += `Przy ${N} użytkownikach łącze nigdy nie jest przeciążone.`;
+    else op += `Pakiety: ${N} użytkowników; łącze jest przeciążone ${pp < 1e-6 ? 'rzadziej niż raz na milion' : 'w ok. ' + ulamek(pp * 100, pp < 1e-4 ? 4 : 2) + '%'} chwil (czerwone słupki). ` + (pp < 0.01 ? `To ${ulamek(N / M, 1)} razy więcej użytkowników niż przy obwodach.` : 'To za dużo osób dla tego łącza: dzielenie się opłaca, dopóki przeciążenie jest rzadkie.');
     $('#pkOpis').textContent = op;
   }
   function init() { for (const id of ['#pkR', '#pkr', '#pkP', '#pkN']) $(id).addEventListener('input', rysuj); rysuj(); }
@@ -1744,7 +1746,7 @@ const Warstwy = (() => {
   let k = 0;
   const bajty = (s) => new TextEncoder().encode(s).length;
   function rysuj() {
-    const K = kroki(); const s = K[k]; const tekst = $('#enTekst').value || ' ';
+    const K = kroki(); const s = K[k]; const tekst = $('#enTekst').value;
     const tr = $('#enTrasa'); tr.replaceChildren();
     URZ.forEach(([nz, ww], u) => {
       if (u) tr.append(el('div', { class: 'lacze' }));
@@ -1752,22 +1754,26 @@ const Warstwy = (() => {
         ...WAR.map((w, i) => el('div', { class: 'wr' + (ww.includes(i) ? '' : ' brak') + (s.u === u && s.w === i ? ' tu' : ''), text: w }))));
     });
     const pk = $('#enPakiet'); pk.replaceChildren();
-    const nM = bajty(tekst);
+    const nM = bajty(tekst), nag = 20 + 20 + 18, ileR = Math.max(1, Math.ceil(nM / 1460));
+    const ramka = ileR > 1 ? nM + ileR * nag : Math.max(64, nM + nag); // krótką ramkę karta dopełnia do 64 B
     if (s.cz === 'bity') {
       const b = [...new TextEncoder().encode(tekst)].slice(0, 6).map((x) => x.toString(2).padStart(8, '0')).join(' ');
-      pk.append(el('div', { class: 'bity', text: `… ${b} … (${liczba((nM + 58) * 8)} bitów ramki)` }));
+      pk.append(el('div', { class: 'bity', text: `… ${b} … (${liczba(ramka * 8)} bitów ${ileR > 1 ? 'we wszystkich ramkach' : 'ramki'})` }));
     } else {
       for (const c of s.cz) {
         const d = el('div', { class: 'cz ' + c.k + (s.nowe === c.k ? ' nowy' : '') }, el('b', { text: c.t }));
-        d.append(c.k === 'm' ? tekst : c.d);
+        d.append(c.k === 'm' ? tekst || '(pusta wiadomość)' : c.d);
         pk.append(d);
       }
     }
     $('#enFb').className = 'fbline'; $('#enFb').textContent = `Krok ${k + 1}/${K.length} · ${URZ[s.u][0]}, warstwa ${WAR[s.w]}. ${s.op}`;
     const st = $('#enStaty'); st.replaceChildren();
     const stat = (a, b) => st.append(el('div', { class: 'stat' }, el('div', { class: 'k', text: a }), el('div', { class: 'v', text: b })));
-    const nag = 20 + 20 + 18;
-    stat('treść', `${liczba(nM)} B`); stat('nagłówki w ramce', `${nag} B`); stat('narzut w ramce', `${Math.round((100 * nag) / (nag + nM))}%`);
+    stat('treść', `${liczba(nM)} B`); stat('nagłówki w ramce', `${nag} B`);
+    if (ileR > 1) stat('ramek', liczba(ileR)); else if (nM + nag < 64) stat('dopełnienie do 64 B', `${64 - nM - nag} B`);
+    stat('narzut', `${Math.round((100 * (ramka - nM)) / ramka)}%`);
+    $('#enUwaga').textContent = ileR > 1 ? `Taka wiadomość nie zmieści się w jednej ramce. TCP podzieli ją na ${ileR} części po najwyżej 1460 B, a każda dostanie własne nagłówki. Schemat pokazuje jedną z nich.`
+      : nM + nag < 64 ? 'Najkrótsza ramka Ethernet ma 64 B, więc krótszą karta sieciowa dopełnia zerami.' : '';
     $('#enWstecz').disabled = k === 0; $('#enKrok').disabled = k === K.length - 1;
   }
   const WQ = WAR.slice(0, 5);
@@ -1840,7 +1846,7 @@ const Trasowanie = (() => {
       const p = D.d[v] !== undefined ? droga(D.prev, 'A', v) : null;
       return el('tr', { class: v === cel ? 'naj' : '' }, el('td', { class: 'mono', text: v }), el('td', { class: 'mono', text: p ? p.w[1] : '—' }), el('td', { class: 'n', text: p ? String(D.d[v]) : '∞' }), el('td', { class: 'mono', text: p ? p.w.join('–') : 'nieosiągalny' }));
     });
-    $('#trTab').replaceChildren(el('thead', {}, el('tr', {}, ...['cel', 'następny skok', 'koszt', 'trasa'].map((x) => el('th', { text: x })))), el('tbody', {}, ...tb));
+    $('#trTab').replaceChildren(el('thead', {}, el('tr', {}, ...['cel', 'wyślij przez', 'koszt', 'trasa'].map((x) => el('th', { text: x })))), el('tbody', {}, ...tb));
     const fb = $('#trFb'); fb.className = 'fbline';
     rysujObc();
     if (!pD) { fb.className = 'fbline zle'; fb.textContent = `${cel} jest nieosiągalny z A: router odrzuci pakiet (i zwykle powiadomi nadawcę komunikatem ICMP).`; return; }
@@ -1869,6 +1875,7 @@ const Trasowanie = (() => {
     }));
     const m = Math.max(...teraz.n), naj = kr.filter((_, i) => teraz.n[i] === m).map(([u, v]) => `${u}–${v}`);
     let op = `Najwięcej tras (${m}) przechodzi przez ${naj.length > 1 ? 'łącza ' + naj.join(', ') : 'łącze ' + naj[0]}: to potencjalne wąskie gardła sieci.`.replace('potencjalne wąskie gardła sieci', naj.length > 1 ? 'potencjalne wąskie gardła sieci' : 'potencjalne wąskie gardło sieci');
+    if (!m) op = 'Żadne łącze nie działa, więc nie ma żadnej trasy.';
     if (teraz.nieos) op += ` Par routerów bez żadnej trasy: ${teraz.nieos}.`;
     $('#trObcOpis').textContent = op;
   }
@@ -1979,16 +1986,20 @@ const Opoznienie = (() => {
   const odl = MIASTA.map(([n, la, lo]) => [n, Math.round(km(W, [la, lo]))]);
   const licz = (sKm, Lb, Rmb, v) => ({ prop: (sKm * 1000) / v, trans: Lb / (Rmb * 1e6) });
   function rysuj() {
-    const s = Math.max(0, +$('#opS').value || 0), L = Math.max(0, +$('#opL').value || 0) * +$('#opLj').value * 8, R = Math.max(1e-3, +$('#opR').value || 1e-3), v = +$('#opV').value;
+    const s = +$('#opS').value, L = +$('#opL').value * +$('#opLj').value * 8, R = +$('#opR').value, v = +$('#opV').value;
+    if (!(s > 0 && L > 0 && R > 0)) {
+      $('#opStaty').replaceChildren(); $('#opSlupki').replaceChildren();
+      $('#opOpis').textContent = 'Wpisz w każdym polu liczbę większą od zera.'; return;
+    }
     const { prop, trans } = licz(s, L, R, v);
     const st = $('#opStaty'); st.replaceChildren();
     const stat = (a, b) => st.append(el('div', { class: 'stat' }, el('div', { class: 'k', text: a }), el('div', { class: 'v', text: b })));
     stat('d_prop (w jedną stronę)', czas(prop)); stat('RTT (tam i z powrotem)', czas(2 * prop)); stat('d_trans', czas(trans)); stat('d_prop + d_trans', czas(prop + trans));
     const mx = Math.max(prop, trans) || 1;
     slupki($('#opSlupki'), [['propagacja', prop], ['transmisja', trans]].map(([lab, x]) => ({ lab, pc: (100 * x) / mx, tekst: czas(x) })));
-    const strona = 4 * 2 * prop;
-    let op = trans > prop ? `Dominuje transmisja (${ulamek(trans / Math.max(prop, 1e-12), 1)} razy dłuższa): szybsze łącze pomoże, bliższy serwer niewiele.` : `Dominuje propagacja (${ulamek(prop / Math.max(trans, 1e-12), 1)} razy dłuższa): szybsze łącze niewiele da, pomoże tylko bliższy serwer.`;
-    op += ` Otwarcie strony z tego serwera (DNS + TCP + TLS + HTTP ≈ 4 RTT, bez kolejek): ok. ${czas(strona)}${strona > 0.1 ? ' — ponad próg 0,1 s.' : '.'}`;
+    const strona = 3 * 2 * prop;
+    let op = Math.max(trans, prop) < 2 * Math.min(trans, prop) ? 'Oba składniki są podobnej wielkości: pomoże i szybsze łącze, i bliższy serwer.' : trans > prop ? `Dominuje transmisja (${ulamek(trans / Math.max(prop, 1e-12), 1)} razy dłuższa): szybsze łącze pomoże, bliższy serwer niewiele.` : `Dominuje propagacja (${ulamek(prop / Math.max(trans, 1e-12), 1)} razy dłuższa): szybsze łącze niewiele da, pomoże tylko bliższy serwer.`;
+    op += ` Otwarcie strony z tego serwera (TCP + TLS + HTTP = 3 RTT, bez DNS i kolejek): ok. ${czas(strona)}${strona > 0.1 ? ' — ponad próg 0,1 s.' : '.'}`;
     $('#opOpis').textContent = op;
   }
   /* zadania */
@@ -2003,13 +2014,13 @@ const Opoznienie = (() => {
       if (Math.max(zysk.lacze, zysk.blizej) / Math.min(zysk.lacze, zysk.blizej) < 1.5) continue;
       z = { m, s, L, opis, R, zysk, ok: zysk.lacze > zysk.blizej ? 'lacze' : 'blizej' }; break;
     }
-    Z = { ...z, zal: false }; ile++;
+    Z = { ...z, zal: false };
     $('#ozQ').textContent = `Wysyłasz ${Z.opis} z Warszawy do serwera w mieście ${Z.m} (ok. ${liczba(Z.s)} km) łączem ${Z.R} Mb/s. Co bardziej skróci d_prop + d_trans?`;
     for (const b of $$('#ozOdp button')) { b.disabled = false; b.className = 'btn ghost'; }
     $('#ozFb').textContent = ''; $('#ozFb').className = 'fbline'; $('#ozWyj').textContent = ''; $('#ozIle').textContent = ile;
   }
   function odp(w, btn) {
-    if (!Z || Z.zal) return; Z.zal = true;
+    if (!Z || Z.zal) return; Z.zal = true; ile++; $('#ozIle').textContent = ile;
     for (const b of $$('#ozOdp button')) { b.disabled = true; if (b.dataset.w === Z.ok) b.className = 'btn dobra'; }
     const fb = $('#ozFb');
     if (w === Z.ok) { ok++; $('#ozOk').textContent = ok; fb.className = 'fbline dobrze'; fb.textContent = 'Dobrze.'; } else if (w === 'lacze') { btn.className = 'btn zla'; fb.className = 'fbline zle pul'; fb.textContent = 'Pułapka! Szybsze łącze nie skraca drogi sygnału: przy małych danych liczy się odległość.'; }
@@ -2025,7 +2036,7 @@ const Opoznienie = (() => {
     rysuj();
     for (const b of $$('#ozOdp button')) b.addEventListener('click', () => odp(b.dataset.w, b));
     $('#ozNowe').addEventListener('click', nowe);
-    nowe(); ile = 1; $('#ozIle').textContent = ile;
+    nowe();
   }
   return { init, _t: { odl, licz } };
 })();
@@ -2077,7 +2088,9 @@ const Czekanie = (() => {
       el('tbody', {}, ...OP.map((d) => { const t = wyn.filter((w) => w.d === d); const n = (o) => String(t.filter((w) => w.o === o).length);
         return el('tr', {}, el('td', { class: 'n', text: `${d} ms` }), el('td', { class: 'n', text: t.length ? `${Math.round(t.reduce((a, w) => a + w.f, 0) / t.length)} ms` : '—' }), el('td', { class: 'n', text: n(1) }), el('td', { class: 'n', text: n(2) }), el('td', { class: 'n', text: n(3) })); })));
     let op = 'Kolumna „faktycznie” to zmierzony czas od kliknięcia do pokazania odpowiedzi (przeglądarka może dołożyć kilka–kilkanaście ms). ';
-    if (p1.v) op += p1.v < 300 ? 'Twój próg „natychmiast” leży blisko 0,1 s — jak w regułach Millera i Carda. ' : 'Twój próg „natychmiast” jest wyraźnie powyżej 0,1 s. Progi z literatury to reguły orientacyjne; zależą też od zadania i od tego, czego się spodziewasz. ';
+    if (p1.lt) op += p3.lt ? 'Prawie każde czekanie oceniasz jako zbyt długie, więc progu nie da się z tego pomiaru odczytać. ' : 'Już najkrótsze czekanie, 50 ms, zwykle zauważasz: Twój próg „natychmiast” leży poniżej zakresu pomiaru. ';
+    if (p1.gt) op += 'Nawet 4 s oceniasz zwykle jako „natychmiast”, więc progu nie da się z tego pomiaru odczytać. ';
+    if (p1.v) op += p1.v <= 150 ? 'Twój próg „natychmiast” leży blisko 0,1 s — jak w regułach Millera i Carda. ' : p1.v < 300 ? 'Twój próg „natychmiast” jest wyższy niż 0,1 s z reguł Millera i Carda, ale tego samego rzędu. ' : 'Twój próg „natychmiast” jest wyraźnie powyżej 0,1 s. Progi z literatury to reguły orientacyjne; zależą też od zadania i od tego, czego się spodziewasz. ';
     if (p3.gt) op += 'Żadne z czekań do 4 s nie rozpraszało Cię w większości prób — trzeci próg (ok. 10 s) leży poza zakresem pomiaru.';
     $('#czOpis').textContent = op;
     if (panel && (p1.v || p3.v)) panel.gotowe([...(p1.v ? [['natychmiast', Math.round(p1.v)]] : []), ...(p3.v ? [['rozprasza', Math.round(p3.v)]] : [])]);
@@ -2226,7 +2239,7 @@ const Otwarcie = (() => {
     else { fb.className = 'fbline zle'; fb.textContent = `Na swoim miejscu ${ile} z 5. Poprawnie: B, C, D, A, E.`; }
     const w = $('#otWyj'); w.hidden = false;
     w.replaceChildren(...DOBRA.map((k) => el('li', { text: KROKI[k][1] })),
-      el('li', { text: 'Kroki B, C i D wymagają co najmniej jednej wymiany tam i z powrotem, a para A–E jeszcze jednej. Razem co najmniej 4 RTT — zobacz oś czasu poniżej.' }));
+      el('li', { text: 'Krok B to wymiana z serwerem DNS, zwykle pobliskim. Kroki C i D wymagają po jednej wymianie z serwerem strony, a para A–E jeszcze jednej. Razem 3 RTT do serwera strony i zapytanie DNS: zobacz oś czasu poniżej.' }));
   }
   function odNowa() {
     do tasowane = tasuj([...DOBRA]); while (tasowane.join('') === DOBRA.join(''));
@@ -2239,13 +2252,14 @@ const Otwarcie = (() => {
   const KOLOR = { dns: 'var(--s1)', tcp: 'var(--s2)', tls: 'var(--good)', quic: 'var(--amber)', http: 'var(--accent)' };
   let miasta = [], km = 6854;
   const rtt = (sKm) => (2 * sKm * 1000) / 2e8;
+  const DNS = 0.01; // przyjęty czas zapytania do pobliskiego serwera DNS (s)
   function etapy(sKm, dnsCache, quic) {
     const r = rtt(sKm), e = [];
-    if (!dnsCache) e.push({ k: 'dns', lab: 'DNS: adres IP serwera', n: 1 });
+    if (!dnsCache) e.push({ k: 'dns', lab: 'DNS: adres IP (pobliski serwer DNS)', t: DNS });
     if (quic) e.push({ k: 'quic', lab: 'QUIC: połączenie i szyfrowanie naraz', n: 1 });
     else e.push({ k: 'tcp', lab: 'TCP: nawiązanie połączenia', n: 1 }, { k: 'tls', lab: 'TLS: uzgodnienie szyfrowania', n: 1 });
     e.push({ k: 'http', lab: 'HTTP: GET / → 200 OK', n: 1 });
-    return e.map((x) => ({ ...x, t: x.n * r }));
+    return e.map((x) => ({ ...x, t: x.t ?? x.n * r }));
   }
   function rysujB() {
     const dc = $('#otDns').checked, q = $('#otQuic').checked;
@@ -2254,7 +2268,8 @@ const Otwarcie = (() => {
     const nazwa = (miasta.find(([, d]) => d === km) || ['?'])[0];
     const st = $('#otStaty'); st.replaceChildren();
     const stat = (k, v) => st.append(el('div', { class: 'stat' }, el('div', { class: 'k', text: k }), el('div', { class: 'v', text: v })));
-    stat('RTT do serwera', czas(r)); stat('liczba RTT', String(e.length)); stat('strona po co najmniej', czas(suma));
+    const nR = e.filter((x) => x.n).length;
+    stat('RTT do serwera strony', czas(r)); stat('liczba RTT do serwera', String(nR)); stat('strona po ok.', czas(suma));
     const skala = Math.max(suma, 0.1) * 1.12;
     const tor = el('div', { class: 'tor' }, ...e.map((x) => el('div', { class: 'sg', title: `${x.lab}: ${czas(x.t)}`, style: `width: ${(100 * x.t) / skala}%; background: ${KOLOR[x.k]}` })));
     const prog = el('div', { class: 'prog', style: `left: ${(100 * 0.1) / skala}%` }, el('span', { text: 'próg 0,1 s' }));
@@ -2263,7 +2278,7 @@ const Otwarcie = (() => {
     $('#otOs').setAttribute('aria-label', `Oś czasu: ${e.map((x) => `${x.lab} ${czas(x.t)}`).join(', ')}; razem ${czas(suma)}, próg 0,1 s.`);
     let t0 = 0;
     $('#otLeg').replaceChildren(...e.map((x) => { const li = el('li', {}, el('i', { style: `background: ${KOLOR[x.k]}` }), el('span', { text: x.lab }), el('span', { class: 't', text: `${t0 ? czas(t0) : '0'} → ${czas(t0 + x.t)}` })); t0 += x.t; return li; }));
-    $('#otOpis').textContent = `${nazwa}: ${e.length} × ${czas(r)} = ${czas(suma)}. ` + (suma > 0.1
+    $('#otOpis').textContent = `${nazwa}: ${dc ? '' : `DNS ${czas(DNS)} + `}${nR} × ${czas(r)} ≈ ${czas(suma)}. ` + (suma > 0.1
       ? `To ponad próg 0,1 s, przy którym reakcja przestaje wydawać się natychmiastowa — i to bez transmisji i kolejek. Szybsze łącze nic tu nie da: liczy się odległość i liczba wymian.`
       : `To poniżej progu 0,1 s: reakcja wydaje się natychmiastowa. Z bliskim serwerem nawet kilka wymian mieści się w progu.`);
   }
@@ -2340,8 +2355,9 @@ const Korek = (() => {
     const qp = []; sym.slad.forEach(([t, q], i) => { if (i) qp.push(`${qx(t).toFixed(1)},${qy(sym.slad[i - 1][1]).toFixed(1)}`); qp.push(`${qx(t).toFixed(1)},${qy(q).toFixed(1)}`); });
     svg.append(sv('polyline', { points: qp.join(' '), class: 'krzywa kolejka' }));
     if (bufor) { const y = qy(bufor + 1); svg.append(sv('line', { x1: L, y1: y, x2: W - 10, y2: y, class: 'gr' }), sv('text', { x: W - 14, y: y - 4, class: 'gr', style: 'text-anchor: end' }, 'bufor pełny')); }
-    let op = `Przy ρ = ${ulamek(rho, 2)} łącze jest zajęte przez ${Math.round(rho * 100)}% czasu. `;
-    op += rho >= 0.9 ? 'Kolejka rośnie gwałtownie: rzadkie przerwy nie wystarczają, by ją rozładować. ' : 'Kolejka zwykle szybko się rozładowuje. ';
+    const zaj = bufor ? rho * (1 - sym.utrata) : rho; // zgubione pakiety nie zajmują łącza
+    let op = `Przy ρ = ${ulamek(rho, 2)} łącze jest zajęte przez ok. ${Math.round(zaj * 100)}% czasu. `;
+    op += rho >= 0.9 ? 'Kolejka bywa długa, bo w rzadkich przerwach rozładowuje się powoli. ' : 'Kolejka zwykle szybko się rozładowuje. ';
     op += bufor ? `Bufor mieści ${bufor} pakietów: czas w routerze jest ograniczony, ale nadmiar pakietów ginie.` : 'Bufor bez limitu: nic nie ginie, ale czekanie może być bardzo długie. Symulacja jest losowa, więc przy ρ bliskim 1 jej wynik mocno się waha.';
     $('#kkOpis').textContent = op;
   }
@@ -2429,12 +2445,13 @@ const Diagnoza = (() => {
       box.append(odp, fb); host.append(box);
     });
     if (stan.length === KROKI.length && stan.every(Boolean)) {
-      host.append(el('div', { class: 'dgkrok' }, el('p', { class: 'zad', text: 'Gotowe. W tej historii były wszystkie idee kursu:' }), el('ul', {},
-        el('li', { text: 'wąskie gardło: procesor serwera aplikacji, a nie łącze ani baza;' }),
-        el('li', { text: 'nieliniowość kolejki: ostatnie 5% obciążenia kosztowało najwięcej czasu;' }),
+      host.append(el('div', { class: 'dgkrok' }, el('p', { class: 'zad', text: 'Gotowe. W tej historii wróciło pięć z siedmiu myśli kursu:' }), el('ul', {},
+        el('li', { text: 'wąskie gardło: procesor serwera aplikacji; łącze i baza mają zapas, a blisko 100% zajętości ostatnie 5% obciążenia kosztowało najwięcej czasu;' }),
+        el('li', { text: 'koszt: lista wymaga do 40 000 porównań, zbiór średnio kilku;' }),
         el('li', { text: 'sprzężenie zwrotne: odświeżanie strony pogarszało korek;' }),
         el('li', { text: 'kompromis: poprawka w kodzie czy drugi serwer;' }),
         el('li', { text: 'warstwy: reguły zostają w warstwie logiki, nie w przeglądarce.' })),
+        el('p', { class: 'small', text: 'Brakuje dwóch: umowy i lokalnych reguł.' }),
         (() => { const b = el('button', { type: 'button', class: 'btn ghost small', text: 'Od nowa' }); b.addEventListener('click', () => { stan = []; rysuj(); }); return b; })()));
     }
   }
@@ -2858,15 +2875,33 @@ nawiguj();
       return mk('label', { class: 'field', for: 'mpIn-' + id }, mk('span', { text: `Pole ${i + 1}` }), inp, mk('span', { class: 'pod', id: 'mpPod-' + id }));
     }));
   }
+  // tylko: wzorce samej mapy (r steruje też odnośnikami w podręczniku), nie: odpowiedzi odrzucane, wsk: własne podpowiedzi
   function trafione(id, txt) {
     const t = norm(txt);
     if (!t) return false;
-    return [...W[id].r, ...(W[id].rw || [])].some((r) => r.length <= 3 ? t.split(' ').includes(r) : t.includes(r));
+    if (pasuje(id, t)) return true;
+    // jedna literówka w dłuższym pojęciu, o ile wpis nie pasuje do innego
+    const cel = norm(nazwa(id));
+    return t.length >= 6 && cel.length >= 6 && jednaLit(t, cel) && !Object.keys(W).some((x) => x !== id && (pasuje(x, t) || norm(nazwa(x)) === t));
+  }
+  // czy słowa różnią się jedną literą (zła, brak, nadmiar) albo zamianą dwóch sąsiednich
+  function jednaLit(a, b) {
+    if (a.length > b.length) [a, b] = [b, a];
+    if (b.length - a.length > 1) return false;
+    let i = 0; while (i < a.length && a[i] === b[i]) i++;
+    if (a.length < b.length) return a.slice(i) === b.slice(i + 1);
+    return a.slice(i + 1) === b.slice(i + 1) || (a[i] === b[i + 1] && a[i + 1] === b[i] && a.slice(i + 2) === b.slice(i + 2));
+  }
+  function pasuje(id, t) {
+    if ((W[id].nie || []).some((r) => new RegExp(r).test(t))) return false;
+    return (W[id].tylko || [...W[id].r, ...(W[id].rw || [])]).some((r) => new RegExp('\\b' + r + (r.split(' ').pop().length <= 3 ? '\\b' : '')).test(t));
   }
   // podpowiedź: zdanie z mapy do uzupełnienia, potem miejsce w podręczniku i na slajdach
   function podp(id) {
     const kr = kraw.filter((k) => (k.a === id && !ukryte(k.b)) || (k.b === id && !ukryte(k.a)));
     const k = kr.find((x) => x.b === id) || kr[0], out = ['Jeszcze nie. '];
+    const wsk = (W[id].wsk || []).find(([r]) => norm(q('#mpIn-' + id).value).includes(r));
+    if (wsk) return [wsk[1]];
     if (k) out.push(`Co pasuje w miejsce kropek: ${k.a === id ? '…' : nazwa(k.a)} → ${k.pod} → ${k.b === id ? '…' : nazwa(k.b)}? `);
     const gdzie = (W[id].ks || []).slice(0, 1).map((s) => mk('a', { href: `${D.ksiazka}#${s}`, text: trafione(id, D.ksT[s]) ? 'podręcznik, fragment o tym pojęciu' : `podręcznik, „${D.ksT[s]}”` })); // tytuł nie może zdradzać odpowiedzi
     if (!W[id].poza) for (const s of W[id].slajdy) gdzie.push(D.pdf ? mk('a', { href: `${D.pdf}#page=${s}`, target: '_blank', rel: 'noopener', text: `slajd ${s}` }) : `slajd ${s}`);
@@ -2886,7 +2921,7 @@ nawiguj();
       if (dobrze) ok++;
     }
     const w = q('#mpWynik');
-    w.textContent = ok === puste.length ? `Wszystkie ${ok} pojęć na miejscu!` : `Dobrze: ${ok} z ${puste.length}.`;
+    w.textContent = ok === puste.length ? `Wszystkie ${ok} pojęć na miejscu!` : puste.every((id) => !q('#mpIn-' + id).value.trim()) ? 'Wpisz choć jedno pojęcie.' : `Dobrze: ${ok} z ${puste.length}.`;
     w.className = 'fbline ' + (ok === puste.length ? 'dobrze' : '');
     aksonStan(document.querySelector('#mpAkson svg'), ok === puste.length ? 'sukces' : 'mysli');
     odswiez();
@@ -2946,7 +2981,7 @@ nawiguj();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(rysuj);
   }
   init();
-})({"pdf": "slajdy/W12.pdf", "slajdy": {"6": "Internet: sieć sieci", "8": "Przełączanie obwodów a przełączanie pakietów", "10": "Po co warstwy?", "11": "Stos protokołów Internetu (TCP/IP)", "12": "Enkapsulacja: koperta w kopercie", "13": "Model OSI a TCP/IP", "15": "Adres IP i port", "16": "Trasowanie: Dijkstra w każdym routerze", "17": "DNS: książka adresowa Internetu", "18": "TCP i UDP: dwa sposoby transportu", "19": "HTTP i HTTPS", "20": "Ułóż kroki w kolejności", "22": "Cztery składniki opóźnienia", "23": "Przykład: Warszawa – Nowy Jork", "24": "Ile czekania zniesie człowiek?", "26": "Gdy łącze jest prawie pełne", "27": "TCP: sprzężenie zwrotne zamiast korka"}, "mod": {"pakiety": "Obwody czy pakiety?", "warstwy": "Koperta w kopercie", "adres": "Adres IP i port", "trasowanie": "Trasowanie", "dns": "DNS i transport", "opoznienie": "Kalkulator opóźnień", "otwarcie": "Otwarcie strony", "czekanie": "Ile czekania zniesiesz?", "korek": "Korek w sieci"}, "korzen": "internet", "puste": ["pakiety", "enkaps", "dns", "port", "kolejka", "sprzezenie"], "W": {"internet": {"x": 470, "y": 42, "l": ["Internet", "(sieć sieci)"], "r": ["internet", "siec sieci"], "slajdy": [6], "mod": [], "def": "Tysiące sieci operatorów połączonych ze sobą. Na brzegu są hosty (laptopy, telefony, serwery), w środku łącza i przełączniki pakietów, czyli routery.", "ks": ["p6"]}, "warstwy": {"x": 150, "y": 150, "l": ["Warstwy", "(stos TCP/IP)"], "r": ["warstw", "stos", "tcp ip", "osi"], "slajdy": [10, 11, 13], "mod": ["warstwy"], "def": "Każda warstwa świadczy usługę wyższej i korzysta z usługi niższej: aplikacji, transportowa, sieciowa, łącza danych, fizyczna. Model OSI ma 7 warstw, ale Internet działa według stosu TCP/IP.", "ks": ["p10"]}, "pakiety": {"x": 470, "y": 150, "l": ["Przełączanie", "pakietów"], "r": ["pakiet", "komutacj"], "slajdy": [8], "mod": ["pakiety"], "def": "Dane dzielimy na pakiety, które zajmują łącze tylko wtedy, gdy trzeba. Łącze obsłuży więcej osób niż przy rezerwowaniu kanałów (obwodach), ale bez gwarancji, więc pojawiają się kolejki.", "ks": ["p8"]}, "lacze": {"x": 860, "y": 42, "l": ["Łącze", "(przepustowość R)"], "r": ["lacz", "przepustow"], "slajdy": [6, 22], "mod": ["opoznienie"], "def": "Skrętka, światłowód albo fale radiowe. Przepustowość R (w b/s) mówi, ile bitów na sekundę łącze wypycha.", "ks": ["p6"]}, "enkaps": {"x": 110, "y": 290, "l": ["Enkapsulacja", "(nagłówki)"], "r": ["enkapsul", "kapsulk", "naglow"], "slajdy": [12], "mod": ["warstwy"], "def": "Schodząc w dół stosu, każda warstwa dokleja swój nagłówek: transportowa numer portu, sieciowa adres IP, łącza adres sprzętowy sąsiada. Odbiorca zdejmuje nagłówki w odwrotnej kolejności, jak ze stosu (W7).", "ks": ["p12"]}, "http": {"x": 330, "y": 290, "l": ["HTTP(S)"], "r": ["http"], "slajdy": [19, 20], "mod": ["otwarcie", "dns"], "def": "Przeglądarka wysyła żądanie (np. GET), serwer odsyła odpowiedź z kodem (200, 404, 500). HTTPS to HTTP szyfrowane przez TLS.", "ks": ["p19", "pb2"]}, "router": {"x": 600, "y": 290, "l": ["Router"], "r": ["router", "ruter", "przelacznik pakiet"], "slajdy": [6, 16], "mod": ["trasowanie"], "def": "Odbiera cały pakiet, patrzy na adres docelowy i wysyła go łączem wybranym z tablicy przekazywania.", "ks": ["p6"]}, "trasowanie": {"x": 690, "y": 150, "l": ["Trasowanie", "(Dijkstra)"], "r": ["trasowan", "routing", "dijkstr", "ospf"], "slajdy": [16], "mod": ["trasowanie"], "def": "Wyliczanie tablic przekazywania. W protokole OSPF każdy router zna mapę sieci i liczy najkrótsze ścieżki algorytmem Dijkstry (W10).", "ks": ["p16"]}, "kolejka": {"x": 830, "y": 290, "l": ["Kolejka", "w routerze"], "r": ["kolejk", "bufor"], "slajdy": [26], "mod": ["korek"], "def": "Pakiety czekają w routerze, gdy przychodzą szybciej, niż łącze je wysyła. Gdy obciążenie łącza zbliża się do 100%, czekanie rośnie gwałtownie, a pełny bufor gubi pakiety.", "ks": ["p26"]}, "dns": {"x": 240, "y": 430, "l": ["DNS"], "r": ["dns", "system nazw", "domain name"], "slajdy": [17], "mod": ["dns"], "def": "Zamienia nazwę (np. swps.edu.pl) na adres IP, pytając kolejne serwery w drzewie nazw. Odpowiedź trafia do pamięci podręcznej, więc drugie pytanie jest szybkie.", "ks": ["p17"]}, "tcp": {"x": 430, "y": 430, "l": ["TCP"], "r": ["tcp"], "slajdy": [18], "mod": ["dns"], "def": "Nawiązuje połączenie i gwarantuje dostarczenie, kolejność i brak duplikatów. Przy przeciążeniu zwalnia nadawanie.", "ks": ["p18", "pb3"]}, "sprzezenie": {"x": 650, "y": 430, "l": ["Sprzężenie zwrotne", "(AIMD w TCP)"], "r": ["sprzezen", "aimd", "przeciazen", "feedback"], "slajdy": [27], "mod": ["korek"], "def": "Nadawca TCP bez strat przyspiesza o 1 segment na RTT, a po stracie zwalnia o połowę (AIMD). Bez żadnej centrali nadawcy dzielą łącze i nie zatykają sieci.", "ks": ["p27"]}, "opoznienie": {"x": 890, "y": 430, "l": ["Opóźnienie"], "r": ["opozni", "latencj", "czas przesl"], "slajdy": [22, 23], "mod": ["opoznienie", "otwarcie"], "def": "d = d_przetw + d_kolejka + d_trans + d_prop. Transmisja L/R zależy od łącza, propagacja od odległości. Szybsze łącze nie skróci propagacji.", "ks": ["p22", "pb3"]}, "ip": {"x": 110, "y": 560, "l": ["Adres IP"], "r": ["ip", "adres"], "slajdy": [15], "mod": ["adres"], "def": "Adres komputera w sieci. IPv4 ma 32 bity (ok. 4,3 mld adresów), IPv6 ma 128 bitów.", "ks": ["p15"]}, "udp": {"x": 330, "y": 560, "l": ["UDP"], "r": ["udp"], "slajdy": [18], "mod": ["dns"], "def": "Wysyła od razu, bez gwarancji i bez regulacji tempa. Dobry tam, gdzie spóźniony pakiet jest bezużyteczny: DNS, rozmowy głosowe i wideo, gry.", "ks": ["p18"]}, "port": {"x": 520, "y": 560, "l": ["Port"], "r": ["port"], "slajdy": [15], "mod": ["adres"], "def": "Liczba 16-bitowa, która wskazuje program w komputerze, np. 443 to HTTPS, 53 to DNS. Adres IP to budynek, port to numer mieszkania.", "ks": ["p15", "pb1"]}, "progi": {"x": 890, "y": 560, "l": ["Progi 0,1 s, 1 s, 10 s"], "r": ["prog", "percepcj", "uwag", "cierpliw"], "slajdy": [24], "mod": ["czekanie"], "def": "Ok. 0,1 s odbieramy jako natychmiast, ok. 1 s zauważamy, ale nie tracimy toku myśli, ok. 10 s to granica uwagi. To reguły orientacyjne (Miller 1968; Card i in. 1991).", "ks": ["p24"]}, "tls": {"x": 310, "y": 150, "l": ["TLS", "(szyfrowanie)"], "r": ["tls"], "rw": ["szyfrow"], "ks": ["p19", "pb2"], "slajdy": [19, 20], "mod": ["otwarcie"], "def": "Szyfruje rozmowę i sprawdza, z kim rozmawiasz. Nie mówi, czy właściciel domeny jest uczciwy, ani nie chroni danych, które już dotarły na serwer."}, "cert": {"x": 160, "y": -90, "l": ["Certyfikat"], "r": ["certyfikat"], "ks": ["p19", "pb2"], "slajdy": [19], "mod": [], "def": "Podpisany cyfrowo dokument, który wiąże nazwę domeny z kluczem publicznym. Podpisuje go urząd certyfikacji, któremu ufa przeglądarka."}, "klucze": {"x": 470, "y": -90, "l": ["Klucz publiczny", "i prywatny"], "r": ["klucz publ", "klucz pryw", "asymetryczn"], "rw": ["klucz"], "ks": ["pb2"], "slajdy": [], "mod": [], "def": "Publiczny może poznać każdy, prywatny zna tylko właściciel. Takie szyfrowanie jest wolne, więc TLS używa go na początku, a dalej szyfruje jednym wspólnym kluczem.", "poza": true}, "gniazdo": {"x": 520, "y": 690, "l": ["Gniazdo (socket)"], "r": ["gniazd", "socket"], "ks": ["pb1"], "slajdy": [], "mod": [], "def": "Końcówka połączenia, którą system operacyjny udostępnia programowi. Program podaje adres IP i port, a jądro zajmuje się resztą. Gniazdo przesyła bajty, nie znaki.", "poza": true}, "okno": {"x": 730, "y": 690, "l": ["Okno TCP"], "r": ["okno tcp", "okno"], "ks": ["pb3"], "slajdy": [], "mod": [], "def": "Tyle danych nadawca może wysłać, zanim dostanie potwierdzenie. Żeby wykorzystać łącze, okno musi pomieścić iloczyn przepustowości i RTT.", "poza": true}, "przep": {"x": 870, "y": 805, "l": ["Przepustowość połączenia", "≤ okno : RTT"], "r": ["przepustowosc pol", "iloczyn przepustow"], "rw": ["przepustow"], "ks": ["pb3"], "slajdy": [], "mod": [], "def": "Pojedyncze połączenie nie przekroczy ilorazu okna i RTT, choćby łącze było bardzo szybkie. Dlatego przy tym samym oknie daleki serwer wysyła wolniej.", "poza": true}, "strum": {"x": 610, "y": 805, "l": ["Strumieniowanie", "(jakość według zapasu)"], "r": ["strumieniow"], "ks": ["pb4"], "slajdy": [], "mod": [], "poza": true, "def": "Odtwarzacz gra pierwsze kawałki, a w tym czasie pobiera następne. Gdy zapas maleje, wybiera wersję o niższej jakości, a gdy rośnie, o wyższej."}}, "K": [["internet", "pakiety", "przesyła dane dzięki"], ["internet", "warstwy", "dzieli pracę na", {"e": [-30, -6]}], ["warstwy", "enkaps", "każda dokleja nagłówek, czyli", {"e": [-2, 0]}], ["pakiety", "lacze", "dzieli między użytkowników", {"e": [30, -4]}], ["pakiety", "router", "pakiety przechodzą przez", {"e": [-62, 0]}], ["trasowanie", "router", "wylicza tablice dla", {"e": [56, 0]}], ["router", "kolejka", "ustawia pakiety w", {"e": [0, -12]}], ["enkaps", "ip", "nagłówek sieciowy\nzawiera", {"e": [0, -10]}], ["http", "dns", "najpierw pyta", {"e": [-38, -6]}], ["http", "tcp", "zwykle korzysta z", {"e": [52, -6]}], ["dns", "ip", "zamienia nazwę na", {"e": [52, 6]}], ["dns", "udp", "zwykle korzysta z", {"e": [52, -6]}], ["tcp", "port", "doręcza do programu wg", {"e": [60, -4]}], ["udp", "port", "też doręcza wg", {"e": [0, -12]}], ["tcp", "sprzezenie", "reguluje tempo\nprzez", {"e": [-16, -26]}], ["kolejka", "sprzezenie", "straty są\nsygnałem dla", {"k": -46, "e": [44, 22], "p": 1}], ["sprzezenie", "kolejka", "rozładowuje", {"k": -46, "e": [-40, -12], "p": 1}], ["kolejka", "opoznienie", "jest składnikiem", {"e": [58, 0]}], ["lacze", "opoznienie", "wyznacza czas\ntransmisji L/R w", {"k": -50, "e": [-70, -40]}], ["opoznienie", "progi", "odczuwamy według", {"e": [-52, 0]}], ["http", "tls", "szyfruje przez"], ["tls", "cert", "sprawdza serwer\nprzez", {"t": 0.66, "e": [-20, 0]}], ["cert", "klucze", "zawiera klucz z pary"], ["gniazdo", "port", "łączy adres IP i"], ["sprzezenie", "okno", "zmienia", {"t": 0.6}], ["okno", "przep", "ogranicza"], ["strum", "sprzezenie", "dobiera jakość\njak", {"t": 0.2}]], "ksiazka": "skrypt/w12.html", "ksT": {"p6": "Internet: sieć sieci", "p10": "Po co warstwy?", "p8": "Obwody czy pakiety?", "p12": "Enkapsulacja: koperta w kopercie", "p19": "HTTP i HTTPS", "pb2": "Bezpieczeństwo: co chroni szyfrowanie, a czego nie", "p16": "Trasowanie: jak router wybiera drogę", "p26": "Gdy łącze jest prawie pełne", "p17": "DNS: od nazwy do adresu", "p18": "TCP i UDP", "pb3": "Ile danych w drodze: okno TCP i iloczyn przepustowości i opóźnienia", "p27": "TCP: sprzężenie zwrotne zamiast korka", "p22": "Cztery składniki opóźnienia", "p15": "Adres IP i port", "pb1": "Sieć z poziomu Pythona: gniazda", "p24": "Ile czekania zniesie człowiek?", "pb4": "Droga piosenki: strumień przez zawodną sieć"}, "widok": {"calosc": "0 -135 1000 990", "wyklad": "0 -135 1000 745"}});
+})({"pdf": "slajdy/W12.pdf", "slajdy": {"6": "Internet: sieć sieci", "8": "Przełączanie obwodów a przełączanie pakietów", "10": "Po co warstwy?", "11": "Stos protokołów Internetu (TCP/IP)", "12": "Enkapsulacja: koperta w kopercie", "13": "Model OSI a TCP/IP", "15": "Adres IP i port", "16": "Trasowanie: Dijkstra w każdym routerze", "17": "DNS: książka adresowa Internetu", "18": "TCP i UDP: dwa sposoby transportu", "19": "HTTP i HTTPS", "20": "Ułóż kroki w kolejności", "22": "Cztery składniki opóźnienia", "23": "Przykład: Warszawa – Nowy Jork", "24": "Ile czekania zniesie człowiek?", "26": "Gdy łącze jest prawie pełne", "27": "TCP: sprzężenie zwrotne zamiast korka"}, "mod": {"pakiety": "Obwody czy pakiety?", "warstwy": "Koperta w kopercie", "adres": "Adres IP i port", "trasowanie": "Trasowanie", "dns": "DNS i transport", "opoznienie": "Kalkulator opóźnień", "otwarcie": "Otwarcie strony", "czekanie": "Ile czekania zniesiesz?", "korek": "Korek w sieci", "strumien": "Muzyka bez przerw"}, "korzen": "internet", "puste": ["pakiety", "enkaps", "dns", "port", "kolejka", "sprzezenie"], "W": {"internet": {"x": 470, "y": 42, "l": ["Internet", "(sieć sieci)"], "r": ["internet", "siec sieci"], "slajdy": [6], "mod": [], "def": "Tysiące sieci operatorów połączonych ze sobą. Na brzegu są hosty (laptopy, telefony, serwery), w środku łącza i przełączniki pakietów, czyli routery.", "ks": ["p6"]}, "warstwy": {"x": 150, "y": 150, "l": ["Warstwy", "(stos TCP/IP)"], "r": ["warstw", "stos", "tcp ip", "osi"], "slajdy": [10, 11, 13], "mod": ["warstwy"], "def": "Każda warstwa świadczy usługę wyższej i korzysta z usługi niższej: aplikacji, transportowa, sieciowa, łącza danych, fizyczna. Model OSI ma 7 warstw, ale Internet działa według stosu TCP/IP.", "ks": ["p10"], "tylko": ["warstw(y|a)?\\b", "stos\\w*( protokol\\w*| tcp ip)", "tcp ip"], "nie": ["aplikacj", "transport", "sieciow", "danych", "fizyczn"]}, "pakiety": {"x": 470, "y": 150, "l": ["Przełączanie", "pakietów"], "r": ["pakiet", "komutacj"], "slajdy": [8], "mod": ["pakiety"], "def": "Dane dzielimy na pakiety, które zajmują łącze tylko wtedy, gdy trzeba. Łącze obsłuży więcej osób niż przy rezerwowaniu kanałów (obwodach), ale bez gwarancji, więc pojawiają się kolejki.", "ks": ["p8"]}, "lacze": {"x": 860, "y": 42, "l": ["Łącze", "(przepustowość R)"], "r": ["lacz", "przepustow"], "slajdy": [6, 22], "mod": ["opoznienie"], "def": "Skrętka, światłowód albo fale radiowe. Przepustowość R (w b/s) mówi, ile bitów na sekundę łącze wypycha.", "ks": ["p6"], "tylko": ["lacz(e|a|u|em|y)?\\b", "przepustowosc( lacza)?$"], "nie": ["warstw", "danych"], "wsk": [["polacz", "Połączenie nawiązują dwa programy, np. przez TCP. Tu chodzi o kabel, światłowód albo fale radiowe."]]}, "enkaps": {"x": 110, "y": 290, "l": ["Enkapsulacja", "(nagłówki)"], "r": ["enkapsul", "kapsulk", "naglow"], "slajdy": [12], "mod": ["warstwy"], "def": "W dół stosu kolejne warstwy doklejają nagłówki: transportowa numer portu, sieciowa adres IP, łącza adres sprzętowy sąsiada. Odbiorca zdejmuje nagłówki w odwrotnej kolejności, jak ze stosu (W7).", "ks": ["p12"]}, "http": {"x": 330, "y": 290, "l": ["HTTP(S)"], "r": ["http"], "slajdy": [19, 20], "mod": ["otwarcie", "dns"], "def": "Przeglądarka wysyła żądanie (np. GET), serwer odsyła odpowiedź z kodem (200, 404, 500). HTTPS to HTTP szyfrowane przez TLS.", "ks": ["p19", "pb2"]}, "router": {"x": 600, "y": 290, "l": ["Router"], "r": ["router", "ruter", "przelacznik pakiet"], "slajdy": [6, 16], "mod": ["trasowanie"], "def": "Odbiera cały pakiet, patrzy na adres docelowy i wysyła go łączem wybranym z tablicy przekazywania.", "ks": ["p6"], "nie": ["kolejk"]}, "trasowanie": {"x": 690, "y": 150, "l": ["Trasowanie", "(Dijkstra)"], "r": ["trasowan", "routing", "dijkstr", "ospf"], "slajdy": [16], "mod": ["trasowanie"], "def": "Wyliczanie tablic przekazywania. W protokole OSPF każdy router zna mapę sieci i liczy najkrótsze ścieżki algorytmem Dijkstry (W10).", "ks": ["p16"]}, "kolejka": {"x": 830, "y": 290, "l": ["Kolejka", "w routerze"], "r": ["kolejk", "bufor"], "slajdy": [26], "mod": ["korek"], "def": "Pakiety czekają w routerze, gdy przychodzą szybciej, niż łącze je wysyła. Gdy obciążenie łącza zbliża się do 100%, czekanie rośnie gwałtownie, a pełny bufor gubi pakiety.", "ks": ["p26"]}, "dns": {"x": 240, "y": 430, "l": ["DNS"], "r": ["dns", "system nazw", "domain name"], "slajdy": [17], "mod": ["dns"], "def": "Zamienia nazwę (np. swps.edu.pl) na adres IP, pytając kolejne serwery w drzewie nazw. Odpowiedź trafia do pamięci podręcznej, więc drugie pytanie jest szybkie.", "ks": ["p17"]}, "tcp": {"x": 430, "y": 430, "l": ["TCP"], "r": ["tcp"], "slajdy": [18], "mod": ["dns"], "def": "Nawiązuje połączenie i gwarantuje dostarczenie, kolejność i brak duplikatów. Przy przeciążeniu zwalnia nadawanie.", "ks": ["p18", "pb3"], "nie": ["udp", "tcp ip", "okno"]}, "sprzezenie": {"x": 650, "y": 430, "l": ["Sprzężenie zwrotne", "(AIMD w TCP)"], "r": ["sprzezen", "aimd", "przeciazen", "feedback"], "slajdy": [27], "mod": ["korek"], "def": "Nadawca TCP bez strat przyspiesza o 1 segment na RTT, a po stracie zwalnia o połowę (AIMD). Bez żadnej centrali nadawcy dzielą łącze i nie zatykają sieci.", "ks": ["p27"]}, "opoznienie": {"x": 890, "y": 430, "l": ["Opóźnienie"], "r": ["opozni", "latencj", "czas przesl"], "slajdy": [22, 23], "mod": ["opoznienie", "otwarcie"], "def": "d = d_przetw + d_kolejka + d_trans + d_prop. Transmisja L/R zależy od łącza, propagacja od odległości. Szybsze łącze nie skróci propagacji.", "ks": ["p22", "pb3"]}, "ip": {"x": 110, "y": 560, "l": ["Adres IP"], "r": ["ip", "adres"], "slajdy": [15], "mod": ["adres"], "def": "Adres komputera w sieci. IPv4 ma 32 bity (ok. 4,3 mld adresów), IPv6 ma 128 bitów.", "ks": ["p15"], "tylko": ["ip(v4|v6)?\\b"], "nie": ["sprzet", "tcp"], "wsk": [["sprzet", "Adres sprzętowy wskazuje tylko sąsiednie urządzenie. Tu chodzi o adres komputera w całej sieci."], ["mac", "Adres MAC wskazuje tylko sąsiednie urządzenie. Tu chodzi o adres komputera w całej sieci."]]}, "udp": {"x": 330, "y": 560, "l": ["UDP"], "r": ["udp"], "slajdy": [18], "mod": ["dns"], "def": "Wysyła od razu, bez gwarancji i bez regulacji tempa. Dobry tam, gdzie spóźniony pakiet jest bezużyteczny: DNS, rozmowy głosowe i wideo, gry.", "ks": ["p18"], "nie": ["tcp"]}, "port": {"x": 520, "y": 560, "l": ["Port"], "r": ["port"], "slajdy": [15], "mod": ["adres"], "def": "Liczba 16-bitowa, która wskazuje program w komputerze, np. 443 to HTTPS, 53 to DNS. Adres IP to budynek, port to numer mieszkania.", "ks": ["p15", "pb1"], "tylko": ["port(y|u|ow|em|ie)?\\b", "numer\\w* portu"], "nie": ["transport", "adres"]}, "progi": {"x": 890, "y": 560, "l": ["Progi 0,1 s, 1 s, 10 s"], "r": ["prog", "percepcj", "uwag", "cierpliw"], "slajdy": [24], "mod": ["czekanie"], "def": "Ok. 0,1 s odbieramy jako natychmiast, ok. 1 s zauważamy, ale nie tracimy toku myśli, ok. 10 s to granica uwagi. To reguły orientacyjne (Miller 1968; Card i in. 1991).", "ks": ["p24"], "tylko": ["prog(i|u|ow|ami|ach)?\\b", "percepcj", "cierpliw"]}, "tls": {"x": 310, "y": 150, "l": ["TLS", "(szyfrowanie)"], "r": ["tls"], "rw": ["szyfrow"], "ks": ["p19", "pb2"], "slajdy": [19, 20], "mod": ["otwarcie"], "def": "Szyfruje rozmowę i sprawdza, z kim rozmawiasz. Nie mówi, czy właściciel domeny jest uczciwy, ani nie chroni danych, które już dotarły na serwer."}, "cert": {"x": 160, "y": -90, "l": ["Certyfikat"], "r": ["certyfikat"], "ks": ["p19", "pb2"], "slajdy": [19], "mod": [], "def": "Podpisany cyfrowo dokument, który wiąże nazwę domeny z kluczem publicznym. Podpisuje go urząd certyfikacji, któremu ufa przeglądarka."}, "klucze": {"x": 470, "y": -90, "l": ["Klucz publiczny", "i prywatny"], "r": ["klucz publ", "klucz pryw", "asymetryczn"], "rw": ["klucz"], "ks": ["pb2"], "slajdy": [], "mod": [], "def": "Publiczny może poznać każdy, prywatny zna tylko właściciel. Takie szyfrowanie jest wolne, więc TLS używa go na początku, a dalej szyfruje jednym wspólnym kluczem.", "poza": true}, "gniazdo": {"x": 520, "y": 690, "l": ["Gniazdo (socket)"], "r": ["gniazd", "socket"], "ks": ["pb1"], "slajdy": [], "mod": [], "def": "Końcówka połączenia, którą system operacyjny udostępnia programowi. Program podaje adres IP i port, a jądro zajmuje się resztą. Gniazdo przesyła bajty, nie znaki.", "poza": true}, "okno": {"x": 730, "y": 690, "l": ["Okno TCP"], "r": ["okno tcp", "okno"], "ks": ["pb3"], "slajdy": [], "mod": [], "def": "Tyle danych nadawca może wysłać, zanim dostanie potwierdzenie. Żeby wykorzystać łącze, okno musi pomieścić iloczyn przepustowości i RTT.", "poza": true, "nie": ["przepust"]}, "przep": {"x": 870, "y": 805, "l": ["Przepustowość połączenia", "≤ okno : RTT"], "r": ["przepustowosc pol", "iloczyn przepustow"], "rw": ["przepustow"], "ks": ["pb3"], "slajdy": [], "mod": [], "def": "Pojedyncze połączenie nie przekroczy ilorazu okna i RTT, choćby łącze było bardzo szybkie. Dlatego przy tym samym oknie daleki serwer wysyła wolniej.", "poza": true}, "strum": {"x": 610, "y": 805, "l": ["Strumieniowanie", "(jakość według zapasu)"], "r": ["strumieniow"], "ks": ["pb4"], "slajdy": [], "mod": ["strumien"], "poza": true, "def": "Odtwarzacz gra pierwsze kawałki, a w tym czasie pobiera następne. Gdy zapas maleje, wybiera wersję o niższej jakości, a gdy rośnie, o wyższej."}}, "K": [["internet", "pakiety", "przesyła dane dzięki"], ["internet", "warstwy", "dzieli pracę na", {"e": [-30, -6]}], ["warstwy", "enkaps", "doklejają nagłówki, czyli", {"e": [-2, 0]}], ["pakiety", "lacze", "dzieli między użytkowników", {"e": [30, -4]}], ["pakiety", "router", "pakiety przechodzą przez", {"e": [-62, 0]}], ["trasowanie", "router", "wylicza tablice dla", {"e": [56, 0]}], ["router", "kolejka", "ustawia pakiety w", {"e": [0, -12]}], ["enkaps", "ip", "nagłówek sieciowy\nzawiera", {"e": [0, -10]}], ["http", "dns", "najpierw pyta", {"e": [-38, -6]}], ["http", "tcp", "zwykle korzysta z", {"e": [52, -6]}], ["dns", "ip", "zamienia nazwę na", {"e": [52, 6]}], ["dns", "udp", "zwykle korzysta z", {"e": [52, -6]}], ["tcp", "port", "doręcza do programu wg", {"e": [60, -4]}], ["udp", "port", "też doręcza wg", {"e": [0, -12]}], ["tcp", "sprzezenie", "reguluje tempo\nprzez", {"e": [-16, -26]}], ["kolejka", "sprzezenie", "straty są\nsygnałem dla", {"k": -46, "e": [44, 22], "p": 1}], ["sprzezenie", "kolejka", "rozładowuje", {"k": -46, "e": [-40, -12], "p": 1}], ["kolejka", "opoznienie", "jest składnikiem", {"e": [58, 0]}], ["lacze", "opoznienie", "wyznacza czas\ntransmisji L/R w", {"k": -50, "e": [-70, -40]}], ["opoznienie", "progi", "odczuwamy według", {"e": [-52, 0]}], ["http", "tls", "szyfruje przez"], ["tls", "cert", "sprawdza serwer\nprzez", {"t": 0.66, "e": [-20, 0]}], ["cert", "klucze", "zawiera klucz z pary"], ["gniazdo", "port", "łączy adres IP i"], ["sprzezenie", "okno", "zmienia", {"t": 0.6}], ["okno", "przep", "ogranicza"], ["strum", "sprzezenie", "dobiera jakość\njak", {"t": 0.2}]], "ksiazka": "skrypt/w12.html", "ksT": {"p6": "Internet: sieć sieci", "p10": "Po co warstwy?", "p8": "Obwody czy pakiety?", "p12": "Enkapsulacja: koperta w kopercie", "p19": "HTTP i HTTPS", "pb2": "Bezpieczeństwo: co chroni szyfrowanie, a czego nie", "p16": "Trasowanie: jak router wybiera drogę", "p26": "Gdy łącze jest prawie pełne", "p17": "DNS: od nazwy do adresu", "p18": "TCP i UDP", "pb3": "Ile danych w drodze: okno TCP i iloczyn przepustowości i opóźnienia", "p27": "TCP: sprzężenie zwrotne zamiast korka", "p22": "Cztery składniki opóźnienia", "p15": "Adres IP i port", "pb1": "Sieć z poziomu Pythona: gniazda", "p24": "Ile czekania zniesie człowiek?", "pb4": "Droga piosenki: strumień przez zawodną sieć"}, "widok": {"calosc": "0 -135 1000 990", "wyklad": "0 -135 1000 745"}});
 </script>
 </body>
 </html>
