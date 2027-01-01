@@ -512,7 +512,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
     <a class="tile" href="#stop"><span class="num">3</span><h3>Czy to się zatrzyma?</h3><p>Dwanaście krótkich programów w Pythonie i jedno pytanie: zakończy się czy nie? Mierzymy trafność i czas odpowiedzi. Wśród nich są dwa programy, o których nikt tego nie wie.</p><div class="meta">ok. 10 min · slajdy „Problem stopu”, „Nierozstrzygalny ≠ beznadziejny” i „Czy umysł jest maszyną Turinga?”</div></a>
     <a class="tile" href="#przekora"><span class="num">4</span><h3>Przekora</h3><p>Wybierz sposób wykrywania pętli nieskończonych i sprawdź go na zwykłych programach. Potem zbuduj program, który go oszuka — dla każdego detektora, nawet po kolejnych łatkach. Argument Turinga krok po kroku.</p><div class="meta">ok. 10 min · slajdy „Problem stopu” i „Nierozstrzygalny ≠ beznadziejny”</div></a>
     <a class="tile" href="#wieze"><span class="num">5</span><h3>Wieże Knutha</h3><p>Kalkulator notacji strzałkowej: a↑b, a↑↑b, a↑↑↑b. Liczba cyfr, porównanie z liczbą atomów we Wszechświecie i z pamięcią komputera — aż do liczb, których nie da się nawet opisać cyframi.</p><div class="meta">ok. 5 min · slajdy „Czy to rekord? Znane wartości” i „Co znaczy 2↑↑↑5?”</div></a>
-    <a class="tile" href="#jezyki"><span class="num">6</span><h3>Gramatyki i automaty</h3><p>Poza wykładem. Wyprowadzaj słowa z gramatyki i sprawdzaj, czy zdanie należy do języka. Porównaj pamięć automatu skończonego i licznika, a potem przyporządkuj dziesięć języków do klas hierarchii Chomsky’ego.</p><div class="meta">ok. 10 min · sekcja „Dla chętnych: języki formalne”</div></a>
+    <a class="tile" href="#jezyki"><span class="num">6</span><h3>Gramatyki i automaty</h3><p>Poza wykładem. Wyprowadzaj słowa z gramatyki i sprawdzaj, czy zdanie należy do języka. Porównaj pamięć automatu skończonego i licznika, a potem przyporządkuj dziesięć języków do klas hierarchii Chomsky’ego.</p><div class="meta">ok. 10 min · podręcznik, 4.5: „Dla chętnych: języki formalne”</div></a>
   </div>
 </section>
 
@@ -1059,7 +1059,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 
   <div class="card">
     <h3>Część C: do której klasy?</h3>
-    <p class="small muted">Podaj <em>najniższą</em> klasę hierarchii, do której należy język. Wskazówka: ile trzeba pamiętać, czytając słowo od lewej do prawej? Pytania są inne niż w zadaniu ze slajdu.</p>
+    <p class="small muted">Podaj <em>najniższą</em> klasę hierarchii, do której należy język. Wskazówka: ile trzeba pamiętać, czytając słowo od lewej do prawej? Pytania są inne niż w zadaniu z podręcznika.</p>
     <div class="row" style="justify-content: space-between"><span class="pill" id="klNr"></span><span class="small muted" id="klWynik"></span></div>
     <p class="zad" id="klQ"></p>
     <div class="row odp" id="klOdp">
@@ -1077,7 +1077,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
     <h3>Do przemyślenia</h3>
     <ol>
       <li>W części A wybierz gramatykę zdań i sprawdź „Psa Onufry karmi .”. Dlaczego odpowiedź „nie należy” nie znaczy, że zdanie jest niepoprawne po polsku?
-        <details class="odp"><summary>Wskazówka</summary><div>Gramatyka ze slajdu ma tylko kilka produkcji. Czy opisuje cały język polski?</div></details>
+        <details class="odp"><summary>Wskazówka</summary><div>Gramatyka zdań ma tylko kilka produkcji. Czy opisuje cały język polski?</div></details>
         <details class="odp"><summary>Odpowiedź</summary><div>Gramatyka generuje tylko zdania w kolejności podmiot–orzeczenie–dopełnienie z kilku słów. „Psa Onufry karmi.” jest po polsku poprawne (szyk w polskim jest swobodny), ale ta gramatyka go nie wytwarza. „Nie należy do L(G)” znaczy tylko „nie należy do języka tej gramatyki”, która jest małym modelem fragmentu polszczyzny.</div></details>
       </li>
       <li>Gramatyka aⁿbⁿ ma tylko dwie produkcje, a język jest nieskończony. Która produkcja za to odpowiada? Co by się stało bez produkcji S → a b?
@@ -2692,7 +2692,7 @@ const Wieze = (() => {
 const Jezyki = (() => {
   /* ─── Część A: gramatyka ─── */
   const GRAM = [
-    { n: 'Zdania (slajd)', g: 'ZDANIE → PODM ORZ DOP .\nPODM → Onufry | Pies\nORZ → karmi | gryzie | goni\nDOP → Onufrego | psa', test: 'Psa Onufry karmi .', max: 4 },
+    { n: 'Zdania (podręcznik)', g: 'ZDANIE → PODM ORZ DOP .\nPODM → Onufry | Pies\nORZ → karmi | gryzie | goni\nDOP → Onufrego | psa', test: 'Psa Onufry karmi .', max: 4 },
     { n: 'aⁿbⁿ', g: 'S → a S b | a b', test: 'aaabbb', max: 8 },
     { n: 'a⁺b⁺c⁺ (regularna)', g: 'S → a S | a B\nB → b B | b C\nC → c C | c', test: 'aabbbc', max: 5 },
     { n: 'Wyrażenia', g: 'E → E + T | T\nT → T * F | F\nF → ( E ) | 2 | 3', test: '(2+3)*2', max: 5 },

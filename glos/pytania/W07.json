@@ -89,27 +89,6 @@
    "slajd": "Mini-zadanie: policz tabelę",
    "tresc": "Ile monet wynosi optimum?",
    "poprawna": 2
-  },
-  {
-   "id": "onp-wynik",
-   "typ": "liczba",
-   "slajd": "Mini-zadanie: ONP na kartce",
-   "tresc": "(5 − 1) · (2 + 3) w ONP, obliczone stosem: jaki wynik?",
-   "poprawna": 20
-  },
-  {
-   "id": "onp-stos",
-   "typ": "liczba",
-   "slajd": "Mini-zadanie: ONP na kartce",
-   "tresc": "Ile najwięcej liczb leży jednocześnie na stosie?",
-   "poprawna": 3
-  },
-  {
-   "id": "onp-832",
-   "typ": "liczba",
-   "slajd": "Mini-zadanie: ONP na kartce",
-   "tresc": "Ile wynosi ONP 8 3 2 − − ?",
-   "poprawna": 7
   }
  ]
 }
