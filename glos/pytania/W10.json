@@ -45,6 +45,19 @@
    "tresc": "Jaką trasą najkrócej z A do E? (np. A, B, E)",
    "tylkoLitery": true,
    "poprawna": "A → C → F → E"
+  },
+  {
+   "id": "mst-trasa",
+   "typ": "wybor",
+   "numeracja": "1",
+   "slajd": "Częsty błąd: MST to nie najkrótsze ścieżki",
+   "tresc": "Masz minimalne drzewo rozpinające. Czy droga z A do B po jego krawędziach jest zawsze najkrótsza?",
+   "opcje": [
+    "tak, bo to najtańsza sieć",
+    "nie, czasem krótsza droga prowadzi krawędzią spoza drzewa",
+    "tak, jeśli wszystkie wagi są dodatnie"
+   ],
+   "poprawna": 1
   }
  ]
 }
