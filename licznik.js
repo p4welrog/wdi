@@ -86,7 +86,7 @@
   const WYJATKI = {
     '01/bauby': ['#bQ', /^Gotowe/], '01/zgadnij': '#zSummary', '01/kompresja': null, '01/kawalki': ['#kwStage', /Z przekodowaniem:/], '01/galezie': ['#gCard', /^Podsumowanie/],
     '02/entropia': null, '02/kody': '#kdResult', '02/pracownia': null, '02/szum': null, '02/hick': '#hRes', '02/litera': '#lWynik', '02/dna': null, '02/glos': null, '02/stratne': null, '02/wiadomosc': null, '02/model': OCENA,
-    '03/os': null, '03/ieee': null, '03/prog': '#prWynik', '03/mora': null, '03/potencjometr': '#ptWyn',
+    '03/prog': '#prWynik', '03/mora': null, '03/potencjometr': '#ptWyn',
     '04/warsztat': '.task.done', '04/wyscig': null, '04/przekora': '#pkLatkaCard', '04/wieze': null,
     '05/pmc': '.task.done', '05/rentgen': null, '05/bramki': null, '05/prog': null,
     '06/wzrost': null,

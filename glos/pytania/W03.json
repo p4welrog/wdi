@@ -96,7 +96,7 @@
    "typ": "tekst",
    "maks": 20,
    "slajd": "Mini-zadanie: zakoduj sam",
-   "tresc": "Zapisz −5,75 w formacie zabawkowym s eee mmmm (nadmiar 3).",
+   "tresc": "Zapisz −5,75 w formacie zabawkowym s eee ffff (nadmiar 3).",
    "poprawna": [
     "11010111",
     "1 101 0111"
