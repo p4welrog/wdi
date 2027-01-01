@@ -102,7 +102,8 @@ body > footer p { margin: 0 0 .4em; }
 .think ol, .think ul { margin: 0; padding-left: 1.2em; }
 .think li + li { margin-top: .7em; }
 .think details.odp { margin: 4px 0 2px; }
-.think details.odp summary { cursor: pointer; color: var(--amber); font-weight: 600; font-size: .86rem; }
+.think details.odp summary { cursor: pointer; color: var(--amber); font-weight: 600; font-size: .86rem; padding: 12px 0; }
+.task .hint summary, .card > details > summary { padding: 12px 0; }
 .think details.odp > div { color: var(--text-2); font-size: .93rem; margin: .3em 0 .5em; }
 .todo { background: var(--accent-soft); border-left: 4px solid var(--accent); border-radius: 0 var(--radius) var(--radius) 0; padding: 12px 16px; margin: 14px 0; }
 .todo h3 { color: var(--accent); font-size: .86rem; letter-spacing: .04em; text-transform: uppercase; margin: 0 0 .4em; }
@@ -229,7 +230,9 @@ svg.czas rect.z { fill: var(--surface-2); }
 svg.czas rect.j { fill: var(--accent); }
 svg.czas circle.g { fill: var(--hl); stroke: var(--text); stroke-width: .8; }
 h4.rk { font-size: .92rem; margin: 6px 0 4px; }
-td.klik { cursor: pointer; text-decoration: underline dotted; }
+button.wtab { font: inherit; color: inherit; background: none; border: 0; padding: 6px 2px; margin: -6px -2px; text-align: left; cursor: pointer; text-decoration: underline dotted; }
+#pkPrzew button[aria-pressed="true"] { background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent); }
+button.wtab:hover { color: var(--accent); }
 td.mocno { font-weight: 700; }
 table.t th.n { text-align: right; }
 
@@ -506,7 +509,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
   <div class="grid2">
     <a class="tile jedno" href="#warsztat"><span class="num">1</span><span class="jt">Jeśli zrobisz tylko jedno, zrób to</span><h3>Warsztat maszyny Turinga</h3><p>Tablica sterująca, taśma i diagram postępu w zapisie z wykładu. Uruchom maszynę krok po kroku, popraw regułę, a potem zbuduj własną maszynę i sprawdź ją na testach.</p><div class="meta">ok. 15 min · slajdy od „Jeden krok maszyny” do „Diagramu postępu pracowitego bobra”</div></a>
     <a class="tile" href="#wyscig"><span class="num">2</span><h3>Wyścig bobrów</h3><p>Zbuduj maszynę z 2 lub 3 stanami, która zostawi najwięcej jedynek albo zrobi najwięcej kroków — i się zatrzyma. Osobne rankingi Σ i S, przeszukanie wszystkich 20 736 maszyn 2-stanowych i (na wykładzie) wspólny ranking sali.</p><div class="meta">ok. 15 min · slajdy od „Problemu pracowitego bobra” do „Dlaczego bóbr jest ważny”</div></a>
-    <a class="tile" href="#stop"><span class="num">3</span><h3>Czy to się zatrzyma?</h3><p>Dwanaście krótkich programów w Pythonie i jedno pytanie: zakończy się czy nie? Mierzymy trafność i czas odpowiedzi. Na końcu dwa programy, o których nie wie tego nikt.</p><div class="meta">ok. 10 min · slajdy „Problem stopu”, „Nierozstrzygalny ≠ beznadziejny” i „Czy umysł jest maszyną Turinga?”</div></a>
+    <a class="tile" href="#stop"><span class="num">3</span><h3>Czy to się zatrzyma?</h3><p>Dwanaście krótkich programów w Pythonie i jedno pytanie: zakończy się czy nie? Mierzymy trafność i czas odpowiedzi. Wśród nich są dwa programy, o których nikt tego nie wie.</p><div class="meta">ok. 10 min · slajdy „Problem stopu”, „Nierozstrzygalny ≠ beznadziejny” i „Czy umysł jest maszyną Turinga?”</div></a>
     <a class="tile" href="#przekora"><span class="num">4</span><h3>Przekora</h3><p>Wybierz sposób wykrywania pętli nieskończonych i sprawdź go na zwykłych programach. Potem zbuduj program, który go oszuka — dla każdego detektora, nawet po kolejnych łatkach. Argument Turinga krok po kroku.</p><div class="meta">ok. 10 min · slajdy „Problem stopu” i „Nierozstrzygalny ≠ beznadziejny”</div></a>
     <a class="tile" href="#wieze"><span class="num">5</span><h3>Wieże Knutha</h3><p>Kalkulator notacji strzałkowej: a↑b, a↑↑b, a↑↑↑b. Liczba cyfr, porównanie z liczbą atomów we Wszechświecie i z pamięcią komputera — aż do liczb, których nie da się nawet opisać cyframi.</p><div class="meta">ok. 5 min · slajdy „Czy to rekord? Znane wartości” i „Co znaczy 2↑↑↑5?”</div></a>
     <a class="tile" href="#jezyki"><span class="num">6</span><h3>Gramatyki i automaty</h3><p>Poza wykładem. Wyprowadzaj słowa z gramatyki i sprawdzaj, czy zdanie należy do języka. Porównaj pamięć automatu skończonego i licznika, a potem przyporządkuj dziesięć języków do klas hierarchii Chomsky’ego.</p><div class="meta">ok. 10 min · sekcja „Dla chętnych: języki formalne”</div></a>
@@ -565,9 +568,9 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
   <div class="todo">
     <h3>Co zrobić</h3>
     <ol>
-      <li>W „Gotowej maszynie” zostaw „Dodawanie 1” i klikaj „Krok →”. Patrz na podświetloną komórkę tablicy i na nowy wiersz diagramu postępu.</li>
+      <li>W „Gotowej maszynie” zostaw „Dodawanie 1”. Przed każdym kliknięciem „Krok →” powiedz, co się stanie: jaki symbol maszyna zapisze, dokąd ruszy i w jakim będzie stanie. Reguła, która zaraz zadziała, jest podświetlona w tablicy. Potem kliknij i sprawdź w nowym wierszu diagramu postępu.</li>
       <li>Zmień słowo wejściowe (np. na 111), kliknij „⟲ Od początku” i „▶ Uruchom”. Odczytaj wynik z taśmy.</li>
-      <li>Zepsuj jedną regułę w tablicy (jak w pytaniu 2 niżej) i zobacz, co się zmienia.</li>
+      <li>Zepsuj jedną regułę w tablicy (jak w pytaniu 2 niżej). Najpierw przewidź, na którym słowie maszyna się teraz pomyli, a potem to sprawdź.</li>
       <li>Przewiń do „Zbuduj własną maszynę”, przy zadaniu „Negacja bitów” kliknij „Zacznij”, wypełnij tablicę i kliknij „Sprawdź na testach”. Gdy utkniesz, otwórz „Wskazówkę”.</li>
     </ol>
     <p><b>Na co zwrócić uwagę:</b> maszyna nie widzi całej taśmy. W każdym kroku zna tylko swój stan i jeden symbol pod głowicą, a mimo to da się z tego zbudować dowolny algorytm.</p>
@@ -587,8 +590,9 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
   </div>
 
   <div class="card">
-    <h3>Definicja maszyny</h3>
-    <div class="defs">
+    <details class="box" id="twDef" open style="margin-top: 0">
+    <summary>Definicja maszyny</summary>
+    <div class="defs" style="margin-top: 8px">
       <div class="field"><label for="twSym">Symbole taśmy Γ (spacja między)</label><input type="text" id="twSym" autocomplete="off" spellcheck="false"></div>
       <div class="field"><label for="twBlank">Symbol pusty b</label><select id="twBlank"></select></div>
       <div class="field"><label for="twStates">Stany zwykłe (wiersze tablicy)</label><input type="text" id="twStates" autocomplete="off" spellcheck="false"></div>
@@ -596,6 +600,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
       <div class="field"><label for="twStart">Stan początkowy q₀</label><select id="twStart"></select></div>
     </div>
     <div class="row" style="margin-top: 6px"><button type="button" class="btn small" id="twApply">Zastosuj zmiany</button><span class="err" id="twDefErr" role="alert"></span></div>
+    </details>
 
     <h3 style="margin-top: 16px">Tablica sterująca δ</h3>
     <div class="scroll-x"><table class="delta" id="twDelta"></table></div>
@@ -752,8 +757,8 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
     <h3>Do przemyślenia</h3>
     <ol>
       <li>Dla 2 stanów jedna maszyna może mieć oba rekordy (4 jedynki, 6 kroków). Dla 3 stanów maszyna ze slajdu zostawia rekordowe 6 jedynek w 13 krokach, a rekord kroków to 21. Znajdź maszynę 3-stanową, która robi więcej niż 13 kroków. Ile zostawia jedynek?
-        <details class="odp"><summary>Wskazówka</summary><div>Wczytaj kod 1RB1RZ_0RC1RB_1LC1LA i zobacz wynik.</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Na przykład maszyna 1RB1RZ_0RC1RB_1LC1LA robi 14 kroków i zostawia 6 jedynek. Rekord kroków to 21, a więcej niż 6 jedynek nie zostawi żadna maszyna 3-stanowa, więc dłuższa praca nie daje więcej jedynek. Najwięcej kroków i najwięcej jedynek to dwa osobne rekordy.</div></details>
+        <details class="odp"><summary>Wskazówka</summary><div>Wczytaj maszynę ze slajdu (jej kod jest pod tablicą) i zmieniaj po jednej komórce. Spróbuj też reguły, która zapisuje 0. Dobre maszyny nie zawsze tylko dopisują jedynki.</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Wystarczy zmienić jedną komórkę maszyny ze slajdu. Gdy w stanie A po odczytaniu 0 zapisuje 0 (a nie 1), robi 16 kroków i zostawia 5 jedynek (kod 0RB1LC_1LA1RB_1LB1RZ). Inna maszyna, 1RB1RZ_0RC1RB_1LC1LA, robi 14 kroków i zostawia 6 jedynek. Rekord kroków to 21, a więcej niż 6 jedynek nie zostawi żadna maszyna 3-stanowa, więc dłuższa praca nie daje więcej jedynek. Najwięcej kroków i najwięcej jedynek to dwa osobne rekordy.</div></details>
       </li>
       <li>Wylosuj kilkanaście maszyn. Jaka ich część się zatrzymuje? Zgadza się to z wynikiem przeszukania wszystkich 2-stanowych?
         <details class="odp"><summary>Wskazówka</summary><div>Porównaj swoją próbkę z wynikiem „Uruchom wszystkie”.</div></details>
@@ -775,7 +780,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 <!-- ═══════════════════ 3. CZY TO SIĘ ZATRZYMA? ═══════════════════ -->
 <section id="v-stop" hidden>
   <h2>3. Czy to się zatrzyma?</h2>
-  <p class="lead">Dwanaście krótkich programów w Pythonie. Przy każdym zdecyduj możliwie szybko, czy program kiedyś się zakończy. Mierzymy trafność i czas — tak jak w eksperymentach psychologii poznawczej. Przekonaj się, kiedy „widać od razu”, a kiedy nie widać wcale.</p>
+  <p class="lead">Dwanaście krótkich programów w Pythonie. Przy każdym zdecyduj możliwie szybko, czy program kiedyś się zakończy. Mierzymy trafność i czas odpowiedzi. Psychologia poznawcza często używa tych samych dwóch miar. Przekonaj się, kiedy „widać od razu”, a kiedy nie widać wcale.</p>
   <aside class="pulapka" aria-label="Pułapka"><div><p class="pul-tyt">Pułapka! <span>nadinterpretacja problemu stopu</span></p><p>Twierdzenie mówi: nie ma algorytmu poprawnego dla wszystkich programów. Dla konkretnych programów często da się stop udowodnić (np. pętla <code>for</code> po skończonej liście).</p><p class="pul-zr">Wykład 4, slajd 31</p></div></aside>
 
   <div class="card" id="hsIntro">
@@ -784,6 +789,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
       <li>Liczby całkowite w Pythonie nie mają górnej granicy, a pamięci jest dość. Pytamy o program, nie o komputer.</li>
       <li>Odpowiadaj przyciskami albo klawiszami <kbd>1</kbd> (zatrzyma się), <kbd>2</kbd> (nigdy się nie zatrzyma), <kbd>3</kbd> (nie wiem).</li>
       <li>Czas liczy się od pokazania programu do odpowiedzi. Po każdej odpowiedzi zobaczysz wyjaśnienie.</li>
+      <li>Kolejność programów jest za każdym razem losowa.</li>
     </ul>
     <button type="button" class="btn" id="hsStart">Zaczynamy</button>
   </div>
@@ -818,7 +824,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
     <ol>
       <li>Przy których programach Twoje odpowiedzi były najszybsze, a przy których najczęściej błędne? Czy szybka odpowiedź była też częściej trafna?
         <details class="odp"><summary>Wskazówka</summary><div>Przejrzyj swoje wyniki: przy których programach czas był krótki, a przy których odpowiedź była zła?</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>To zależy od Twojego wyniku. Zwykle przy prostych pętlach odpowiedź przychodzi szybko i jest trafna, a błędy zdarzają się tam, gdzie program wygląda znajomo, ale ma haczyk (ułamki, ogromne liczby). Szybka odpowiedź oznacza wtedy, że zadziałała heurystyka, a nie że odpowiedź jest pewna.</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>To zależy od Twojego wyniku. Zwykle przy prostych pętlach odpowiedź przychodzi szybko i jest trafna, a błędy zdarzają się tam, gdzie program wygląda znajomo, ale ma haczyk (ułamki, ogromne liczby). Szybka odpowiedź może wtedy oznaczać, że zadziałał skrót myślowy (heurystyka). Nie jest jeszcze znakiem, że odpowiedź jest pewna.</div></details>
       </li>
       <li>Program z <span class="mono">0.1</span> wygląda niewinnie. Jaka „heurystyka” podsuwa odpowiedź „zatrzyma się” i dlaczego zawodzi? (Wróć do wykładu 3.)
         <details class="odp"><summary>Wskazówka</summary><div>Czy 0.1 da się zapisać dokładnie w systemie dwójkowym? (Rentgen IEEE 754, W3)</div></details>
@@ -828,9 +834,13 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
         <details class="odp"><summary>Wskazówka</summary><div>Ile lat trwa 2⁶⁴ kroków przy miliardzie kroków na sekundę?</div></details>
         <details class="odp"><summary>Odpowiedź</summary><div>2⁶⁴ ≈ 1,8 · 10¹⁹ kroków przy 10⁹ krokach na sekundę to ok. 585 lat. Program na pewno się zatrzyma, tylko bardzo późno. „Nie zatrzymał się w 10 sekund” to obserwacja, a „nigdy się nie zatrzyma” wymaga dowodu.</div></details>
       </li>
-      <li>Dwa ostatnie programy zatrzymają się wtedy i tylko wtedy, gdy znane hipotezy matematyczne są <em>fałszywe</em>. Co to mówi o programie, który miałby rozstrzygać stop <em>każdego</em> programu?
+      <li>Dwa programy z otwartymi problemami (hipoteza Goldbacha i nieparzysta liczba doskonała) zatrzymają się wtedy i tylko wtedy, gdy znane hipotezy matematyczne są <em>fałszywe</em>. Co to mówi o programie, który miałby rozstrzygać stop <em>każdego</em> programu?
         <details class="odp"><summary>Wskazówka</summary><div>Co by się stało z hipotezą Goldbacha, gdyby istniał taki program?</div></details>
-        <details class="odp"><summary>Odpowiedź</summary><div>Taki program rozstrzygałby otwarte problemy matematyczne: wystarczyłoby zapytać go o te dwa programy. To pokazuje, jak potężny byłby uniwersalny detektor stopu. Twierdzenie Turinga mówi, że on nie istnieje, a otwarte problemy to tylko ilustracja, nie dowód.</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Taki program rozstrzygałby otwarte problemy matematyczne: wystarczyłoby zapytać go o te dwa programy. To pokazuje, jak potężny byłby uniwersalny detektor stopu. Twierdzenie Turinga mówi, że on nie istnieje, a otwarte problemy to tylko ilustracja, nie dowód.</div></details>
+      </li>
+      <li>To ćwiczenie mierzy trafność i czas. Czego mu brakuje, żeby było eksperymentem psychologicznym?
+        <details class="odp"><summary>Wskazówka</summary><div>Porównaj dwa dowolne programy. Ile rzeczy różni je naraz?</div></details>
+        <details class="odp"><summary>Odpowiedź</summary><div>Przede wszystkim kontroli. Programy różnią się naraz długością kodu, rodzajem pętli i wielkością liczb, więc nie wiadomo, co spowolniło odpowiedź. Żeby sprawdzić na przykład, czy myli zapis while True, trzeba by ułożyć pary programów, które różnią się tylko nim. Przydałaby się też próba treningowa, więcej programów każdego rodzaju i warunki bez rozpraszania. Wyjaśnienie po każdej odpowiedzi dodatkowo uczy, więc późniejsze programy bywają łatwiejsze. Losowa kolejność pomaga, bo ten wpływ nie dotyczy zawsze tych samych programów.</div></details>
       </li>
     </ol>
   </div>
@@ -869,7 +879,12 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
     <h3>Krok 3. Przekora dla <span class="mono" id="pkNazwa">D</span></h3>
     <p class="small muted">Przekora pyta detektor o samą siebie i robi na odwrót. Działa tak samo dla <em>każdego</em> detektora — wystarczy wstawić jego nazwę.</p>
     <pre class="kod" id="pkKod"></pre>
-    <p><strong>Co się stanie po uruchomieniu</strong> <span class="mono" id="pkWyw"></span><strong>?</strong></p>
+    <p><strong>Co się stanie po uruchomieniu</strong> <span class="mono" id="pkWyw"></span><strong>?</strong> Najpierw przewidź, potem sprawdź krok po kroku.</p>
+    <div id="pkPrzew">
+      <p id="pkPyt" style="margin-bottom: 6px"></p>
+      <div class="row"><button type="button" class="btn ghost" data-o="1"></button><button type="button" class="btn ghost" data-o="0"></button></div>
+      <p class="fbline" id="pkFb" role="status"></p>
+    </div>
     <ol class="kroki" id="pkKroki"></ol>
     <div class="row"><button type="button" class="btn" id="pkDalej">Pokaż następny krok</button></div>
   </div>
@@ -908,7 +923,16 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 <!-- ═══════════════════ 5. WIEŻE KNUTHA ═══════════════════ -->
 <section id="v-wieze" hidden>
   <h2>5. Wieże Knutha</h2>
-  <p class="lead">2 · 4 to cztery dwójki połączone plusami, a 2<sup>4</sup> to cztery dwójki połączone znakiem mnożenia. W zapisie Knutha potęga to jedna strzałka: 2↑4. Każda kolejna strzałka powtarza działanie o poziom niżej: 2↑↑4 to cztery dwójki połączone pojedynczymi strzałkami. Sprawdź, jak szybko liczby przestają mieścić się w komputerze, we Wszechświecie, a w końcu nawet w opisie.</p>
+  <p class="lead">2 · 4 to cztery dwójki połączone plusami, a 2<sup>4</sup> to cztery dwójki połączone znakiem mnożenia. W zapisie Knutha potęga to jedna strzałka: 2↑4. Każda kolejna strzałka powtarza działanie o poziom niżej: 2↑↑4 to cztery dwójki połączone pojedynczymi strzałkami. Sprawdź, jak szybko liczby przestają mieścić się w komputerze, we Wszechświecie, a w końcu nawet w opisie.</p>
+  <div class="todo">
+    <h3>Co zrobić</h3>
+    <ol>
+      <li>Policz na kartce 2↑↑4, zaczynając od prawej strony. Potem ustaw a = 2, dwie strzałki i b = 4 i porównaj wynik.</li>
+      <li>Zgadnij, ile cyfr ma 2↑↑5: kilkanaście, kilka tysięcy czy więcej? Zmień b na 5 i sprawdź.</li>
+      <li>Zgadnij, czy 2↑↑6 zmieści się w 16 GB pamięci. Sprawdź tak samo.</li>
+    </ol>
+    <p><b>Na co zwrócić uwagę:</b> za każdym razem dokładasz tylko jedno piętro wieży, a wynik przeskakuje z liczby, którą zapiszesz ręcznie, do takiej, której nie zapisze żaden komputer.</p>
+  </div>
 
   <div class="card">
     <div class="row" style="gap: 14px">
@@ -1473,7 +1497,12 @@ const Warsztat = (() => {
     if (B.koniec) return;
     const sym = TM.czytajT(M, B, B.poz);
     const td = $(`#twDelta td[data-k="${CSS.escape(TM.klucz(B.stan, sym))}"]`);
-    if (td) td.classList.add('active');
+    if (td) {
+      td.classList.add('active');
+      // na telefonie tablica jest szersza od ekranu: przewiń ją w bok (stronę zostaw w miejscu)
+      const box = td.closest('.scroll-x'), b = box.getBoundingClientRect(), c = td.getBoundingClientRect();
+      if (b.width && (c.left < b.left || c.right > b.right)) box.scrollLeft += c.left - b.left - (b.width - c.width) / 2;
+    }
     const th = $(`#twDelta th[data-st="${CSS.escape(B.stan)}"]`);
     if (th) th.classList.add('active');
   }
@@ -1529,12 +1558,14 @@ const Warsztat = (() => {
     for (const h of hist) { a = Math.min(a, h.minP, h.poz); b = Math.max(b, h.maxP, h.poz); }
     a--; b++;
     const glowa = el('tr', {}, el('th', { text: 'krok' }), el('th', { text: 'stan' }));
-    for (let i = a; i <= b; i++) glowa.append(el('th', { text: String(i) }));
+    for (let i = a; i <= b; i++) glowa.append(el('th', { text: String(i), 'aria-label': `klatka ${i}` }));
     const wiersze = hist.map((h, idx) => {
       const tr = el('tr', { class: idx === hist.length - 1 ? 'cur' : '' }, el('td', { class: 'k', text: String(h.kroki) }), el('td', { class: 'st', text: h.stan }));
       for (let i = a; i <= b; i++) {
         const s = h.tasma.has(i) ? h.tasma.get(i) : M.blank;
-        tr.append(el('td', { class: (i === h.poz ? 'h' : '') + (s === M.blank && i !== h.poz ? ' b' : ''), text: s }));
+        const td = el('td', { class: (i === h.poz ? 'h' : '') + (s === M.blank && i !== h.poz ? ' b' : ''), text: s });
+        if (i === h.poz) td.setAttribute('aria-label', `głowica: ${s}`);
+        tr.append(td);
       }
       return tr;
     });
@@ -1643,14 +1674,14 @@ const Warsztat = (() => {
   function sprawdz(zad, box) {
     const lim = limit();
     const wiersze = [];
-    let wszystkie = true;
+    let wszystkie = true, rada = '';
     const naszeM = M;
     if (zad.bobr) {
       // zasady bobra: 2 stany zwykłe, alfabet {0, 1}, pusta taśma z zer, ruch zawsze w lewo albo w prawo
       const zle = M.states.length > 2 ? `To zadanie jest dla maszyn z 2 stanami zwykłymi, a Twoja ma ${M.states.length}. Usuń nadmiarowe stany w „Definicji maszyny”.`
         : M.symbols.some(x => x !== '0' && x !== '1') || M.blank !== '0' ? 'W tym zadaniu alfabet taśmy to {0, 1}, a symbolem pustym jest 0.'
         : Object.values(M.rules).some(x => x.m === 0) ? 'W grze w pracowitego bobra głowica w każdym kroku idzie w lewo albo w prawo. Zmień reguły z ruchem ↓.' : '';
-      if (zle) { box.querySelector('.wyniki').replaceChildren(el('p', { class: 'err', text: zle, role: 'status' })); return; }
+      if (zle) { $('#twDef').open = true; box.querySelector('.wyniki').replaceChildren(el('p', { class: 'err', text: zle, role: 'status' })); return; }
     }
     for (const [we, ocz] of zad.testy) {
       const Bt = TM.uruchom(naszeM, we, lim);
@@ -1668,6 +1699,12 @@ const Warsztat = (() => {
       }
       const powod = Bt.koniec === 'final' ? `${Bt.kroki}` : Bt.koniec === 'brak' ? `brak reguły (${Bt.ostatnia.st}, ${Bt.ostatnia.sym})` : `limit ${lim}`;
       if (!ok) wszystkie = false;
+      if (!ok && !rada && Bt.koniec === 'brak') {
+        const para = `(${Bt.ostatnia.st}, ${Bt.ostatnia.sym})`, slowo = we === '' ? 'pustej taśmie' : `wejściu ${we}`;
+        rada = !zad.bobr && porownaj(zad, wyn, ocz)
+          ? `Na ${slowo} wynik na taśmie jest już dobry, ale maszyna stanęła, bo nie ma reguły dla pary ${para}. Dodaj regułę, która w tej sytuacji przechodzi do stanu końcowego ${naszeM.finals[0]}.`
+          : `Na ${slowo} maszyna stanęła, bo nie ma reguły dla pary ${para}. Zastanów się, co ma wtedy zrobić.`;
+      } else if (!ok && !rada && Bt.koniec === 'limit') rada = `Na ${we === '' ? 'pustej taśmie' : `wejściu ${we}`} maszyna nie skończyła w ${lim} krokach. Zrób kilka kroków ręcznie i sprawdź, czy głowica się przesuwa i czy jakaś reguła prowadzi do stanu końcowego.`;
       wiersze.push(el('tr', {},
         el('td', { class: 'mono', 'data-l': 'wejście', text: we === '' ? '(pusto)' : we }),
         el('td', { class: 'mono', 'data-l': 'oczekiwane', text: oczTxt }),
@@ -1679,7 +1716,7 @@ const Warsztat = (() => {
       el('thead', {}, el('tr', {}, ...['wejście', 'oczekiwane', 'wynik', 'kroki', 'test'].map(h => el('th', { text: h })))),
       el('tbody', {}, ...wiersze));
     const wyn = box.querySelector('.wyniki');
-    let msg = wszystkie ? 'Wszystkie testy zaliczone.' : 'Nie wszystkie testy przechodzą — kliknij wejście w tabeli, żeby prześledzić je krok po kroku.';
+    let msg = wszystkie ? 'Wszystkie testy zaliczone.' : `Nie wszystkie testy przechodzą. ${rada ? rada + ' ' : ''}Kliknij wejście w tabeli, żeby prześledzić je krok po kroku.`;
     if (wszystkie && zad.bobr) {
       const Bt = TM.uruchom(naszeM, '', lim);
       msg += Bt.kroki >= 6 ? ` ${Bt.kroki} kroków — to też rekord dla 2 stanów.` : ` Twoja maszyna robi ${Bt.kroki} kroków; rekord kroków to 6 — dasz radę?`;
@@ -1687,9 +1724,9 @@ const Warsztat = (() => {
     wyn.replaceChildren(el('div', { class: 'scroll-x' }, tab), el('p', { class: wszystkie ? 'ok small' : 'err', text: msg, role: 'status' }));
     // klik w wejście ładuje je do symulatora
     for (const [i, tr] of [...tab.tBodies[0].rows].entries()) {
-      const td = tr.cells[0];
-      td.style.cursor = 'pointer'; td.title = 'Uruchom to wejście w symulatorze';
-      td.addEventListener('click', () => { $('#twInput').value = zad.testy[i][0]; reset(); $('#twTape').scrollIntoView({ block: 'center', behavior: 'smooth' }); });
+      const b = el('button', { type: 'button', class: 'wtab', 'aria-label': `Uruchom w symulatorze wejście ${zad.testy[i][0] || 'puste'}`, text: tr.cells[0].textContent });
+      tr.cells[0].replaceChildren(b);
+      b.addEventListener('click', () => { $('#twInput').value = zad.testy[i][0]; reset(); $('#twTape').scrollIntoView({ block: 'center', behavior: 'smooth' }); });
     }
     box.classList.toggle('done', wszystkie);
     const zal = pamiec.czytaj('zaliczone') || {};
@@ -1755,6 +1792,7 @@ const Warsztat = (() => {
 
   function init() {
     for (const b of $$('#twPres button')) b.addEventListener('click', () => wybierzPreset(b.dataset.p));
+    if (matchMedia('(max-width: 560px)').matches) $('#twDef').open = false;
     $('#twApply').addEventListener('click', czytajDefinicje);
     for (const id of ['#twSym', '#twStates', '#twFinal']) $(id).addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); czytajDefinicje(); } });
     $('#twBlank').addEventListener('change', czytajDefinicje);
@@ -1971,8 +2009,8 @@ const Bobry = (() => {
     const t = el('table', { class: 't' },
       el('thead', {}, el('tr', {}, el('th', { text: 'kod maszyny' }), el('th', { class: 'n', text: 'Σ' }), el('th', { class: 'n', text: 'S' }), ...(wiersze.some(w => w.ile) ? [el('th', { class: 'n', text: 'zgłoszeń' })] : []))),
       el('tbody', {}, ...wiersze.map(w => {
-        const kodTd = el('td', { class: 'mono', text: w.kod });
-        if (wczytaj) { kodTd.classList.add('klik'); kodTd.title = 'Wczytaj tę maszynę'; kodTd.addEventListener('click', () => { ustaw(zKodu(w.kod)); $('#bbDelta').scrollIntoView({ block: 'center', behavior: 'smooth' }); }); }
+        const kodTd = el('td', { class: 'mono' }, wczytaj ? '' : w.kod);
+        if (wczytaj) { const b = el('button', { type: 'button', class: 'wtab', 'aria-label': `Wczytaj maszynę ${w.kod}`, text: w.kod }); kodTd.append(b); b.addEventListener('click', () => { ustaw(zKodu(w.kod)); $('#bbDelta').scrollIntoView({ block: 'center', behavior: 'smooth' }); }); }
         const tr = el('tr', {}, kodTd, el('td', { class: 'n' + (klucz === 'sigma' ? ' mocno' : ''), text: String(w.sigma) }), el('td', { class: 'n' + (klucz === 's' ? ' mocno' : ''), text: String(w.s) }));
         if (w.ile) tr.append(el('td', { class: 'n', text: String(w.ile) }));
         return tr;
@@ -2157,10 +2195,19 @@ const ODP_NAZWA = { T: 'zatrzyma się', N: 'nigdy się nie zatrzyma', '?': 'nie 
 
 const Stop = (() => {
   const APLIKACJA = 'stop';
-  let idx = -1, t0 = 0, odp = [], czekam = false, tick = null, panel = null;
+  let idx = -1, t0 = 0, odp = [], czekam = false, tick = null, panel = null, kolej = [];
+
+  const potasuj = (a) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  // Losowa kolejność; dwa otwarte problemy trafiają w losowe miejsca drugiej połowy, żeby nie zaczynać od „nikt nie wie”.
+  function losujKolejnosc() {
+    const k = potasuj(PROGRAMY_STOP.filter(p => p.klucz !== 'O')), otwarte = potasuj(PROGRAMY_STOP.filter(p => p.klucz === 'O'));
+    const n = PROGRAMY_STOP.length, miejsca = potasuj([...Array(n).keys()].filter(i => i >= n / 2)).slice(0, otwarte.length).sort((a, b) => a - b);
+    miejsca.forEach((m, i) => k.splice(m, 0, otwarte[i]));
+    return k;
+  }
 
   function pokaz() {
-    const p = PROGRAMY_STOP[idx];
+    const p = kolej[idx];
     $('#hsNr').textContent = `Program ${idx + 1} z ${PROGRAMY_STOP.length}`;
     $('#hsKod').replaceChildren(...koloruj(p.kod));
     $('#hsUwaga').textContent = p.uwaga || '';
@@ -2178,7 +2225,7 @@ const Stop = (() => {
     if (!czekam) return;
     czekam = false; clearInterval(tick);
     const czas = Math.round(performance.now() - t0);
-    const p = PROGRAMY_STOP[idx];
+    const p = kolej[idx];
     odp.push({ id: p.id, o, czas });
     for (const b of $$('#hsOdp button')) b.disabled = true;
     $('#hsTimer').textContent = (czas / 1000).toFixed(1) + ' s';
@@ -2228,7 +2275,7 @@ const Stop = (() => {
   }
 
   function start() {
-    idx = 0; odp = [];
+    idx = 0; odp = []; kolej = losujKolejnosc();
     $('#hsIntro').hidden = true; $('#hsWynik').hidden = true; $('#hsItem').hidden = false;
     pokaz();
     $('#hsItem').scrollIntoView({ block: 'start', behavior: 'smooth' });
@@ -2271,18 +2318,18 @@ const Stop = (() => {
       try {
         const { rows } = await Grupa.pobierz();
         const moje = rows.filter(r => r.a === APLIKACJA && r.s === Grupa.cfg.s && Number.isFinite(r.v));
-        const wiersze = PROGRAMY_STOP.map((p, i) => {
+        const wiersze = PROGRAMY_STOP.map((p) => {
           const zb = moje.filter(r => r.w.split('|')[0] === p.id).map(r => ({ o: r.w.split('|')[1], czas: r.v }));
           const ile = zb.length;
           const licz = (o) => zb.filter(z => z.o === o).length;
           const pc = (o) => ile ? 100 * licz(o) / ile : 0;
           const czasy = zb.map(z => z.czas).sort((a, b) => a - b);
           const med = czasy.length ? czasy[Math.floor((czasy.length - 1) / 2)] : NaN;
-          const pasek = el('div', { class: 'stack3', role: 'img', 'aria-label': `Program ${i + 1}: zatrzyma się ${licz('T')}, nigdy ${licz('N')}, nie wiem ${licz('?')}` },
+          const pasek = el('div', { class: 'stack3', role: 'img', 'aria-label': `Program „${p.nazwa}”: zatrzyma się ${licz('T')}, nigdy ${licz('N')}, nie wiem ${licz('?')}` },
             el('span', { class: 'sT', style: `width: ${pc('T')}%` }), el('span', { class: 'sN', style: `width: ${pc('N')}%` }), el('span', { class: 'sQ', style: `width: ${pc('?')}%` }));
           const traf = p.klucz === 'O' ? 'nikt nie wie' : (ile ? `trafnie ${Math.round(pc(p.klucz))}%` : '');
           return el('div', { class: 'sbrow' },
-            el('div', { class: 'lab' }, el('span', { text: `${i + 1}. ${p.nazwa}` }), el('div', { class: 'small muted', text: `${ile} odp. · mediana ${sek(med)} · ${traf}` })),
+            el('div', { class: 'lab' }, el('span', { text: p.nazwa }), el('div', { class: 'small muted', text: `${ile} odp. · mediana ${sek(med)} · ${traf}` })),
             pasek);
         });
         wykres.replaceChildren(...wiersze);
@@ -2338,7 +2385,7 @@ const Przekora = (() => {
     lim: { nazwa: 'stoper', opis: 'Uruchamia program i czeka najwyżej T obrotów pętli. Jeśli program skończył — „zatrzyma się”; jeśli nie — „nie zatrzyma się”.',
       ocen: (p, T) => p.id in OBROTY && OBROTY[p.id] <= T },
   };
-  let d = 'opt', krok = 0, latki = 0;
+  let d = 'opt', krok = 0, latki = 0, przew = null;   // przew: przewidywanie studenta ('1' albo '0')
   const T = () => LIMITY[Number($('#pkLim').value)];
   const nazwaD = (k = latki) => k === 0 ? `D_${DETEKTORY[d].nazwa}` : `D_${DETEKTORY[d].nazwa}_${k + 1}`;
   const TN = (b) => b ? 'zatrzyma się' : 'nie zatrzyma się';
@@ -2364,7 +2411,8 @@ const Przekora = (() => {
   function kodPrzekory() {
     const D = nazwaD();
     const w = [`    if ${D}(p, p):`, '        while True:', '            pass', '    else:', '        return'];
-    const k = [`# ${D} twierdzi: p(p) się zatrzyma`, '# więc się zapętlam', '', `# ${D} twierdzi: p(p) się nie zatrzyma`, '# więc kończę'];
+    const zdradz = krok > 0 || latki > 0;   // wnioski dopiero po przewidywaniu
+    const k = [`# ${D} twierdzi: p(p) się zatrzyma`, zdradz ? '# więc się zapętlam' : '', '', `# ${D} twierdzi: p(p) się nie zatrzyma`, zdradz ? '# więc kończę' : ''];
     const sz = Math.max(...w.map(x => x.length)) + 2;
     return `def przekora_${latki + 1}(p):\n` + w.map((x, i) => k[i] ? x.padEnd(sz) + k[i] : x).join('\n');
   }
@@ -2387,13 +2435,31 @@ const Przekora = (() => {
     ];
   }
 
+  // Przewidywanie: przy pierwszej przekorze, co ona zrobi; po pierwszej łatce, czy nowy detektor też się pomyli. Dalej już bez pytania.
+  function rysujPrzewidywanie() {
+    const P = `przekora_${latki + 1}`, box = $('#pkPrzew');
+    box.hidden = latki > 1;
+    if (box.hidden) return;
+    $('#pkPyt').hidden = latki === 0;   // pierwsze pytanie stoi już nad przyciskami
+    $('#pkPyt').textContent = latki === 0 ? '' : `${nazwaD()} zna już starą przekorę. Czy pomyli się na ${P}?`;
+    const dobra = latki === 1 || d !== 'opt' ? '1' : '0';
+    const nazwy = latki === 0 ? { 1: 'Zatrzyma się', 0: 'Będzie działać bez końca' } : { 1: 'Tak, pomyli się', 0: 'Nie, odpowie dobrze' };
+    for (const b of $$('#pkPrzew button')) { b.textContent = nazwy[b.dataset.o]; b.setAttribute('aria-pressed', String(b.dataset.o === przew)); b.disabled = krok > 0; }
+    const fb = $('#pkFb');
+    fb.className = 'fbline' + (przew === null ? '' : przew === dobra ? ' dobrze' : ' zle');
+    fb.textContent = przew === null ? '' : przew === dobra ? 'Tak. Sprawdź teraz krok po kroku, dlaczego.'
+      : latki === 0 ? 'Jeszcze nie. Sprawdź kolejno: co odpowie detektor? Którą gałąź if wybierze wtedy przekora?'
+      : `Jeszcze nie. Zajrzyj do kodu: który detektor wywołuje ${P}? Czy jego łatka dotyczy tego programu?`;
+  }
+
   function rysujPrzekore() {
+    rysujPrzewidywanie();
     $('#pkNazwa').textContent = nazwaD();
     $('#pkKod').replaceChildren(...koloruj(kodPrzekory()));
     $('#pkWyw').textContent = `przekora_${latki + 1}(przekora_${latki + 1})`;
     const k = kroki();
     $('#pkKroki').replaceChildren(...k.slice(0, krok).map((t, i) => el('li', { class: i === 2 ? 'zle' : '', text: t })));
-    $('#pkDalej').hidden = krok >= k.length;
+    $('#pkDalej').hidden = krok >= k.length || (krok === 0 && latki < 2 && przew === null);
     $('#pkDalej').textContent = krok === 0 ? 'Zapytaj detektor' : 'Pokaż następny krok';
     $('#pkLatkaCard').hidden = krok < k.length && latki === 0;
     $('#pkL1').textContent = nazwaD();
@@ -2401,7 +2467,7 @@ const Przekora = (() => {
   }
 
   function wybierz(nd) {
-    d = nd; krok = 0; latki = 0;
+    d = nd; krok = 0; latki = 0; przew = null;
     for (const b of $$('#pkD button')) b.setAttribute('aria-pressed', String(b.dataset.d === d));
     $('#pkDOpis').textContent = DETEKTORY[d].opis;
     $('#pkLimWrap').hidden = d !== 'lim';
@@ -2414,7 +2480,7 @@ const Przekora = (() => {
     const odpTak = d === 'opt';
     latki++;
     $('#pkLatki').append(el('li', {}, el('span', { class: 'mono', text: nazwaD() }), ` = ${stary} + wyjątek: dla ${P} odpowiadaj „${TN(!odpTak)}”. Na ${P} już się nie myli.`));
-    krok = 0;
+    krok = 0; przew = null;
     rysujPrzekore();
     $('#pkKod').scrollIntoView({ block: 'center', behavior: 'smooth' });
   }
@@ -2425,6 +2491,7 @@ const Przekora = (() => {
     $('#pkLim').addEventListener('input', () => { pokazLim(); rysujTabele(); krok = Math.min(krok, 3); rysujPrzekore(); });
     pokazLim();
     $('#pkDalej').addEventListener('click', () => { krok++; rysujPrzekore(); });
+    for (const b of $$('#pkPrzew button')) b.addEventListener('click', () => { przew = b.dataset.o; rysujPrzekore(); });
     $('#pkLatka').addEventListener('click', latka);
     $('#pkReset').addEventListener('click', () => wybierz(d));
     wybierz('opt');
