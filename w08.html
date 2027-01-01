@@ -187,6 +187,7 @@ table.t td.n { text-align: right; font-variant-numeric: tabular-nums; white-spac
 .pill.ok { background: var(--good-soft); color: var(--good); }
 details.ref { margin-top: 10px; }
 details.ref summary { cursor: pointer; font-weight: 600; color: var(--accent); }
+.seg button:disabled, .seg button[aria-disabled="true"] { opacity: .55; cursor: default; }
 .fbline { font-weight: 600; font-size: 1.1rem; margin: 12px 0 4px; }
 .fbline.dobrze { color: var(--good); }
 .fbline.zle { color: var(--bad); }
@@ -505,7 +506,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
     <a class="tile jedno" href="#sortownia"><span class="num">1</span><span class="jt">Jeśli zrobisz tylko jedno, zrób to</span><h3>Sortownia</h3><p>Pięć algorytmów z wykładu na tych samych danych, krok po kroku: co porównują, co przestawiają i ile ich to kosztuje. Możesz też posłuchać, jak sortują. Na końcu wszystkie naraz, także dla tysiąca liczb.</p><div class="meta">ok. 10 min · slajdy od „Sortowania przez wybór” do „Ile kosztuje quicksort?”</div></a>
     <a class="tile" href="#kopiec"><span class="num">2</span><h3>Kopiec na żywo</h3><p>Kopiec jako drzewo i jako tablica jednocześnie. Wstawiaj, wyjmuj maksimum i patrz, jak elementy przesiewają się w górę i w dół. Kolejne maksima układają się w heapsort.</p><div class="meta">ok. 6 min · slajdy od „Kolejki priorytetowej” do „Heapsort”</div></a>
     <a class="tile" href="#ranking"><span class="num">3</span><h3>Ranking parami</h3><p>Porównaj sześć rzeczy parami, jak w metodzie porównań parami. Czy Twoje wybory są przechodnie? Co zrobią z nimi dwa różne algorytmy sortujące?</p><div class="meta">ok. 5 min · slajd „Ranking jak sortowanie”</div></a>
-    <a class="tile" href="#waga"><span class="num">4</span><h3>Waga szalkowa</h3><p>Ułóż ukryte odważniki od najlżejszego, ważąc je parami. Licznik pokazuje, ile kolejności jest jeszcze możliwych. Czy zejdziesz do dolnej granicy ⌈log₂ n!⌉?</p><div class="meta">ok. 6 min · slajd „Czy da się szybciej niż n log n?”</div></a>
+    <a class="tile" href="#waga"><span class="num">4</span><h3>Waga szalkowa</h3><p>Ułóż ukryte odważniki od najlżejszego, ważąc je parami. Licznik pokazuje, ile kolejności jest jeszcze możliwych. Czy zejdziesz do dolnej granicy ⌈log₂ n!⌉?</p><div class="meta">ok. 6 min · slajd „Czy da się szybciej niż n log n?” · NST: dla chętnych</div></a>
     <a class="tile" href="#radix"><span class="num">5</span><h3>Przegródki</h3><p>Sortowanie pozycyjne bez ani jednego porównania: rozkładaj liczby do dziesięciu przegródek cyfra po cyfrze. I zobacz, co się psuje, gdy zbieranie nie jest stabilne.</p><div class="meta">ok. 5 min · slajdy „Sortowanie pozycyjne” i „Częsty błąd: radix łamie granicę”</div></a>
   </div>
 </section>
@@ -557,9 +558,19 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 <!-- ═══════════════════ 1. SORTOWNIA ═══════════════════ -->
 <section id="v-sortownia" hidden>
   <h2>1. Sortownia</h2>
-  <p class="lead">Wybierz algorytm i dane. Każdy krok to jedno porównanie, jeden zapis albo jedna zamiana. Sortowanie szybkie i przez kopiec pracują tu w jednej tablicy, więc szczegóły różnią się od kodu ze slajdów.</p>
-  <aside class="pulapka" aria-label="Pułapka"><div><p class="pul-tyt">Pułapka! <span>„O(n²) = bezużyteczny”</span></p><p>Dla małych lub prawie posortowanych danych wstawianie jest bardzo szybkie: koszt rośnie z liczbą inwersji. Dlatego algorytm sortujący Pythona (Timsort) krótkie fragmenty sortuje właśnie przez wstawianie.</p><p class="pul-zr">Wykład 8, slajd 11</p></div></aside>
-  <aside class="pulapka" aria-label="Pułapka"><div><p class="pul-tyt">Pułapka! <span>„quicksort zawsze n log n”</span></p><p>Z osią <code>A[0]</code> lista już posortowana to najgorszy przypadek: dla n = 1000 — 499 500 porównań z osią (po jednym na element), a prosta wersja rekurencyjna kończy się w Pythonie błędem <code>RecursionError</code>.</p><p class="pul-zr">Wykład 8, slajd 17</p></div></aside>
+  <p class="lead">Wybierz algorytm i dane. Każdy krok to jedno porównanie, jeden zapis albo jedna zamiana. Sortowanie szybkie i przez kopiec pracują tu w jednej tablicy, więc szczegóły różnią się od kodu ze slajdów. Sortowanie przez wybór i granica ⌈log₂ n!⌉ są na NST dla chętnych.</p>
+  <div class="card" id="soPrzew">
+    <h3>Najpierw przewidź</h3>
+    <p class="prpyt" id="soPyt1">Lista 1000 liczb jest już posortowana. Który algorytm zrobi najmniej porównań?</p>
+    <div class="seg" id="soOdp1" role="group" aria-labelledby="soPyt1"><button type="button" data-w="wybor" aria-pressed="false">przez wybór</button><button type="button" data-w="wstawianie" aria-pressed="false">przez wstawianie</button><button type="button" data-w="scalanie" aria-pressed="false">przez scalanie</button><button type="button" data-w="szybkie" aria-pressed="false">szybkie (oś A[0])</button><button type="button" data-w="kopiec" aria-pressed="false">przez kopiec</button></div>
+    <p class="prpyt" id="soPyt2" style="margin-top: 14px">Które dwa zrobią ich najwięcej?</p>
+    <div class="seg" id="soOdp2" role="group" aria-labelledby="soPyt2"><button type="button" data-w="wybor" aria-pressed="false">przez wybór</button><button type="button" data-w="wstawianie" aria-pressed="false">przez wstawianie</button><button type="button" data-w="scalanie" aria-pressed="false">przez scalanie</button><button type="button" data-w="szybkie" aria-pressed="false">szybkie (oś A[0])</button><button type="button" data-w="kopiec" aria-pressed="false">przez kopiec</button></div>
+    <div class="ctrl">
+      <button type="button" class="btn" id="soPrzSpr" disabled>Sprawdź</button>
+      <button type="button" class="btn ghost small" id="soPrzPom">Pomiń i pokaż wyniki</button>
+    </div>
+    <div id="soPrzFb" tabindex="-1" hidden><p class="fbline" id="soPrzWyn" role="status"></p><p class="small" id="soPrzOpis"></p></div>
+  </div>
 
   <div class="card">
     <div class="row">
@@ -606,6 +617,10 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
     <p class="small muted" id="soOpis" aria-live="polite"></p>
   </div>
 
+  <p class="small muted" id="soCzeka">Zestawienie wszystkich algorytmów i dwie pułapki pokażą się po odpowiedzi na pytania z góry strony.</p>
+  <div id="soPo" hidden>
+  <aside class="pulapka" aria-label="Pułapka"><div><p class="pul-tyt">Pułapka! <span>„O(n²) = bezużyteczny”</span></p><p>Dla małych lub prawie posortowanych danych wstawianie jest bardzo szybkie: koszt rośnie z liczbą inwersji. Dlatego algorytm sortujący Pythona (Timsort) krótkie fragmenty sortuje właśnie przez wstawianie.</p><p class="pul-zr">Wykład 8, slajd 11</p></div></aside>
+  <aside class="pulapka" aria-label="Pułapka"><div><p class="pul-tyt">Pułapka! <span>„quicksort zawsze n log n”</span></p><p>Z osią <code>A[0]</code> lista już posortowana to najgorszy przypadek: dla n = 1000 — 499 500 porównań z osią (po jednym na element), a prosta wersja rekurencyjna kończy się w Pythonie błędem <code>RecursionError</code>.</p><p class="pul-zr">Wykład 8, slajd 17</p></div></aside>
   <div class="card">
     <h3>Wszystkie naraz</h3>
     <p class="small muted">Te same dane dla pięciu algorytmów. Zamiana dwóch elementów to dwa zapisy.</p>
@@ -617,11 +632,12 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
     <div class="scroll-x"><table class="t" id="soTab"></table></div>
     <p class="small muted" id="soTabOpis"></p>
   </div>
+  </div>
 
   <div class="think">
     <h3>Do przemyślenia</h3>
     <ol>
-      <li>Dla danych rosnących sortowanie przez wstawianie robi n − 1 porównań, a przez wybór n(n − 1)/2. Dlaczego? Sprawdź oba.
+      <li>Uruchom sortowanie przez wstawianie i przez wybór na danych rosnących. Ile porównań robi każde? Skąd taka różnica?
         <details class="odp"><summary>Wskazówka</summary><div>Na danych rosnących: kiedy sortowanie przez wstawianie przestaje porównywać nowy element? A przez wybór?</div></details>
         <details class="odp"><summary>Odpowiedź</summary><div>Przez wstawianie porównuje nowy element z poprzednim i od razu widzi, że jest na miejscu: jedno porównanie na element, razem n − 1. Przez wybór nie korzysta z tego, że dane są uporządkowane. Za każdym razem przegląda całą resztę w poszukiwaniu minimum: (n − 1) + (n − 2) + … + 1 = n(n − 1)/2.</div></details>
       </li>
@@ -662,7 +678,9 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
       <button type="button" class="btn" id="kpKrok" disabled>Następny krok</button>
       <button type="button" class="btn ghost" id="kpKoniec" disabled>Do końca</button>
     </div>
+    <label class="small" style="font-weight: 400"><input type="checkbox" id="kpPytaj" checked> pytaj mnie przed każdym krokiem</label>
     <p class="statusl" id="kpStatus" aria-live="polite"></p>
+    <div id="kpPyt" hidden><p class="prpyt" id="kpPytT"></p><div class="row" id="kpPytO" role="group" aria-labelledby="kpPytT"></div><p class="small muted">„Następny krok” pokazuje odpowiedź bez zgadywania.</p></div>
     <p class="err" id="kpErr" role="alert"></p>
     <div class="scroll-x" data-srodek><svg class="drz" id="kpDrzewo" viewBox="0 0 720 250" role="img" aria-label="Kopiec jako drzewo"></svg></div>
     <div class="small muted">tablica (indeks nad wartością)</div>
@@ -728,9 +746,15 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
       </div>
     </div>
     <h3 style="margin-top: 14px">Co zrobią z tym algorytmy?</h3>
-    <p class="small muted">Oba sortują tę samą listę w tej samej kolejności początkowej i zamiast liczyć, pytają Twoje odpowiedzi.</p>
+    <p class="small muted">Wstawianie i scalanie sortują tę samą listę w tej samej kolejności początkowej. Zamiast porównywać liczby, sprawdzają Twoje odpowiedzi.</p>
+    <div id="rkPyt"><p class="prpyt" id="rkPytT">Czy oba algorytmy dadzą ten sam ranking?</p><div class="row" id="rkPytO" role="group" aria-labelledby="rkPytT"><button type="button" class="btn ghost opbtn" data-o="tak">tak</button><button type="button" class="btn ghost opbtn" data-o="nie">nie</button><button type="button" class="btn ghost opbtn" data-o="nw">nie wiem</button></div></div>
+    <div id="rkAlgBox" tabindex="-1" hidden>
+    <p class="small" id="rkPytFb"></p>
     <div class="scroll-x"><table class="t" id="rkAlg"></table></div>
     <p class="small" id="rkAlgOpis"></p>
+    <button type="button" class="btn ghost small" id="rkCykl" aria-expanded="false" aria-controls="rkCyklBox">Pokaż, co zrobiłby cykl</button>
+    <div id="rkCyklBox" hidden><p class="small" id="rkCyklOpis"></p><div class="scroll-x"><table class="t" id="rkCyklTab"></table></div></div>
+    </div>
     <button type="button" class="btn ghost small" id="rkJeszcze">Jeszcze raz</button>
   </div>
   <div id="grupa-ranking"></div>
@@ -766,7 +790,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 <!-- ═══════════════════ 4. WAGA ═══════════════════ -->
 <section id="v-waga" hidden>
   <h2>4. Waga szalkowa</h2>
-  <p class="lead">Odważniki mają różne, ukryte masy. Waga mówi tylko, który z dwóch jest cięższy. Ułóż je od najlżejszego do najcięższego, ważąc jak najmniej razy.</p>
+  <p class="lead">Odważniki mają różne, ukryte masy. Waga mówi tylko, który z dwóch jest cięższy. Ułóż je od najlżejszego do najcięższego, ważąc jak najmniej razy. (NST: dla chętnych)</p>
   <details class="przyp">
     <summary>Przypomnienie: silnia i zaokrąglenie w górę</summary>
     <ul>
@@ -833,7 +857,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 <section id="v-radix" hidden>
   <h2>5. Przegródki</h2>
   <p class="lead">Sortowanie pozycyjne (LSD): najpierw rozłóż wszystkie liczby według cyfry jedności, zbierz, potem według dziesiątek i tak dalej. Żadna liczba nie jest porównywana z inną.</p>
-  <aside class="pulapka" aria-label="Pułapka"><div><p class="pul-tyt">Pułapka! <span>„radix łamie granicę n log n”</span></p><p>Granica n log n dotyczy algorytmów, które o danych dowiadują się tylko przez porównania. Sortowanie pozycyjne korzysta z budowy klucza (cyfry, ograniczony zakres) — to inny model.</p><p class="pul-zr">Wykład 8, slajd 27</p></div></aside>
+  <aside class="pulapka" aria-label="Pułapka"><div><p class="pul-tyt">Pułapka! <span>„radix łamie granicę n log n”</span></p><p>Granica n log n dotyczy algorytmów, które o danych dowiadują się tylko przez porównania. Sortowanie pozycyjne korzysta z budowy klucza (cyfry, ograniczony zakres) — to inny model.</p><p class="pul-zr">Wykład 8, slajd 27 · NST: dla chętnych</p></div></aside>
 
   <div class="card">
     <div class="row">
@@ -848,6 +872,8 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
         <button type="button" data-w="lifo" aria-pressed="false">od najnowszej (jak stos)</button>
       </div>
     </div>
+    <div id="rxPyt" hidden><p class="prpyt" id="rxPytT">Czy po zbieraniu „jak stos” wynik nadal będzie posortowany?</p><div class="row" id="rxPytO" role="group" aria-labelledby="rxPytT"><button type="button" class="btn ghost opbtn" data-o="tak">tak</button><button type="button" class="btn ghost opbtn" data-o="nie">nie</button><button type="button" class="btn ghost opbtn" data-o="nw">nie wiem</button></div></div>
+    <p class="small" id="rxPytFb" aria-live="polite"></p>
     <div class="ctrl">
       <button type="button" class="btn" id="rxKrok">Krok</button>
       <button type="button" class="btn ghost" id="rxCyfra">Cała cyfra</button>
@@ -878,7 +904,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
         <details class="odp"><summary>Wskazówka</summary><div>Ile razy każda liczba jest przenoszona w jednym przejściu (do przegródki i z powrotem)?</div></details>
         <details class="odp"><summary>Odpowiedź</summary><div>W każdym z d przejść każda z n liczb trafia do przegródki i z niej wraca: 2nd przeniesień (dla przykładu 2 · 8 · 3 = 48). To mniej niż n log₂ n, gdy liczb jest dużo, a cyfr mało, np. 1000 liczb trzycyfrowych to 6000 przeniesień wobec ok. 10 000. Gdy liczb jest mało, a są długie, radix robi więcej pracy.</div></details>
       </li>
-      <li>Dlaczego radix nie przeczy granicy ⌈log₂ n!⌉? Czego ta granica dotyczy?
+      <li>(NST: dla chętnych) Dlaczego radix nie przeczy granicy ⌈log₂ n!⌉? Czego ta granica dotyczy?
         <details class="odp"><summary>Wskazówka</summary><div>Ile wyników ma porównanie dwóch liczb, a ile może dać odczyt jednej cyfry?</div></details>
         <details class="odp"><summary>Odpowiedź</summary><div>Granica ⌈log₂ n!⌉ dotyczy tylko algorytmów, które o kolejności dowiadują się wyłącznie z porównań dwóch elementów (każde daje najwyżej 1 bit). Radix nie porównuje liczb, tylko czyta ich cyfry, a odczyt cyfry od razu wskazuje jedną z 10 przegródek. Działa jednak tylko dla kluczy, które da się rozłożyć na cyfry.</div></details>
       </li>
@@ -1316,7 +1342,7 @@ const Sortownia = (() => {
     E = zdarzenia(alg, A0).E; p = 0; A = [...A0]; fixy = new Set(); c = 0; z = 0;
     $('#soKw').textContent = liczba(n * (n - 1) / 2);
     $('#soGr').textContent = liczba(granica(n));
-    $('#soOpis').textContent = ALG_OPIS[alg];
+    $('#soOpis').textContent = $('#soPo').hidden ? '' : ALG_OPIS[alg];
     $('#soLgOs').hidden = alg !== 'szybkie';
     $('#soLgFix').textContent = alg === 'wstawianie' ? 'już ułożone względem siebie' : 'na swoim miejscu';
     $('#soStatus').textContent = `Dane: [${A0.join(', ')}]. Kliknij „Krok”.`;
@@ -1378,12 +1404,47 @@ const Sortownia = (() => {
     tabela(Object.keys(ALG_NAZWA).map((a) => { const { c: cc, z: zz } = zdarzenia(a, A0, true); return [ALG_NAZWA[a], liczba(cc), liczba(zz)]; }), n,
       `Dane: ${rodzaj === 'losowe' ? 'losowe' : rodzaj === 'prawie' ? 'prawie posortowane' : rodzaj === 'rosnace' ? 'rosnące' : 'malejące'}, n = ${n}.`);
   }
-  function porownajDuze(nn) {
+  function porownajDuze(nn, rodz = rodzaj) {
     const R = nn === 100 ? 30 : 5;
     const sumy = Object.fromEntries(Object.keys(ALG_NAZWA).map((a) => [a, [0, 0]]));
-    for (let r = 0; r < R; r++) { const d = dane(rodzaj, nn); for (const a of Object.keys(ALG_NAZWA)) { const { c: cc, z: zz } = zdarzenia(a, d, true); sumy[a][0] += cc; sumy[a][1] += zz; } }
+    for (let r = 0; r < R; r++) { const d = dane(rodz, nn); for (const a of Object.keys(ALG_NAZWA)) { const { c: cc, z: zz } = zdarzenia(a, d, true); sumy[a][0] += cc; sumy[a][1] += zz; } }
     tabela(Object.keys(ALG_NAZWA).map((a) => [ALG_NAZWA[a], liczba(Math.round(sumy[a][0] / R)), liczba(Math.round(sumy[a][1] / R))]), nn,
-      `Dane: ${rodzaj === 'losowe' ? 'losowe' : rodzaj === 'prawie' ? 'prawie posortowane' : rodzaj === 'rosnace' ? 'rosnące' : 'malejące'}, n = ${liczba(nn)}; średnia z ${R} losowań.`);
+      `Dane: ${rodz === 'losowe' ? 'losowe' : rodz === 'prawie' ? 'prawie posortowane' : rodz === 'rosnace' ? 'rosnące' : 'malejące'}, n = ${liczba(nn)}${rodz === 'losowe' || rodz === 'prawie' ? `; średnia z ${R} losowań` : ''}.`);
+  }
+  /* Przewidywanie przed tabelą i pułapkami */
+  const PO_ODM = { wybor: 'wybór', wstawianie: 'wstawianie', scalanie: 'scalanie', szybkie: 'szybkie', kopiec: 'kopiec' };
+  function odslon() {
+    $('#soPo').hidden = false; $('#soCzeka').hidden = true;
+    $('#soOpis').textContent = ALG_OPIS[alg];
+    for (const b of $$('#soPrzew button')) b.disabled = true;
+  }
+  function przewidywanie() {
+    const wybrane = (h) => $$('button[aria-pressed="true"]', $(h)).map((b) => b.dataset.w);
+    const stan = () => { $('#soPrzSpr').disabled = !(wybrane('#soOdp1').length === 1 && wybrane('#soOdp2').length === 2); };
+    seg($('#soOdp1'), stan);
+    for (const b of $$('#soOdp2 button')) b.addEventListener('click', () => {
+      const ma = b.getAttribute('aria-pressed') === 'true';
+      if (!ma && wybrane('#soOdp2').length === 2) return;
+      b.setAttribute('aria-pressed', ma ? 'false' : 'true');
+      const pelne = wybrane('#soOdp2').length === 2;
+      for (const c of $$('#soOdp2 button')) c.setAttribute('aria-disabled', pelne && c.getAttribute('aria-pressed') !== 'true' ? 'true' : 'false');
+      stan();
+    });
+    const pokaz = (kl, wyn, opis) => {
+      $('#soPrzFb').hidden = false;
+      $('#soPrzWyn').className = 'fbline' + kl; $('#soPrzWyn').textContent = wyn; $('#soPrzOpis').textContent = opis;
+      odslon(); porownajDuze(1000, 'rosnace'); $('#soPrzFb').focus();
+    };
+    const OPIS = 'Wstawianie porównuje każdy element tylko z poprzednim: 999 porównań. Scalanie nie sprawdza, czy lista jest już ułożona, ale i tak wystarczą mu 4932. Wybór za każdym razem przegląda całą resztę, a szybkie z osią A[0] odcina tylko jeden element: oba robią po 499 500. Pełne zestawienie jest niżej, w tabeli „Wszystkie naraz”.';
+    $('#soPrzSpr').addEventListener('click', () => {
+      const [a] = wybrane('#soOdp1'), b = wybrane('#soOdp2');
+      const d1 = a === 'wstawianie', d2 = b.includes('wybor') && b.includes('szybkie');
+      pokaz(d1 && d2 ? ' dobrze' : ' zle', d1 && d2 ? 'Dobrze!'
+        : d1 ? 'Najmniej: dobrze. Najwięcej robią wybór i szybkie z osią A[0].'
+        : d2 ? `Najwięcej: dobrze. Najmniej robi wstawianie, nie ${PO_ODM[a]}.`
+        : 'Jest inaczej: najmniej robi wstawianie, a najwięcej wybór i szybkie z osią A[0].', OPIS);
+    });
+    $('#soPrzPom').addEventListener('click', () => pokaz('', 'Oto wyniki dla posortowanej listy 1000 liczb.', OPIS));
   }
   function init() {
     seg($('#soAlg'), (w) => { alg = w; przygotuj(false); });
@@ -1403,7 +1464,7 @@ const Sortownia = (() => {
     $('#soPor100').addEventListener('click', () => porownajDuze(100));
     $('#soPor1000').addEventListener('click', () => porownajDuze(1000));
     $('#soDzwiek').checked = false;
-    przygotuj(true); porownajTe();
+    przygotuj(true); przewidywanie();
   }
   return { init, wyjscie: () => { stop(); ucisz(); } };
 })();
@@ -1434,6 +1495,20 @@ const Kopiec = (() => {
     $('#kpKrok').disabled = !busy; $('#kpKoniec').disabled = !busy;
     for (const id of ['#kpWstaw', '#kpWyjmij', '#kpPrzyklad', '#kpLos', '#kpCzysc']) $(id).disabled = busy;
     if (!busy) $('#kpWyjmij').disabled = H.length === 0;
+    const q = $('#kpPytaj').checked && kroki[0]?.pyt ? kroki[0].pyt() : null;
+    $('#kpPyt').hidden = !q;
+    if (q) {
+      $('#kpPytT').textContent = q.t;
+      $('#kpPytO').replaceChildren(...q.o.map(([tekst, kom]) => {
+        const b = el('button', { type: 'button', class: 'btn ghost opbtn', text: tekst });
+        b.addEventListener('click', () => {
+          krok();
+          $('#kpStatus').textContent = (kom ? `Nie. ${kom} ` : 'Dobrze. ') + $('#kpStatus').textContent;
+          ($('#kpPytO button') && !$('#kpPyt').hidden ? $('#kpPytO button') : kroki.length ? $('#kpKrok') : $('#kpWstaw')).focus();
+        });
+        return b;
+      }));
+    }
   }
   function krok() {
     const f = kroki.shift(); if (!f) return;
@@ -1452,6 +1527,13 @@ const Kopiec = (() => {
       const r = Math.floor((i - 1) / 2);
       if (H[r] >= H[i]) { $('#kpStatus').textContent = `Rodzic ${H[r]} (indeks ${r}) ≥ ${H[i]}. Koniec; zamian: ${zmian}.`; hl = [i]; return; }
       $('#kpStatus').textContent = `Rodzic ${H[r]} (indeks ${r}) < ${H[i]}: zamiana.`; [H[r], H[i]] = [H[i], H[r]]; zmian++; hl = [r, i]; i = r; kroki.push(dalej);
+    };
+    dalej.pyt = () => {
+      if (i === 0) return null;
+      const r = Math.floor((i - 1) / 2), zam = H[r] < H[i];
+      return { t: `Nad elementem ${H[i]} stoi rodzic ${H[r]}. Co robimy?`, o: [
+        ['Zamień', zam ? '' : 'Rodzic nie jest mniejszy, więc warunek kopca jest spełniony.'],
+        ['Zostaw', zam ? 'Rodzic byłby mniejszy od dziecka.' : '']] };
     };
     kroki = [dalej];
     $('#kpWart').value = String(losuj(1, 99));
@@ -1477,6 +1559,14 @@ const Kopiec = (() => {
         $('#kpStatus').textContent = `Większe dziecko ${H[w]} (indeks ${w}) > ${H[i]}: zamiana.`;
         [H[i], H[w]] = [H[w], H[i]]; zmian++; hl = [i, w]; i = w; kroki.push(dalej);
       };
+      dalej.pyt = () => {
+        const l = 2 * i + 1, r = l + 1;
+        if (l >= H.length) return null;
+        const dz = r < H.length ? [l, r] : [l], maks = Math.max(...dz.map((k) => H[k])), zam = maks > H[i];
+        return { t: `Pod elementem ${H[i]} ${dz.length === 2 ? `stoją dzieci ${H[l]} i ${H[r]}` : `stoi dziecko ${H[l]}`}. Co robimy?`, o: [
+          ...dz.map((k) => [`Zamień z ${H[k]}`, !zam ? 'Żadne dziecko nie jest większe, więc warunek kopca jest spełniony.' : H[k] === maks ? '' : H[k] > H[i] ? 'Mniejsze dziecko stałoby wtedy nad większym.' : 'To dziecko nie jest większe od rodzica.']),
+          ['Zostaw', zam ? 'Rodzic byłby mniejszy od dziecka.' : '']] };
+      };
       kroki.push(dalej);
     }];
     rysuj();
@@ -1486,6 +1576,7 @@ const Kopiec = (() => {
     $('#kpWart').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); if (!kroki.length) wstaw(); } });
     $('#kpWyjmij').addEventListener('click', wyjmij);
     $('#kpKrok').addEventListener('click', krok);
+    $('#kpPytaj').addEventListener('change', rysuj);
     $('#kpKoniec').addEventListener('click', () => { let g = 0; while (kroki.length && g++ < 200) krok(); });
     $('#kpPrzyklad').addEventListener('click', () => { H = [...PRZYKLAD]; wyj = []; hl = []; $('#kpStatus').textContent = 'Kopiec ze slajdu „Kopiec binarny”. Wyjmij maksimum, żeby zobaczyć przykład ze slajdu „Operacje na kopcu”.'; rysuj(); });
     $('#kpLos').addEventListener('click', () => {
@@ -1510,9 +1601,18 @@ const Ranking = (() => {
     wieczor: ['film', 'książka', 'spacer', 'gra', 'siłownia', 'spotkanie'],
     wakacje: ['góry', 'morze', 'miasto', 'jezioro', 'wieś', 'rejs'],
   };
-  let zestaw = 'lody', pary = [], nr = 0, wygr = {}, panel = null;
+  let zestaw = 'lody', pary = [], nr = 0, wygr = {}, panel = null, zgodne = true;
   const klucz = (a, b) => `${a}|${b}`;
   function lepszy(a, b) { return wygr[klucz(a, b)] === a; }   // odpowiedź badanego: czy a > b
+  // dwa algorytmy na tej samej liście startowej, z porównaniem = odpowiedź badanego (od najlepszego)
+  function algorytmy(R, lep) {
+    let c1 = 0, c2 = 0;
+    const wst = [...R];
+    for (let i = 1; i < wst.length; i++) { const k = wst[i]; let j = i - 1; while (j >= 0) { c1++; if (!lep(k, wst[j])) break; wst[j + 1] = wst[j]; j--; } wst[j + 1] = k; }
+    const sc = (t) => { if (t.length <= 1) return t; const s = t.length >> 1, L = sc(t.slice(0, s)), P = sc(t.slice(s)), w = []; let i = 0, j = 0; while (i < L.length && j < P.length) { c2++; if (!lep(P[j], L[i])) w.push(L[i++]); else w.push(P[j++]); } return w.concat(L.slice(i), P.slice(j)); };
+    const scl = sc([...R]);
+    return { wst, scl, c1, c2 };
+  }
   function start() {
     const R = ZESTAWY[zestaw]; pary = []; wygr = {};
     for (let i = 0; i < R.length; i++) for (let j = i + 1; j < R.length; j++) pary.push(Math.random() < 0.5 ? [R[i], R[j]] : [R[j], R[i]]);
@@ -1544,13 +1644,8 @@ const Ranking = (() => {
     $('#rkCykle').textContent = String(cykle.length);
     $('#rkCykleOpis').textContent = cykle.length
       ? `Twoje wybory nie są przechodnie. Na przykład: ${cykle.slice(0, 3).map(([a, b, c]) => `${a} > ${b} > ${c} > ${a}`).join('; ')}.`
-      : 'Twoje wybory są przechodnie: punkty to 5, 4, 3, 2, 1, 0 i każdy algorytm sortujący da ten sam ranking.';
-    // dwa algorytmy na tej samej liście startowej, z porównaniem = odpowiedź badanego (od najlepszego)
-    let c1 = 0, c2 = 0;
-    const wst = [...R];
-    for (let i = 1; i < wst.length; i++) { const k = wst[i]; let j = i - 1; while (j >= 0) { c1++; if (!lepszy(k, wst[j])) break; wst[j + 1] = wst[j]; j--; } wst[j + 1] = k; }
-    const sc = (t) => { if (t.length <= 1) return t; const s = t.length >> 1, L = sc(t.slice(0, s)), P = sc(t.slice(s)), w = []; let i = 0, j = 0; while (i < L.length && j < P.length) { c2++; if (!lepszy(P[j], L[i])) w.push(L[i++]); else w.push(P[j++]); } return w.concat(L.slice(i), P.slice(j)); };
-    const scl = sc([...R]);
+      : 'Twoje wybory są przechodnie: punkty to 5, 4, 3, 2, 1, 0.';
+    const { wst, scl, c1, c2 } = algorytmy(R, lepszy);
     const takieSame = wst.join() === scl.join();
     $('#rkAlg').replaceChildren(el('thead', {}, el('tr', {}, el('th', { text: 'algorytm' }), el('th', { text: 'ranking (od najlepszego)' }), el('th', { class: 'n', text: 'użyte pary' }))),
       el('tbody', {},
@@ -1560,6 +1655,9 @@ const Ranking = (() => {
     $('#rkAlgOpis').textContent = takieSame
       ? (cykle.length ? 'Tym razem oba algorytmy dały ten sam ranking, choć wybory zawierają cykl — mogły go po prostu nie „zauważyć”. Spróbuj jeszcze raz albo innego zestawu.' : `Przy przechodnich wyborach oba algorytmy dają ten sam ranking. Wstawianie użyło ${c1} par, a scalanie ${c2}, z 15 możliwych.${c1 === 15 ? ' Wstawianie zapytało o wszystkie pary, bo Twoja kolejność jest odwrotna do początkowej albo prawie odwrotna. To jego najgorszy przypadek.' : ''}`)
       : 'Algorytmy dały różne rankingi z tych samych odpowiedzi. Przy nieprzechodnich preferencjach „poprawny ranking” nie istnieje — wynik zależy od metody.';
+    zgodne = takieSame;
+    $('#rkPyt').hidden = false; $('#rkAlgBox').hidden = true;
+    $('#rkCyklBox').hidden = true; $('#rkCykl').setAttribute('aria-expanded', 'false');
     $('#rkGra').hidden = true; $('#rkWynik').hidden = false;
     if (panel) panel.gotowe([['cykle', cykle.length]]);
   }
@@ -1574,6 +1672,21 @@ const Ranking = (() => {
       rysuj: (host, rows) => { const h = Array(9).fill(0); for (const r of rows) h[r.v]++; const m = Math.max(1, ...h); slupki(host, h.map((x, i) => ({ lab: `${i} ${odm(i, 'cykl', 'cykle', 'cykli')}`, pc: (100 * x) / m, tekst: `${x} ${odm(x, 'osoba', 'osoby', 'osób')}` }))); },
       opis: (rows) => `Osób: ${rows.length}. Bez cykli: ${rows.filter((r) => r.v === 0).length}. Mediana liczby cykli: ${ulamek(mediana(rows.map((r) => r.v)))}.`,
     });
+    for (const b of $$('#rkPytO button')) b.addEventListener('click', () => {
+      const o = b.dataset.o;
+      $('#rkPytFb').textContent = o === 'nw' ? 'Zobacz wynik.' : (o === 'tak') === zgodne ? 'Dobrze przewidziane.' : 'Wyszło inaczej.';
+      $('#rkPyt').hidden = true; $('#rkAlgBox').hidden = false; $('#rkAlgBox').focus();
+    });
+    $('#rkCykl').addEventListener('click', () => {
+      const box = $('#rkCyklBox'); box.hidden = !box.hidden; $('#rkCykl').setAttribute('aria-expanded', String(!box.hidden));
+    });
+    {
+      const K = ['wanilia', 'czekolada', 'pistacja', 'truskawka', 'mango', 'kawa'];
+      const lep = (a, b) => (a === 'pistacja' && b === 'wanilia') || (!(a === 'wanilia' && b === 'pistacja') && K.indexOf(a) < K.indexOf(b));
+      const w = algorytmy(ZESTAWY.lody, lep);
+      $('#rkCyklOpis').textContent = `Ktoś woli smaki w kolejności: ${K.join(', ')}. Jest jeden wyjątek: pistacja wygrywa z wanilią. Powstaje cykl wanilia > czekolada > pistacja > wanilia. Te same odpowiedzi dają wtedy dwa rankingi i dwóch zwycięzców:`;
+      $('#rkCyklTab').replaceChildren(el('tbody', {}, ...[['przez wstawianie', w.wst], ['przez scalanie', w.scl]].map(([a, r]) => el('tr', {}, el('td', { text: a }), el('td', { text: r.join(' › ') })))));
+    }
     $('#rkStart').addEventListener('click', start);
     $('#rkJeszcze').addEventListener('click', () => { $('#rkWynik').hidden = true; $('#rkIntro').hidden = false; });
     $('#rkL').addEventListener('click', () => wybor(0));
@@ -1586,10 +1699,10 @@ const Ranking = (() => {
 const Waga = (() => {
   const APLIKACJA = 'w08-waga';
   const LIT = 'ABCDEF';
-  let n = 5, masy = [], wyb = [], fakty = [], kol = [], zgodne = [], koniec = false, panel = null;
+  let n = 5, masy = [], wyb = [], fakty = [], kol = [], zgodne = [], koniec = false, panel = null, zbedne = 0;
   function nowe() {
     masy = tasuj([...Array(n).keys()].map((x) => x + 1));
-    wyb = []; fakty = []; kol = []; koniec = false;
+    wyb = []; fakty = []; kol = []; koniec = false; zbedne = 0;
     zgodne = permutacje(n);  // perm[i] = ranga odważnika i
     $('#wgFb').textContent = ''; $('#wgFb').className = 'fbline'; $('#wgFbOpis').textContent = '';
     $('#wgDz').textContent = 'Jeszcze nic nie ważono.';
@@ -1625,7 +1738,9 @@ const Waga = (() => {
     if (wyb.length === 2) {
       const [a, b] = wyb, lzej = masy[a] < masy[b] ? a : b, ciez = lzej === a ? b : a;
       fakty.push([lzej, ciez]);
+      const przed = zgodne.length;
       zgodne = zgodne.filter((p) => p[lzej] < p[ciez]);
+      if (zgodne.length === przed) zbedne++;
       $('#wgDz').textContent = fakty.map(([x, y]) => `${LIT[x]} < ${LIT[y]}`).join(' · ');
       wyb = [];
     }
@@ -1648,6 +1763,7 @@ const Waga = (() => {
       : ile < g ? `Tym razem wyniki Ci sprzyjały. Granica ${g} dotyczy najgorszego przypadku. Czy te same ważenia wystarczyłyby, gdyby wyniki wypadły inaczej?`
       : ile === g ? 'To tyle, ile wynosi granica. Żadna metoda nie gwarantuje mniejszej liczby ważeń.'
       : `Każde ważenie daje najwyżej 1 bit, a trzeba było ${ulamek(log2silnia(n), 2)} bitu, więc co najmniej ${g} ważeń w najgorszym przypadku. Czasem wystarczy mniej, jeśli ma się szczęście.`;
+    if (zbedne) $('#wgFbOpis').textContent += zbedne === 1 ? ' Wynik jednego ważenia był już znany z poprzednich, więc nie dało ono nowej informacji.' : ` Wyniki ${zbedne} ważeń były już znane z poprzednich, więc nie dały nowej informacji.`;
     rysuj();
     if (panel && n === 5) panel.gotowe([[`n5|${ok && jedn ? 1 : 0}`, ile]]);
   }
@@ -1691,7 +1807,7 @@ const Waga = (() => {
 
 /* ═════════════════════ Ćwiczenie 5: Przegródki ═════════════════════ */
 const Radix = (() => {
-  let liczby = [], cyfry = 1, poz = 0, ciag = [], przeg = [], i = 0, faza = 'rozklad', tryb = 'fifo', ruchy = 0, hist = [], nowa = null, gotowe = false;
+  let liczby = [], cyfry = 1, poz = 0, ciag = [], przeg = [], i = 0, faza = 'rozklad', tryb = 'fifo', ruchy = 0, hist = [], nowa = null, gotowe = false, typ = null;
   function wczytaj() {
     const t = $('#rxDane').value.split(/[\s,;]+/).filter((x) => x !== '');
     if (!t.length || t.length > 16 || t.some((x) => !/^\d{1,4}$/.test(x))) { $('#rxErr').textContent = 'Wpisz od 1 do 16 liczb naturalnych, każdą do 4 cyfr.'; return false; }
@@ -1732,13 +1848,23 @@ const Radix = (() => {
       if (poz >= cyfry) {
         gotowe = true;
         const ok = ciag.every((x, k) => k === 0 || ciag[k - 1] <= x);
-        $('#rxStatus').textContent = ok ? `Posortowane po ${cyfry} ${odm(cyfry, 'przejściu', 'przejściach', 'przejściach')}, bez ani jednego porównania liczb.` : 'Wynik nie jest posortowany! Zbieranie „jak stos” odwraca kolejność z poprzednich przejść — zbieranie musi być stabilne.';
+        $('#rxStatus').textContent = ok ? `Posortowane po ${cyfry} ${odm(cyfry, 'przejściu', 'przejściach', 'przejściach')}, bez ani jednego porównania liczb.` : 'Wynik nie jest posortowany. Znajdź pierwsze przejście, po którym coś poszło źle.';
+        if (tryb === 'lifo') {
+          $('#rxPyt').hidden = true;
+          const traf = typ === 'tak' || typ === 'nie' ? ((typ === 'tak') === ok ? 'Dobrze przewidziane. ' : 'Wyszło inaczej, niż zakładało Twoje przewidywanie. ') : '';
+          $('#rxPytFb').textContent = traf + (ok ? 'Dla tych liczb się udało, ale to nie reguła. Spróbuj z przykładem 170, 45, 75, 90, 802, 24, 2, 66.' : 'Porównaj wiersze pod przegródkami. Po każdym przejściu liczby powinny być ułożone według cyfr, które były już użyte.');
+        }
       }
     }
     rysuj(); return true;
   }
   function init() {
-    seg($('#rxZb'), (w) => { tryb = w; wczytaj(); });
+    seg($('#rxZb'), (w) => { tryb = w; typ = null; $('#rxPyt').hidden = w !== 'lifo'; $('#rxPytFb').textContent = ''; wczytaj(); });
+    for (const b of $$('#rxPytO button')) b.addEventListener('click', () => {
+      typ = b.dataset.o; $('#rxPyt').hidden = true;
+      $('#rxPytFb').textContent = `Twoja odpowiedź: ${b.textContent}. Sprawdź ją przyciskiem „Do końca” albo krok po kroku.`;
+      $('#rxKrok').focus();
+    });
     $('#rxKrok').addEventListener('click', () => { if (gotowe) wczytaj(); else krok(); });
     $('#rxCyfra').addEventListener('click', () => { if (gotowe) wczytaj(); const p0 = poz; while (!gotowe && poz === p0) krok(); });
     $('#rxKoniec').addEventListener('click', () => { if (gotowe) wczytaj(); while (krok()); });

@@ -6,10 +6,10 @@
    "typ": "wybor",
    "numeracja": "1",
    "slajd": "Jak układasz karty?",
-   "tresc": "Jak układasz karty?",
+   "tresc": "Na stole leży 8 odkrytych kart. Chcesz mieć je w dłoni od najmniejszej do największej. Jak je układasz?",
    "opcje": [
-    "szukam najmniejszej z pozostałych i kładę ją na końcu ułożonych",
-    "wsuwam nową kartę na właściwe miejsce wśród ułożonych",
+    "szukam najmniejszej z pozostałych i dokładam ją na koniec ułożonych",
+    "biorę karty po kolei i każdą wsuwam na właściwe miejsce wśród ułożonych",
     "dzielę karty na dwie kupki, układam każdą, potem łączę",
     "coś innego"
    ]
@@ -37,7 +37,7 @@
    "id": "dobierz-2",
    "typ": "wybor",
    "slajd": "Mini-zadanie: dobierz algorytm",
-   "tresc": "Arkusz ocen: sortuj według oceny, zachowując w każdej ocenie kolejność alfabetyczną.",
+   "tresc": "Arkusz ocen jest ułożony alfabetycznie. Sortujesz go według oceny, a w każdej ocenie nazwiska mają zostać w kolejności alfabetycznej. Który z tych algorytmów może tę kolejność zepsuć?",
    "opcje": [
     "wstawianie",
     "scalanie",
