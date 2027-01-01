@@ -202,8 +202,10 @@ table { border-collapse: collapse; font-size: .93rem; min-width: 60%; }
 th, td { text-align: left; padding: 5px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
 th { color: var(--accent); border-bottom: 2px solid var(--accent); background: var(--surface-2); }
 td.pr, th.pr { text-align: right; } td.sr, th.sr { text-align: center; }
+.ukr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.tab th, .tab td.gl { position: relative; }
 td.gl { background: var(--accent); color: #fff; font-weight: 700; border-radius: 4px; }
-.m { white-space: nowrap; }
+.m, .tab td.sr > code { white-space: nowrap; }
 .m i, .mblok i { font-family: "Cambria Math", "STIX Two Math", "Times New Roman", serif; font-size: 1.08em; }
 .mt { font-style: normal; }
 .mk { font-family: ui-monospace, "JetBrains Mono", Menlo, Consolas, monospace; font-size: .94em; }

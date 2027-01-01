@@ -51,45 +51,6 @@
    "tresc": "3↑↑3 jest większe od 3↑3. O ile rzędów wielkości (w przybliżeniu)?",
    "poprawna": 11,
    "tolerancja": 1
-  },
-  {
-   "id": "klasa-a",
-   "typ": "wybor",
-   "slajd": "Sprawdź się: do której klasy?",
-   "tresc": "Najniższa klasa hierarchii dla języka: słowa nad {a, b} z parzystą liczbą liter a",
-   "opcje": [
-    "klasa 0",
-    "klasa 1",
-    "klasa 2",
-    "klasa 3"
-   ],
-   "poprawna": 3
-  },
-  {
-   "id": "klasa-nawiasy",
-   "typ": "wybor",
-   "slajd": "Sprawdź się: do której klasy?",
-   "tresc": "Najniższa klasa hierarchii dla języka: poprawnie sparowane nawiasy",
-   "opcje": [
-    "klasa 0",
-    "klasa 1",
-    "klasa 2",
-    "klasa 3"
-   ],
-   "poprawna": 2
-  },
-  {
-   "id": "klasa-ww",
-   "typ": "wybor",
-   "slajd": "Sprawdź się: do której klasy?",
-   "tresc": "Najniższa klasa hierarchii dla języka: słowa postaci ww (np. abab)",
-   "opcje": [
-    "klasa 0",
-    "klasa 1",
-    "klasa 2",
-    "klasa 3"
-   ],
-   "poprawna": 1
   }
  ]
 }
