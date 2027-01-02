@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zakres materiału na sprawdzian · Wprowadzenie do informatyki</title>
+<meta name="description" content="Zagadnienia na sprawdzian z przedmiotu Wprowadzenie do informatyki (SWPS) z odnośnikami do slajdów i podręcznika.">
+<!-- Plik generowany: zakres.py z zakres_dane.py i WNN.typ. Nie edytować ręcznie. -->
+
+<style>
+:root { --head-bg: #1f4e79; --head-ink: #fff; --bg: #f6f7f9; --surface: #fff; --border: #dfe3e8; --text: #1a1a1a; --text-2: #4b5563; --muted: #5c6573; --accent: #1f4e79; --accent-ink: #fff; --accent-soft: #e8eef5; --amber: #8a560c; --amber-soft: #fbf3e4; --good: #23704f; --good-soft: #e7f3ed; color-scheme: light; }
+@media (prefers-color-scheme: dark) { :root { --bg: #111418; --surface: #16191d; --border: #2c333b; --text: #eceff3; --text-2: #b8c0ca; --muted: #97a1ad; --accent: #7fb0e0; --accent-ink: #0b1520; --accent-soft: #1c2a39; --head-bg: #182a3f; --head-ink: #eceff3; --amber: #e6b25c; --amber-soft: #33281a; --good: #6cc49a; --good-soft: #17302a; color-scheme: dark; } }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.5 "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+.wrap { max-width: 860px; margin: 0 auto; padding: 0 16px; }
+header { background: var(--head-bg); color: var(--head-ink); padding: 22px 0; }
+header a { color: inherit; font-size: .9rem; }
+header h1 { margin: 10px 0 4px; font-size: 1.7rem; line-height: 1.25; }
+header p { margin: 0; opacity: .85; }
+main.wrap { padding-top: 20px; padding-bottom: 40px; }
+a { color: var(--accent); }
+.szkic { background: var(--amber-soft); color: var(--amber); border-radius: 10px; padding: 10px 16px; margin: 0 0 14px; font-weight: 600; }
+.lec { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; margin: 14px 0; scroll-margin-top: 70px; }
+.lec h2 { margin: 0 0 6px; font-size: 1.2rem; }
+.lec h3 { margin: 18px 0 6px; font-size: 1rem; }
+.lec p { margin: 8px 0; }
+.lec ul { margin: 0; padding-left: 1.2em; }
+.lec li { margin: 9px 0; }
+.lec li small { display: block; color: var(--muted); font-size: .85rem; }
+.mat, .tren { color: var(--text-2); font-size: .92rem; }
+.tren { border-top: 1px solid var(--border); padding-top: 10px; margin-top: 16px !important; }
+.ety { display: inline-block; border-radius: 99px; padding: 0 9px; font-size: .78rem; font-weight: 600; white-space: nowrap; }
+.ety.st { background: var(--amber-soft); color: var(--amber); }
+.ety.dom { background: var(--good-soft); color: var(--good); }
+.wybor { position: sticky; top: 0; z-index: 5; background: var(--bg); padding: 10px 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.wybor button { font: inherit; min-height: 44px; padding: 6px 16px; border: 1px solid var(--border); border-radius: 99px; background: var(--surface); color: var(--text); cursor: pointer; }
+.wybor button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.wybor button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+body[data-forma="nst"] li[data-typ="st"], body[data-forma="st"] .dom, body[data-forma="st"] .ety.st { display: none; }
+table { border-collapse: collapse; width: 100%; font-size: .95rem; }
+th, td { text-align: left; padding: 6px 10px 6px 0; border-bottom: 1px solid var(--border); vertical-align: top; }
+.spis { columns: 2; column-gap: 28px; padding: 0 !important; list-style: none; }
+.spis li { margin: 0; padding: 4px 0; break-inside: avoid; }
+@media (max-width: 600px) { .spis { columns: 1; } .spis li { padding: 8px 0; } .wybor span { width: 100%; } }
+footer { color: var(--muted); font-size: .85rem; border-top: 1px solid var(--border); padding: 16px 0 28px; }
+@media print {
+  :root { --bg: #fff; --surface: #fff; --text: #000; --text-2: #333; --muted: #444; --accent: #1f4e79; }
+  body { font-size: 10.5pt; } header { background: none; color: #000; padding: 0; } .wybor, header a { display: none; }
+  .lec { border: 0; padding: 0; margin: 14pt 0; } .lec li { margin: 4pt 0; break-inside: avoid; } h2, h3 { break-after: avoid; } .ety { border: 1px solid; }
+}
+</style>
+<script src="licznik.js" defer></script>
+<script src="skrypt/uwagi.js" defer></script>
+</head>
+<body data-forma="wszystko">
+<header><div class="wrap"><a href="index.html">Wszystkie wykłady</a>
+<h1>Zakres materiału na sprawdzian</h1><p>Wprowadzenie do informatyki, wykłady 1–12</p></div></header>
+<main class="wrap">
+
+<section class="lec">
+<h2>Co obowiązuje</h2>
+<p>Lista mówi, co trzeba rozumieć i&nbsp;co umieć zrobić na kartce. Przy każdym zagadnieniu są numery slajdów i&nbsp;podrozdział podręcznika, w&nbsp;którym jest opisane.</p>
+<ul>
+<li>Zagadnienia bez etykiety obowiązują na studiach stacjonarnych (ST) i&nbsp;niestacjonarnych (NST).</li>
+<li><span class="ety dom">NST: w&nbsp;domu</span> obowiązuje wszystkich. Na zajęciach NST ten materiał jest pomijany, więc studenci NST przerabiają go samodzielnie.</li>
+<li><span class="ety st">tylko ST</span> obowiązuje na studiach stacjonarnych. Dla NST jest dla chętnych.</li>
+<li>Nie obowiązują podrozdziały podręcznika z&nbsp;etykietą „poza wykładem” i&nbsp;rozdziały 13–15.</li>
+<li>Sprawdzian dotyczy informatyki. Wątki psychologiczne pomagają zrozumieć wykład, ale nie ma o&nbsp;nich pytań.</li>
+<li>Maski i&nbsp;adresacja IPv4, Linux, arkusze kalkulacyjne i&nbsp;Jupyter są oceniane na ćwiczeniach, nie na sprawdzianie.</li>
+</ul>
+</section>
+<section class="lec">
+<h2>Zasady zaliczenia</h2>
+<p>Przedmiot ma dwa zadania i&nbsp;trzeba zaliczyć oba. Zasady są takie same dla ST i&nbsp;NST. Sprawdzian trwa 60&nbsp;minut.</p>
+<table><thead><tr><th>Zadanie</th><th>Maks. pkt</th><th>Zaliczenie od</th></tr></thead><tbody>
+<tr><td>Sprawdzian: test jednokrotnego wyboru w&nbsp;Google Forms</td><td>40</td><td>21</td></tr>
+<tr><td>Zadanie problemowe na ćwiczeniach</td><td>60</td><td>30</td></tr></tbody></table>
+<p>Ocena zależy od sumy punktów: 3,0 od 50,50%, 3,5 od 60,50%, 4,0 od 70,50%, 4,5 od 80,50%, 5,0 od 90,50%.</p>
+</section>
+<section class="lec"><h2>Wykłady</h2><ul class="spis"><li><a href="#w1">1. Czym jest informatyka</a></li><li><a href="#w2">2. Teoria informacji i kodowanie</a></li><li><a href="#w3">3. Systemy liczbowe i reprezentacja danych</a></li><li><a href="#w4">4. Maszyna Turinga i granice obliczalności</a></li><li><a href="#w5">5. Architektura von Neumanna i procesor</a></li><li><a href="#w6">6. Algorytmy: zapis, poprawność, złożoność</a></li><li><a href="#w7">7. Struktury danych i techniki projektowania algorytmów</a></li><li><a href="#w8">8. Sortowanie</a></li><li><a href="#w9">9. Słowniki: drzewa BST i haszowanie</a></li><li><a href="#w10">10. Grafy</a></li><li><a href="#w11">11. Systemy operacyjne, architektury systemów, wirtualizacja</a></li><li><a href="#w12">12. Sieci komputerowe</a></li></ul></section>
+<div class="wybor" role="group" aria-label="Forma studiów"><span>Pokaż zakres dla:</span><button type="button" data-f="st" aria-pressed="false">ST</button><button type="button" data-f="nst" aria-pressed="false">NST</button><button type="button" data-f="wszystko" aria-pressed="true">obu form</button></div>
+<section class="lec" id="w1">
+<h2>Wykład 1. Czym jest informatyka</h2>
+<p class="mat"><a href="skrypt/w01.html">Podręcznik, rozdział 1</a> · <a href="w01.html#mapa">Mapa pojęć</a> · <a href="slajdy/W01.pdf">Slajdy</a></p>
+<h3>Rozumieć i wyjaśnić</h3>
+<ul>
+<li data-typ="wsp">informacja jako wybór ze zbioru możliwości <small>slajdy <a href="slajdy/W01.pdf#page=5">5</a>, <a href="slajdy/W01.pdf#page=6">6</a> · <a href="skrypt/w01.html#p5">Informacja usuwa niepewność</a></small></li>
+<li data-typ="wsp">różnica między danymi, informacją i znaczeniem; długość zapisu a ilość informacji <small>slajd <a href="slajdy/W01.pdf#page=9">9</a> · <a href="skrypt/w01.html#p9">Dane, informacja i znaczenie</a></small></li>
+<li data-typ="nst">ujęcie obiektywne i subiektywne informacji <span class="ety dom">NST: w domu</span><small>slajd <a href="slajdy/W01.pdf#page=10">10</a> · <a href="skrypt/w01.html#p10">Ujęcie obiektywne i subiektywne</a></small></li>
+<li data-typ="wsp">cechy informacji, z których korzysta informatyka <small>slajd <a href="slajdy/W01.pdf#page=11">11</a> · <a href="skrypt/w01.html#p11">Cechy informacji</a></small></li>
+<li data-typ="wsp">definicja informatyki według ACM (Denning i in., 1989); dlaczego informatyka to nie „nauka o komputerach” <small>slajdy <a href="slajdy/W01.pdf#page=15">15</a>, <a href="slajdy/W01.pdf#page=16">16</a>, <a href="slajdy/W01.pdf#page=18">18</a> · <a href="skrypt/w01.html#p15">Co robi informatyk?</a></small></li>
+<li data-typ="wsp">rozróżnienie: problem, algorytm, program, komputer <small>slajd <a href="slajdy/W01.pdf#page=17">17</a> · <a href="skrypt/w01.html#p17">Problem, algorytm, program, komputer</a></small></li>
+<li data-typ="wsp">dziewięć obszarów informatyki według ACM: czym się zajmują i gdzie są na tej mapie tematy kursu <small>slajdy <a href="slajdy/W01.pdf#page=21">21</a>, <a href="slajdy/W01.pdf#page=24">24</a> · <a href="skrypt/w01.html#p21">Dziewięć obszarów według ACM</a></small></li>
+<li data-typ="nst">system: części, powiązania i granica; sprzężenie zwrotne wzmacniające i równoważące <span class="ety dom">NST: w domu</span><small>slajd <a href="slajdy/W01.pdf#page=25">25</a> · <a href="skrypt/w01.html#p25">System: części, powiązania, granica</a></small></li>
+<li data-typ="st">trzy paradygmaty informatyki: teoria, abstrakcja, projektowanie <span class="ety st">tylko ST</span><small>slajd <a href="slajdy/W01.pdf#page=19">19</a> · <a href="skrypt/w01.html#p19">Trzy paradygmaty</a></small></li>
+<li data-typ="st">dyscypliny studiów według CC2020; dlaczego każdy podział informatyki jest umową <span class="ety st">tylko ST</span><small>slajdy <a href="slajdy/W01.pdf#page=22">22</a>, <a href="slajdy/W01.pdf#page=23">23</a> · <a href="skrypt/w01.html#p22">Siedem dyscyplin studiów</a></small></li>
+</ul>
+<h3>Umieć policzyć lub wykonać</h3>
+<ul>
+<li data-typ="wsp">ile pytań tak/nie wystarcza, by wskazać jedną z N możliwości <small>slajdy <a href="slajdy/W01.pdf#page=7">7</a>, <a href="slajdy/W01.pdf#page=8">8</a> · <a href="skrypt/w01.html#p7">Gra w 20 pytań</a></small></li>
+<li data-typ="nst">przyporządkowanie problemu do gałęzi informatyki <span class="ety dom">NST: w domu</span><small>slajd <a href="slajdy/W01.pdf#page=27">27</a> · <a href="skrypt/w01.html#p27">Kogo zatrudnić tym razem?</a></small></li>
+</ul>
+<p class="tren"><b>Na powtórkę</b> (nieobowiązkowe): <a href="w01.html#zgadnij">Zgadnij liczbę</a> · <a href="w01.html#kompresja">Ile miejsca zajmuje informacja?</a> · <a href="w01.html#galezie">Do której gałęzi to należy?</a></p>
+</section>
+<section class="lec" id="w2">
+<h2>Wykład 2. Teoria informacji i kodowanie</h2>
+<p class="mat"><a href="skrypt/w02.html">Podręcznik, rozdział 2</a> · <a href="w02.html#mapa">Mapa pojęć</a> · <a href="slajdy/W02.pdf">Slajdy</a></p>
+<h3>Rozumieć i wyjaśnić</h3>
+<ul>
+<li data-typ="wsp">informacja własna zdarzenia: od czego zależy i dlaczego jest w niej logarytm <small>slajdy <a href="slajdy/W02.pdf#page=5">5</a>, <a href="slajdy/W02.pdf#page=6">6</a> · <a href="skrypt/w02.html#p5">Rzadkie zdarzenie niesie więcej</a></small></li>
+<li data-typ="wsp">entropia źródła; co mierzy, a czego nie <small>slajdy <a href="slajdy/W02.pdf#page=12">12</a>, <a href="slajdy/W02.pdf#page=13">13</a>, <a href="slajdy/W02.pdf#page=15">15</a> · <a href="skrypt/w02.html#p12">Entropia jako średnie zaskoczenie</a></small></li>
+<li data-typ="wsp">jednostki: bit (dwa znaczenia słowa), nat, bajt; przedrostki dziesiętne i dwójkowe <small>slajdy <a href="slajdy/W02.pdf#page=8">8</a>, <a href="slajdy/W02.pdf#page=9">9</a>, <a href="slajdy/W02.pdf#page=10">10</a> · <a href="skrypt/w02.html#p8">Jednostka to umowa</a></small></li>
+<li data-typ="wsp">kod, średnia długość kodu, kody prefiksowe (warunek Fano) <small>slajdy <a href="slajdy/W02.pdf#page=19">19</a>, <a href="slajdy/W02.pdf#page=20">20</a> · <a href="skrypt/w02.html#p19">Kod i średnia długość kodu</a></small></li>
+<li data-typ="wsp">granice kodowania i redundancja; kiedy redundancja się przydaje <small>slajdy <a href="slajdy/W02.pdf#page=21">21</a>, <a href="slajdy/W02.pdf#page=22">22</a> · <a href="skrypt/w02.html#p21">Granice kodowania</a></small></li>
+<li data-typ="wsp">jak długość słowa kodowego zależy od prawdopodobieństwa <small>slajd <a href="slajdy/W02.pdf#page=24">24</a> · <a href="skrypt/w02.html#p24">Długość słowa a prawdopodobieństwo</a></small></li>
+<li data-typ="wsp">metoda Shannona–Fano i algorytm Huffmana: idea, różnice, zakres gwarancji <small>slajdy <a href="slajdy/W02.pdf#page=27">27</a>, <a href="slajdy/W02.pdf#page=29">29</a>, <a href="slajdy/W02.pdf#page=32">32</a>, <a href="slajdy/W02.pdf#page=33">33</a> · <a href="skrypt/w02.html#p27">Metoda Shannona–Fano</a></small></li>
+<li data-typ="st">kod genetyczny jako przykład kodu: stała długość słowa, redundancja, szum <span class="ety st">tylko ST</span><small>slajd <a href="slajdy/W02.pdf#page=23">23</a> · <a href="skrypt/w02.html#p23">Kod genetyczny</a></small></li>
+</ul>
+<h3>Umieć policzyć lub wykonać</h3>
+<ul>
+<li data-typ="wsp">informacja własna zdarzenia o podanym prawdopodobieństwie <small>slajd <a href="slajdy/W02.pdf#page=7">7</a> · <a href="skrypt/w02.html#p7">Przykłady</a></small></li>
+<li data-typ="wsp">entropia źródła o podanych prawdopodobieństwach <small>slajdy <a href="slajdy/W02.pdf#page=13">13</a>, <a href="slajdy/W02.pdf#page=14">14</a><span class="dom"> (NST: w domu)</span> · <a href="skrypt/w02.html#p13">Dwa źródła po 8 komunikatów</a></small></li>
+<li data-typ="wsp">przeliczanie jednostek ilości danych <small>slajd <a href="slajdy/W02.pdf#page=10">10</a> · <a href="skrypt/w02.html#p10">Bajt i przedrostki</a></small></li>
+<li data-typ="wsp">średnia długość i redundancja kodu <small>slajdy <a href="slajdy/W02.pdf#page=19">19</a>, <a href="slajdy/W02.pdf#page=22">22</a> · <a href="skrypt/w02.html#p19">Kod i średnia długość kodu</a></small></li>
+<li data-typ="wsp">sprawdzenie, czy kod jest prefiksowy i czy da się go odczytać jednoznacznie <small>slajdy <a href="slajdy/W02.pdf#page=20">20</a>, <a href="slajdy/W02.pdf#page=25">25</a><span class="dom"> (NST: w domu)</span> · <a href="skrypt/w02.html#p20">Kody prefiksowe</a></small></li>
+<li data-typ="wsp">budowa kodu Shannona–Fano i kodu Huffmana dla małego alfabetu <small>slajdy <a href="slajdy/W02.pdf#page=28">28</a>, <a href="slajdy/W02.pdf#page=30">30</a>, <a href="slajdy/W02.pdf#page=31">31</a><span class="dom"> (NST: w domu)</span>, <a href="slajdy/W02.pdf#page=34">34</a> · <a href="skrypt/w02.html#p28">Shannon–Fano na przykładzie</a></small></li>
+</ul>
+<p class="tren"><b>Na powtórkę</b> (nieobowiązkowe): <a href="w02.html#kody">Huffman i Shannon–Fano krok po kroku</a> · <a href="w02.html#entropia">Piaskownica entropii</a> · <a href="w02.html#pracownia">Pracownia kodów</a></p>
+</section>
+<section class="lec" id="w3">
+<h2>Wykład 3. Systemy liczbowe i reprezentacja danych</h2>
+<p class="mat"><a href="skrypt/w03.html">Podręcznik, rozdział 3</a> · <a href="w03.html#mapa">Mapa pojęć</a> · <a href="slajdy/W03.pdf">Slajdy</a></p>
+<h3>Rozumieć i wyjaśnić</h3>
+<ul>
+<li data-typ="wsp">zapis pozycyjny; po co zapis ósemkowy i szesnastkowy <small>slajdy <a href="slajdy/W03.pdf#page=6">6</a>, <a href="slajdy/W03.pdf#page=11">11</a> · <a href="skrypt/w03.html#p6">Ta sama liczba, różne zapisy</a></small></li>
+<li data-typ="wsp">dlaczego komputer liczy dwójkowo; próbkowanie, kwantyzacja i kodowanie sygnału <small>slajd <a href="slajdy/W03.pdf#page=7">7</a> · <a href="skrypt/w03.html#p7">Dlaczego dwójkowo?</a></small></li>
+<li data-typ="wsp">znak i moduł (ZM) a kod uzupełnień do dwóch (U2) <small>slajdy <a href="slajdy/W03.pdf#page=15">15</a>, <a href="slajdy/W03.pdf#page=16">16</a> · <a href="skrypt/w03.html#p15">Znak i moduł</a></small></li>
+<li data-typ="wsp">nadmiar: kiedy powstaje i czym różni się od przeniesienia <small>slajd <a href="slajdy/W03.pdf#page=18">18</a> · <a href="skrypt/w03.html#p18">Nadmiar</a></small></li>
+<li data-typ="nst">porównanie kodów liczb ze znakiem (ZM, U1, U2, kod z nadmiarem); to samo słowo w różnych kodach <span class="ety dom">NST: w domu</span><small>slajdy <a href="slajdy/W03.pdf#page=19">19</a>, <a href="slajdy/W03.pdf#page=21">21</a> · <a href="skrypt/w03.html#p19">Cztery kody liczb całkowitych</a></small></li>
+<li data-typ="wsp">ułamki dwójkowe: które mają skończony zapis <small>slajd <a href="slajdy/W03.pdf#page=23">23</a> · <a href="skrypt/w03.html#p23">Ułamki dwójkowe</a></small></li>
+<li data-typ="wsp">liczby zmiennoprzecinkowe: znak, cecha, mantysa, ukryta jedynka; skąd „luki” między liczbami <small>slajdy <a href="slajdy/W03.pdf#page=26">26</a>, <a href="slajdy/W03.pdf#page=27">27</a>, <a href="slajdy/W03.pdf#page=28">28</a> · <a href="skrypt/w03.html#p26">Zmienny przecinek</a></small></li>
+<li data-typ="wsp">standard IEEE 754: formaty float i double <small>slajd <a href="slajdy/W03.pdf#page=30">30</a> · <a href="skrypt/w03.html#p30">Standard IEEE 754</a></small></li>
+<li data-typ="nst">wartości specjalne w IEEE 754 <span class="ety dom">NST: w domu</span><small>slajd <a href="slajdy/W03.pdf#page=32">32</a> · <a href="skrypt/w03.html#p32">Wartości specjalne</a></small></li>
+<li data-typ="wsp">błędy zaokrągleń i bezpieczne porównywanie liczb w Pythonie <small>slajdy <a href="slajdy/W03.pdf#page=3">3</a>, <a href="slajdy/W03.pdf#page=33">33</a> · <a href="skrypt/w03.html#p33">Rozwiązanie zagadki: 0.1 + 0.2</a></small></li>
+<li data-typ="wsp">ASCII, Unicode i UTF-8: numer znaku a jego zapis w bajtach <small>slajdy <a href="slajdy/W03.pdf#page=36">36</a>, <a href="slajdy/W03.pdf#page=38">38</a>, <a href="slajdy/W03.pdf#page=39">39</a> · <a href="skrypt/w03.html#p36">ASCII</a></small></li>
+<li data-typ="nst">skąd biorą się „krzaczki”; długość tekstu w znakach i w bajtach <span class="ety dom">NST: w domu</span><small>slajd <a href="slajdy/W03.pdf#page=40">40</a> · <a href="skrypt/w03.html#p40">Częste błędy przy tekście</a></small></li>
+<li data-typ="st">zapis stałoprzecinkowy (Q8.8) i skutki zaokrąglania: system Patriot <span class="ety st">tylko ST</span><small>slajdy <a href="slajdy/W03.pdf#page=24">24</a>, <a href="slajdy/W03.pdf#page=25">25</a> · <a href="skrypt/w03.html#p24">Zapis stałoprzecinkowy</a></small></li>
+<li data-typ="st">kodowania ośmiobitowe (ISO 8859-2, Windows-1250) <span class="ety st">tylko ST</span><small>slajd <a href="slajdy/W03.pdf#page=37">37</a> · <a href="skrypt/w03.html#p37">Ósmy bit</a></small></li>
+</ul>
+<h3>Umieć policzyć lub wykonać</h3>
+<ul>
+<li data-typ="wsp">zamiany między systemami 2, 8, 10 i 16 <small>slajdy <a href="slajdy/W03.pdf#page=9">9</a>, <a href="slajdy/W03.pdf#page=10">10</a>, <a href="slajdy/W03.pdf#page=11">11</a>, <a href="slajdy/W03.pdf#page=13">13</a> · <a href="skrypt/w03.html#p9">Z dziesiętnego na dwójkowy</a></small></li>
+<li data-typ="wsp">zapis i odczyt liczb w U2, negacja, dodawanie, rozpoznawanie nadmiaru <small>slajdy <a href="slajdy/W03.pdf#page=16">16</a>, <a href="slajdy/W03.pdf#page=17">17</a>, <a href="slajdy/W03.pdf#page=18">18</a> · <a href="skrypt/w03.html#p16">Kod U2</a></small></li>
+<li data-typ="nst">odczyt jednego słowa jako liczby bez znaku, w ZM, w U2 i w kodzie z nadmiarem <span class="ety dom">NST: w domu</span><small>slajdy <a href="slajdy/W03.pdf#page=19">19</a>, <a href="slajdy/W03.pdf#page=21">21</a> · <a href="skrypt/w03.html#p19">Cztery kody liczb całkowitych</a></small></li>
+<li data-typ="wsp">zapis ułamka w systemie dwójkowym <small>slajd <a href="slajdy/W03.pdf#page=23">23</a> · <a href="skrypt/w03.html#p23">Ułamki dwójkowe</a></small></li>
+<li data-typ="wsp">kodowanie i odczyt liczby w ośmiobitowym formacie zabawkowym <small>slajdy <a href="slajdy/W03.pdf#page=27">27</a>, <a href="slajdy/W03.pdf#page=34">34</a><span class="dom"> (NST: w domu)</span> · <a href="skrypt/w03.html#p27">Format zabawkowy na 8 bitach</a></small></li>
+<li data-typ="wsp">odczyt i zapis liczby w formacie float (IEEE 754) <small>slajdy <a href="slajdy/W03.pdf#page=31">31</a>, <a href="slajdy/W03.pdf#page=34">34</a><span class="dom"> (NST: w domu)</span> · <a href="skrypt/w03.html#p31">Odczyt i zapis w IEEE 754</a></small></li>
+<li data-typ="wsp">kodowanie znaku w UTF-8 i rozmiar tekstu w bajtach <small>slajdy <a href="slajdy/W03.pdf#page=39">39</a>, <a href="slajdy/W03.pdf#page=41">41</a><span class="dom"> (NST: w domu)</span> · <a href="skrypt/w03.html#p39">UTF-8</a></small></li>
+<li data-typ="st">zapis liczby w formacie Q8.8 <span class="ety st">tylko ST</span><small>slajd <a href="slajdy/W03.pdf#page=24">24</a> · <a href="skrypt/w03.html#p24">Zapis stałoprzecinkowy</a></small></li>
+</ul>
+<p class="tren"><b>Na powtórkę</b> (nieobowiązkowe): <a href="w03.html#u2">Licznik U2</a> · <a href="w03.html#ieee">Rentgen IEEE 754</a> · <a href="w03.html#pozycyjny">Jedna liczba, cztery zapisy</a></p>
+</section>
+<section class="lec" id="w4">
+<h2>Wykład 4. Maszyna Turinga i granice obliczalności</h2>
+<p class="mat"><a href="skrypt/w04.html">Podręcznik, rozdział 4</a> · <a href="w04.html#mapa">Mapa pojęć</a> · <a href="slajdy/W04.pdf">Slajdy</a></p>
+<h3>Rozumieć i wyjaśnić</h3>
+<ul>
+<li data-typ="wsp">pytanie Hilberta i skąd wzięła się maszyna Turinga <small>slajd <a href="slajdy/W04.pdf#page=6">6</a> · <a href="skrypt/w04.html#p6">Pytanie Hilberta</a></small></li>
+<li data-typ="wsp">maszyna Turinga: taśma, głowica, stany, funkcja przejścia; definicja formalna <small>slajdy <a href="slajdy/W04.pdf#page=9">9</a>, <a href="slajdy/W04.pdf#page=10">10</a>, <a href="slajdy/W04.pdf#page=11">11</a> · <a href="skrypt/w04.html#p9">Rachmistrz z kartką</a></small></li>
+<li data-typ="wsp">determinizm i niedeterminizm: moc a szybkość <small>slajd <a href="slajdy/W04.pdf#page=12">12</a> · <a href="skrypt/w04.html#p12">Determinizm i niedeterminizm</a></small></li>
+<li data-typ="nst">warianty maszyny Turinga i dlaczego są równoważne <span class="ety dom">NST: w domu</span><small>slajd <a href="slajdy/W04.pdf#page=13">13</a> · <a href="skrypt/w04.html#p13">Warianty maszyny</a></small></li>
+<li data-typ="wsp">zapisy sterowania: lista reguł, tablica, diagram stanów <small>slajd <a href="slajdy/W04.pdf#page=14">14</a> · <a href="skrypt/w04.html#p14">Trzy zapisy sterowania</a></small></li>
+<li data-typ="wsp">problem pracowitego bobra; nieobliczalne a nieznane <small>slajdy <a href="slajdy/W04.pdf#page=19">19</a>, <a href="slajdy/W04.pdf#page=25">25</a> · <a href="skrypt/w04.html#p19">Pracowity bóbr</a></small></li>
+<li data-typ="wsp">uniwersalna maszyna Turinga: program jako dane <small>slajd <a href="slajdy/W04.pdf#page=27">27</a> · <a href="skrypt/w04.html#p27">Uniwersalna maszyna Turinga</a></small></li>
+<li data-typ="wsp">teza Churcha–Turinga i uproszczenia, które się z nią wiążą <small>slajdy <a href="slajdy/W04.pdf#page=28">28</a>, <a href="slajdy/W04.pdf#page=29">29</a> · <a href="skrypt/w04.html#p28">Teza Churcha–Turinga</a></small></li>
+<li data-typ="wsp">problem stopu i intuicja jego nierozstrzygalności <small>slajdy <a href="slajdy/W04.pdf#page=3">3</a>, <a href="slajdy/W04.pdf#page=30">30</a> · <a href="skrypt/w04.html#p30">Problem stopu</a></small></li>
+<li data-typ="wsp">różnica: problem łatwy, trudny i nierozstrzygalny <small>slajd <a href="slajdy/W04.pdf#page=31">31</a> · <a href="skrypt/w04.html#p31">Nierozstrzygalny to nie beznadziejny ani trudny</a></small></li>
+<li data-typ="st">Alan Turing: najważniejsze prace <span class="ety st">tylko ST</span><small>slajd <a href="slajdy/W04.pdf#page=7">7</a> · <a href="skrypt/w04.html#p7">Alan Turing</a></small></li>
+<li data-typ="st">znane wartości dla pracowitego bobra i notacja strzałkowa Knutha <span class="ety st">tylko ST</span><small>slajdy <a href="slajdy/W04.pdf#page=23">23</a>, <a href="slajdy/W04.pdf#page=24">24</a> · <a href="skrypt/w04.html#p23">Znane wartości</a></small></li>
+<li data-typ="st">inne problemy nierozstrzygalne <span class="ety st">tylko ST</span><small>slajd <a href="slajdy/W04.pdf#page=32">32</a> · <a href="skrypt/w04.html#p32">Inne problemy nierozstrzygalne</a></small></li>
+</ul>
+<h3>Umieć policzyć lub wykonać</h3>
+<ul>
+<li data-typ="wsp">wykonanie kilku kroków maszyny Turinga według tablicy przejść <small>slajdy <a href="slajdy/W04.pdf#page=15">15</a>, <a href="slajdy/W04.pdf#page=17">17</a>, <a href="slajdy/W04.pdf#page=21">21</a> · <a href="skrypt/w04.html#p15">Dodawanie 1 w systemie dwójkowym</a></small></li>
+<li data-typ="wsp">diagram postępu obliczeń: zapis, liczba kroków, wynik <small>slajdy <a href="slajdy/W04.pdf#page=16">16</a>, <a href="slajdy/W04.pdf#page=17">17</a>, <a href="slajdy/W04.pdf#page=22">22</a> · <a href="skrypt/w04.html#p16">Diagram postępu</a></small></li>
+</ul>
+<p class="tren"><b>Na powtórkę</b> (nieobowiązkowe): <a href="w04.html#warsztat">Warsztat maszyny Turinga</a> · <a href="w04.html#stop">Czy to się zatrzyma?</a> · <a href="w04.html#przekora">Przekora</a></p>
+</section>
+<section class="lec" id="w5">
+<h2>Wykład 5. Architektura von Neumanna i procesor</h2>
+<p class="mat"><a href="skrypt/w05.html">Podręcznik, rozdział 5</a> · <a href="w05.html#mapa">Mapa pojęć</a> · <a href="slajdy/W05.pdf">Slajdy</a></p>
+<h3>Rozumieć i wyjaśnić</h3>
+<ul>
+<li data-typ="wsp">od ENIAC-a do komputera z programem w pamięci <small>slajd <a href="slajdy/W05.pdf#page=6">6</a> · <a href="skrypt/w05.html#p6">Od maszyny uniwersalnej do EDVAC</a></small></li>
+<li data-typ="wsp">składowe architektury von Neumanna i zasady jej działania; skąd wąskie gardło <small>slajdy <a href="slajdy/W05.pdf#page=7">7</a>, <a href="slajdy/W05.pdf#page=8">8</a> · <a href="skrypt/w05.html#p7">Składowe architektury</a></small></li>
+<li data-typ="wsp">konsekwencja wspólnej pamięci: dane mogą stać się programem; obrona <small>slajd <a href="slajdy/W05.pdf#page=10">10</a> · <a href="skrypt/w05.html#p10">Dane mogą stać się programem</a></small></li>
+<li data-typ="wsp">cykl pobierz–dekoduj–wykonaj <small>slajd <a href="slajdy/W05.pdf#page=17">17</a> · <a href="skrypt/w05.html#p17">Cykl pracy</a></small></li>
+<li data-typ="wsp">PMC: pamięć, rejestry, lista rozkazów <small>slajdy <a href="slajdy/W05.pdf#page=12">12</a>, <a href="slajdy/W05.pdf#page=15">15</a> · <a href="skrypt/w05.html#p12">Model dydaktyczny PMC</a></small></li>
+<li data-typ="wsp">słowo jako dane i jako rozkaz <small>slajdy <a href="slajdy/W05.pdf#page=3">3</a>, <a href="slajdy/W05.pdf#page=13">13</a>, <a href="slajdy/W05.pdf#page=14">14</a> · <a href="skrypt/w05.html#p13">Słowo jako dane</a></small></li>
+<li data-typ="wsp">tryby adresowania: natychmiastowy, bezpośredni, pośredni, indeksowy <small>slajd <a href="slajdy/W05.pdf#page=16">16</a> · <a href="skrypt/w05.html#p16">Tryby adresowania</a></small></li>
+<li data-typ="wsp">piętra abstrakcji: od tranzystora do procesora <small>slajd <a href="slajdy/W05.pdf#page=23">23</a> · <a href="skrypt/w05.html#p23">Piętra abstrakcji</a></small></li>
+<li data-typ="st">architektura harwardzka i hierarchia pamięci <span class="ety st">tylko ST</span><small>slajd <a href="slajdy/W05.pdf#page=9">9</a> · <a href="skrypt/w05.html#p9">Wąskie gardło i architektura harwardzka</a></small></li>
+<li data-typ="st">PMC a prawdziwe procesory; CISC i RISC <span class="ety st">tylko ST</span><small>slajd <a href="slajdy/W05.pdf#page=21">21</a> · <a href="skrypt/w05.html#p21">PMC a prawdziwe procesory</a></small></li>
+<li data-typ="st">tranzystor jako przełącznik; bramka NAND i jej uniwersalność <span class="ety st">tylko ST</span><small>slajd <a href="slajdy/W05.pdf#page=24">24</a> · <a href="skrypt/w05.html#p24">Tranzystor i bramka NAND</a></small></li>
+<li data-typ="st">zatrzask, przerzutnik, rejestr: jak układ pamięta <span class="ety st">tylko ST</span><small>slajd <a href="slajdy/W05.pdf#page=25">25</a> · <a href="skrypt/w05.html#p25">Pamięć jednego bitu i rejestr</a></small></li>
+<li data-typ="st">prawo Moore’a <span class="ety st">tylko ST</span><small>slajd <a href="slajdy/W05.pdf#page=26">26</a> · <a href="skrypt/w05.html#p26">Skala i prawo Moore’a</a></small></li>
+</ul>
+<h3>Umieć policzyć lub wykonać</h3>
+<ul>
+<li data-typ="wsp">odczyt rozkazu PMC z zapisu dwójkowego <small>slajdy <a href="slajdy/W05.pdf#page=14">14</a>, <a href="slajdy/W05.pdf#page=15">15</a> · <a href="skrypt/w05.html#p14">Słowo jako rozkaz</a></small></li>
+<li data-typ="wsp">wyznaczenie operandu w każdym trybie adresowania <small>slajd <a href="slajdy/W05.pdf#page=16">16</a> · <a href="skrypt/w05.html#p16">Tryby adresowania</a></small></li>
+<li data-typ="wsp">śledzenie krótkiego programu PMC, także z pętlą <small>slajdy <a href="slajdy/W05.pdf#page=18">18</a>, <a href="slajdy/W05.pdf#page=19">19</a>, <a href="slajdy/W05.pdf#page=20">20</a><span class="dom"> (NST: w domu)</span> · <a href="skrypt/w05.html#p18">Pierwszy program</a></small></li>
+<li data-typ="st">liczba tranzystorów w prostym układzie z bramek <span class="ety st">tylko ST</span><small>slajd <a href="slajdy/W05.pdf#page=25">25</a> · <a href="skrypt/w05.html#p25">Pamięć jednego bitu i rejestr</a></small></li>
+</ul>
+<p class="tren"><b>Na powtórkę</b> (nieobowiązkowe): <a href="w05.html#pmc">Symulator PMC</a> · <a href="w05.html#operand">Skąd operand?</a> · <a href="w05.html#rentgen">Rentgen słowa</a></p>
+</section>
+<section class="lec" id="w6">
+<h2>Wykład 6. Algorytmy: zapis, poprawność, złożoność</h2>
+<p class="mat"><a href="skrypt/w06.html">Podręcznik, rozdział 6</a> · <a href="w06.html#mapa">Mapa pojęć</a> · <a href="slajdy/W06.pdf">Slajdy</a></p>
+<h3>Rozumieć i wyjaśnić</h3>
+<ul>
+<li data-typ="wsp">cechy algorytmu <small>slajd <a href="slajdy/W06.pdf#page=6">6</a> · <a href="skrypt/w06.html#p6">Cechy algorytmu</a></small></li>
+<li data-typ="wsp">cztery zapisy algorytmu: lista kroków, pseudokod, kod, schemat blokowy <small>slajdy <a href="slajdy/W06.pdf#page=8">8</a>, <a href="slajdy/W06.pdf#page=9">9</a><span class="dom"> (NST: w domu)</span> · <a href="skrypt/w06.html#p8">Cztery zapisy jednego algorytmu</a></small></li>
+<li data-typ="wsp">największy wspólny dzielnik i algorytm Euklidesa: z odejmowaniem i z resztą <small>slajdy <a href="slajdy/W06.pdf#page=3">3</a>, <a href="slajdy/W06.pdf#page=7">7</a>, <a href="slajdy/W06.pdf#page=10">10</a> · <a href="skrypt/w06.html#p7">Największy wspólny dzielnik</a></small></li>
+<li data-typ="nst">przypisanie a równość; znaczenie kolejności przypisań <span class="ety dom">NST: w domu</span><small>slajd <a href="slajdy/W06.pdf#page=11">11</a> · <a href="skrypt/w06.html#p11">Przypisanie</a></small></li>
+<li data-typ="wsp">algorytm strukturalny: sekwencja, wybór, iteracja <small>slajd <a href="slajdy/W06.pdf#page=13">13</a> · <a href="skrypt/w06.html#p13">Trzy struktury</a></small></li>
+<li data-typ="wsp">specyfikacja; poprawność częściowa i całkowita; niezmiennik pętli <small>slajdy <a href="slajdy/W06.pdf#page=17">17</a>, <a href="slajdy/W06.pdf#page=19">19</a> · <a href="skrypt/w06.html#p17">Specyfikacja</a></small></li>
+<li data-typ="wsp">testowanie a dowód <small>slajd <a href="slajdy/W06.pdf#page=21">21</a> · <a href="skrypt/w06.html#p21">Testowanie a dowód</a></small></li>
+<li data-typ="wsp">złożoność: operacja dominująca, rozmiar danych, przypadek pesymistyczny i średni <small>slajd <a href="slajdy/W06.pdf#page=23">23</a> · <a href="skrypt/w06.html#p23">Koszt algorytmu</a></small></li>
+<li data-typ="wsp">notacja O i tempo wzrostu funkcji <small>slajdy <a href="slajdy/W06.pdf#page=25">25</a>, <a href="slajdy/W06.pdf#page=26">26</a> · <a href="skrypt/w06.html#p25">Notacja O</a></small></li>
+<li data-typ="nst">typowe błędy przy notacji O <span class="ety dom">NST: w domu</span><small>slajd <a href="slajdy/W06.pdf#page=27">27</a> · <a href="skrypt/w06.html#p27">Częste błędy przy notacji O</a></small></li>
+<li data-typ="wsp">wyszukiwanie liniowe i binarne: założenia, złożoność, typowe błędy <small>slajdy <a href="slajdy/W06.pdf#page=30">30</a>, <a href="slajdy/W06.pdf#page=31">31</a>, <a href="slajdy/W06.pdf#page=33">33</a>, <a href="slajdy/W06.pdf#page=34">34</a> · <a href="skrypt/w06.html#p30">Wyszukiwanie liniowe</a></small></li>
+<li data-typ="wsp">kiedy opłaca się najpierw posortować <small>slajd <a href="slajdy/W06.pdf#page=35">35</a> · <a href="skrypt/w06.html#p35">Sortować czy nie?</a></small></li>
+<li data-typ="st">instrukcja goto i dlaczego się jej unika <span class="ety st">tylko ST</span><small>slajd <a href="slajdy/W06.pdf#page=14">14</a> · <a href="skrypt/w06.html#p14">Skoki</a></small></li>
+<li data-typ="st">dowód poprawności algorytmu Euklidesa <span class="ety st">tylko ST</span><small>slajd <a href="slajdy/W06.pdf#page=20">20</a> · <a href="skrypt/w06.html#p20">Dowód dla algorytmu Euklidesa</a></small></li>
+</ul>
+<h3>Umieć policzyć lub wykonać</h3>
+<ul>
+<li data-typ="wsp">przebieg algorytmu Euklidesa w obu wersjach <small>slajdy <a href="slajdy/W06.pdf#page=10">10</a>, <a href="slajdy/W06.pdf#page=24">24</a>, <a href="slajdy/W06.pdf#page=28">28</a> · <a href="skrypt/w06.html#p10">Reszta zamiast odejmowań</a></small></li>
+<li data-typ="wsp">znalezienie błędu w krótkim programie <small>slajd <a href="slajdy/W06.pdf#page=18">18</a> · <a href="skrypt/w06.html#p17">Specyfikacja</a></small></li>
+<li data-typ="wsp">liczba kroków prostej pętli i jej rząd złożoności <small>slajdy <a href="slajdy/W06.pdf#page=23">23</a>, <a href="slajdy/W06.pdf#page=25">25</a> · <a href="skrypt/w06.html#p23">Koszt algorytmu</a></small></li>
+<li data-typ="wsp">śledzenie wyszukiwania binarnego i liczba obiegów <small>slajdy <a href="slajdy/W06.pdf#page=32">32</a>, <a href="slajdy/W06.pdf#page=33">33</a> · <a href="skrypt/w06.html#p32">Śledzenie wyszukiwania</a></small></li>
+</ul>
+<p class="tren"><b>Na powtórkę</b> (nieobowiązkowe): <a href="w06.html#binarne">Binarne krok po kroku</a> · <a href="w06.html#wzrost">Wyścig wzrostu</a> · <a href="w06.html#testy">Łowca błędów</a></p>
+</section>
+<section class="lec" id="w7">
+<h2>Wykład 7. Struktury danych i techniki projektowania algorytmów</h2>
+<p class="mat"><a href="skrypt/w07.html">Podręcznik, rozdział 7</a> · <a href="w07.html#mapa">Mapa pojęć</a> · <a href="slajdy/W07.pdf">Slajdy</a></p>
+<h3>Rozumieć i wyjaśnić</h3>
+<ul>
+<li data-typ="wsp">abstrakcyjny typ danych a implementacja <small>slajd <a href="slajdy/W07.pdf#page=6">6</a> · <a href="skrypt/w07.html#p6">Struktura danych</a></small></li>
+<li data-typ="wsp">stos (LIFO) i kolejka (FIFO): operacje, zastosowania, odpowiedniki w Pythonie <small>slajdy <a href="slajdy/W07.pdf#page=3">3</a>, <a href="slajdy/W07.pdf#page=7">7</a>, <a href="slajdy/W07.pdf#page=9">9</a> · <a href="skrypt/w07.html#p7">Stos</a></small></li>
+<li data-typ="wsp">lista wiązana a tablica: koszt operacji <small>slajdy <a href="slajdy/W07.pdf#page=12">12</a>, <a href="slajdy/W07.pdf#page=13">13</a> · <a href="skrypt/w07.html#p12">Lista wiązana</a></small></li>
+<li data-typ="wsp">typowe błędy przy stosie i kolejce w Pythonie <small>slajd <a href="slajdy/W07.pdf#page=10">10</a> · <a href="skrypt/w07.html#p10">Częste błędy przy stosie i kolejce</a></small></li>
+<li data-typ="wsp">dziel i zwyciężaj <small>slajd <a href="slajdy/W07.pdf#page=16">16</a> · <a href="skrypt/w07.html#p16">Dziel i zwyciężaj</a></small></li>
+<li data-typ="wsp">rekurencja, przypadek bazowy, stos wywołań <small>slajd <a href="slajdy/W07.pdf#page=17">17</a> · <a href="skrypt/w07.html#p17">Rekurencja i stos wywołań</a></small></li>
+<li data-typ="nst">typowe błędy w rekurencji <span class="ety dom">NST: w domu</span><small>slajd <a href="slajdy/W07.pdf#page=19">19</a> · <a href="skrypt/w07.html#p19">Częste błędy w rekurencji</a></small></li>
+<li data-typ="wsp">szybkie potęgowanie <small>slajd <a href="slajdy/W07.pdf#page=18">18</a> · <a href="skrypt/w07.html#p18">Szybkie potęgowanie</a></small></li>
+<li data-typ="wsp">metoda zachłanna: kiedy daje optimum, a kiedy zawodzi <small>slajdy <a href="slajdy/W07.pdf#page=21">21</a>, <a href="slajdy/W07.pdf#page=22">22</a>, <a href="slajdy/W07.pdf#page=24">24</a> · <a href="skrypt/w07.html#p21">Metoda zachłanna</a></small></li>
+<li data-typ="wsp">programowanie dynamiczne: kiedy je stosować <small>slajdy <a href="slajdy/W07.pdf#page=27">27</a>, <a href="slajdy/W07.pdf#page=28">28</a>, <a href="slajdy/W07.pdf#page=30">30</a> · <a href="skrypt/w07.html#p27">Zapamiętaj, zamiast liczyć ponownie</a></small></li>
+<li data-typ="wsp">porównanie trzech technik <small>slajd <a href="slajdy/W07.pdf#page=32">32</a> · <a href="skrypt/w07.html#p32">Trzy techniki</a></small></li>
+</ul>
+<h3>Umieć policzyć lub wykonać</h3>
+<ul>
+<li data-typ="wsp">śledzenie operacji na stosie i kolejce, np. przy sprawdzaniu nawiasów <small>slajdy <a href="slajdy/W07.pdf#page=8">8</a>, <a href="slajdy/W07.pdf#page=11">11</a> · <a href="skrypt/w07.html#p8">Czy nawiasy są poprawne?</a></small></li>
+<li data-typ="wsp">śledzenie prostej funkcji rekurencyjnej <small>slajd <a href="slajdy/W07.pdf#page=17">17</a> · <a href="skrypt/w07.html#p17">Rekurencja i stos wywołań</a></small></li>
+<li data-typ="wsp">liczba mnożeń w szybkim potęgowaniu <small>slajd <a href="slajdy/W07.pdf#page=18">18</a> · <a href="skrypt/w07.html#p18">Szybkie potęgowanie</a></small></li>
+<li data-typ="wsp">zastosowanie reguły zachłannej i szukanie kontrprzykładu <small>slajdy <a href="slajdy/W07.pdf#page=21">21</a>, <a href="slajdy/W07.pdf#page=22">22</a>, <a href="slajdy/W07.pdf#page=23">23</a> · <a href="skrypt/w07.html#p21">Metoda zachłanna</a></small></li>
+<li data-typ="wsp">tabela programowania dynamicznego dla wydawania reszty <small>slajdy <a href="slajdy/W07.pdf#page=29">29</a>, <a href="slajdy/W07.pdf#page=31">31</a> · <a href="skrypt/w07.html#p29">Reszta dla dowolnych nominałów</a></small></li>
+</ul>
+<p class="tren"><b>Na powtórkę</b> (nieobowiązkowe): <a href="w07.html#reszta">Kasjer</a> · <a href="w07.html#struktury">Stos czy kolejka?</a> · <a href="w07.html#rekurencja">Drzewo wywołań</a></p>
+</section>
+<section class="lec" id="w8">
+<h2>Wykład 8. Sortowanie</h2>
+<p class="mat"><a href="skrypt/w08.html">Podręcznik, rozdział 8</a> · <a href="w08.html#mapa">Mapa pojęć</a> · <a href="slajdy/W08.pdf">Slajdy</a></p>
+<h3>Rozumieć i wyjaśnić</h3>
+<ul>
+<li data-typ="wsp">problem sortowania; algorytm stabilny i sortujący w miejscu <small>slajdy <a href="slajdy/W08.pdf#page=3">3</a>, <a href="slajdy/W08.pdf#page=6">6</a> · <a href="skrypt/w08.html#p6">Problem sortowania</a></small></li>
+<li data-typ="wsp">sortowanie przez wstawianie: idea, niezmiennik, koszt <small>slajdy <a href="slajdy/W08.pdf#page=9">9</a>, <a href="slajdy/W08.pdf#page=11">11</a> · <a href="skrypt/w08.html#p9">Sortowanie przez wstawianie</a></small></li>
+<li data-typ="wsp">sortowanie przez scalanie: idea i koszt <small>slajdy <a href="slajdy/W08.pdf#page=13">13</a>, <a href="slajdy/W08.pdf#page=14">14</a> · <a href="skrypt/w08.html#p13">Sortowanie przez scalanie</a></small></li>
+<li data-typ="wsp">sortowanie szybkie (quicksort): idea, przypadki dobre i złe <small>slajdy <a href="slajdy/W08.pdf#page=16">16</a>, <a href="slajdy/W08.pdf#page=17">17</a> · <a href="skrypt/w08.html#p16">Sortowanie szybkie</a></small></li>
+<li data-typ="wsp">kolejka priorytetowa i kopiec binarny w tablicy <small>slajdy <a href="slajdy/W08.pdf#page=19">19</a>, <a href="slajdy/W08.pdf#page=20">20</a>, <a href="slajdy/W08.pdf#page=21">21</a> · <a href="skrypt/w08.html#p19">Kolejka priorytetowa</a></small></li>
+<li data-typ="wsp">heapsort <small>slajd <a href="slajdy/W08.pdf#page=22">22</a> · <a href="skrypt/w08.html#p22">Sortowanie przez kopcowanie</a></small></li>
+<li data-typ="wsp">sortowanie pozycyjne (radix sort): idea i koszt <small>slajd <a href="slajdy/W08.pdf#page=26">26</a> · <a href="skrypt/w08.html#p26">Sortowanie pozycyjne</a></small></li>
+<li data-typ="wsp">porównanie algorytmów i dobór do danych <small>slajd <a href="slajdy/W08.pdf#page=28">28</a> · <a href="skrypt/w08.html#p28">Porównanie algorytmów</a></small></li>
+<li data-typ="st">sortowanie przez wybór <span class="ety st">tylko ST</span><small>slajd <a href="slajdy/W08.pdf#page=8">8</a> · <a href="skrypt/w08.html#p8">Sortowanie przez wybór</a></small></li>
+<li data-typ="st">dolna granica sortowania przez porównania i dlaczego radix sort jej nie łamie <span class="ety st">tylko ST</span><small>slajdy <a href="slajdy/W08.pdf#page=25">25</a>, <a href="slajdy/W08.pdf#page=27">27</a> · <a href="skrypt/w08.html#p25">Granica n log n</a></small></li>
+</ul>
+<h3>Umieć policzyć lub wykonać</h3>
+<ul>
+<li data-typ="wsp">śledzenie wstawiania; liczba porównań i przesunięć <small>slajdy <a href="slajdy/W08.pdf#page=10">10</a>, <a href="slajdy/W08.pdf#page=11">11</a> · <a href="skrypt/w08.html#p10">Śledzenie sortowania przez wstawianie</a></small></li>
+<li data-typ="wsp">scalanie dwóch posortowanych list <small>slajd <a href="slajdy/W08.pdf#page=15">15</a> · <a href="skrypt/w08.html#p14">Dlaczego n log n?</a></small></li>
+<li data-typ="wsp">podział listy w sortowaniu szybkim <small>slajd <a href="slajdy/W08.pdf#page=16">16</a> · <a href="skrypt/w08.html#p16">Sortowanie szybkie</a></small></li>
+<li data-typ="wsp">wstawianie do kopca i usuwanie z niego; położenie rodzica i dzieci w tablicy <small>slajdy <a href="slajdy/W08.pdf#page=20">20</a>, <a href="slajdy/W08.pdf#page=21">21</a> · <a href="skrypt/w08.html#p20">Kopiec binarny</a></small></li>
+<li data-typ="wsp">przebiegi sortowania pozycyjnego <small>slajd <a href="slajdy/W08.pdf#page=26">26</a> · <a href="skrypt/w08.html#p26">Sortowanie pozycyjne</a></small></li>
+<li data-typ="wsp">dobór algorytmu do opisanej sytuacji <small>slajd <a href="slajdy/W08.pdf#page=29">29</a> · <a href="skrypt/w08.html#p28">Porównanie algorytmów</a></small></li>
+<li data-typ="st">śledzenie sortowania przez wybór <span class="ety st">tylko ST</span><small>slajd <a href="slajdy/W08.pdf#page=8">8</a> · <a href="skrypt/w08.html#p8">Sortowanie przez wybór</a></small></li>
+</ul>
+<p class="tren"><b>Na powtórkę</b> (nieobowiązkowe): <a href="w08.html#sortownia">Sortownia</a> · <a href="w08.html#kopiec">Kopiec na żywo</a> · <a href="w08.html#radix">Przegródki</a></p>
+</section>
+<section class="lec" id="w9">
+<h2>Wykład 9. Słowniki: drzewa BST i haszowanie</h2>
+<p class="mat"><a href="skrypt/w09.html">Podręcznik, rozdział 9</a> · <a href="w09.html#mapa">Mapa pojęć</a> · <a href="slajdy/W09.pdf">Slajdy</a></p>
+<h3>Rozumieć i wyjaśnić</h3>
+<ul>
+<li data-typ="wsp">słownik jako typ danych i koszt jego implementacji <small>slajdy <a href="slajdy/W09.pdf#page=3">3</a>, <a href="slajdy/W09.pdf#page=6">6</a>, <a href="slajdy/W09.pdf#page=7">7</a> · <a href="skrypt/w09.html#p6">Słownik</a></small></li>
+<li data-typ="wsp">drzewo poszukiwań binarnych (BST): definicja, szukanie, wstawianie <small>slajdy <a href="slajdy/W09.pdf#page=9">9</a>, <a href="slajdy/W09.pdf#page=10">10</a> · <a href="skrypt/w09.html#p9">Drzewo BST</a></small></li>
+<li data-typ="nst">przejście drzewa BST w porządku <span class="ety dom">NST: w domu</span><small>slajd <a href="slajdy/W09.pdf#page=11">11</a> · <a href="skrypt/w09.html#p11">Przejście w porządku</a></small></li>
+<li data-typ="nst">usuwanie z BST <span class="ety dom">NST: w domu</span><small>slajd <a href="slajdy/W09.pdf#page=13">13</a> · <a href="skrypt/w09.html#p13">Usuwanie</a></small></li>
+<li data-typ="wsp">wpływ kolejności wstawiania na wysokość drzewa <small>slajd <a href="slajdy/W09.pdf#page=12">12</a> · <a href="skrypt/w09.html#p12">Kolejność wstawiania</a></small></li>
+<li data-typ="wsp">haszowanie: funkcja haszująca i skąd się biorą kolizje <small>slajdy <a href="slajdy/W09.pdf#page=17">17</a>, <a href="slajdy/W09.pdf#page=18">18</a> · <a href="skrypt/w09.html#p17">Adres obliczony z klucza</a></small></li>
+<li data-typ="wsp">rozwiązywanie kolizji: metoda łańcuchowa i adresowanie otwarte <small>slajd <a href="slajdy/W09.pdf#page=19">19</a> · <a href="skrypt/w09.html#p19">Dwa sposoby na kolizje</a></small></li>
+<li data-typ="wsp">współczynnik zapełnienia i koszt szukania; najgorszy przypadek <small>slajdy <a href="slajdy/W09.pdf#page=20">20</a>, <a href="slajdy/W09.pdf#page=21">21</a> · <a href="skrypt/w09.html#p20">Koszt szukania</a></small></li>
+<li data-typ="wsp">wymagania wobec kluczy słownika <small>slajd <a href="slajdy/W09.pdf#page=21">21</a> · <a href="skrypt/w09.html#p21">Częste błędy przy haszowaniu</a></small></li>
+<li data-typ="wsp">BST czy haszowanie: dobór do zadania <small>slajd <a href="slajdy/W09.pdf#page=23">23</a> · <a href="skrypt/w09.html#p23">BST czy haszowanie?</a></small></li>
+</ul>
+<h3>Umieć policzyć lub wykonać</h3>
+<ul>
+<li data-typ="wsp">budowa BST z ciągu kluczy, wysokość drzewa, ścieżka szukania <small>slajdy <a href="slajdy/W09.pdf#page=10">10</a>, <a href="slajdy/W09.pdf#page=14">14</a> · <a href="skrypt/w09.html#p10">Szukanie i wstawianie</a></small></li>
+<li data-typ="nst">wypisanie kluczy w porządku i usunięcie klucza z BST <span class="ety dom">NST: w domu</span><small>slajdy <a href="slajdy/W09.pdf#page=11">11</a>, <a href="slajdy/W09.pdf#page=13">13</a> · <a href="skrypt/w09.html#p11">Przejście w porządku</a></small></li>
+<li data-typ="wsp">wstawianie do tablicy z haszowaniem i rozwiązywanie kolizji <small>slajdy <a href="slajdy/W09.pdf#page=19">19</a>, <a href="slajdy/W09.pdf#page=22">22</a> · <a href="skrypt/w09.html#p19">Dwa sposoby na kolizje</a></small></li>
+<li data-typ="wsp">współczynnik zapełnienia i przybliżony koszt szukania <small>slajdy <a href="slajdy/W09.pdf#page=20">20</a>, <a href="slajdy/W09.pdf#page=22">22</a> · <a href="skrypt/w09.html#p20">Koszt szukania</a></small></li>
+</ul>
+<p class="tren"><b>Na powtórkę</b> (nieobowiązkowe): <a href="w09.html#bst">Ogród BST</a> · <a href="w09.html#hasz">Tablica z haszowaniem</a> · <a href="w09.html#kolejnosc">Kolejność ma znaczenie</a></p>
+</section>
+<section class="lec" id="w10">
+<h2>Wykład 10. Grafy</h2>
+<p class="mat"><a href="skrypt/w10.html">Podręcznik, rozdział 10</a> · <a href="w10.html#mapa">Mapa pojęć</a> · <a href="slajdy/W10.pdf">Slajdy</a></p>
+<h3>Rozumieć i wyjaśnić</h3>
+<ul>
+<li data-typ="wsp">graf: wierzchołki, krawędzie, rodzaje grafów, ścieżka, cykl, spójność <small>slajd <a href="slajdy/W10.pdf#page=6">6</a> · <a href="skrypt/w10.html#p6">Graf</a></small></li>
+<li data-typ="nst">graf w Pythonie: listy sąsiedztwa; porównanie z macierzą <span class="ety dom">NST: w domu</span><small>slajd <a href="slajdy/W10.pdf#page=7">7</a> · <a href="skrypt/w10.html#p7">Graf w Pythonie</a></small></li>
+<li data-typ="wsp">przeszukiwanie wszerz (BFS) i w głąb (DFS): idea, struktura danych, złożoność <small>slajdy <a href="slajdy/W10.pdf#page=9">9</a>, <a href="slajdy/W10.pdf#page=10">10</a> · <a href="skrypt/w10.html#p9">Przeszukiwanie wszerz (BFS)</a></small></li>
+<li data-typ="wsp">zastosowania BFS i DFS <small>slajd <a href="slajdy/W10.pdf#page=11">11</a> · <a href="skrypt/w10.html#p11">Zastosowania</a></small></li>
+<li data-typ="wsp">po co oznaczać odwiedzone wierzchołki; co znaczy „najkrótsza droga” w BFS <small>slajd <a href="slajdy/W10.pdf#page=13">13</a> · <a href="skrypt/w10.html#p13">Częste błędy przy przeszukiwaniu</a></small></li>
+<li data-typ="wsp">algorytm Dijkstry: idea, założenie o wagach, kiedy zawodzi <small>slajdy <a href="slajdy/W10.pdf#page=17">17</a>, <a href="slajdy/W10.pdf#page=18">18</a>, <a href="slajdy/W10.pdf#page=20">20</a> · <a href="skrypt/w10.html#p17">Algorytm Dijkstry</a></small></li>
+<li data-typ="wsp">drzewo rozpinające i minimalne drzewo rozpinające (MST); algorytm Kruskala <small>slajdy <a href="slajdy/W10.pdf#page=23">23</a>, <a href="slajdy/W10.pdf#page=24">24</a> · <a href="skrypt/w10.html#p23">Drzewo rozpinające</a></small></li>
+<li data-typ="wsp">różnica między MST a najkrótszymi ścieżkami <small>slajd <a href="slajdy/W10.pdf#page=26">26</a> · <a href="skrypt/w10.html#p26">MST to nie najkrótsze ścieżki</a></small></li>
+<li data-typ="st">sortowanie topologiczne <span class="ety st">tylko ST</span><small>slajd <a href="slajdy/W10.pdf#page=12">12</a> · <a href="skrypt/w10.html#p12">Sortowanie topologiczne</a></small></li>
+<li data-typ="st">algorytm Prima <span class="ety st">tylko ST</span><small>slajd <a href="slajdy/W10.pdf#page=25">25</a> · <a href="skrypt/w10.html#p25">Algorytm Prima</a></small></li>
+<li data-typ="st">problem komiwojażera; P, NP i problemy NP-zupełne <span class="ety st">tylko ST</span><small>slajd <a href="slajdy/W10.pdf#page=27">27</a> · <a href="skrypt/w10.html#p27">Łatwe i trudne problemy</a></small></li>
+</ul>
+<h3>Umieć policzyć lub wykonać</h3>
+<ul>
+<li data-typ="wsp">przebieg BFS i DFS na małym grafie <small>slajdy <a href="slajdy/W10.pdf#page=9">9</a>, <a href="slajdy/W10.pdf#page=10">10</a>, <a href="slajdy/W10.pdf#page=14">14</a> · <a href="skrypt/w10.html#p9">Przeszukiwanie wszerz (BFS)</a></small></li>
+<li data-typ="wsp">przebieg algorytmu Dijkstry: odległości i najkrótsza trasa <small>slajdy <a href="slajdy/W10.pdf#page=19">19</a>, <a href="slajdy/W10.pdf#page=21">21</a><span class="dom"> (NST: w domu)</span> · <a href="skrypt/w10.html#p19">Śledzenie algorytmu</a></small></li>
+<li data-typ="wsp">budowa MST algorytmem Kruskala i jego koszt <small>slajd <a href="slajdy/W10.pdf#page=24">24</a> · <a href="skrypt/w10.html#p24">Algorytm Kruskala</a></small></li>
+<li data-typ="st">kolejność topologiczna małego grafu <span class="ety st">tylko ST</span><small>slajd <a href="slajdy/W10.pdf#page=12">12</a> · <a href="skrypt/w10.html#p12">Sortowanie topologiczne</a></small></li>
+<li data-typ="st">budowa MST algorytmem Prima <span class="ety st">tylko ST</span><small>slajd <a href="slajdy/W10.pdf#page=25">25</a> · <a href="skrypt/w10.html#p25">Algorytm Prima</a></small></li>
+</ul>
+<p class="tren"><b>Na powtórkę</b> (nieobowiązkowe): <a href="w10.html#przeszukiwanie">BFS i DFS krok po kroku</a> · <a href="w10.html#dijkstra">Dijkstra krok po kroku</a> · <a href="w10.html#mst">Połącz osiedla</a></p>
+</section>
+<section class="lec" id="w11">
+<h2>Wykład 11. Systemy operacyjne, architektury systemów, wirtualizacja</h2>
+<p class="mat"><a href="skrypt/w11.html">Podręcznik, rozdział 11</a> · <a href="w11.html#mapa">Mapa pojęć</a> · <a href="slajdy/W11.pdf">Slajdy</a></p>
+<h3>Rozumieć i wyjaśnić</h3>
+<ul>
+<li data-typ="wsp">zadania systemu operacyjnego i rola jądra <small>slajd <a href="slajdy/W11.pdf#page=6">6</a> · <a href="skrypt/w11.html#p6">System operacyjny jako pośrednik</a></small></li>
+<li data-typ="wsp">systemy według przeznaczenia, w tym czasu rzeczywistego; jądro a dystrybucja <small>slajdy <a href="slajdy/W11.pdf#page=8">8</a>, <a href="slajdy/W11.pdf#page=9">9</a> · <a href="skrypt/w11.html#p8">Rodzaje systemów</a></small></li>
+<li data-typ="wsp">program a proces; stany procesu i przejścia między nimi <small>slajdy <a href="slajdy/W11.pdf#page=3">3</a>, <a href="slajdy/W11.pdf#page=11">11</a>, <a href="slajdy/W11.pdf#page=12">12</a> · <a href="skrypt/w11.html#p11">Program a proces</a></small></li>
+<li data-typ="wsp">przełączanie kontekstu; współbieżność a równoległość <small>slajd <a href="slajdy/W11.pdf#page=13">13</a> · <a href="skrypt/w11.html#p13">Przełączanie kontekstu</a></small></li>
+<li data-typ="wsp">reguły planowania (FCFS, SJF, rotacyjna, priorytetowa) i ich wady; zagłodzenie i starzenie <small>slajd <a href="slajdy/W11.pdf#page=14">14</a> · <a href="skrypt/w11.html#p14">Planista</a></small></li>
+<li data-typ="wsp">pamięć wirtualna i strony <small>slajd <a href="slajdy/W11.pdf#page=19">19</a> · <a href="skrypt/w11.html#p19">Pamięć wirtualna</a></small></li>
+<li data-typ="nst">ochrona: izolacja procesów, uprawnienia, bit NX <span class="ety dom">NST: w domu</span><small>slajd <a href="slajdy/W11.pdf#page=20">20</a> · <a href="skrypt/w11.html#p20">Ochrona</a></small></li>
+<li data-typ="wsp">architektury klient–serwer i P2P <small>slajd <a href="slajdy/W11.pdf#page=22">22</a> · <a href="skrypt/w11.html#p22">Klient–serwer i P2P</a></small></li>
+<li data-typ="wsp">architektura trójwarstwowa <small>slajd <a href="slajdy/W11.pdf#page=23">23</a> · <a href="skrypt/w11.html#p23">Architektura trójwarstwowa</a></small></li>
+<li data-typ="wsp">maszyna wirtualna i hiperwizor; typy hiperwizorów <small>slajd <a href="slajdy/W11.pdf#page=26">26</a> · <a href="skrypt/w11.html#p26">Maszyna wirtualna</a></small></li>
+<li data-typ="wsp">kontener i obraz; kontener a maszyna wirtualna <small>slajdy <a href="slajdy/W11.pdf#page=27">27</a>, <a href="slajdy/W11.pdf#page=28">28</a> · <a href="skrypt/w11.html#p27">Kontener</a></small></li>
+<li data-typ="wsp">chmura obliczeniowa: cechy, modele IaaS, PaaS i SaaS <small>slajd <a href="slajdy/W11.pdf#page=30">30</a> · <a href="skrypt/w11.html#p30">Chmura obliczeniowa</a></small></li>
+<li data-typ="nst">częste błędy o chmurze <span class="ety dom">NST: w domu</span><small>slajd <a href="slajdy/W11.pdf#page=31">31</a> · <a href="skrypt/w11.html#p31">Częste błędy o chmurze</a></small></li>
+<li data-typ="st">wywołania systemowe; tryb użytkownika i tryb jądra <span class="ety st">tylko ST</span><small>slajd <a href="slajdy/W11.pdf#page=7">7</a> · <a href="skrypt/w11.html#p7">Wywołanie systemowe</a></small></li>
+<li data-typ="st">monolit a mikroserwisy <span class="ety st">tylko ST</span><small>slajd <a href="slajdy/W11.pdf#page=24">24</a> · <a href="skrypt/w11.html#p24">Monolit czy mikroserwisy?</a></small></li>
+</ul>
+<h3>Umieć policzyć lub wykonać</h3>
+<ul>
+<li data-typ="wsp">przebieg planowania i średni czas oczekiwania dla poznanych reguł <small>slajdy <a href="slajdy/W11.pdf#page=15">15</a>, <a href="slajdy/W11.pdf#page=17">17</a> · <a href="skrypt/w11.html#p15">Przykład planowania</a></small></li>
+<li data-typ="wsp">numer strony i przesunięcie w adresie wirtualnym <small>slajd <a href="slajdy/W11.pdf#page=19">19</a> · <a href="skrypt/w11.html#p19">Pamięć wirtualna</a></small></li>
+<li data-typ="wsp">wybór: maszyna wirtualna czy kontener <small>slajd <a href="slajdy/W11.pdf#page=29">29</a> · <a href="skrypt/w11.html#p28">Maszyna wirtualna a kontener</a></small></li>
+<li data-typ="wsp">dobór modelu chmury do opisanej sytuacji <small>slajd <a href="slajdy/W11.pdf#page=30">30</a> · <a href="skrypt/w11.html#p30">Chmura obliczeniowa</a></small></li>
+</ul>
+<p class="tren"><b>Na powtórkę</b> (nieobowiązkowe): <a href="w11.html#planista">Planista procesora</a> · <a href="w11.html#wirtualizacja">Maszyna wirtualna, kontener, chmura</a> · <a href="w11.html#pamiec">Pamięć wirtualna</a></p>
+</section>
+<section class="lec" id="w12">
+<h2>Wykład 12. Sieci komputerowe</h2>
+<p class="mat"><a href="skrypt/w12.html">Podręcznik, rozdział 12</a> · <a href="w12.html#mapa">Mapa pojęć</a> · <a href="slajdy/W12.pdf">Slajdy</a></p>
+<h3>Rozumieć i wyjaśnić</h3>
+<ul>
+<li data-typ="wsp">Internet jako sieć sieci; protokół <small>slajdy <a href="slajdy/W12.pdf#page=3">3</a>, <a href="slajdy/W12.pdf#page=6">6</a> · <a href="skrypt/w12.html#p6">Internet: sieć sieci</a></small></li>
+<li data-typ="wsp">rodzaje sieci: PAN, LAN, WAN; Internet a WWW <small>slajd <a href="slajdy/W12.pdf#page=7">7</a> · <a href="skrypt/w12.html#p7">Rodzaje sieci</a></small></li>
+<li data-typ="nst">przełączanie obwodów a przełączanie pakietów <span class="ety dom">NST: w domu</span><small>slajd <a href="slajdy/W12.pdf#page=8">8</a> · <a href="skrypt/w12.html#p8">Obwody czy pakiety?</a></small></li>
+<li data-typ="wsp">warstwy stosu TCP/IP: zadania i jednostki danych; enkapsulacja <small>slajdy <a href="slajdy/W12.pdf#page=10">10</a>, <a href="slajdy/W12.pdf#page=11">11</a>, <a href="slajdy/W12.pdf#page=12">12</a> · <a href="skrypt/w12.html#p10">Po co warstwy?</a></small></li>
+<li data-typ="nst">model OSI a TCP/IP <span class="ety dom">NST: w domu</span><small>slajd <a href="slajdy/W12.pdf#page=13">13</a> · <a href="skrypt/w12.html#p13">Model OSI</a></small></li>
+<li data-typ="wsp">adres IP (IPv4, IPv6) i port <small>slajd <a href="slajdy/W12.pdf#page=15">15</a> · <a href="skrypt/w12.html#p15">Adres IP i port</a></small></li>
+<li data-typ="wsp">trasowanie <small>slajd <a href="slajdy/W12.pdf#page=16">16</a> · <a href="skrypt/w12.html#p16">Trasowanie: jak router wybiera drogę</a></small></li>
+<li data-typ="wsp">DNS: od nazwy do adresu <small>slajd <a href="slajdy/W12.pdf#page=17">17</a> · <a href="skrypt/w12.html#p17">DNS: od nazwy do adresu</a></small></li>
+<li data-typ="wsp">TCP a UDP <small>slajd <a href="slajdy/W12.pdf#page=18">18</a> · <a href="skrypt/w12.html#p18">TCP i UDP</a></small></li>
+<li data-typ="wsp">HTTP i HTTPS: żądanie, odpowiedź, kody, szyfrowanie i certyfikat <small>slajd <a href="slajdy/W12.pdf#page=19">19</a> · <a href="skrypt/w12.html#p19">HTTP i HTTPS</a></small></li>
+<li data-typ="wsp">składniki opóźnienia: przetwarzanie, kolejka, transmisja, propagacja <small>slajd <a href="slajdy/W12.pdf#page=22">22</a> · <a href="skrypt/w12.html#p22">Cztery składniki opóźnienia</a></small></li>
+<li data-typ="wsp">obciążenie łącza: dlaczego kolejka rośnie gwałtownie, gdy łącze jest prawie pełne <small>slajd <a href="slajdy/W12.pdf#page=26">26</a> · <a href="skrypt/w12.html#p26">Gdy łącze jest prawie pełne</a></small></li>
+<li data-typ="wsp">jak TCP reaguje na przeciążenie: sprzężenie zwrotne równoważące <small>slajd <a href="slajdy/W12.pdf#page=27">27</a> · <a href="skrypt/w12.html#p27">TCP: sprzężenie zwrotne zamiast korka</a></small></li>
+</ul>
+<h3>Umieć policzyć lub wykonać</h3>
+<ul>
+<li data-typ="wsp">liczba adresów przy danej liczbie bitów <small>slajd <a href="slajdy/W12.pdf#page=15">15</a> · <a href="skrypt/w12.html#p15">Adres IP i port</a></small></li>
+<li data-typ="wsp">kolejność kroków przy otwieraniu strony <small>slajd <a href="slajdy/W12.pdf#page=20">20</a> · <a href="skrypt/w12.html#p19">HTTP i HTTPS</a></small></li>
+<li data-typ="wsp">czas transmisji, opóźnienie propagacji i RTT <small>slajdy <a href="slajdy/W12.pdf#page=22">22</a>, <a href="slajdy/W12.pdf#page=23">23</a>, <a href="slajdy/W12.pdf#page=25">25</a> · <a href="skrypt/w12.html#p22">Cztery składniki opóźnienia</a></small></li>
+<li data-typ="wsp">wskazanie, który składnik opóźnienia dominuje i jak go skrócić <small>slajdy <a href="slajdy/W12.pdf#page=23">23</a>, <a href="slajdy/W12.pdf#page=25">25</a> · <a href="skrypt/w12.html#p23">Przykład: Warszawa – Nowy Jork</a></small></li>
+<li data-typ="wsp">obciążenie łącza i czas w routerze <small>slajd <a href="slajdy/W12.pdf#page=26">26</a> · <a href="skrypt/w12.html#p26">Gdy łącze jest prawie pełne</a></small></li>
+</ul>
+<p class="tren"><b>Na powtórkę</b> (nieobowiązkowe): <a href="w12.html#warstwy">Koperta w kopercie</a> · <a href="w12.html#opoznienie">Kalkulator opóźnień</a> · <a href="w12.html#dns">DNS i transport</a></p>
+</section>
+</main>
+<footer><div class="wrap">dr Paweł Róg · Uniwersytet SWPS. Strona zbiera anonimowe, zbiorcze statystyki odwiedzin (GoatCounter, bez plików cookie). Uwagi wysyła dopiero po kliknięciu „Wyślij”. Materiały powstały z pomocą modelu językowego Claude (Anthropic). Za treść odpowiada dr Paweł Róg.<p style="margin: 12px 0 0"><button type="button" data-uwaga hidden>Zgłoś uwagę do tej strony</button></p></div></footer>
+<script>
+document.querySelectorAll('.wybor button').forEach(b => b.addEventListener('click', () => {
+  document.body.dataset.forma = b.dataset.f;
+  document.querySelectorAll('.wybor button').forEach(x => x.setAttribute('aria-pressed', x === b));
+}));
+</script>
+</body>
+</html>
