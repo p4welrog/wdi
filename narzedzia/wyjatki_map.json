@@ -1,154 +1,47 @@
 {
-  "opis": "Podrozdziały i ćwiczenia, które świadomie nie mają pojęcia na mapie. Stan po przeglądzie map z 2.01.2027. Podrozdziały podaje się dokładnym tytułem, ćwiczenia kotwicą z powodem.",
+  "opis": "Podrozdziały i ćwiczenia, które świadomie nie mają pojęcia na mapie, z powodem. Każdy podrozdział oceniony osobno 2.01.2027. Podrozdziały podaje się dokładnym tytułem, ćwiczenia kotwicą.",
   "podrozdzialy_wszedzie": [
     "Czego się nauczysz",
     "Przystanek w połowie rozdziału",
     "Sprawdź się"
   ],
   "podrozdzialy": {
-    "1": [
-      "Ujęcie obiektywne i subiektywne",
-      "Cechy informacji",
-      "Co robi informatyk?",
-      "Informatyka to nie tylko komputery",
-      "Kogo zatrudnić do jednej aplikacji?",
-      "Siedem dyscyplin studiów",
-      "Podziały są konwencjami",
-      "Kurs na mapie informatyki",
-      "Droga piosenki: przykład na całą książkę",
-      "Przykład: błąd, który jest algorytmem",
-      "Kogo zatrudnić tym razem?"
-    ],
-    "2": [
-      "Rozgrzewka: logarytm",
-      "Przykłady",
-      "Dwa znaczenia słowa „bit”",
-      "Bajt i przedrostki",
-      "Dwa źródła po 8 komunikatów",
-      "Moneta niesymetryczna",
-      "Czego entropia nie mierzy",
-      "Ile bitów potrafimy rozróżnić?",
-      "Granice kodowania",
-      "Powrót do Baubiego: ile daje dobra kolejność liter?",
-      "Długość słowa a prawdopodobieństwo",
-      "Shannon–Fano na przykładzie",
-      "Huffman na tym samym przykładzie",
-      "Huffman w Pythonie",
-      "Porównanie metod",
-      "Granice algorytmu Huffmana"
-    ],
-    "3": [
-      "Z dziesiętnego na dwójkowy",
-      "Schemat Hornera",
-      "Negacja i dodawanie w U2",
-      "Ułamki dwójkowe",
-      "Zapis stałoprzecinkowy",
-      "Gdy 0,1 s kosztuje pół kilometra",
-      "Format zabawkowy na 8 bitach",
-      "Logarytmiczna oś liczb w głowie",
-      "Standard IEEE 754",
-      "Odczyt i zapis w IEEE 754",
-      "Wartości specjalne",
-      "Rozwiązanie zagadki: 0.1 + 0.2",
-      "Droga piosenki: z powrotem do ucha",
-      "Ósmy bit",
-      "Częste błędy przy tekście"
-    ],
-    "4": [
-      "Alan Turing",
-      "Warianty maszyny",
-      "Trzy zapisy sterowania",
-      "Dodawanie 1 w systemie dwójkowym",
-      "Diagram postępu",
-      "Kandydat dla trzech stanów",
-      "Przebieg pracowitego bobra",
-      "Znane wartości",
-      "Dlaczego bóbr jest ważny",
-      "Skróty myślowe",
-      "Inne problemy nierozstrzygalne",
-      "Ile pamięci potrzeba?"
-    ],
-    "5": [
-      "Zasady działania",
-      "Słowo jako rozkaz",
-      "Pierwszy program",
-      "Śledzenie wykonania",
-      "Program z pętlą",
-      "PMC a prawdziwe procesory",
-      "Tranzystor i bramka NAND",
-      "Pamięć jednego bitu i rejestr",
-      "Skala i prawo Moore’a"
-    ],
-    "6": [
-      "Reszta zamiast odejmowań",
-      "Przypisanie",
-      "Skoki",
-      "Struktura a czytanie kodu",
-      "Odejmowanie czy reszta?",
-      "Tempo wzrostu",
-      "Częste błędy przy notacji O",
-      "Śledzenie wyszukiwania",
-      "Ile obiegów pętli?",
-      "Częste błędy w wyszukiwaniu binarnym"
-    ],
-    "7": [
-      "Struktura danych",
-      "Częste błędy przy stosie i kolejce",
-      "Szybkie potęgowanie",
-      "Częste błędy w rekurencji",
-      "Trzy reguły zachłanne",
-      "Ograniczona racjonalność",
-      "Programowanie dynamiczne",
-      "Reszta dla dowolnych nominałów",
-      "Częste błędy przy programowaniu dynamicznym",
-      "Którą technikę wybrać?",
-      "Obliczanie ONP",
-      "Algorytm stacji rozrządowej",
-      "Stacja rozrządowa w Pythonie",
-      "Łączność i minus"
-    ],
-    "8": [
-      "Śledzenie sortowania przez wstawianie",
-      "Dlaczego n log n?",
-      "Operacje na kopcu",
-      "Czy sortowanie pozycyjne łamie granicę?",
-      "Porównanie algorytmów"
-    ],
-    "9": [
-      "Znane implementacje",
-      "Usuwanie",
-      "Mini-zadanie: zbuduj drzewo",
-      "Częste błędy przy haszowaniu",
-      "Zlepianie kluczy i mini-zadanie",
-      "BST czy haszowanie?"
-    ],
-    "10": [
-      "Częste błędy przy przeszukiwaniu",
-      "Dijkstra w Pythonie",
-      "Śledzenie algorytmu",
-      "MST to nie najkrótsze ścieżki"
-    ],
-    "11": [
-      "Rodzaje systemów",
-      "Częste błędy o systemach",
-      "Przykład planowania",
-      "Ochrona",
-      "Architektura trójwarstwowa",
-      "Monolit czy mikroserwisy?",
-      "Maszyna wirtualna a kontener",
-      "Częste błędy o chmurze"
-    ],
-    "12": [
-      "Rodzaje sieci",
-      "Stos protokołów Internetu",
-      "Model OSI",
-      "Przykład: Warszawa – Nowy Jork",
-      "Cała droga piosenki"
-    ],
-    "13": [
-      "Cztery pytania do każdego testu",
-      "Cztery pytania do każdego układu"
-    ]
+    "1": {
+      "Co robi informatyk?": "pytanie na rozgrzewkę przed definicją informatyki",
+      "Kogo zatrudnić do jednej aplikacji?": "przykład na wejście do części o gałęziach",
+      "Kurs na mapie informatyki": "przewodnik po wykładach",
+      "Droga piosenki: przykład na całą książkę": "zapowiedź przykładu z dalszych rozdziałów",
+      "Kogo zatrudnić tym razem?": "samo zadanie"
+    },
+    "2": {
+      "Rozgrzewka: logarytm": "powtórka z rozdziału 1 i matematyki",
+      "Bajt i przedrostki": "propozycja nowego pojęcia czeka na decyzję",
+      "Ile bitów potrafimy rozróżnić?": "propozycja nowego pojęcia czeka na decyzję"
+    },
+    "3": {
+      "Ułamki dwójkowe": "propozycja nowego pojęcia czeka na decyzję",
+      "Zapis stałoprzecinkowy": "propozycja nowego pojęcia czeka na decyzję",
+      "Gdy 0,1 s kosztuje pół kilometra": "propozycja nowego pojęcia czeka na decyzję"
+    },
+    "4": {
+      "Alan Turing": "biogram"
+    },
+    "6": {
+      "Przypisanie": "propozycja nowego pojęcia czeka na decyzję"
+    },
+    "7": {
+      "Ograniczona racjonalność": "propozycja nowego pojęcia czeka na decyzję"
+    },
+    "9": {
+      "Mini-zadanie: zbuduj drzewo": "samo zadanie"
+    },
+    "12": {
+      "Cała droga piosenki": "podsumowanie całej książki"
+    },
+    "13": {
+      "Cztery pytania do każdego testu": "podsumowanie części rozdziału",
+      "Cztery pytania do każdego układu": "podsumowanie rozdziału"
+    }
   },
   "cwiczenia": {
     "3": {
