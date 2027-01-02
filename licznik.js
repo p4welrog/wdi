@@ -96,7 +96,9 @@
     '10/przeszukiwanie': ['#bfStatus', /Koniec\. Kolejność/], '10/labirynt': null, '10/topo': ['#tpStatus, #tpKStatus', /^(Gotowe|Kolejka pusta)/], '10/dijkstra': ['#djStatus', /Kopiec pusty/],
     '10/stopnie': '#stFb', '10/schelling': '#shFb', '10/mozg': '#zmFb',
     '12/pakiety': null, '12/korek': null, '12/diagnoza': ['.dgkrok', /^Gotowe/], '12/strumien': OCENA,
-    '13/zycie': '#gzFb', '13/rada': OCENA, '13/skala': '#skFb', '15/haslo': '#hsWyn',
+    '13/zycie': '#gzFb', '13/rada': OCENA, '13/skala': '#skFb', '13/prysznic': '#pyKon',
+    '14/sekundy': '#osKon', '14/aplikacja': '#apBil', '14/ab': '#abKon',
+    '15/haslo': '#hsWyn', '15/przelew': '#ppKon',
   };
   const widac = (e) => e.getClientRects().length > 0 && e.textContent.trim() !== '';
   const ile = (sekcja, regula) => {  // ile oznak ukończenia widać teraz w ćwiczeniu
