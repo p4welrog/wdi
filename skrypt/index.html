@@ -333,6 +333,8 @@ html:not(.js) .dy { border: 0; cursor: auto; }
 .ozn { display: grid; grid-template-columns: 200px 1fr; gap: 14px 20px; margin: 1.2em 0; }
 .ozn dt { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; padding-top: .2em; }
 .ozn dd { margin: 0; }
+.spec dt { font-weight: 700; margin-top: .8em; }
+.spec dd { margin: .2em 0 0; }
 @media (max-width: 640px) { .ozn { display: block; } .ozn dt { flex-flow: row wrap; align-items: center; margin-top: 1em; } .ozn dd { margin-top: .25em; } }
 .rozdz { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 16px; margin: 0 0 12px; }
 .rozdz h3 { margin: 0; font-size: 1.12rem; }
@@ -401,6 +403,17 @@ html:not(.js) .dy { border: 0; cursor: auto; }
 <li><strong>Sprzężenie zwrotne.</strong> Skutek wraca i wzmacnia albo osłabia swoją przyczynę.</li>
 <li><strong>Lokalne reguły.</strong> Zachowanie całości wyłania się z decyzji wielu części, a każda z nich zna tylko swoje najbliższe otoczenie.</li>
 </ol>
+<h3 id="specjalnosci">Trzy specjalności: co przeczytać</h3>
+<p>Od drugiego roku program studiów proponuje trzy specjalności, z których wybiera się jedną. Nie musisz teraz decydować. Jeśli jednak któraś Cię ciekawi, poniższe fragmenty pokażą, jakie pytania się w niej zadaje. Większość jest poza wykładem i nie obowiązuje na sprawdzianie.</p>
+<dl class="spec">
+<dt>Badania doświadczeń użytkownika (UX research)</dt>
+<dd>Jak ludzie korzystają z programów i co im w tym przeszkadza? Zacznij od podrozdziału <a href="w14.html#pb9">Patrzysz, jak ktoś klika</a> i następnego, <a href="w14.html#pb10">o teście A/B</a>. Potem: <a href="w02.html#p16">prawo Hicka–Hymana</a> o czasie wyboru, <a href="w02.html#pb2">prawo Fittsa</a> o wielkości przycisku, <a href="w12.html#p24">czekanie na odpowiedź strony</a> i <a href="w14.html#pb11">ciemne wzorce</a>. Ćwiczenia: <a href="../w02.html#hick">czas wyboru</a>, <a href="../w02.html#fitts">trafianie w cel</a>, <a href="../w12.html#czekanie">czekanie</a>.</dd>
+<dt>Sztuczna inteligencja (Artificial intelligence)</dt>
+<dd>Jak program uczy się na przykładach i kiedy można mu ufać? Zacznij od <a href="w05.html#pb8">sztucznego neuronu</a> i <a href="w02.html#pb8">modelu językowego</a>. Potem: <a href="w09.html#pb2">słowa jako punkty</a>, <a href="w04.html#pb4">dlaczego wydaje się, że program rozumie</a>, <a href="w01.html#pb1">jakość danych</a>, <a href="w13.html#pb6">agenci AI</a> i <a href="w14.html#pb8">nauka programowania z AI</a>. Ćwiczenia: <a href="../w05.html#neuron">neuron</a>, <a href="../w02.html#model">model językowy</a>, <a href="../w09.html#slowa">słowa</a>.</dd>
+<dt>E-zdrowie: interwencje internetowe (E-health: internet interventions)</dt>
+<dd>Jak zbudować program, który pomaga zmienić zachowanie albo samopoczucie, i skąd wiadomo, że pomaga? Zacznij od podrozdziału <a href="w01.html#pb5">Kogo zatrudnić do jednej aplikacji?</a>, a potem przeczytaj <a href="w14.html#pb6">Lepiej po miesiącu, ale dlaczego?</a> i <a href="w14.html#pb7">Kto zniknął z tabeli</a>. Dalej: <a href="w05.html#pb9">wykrywacz, który najczęściej się myli</a>, <a href="w11.html#pb6">badanie psychologiczne online</a>, <a href="w11.html#pb7">ile bitów Cię zdradza</a> i <a href="w14.html#pb4">Therac-25</a>. Ćwiczenie: <a href="../w05.html#prog">próg wykrywacza</a>.</dd>
+</dl>
+<p>Specjalności nie są osobnymi światami. Aplikację dla osób w kryzysie ktoś musi zbudować, ktoś sprawdzić z użytkownikami, a ktoś ocenić, czy model dobrze rozpoznaje niepokojące wpisy.</p>
 <h3 id="ai">Jak powstała ta książka</h3>
 <p>Ta książka powstała z pomocą sztucznej inteligencji. Dr Paweł Róg ustalił jej cel i zakres, zlecał kolejne części, wybierał spośród proponowanych tematów, zgłaszał poprawki i zatwierdzał zmiany. Model językowy Claude firmy Anthropic przygotował na tej podstawie dużą część tekstu, rysunków, kodu i ćwiczeń, a także pomagał szukać źródeł i porównywać z nimi treść. Claude był narzędziem, a nie współautorem: za całą książkę, także za błędy, odpowiada dr Paweł Róg.</p>
 <p>Liczby w książce są przeliczone w kodzie, a uproszczenia są zaznaczone. Jeśli mimo to znajdziesz błąd albo niejasność, zgłoś je: zaznacz fragment rozdziału i kliknij go prawym przyciskiem myszy, a na telefonie dotknij „Zgłoś uwagę”. Pod każdym rozdziałem jest też krótka ankieta, a po lekturze możesz wypełnić <a href="ankieta.html">ankietę o całej książce</a>.</p>
@@ -512,10 +525,10 @@ html:not(.js) .dy { border: 0; cursor: auto; }
 </section>
 <section class="rozdz" id="r14">
 <h3><a href="w14.html"><span class="nr">14.</span>Program wśród ludzi</a></h3>
-<p class="pod">Skąd się biorą błędy, wypadki z udziałem programu, kod pisany przez AI, interfejsy, które popychają</p>
-<p class="meta"><span class="znak">dla chętnych</span> Cały rozdział poza wykładem · zadania z odpowiedziami: 6</p>
+<p class="pod">Skąd się biorą błędy, wypadki z udziałem programu, aplikacje, które mają pomagać, kod pisany przez AI, badania użytkowników, interfejsy, które popychają</p>
+<p class="meta"><span class="znak">dla chętnych</span> Cały rozdział poza wykładem · zadania z odpowiedziami: 10</p>
 <details><summary>Podrozdziały</summary>
-<ol><li><a href="w14.html#db2"><span class="nr">14.1</span> Skąd się biorą błędy</a><ol><li><a href="w14.html#pb2">Program robi to, co napisano</a></li><li><a href="w14.html#pb3">Szukanie błędu to małe badanie</a></li></ol></li><li><a href="w14.html#db4"><span class="nr">14.2</span> Gdy błąd zabija</a><ol><li><a href="w14.html#pb4">Therac-25: osiem sekund</a></li><li><a href="w14.html#pb5">Dlaczego nikt tego nie zatrzymał</a></li></ol></li><li><a href="w14.html#db6"><span class="nr">14.3</span> Program pisze AI. Co zostaje w głowie?</a><ol><li><a href="w14.html#pb6">Szybciej czy mądrzej?</a></li></ol></li><li><a href="w14.html#db7"><span class="nr">14.4</span> Interfejs, który Cię popycha</a><ol><li><a href="w14.html#pb7">Ciemne wzorce</a></li></ol></li><li><a href="w14.html#db8"><span class="nr">14.5</span> Program to część układu</a><ol><li><a href="w14.html#pb8">Cztery pytania do każdego programu</a></li></ol></li><li><a href="w14.html#literatura">Literatura</a></li><li><a href="w14.html#przypisy">Przypisy</a></li></ol>
+<ol><li><a href="w14.html#db2"><span class="nr">14.1</span> Skąd się biorą błędy</a><ol><li><a href="w14.html#pb2">Program robi to, co napisano</a></li><li><a href="w14.html#pb3">Szukanie błędu to małe badanie</a></li></ol></li><li><a href="w14.html#db4"><span class="nr">14.2</span> Gdy błąd zabija</a><ol><li><a href="w14.html#pb4">Therac-25: osiem sekund</a></li><li><a href="w14.html#pb5">Dlaczego nikt tego nie zatrzymał</a></li></ol></li><li><a href="w14.html#db6"><span class="nr">14.3</span> Aplikacja, która ma pomóc</a><ol><li><a href="w14.html#pb6">Lepiej po miesiącu, ale dlaczego?</a></li><li><a href="w14.html#pb7">Kto zniknął z tabeli</a></li></ol></li><li><a href="w14.html#db8"><span class="nr">14.4</span> Program pisze AI. Co zostaje w głowie?</a><ol><li><a href="w14.html#pb8">Szybciej czy mądrzej?</a></li></ol></li><li><a href="w14.html#db9"><span class="nr">14.5</span> Kilka osób przy ekranie</a><ol><li><a href="w14.html#pb9">Patrzysz, jak ktoś klika</a></li><li><a href="w14.html#pb10">Test A/B: tysiące osób i jedno pytanie</a></li></ol></li><li><a href="w14.html#db11"><span class="nr">14.6</span> Interfejs, który Cię popycha</a><ol><li><a href="w14.html#pb11">Ciemne wzorce</a></li></ol></li><li><a href="w14.html#db12"><span class="nr">14.7</span> Program to część układu</a><ol><li><a href="w14.html#pb12">Pięć pytań do każdego programu</a></li></ol></li><li><a href="w14.html#literatura">Literatura</a></li><li><a href="w14.html#przypisy">Przypisy</a></li></ol>
 </details>
 </section>
 <section class="rozdz" id="r15">
