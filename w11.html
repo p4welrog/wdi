@@ -500,6 +500,12 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 .prog { font: 1rem/1.7 var(--mono); margin: 10px 0; padding: 10px 0; border: 1px solid var(--border); border-radius: 10px; overflow-x: auto; }
 .prog div { padding: 0 12px; white-space: pre; border-left: 4px solid transparent; }
 .prog div.tu { background: var(--hl); color: var(--hl-ink); border-left-color: var(--amber); }
+/* ───────── W11: czy ta tabela jest anonimowa ───────── */
+#v-anonim .seg button:disabled { cursor: not-allowed; opacity: .6; }
+#v-anonim .seg button[aria-pressed="true"]:disabled { opacity: 1; }
+#v-anonim .kom { margin: 6px 0 4px; }
+#v-anonim .kom:empty { display: none; }
+@media (max-width: 640px) { #v-anonim .seg { border-radius: 20px; } }
 </style>
 <script src="licznik.js" defer></script>
 </head>
@@ -520,6 +526,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
     <a href="#architektury">5. Gdzie to działa?</a>
     <a href="#wirtualizacja">6. VM, kontener, chmura</a>
     <a href="#wywolania">7. Program prosi jądro</a>
+    <a href="#anonim">8. Czy ta tabela jest anonimowa?</a>
   </nav>
 </header>
 
@@ -545,6 +552,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
     <a class="tile" href="#architektury" data-lista=" Warstwy, klient–serwer i peer-to-peer"><span class="num">5</span><h3>Gdzie to działa?</h3><p>Elementy systemu zapisów na zajęcia rozdziel między warstwy: prezentację, logikę i dane. Potem rozpoznaj klienta, serwer i sieć peer-to-peer.</p><div class="meta">ok. 5 min · slajdy od „Klient–serwer i peer-to-peer” do „Monolitu czy mikroserwisów?”</div></a>
     <a class="tile" href="#wirtualizacja" data-lista=": kto czym zarządza"><span class="num">6</span><h3>Maszyna wirtualna, kontener, chmura</h3><p>Warstwy maszyn wirtualnych i kontenerów obok siebie. Tabela „kto czym zarządza” w IaaS, PaaS i SaaS do uzupełnienia oraz scenariusze do rozstrzygnięcia.</p><div class="meta">ok. 8 min · slajdy od „Maszyny wirtualnej” do „Częstych błędów o chmurze”</div></a>
     <a class="tile" href="#wywolania" data-lista=": wywołania systemowe i bufor"><span class="num">7</span><h3>Program prosi jądro</h3><p>Krótki program w Pythonie, krok po kroku. Kiedy wystarczy procesor, a kiedy potrzebne jest wywołanie systemowe? Do tego bufor: 10 000 próśb albo 25.</p><div class="meta">ok. 6 min · slajd „Wywołanie systemowe: program prosi jądro” (poza wykładem)</div></a>
+    <a class="tile" href="#anonim" data-lista=" Znajdź znajomą w danych bez nazwisk i popraw tabelę"><span class="num">8</span><h3>Czy ta tabela jest anonimowa?</h3><p>Poza wykładem. Z danych o śnie usunięto nazwiska. Sprawdź, kogo mimo to rozpoznasz, i popraw tabelę tak, żeby nadal nadawała się do badań.</p><div class="meta">ok. 7 min · podręcznik: „Dla chętnych: ile bitów Cię zdradza” (poza wykładem)</div></a>
   </div>
 </section>
 
@@ -1028,6 +1036,104 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
   <p class="src">A. S. Tanenbaum, H. Bos, <em>Modern Operating Systems</em>, rozdz. 1.6 (wywołania systemowe); podręcznik systemowy Linuksa: openat(2), read(2), write(2), close(2). Wywołania i liczby 10 000 oraz 25 sprawdzone programem strace w Pythonie 3.13 na Linuksie; w innych systemach nazwy i liczby mogą być inne.</p>
 </section>
 
+<!-- ═══════════════════ 8. ANONIMOWOŚĆ ═══════════════════ -->
+<section id="v-anonim" hidden>
+  <h2>8. Czy ta tabela jest anonimowa? (dla chętnych)</h2>
+  <p class="lead">Z tabeli badania o śnie usunięto nazwiska. Sprawdź, kogo da się w niej rozpoznać, a potem popraw ją tak, żeby chroniła ludzi i nadal nadawała się do badań.</p>
+  <div class="todo">
+    <h3>Co zrobić</h3>
+    <ol>
+      <li>Odszukaj w tabeli znajomą.</li>
+      <li>Zmień kolumny tak, żeby nikogo nie dało się wskazać.</li>
+      <li>Sprawdź, co z poprawionej tabeli nadal można wyczytać.</li>
+    </ol>
+  </div>
+  <div class="card">
+    <h3>1. Znajdź Martę</h3>
+    <p>W badaniu wzięło udział 300 osób. W tabeli zostały: płeć, data urodzenia, miejscowość, średnia długość snu i odpowiedź na pytanie, czy ktoś bierze leki nasenne.</p>
+    <p>Marta powiedziała Ci, że brała udział. Wiesz o niej trzy rzeczy: jest kobietą, urodziła się 14 marca 1987 roku i mieszka w Zalesiu.</p>
+    <div class="ctrl"><span id="anTypLab">Ile faktów o Marcie wystarczy, żeby znaleźć jej wiersz?</span>
+      <div class="seg" id="anTyp" role="group" aria-labelledby="anTypLab">
+        <button type="button" data-w="1" aria-pressed="false">jeden</button>
+        <button type="button" data-w="2" aria-pressed="false">dwa</button>
+        <button type="button" data-w="3" aria-pressed="false">wszystkie trzy</button>
+        <button type="button" data-w="n" aria-pressed="false">nie wiem</button>
+      </div></div>
+    <div id="anSzuk" hidden>
+      <div class="ctrl"><span id="anFaktLab">Szukaj po (możesz włączać i wyłączać):</span>
+        <div class="seg" id="anFakt" role="group" aria-labelledby="anFaktLab">
+          <button type="button" data-w="plec" aria-pressed="false">płci</button>
+          <button type="button" data-w="data" aria-pressed="false">dacie urodzenia</button>
+          <button type="button" data-w="miejsc" aria-pressed="false">miejscowości</button>
+        </div></div>
+      <div class="stats"><div class="stat"><div class="k">tyle wierszy pasuje</div><div class="v" id="anIle"></div></div></div>
+      <div class="scroll-x"><table class="t" id="anWiersze"></table></div>
+      <p class="small muted" id="anReszta"></p>
+      <p class="fbline" id="anFb1" role="status"></p>
+      <p class="kom" id="anKom1"></p>
+    </div>
+  </div>
+  <div class="card" id="anKrok2" hidden>
+    <h3>2. Popraw tabelę</h3>
+    <p>Tabela ma trafić do innych badaczy. Zdecyduj, co zostaje w każdej kolumnie. Muszą być spełnione oba warunki:</p>
+    <ul>
+      <li><strong>Ochrona:</strong> każda osoba ma w tabeli co najmniej czworo „sobowtórów”, czyli osób z takimi samymi wpisami w kolumnach poniżej.</li>
+      <li><strong>Użyteczność:</strong> z tabeli da się sprawdzić, czy starsi śpią krócej niż młodsi i czy w dużych miastach śpi się krócej niż na wsi.</li>
+    </ul>
+    <div class="ctrl"><span class="small muted" id="anPLab">Płeć:</span>
+      <div class="seg" id="anP" role="group" aria-labelledby="anPLab">
+        <button type="button" data-w="tak" aria-pressed="false">zostaje</button>
+        <button type="button" data-w="nie" aria-pressed="false">usuwam</button>
+      </div></div>
+    <div class="ctrl"><span class="small muted" id="anDLab">Urodzenie:</span>
+      <div class="seg" id="anD" role="group" aria-labelledby="anDLab">
+        <button type="button" data-w="data" aria-pressed="false">pełna data</button>
+        <button type="button" data-w="rok" aria-pressed="false">rok</button>
+        <button type="button" data-w="dek" aria-pressed="false">dziesięciolecie</button>
+        <button type="button" data-w="pol" aria-pressed="false">przed 1980 czy później</button>
+        <button type="button" data-w="nie" aria-pressed="false">usuwam</button>
+      </div></div>
+    <div class="ctrl"><span class="small muted" id="anMLab">Miejsce:</span>
+      <div class="seg" id="anM" role="group" aria-labelledby="anMLab">
+        <button type="button" data-w="miejsc" aria-pressed="false">miejscowość</button>
+        <button type="button" data-w="woj" aria-pressed="false">województwo</button>
+        <button type="button" data-w="typ" aria-pressed="false">duże miasto, mniejsze miasto lub wieś</button>
+        <button type="button" data-w="nie" aria-pressed="false">usuwam</button>
+      </div></div>
+    <div class="ctrl"><button type="button" class="btn" id="anSpr" disabled>Sprawdź tabelę</button> <span class="small muted" id="anNajp">Wybierz po jednej odpowiedzi w każdym wierszu.</span></div>
+    <p class="fbline" id="anFb2" role="status"></p>
+    <p class="kom" id="anKom2"></p>
+    <div class="scroll-x"><table class="t" id="anTabW" hidden><thead><tr><th>tabela</th><th>wierszy pasujących do Marty</th><th>osób bez czworga sobowtórów</th><th>pytanie o wiek</th><th>pytanie o miejsce</th></tr></thead><tbody id="anTab"></tbody></table></div>
+  </div>
+  <div class="card" id="anKrok3" hidden>
+    <h3>3. Czy to już wystarczy?</h3>
+    <p>Stanisław urodził się w 1953 roku, mieszka na wsi i też brał udział. Ktoś, kto to wie, zagląda do Twojej poprawionej tabeli.</p>
+    <div class="ctrl"><span id="anSLab">Czy dowie się, że Stanisław bierze leki nasenne?</span>
+      <div class="seg" id="anS" role="group" aria-labelledby="anSLab">
+        <button type="button" data-w="tak" aria-pressed="false">tak, na pewno</button>
+        <button type="button" data-w="nie" aria-pressed="false">nie, sobowtóry go chronią</button>
+        <button type="button" data-w="n" aria-pressed="false">nie wiem</button>
+      </div></div>
+    <p class="fbline" id="anFb3" role="status"></p>
+    <p class="kom" id="anKom3"></p>
+    <div class="scroll-x"><table class="t" id="anGr"></table></div>
+    <p class="kom" id="anKon"></p>
+    <button type="button" class="btn ghost" id="anOd" hidden>Od nowa</button>
+  </div>
+  <div class="think">
+    <h3>Do przemyślenia</h3>
+    <ol>
+      <li>Zespół zamienia nazwiska na kody: P001, P002 i tak dalej. Listę z kodami trzyma w osobnym pliku. Co to zmienia, a czego nie?
+        <details class="odp"><summary>Odpowiedź</summary><div>Kto zobaczy samą tabelę, nie odczyta z niej nazwisk. Nadal jednak rozpozna ludzi po pozostałych kolumnach, tak jak Martę. Kto zdobędzie listę, rozpozna wszystkich. To pseudonimizacja: dobre zabezpieczenie, ale dane nadal są osobowe.</div></details></li>
+      <li>W ankiecie jest też pole „Uwagi”. Co może się w nim znaleźć i dlaczego liczenie sobowtórów tego nie wykryje?
+        <details class="odp"><summary>Odpowiedź</summary><div>Ktoś może napisać: „jako jedyna weterynarka w gminie pracuję nocami”. Jedno takie zdanie wskazuje osobę, a w policzonych kolumnach go nie widać. Przed udostępnieniem tekst trzeba przeczytać i usunąć takie szczegóły albo usunąć całą kolumnę.</div></details></li>
+      <li>Udostępniasz bezpieczną tabelę z dziesięcioleciem i rodzajem miejscowości. Za rok ktoś publikuje z tego samego badania drugą: z płcią i województwem. W obu są te same długości snu. Co z tego wynika?
+        <details class="odp"><summary>Odpowiedź</summary><div>Kto ma obie tabele, może połączyć wiersze po długości snu, zwłaszcza gdy jest podana dokładnie. Dostanie wtedy cztery cechy naraz i znów znajdzie osoby jedyne w swoim rodzaju. Dlatego trzeba pamiętać, co już wcześniej udostępniono.</div></details></li>
+    </ol>
+  </div>
+  <p class="src">Wszystkie osoby i odpowiedzi są wymyślone, także związki snu z wiekiem i miejscem. Warunek „co najmniej pięć takich samych osób” to k-anonimowość: L. Sweeney, <em>k-Anonymity: A Model for Protecting Privacy</em>, International Journal of Uncertainty, Fuzziness and Knowledge-Based Systems 10(5), 2002, s. 557–570. Liczbę 5 przyjęliśmy na potrzeby ćwiczenia. Jej słaby punkt z kroku 3 opisują A. Machanavajjhala i in., <em>L-diversity: Privacy Beyond k-Anonymity</em>, ACM Transactions on Knowledge Discovery from Data 1(1), 2007, art. 3.</p>
+</section>
+
 <section id="v-ustawienia" hidden>
   <h2>Dla prowadzącego: wspólne wyniki grupy</h2>
   <p class="lead">Ćwiczenie 3 („Przełączanie zadań u ludzi”) może wysyłać anonimowe wyniki do Formularza Google i pokazywać wyniki całej sali. Bez tej konfiguracji strona działa samodzielnie i nie wysyła wyników. Można użyć tego samego formularza co w poprzednich wykładach.</p>
@@ -1157,7 +1263,7 @@ document.addEventListener('DOMContentLoaded', () => {
 </script>
 <script>
 'use strict';
-const KONF = {"wyk": "W11", "key": "wdi-w11-grupa", "widoki": {"mapa": "Mapa pojęć · W11", "start": "Wykład 11 · ćwiczenia", "stany": "Stany procesu · W11", "planista": "Planista procesora · W11", "przelaczanie": "Przełączanie zadań u ludzi · W11", "pamiec": "Pamięć wirtualna · W11", "architektury": "Gdzie to działa? · W11", "wirtualizacja": "Maszyna wirtualna, kontener, chmura · W11", "wywolania": "Program prosi jądro · W11", "ustawienia": "Ustawienia prowadzącego · W11"}, "linki": [{"id": "sLink0", "hash": "przelaczanie", "label": "Przełączanie zadań u ludzi"}]};
+const KONF = {"wyk": "W11", "key": "wdi-w11-grupa", "widoki": {"mapa": "Mapa pojęć · W11", "start": "Wykład 11 · ćwiczenia", "stany": "Stany procesu · W11", "planista": "Planista procesora · W11", "przelaczanie": "Przełączanie zadań u ludzi · W11", "pamiec": "Pamięć wirtualna · W11", "architektury": "Gdzie to działa? · W11", "wirtualizacja": "Maszyna wirtualna, kontener, chmura · W11", "wywolania": "Program prosi jądro · W11", "anonim": "Czy ta tabela jest anonimowa? · W11", "ustawienia": "Ustawienia prowadzącego · W11"}, "linki": [{"id": "sLink0", "hash": "przelaczanie", "label": "Przełączanie zadań u ludzi"}]};
 /* ═════════════════════ Narzędzia ═════════════════════ */
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -2081,7 +2187,114 @@ const Wywolania = (() => {
   return { init };
 })();
 
-const MODULY = { stany: Stany, planista: Planista, przelaczanie: Przelaczanie, pamiec: Pamiec, architektury: Architektury, wirtualizacja: Wirtualizacja, wywolania: Wywolania };
+/* ═════════════════════ Czy ta tabela jest anonimowa? ═════════════════════ */
+const Anonim = (() => {
+  /* Wymyślone osoby: zawsze te same, bo generator ma stałe ziarno */
+  const OSOBY = (() => {
+    let z = 2027; const los = () => (z = z * 48271 % 2147483647) / 2147483647, calk = (a, b) => a + Math.floor(los() * (b - a + 1));
+    const LICZ = { 1950: [12, 9, 6], 1960: [14, 12, 8], 1970: [16, 13, 9], 1980: [24, 17, 12], 1990: [34, 21, 14], 2000: [45, 24, 10] };
+    const TYPY = ['duże miasto', 'mniejsze miasto', 'wieś'];
+    const M = [[['Warszawa', 'mazowieckie'], ['Kraków', 'małopolskie'], ['Wrocław', 'dolnośląskie'], ['Łódź', 'łódzkie']], [['Płock', 'mazowieckie'], ['Tarnów', 'małopolskie'], ['Świdnica', 'dolnośląskie'], ['Sieradz', 'łódzkie']], [['Zalesie', 'mazowieckie'], ['Dąbrówka', 'małopolskie'], ['Nowa Wieś', 'dolnośląskie'], ['Lipnica', 'łódzkie']]];
+    const w = [];
+    for (const [dek, t] of Object.entries(LICZ)) t.forEach((n, typ) => {
+      for (let i = 0; i < n; i++) {
+        const [miejsc, woj] = M[typ][[0, 1, 2, 0, 1, 2, 0, 1, 3, 0, 1, 2][i % 12]];
+        const rok = +dek + calk(0, dek === '2000' ? 8 : 9), leki = dek === '1950' && typ === 2 ? true : los() < (dek < '1980' ? 0.3 : 0.15);
+        const sen = 7.4 - (2000 - dek) / 10 * 0.18 + (typ - 1) * 0.25 - (leki ? 0.5 : 0) + (los() + los() + los() - 1.5) * 1.1;
+        w.push({ plec: i % 7 < 4 ? 'K' : 'M', rok, mies: calk(1, 12), dz: calk(1, 28), miejsc, woj, typ: TYPY[typ], sen: Math.round(sen * 10) / 10, leki });
+      }
+    });
+    Object.assign(w.find((o) => o.rok >= 1980 && o.rok < 1990 && o.miejsc === 'Zalesie' && o.plec === 'K'), { rok: 1987, mies: 3, dz: 14, sen: 5.4, leki: true, kto: 'Marta' });
+    Object.assign(w.find((o) => o.rok < 1960 && o.typ === 'wieś' && o.plec === 'M'), { rok: 1953, kto: 'Stanisław' });
+    for (let i = w.length - 1; i > 0; i--) { const j = calk(0, i); [w[i], w[j]] = [w[j], w[i]]; }
+    return w;
+  })();
+  const dwie = (x) => String(x).padStart(2, '0'), data = (o) => `${dwie(o.dz)}.${dwie(o.mies)}.${o.rok}`, p1 = (x) => x.toLocaleString('pl-PL', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  const marta = OSOBY.find((o) => o.kto === 'Marta'), stas = OSOBY.find((o) => o.kto === 'Stanisław');
+  const UR = { data, rok: (o) => String(o.rok), dek: (o) => `${o.rok - o.rok % 10}–${o.rok - o.rok % 10 + 9}`, pol: (o) => o.rok < 1980 ? 'przed 1980' : '1980 lub później' };
+  const MI = { miejsc: (o) => o.miejsc, woj: (o) => o.woj, typ: (o) => o.typ };
+  const PL = (o) => o.plec === 'K' ? 'kobieta' : 'mężczyzna';
+  const wpis = (o, t) => [t.p === 'tak' ? PL(o) : null, UR[t.d]?.(o), MI[t.m]?.(o)].filter((x) => x);
+  const klucz = (o, t) => wpis(o, t).join(', ');
+  function ocena(t) {
+    const g = new Map(); for (const o of OSOBY) { const k = klucz(o, t); g.set(k, [...(g.get(k) || []), o]); }
+    const male = [...g.values()].filter((x) => x.length < 5).reduce((a, x) => a + x.length, 0);
+    return { t, male, grup: g.size, marta: g.get(klucz(marta, t)).length, stas: g.get(klucz(stas, t)), wiek: t.d !== 'nie', miejsce: t.m === 'miejsc' || t.m === 'typ' };
+  }
+
+  let typ, plan, proby;
+  const fb = (n, t, kl = '') => { $('#anFb' + n).className = 'fbline' + kl; $('#anFb' + n).textContent = t; };
+  const wiersz = (o) => el('tr', {}, ...[PL(o), data(o), o.miejsc, `${p1(o.sen)}\u00a0h`, o.leki ? 'tak' : 'nie'].map((t) => el('td', { text: t })));
+  const glowa = (...t) => el('thead', {}, el('tr', {}, ...t.map((x) => el('th', { text: x }))));
+  const osob = (n) => `${n} ${odm(n, 'osoba', 'osoby', 'osób')}`;
+
+  /* Krok 1 */
+  const fakty = () => $$('#anFakt button').filter((b) => b.getAttribute('aria-pressed') === 'true').map((b) => b.dataset.w);
+  function szukaj() {
+    const f = fakty(), T = { plec: (o) => o.plec, data, miejsc: (o) => o.miejsc }, w = OSOBY.filter((o) => f.every((x) => T[x](o) === T[x](marta)));
+    $('#anIle').textContent = w.length;
+    $('#anWiersze').replaceChildren(glowa('płeć', 'urodzenie', 'miejsce', 'sen', 'leki'), el('tbody', {}, ...w.slice(0, 6).map(wiersz)));
+    $('#anReszta').textContent = w.length > 6 ? `Widać 6 wierszy z ${w.length}.` : '';
+    if (w.length > 1) { fb(1, ''); $('#anKom1').textContent = !f.length ? '' : f.length === 2 ? 'Płeć i miejscowość jeszcze nie wystarczą. Który fakt dzieli ludzi na najwięcej grup?' : f[0] === 'plec' ? 'Płeć dzieli ludzi tylko na dwie grupy.' : `W Zalesiu mieszka ${w.length} badanych, więc Marta jeszcze się między nimi chowa.`; return; }
+    if (f.length > 1) { fb(1, 'To wiersz Marty. Ale czy potrzebne były wszystkie te fakty?'); $('#anKom1').textContent = 'Wyłączaj je po kolei i patrz, czy nadal pasuje jeden wiersz.'; return; }
+    fb(1, 'Wystarczył jeden fakt: data urodzenia.', ' dobrze');
+    $('#anKom1').textContent = `Wiesz już, że Marta śpi średnio ${p1(marta.sen)} godziny i bierze leki nasenne, choć w tabeli nie ma jej nazwiska. ${typ === '1' ? 'Twój typ był trafny. ' : typ === 'n' ? '' : 'Twój typ był ostrożniejszy. '}Możliwych dat urodzenia są tysiące, a osób w badaniu tylko 300, więc prawie nikt nie dzieli daty z kimś innym.`;
+    $('#anKrok2').hidden = false;
+  }
+
+  /* Krok 2 */
+  const gotowy = () => { const ok = plan.p && plan.d && plan.m; $('#anSpr').disabled = !ok; $('#anNajp').hidden = !!ok; fb(2, ''); $('#anKom2').textContent = ''; $('#anKrok3').hidden = true; };
+  function rada(w) {
+    const { t } = w;
+    if (t.d === 'data') return 'Zacznij od pełnej daty urodzenia. Przed chwilą sama data wystarczyła, żeby znaleźć Martę.';
+    if (t.d === 'rok') { const n = new Set(OSOBY.map((o) => o.rok)).size; return `Rok urodzenia dzieli 300 osób na ${n} ${odm(n, 'rocznik', 'roczniki', 'roczników')}, czyli średnio po ${Math.round(300 / n)} osób. Każda następna kolumna dzieli te małe grupy jeszcze raz.`; }
+    if (t.m === 'miejsc') { const n = OSOBY.filter((o) => o.miejsc === 'Lipnica').length; return `Nazwa miejscowości bywa zbyt dokładna. W Lipnicy mieszka tylko ${n} z 300 badanych. Czy do pytań potrzebna jest nazwa?`; }
+    return t.p === 'tak' ? 'Płeć dzieli każdą grupę na dwie mniejsze. Czy któreś z pytań jej potrzebuje?' : 'Wpisy są nadal zbyt szczegółowe. Zgrub którąś z kolumn.';
+  }
+  function sprawdz() {
+    const w = ocena({ ...plan }), uz = w.wiek && w.miejsce; proby.push(w);
+    const tn = (x) => x ? 'da się' : 'nie da się';
+    $('#anTab').append(el('tr', {}, ...[`${proby.length}. ${klucz(marta, w.t) ? `o Marcie: ${klucz(marta, w.t)}` : 'bez tych kolumn'}`, w.marta, w.male, tn(w.wiek), tn(w.miejsce)].map((x) => el('td', { text: String(x) }))));
+    $('#anTabW').hidden = false;
+    const brak = [w.wiek ? '' : 'Bez roku albo okresu urodzenia nie porównasz starszych z młodszymi.', w.miejsce ? '' : w.t.m === 'woj' ? 'W każdym województwie są i duże miasta, i wsie, więc ta kolumna nie pozwoli ich porównać.' : 'Bez miejsca nie porównasz dużych miast ze wsią.'].filter((x) => x).join(' ');
+    $('#anKrok3').hidden = true;
+    if (w.male) { fb(2, `${osob(w.male)} ${odm(w.male, 'ma', 'mają', 'ma')} za mało sobowtórów.`, ' zle'); $('#anKom2').textContent = `${rada(w)}${brak ? ' ' + brak : ''}`; return; }
+    if (!uz) { fb(2, 'Ludzie są ukryci, ale tabela nie odpowie na oba pytania.', ' zle'); $('#anKom2').textContent = brak; return; }
+    fb(2, 'Oba warunki są spełnione.', ' dobrze');
+    $('#anKom2').textContent = `Liczba wierszy pasujących do Marty: ${w.marta}. ${w.t.p === 'tak' ? 'Płeć została, więc urodzenie trzeba było zapisać bardzo ogólnie. To wybór: więcej szczegółów w jednej kolumnie oznacza mniej w innej.' : w.t.d === 'dek' ? 'Płeć nie była potrzebna do żadnego pytania, a bez niej zmieściły się dokładniejsze dane o wieku.' : 'Da się jeszcze zachować trochę więcej szczegółów, np. dokładniejszy wiek albo płeć, ale nie oba naraz.'}`;
+    for (const b of $$('#anS button')) { b.disabled = false; b.setAttribute('aria-pressed', 'false'); }
+    fb(3, ''); $('#anKom3').textContent = ''; $('#anKon').textContent = ''; $('#anGr').replaceChildren(); $('#anOd').hidden = true; $('#anKrok3').hidden = false;
+  }
+
+  /* Krok 3 */
+  function stasiek(w) {
+    const g = proby.at(-1).stas, tak = g.filter((o) => o.leki).length, pewne = tak === g.length, proc = Math.round(100 * tak / g.length), wsz = Math.round(100 * OSOBY.filter((o) => o.leki).length / OSOBY.length);
+    for (const b of $$('#anS button')) b.disabled = true;
+    fb(3, pewne ? 'Tak, dowie się na pewno.' : 'Na pewno się nie dowie, ale i tak dowie się sporo.', w === (pewne ? 'tak' : 'nie') ? ' dobrze' : w === 'n' ? '' : ' zle');
+    $('#anKom3').textContent = pewne ? `Do Stanisława pasuje ${osob(g.length)} i nie wiadomo, która to on. Nie trzeba tego wiedzieć, bo wszystkie biorą leki nasenne.`
+      : `Do Stanisława pasuje ${osob(g.length)}, a leki bierze ${tak} z nich, czyli ${proc}%. W całym badaniu to ${wsz}%. Podejrzenie wzrosło, choć pewności nie ma. Gdyby zamiast tego zapisać dziesięciolecie urodzenia i rodzaj miejscowości, pasowałoby 6 osób i wszystkie biorą leki.`;
+    $('#anGr').replaceChildren(glowa('pasuje do Stanisława', 'bierze leki', 'nie bierze'), el('tbody', {}, el('tr', {}, ...[klucz(stas, proby.at(-1).t), tak, g.length - tak].map((x) => el('td', { text: String(x) })))));
+    $('#anKon').textContent = 'Zapamiętaj: usunięcie nazwisk nie czyni danych anonimowymi. Usuń kolumny, których nie potrzebujesz, zgrub pozostałe i policz, ile osób ma takie same wpisy. Na koniec sprawdź, czy nie ma grupy, w której wszyscy odpowiedzieli tak samo na drażliwe pytanie.';
+    $('#anOd').hidden = false;
+  }
+  function odNowa() {
+    typ = null; plan = {}; proby = [];
+    for (const b of $$('#v-anonim .seg button')) { b.disabled = false; b.setAttribute('aria-pressed', 'false'); }
+    for (const i of ['#anSzuk', '#anKrok2', '#anKrok3', '#anTabW', '#anOd']) $(i).hidden = true;
+    $('#anTab').replaceChildren(); $('#anKon').textContent = ''; gotowy();
+  }
+  function init() {
+    seg($('#anTyp'), (w) => { typ = w; for (const b of $$('#anTyp button')) b.disabled = true; $('#anSzuk').hidden = false; szukaj(); });
+    for (const b of $$('#anFakt button')) b.addEventListener('click', () => { b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true')); szukaj(); });
+    seg($('#anP'), (w) => { plan.p = w; gotowy(); }); seg($('#anD'), (w) => { plan.d = w; gotowy(); }); seg($('#anM'), (w) => { plan.m = w; gotowy(); });
+    $('#anSpr').addEventListener('click', sprawdz); seg($('#anS'), stasiek);
+    $('#anOd').addEventListener('click', () => { odNowa(); $('#anTyp button').focus({ preventScroll: true }); $('#v-anonim').scrollIntoView(); });
+    odNowa();
+  }
+  return { init, _t: { OSOBY, ocena, marta, stas } };
+})();
+
+const MODULY = { stany: Stany, planista: Planista, przelaczanie: Przelaczanie, pamiec: Pamiec, architektury: Architektury, wirtualizacja: Wirtualizacja, wywolania: Wywolania, anonim: Anonim };
 
 /* ═════════════════════ Ustawienia prowadzącego ═════════════════════ */
 const Ustawienia = (() => {
@@ -2475,7 +2688,7 @@ nawiguj();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(rysuj);
   }
   init();
-})({"pdf": "slajdy/W11.pdf", "slajdy": {"6": "System operacyjny: pośrednik", "7": "Wywołanie systemowe: program prosi jądro", "8": "Systemy według przeznaczenia", "11": "Program a proces", "12": "Stany procesu", "13": "Przełączanie kontekstu: iluzja równoczesności", "14": "Planista: kto następny?", "15": "Przykład: cztery zadania, trzy reguły", "16": "Przełączanie się między zadaniami u ludzi", "19": "Pamięć wirtualna", "20": "Ochrona: izolacja, uprawnienia, bit NX", "22": "Klient–serwer i peer-to-peer", "23": "Architektura trójwarstwowa", "24": "Monolit czy mikroserwisy?", "26": "Maszyna wirtualna: komputer w komputerze", "27": "Kontener: osobne „mieszkanie” w tym samym bloku", "28": "Maszyna wirtualna a kontener", "29": "Maszyna wirtualna czy kontener?", "30": "Chmura obliczeniowa", "31": "Częste błędy o chmurze"}, "mod": {"architektury": "Gdzie to działa?", "pamiec": "Pamięć wirtualna", "planista": "Planista procesora", "przelaczanie": "Przełączanie zadań u ludzi", "stany": "Stany procesu", "wirtualizacja": "Maszyna wirtualna, kontener, chmura", "wywolania": "Program prosi jądro"}, "korzen": "so", "puste": ["proces", "planista", "pw", "przelaczanie", "kontener", "chmura"], "W": {"so": {"x": 300, "y": 45, "l": ["System operacyjny"], "r": ["system operacyjn", "jadro", "os"], "slajdy": [6, 8], "mod": ["stany"], "def": "Pośrednik między programami a sprzętem: zarządza procesorem, pamięcią, plikami i urządzeniami. Jego rdzeń to jądro.", "ks": ["p6", "p8", "p9"]}, "wywolania": {"tylko": ["wywolani\\w* systemow", "syscall", "system call"], "x": 90, "y": 45, "l": ["Wywołanie", "systemowe"], "r": ["wywolanie systemow", "syscall", "wywolan"], "slajdy": [7], "mod": ["wywolania"], "def": "Program prosi jądro o usługę, np. odczyt pliku. Procesor przechodzi wtedy w tryb jądra, a potem wraca do programu.", "ks": ["p7"]}, "proces": {"tylko": ["proces(y|u|ow|em|ie)?\\b", "process(es)?\\b", "program\\w* w (ruchu|trakcie)", "uruchomion\\w* program", "dzialajac\\w* program"], "nie": ["stan", "przelacz", "watk", "watek", "tablic", "planow", "glod"], "wsk": [["procesor", "Procesor to sprzęt, który wykonuje rozkazy. Tu chodzi o program w trakcie wykonania."]], "x": 110, "y": 170, "l": ["Proces", "(program w ruchu)"], "r": ["proces"], "slajdy": [11], "mod": ["stany"], "def": "Wykonujący się program z własną pamięcią, rejestrami i stanem. Jeden program może działać jako wiele procesów.", "ks": ["p11"]}, "planista": {"x": 300, "y": 170, "l": ["Planista", "procesora"], "r": ["planist", "scheduler"], "slajdy": [14, 15], "mod": ["planista"], "def": "Decyduje, który gotowy proces dostanie procesor i na jak długo.", "ks": ["p14"]}, "pw": {"tylko": ["pamiec wirtualn", "wirtualna pamiec", "virtual memory"], "wsk": [["podreczn", "Pamięć podręczna to szybka pamięć przy procesorze. Tu chodzi o własne adresy każdego procesu."], ["maszyn", "Maszyna wirtualna udaje cały komputer. Tu chodzi o własne adresy każdego procesu."], ["pamiec ram", "RAM to pamięć fizyczna. Tu chodzi o adresy, które widzi proces."]], "x": 480, "y": 170, "l": ["Pamięć wirtualna"], "r": ["wirtualn", "pamiec"], "slajdy": [19, 20], "mod": ["pamiec"], "def": "Każdy proces widzi własną przestrzeń adresów, a system tłumaczy je na adresy fizyczne. Dzięki temu procesy są od siebie odizolowane.", "ks": ["p19", "p20", "pb4"]}, "vm": {"tylko": ["maszyn\\w* wirtualn", "wirtualn\\w* maszyn", "virtual machine", "vm"], "x": 670, "y": 170, "l": ["Maszyna wirtualna", "(cały komputer)"], "r": ["maszyna wirtualn", "vm"], "slajdy": [26, 28, 29], "mod": ["wirtualizacja"], "def": "Program udający cały komputer, na którym działa osobny system operacyjny. Mocna izolacja, ale duży narzut.", "ks": ["p26", "p28"]}, "kontener": {"x": 915, "y": 170, "l": ["Kontener"], "r": ["kontener", "docker"], "slajdy": [27, 28, 29], "mod": ["wirtualizacja"], "def": "Odizolowana grupa procesów, która współdzieli jądro systemu gospodarza. Lżejszy i szybciej startuje niż maszyna wirtualna.", "ks": ["p27", "p28"]}, "stany": {"tylko": ["stany?\\b", "stan(ow|ami|y)? proces"], "x": 100, "y": 300, "l": ["Stany procesu"], "r": ["stan"], "slajdy": [12], "mod": ["stany"], "def": "Nowy, gotowy, wykonywany, oczekujący, zakończony. Na jednym rdzeniu tylko jeden proces naraz jest wykonywany.", "ks": ["p12"]}, "przelaczanie": {"tylko": ["kontekst", "context switch"], "wsk": [["zadan", "Zadania przełączają ludzie. Co zapisuje i wczytuje system, gdy zmienia proces?"]], "x": 300, "y": 300, "l": ["Przełączanie", "kontekstu"], "r": ["przelaczan", "kontekst"], "slajdy": [13], "mod": ["stany", "planista"], "def": "Zapis rejestrów jednego procesu i wczytanie drugiego. Tysiące razy na sekundę dają iluzję równoczesności, ale każde przełączenie kosztuje.", "ks": ["p13"]}, "reguly": {"rw": ["algorytm\\w* planowan", "round robin"], "x": 500, "y": 300, "l": ["Reguły: FCFS, SJF,", "rotacyjna, priorytety"], "r": ["fcfs", "sjf", "rotacyjn", "priorytet", "regul"], "slajdy": [14, 15], "mod": ["planista"], "def": "Każda reguła to inny kompromis: średni czas oczekiwania, sprawiedliwość, szybkość reakcji. Starzenie priorytetów chroni przed zagłodzeniem.", "ks": ["p14", "p15", "pb1"]}, "ludzie": {"nie": ["kontekst"], "x": 300, "y": 430, "l": ["Przełączanie zadań", "u ludzi"], "r": ["ludz", "czlowiek", "zadan"], "slajdy": [16], "mod": ["przelaczanie"], "def": "Po zmianie zadania reagujemy wolniej i mniej trafnie niż po jego powtórzeniu. To tylko analogia: wspólna lekcja to, że przełączanie nie jest darmowe.", "ks": ["p16"]}, "chmura": {"x": 790, "y": 300, "l": ["Chmura", "(IaaS, PaaS, SaaS)"], "r": ["chmur", "iaas", "paas", "saas", "cloud"], "slajdy": [30, 31], "mod": ["wirtualizacja"], "def": "Zasoby obliczeniowe udostępniane na żądanie przez sieć: sama infrastruktura, platforma albo gotowa aplikacja.", "ks": ["p30", "p31", "pb6"]}, "arch": {"x": 790, "y": 430, "l": ["Architektury: klient–serwer,", "P2P, warstwy, mikroserwisy"], "r": ["architektur", "klient", "serwer", "p2p", "mikroserwis", "warstw"], "slajdy": [22, 23, 24], "mod": ["architektury"], "def": "Sposoby podziału systemu na części, które komunikują się przez sieć. Każda architektura to inny kompromis.", "ks": ["p22", "p23", "p24", "pb6"]}, "wywl": {"x": 510, "y": 430, "l": ["Wywłaszczanie"], "r": ["wywlaszcz"], "ks": ["pb1"], "slajdy": [], "mod": ["planista"], "def": "Planista może przerwać działające zadanie, np. gdy minie kwant albo przyjdzie ważniejsze. W przykładzie z podręcznika skraca to średnie oczekiwanie z 4 do 3 ms.", "poza": true}, "glod": {"rw": ["glodzeni", "starvation"], "x": 300, "y": 565, "l": ["Zagłodzenie", "(lek: starzenie)"], "r": ["zaglodz", "starzen"], "ks": ["p14", "pb1"], "slajdy": [14], "mod": ["planista"], "def": "Zadanie o niskim priorytecie może nigdy nie dostać procesora. Starzenie temu zapobiega: priorytet rośnie z czasem oczekiwania."}, "mlfq": {"rw": ["mlfq", "sprzezeniem zwrotn"], "x": 590, "y": 565, "l": ["Kolejki", "wielopoziomowe"], "r": ["wielopoziom"], "ks": ["pb1"], "slajdy": [], "mod": [], "def": "Zadanie, które zużywa cały kwant, spada do niższej kolejki, a takie, które często czeka na klawiaturę, zostaje wysoko. Planista uczy się zachowania zadań.", "poza": true}, "tstron": {"rw": ["tabel\\w* stron", "page table"], "x": 480, "y": 45, "l": ["Tablica stron"], "r": ["tablica stron", "tablice stron"], "ks": ["pb4"], "slajdy": [], "mod": ["pamiec"], "def": "Dla każdej strony procesu podaje numer ramki w RAM i uprawnienia. Każdy proces ma własną tablicę, dlatego nie sięgnie do pamięci innego.", "poza": true}, "brak": {"rw": ["blad strony"], "x": 480, "y": -80, "l": ["Brak strony", "(page fault)"], "r": ["brak strony", "page fault"], "ks": ["pb4"], "slajdy": [], "mod": ["pamiec"], "def": "Strony nie ma w RAM, więc jądro wczytuje ją z dysku i wznawia proces. Trwa to setki do tysięcy razy dłużej niż zwykły dostęp; gdy zdarza się bez przerwy, mamy szamotanie.", "poza": true}, "tlb": {"x": 760, "y": 45, "l": ["TLB"], "r": ["tlb"], "ks": ["pb4"], "slajdy": [], "mod": [], "def": "Mała pamięć podręczna procesora z ostatnio użytymi tłumaczeniami adresów. Działa dzięki lokalności, tak jak pamięć podręczna z W5.", "poza": true}, "badanie": {"x": 850, "y": 565, "l": ["Badanie online", "(czas mierzy przeglądarka)"], "r": ["badanie online", "badanie psych"], "ks": ["pb6"], "slajdy": [], "mod": [], "def": "Strona z eksperymentem, serwer i baza to trzy warstwy. Czas reakcji mierzy się u klienta, bo pomiar na serwerze doliczałby zmienny czas przesyłu przez sieć.", "poza": true}, "dzwiek": {"x": 430, "y": 690, "l": ["Odtwarzanie dźwięku", "(twardy termin)"], "r": ["odtwarzan"], "rw": ["odtwarzacz", "dzwiek", "termin"], "ks": ["pb2"], "slajdy": [], "mod": [], "poza": true, "def": "Odtwarzacz musi przygotować kolejną porcję próbek, zanim skończy się poprzednia; inaczej usłyszysz trzask. Pomaga większy bufor (kosztem opóźnienia) albo wyższy priorytet, dzięki któremu odtwarzacz wywłaszcza inne programy."}, "wyscig": {"x": 100, "y": 430, "l": ["Wyścig"], "r": ["wyscig"], "ks": ["pb3"], "slajdy": [], "mod": [], "poza": true, "def": "Wynik zależy od kolejności, w jakiej planista przeplótł kroki programów na wspólnych danych. Dwie wpłaty po 50 zł mogą dać razem tylko 50 zł, choć każdy program z osobna jest poprawny."}, "blokada": {"x": 100, "y": 565, "l": ["Blokada", "(semafor)"], "r": ["blokad", "semafor"], "ks": ["pb3"], "slajdy": [], "mod": [], "poza": true, "def": "Do sekcji krytycznej, czyli fragmentu, którego nie wolno przeplatać, wpuszcza jeden wątek naraz. Semafor jest ogólniejszy: to licznik wolnych miejsc."}, "zaklesz": {"x": 130, "y": 690, "l": ["Zakleszczenie"], "r": ["zakleszczen"], "rw": ["deadlock"], "ks": ["pb3"], "slajdy": [], "mod": [], "poza": true, "def": "Każdy trzyma coś, na co czeka inny, i nikt nie może ruszyć dalej. Zapobiega mu zajmowanie zasobów zawsze w tej samej kolejności."}, "plik": {"x": 200, "y": -80, "l": ["Plik", "(lista bloków dysku)"], "r": ["plik"], "ks": ["pb5"], "slajdy": [], "mod": [], "poza": true, "def": "Nazwa i lista bloków na dysku. Bloki nie muszą leżeć obok siebie. Zwykłe usunięcie wykreśla nazwę ze spisu, a same dane mogą jeszcze przez jakiś czas zostać."}, "bdrzewo": {"x": 200, "y": -205, "l": ["B-drzewo", "(indeks bazy danych)"], "r": ["b drzew"], "rw": ["bdrzew"], "ks": ["pb5"], "slajdy": [], "mod": [], "poza": true, "def": "Drzewo, w którym jeden węzeł zajmuje cały blok dysku i mieści dużo posortowanych kluczy. Jest niskie, więc milion kluczy przeszukasz w ok. 3 odczytach zamiast ok. 20."}, "anonim": {"x": 850, "y": 690, "l": ["Anonimowość", "(ile bitów Cię zdradza)"], "r": ["anonimowosc"], "rw": ["anonim"], "ks": ["pb7"], "slajdy": [], "mod": [], "poza": true, "def": "Do wskazania jednej osoby w Polsce wystarcza ok. 25 bitów. Płeć, data urodzenia i mała miejscowość dają razem prawie 29, więc samo usunięcie nazwiska nie czyni danych anonimowymi."}}, "K": [["proces", "wywolania", "prosi jądro\nprzez", {"e": [-44, 0]}], ["so", "proces", "zarządza", {"e": [-20, -6]}], ["so", "planista", "dzieli czas\nprzez", {"e": [40, 0]}], ["so", "pw", "izoluje\nprzez", {"e": [28, -6]}], ["proces", "stany", "przechodzi\nprzez"], ["planista", "przelaczanie", "zmienia\nproces przez", {"e": [-44, 0]}], ["planista", "reguly", "wybiera\nwedług", {"e": [34, -4]}], ["ludzie", "przelaczanie", "analogia:\nteż kosztuje"], ["vm", "so", "uruchamia\nwłasny", {"t": 0.3, "e": [14, -10]}], ["kontener", "vm", "lżejszy niż", {"e": [0, -14]}], ["chmura", "vm", "udostępnia", {"e": [-34, 0]}], ["chmura", "kontener", "udostępnia\nteż", {"e": [12, 0]}], ["arch", "chmura", "często działa w"], ["reguly", "wywl", "mogą dopuszczać"], ["reguly", "glod", "priorytety\ngrożą", {"t": 0.68, "e": [-6, 0]}], ["mlfq", "wywl", "stosują"], ["pw", "tstron", "działa\ndzięki", {"e": [30, 0]}], ["tstron", "brak", "może zgłosić"], ["tlb", "tstron", "przyspiesza odczyt"], ["badanie", "arch", "jest przykładem"], ["dzwiek", "wywl", "na czas\ndzięki", {"t": 0.35}], ["blokada", "wyscig", "zapobiega"], ["blokada", "zaklesz", "źle użyta\nmoże wywołać"], ["zaklesz", "glod", "to co innego niż"], ["so", "plik", "zapisuje\ndane jako"], ["bdrzewo", "plik", "czyta mało\nbloków, gdy szuka w"], ["badanie", "anonim", "musi zadbać o"]], "ksiazka": "skrypt/w11.html", "ksT": {"p6": "System operacyjny jako pośrednik", "p7": "Wywołanie systemowe", "p11": "Program a proces", "p14": "Planista", "p19": "Pamięć wirtualna", "pb4": "Pamięć wirtualna od środka: tablica stron i brak strony", "p26": "Maszyna wirtualna", "p27": "Kontener", "p12": "Stany procesu", "p13": "Przełączanie kontekstu", "pb1": "Planowanie w praktyce: wywłaszczanie, zagłodzenie i starzenie", "p16": "Przełączanie zadań u ludzi", "p30": "Chmura obliczeniowa", "pb6": "Studium przypadku: badanie psychologiczne online", "p22": "Klient–serwer i P2P", "pb2": "Droga piosenki: dlaczego dźwięk się zacina?", "pb3": "Dla chętnych: gdy procesy sobie przeszkadzają", "pb5": "Dla chętnych: gdzie są dane, gdy komputer jest wyłączony", "pb7": "Dla chętnych: ile bitów Cię zdradza", "p8": "Rodzaje systemów", "p9": "Częste błędy o systemach", "p15": "Przykład planowania", "p20": "Ochrona", "p23": "Architektura trójwarstwowa", "p24": "Monolit czy mikroserwisy?", "p28": "Maszyna wirtualna a kontener", "p31": "Częste błędy o chmurze"}, "widok": {"calosc": "0 -250 1000 990", "wyklad": "0 0 1000 615"}});
+})({"pdf": "slajdy/W11.pdf", "slajdy": {"6": "System operacyjny: pośrednik", "7": "Wywołanie systemowe: program prosi jądro", "8": "Systemy według przeznaczenia", "11": "Program a proces", "12": "Stany procesu", "13": "Przełączanie kontekstu: iluzja równoczesności", "14": "Planista: kto następny?", "15": "Przykład: cztery zadania, trzy reguły", "16": "Przełączanie się między zadaniami u ludzi", "19": "Pamięć wirtualna", "20": "Ochrona: izolacja, uprawnienia, bit NX", "22": "Klient–serwer i peer-to-peer", "23": "Architektura trójwarstwowa", "24": "Monolit czy mikroserwisy?", "26": "Maszyna wirtualna: komputer w komputerze", "27": "Kontener: osobne „mieszkanie” w tym samym bloku", "28": "Maszyna wirtualna a kontener", "29": "Maszyna wirtualna czy kontener?", "30": "Chmura obliczeniowa", "31": "Częste błędy o chmurze"}, "mod": {"architektury": "Gdzie to działa?", "pamiec": "Pamięć wirtualna", "planista": "Planista procesora", "przelaczanie": "Przełączanie zadań u ludzi", "stany": "Stany procesu", "wirtualizacja": "Maszyna wirtualna, kontener, chmura", "wywolania": "Program prosi jądro", "anonim": "Czy ta tabela jest anonimowa?"}, "korzen": "so", "puste": ["proces", "planista", "pw", "przelaczanie", "kontener", "chmura"], "W": {"so": {"x": 300, "y": 45, "l": ["System operacyjny"], "r": ["system operacyjn", "jadro", "os"], "slajdy": [6, 8], "mod": ["stany"], "def": "Pośrednik między programami a sprzętem: zarządza procesorem, pamięcią, plikami i urządzeniami. Jego rdzeń to jądro.", "ks": ["p6", "p8", "p9"]}, "wywolania": {"tylko": ["wywolani\\w* systemow", "syscall", "system call"], "x": 90, "y": 45, "l": ["Wywołanie", "systemowe"], "r": ["wywolanie systemow", "syscall", "wywolan"], "slajdy": [7], "mod": ["wywolania"], "def": "Program prosi jądro o usługę, np. odczyt pliku. Procesor przechodzi wtedy w tryb jądra, a potem wraca do programu.", "ks": ["p7"]}, "proces": {"tylko": ["proces(y|u|ow|em|ie)?\\b", "process(es)?\\b", "program\\w* w (ruchu|trakcie)", "uruchomion\\w* program", "dzialajac\\w* program"], "nie": ["stan", "przelacz", "watk", "watek", "tablic", "planow", "glod"], "wsk": [["procesor", "Procesor to sprzęt, który wykonuje rozkazy. Tu chodzi o program w trakcie wykonania."]], "x": 110, "y": 170, "l": ["Proces", "(program w ruchu)"], "r": ["proces"], "slajdy": [11], "mod": ["stany"], "def": "Wykonujący się program z własną pamięcią, rejestrami i stanem. Jeden program może działać jako wiele procesów.", "ks": ["p11"]}, "planista": {"x": 300, "y": 170, "l": ["Planista", "procesora"], "r": ["planist", "scheduler"], "slajdy": [14, 15], "mod": ["planista"], "def": "Decyduje, który gotowy proces dostanie procesor i na jak długo.", "ks": ["p14"]}, "pw": {"tylko": ["pamiec wirtualn", "wirtualna pamiec", "virtual memory"], "wsk": [["podreczn", "Pamięć podręczna to szybka pamięć przy procesorze. Tu chodzi o własne adresy każdego procesu."], ["maszyn", "Maszyna wirtualna udaje cały komputer. Tu chodzi o własne adresy każdego procesu."], ["pamiec ram", "RAM to pamięć fizyczna. Tu chodzi o adresy, które widzi proces."]], "x": 480, "y": 170, "l": ["Pamięć wirtualna"], "r": ["wirtualn", "pamiec"], "slajdy": [19, 20], "mod": ["pamiec"], "def": "Każdy proces widzi własną przestrzeń adresów, a system tłumaczy je na adresy fizyczne. Dzięki temu procesy są od siebie odizolowane.", "ks": ["p19", "p20", "pb4"]}, "vm": {"tylko": ["maszyn\\w* wirtualn", "wirtualn\\w* maszyn", "virtual machine", "vm"], "x": 670, "y": 170, "l": ["Maszyna wirtualna", "(cały komputer)"], "r": ["maszyna wirtualn", "vm"], "slajdy": [26, 28, 29], "mod": ["wirtualizacja"], "def": "Program udający cały komputer, na którym działa osobny system operacyjny. Mocna izolacja, ale duży narzut.", "ks": ["p26", "p28"]}, "kontener": {"x": 915, "y": 170, "l": ["Kontener"], "r": ["kontener", "docker"], "slajdy": [27, 28, 29], "mod": ["wirtualizacja"], "def": "Odizolowana grupa procesów, która współdzieli jądro systemu gospodarza. Lżejszy i szybciej startuje niż maszyna wirtualna.", "ks": ["p27", "p28"]}, "stany": {"tylko": ["stany?\\b", "stan(ow|ami|y)? proces"], "x": 100, "y": 300, "l": ["Stany procesu"], "r": ["stan"], "slajdy": [12], "mod": ["stany"], "def": "Nowy, gotowy, wykonywany, oczekujący, zakończony. Na jednym rdzeniu tylko jeden proces naraz jest wykonywany.", "ks": ["p12"]}, "przelaczanie": {"tylko": ["kontekst", "context switch"], "wsk": [["zadan", "Zadania przełączają ludzie. Co zapisuje i wczytuje system, gdy zmienia proces?"]], "x": 300, "y": 300, "l": ["Przełączanie", "kontekstu"], "r": ["przelaczan", "kontekst"], "slajdy": [13], "mod": ["stany", "planista"], "def": "Zapis rejestrów jednego procesu i wczytanie drugiego. Tysiące razy na sekundę dają iluzję równoczesności, ale każde przełączenie kosztuje.", "ks": ["p13"]}, "reguly": {"rw": ["algorytm\\w* planowan", "round robin"], "x": 500, "y": 300, "l": ["Reguły: FCFS, SJF,", "rotacyjna, priorytety"], "r": ["fcfs", "sjf", "rotacyjn", "priorytet", "regul"], "slajdy": [14, 15], "mod": ["planista"], "def": "Każda reguła to inny kompromis: średni czas oczekiwania, sprawiedliwość, szybkość reakcji. Starzenie priorytetów chroni przed zagłodzeniem.", "ks": ["p14", "p15", "pb1"]}, "ludzie": {"nie": ["kontekst"], "x": 300, "y": 430, "l": ["Przełączanie zadań", "u ludzi"], "r": ["ludz", "czlowiek", "zadan"], "slajdy": [16], "mod": ["przelaczanie"], "def": "Po zmianie zadania reagujemy wolniej i mniej trafnie niż po jego powtórzeniu. To tylko analogia: wspólna lekcja to, że przełączanie nie jest darmowe.", "ks": ["p16"]}, "chmura": {"x": 790, "y": 300, "l": ["Chmura", "(IaaS, PaaS, SaaS)"], "r": ["chmur", "iaas", "paas", "saas", "cloud"], "slajdy": [30, 31], "mod": ["wirtualizacja"], "def": "Zasoby obliczeniowe udostępniane na żądanie przez sieć: sama infrastruktura, platforma albo gotowa aplikacja.", "ks": ["p30", "p31", "pb6"]}, "arch": {"x": 790, "y": 430, "l": ["Architektury: klient–serwer,", "P2P, warstwy, mikroserwisy"], "r": ["architektur", "klient", "serwer", "p2p", "mikroserwis", "warstw"], "slajdy": [22, 23, 24], "mod": ["architektury"], "def": "Sposoby podziału systemu na części, które komunikują się przez sieć. Każda architektura to inny kompromis.", "ks": ["p22", "p23", "p24", "pb6"]}, "wywl": {"x": 510, "y": 430, "l": ["Wywłaszczanie"], "r": ["wywlaszcz"], "ks": ["pb1"], "slajdy": [], "mod": ["planista"], "def": "Planista może przerwać działające zadanie, np. gdy minie kwant albo przyjdzie ważniejsze. W przykładzie z podręcznika skraca to średnie oczekiwanie z 4 do 3 ms.", "poza": true}, "glod": {"rw": ["glodzeni", "starvation"], "x": 300, "y": 565, "l": ["Zagłodzenie", "(lek: starzenie)"], "r": ["zaglodz", "starzen"], "ks": ["p14", "pb1"], "slajdy": [14], "mod": ["planista"], "def": "Zadanie o niskim priorytecie może nigdy nie dostać procesora. Starzenie temu zapobiega: priorytet rośnie z czasem oczekiwania."}, "mlfq": {"rw": ["mlfq", "sprzezeniem zwrotn"], "x": 590, "y": 565, "l": ["Kolejki", "wielopoziomowe"], "r": ["wielopoziom"], "ks": ["pb1"], "slajdy": [], "mod": [], "def": "Zadanie, które zużywa cały kwant, spada do niższej kolejki, a takie, które często czeka na klawiaturę, zostaje wysoko. Planista uczy się zachowania zadań.", "poza": true}, "tstron": {"rw": ["tabel\\w* stron", "page table"], "x": 480, "y": 45, "l": ["Tablica stron"], "r": ["tablica stron", "tablice stron"], "ks": ["pb4"], "slajdy": [], "mod": ["pamiec"], "def": "Dla każdej strony procesu podaje numer ramki w RAM i uprawnienia. Każdy proces ma własną tablicę, dlatego nie sięgnie do pamięci innego.", "poza": true}, "brak": {"rw": ["blad strony"], "x": 480, "y": -80, "l": ["Brak strony", "(page fault)"], "r": ["brak strony", "page fault"], "ks": ["pb4"], "slajdy": [], "mod": ["pamiec"], "def": "Strony nie ma w RAM, więc jądro wczytuje ją z dysku i wznawia proces. Trwa to setki do tysięcy razy dłużej niż zwykły dostęp; gdy zdarza się bez przerwy, mamy szamotanie.", "poza": true}, "tlb": {"x": 760, "y": 45, "l": ["TLB"], "r": ["tlb"], "ks": ["pb4"], "slajdy": [], "mod": [], "def": "Mała pamięć podręczna procesora z ostatnio użytymi tłumaczeniami adresów. Działa dzięki lokalności, tak jak pamięć podręczna z W5.", "poza": true}, "badanie": {"x": 850, "y": 565, "l": ["Badanie online", "(czas mierzy przeglądarka)"], "r": ["badanie online", "badanie psych"], "ks": ["pb6"], "slajdy": [], "mod": [], "def": "Strona z eksperymentem, serwer i baza to trzy warstwy. Czas reakcji mierzy się u klienta, bo pomiar na serwerze doliczałby zmienny czas przesyłu przez sieć.", "poza": true}, "dzwiek": {"x": 430, "y": 690, "l": ["Odtwarzanie dźwięku", "(twardy termin)"], "r": ["odtwarzan"], "rw": ["odtwarzacz", "dzwiek", "termin"], "ks": ["pb2"], "slajdy": [], "mod": [], "poza": true, "def": "Odtwarzacz musi przygotować kolejną porcję próbek, zanim skończy się poprzednia; inaczej usłyszysz trzask. Pomaga większy bufor (kosztem opóźnienia) albo wyższy priorytet, dzięki któremu odtwarzacz wywłaszcza inne programy."}, "wyscig": {"x": 100, "y": 430, "l": ["Wyścig"], "r": ["wyscig"], "ks": ["pb3"], "slajdy": [], "mod": [], "poza": true, "def": "Wynik zależy od kolejności, w jakiej planista przeplótł kroki programów na wspólnych danych. Dwie wpłaty po 50 zł mogą dać razem tylko 50 zł, choć każdy program z osobna jest poprawny."}, "blokada": {"x": 100, "y": 565, "l": ["Blokada", "(semafor)"], "r": ["blokad", "semafor"], "ks": ["pb3"], "slajdy": [], "mod": [], "poza": true, "def": "Do sekcji krytycznej, czyli fragmentu, którego nie wolno przeplatać, wpuszcza jeden wątek naraz. Semafor jest ogólniejszy: to licznik wolnych miejsc."}, "zaklesz": {"x": 130, "y": 690, "l": ["Zakleszczenie"], "r": ["zakleszczen"], "rw": ["deadlock"], "ks": ["pb3"], "slajdy": [], "mod": [], "poza": true, "def": "Każdy trzyma coś, na co czeka inny, i nikt nie może ruszyć dalej. Zapobiega mu zajmowanie zasobów zawsze w tej samej kolejności."}, "plik": {"x": 200, "y": -80, "l": ["Plik", "(lista bloków dysku)"], "r": ["plik"], "ks": ["pb5"], "slajdy": [], "mod": [], "poza": true, "def": "Nazwa i lista bloków na dysku. Bloki nie muszą leżeć obok siebie. Zwykłe usunięcie wykreśla nazwę ze spisu, a same dane mogą jeszcze przez jakiś czas zostać."}, "bdrzewo": {"x": 200, "y": -205, "l": ["B-drzewo", "(indeks bazy danych)"], "r": ["b drzew"], "rw": ["bdrzew"], "ks": ["pb5"], "slajdy": [], "mod": [], "poza": true, "def": "Drzewo, w którym jeden węzeł zajmuje cały blok dysku i mieści dużo posortowanych kluczy. Jest niskie, więc milion kluczy przeszukasz w ok. 3 odczytach zamiast ok. 20."}, "anonim": {"x": 850, "y": 690, "l": ["Anonimowość", "(ile bitów Cię zdradza)"], "r": ["anonimowosc"], "rw": ["anonim"], "ks": ["pb7"], "slajdy": [], "mod": ["anonim"], "poza": true, "def": "Do wskazania jednej osoby w Polsce wystarcza ok. 25 bitów. Płeć, data urodzenia i mała miejscowość dają razem prawie 29, więc samo usunięcie nazwiska nie czyni danych anonimowymi."}}, "K": [["proces", "wywolania", "prosi jądro\nprzez", {"e": [-44, 0]}], ["so", "proces", "zarządza", {"e": [-20, -6]}], ["so", "planista", "dzieli czas\nprzez", {"e": [40, 0]}], ["so", "pw", "izoluje\nprzez", {"e": [28, -6]}], ["proces", "stany", "przechodzi\nprzez"], ["planista", "przelaczanie", "zmienia\nproces przez", {"e": [-44, 0]}], ["planista", "reguly", "wybiera\nwedług", {"e": [34, -4]}], ["ludzie", "przelaczanie", "analogia:\nteż kosztuje"], ["vm", "so", "uruchamia\nwłasny", {"t": 0.3, "e": [14, -10]}], ["kontener", "vm", "lżejszy niż", {"e": [0, -14]}], ["chmura", "vm", "udostępnia", {"e": [-34, 0]}], ["chmura", "kontener", "udostępnia\nteż", {"e": [12, 0]}], ["arch", "chmura", "często działa w"], ["reguly", "wywl", "mogą dopuszczać"], ["reguly", "glod", "priorytety\ngrożą", {"t": 0.68, "e": [-6, 0]}], ["mlfq", "wywl", "stosują"], ["pw", "tstron", "działa\ndzięki", {"e": [30, 0]}], ["tstron", "brak", "może zgłosić"], ["tlb", "tstron", "przyspiesza odczyt"], ["badanie", "arch", "jest przykładem"], ["dzwiek", "wywl", "na czas\ndzięki", {"t": 0.35}], ["blokada", "wyscig", "zapobiega"], ["blokada", "zaklesz", "źle użyta\nmoże wywołać"], ["zaklesz", "glod", "to co innego niż"], ["so", "plik", "zapisuje\ndane jako"], ["bdrzewo", "plik", "czyta mało\nbloków, gdy szuka w"], ["badanie", "anonim", "musi zadbać o"]], "ksiazka": "skrypt/w11.html", "ksT": {"p6": "System operacyjny jako pośrednik", "p7": "Wywołanie systemowe", "p11": "Program a proces", "p14": "Planista", "p19": "Pamięć wirtualna", "pb4": "Pamięć wirtualna od środka: tablica stron i brak strony", "p26": "Maszyna wirtualna", "p27": "Kontener", "p12": "Stany procesu", "p13": "Przełączanie kontekstu", "pb1": "Planowanie w praktyce: wywłaszczanie, zagłodzenie i starzenie", "p16": "Przełączanie zadań u ludzi", "p30": "Chmura obliczeniowa", "pb6": "Studium przypadku: badanie psychologiczne online", "p22": "Klient–serwer i P2P", "pb2": "Droga piosenki: dlaczego dźwięk się zacina?", "pb3": "Dla chętnych: gdy procesy sobie przeszkadzają", "pb5": "Dla chętnych: gdzie są dane, gdy komputer jest wyłączony", "pb7": "Dla chętnych: ile bitów Cię zdradza", "p8": "Rodzaje systemów", "p9": "Częste błędy o systemach", "p15": "Przykład planowania", "p20": "Ochrona", "p23": "Architektura trójwarstwowa", "p24": "Monolit czy mikroserwisy?", "p28": "Maszyna wirtualna a kontener", "p31": "Częste błędy o chmurze"}, "widok": {"calosc": "0 -250 1000 990", "wyklad": "0 0 1000 615"}});
 </script>
 </body>
 </html>
