@@ -147,6 +147,7 @@ header .akson:is([data-stan="spoczynek"], [data-stan="mysli"]) { --ax-c: #8fb7e0
 @keyframes ax-grozi-cicho { 0%, 55%, 100% { transform: rotate(0); } 65% { transform: rotate(-10deg); } 75% { transform: rotate(9deg); } 85% { transform: rotate(-6deg); } 92% { transform: rotate(0); } }
 </style>
 <script src="licznik.js" defer></script>
+<script src="skrypt/uwagi.js" defer></script>
 </head>
 <body>
 <header>
@@ -184,9 +185,14 @@ header .akson:is([data-stan="spoczynek"], [data-stan="mysli"]) { --ax-c: #8fb7e0
     </ul>
   </section>
   <section class="lec jak" id="uwagi">
-    <h2>Pomóż poprawić podręcznik</h2>
-    <p style="margin: 0 0 8px">Coś w podręczniku jest niejasne albo błędne? Zaznacz ten fragment i kliknij go prawym przyciskiem myszy, a na telefonie dotknij „Zgłoś uwagę”. Możesz też zaproponować, co dodać lub zmienić.</p>
-    <p style="margin: 0">Znasz już większą część książki? Wypełnij <a href="skrypt/ankieta.html">ankietę o całym podręczniku</a>. Zajmuje ok. 3 minut i jest anonimowa.</p>
+    <h2>Pomóż poprawić podręcznik i ćwiczenia</h2>
+    <p style="margin: 0 0 8px">Coś jest niejasne, błędne albo nie działa? Możesz to zgłosić na każdej stronie, anonimowo i bez logowania. Możesz też zaproponować, co dodać lub zmienić.</p>
+    <ul>
+      <li><b>W ćwiczeniach</b> kliknij „Zgłoś uwagę” na górnym pasku.</li>
+      <li><b>W tekście</b>, także w podręczniku, zaznacz fragment i kliknij go prawym przyciskiem myszy, a na telefonie dotknij „Zgłoś uwagę”.</li>
+    </ul>
+    <p style="margin: 8px 0">Znasz już większą część książki? Wypełnij <a href="skrypt/ankieta.html">ankietę o całym podręczniku</a>. Zajmuje ok. 3 minut i jest anonimowa.</p>
+    <p style="margin: 0"><button type="button" data-uwaga hidden>Zgłoś uwagę do tej strony</button></p>
   </section>
   <section class="lec">
     <h2><a href="w01.html">Wykład 1. Czym jest informatyka?</a></h2>
@@ -498,6 +504,6 @@ header .akson:is([data-stan="spoczynek"], [data-stan="mysli"]) { --ax-c: #8fb7e0
     <p style="margin: 12px 0 0">Wszystko naraz: <a href="w12.html#diagnoza">Dlaczego zapisy zwalniają?</a> — studium przypadku na koniec kursu.</p>
   </section>
 </main>
-<footer><div class="wrap">dr Paweł Róg · Uniwersytet SWPS. Strony działają w przeglądarce, a Twoje odpowiedzi w niej zostają (poza trybem grupowym na wykładzie oraz uwagami i ankietami, które wyślesz z podręcznika). Strona zbiera anonimowe, zbiorcze statystyki odwiedzin i użycia ćwiczeń (GoatCounter, bez plików cookie). Materiały powstały z pomocą modelu językowego Claude (Anthropic). Za treść odpowiada dr Paweł Róg.</div></footer>
+<footer><div class="wrap">dr Paweł Róg · Uniwersytet SWPS. Strony działają w przeglądarce, a Twoje odpowiedzi w niej zostają (poza trybem grupowym na wykładzie oraz uwagami i ankietami, które wyślesz). Strona zbiera anonimowe, zbiorcze statystyki odwiedzin i użycia ćwiczeń (GoatCounter, bez plików cookie). Materiały powstały z pomocą modelu językowego Claude (Anthropic). Za treść odpowiada dr Paweł Róg.</div></footer>
 </body>
 </html>
