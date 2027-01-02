@@ -1,11 +1,17 @@
-// Zgłaszanie uwag do podręcznika: menu pod prawym przyciskiem, na telefonie przycisk „Zgłoś uwagę”.
-// Niżej ankiety: krótka pod rozdziałem i dłuższa o całej książce. Zgłoszenie trafia do skryptu Google (uwagi.gs), a ten dopisuje wiersz do prywatnego arkusza.
+// Zgłaszanie uwag na całej stronie: menu pod prawym przyciskiem, na telefonie przycisk „Zgłoś uwagę”.
+// Ćwiczenia (wNN.html) mają też stały przycisk na górnym pasku, a strona główna i sprobuj.html przyciski [data-uwaga].
+// Niżej ankiety: krótka pod rozdziałem, krótka pod ćwiczeniem i dłuższa o całej książce. Zgłoszenie trafia do skryptu Google (uwagi.gs), a ten dopisuje wiersz do prywatnego arkusza.
 (() => {
   // Adres wdrożonego skryptu Google (…/exec). Bez adresu strona działa tak, jakby tego pliku nie było.
   const ADRES = window.UWAGI_ADRES ?? 'https://script.google.com/macros/s/AKfycbxaf4KQZUt1geEft4KSWlSkwj6Q8vNh-ykDjJqhQl0_4XUEtSK8BA0I46vxKj1WBVbMeQ/exec';
   if (!ADRES && !window.UWAGI_POKAZ) return;   // UWAGI_POKAZ: próbka, w której nic nie jest wysyłane
+  // Ankieta pod ćwiczeniem: włączyć dopiero wtedy, gdy wdrożony skrypt Google zna formularz „cwiczenie”.
+  const ANKIETA_CWICZEN = window.UWAGI_ANKIETA_CWICZEN ?? false;
+  const KSIAZKA = !!document.querySelector('.stopka') || /\/skrypt\//.test(location.pathname);
+  const PLIK = location.pathname.match(/(\w+)\.html$/)?.[1] || 'index';
+  const NR_CWICZEN = !KSIAZKA && document.querySelector('section[id^="v-"]') ? String(+(PLIK.match(/^w(\d\d)/)?.[1] || window.UWAGI_NR || 0)) : '';
   const RODZAJE = [
-    ['blad', 'Błąd w treści', 'Co jest nie tak? Jak powinno być?'],
+    KSIAZKA ? ['blad', 'Błąd w treści', 'Co jest nie tak? Jak powinno być?'] : ['blad', 'Błąd', 'Co jest nie tak? Jeśli coś nie działa: co robisz i co się wtedy dzieje?'],
     ['literowka', 'Literówka', 'Jak powinno być? (możesz pominąć)'],
     ['niejasne', 'Niejasne', 'Czego brakuje, żeby to zrozumieć?'],
     ['propozycja', 'Propozycja', 'Co dodać lub zmienić?'],
@@ -13,11 +19,21 @@
   const MAKS_FRAGMENT = 600, MAKS_KOMENTARZ = 1500, OTOCZENIE = 80;
   const OBIEKTY = 'figure, pre.kod, .teza, .tab, .akson';
 
-  const main = document.querySelector('main');
+  // sprobuj.html ma dwa elementy main
+  const main = document.querySelectorAll('main').length > 1 ? document.body : document.querySelector('main');
   if (!main) return;
 
   const styl = document.createElement('style');
   styl.textContent = `
+:where(:root) { --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; --mono: ui-monospace, Menlo, Consolas, monospace; --radius: 10px; --muted: var(--text-2); --surface-2: var(--bg); --good: light-dark(#2e7d5b, #6fc49b); --bad: light-dark(#b3362f, #f0938c); }
+.uw-zglos { flex: none; min-height: 36px; padding: 0 14px; font: 600 .9rem/1.2 var(--font); color: inherit; background: none; border: 1px solid currentColor; border-radius: 99px; cursor: pointer; }
+.uw-zglos:hover { background: rgba(255, 255, 255, .16); }
+.uw-zglos:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+@media (pointer: coarse) { .uw-zglos { min-height: 44px; } }
+.uw-okno .uw-dolacz { display: flex; align-items: center; gap: 9px; min-height: 44px; margin-top: .6em; font-weight: 600; cursor: pointer; }
+.uw-okno .uw-dolacz input { width: 18px; height: 18px; margin: 0; accent-color: var(--accent); }
+.uw-okno blockquote.uw-zrzut { margin: 0 0 .6em; font-size: .88rem; }
+.uw-okno blockquote.uw-zrzut.nie { opacity: .5; text-decoration: line-through; }
 .uw-menu, .uw-okno { background: var(--surface); color: var(--text); border: 1px solid var(--border); box-shadow: 0 8px 28px rgba(0, 0, 0, .24); font: 1rem/1.45 var(--font); }
 .uw-menu { position: fixed; z-index: 40; width: max-content; max-width: calc(100vw - 16px); padding: 6px; border-radius: 10px; }
 .uw-menu[hidden], .uw-przycisk[hidden] { display: none; }
@@ -58,7 +74,7 @@
 .uw-podp button { flex: none; min-height: 44px; padding: 0 14px; font: 600 .95rem/1.2 var(--font); color: var(--accent); background: none; border: 0; border-radius: 6px; cursor: pointer; }
 .uw-podp button:hover { text-decoration: underline; }
 .uw-podp button:focus-visible { outline: 2px solid var(--accent); }
-.uw-ankieta h2 { margin: 0 0 .2em; padding: 0; border: 0; font-size: 1.3rem; }
+.uw-ankieta h2, .uw-ankieta h3 { margin: 0 0 .2em; padding: 0; border: 0; font-size: 1.3rem; }
 .uw-ankieta > p { margin: 0 0 1em; color: var(--text-2); font-size: .95rem; }
 .uw-ankieta fieldset { margin: 0 0 1.4em; padding: 0; border: 0; min-width: 0; }
 .uw-ankieta legend, .uw-ankieta .uw-et { display: block; padding: 0; margin-bottom: .5em; font-weight: 600; }
@@ -85,7 +101,7 @@
 .uw-ankieta .uw-stan.zle { color: var(--bad); }
 .uw-ankieta .uw-stan.ok { color: var(--good); }
 .uw-ankieta pre { margin: .8em 0 0; padding: 10px; overflow: auto; font: .84rem/1.45 var(--mono); background: var(--surface); border-radius: 8px; white-space: pre-wrap; overflow-wrap: anywhere; }
-@media print { .uw-menu, .uw-przycisk, .uw-link, .uw-ankieta, .uw-podp { display: none; } }`;
+@media print { .uw-menu, .uw-przycisk, .uw-link, .uw-zglos, .uw-ankieta, .uw-podp { display: none; } }`;
   document.head.append(styl);
 
   const el = (tag, wl = {}, ...dzieci) => {
@@ -99,16 +115,23 @@
   const element = w => w && (w.nodeType === 1 ? w : w.parentElement);
 
   // ---- opis miejsca: rozdział, podrozdział, kotwica, slajd ----
-  const ROZDZIAL = document.querySelector('.numer')?.textContent.trim() || location.pathname.match(/(\w+)\.html$/)?.[1] || 'index';
+  // W arkuszu: numer rozdziału, nazwa strony podręcznika bez numeru albo „ćwiczenia 6”, „strona główna”, „sprobuj”.
+  const ROZDZIAL = document.querySelector('.numer')?.textContent.trim() || (KSIAZKA ? PLIK : NR_CWICZEN ? 'ćwiczenia ' + NR_CWICZEN : PLIK === 'index' ? 'strona główna' : PLIK);
+  const NIE_CWICZENIE = ['start', 'mapa', 'ustawienia', 'koniec'];
+  const nazwaSekcji = s => s?.id.replace(/^[vc]-/, '') || '';
+  const sekcjaZ = e => KSIAZKA ? null : e?.closest('section[id^="v-"], section[id^="c-"]');
+  const otwarta = () => KSIAZKA ? null : [...document.querySelectorAll('section[id^="v-"], section[id^="c-"]')].find(s => s.getClientRects().length);
   const miejsce = e => {
     let naglowek = null;
     for (const h of main.querySelectorAll('h2, h3')) {
       if (h.compareDocumentPosition(e) & Node.DOCUMENT_POSITION_FOLLOWING || h.contains(e)) naglowek = h; else break;
     }
     const slajd = e.closest('.fr')?.querySelector('.marg .sl')?.textContent.match(/\d+/)?.[0] || '';
+    const sekcja = sekcjaZ(e), cw = sekcja && czysty(sekcja.querySelector('h1, h2')?.textContent || ''), tytul = naglowek ? czysty(naglowek.textContent) : '';
+    const id = e.closest('[id]')?.id || '';
     return {
-      podrozdzial: naglowek ? czysty(naglowek.textContent) : '',
-      kotwica: e.closest('[id]')?.id || '',
+      podrozdzial: cw && tytul !== cw && sekcja.contains(naglowek) ? cw + ' › ' + tytul : cw || tytul,
+      kotwica: sekcja ? nazwaSekcji(sekcja) + (id && id !== sekcja.id ? '/' + id : '') : id,
       slajd,
     };
   };
@@ -116,9 +139,9 @@
   // Zaznaczony tekst z kilkoma słowami przed i po, żeby dało się go odnaleźć w źródle.
   const zZaznaczenia = () => {
     const s = getSelection();
-    if (!s || s.isCollapsed || !s.rangeCount) return null;
+    if (!s || s.isCollapsed || !s.rangeCount || document.activeElement?.matches('input, textarea')) return null;   // wpisany tekst nie jest treścią strony
     const r = s.getRangeAt(0), wezel = element(r.commonAncestorContainer), pocz = element(r.startContainer);
-    if (!wezel || !main.contains(wezel) || wezel.closest('.stopka')) return null;
+    if (!wezel || !main.contains(wezel) || wezel.closest('.stopka, .uw-ankieta, .uw-okno, .uw-menu')) return null;
     const tekst = czysty(s.toString());
     if (!tekst) return null;
     const blok = wezel.closest('.tx, .fr, section, main') || main;
@@ -132,7 +155,7 @@
   };
 
   const zObiektu = cel => {
-    const o = cel?.closest?.(OBIEKTY);
+    const o = KSIAZKA && cel?.closest?.(OBIEKTY);   // w ćwiczeniach rysunki się klika, więc tam tylko tekst i przycisk
     if (!o || !main.contains(o)) return null;
     const f = o.closest('figure') || o;
     const img = f.querySelector('img'), podpis = f.querySelector('figcaption');
@@ -147,10 +170,40 @@
 
   const zRozdzialu = () => ({ typ: 'rozdział', podrozdzial: '', kotwica: '', slajd: '', fragment: '', przed: '', po: '' });
 
+  // ---- uwaga do całego ćwiczenia albo strony, razem ze stanem ćwiczenia ----
+  // Stan to wybrane ustawienia i widoczne komunikaty. Tekst wpisany przez czytelnika nigdy do niego nie trafia, także powtórzony w komunikacie.
+  const stanCwiczenia = s => {
+    const widac = e => e.getClientRects().length > 0 && !e.closest('.uw-ankieta');
+    const wez = sel => [...s.querySelectorAll(sel)].filter(widac);
+    const podpis = e => czysty(e.labels?.[0]?.innerText || e.getAttribute('aria-label') || '');
+    const ust = [
+      ...wez('[aria-pressed="true"]').map(b => czysty(b.innerText || b.getAttribute('aria-label') || '')),
+      ...wez('input:checked').map(podpis),
+      ...wez('select').map(e => czysty(e.selectedOptions[0]?.textContent || '')),
+      ...wez('input[type=range]').map(e => { const t = czysty(e.parentElement.innerText), p = podpis(e); return (t.length > p.length && t.length <= 60 ? t : p) + ' [suwak: ' + e.value + ']'; }),
+    ].filter(Boolean).map(t => skroc(t, 80));
+    const wpisane = [...s.querySelectorAll('input, textarea')].filter(e => !/^(range|radio|checkbox|button|submit|color|file)$/.test(e.type))
+      .map(e => czysty(e.value).toLowerCase()).filter(t => t.length > 2);
+    const kom = wez('[aria-live], [role=status], .fbline, .qfb').filter(e => !e.parentElement.closest('[aria-live], [role=status]'))
+      .map(e => czysty(e.innerText)).filter(t => t && !wpisane.some(w => t.toLowerCase().includes(w))).map(t => skroc(t, 200));
+    return skroc([ust.length && 'Ustawienia: ' + [...new Set(ust)].join('; '), kom.length && 'Na ekranie: ' + [...new Set(kom)].join(' | ')].filter(Boolean).join('\n'), MAKS_FRAGMENT);
+  };
+  const zeStrony = () => {
+    const s = otwarta(), nazwa = nazwaSekcji(s), cw = s && !NIE_CWICZENIE.includes(nazwa);
+    const tytul = s ? czysty(s.querySelector('h1, h2')?.textContent || '') : '';
+    return {
+      ...zRozdzialu(), podrozdzial: tytul, kotwica: nazwa, fragment: cw ? stanCwiczenia(s) : '',
+      opis: cw ? 'Uwaga do ćwiczenia „' + tytul.replace(/^\d+\.\s*/, '') + '”' : nazwa === 'mapa' ? 'Uwaga do mapy pojęć' : PLIK === 'index' ? 'Uwaga do strony głównej' : 'Uwaga do tej strony',
+    };
+  };
+
   // ---- okno zgłoszenia ----
   const okno = el('dialog', { className: 'uw-okno' });
   okno.setAttribute('aria-labelledby', 'uw-naglowek');
   document.body.append(okno);
+  // Ćwiczenia sterowane klawiaturą nasłuchują na całym dokumencie, więc pisanie uwagi nie może do nich dotrzeć.
+  const wyciszKlawisze = e => { for (const t of ['keydown', 'keyup', 'keypress']) e.addEventListener(t, z => z.stopPropagation()); };
+  wyciszKlawisze(okno);
   let podswietlony = null;
   okno.addEventListener('close', () => { podswietlony?.classList.remove('uw-cel'); podswietlony = null; });
 
@@ -196,19 +249,25 @@
     const anuluj = el('button', { type: 'button', textContent: 'Anuluj' });
     const slij = el('button', { type: 'submit', className: 'uw-wyslij', textContent: 'Wyślij' });
     const OPISY = { rysunek: 'Rysunek', tabela: 'Tabela', kod: 'Kod', 'wzór': 'Wzór' };
-    const cytat = cel.typ === 'rozdział' ? 'Uwaga do całego rozdziału' : cel.typ === 'tekst' ? '„' + cel.fragment + '”'
+    const cytat = cel.opis ? cel.opis : cel.typ === 'rozdział' ? 'Uwaga do całego rozdziału' : cel.typ === 'tekst' ? '„' + cel.fragment + '”'
       : /^(Rysunek|Tabela)\s/.test(cel.fragment) ? cel.fragment : OPISY[cel.typ] + ': ' + cel.fragment;
+    // stan ćwiczenia: widać go w całości i można go nie wysyłać
+    const zrzut = cel.opis && cel.fragment ? el('blockquote', { className: 'uw-zrzut', textContent: cel.fragment }) : null;
+    const dolacz = zrzut && el('input', { type: 'checkbox', checked: true });
+    dolacz?.addEventListener('change', () => zrzut.classList.toggle('nie', !dolacz.checked));
     const form = el('form', { method: 'dialog', noValidate: true },
       el('h2', { id: 'uw-naglowek', textContent: 'Zgłoś uwagę' }),
       el('blockquote', { textContent: cytat }), wybor,
       etykieta, pole, pulapka,
-      el('p', { className: 'uw-info', textContent: 'Zgłoszenie jest anonimowe. Nie wpisuj nazwisk ani adresów.' }),
+      ...(zrzut ? [el('label', { className: 'uw-dolacz' }, dolacz, 'Dołącz stan ćwiczenia, pomoże znaleźć błąd'), zrzut] : []),
+      el('p', { className: 'uw-info', textContent: 'Zgłoszenie jest anonimowe. Nie wpisuj nazwisk ani adresów.' + (KSIAZKA ? '' : ' Wyślemy też nazwę miejsca na stronie, wersję strony i rozmiar okna.') }),
       stan, el('div', { className: 'uw-rzad' }, anuluj, slij));
     anuluj.addEventListener('click', () => okno.close());
     form.addEventListener('submit', async e => {
       e.preventDefault();
       if (slij.disabled) return;
-      const { obiekt, ...opis } = cel;
+      const { obiekt, opis: _, ...opis } = cel;
+      if (dolacz && !dolacz.checked) opis.fragment = '';
       const wybrany = form.querySelector('[name=uw-rodzaj]:checked')?.value;
       stan.className = 'uw-stan';
       if (!wybrany) { stan.classList.add('zle'); stan.textContent = 'Wybierz rodzaj uwagi.'; return; }
@@ -223,7 +282,7 @@
         if (ADRES) { await wyslij(dane); schowajPodpowiedz(); }
         stan.classList.add('ok');
         stan.textContent = ADRES ? 'Dziękujemy, uwaga zapisana.' : 'Tryb pokazowy: nic nie wysłano. Tak wyglądałoby zgłoszenie:';
-        wybor.disabled = pole.disabled = true; slij.remove(); anuluj.textContent = 'Zamknij'; anuluj.focus();
+        wybor.disabled = pole.disabled = true; if (dolacz) dolacz.disabled = true; slij.remove(); anuluj.textContent = 'Zamknij'; anuluj.focus();
         if (!ADRES) stan.after(pokazowo(dane));
       } catch {
         slij.disabled = false; slij.textContent = 'Spróbuj ponownie';
@@ -239,7 +298,7 @@
   // ---- menu pod prawym przyciskiem ----
   const menu = el('div', { className: 'uw-menu', hidden: true });
   menu.setAttribute('role', 'menu'); menu.setAttribute('aria-label', 'Zgłoś uwagę');
-  document.body.append(menu);
+  document.body.append(menu); wyciszKlawisze(menu);
   let wroc = null;
   const zamknijMenu = () => { if (!menu.hidden) { menu.hidden = true; wroc?.focus?.({ preventScroll: true }); } };
   const pokazMenu = (cel, x, y) => {
@@ -267,6 +326,7 @@
   main.addEventListener('contextmenu', e => {
     if (e.shiftKey || dotyk) return;                         // zwykłe menu przeglądarki
     const s = getSelection();
+    if (e.target.closest('input, textarea, .uw-okno, .uw-menu')) return;
     const wZaznaczeniu = !s.isCollapsed && s.containsNode(e.target, true);
     const cel = (wZaznaczeniu && zZaznaczenia()) || (!e.target.closest('a, input, textarea') && zObiektu(e.target));
     if (!cel) return;
@@ -322,6 +382,12 @@
     link.style.marginTop = '.6em';
   }
 
+  // ---- przyciski poza podręcznikiem ----
+  const podlacz = b => { b.addEventListener('click', () => otworz(zeStrony(), '')); b.hidden = false; };
+  document.querySelectorAll('[data-uwaga]').forEach(b => { b.classList.add('uw-link'); podlacz(b); });
+  const pasek = NR_CWICZEN && document.querySelector('header.top .bar');
+  if (pasek) { const b = el('button', { type: 'button', className: 'uw-zglos', textContent: 'Zgłoś uwagę' }); podlacz(b); pasek.append(b); }
+
   // ---- podpowiedź na początku rozdziału: znika na stałe po zamknięciu albo po pierwszej wysłanej uwadze ----
   const PODPOWIEDZ = 'wdi-uwagi-podpowiedz';
   let podpowiedzUwag = null;
@@ -351,6 +417,14 @@
         { pole: 'niejasne', typ: 'tekst', tresc: 'Co było najmniej jasne?', maks: 1000 },
       ],
     },
+    cwiczenie: {
+      tytul: 'Jak oceniasz to ćwiczenie?', opis: 'Trzy krótkie pytania, ok. 20 sekund. Odpowiedzi są anonimowe i pomagają poprawić ćwiczenia.',
+      pytania: [
+        { pole: 'trudnosc', typ: 'skala', tresc: 'Jak trudne było ćwiczenie?', konce: ['bardzo łatwe', 'bardzo trudne'] },
+        { pole: 'pomoglo', typ: 'skala', tresc: 'Na ile pomogło Ci zrozumieć temat?', konce: ['wcale', 'bardzo'] },
+        { pole: 'niejasne', typ: 'tekst', tresc: 'Co było niejasne albo przeszkadzało?', maks: 1000 },
+      ],
+    },
     ksiazka: {
       tytul: 'Ankieta o całej książce', opis: 'Siedem pytań, ok. 3 minuty. Odpowiedzi są anonimowe. Każde pytanie możesz pominąć.',
       pytania: [
@@ -371,11 +445,12 @@
   const wyslane = () => { try { return JSON.parse(localStorage.getItem(WYSLANE)) || {}; } catch { return {}; } };
   const zapamietaj = klucz => { try { localStorage.setItem(WYSLANE, JSON.stringify({ ...wyslane(), [klucz]: 1 })); } catch { /* pamięć niedostępna */ } };
 
-  const ankieta = (nazwa, rozdzial) => {
-    const a = ANKIETY[nazwa], klucz = rozdzial || nazwa, id = numer(), idn = 'ank-' + nazwa;
+  const ankieta = (nazwa, rozdzial, cwiczenie = '') => {
+    const a = ANKIETY[nazwa], klucz = cwiczenie ? 'cw/' + rozdzial + '/' + cwiczenie : rozdzial || nazwa, id = numer(), idn = 'ank-' + (cwiczenie || nazwa);
     const sekcja = el('section', { className: 'uw-ankieta', id: idn });
     sekcja.setAttribute('aria-labelledby', idn + '-t');
-    const tytul = el('h2', { id: idn + '-t', textContent: a.tytul, tabIndex: -1 });
+    wyciszKlawisze(sekcja);
+    const tytul = el(cwiczenie ? 'h3' : 'h2', { id: idn + '-t', textContent: a.tytul, tabIndex: -1 });
     const form = el('form', { noValidate: true });
 
     // Ponowne kliknięcie zaznaczonej odpowiedzi ją cofa: żadne pytanie nie jest obowiązkowe.
@@ -394,7 +469,7 @@
     const tekst = (p, tag) => {
       const t = el(tag, { id: idn + '-' + p.pole, name: idn + '-' + p.pole, maxLength: p.maks });
       if (tag === 'input') t.type = 'text';
-      return [el('label', { className: 'uw-et', htmlFor: t.id }, p.tresc, ...(nazwa === 'rozdzial' ? [' ', el('span', { className: 'uw-pod', textContent: '(nieobowiązkowe)' })] : [])), t];
+      return [el('label', { className: 'uw-et', htmlFor: t.id }, p.tresc, ...(nazwa !== 'ksiazka' ? [' ', el('span', { className: 'uw-pod', textContent: '(nieobowiązkowe)' })] : [])), t];
     };
 
     for (const p of a.pytania) {
@@ -448,7 +523,7 @@
       const odp = zbierz();
       stan.className = 'uw-stan';
       if (!Object.keys(odp).length) { stan.classList.add('zle'); stan.textContent = 'Odpowiedz przynajmniej na jedno pytanie.'; return; }
-      const dane = { formularz: nazwa, id, ...(rozdzial ? { rozdzial } : {}), ...odp, wersja: WERSJA, strona_www: pulapka.value };
+      const dane = { formularz: nazwa, id, ...(rozdzial ? { rozdzial } : {}), ...(cwiczenie ? { cwiczenie } : {}), ...odp, wersja: WERSJA, strona_www: pulapka.value };
       slij.disabled = true; stan.textContent = 'Wysyłam…';
       try {
         if (ADRES) { await wyslij(dane); zapamietaj(klucz); podziekuj('Dziękujemy, odpowiedzi zapisane.'); }
@@ -472,6 +547,15 @@
     if (['12', '15'].includes(ROZDZIAL) && !wyslane().ksiazka) {
       literatura.before(el('p', { className: 'uw-dalej' }, 'To już koniec ' + (ROZDZIAL === '12' ? 'części obowiązkowej' : 'książki') + '. Masz jeszcze 3 minuty? Wypełnij ',
         el('a', { href: 'ankieta.html', textContent: 'ankietę o całej książce' }), '.'));
+    }
+  }
+  // Ankieta pod ćwiczeniem: na końcu, ale przed źródłami.
+  if (NR_CWICZEN && ANKIETA_CWICZEN) {
+    for (const s of document.querySelectorAll('section[id^="v-"]')) {
+      const nazwa = nazwaSekcji(s), ost = s.lastElementChild;
+      if (NIE_CWICZENIE.includes(nazwa)) continue;
+      const a = ankieta('cwiczenie', NR_CWICZEN, nazwa);
+      if (ost?.matches('.src')) ost.before(a); else s.append(a);
     }
   }
   document.querySelector('[data-ankieta="ksiazka"]')?.replaceWith(ankieta('ksiazka', ''));

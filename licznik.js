@@ -125,7 +125,7 @@
 
   // Pierwsze użycie przycisku, pola albo rysunku. Faza przechwytywania: stan sprzed reakcji ćwiczenia jest punktem odniesienia.
   const uzycie = (e) => {
-    if (!e.isTrusted || !(e.target instanceof Element)) return;
+    if (!e.isTrusted || !(e.target instanceof Element) || e.target.closest('.uw-ankieta')) return;
     const sekcja = e.target.closest('section[id^="v-"]'), nazwa = sekcja?.id.slice(2);
     if (!nazwa || nieCwiczenie.includes(nazwa) || rozpoczete.has(nazwa)) return;
     if (e.type === 'click' && (e.target.closest('a, summary, .akson') || !e.target.closest('button, input, select, textarea, label, svg, canvas, [role="button"]'))) return;
