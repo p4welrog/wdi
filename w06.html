@@ -505,10 +505,10 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
   <nav class="wrap tabs" aria-label="Ćwiczenia">
     <a href="#start">Start</a>
     <a href="#mapa">Mapa pojęć</a>
-    <a href="#schemat">1. Schemat i kod</a>
-    <a href="#testy">2. Łowca błędów</a>
-    <a href="#wzrost">3. Wyścig wzrostu</a>
-    <a href="#binarne">4. Binarne krok po kroku</a>
+    <a href="#binarne">1. Binarne krok po kroku</a>
+    <a href="#wzrost">2. Wyścig wzrostu</a>
+    <a href="#testy">3. Łowca błędów</a>
+    <a href="#schemat">4. Schemat i kod</a>
     <a href="#slownik">5. Słownik w głowie</a>
     <a href="#krzywa">6. Dokąd zmierza krzywa?</a>
   </nav>
@@ -523,19 +523,19 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 <!-- ═══════════════════ START ═══════════════════ -->
 <section id="v-start">
   <h1>Algorytmy: zapis, poprawność, złożoność — ćwiczenia</h1>
-  <div class="ax-powitanie"><div class="ax-postac"><svg class="akson" viewBox="-150 -185 300 340" data-stan="spoczynek" aria-hidden="true" focusable="false"><ellipse class="cien" cx="20" cy="140" rx="70" ry="7"/><g class="cialo"><g class="ogon"><path class="g" d="M50.0 60.0 C95.0 70.0 75.0 115.0 105.0 120.0" stroke-width="9.38"/><path class="impuls" pathLength="1" d="M50.0 60.0 C95.0 70.0 75.0 115.0 105.0 120.0" stroke-width="13.64"/><rect class="mielina" x="70.0" y="72.0" width="26" height="12" rx="5" transform="rotate(60 83.0 78.0)" stroke-width="4.26"/><rect class="mielina" x="79.0" y="100.0" width="26" height="12" rx="5" transform="rotate(85 92.0 106.0)" stroke-width="4.26"/><path class="g" d="M105.0 120.0 L93.0 132.0" stroke-width="6.82"/><circle class="gf" cx="93.0" cy="132.0" r="4.5"/><path class="g" d="M105.0 120.0 L110.0 132.0" stroke-width="6.82"/><circle class="gf" cx="110.0" cy="132.0" r="4.5"/><path class="g" d="M105.0 120.0 L125.0 132.0" stroke-width="6.82"/><circle class="gf" cx="125.0" cy="132.0" r="4.5"/></g><g class="m m-neutralna"><path class="g" d="M-52.0 -60.0 Q-74.0 -80.0 -62.0 -102.0" stroke-width="6.82"/><path class="g" d="M-62.0 -102.0 L-48.6 -108.7" stroke-width="5.12"/><path class="g" d="M-62.0 -102.0 L-63.7 -116.9" stroke-width="5.12"/><path class="g" d="M50.0 -62.0 Q66.0 -78.0 50.0 -94.0" stroke-width="6.82"/><path class="g" d="M50.0 -94.0 L47.4 -108.8" stroke-width="5.12"/><path class="g" d="M50.0 -94.0 L35.2 -96.6" stroke-width="5.12"/><path class="g" d="M-62.0 50.0 Q-76.0 66.0 -90.0 82.0" stroke-width="6.82"/><path class="g" d="M-90.0 82.0 L-104.6 85.6" stroke-width="5.12"/><path class="g" d="M-90.0 82.0 L-91.6 96.9" stroke-width="5.12"/></g><g class="m m-zadowolona"><path class="g" d="M-50.0 -62.0 Q-62.0 -86.0 -44.0 -106.0" stroke-width="6.82"/><path class="g" d="M-44.0 -106.0 L-29.4 -109.4" stroke-width="5.12"/><path class="g" d="M-44.0 -106.0 L-42.2 -120.9" stroke-width="5.12"/><path class="g" d="M48.0 -64.0 Q60.0 -90.0 52.0 -112.0" stroke-width="6.82"/><path class="g" d="M52.0 -112.0 L55.9 -126.5" stroke-width="5.12"/><path class="g" d="M52.0 -112.0 L39.7 -120.6" stroke-width="5.12"/><path class="g" d="M-66.0 45.0 Q-86.0 50.0 -98.0 66.0" stroke-width="6.82"/><path class="g" d="M-98.0 66.0 L-112.3 70.7" stroke-width="5.12"/><path class="g" d="M-98.0 66.0 L-98.5 81.0" stroke-width="5.12"/></g><g class="m m-zdziwiona"><path class="g" d="M-42.0 -68.0 Q-46.0 -92.0 -40.0 -116.0" stroke-width="6.82"/><path class="g" d="M-40.0 -116.0 L-28.7 -125.8" stroke-width="5.12"/><path class="g" d="M-40.0 -116.0 L-45.4 -130.0" stroke-width="5.12"/><path class="g" d="M44.0 -66.0 Q50.0 -88.0 48.0 -112.0" stroke-width="6.82"/><path class="g" d="M48.0 -112.0 L55.6 -125.0" stroke-width="5.12"/><path class="g" d="M48.0 -112.0 L38.4 -123.5" stroke-width="5.12"/><path class="g" d="M-68.0 42.0 Q-90.0 44.0 -102.0 50.0" stroke-width="6.82"/><path class="g" d="M-102.0 50.0 L-116.8 47.8" stroke-width="5.12"/><path class="g" d="M-102.0 50.0 L-109.1 63.2" stroke-width="5.12"/></g><g class="m m-ostrzegajaca"><path class="g" d="M-54.0 -58.0 Q-78.0 -70.0 -86.0 -90.0" stroke-width="6.82"/><path class="g" d="M-86.0 -90.0 L-82.6 -104.6" stroke-width="5.12"/><path class="g" d="M-86.0 -90.0 L-98.6 -98.2" stroke-width="5.12"/><path class="g" d="M46.0 -64.0 Q56.0 -80.0 42.0 -92.0" stroke-width="6.82"/><path class="g" d="M42.0 -92.0 L38.3 -106.5" stroke-width="5.12"/><path class="g" d="M42.0 -92.0 L27.1 -93.5" stroke-width="5.12"/><path class="g" d="M-60.0 52.0 Q-70.0 72.0 -76.0 92.0" stroke-width="6.82"/><path class="g" d="M-76.0 92.0 L-87.8 101.3" stroke-width="5.12"/><path class="g" d="M-76.0 92.0 L-71.3 106.2" stroke-width="5.12"/></g><g class="antena"><path class="g" d="M0.0 -76.0 C-8.0 -105.0 25.0 -112.0 18.0 -132.0" stroke-width="8.53"/><path class="g" d="M5.0 -100.0 L-16.0 -118.0" stroke-width="6.39"/><circle class="kolbka" cx="18.0" cy="-136.0" r="12.0" stroke-width="4.26"/><g class="promienie"><path class="c" d="M34.5 -145.5 L43.1 -150.5" stroke-width="5.12"/><path class="c" d="M18.0 -155.0 L18.0 -165.0" stroke-width="5.12"/><path class="c" d="M1.5 -145.5 L-7.1 -150.5" stroke-width="5.12"/></g></g><g class="m m-neutralna"><g class="ra-l"><path class="g" d="M-72.0 10.0 C-100.0 25.0 -100.0 25.0 -110.0 50.0" stroke-width="8.53"/><path class="g" d="M-110.0 50.0 L-122.6 58.2" stroke-width="5.97"/><path class="g" d="M-110.0 50.0 L-106.6 64.6" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 10.0 C100.0 20.0 100.0 20.0 112.0 45.0" stroke-width="8.53"/><path class="g" d="M112.0 45.0 L109.6 59.8" stroke-width="5.97"/><path class="g" d="M112.0 45.0 L125.1 52.4" stroke-width="5.97"/></g></g><g class="m m-zadowolona"><g class="ra-l"><path class="g" d="M-72.0 5.0 C-100.0 -10.0 -100.0 -10.0 -105.0 -45.0" stroke-width="8.53"/><path class="g" d="M-105.0 -45.0 L-98.2 -58.4" stroke-width="5.97"/><path class="g" d="M-105.0 -45.0 L-115.3 -55.9" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 5.0 C100.0 -5.0 100.0 -5.0 110.0 -35.0" stroke-width="8.53"/><path class="g" d="M110.0 -35.0 L122.0 -43.9" stroke-width="5.97"/><path class="g" d="M110.0 -35.0 L105.7 -49.4" stroke-width="5.97"/></g></g><g class="m m-zdziwiona"><g class="ra-l"><path class="g" d="M-72.0 -5.0 C-100.0 -50.0 -100.0 -50.0 -95.0 -85.0" stroke-width="8.53"/><path class="g" d="M-95.0 -85.0 L-84.7 -95.9" stroke-width="5.97"/><path class="g" d="M-95.0 -85.0 L-101.8 -98.4" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 -5.0 C100.0 -50.0 100.0 -50.0 95.0 -85.0" stroke-width="8.53"/><path class="g" d="M95.0 -85.0 L101.8 -98.4" stroke-width="5.97"/><path class="g" d="M95.0 -85.0 L84.7 -95.9" stroke-width="5.97"/></g></g><g class="m m-ostrzegajaca"><g class="ra-l"><path class="g" d="M-72.0 10.0 C-100.0 30.0 -100.0 30.0 -110.0 55.0" stroke-width="8.53"/><path class="g" d="M-110.0 55.0 L-122.6 63.2" stroke-width="5.97"/><path class="g" d="M-110.0 55.0 L-106.6 69.6" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 -5.0 C105.0 -20.0 100.0 -60.0 100.0 -95.0" stroke-width="8.53"/><g class="palec"><path class="g" d="M100.0 -95.0 L100.0 -122.0" stroke-width="7.67"/><path class="g" d="M100.0 -95.0 L114.0 -107.0" stroke-width="6.39"/></g></g></g><ellipse class="soma" cx="0" cy="0" rx="80" ry="78" stroke-width="6.39"/><g class="m m-neutralna twarz"><g class="oczy"><g class="zr"><circle class="tf" cx="-32.0" cy="-10.0" r="10.0"/><circle class="bf" cx="-28.5" cy="-14.0" r="3.0"/><circle class="tf" cx="32.0" cy="-10.0" r="10.0"/><circle class="bf" cx="35.5" cy="-14.0" r="3.0"/></g></g><path class="t" d="M-20.0 22.0 C-8.0 32.0 8.0 32.0 20.0 22.0" stroke-width="6.82"/></g><g class="m m-zadowolona twarz"><path class="t" d="M-45.0 -10.0 A13.0 13.0 0 0 1 -19.0 -10.0" stroke-width="7.67"/><path class="t" d="M19.0 -10.0 A13.0 13.0 0 0 1 45.0 -10.0" stroke-width="7.67"/><path class="t" d="M-28.0 20.0 C-12.0 45.0 12.0 45.0 28.0 20.0" stroke-width="7.67"/></g><g class="m m-zdziwiona twarz"><g class="oczy"><circle class="bialko" cx="-32.0" cy="-10.0" r="15.0" stroke-width="5.12"/><g class="zr"><circle class="tf" cx="-32.0" cy="-10.0" r="7.0"/></g><circle class="bialko" cx="32.0" cy="-10.0" r="15.0" stroke-width="5.12"/><g class="zr"><circle class="tf" cx="32.0" cy="-10.0" r="7.0"/></g></g><g class="brew"><path class="t" d="M-47.0 -37.0 A16.0 16.0 0 0 1 -16.9 -37.0" stroke-width="5.97"/></g><g class="brew"><path class="t" d="M17.0 -37.0 A16.0 16.0 0 0 1 47.1 -37.0" stroke-width="5.97"/></g><ellipse class="tf usta-o" cx="0" cy="28" rx="9" ry="12"/></g><g class="m m-ostrzegajaca twarz"><g class="oczy"><circle class="tf" cx="-32.0" cy="-10.0" r="9.0"/><circle class="tf" cx="32.0" cy="-10.0" r="9.0"/></g><path class="t" d="M-49.0 -35.0 L-18.0 -25.0" stroke-width="7.67"/><path class="t" d="M49.0 -35.0 L18.0 -25.0" stroke-width="7.67"/><path class="t" d="M-20.0 28.0 L20.0 28.0" stroke-width="7.67"/></g></g></svg></div><p class="lead">Ćwiczenia pomagają zrozumieć wykład 6. Nie są obowiązkowe. Dopisek „poza wykładem” oznacza, że ćwiczenie wykracza poza materiał z wykładu. Działają w przeglądarce, także bez internetu. Twoje odpowiedzi w niej zostają, chyba że prowadzący włączy tryb grupowy.</p></div>
+  <div class="ax-powitanie"><div class="ax-postac"><svg class="akson" viewBox="-150 -185 300 340" data-stan="spoczynek" aria-hidden="true" focusable="false"><ellipse class="cien" cx="20" cy="140" rx="70" ry="7"/><g class="cialo"><g class="ogon"><path class="g" d="M50.0 60.0 C95.0 70.0 75.0 115.0 105.0 120.0" stroke-width="9.38"/><path class="impuls" pathLength="1" d="M50.0 60.0 C95.0 70.0 75.0 115.0 105.0 120.0" stroke-width="13.64"/><rect class="mielina" x="70.0" y="72.0" width="26" height="12" rx="5" transform="rotate(60 83.0 78.0)" stroke-width="4.26"/><rect class="mielina" x="79.0" y="100.0" width="26" height="12" rx="5" transform="rotate(85 92.0 106.0)" stroke-width="4.26"/><path class="g" d="M105.0 120.0 L93.0 132.0" stroke-width="6.82"/><circle class="gf" cx="93.0" cy="132.0" r="4.5"/><path class="g" d="M105.0 120.0 L110.0 132.0" stroke-width="6.82"/><circle class="gf" cx="110.0" cy="132.0" r="4.5"/><path class="g" d="M105.0 120.0 L125.0 132.0" stroke-width="6.82"/><circle class="gf" cx="125.0" cy="132.0" r="4.5"/></g><g class="m m-neutralna"><path class="g" d="M-52.0 -60.0 Q-74.0 -80.0 -62.0 -102.0" stroke-width="6.82"/><path class="g" d="M-62.0 -102.0 L-48.6 -108.7" stroke-width="5.12"/><path class="g" d="M-62.0 -102.0 L-63.7 -116.9" stroke-width="5.12"/><path class="g" d="M50.0 -62.0 Q66.0 -78.0 50.0 -94.0" stroke-width="6.82"/><path class="g" d="M50.0 -94.0 L47.4 -108.8" stroke-width="5.12"/><path class="g" d="M50.0 -94.0 L35.2 -96.6" stroke-width="5.12"/><path class="g" d="M-62.0 50.0 Q-76.0 66.0 -90.0 82.0" stroke-width="6.82"/><path class="g" d="M-90.0 82.0 L-104.6 85.6" stroke-width="5.12"/><path class="g" d="M-90.0 82.0 L-91.6 96.9" stroke-width="5.12"/></g><g class="m m-zadowolona"><path class="g" d="M-50.0 -62.0 Q-62.0 -86.0 -44.0 -106.0" stroke-width="6.82"/><path class="g" d="M-44.0 -106.0 L-29.4 -109.4" stroke-width="5.12"/><path class="g" d="M-44.0 -106.0 L-42.2 -120.9" stroke-width="5.12"/><path class="g" d="M48.0 -64.0 Q60.0 -90.0 52.0 -112.0" stroke-width="6.82"/><path class="g" d="M52.0 -112.0 L55.9 -126.5" stroke-width="5.12"/><path class="g" d="M52.0 -112.0 L39.7 -120.6" stroke-width="5.12"/><path class="g" d="M-66.0 45.0 Q-86.0 50.0 -98.0 66.0" stroke-width="6.82"/><path class="g" d="M-98.0 66.0 L-112.3 70.7" stroke-width="5.12"/><path class="g" d="M-98.0 66.0 L-98.5 81.0" stroke-width="5.12"/></g><g class="m m-zdziwiona"><path class="g" d="M-42.0 -68.0 Q-46.0 -92.0 -40.0 -116.0" stroke-width="6.82"/><path class="g" d="M-40.0 -116.0 L-28.7 -125.8" stroke-width="5.12"/><path class="g" d="M-40.0 -116.0 L-45.4 -130.0" stroke-width="5.12"/><path class="g" d="M44.0 -66.0 Q50.0 -88.0 48.0 -112.0" stroke-width="6.82"/><path class="g" d="M48.0 -112.0 L55.6 -125.0" stroke-width="5.12"/><path class="g" d="M48.0 -112.0 L38.4 -123.5" stroke-width="5.12"/><path class="g" d="M-68.0 42.0 Q-90.0 44.0 -102.0 50.0" stroke-width="6.82"/><path class="g" d="M-102.0 50.0 L-116.8 47.8" stroke-width="5.12"/><path class="g" d="M-102.0 50.0 L-109.1 63.2" stroke-width="5.12"/></g><g class="m m-ostrzegajaca"><path class="g" d="M-54.0 -58.0 Q-78.0 -70.0 -86.0 -90.0" stroke-width="6.82"/><path class="g" d="M-86.0 -90.0 L-82.6 -104.6" stroke-width="5.12"/><path class="g" d="M-86.0 -90.0 L-98.6 -98.2" stroke-width="5.12"/><path class="g" d="M46.0 -64.0 Q56.0 -80.0 42.0 -92.0" stroke-width="6.82"/><path class="g" d="M42.0 -92.0 L38.3 -106.5" stroke-width="5.12"/><path class="g" d="M42.0 -92.0 L27.1 -93.5" stroke-width="5.12"/><path class="g" d="M-60.0 52.0 Q-70.0 72.0 -76.0 92.0" stroke-width="6.82"/><path class="g" d="M-76.0 92.0 L-87.8 101.3" stroke-width="5.12"/><path class="g" d="M-76.0 92.0 L-71.3 106.2" stroke-width="5.12"/></g><g class="antena"><path class="g" d="M0.0 -76.0 C-8.0 -105.0 25.0 -112.0 18.0 -132.0" stroke-width="8.53"/><path class="g" d="M5.0 -100.0 L-16.0 -118.0" stroke-width="6.39"/><circle class="kolbka" cx="18.0" cy="-136.0" r="12.0" stroke-width="4.26"/><g class="promienie"><path class="c" d="M34.5 -145.5 L43.1 -150.5" stroke-width="5.12"/><path class="c" d="M18.0 -155.0 L18.0 -165.0" stroke-width="5.12"/><path class="c" d="M1.5 -145.5 L-7.1 -150.5" stroke-width="5.12"/></g></g><g class="m m-neutralna"><g class="ra-l"><path class="g" d="M-72.0 10.0 C-100.0 25.0 -100.0 25.0 -110.0 50.0" stroke-width="8.53"/><path class="g" d="M-110.0 50.0 L-122.6 58.2" stroke-width="5.97"/><path class="g" d="M-110.0 50.0 L-106.6 64.6" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 10.0 C100.0 20.0 100.0 20.0 112.0 45.0" stroke-width="8.53"/><path class="g" d="M112.0 45.0 L109.6 59.8" stroke-width="5.97"/><path class="g" d="M112.0 45.0 L125.1 52.4" stroke-width="5.97"/></g></g><g class="m m-zadowolona"><g class="ra-l"><path class="g" d="M-72.0 5.0 C-100.0 -10.0 -100.0 -10.0 -105.0 -45.0" stroke-width="8.53"/><path class="g" d="M-105.0 -45.0 L-98.2 -58.4" stroke-width="5.97"/><path class="g" d="M-105.0 -45.0 L-115.3 -55.9" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 5.0 C100.0 -5.0 100.0 -5.0 110.0 -35.0" stroke-width="8.53"/><path class="g" d="M110.0 -35.0 L122.0 -43.9" stroke-width="5.97"/><path class="g" d="M110.0 -35.0 L105.7 -49.4" stroke-width="5.97"/></g></g><g class="m m-zdziwiona"><g class="ra-l"><path class="g" d="M-72.0 -5.0 C-100.0 -50.0 -100.0 -50.0 -95.0 -85.0" stroke-width="8.53"/><path class="g" d="M-95.0 -85.0 L-84.7 -95.9" stroke-width="5.97"/><path class="g" d="M-95.0 -85.0 L-101.8 -98.4" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 -5.0 C100.0 -50.0 100.0 -50.0 95.0 -85.0" stroke-width="8.53"/><path class="g" d="M95.0 -85.0 L101.8 -98.4" stroke-width="5.97"/><path class="g" d="M95.0 -85.0 L84.7 -95.9" stroke-width="5.97"/></g></g><g class="m m-ostrzegajaca"><g class="ra-l"><path class="g" d="M-72.0 10.0 C-100.0 30.0 -100.0 30.0 -110.0 55.0" stroke-width="8.53"/><path class="g" d="M-110.0 55.0 L-122.6 63.2" stroke-width="5.97"/><path class="g" d="M-110.0 55.0 L-106.6 69.6" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 -5.0 C105.0 -20.0 100.0 -60.0 100.0 -95.0" stroke-width="8.53"/><g class="palec"><path class="g" d="M100.0 -95.0 L100.0 -122.0" stroke-width="7.67"/><path class="g" d="M100.0 -95.0 L114.0 -107.0" stroke-width="6.39"/></g></g></g><ellipse class="soma" cx="0" cy="0" rx="80" ry="78" stroke-width="6.39"/><g class="m m-neutralna twarz"><g class="oczy"><g class="zr"><circle class="tf" cx="-32.0" cy="-10.0" r="10.0"/><circle class="bf" cx="-28.5" cy="-14.0" r="3.0"/><circle class="tf" cx="32.0" cy="-10.0" r="10.0"/><circle class="bf" cx="35.5" cy="-14.0" r="3.0"/></g></g><path class="t" d="M-20.0 22.0 C-8.0 32.0 8.0 32.0 20.0 22.0" stroke-width="6.82"/></g><g class="m m-zadowolona twarz"><path class="t" d="M-45.0 -10.0 A13.0 13.0 0 0 1 -19.0 -10.0" stroke-width="7.67"/><path class="t" d="M19.0 -10.0 A13.0 13.0 0 0 1 45.0 -10.0" stroke-width="7.67"/><path class="t" d="M-28.0 20.0 C-12.0 45.0 12.0 45.0 28.0 20.0" stroke-width="7.67"/></g><g class="m m-zdziwiona twarz"><g class="oczy"><circle class="bialko" cx="-32.0" cy="-10.0" r="15.0" stroke-width="5.12"/><g class="zr"><circle class="tf" cx="-32.0" cy="-10.0" r="7.0"/></g><circle class="bialko" cx="32.0" cy="-10.0" r="15.0" stroke-width="5.12"/><g class="zr"><circle class="tf" cx="32.0" cy="-10.0" r="7.0"/></g></g><g class="brew"><path class="t" d="M-47.0 -37.0 A16.0 16.0 0 0 1 -16.9 -37.0" stroke-width="5.97"/></g><g class="brew"><path class="t" d="M17.0 -37.0 A16.0 16.0 0 0 1 47.1 -37.0" stroke-width="5.97"/></g><ellipse class="tf usta-o" cx="0" cy="28" rx="9" ry="12"/></g><g class="m m-ostrzegajaca twarz"><g class="oczy"><circle class="tf" cx="-32.0" cy="-10.0" r="9.0"/><circle class="tf" cx="32.0" cy="-10.0" r="9.0"/></g><path class="t" d="M-49.0 -35.0 L-18.0 -25.0" stroke-width="7.67"/><path class="t" d="M49.0 -35.0 L18.0 -25.0" stroke-width="7.67"/><path class="t" d="M-20.0 28.0 L20.0 28.0" stroke-width="7.67"/></g></g></svg></div><p class="lead">Ćwiczenia pomagają zrozumieć wykład 6. Nie są obowiązkowe. Na początku są te, które dotyczą najważniejszych tematów. Dopisek „poza wykładem” oznacza, że ćwiczenie wykracza poza materiał z wykładu. Działają w przeglądarce, także bez internetu. Twoje odpowiedzi w niej zostają, chyba że prowadzący włączy tryb grupowy.</p></div>
   <div class="material">
     <a href="#mapa"><svg aria-hidden="true"><use href="#i-mapa"/></svg><span><b>Mapa pojęć</b> <small>Co z czym się łączy, z wersją do uzupełnienia</small></span></a>
     <a href="skrypt/w06.html"><svg aria-hidden="true"><use href="#i-ksiazka"/></svg><span><b>Podręcznik, rozdział 6</b> <small>Tekst do czytania, zadania z odpowiedziami</small></span></a>
   </div>
   <div class="grid2">
-    <a class="tile" href="w01.html#zgadnij"><span class="num">0</span><h3>Zgadnij liczbę ↗</h3><p>Wyszukiwanie binarne to gra w 20 pytań z wykładu 1: ile pytań tak/nie wystarczy dla liczb od 1 do 1000? Ustaw N = 1000 i zagraj ze złośliwym przeciwnikiem.</p><div class="meta">ćwiczenia do wykładu 1 · slajd „Wyszukiwanie binarne: idea”</div></a>
-    <a class="tile" href="#schemat" data-lista=": algorytm NWD krok po kroku w dwóch zapisach"><span class="num">1</span><h3>Schemat i kod</h3><p>Algorytm NWD wykonywany krok po kroku: podświetlony blok schematu, linia kodu w Pythonie i wartości zmiennych. Trzy wersje: z odejmowaniem, z resztą i z błędnym przypisaniem.</p><div class="meta">ok. 8 min · slajdy od „Czterech zapisów” do „Częstych błędów przy przypisaniu”</div></a>
-    <a class="tile" href="#testy" data-lista=": dane testowe, które obalą funkcję"><span class="num">2</span><h3>Łowca błędów</h3><p>Cztery krótkie funkcje, każda z ukrytym błędem. Wpisuj dane testowe, aż test wykaże błąd. Ile testów potrzebujesz i które przypadki brzegowe trafiają?</p><div class="meta">ok. 10 min · slajdy „Specyfikacja”, „Znajdź błąd”, „Testowanie a dowód”</div></a>
-    <a class="tile" href="#wzrost" data-lista=": log n, n, n log n, n², 2ⁿ i licznik kroków NWD"><span class="num">3</span><h3>Wyścig wzrostu</h3><p>Ile operacji i ile czasu dla log n, n, n log n, n² i 2ⁿ? Do tego licznik kroków obu wersji NWD dla dowolnych liczb i najgorszy przypadek: liczby Fibonacciego.</p><div class="meta">ok. 7 min · slajdy od „Odejmowania czy reszty?” do „Mini-zadania: policz kroki”</div></a>
-    <a class="tile jedno" href="#binarne" data-lista=": niezmiennik pętli, wersja poprawna i błędy „o jeden”"><span class="num">4</span><span class="jt">Jeśli zrobisz tylko jedno, zrób to</span><h3>Binarne krok po kroku</h3><p>Wyszukiwanie binarne na tablicy: lewy, prawy, środek i tabela śledzenia jak na slajdzie. Niezmiennik pętli sprawdzany po każdym obiegu. Przełącz na wersje z błędem „o jeden” i znajdź dane, na których zawodzą.</p><div class="meta">ok. 8 min · slajdy od „Wyszukiwania binarnego: idei” do „Częstych błędów”</div></a>
+    <a class="tile jedno" href="#binarne" data-lista=": niezmiennik pętli, wersja poprawna i błędy „o jeden”"><span class="num">1</span><span class="jt">Jeśli zrobisz tylko jedno, zrób to</span><h3>Binarne krok po kroku</h3><p>Wyszukiwanie binarne na tablicy: lewy, prawy, środek i tabela śledzenia jak na slajdzie. Niezmiennik pętli sprawdzany po każdym obiegu. Przełącz na wersje z błędem „o jeden” i znajdź dane, na których zawodzą.</p><div class="meta">ok. 8 min · slajdy od „Wyszukiwania binarnego: idei” do „Częstych błędów”</div></a>
+    <a class="tile" href="#wzrost" data-lista=": log n, n, n log n, n², 2ⁿ i licznik kroków NWD"><span class="num">2</span><h3>Wyścig wzrostu</h3><p>Ile operacji i ile czasu dla log n, n, n log n, n² i 2ⁿ? Do tego licznik kroków obu wersji NWD dla dowolnych liczb i najgorszy przypadek: liczby Fibonacciego.</p><div class="meta">ok. 7 min · slajdy od „Odejmowania czy reszty?” do „Mini-zadania: policz kroki”</div></a>
+    <a class="tile" href="#testy" data-lista=": dane testowe, które obalą funkcję"><span class="num">3</span><h3>Łowca błędów</h3><p>Cztery krótkie funkcje, każda z ukrytym błędem. Wpisuj dane testowe, aż test wykaże błąd. Ile testów potrzebujesz i które przypadki brzegowe trafiają?</p><div class="meta">ok. 10 min · slajdy „Specyfikacja”, „Znajdź błąd”, „Testowanie a dowód”</div></a>
+    <a class="tile" href="#schemat" data-lista=": algorytm NWD krok po kroku w dwóch zapisach"><span class="num">4</span><h3>Schemat i kod</h3><p>Algorytm NWD wykonywany krok po kroku: podświetlony blok schematu, linia kodu w Pythonie i wartości zmiennych. Trzy wersje: z odejmowaniem, z resztą i z błędnym przypisaniem.</p><div class="meta">ok. 8 min · slajdy od „Czterech zapisów” do „Częstych błędów przy przypisaniu”</div></a>
     <a class="tile" href="#slownik" data-lista=": Ty kontra wyszukiwanie binarne i interpolacyjne"><span class="num">5</span><h3>Słownik w głowie</h3><p>Znajdź liczbę na półce z tysiącem posortowanych tomów, otwierając jak najmniej. Porównaj się z wyszukiwaniem binarnym i interpolacyjnym — i zobacz, kiedy ludzka intuicja zawodzi.</p><div class="meta">ok. 8 min · slajdy „Ile obiegów pętli?” i „Sortować czy nie sortować?”</div></a>
     <a class="tile" href="#krzywa" data-lista=": wzrost wykładniczy, pułap i prognozy"><span class="num">6</span><h3>Dokąd zmierza krzywa?</h3><p>Poza wykładem. Naszkicuj dalszy ciąg wzrostu, odgadnij pułap z jak najmniejszej liczby pomiarów i złóż długi wzrost z krzywych, które się kończą.</p><div class="meta">ok. 8 min · podręcznik: „Dlaczego nie widzimy, dokąd zmierza krzywa”</div></a>
+    <a class="tile" href="w01.html#zgadnij"><span class="num">7</span><h3>Zgadnij liczbę ↗</h3><p>Wyszukiwanie binarne to gra w 20 pytań z wykładu 1: ile pytań tak/nie wystarczy dla liczb od 1 do 1000? Ustaw N = 1000 i zagraj ze złośliwym przeciwnikiem.</p><div class="meta">ćwiczenia do wykładu 1 · slajd „Wyszukiwanie binarne: idea”</div></a>
   </div>
 </section>
 
@@ -583,9 +583,9 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 </section>
 
 
-<!-- ═══════════════════ 1. SCHEMAT I KOD ═══════════════════ -->
+<!-- ═══════════════════ SCHEMAT I KOD ═══════════════════ -->
 <section id="v-schemat" hidden>
-  <h2>1. Schemat i kod</h2>
+  <h2>4. Schemat i kod</h2>
   <p class="lead">Ten sam algorytm w dwóch zapisach naraz. Każdy krok podświetla blok schematu i odpowiadające mu miejsce w kodzie. Obserwuj, jak zmieniają się zmienne. Python możesz przełączyć na pseudokod albo na jego graficzną odmianę, kolorowe klocki.</p>
 
   <div class="card">
@@ -665,9 +665,9 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
   </div>
 </section>
 
-<!-- ═══════════════════ 2. ŁOWCA BŁĘDÓW ═══════════════════ -->
+<!-- ═══════════════════ ŁOWCA BŁĘDÓW ═══════════════════ -->
 <section id="v-testy" hidden>
-  <h2>2. Łowca błędów</h2>
+  <h2>3. Łowca błędów</h2>
   <p class="lead">Każda z czterech funkcji ma specyfikację i jeden błąd. Twoje zadanie: dobrać dane testowe, na których funkcja <em>nie</em> spełni specyfikacji. Strona porównuje wynik funkcji z tym, czego wymaga specyfikacja.</p>
   <p class="cytat">„Testowanie programu może wykazać obecność błędów, ale nigdy ich brak.” — E. W. Dijkstra, 1970</p>
   <div class="stats">
@@ -699,9 +699,9 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
   <p class="src">E. W. Dijkstra, <em>Notes on Structured Programming</em> (EWD249), 1970 (tłum. własne).</p>
 </section>
 
-<!-- ═══════════════════ 3. WYŚCIG WZROSTU ═══════════════════ -->
+<!-- ═══════════════════ WYŚCIG WZROSTU ═══════════════════ -->
 <section id="v-wzrost" hidden>
-  <h2>3. Wyścig wzrostu</h2>
+  <h2>2. Wyścig wzrostu</h2>
   <p class="lead">Notacja O mówi, jak koszt rośnie z rozmiarem danych. Zobacz, co to znaczy w operacjach i sekundach, przy założeniu 10<sup>9</sup> operacji na sekundę.</p>
   <aside class="pulapka" aria-label="Pułapka"><div><p class="pul-tyt">Pułapka! <span>O to nie czas</span></p><p>Algorytm O(n) nie zawsze jest szybszy od O(n²). Jeśli pierwszy wykonuje 100n operacji, a drugi n², to dla n &lt; 100 szybszy jest drugi. O opisuje wzrost dla dużych n.</p><p class="pul-zr">Wykład 6, slajd 27</p></div></aside>
   <details class="przyp">
@@ -766,9 +766,9 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
   <p class="src">G. Lamé, <em>Note sur la limite du nombre des divisions dans la recherche du plus grand commun diviseur entre deux nombres entiers</em>, C. R. Acad. Sci. Paris 19 (1844), s. 867–870; D. E. Knuth, <em>The Art of Computer Programming</em>, t. 2, §4.5.3.</p>
 </section>
 
-<!-- ═══════════════════ 4. BINARNE KROK PO KROKU ═══════════════════ -->
+<!-- ═══════════════════ BINARNE KROK PO KROKU ═══════════════════ -->
 <section id="v-binarne" hidden>
-  <h2>4. Binarne krok po kroku</h2>
+  <h2>1. Binarne krok po kroku</h2>
   <p class="lead">Kandydaci to przedział A[lewy..prawy]. Każdy obieg porównuje x ze środkiem i odrzuca połowę. Poprawności pilnuje <em>niezmiennik pętli</em>: jeśli x jest na liście, to leży w A[lewy..prawy]. Obok wersji poprawnej są dwie z typowym błędem „o jeden”.</p>
 
   <div class="card">
@@ -850,7 +850,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
   <p class="src">Slajd z niezmiennikiem pętli w algorytmie Euklidesa i slajd „Śledzenie: szukamy 52”. D. E. Knuth, <em>The Art of Computer Programming</em>, t. 3, §6.2.1; J. Bentley, <em>Programming Pearls</em>, 2nd ed., rozdz. 4; A. Bhargava, <em>Algorytmy. Ilustrowany przewodnik</em>, rozdz. 1.</p>
 </section>
 
-<!-- ═══════════════════ 5. SŁOWNIK W GŁOWIE ═══════════════════ -->
+<!-- ═══════════════════ SŁOWNIK W GŁOWIE ═══════════════════ -->
 <section id="v-slownik" hidden>
   <h2>5. Słownik w głowie</h2>
   <p class="lead">Na półce stoi 1000 tomów, a w każdym jedna liczba; tomy są ustawione rosnąco. Znajdź tom z podaną liczbą, otwierając ich jak najmniej. Wyszukiwanie binarne potrzebuje najwyżej 10 otwarć. A Ty?</p>
@@ -922,7 +922,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
   <p class="src">Y. Perl, A. Itai, H. Avni, <em>Interpolation Search — A Log Log N Search</em>, Comm. ACM 21(7), 1978, s. 550–553; G. Gigerenzer, W. Gaissmaier, <em>Heuristic Decision Making</em>, Annu. Rev. Psychol. 62 (2011), s. 451–482.</p>
 </section>
 
-<!-- ═══════════════════ 6. DOKĄD ZMIERZA KRZYWA ═══════════════════ -->
+<!-- ═══════════════════ DOKĄD ZMIERZA KRZYWA ═══════════════════ -->
 <section id="v-krzywa" hidden>
   <h2>6. Dokąd zmierza krzywa? (poza wykładem)</h2>
   <p class="lead">Pięć liczb, potem pięć następnych, których jeszcze nie znasz. Sprawdź, jak Twoje oko przedłuża wzrost, a potem spróbuj odgadnąć, czy krzywa ma pułap, zanim do niego dojdzie.</p>
@@ -1002,7 +1002,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 <!-- ═══════════════════ USTAWIENIA PROWADZĄCEGO ═══════════════════ -->
 <section id="v-ustawienia" hidden>
   <h2>Dla prowadzącego: wspólne wyniki grupy</h2>
-  <p class="lead">Ćwiczenie 5 („Słownik w głowie”) może wysyłać anonimowe wyniki do Formularza Google i pokazywać wyniki całej sali. Bez tej konfiguracji strona działa samodzielnie i nie wysyła wyników. Można użyć tego samego formularza co w poprzednich wykładach.</p>
+  <p class="lead">Ćwiczenie „Słownik w głowie” może wysyłać anonimowe wyniki do Formularza Google i pokazywać wyniki całej sali. Bez tej konfiguracji strona działa samodzielnie i nie wysyła wyników. Można użyć tego samego formularza co w poprzednich wykładach.</p>
 
   <div class="card">
     <h3>Jednorazowe przygotowanie (ok. 10 min)</h3>
@@ -1250,7 +1250,7 @@ function zapisCzasu(log10s) {
   return `${zapisNaukowy(log10s - Math.log10(WIEK_WSZECHSWIATA))} × wiek Wszechświata`;
 }
 
-/* ═════════════════════ Ćwiczenie 1: Schemat i kod ═════════════════════ */
+/* ═════════════════════ Ćwiczenie: Schemat i kod ═════════════════════ */
 const Schemat = (() => {
   const LIMIT = 1000000;
   const W = {
@@ -1361,7 +1361,7 @@ const Schemat = (() => {
   function wczytajDane() {
     const a = parsujInt($('#skA').value), b = parsujInt($('#skB').value);
     if (a === null || b === null) return { blad: 'Podaj liczby całkowite nieujemne.' };
-    if (a.length > 12 || b.length > 12) return { blad: 'Najwyżej 12 cyfr — większe liczby zbada ćwiczenie 3.' };
+    if (a.length > 12 || b.length > 12) return { blad: 'Najwyżej 12 cyfr — większe liczby zbada ćwiczenie „Wyścig wzrostu”.' };
     return { a: Number(a), b: Number(b) };
   }
   function reset() {
@@ -1409,7 +1409,7 @@ const Schemat = (() => {
       if (S.przerwano) {
         st.className = 'alert bad';
         st.textContent = `Przerwano po ${liczba(LIMIT)} krokach — pętla wciąż działa (a = ${liczba(S.a)}, b = ${liczba(S.b)}). ` +
-          (S.we.a === 0 || S.we.b === 0 ? 'Gdy jedna z liczb jest zerem, odejmowanie niczego nie zmienia: warunek a ≠ b nigdy nie stanie się fałszywy.' : 'Dla tak dużej różnicy liczb odejmowanie potrwa bardzo długo — policz kroki w ćwiczeniu 3.');
+          (S.we.a === 0 || S.we.b === 0 ? 'Gdy jedna z liczb jest zerem, odejmowanie niczego nie zmienia: warunek a ≠ b nigdy nie stanie się fałszywy.' : 'Dla tak dużej różnicy liczb odejmowanie potrwa bardzo długo — policz kroki w ćwiczeniu „Wyścig wzrostu”.');
       } else if (war === 'blad' && S.wynik !== prawd) {
         st.className = 'alert bad';
         st.textContent = `Wynik: ${liczba(S.wynik)} po ${S.obiegi} ${S.obiegi === 1 ? 'obiegu' : 'obiegach'} pętli. Prawdziwe NWD(${liczba(S.we.a)}, ${liczba(S.we.b)}) = ${liczba(prawd)}.`;
@@ -1459,7 +1459,7 @@ const Schemat = (() => {
   return { init, wyjscie: stopGraj };
 })();
 
-/* ═════════════════════ Ćwiczenie 2: Łowca błędów ═════════════════════ */
+/* ═════════════════════ Ćwiczenie: Łowca błędów ═════════════════════ */
 const Lowca = (() => {
   const py = (v) => v === null ? 'None' : v === true ? 'True' : v === false ? 'False' : String(v);
   const pyFloat = (v) => Number.isInteger(v) ? `${v}.0` : String(v);
@@ -1595,7 +1595,7 @@ const Lowca = (() => {
   return { init };
 })();
 
-/* ═════════════════════ Ćwiczenie 3: Wyścig wzrostu ═════════════════════ */
+/* ═════════════════════ Ćwiczenie: Wyścig wzrostu ═════════════════════ */
 const Wzrost = (() => {
   const OPS = 9; // log10 operacji na sekundę
   const MAXLOG = 30; // zakres słupków: 10^0 … 10^30 operacji
@@ -1687,7 +1687,7 @@ const Wzrost = (() => {
   return { init };
 })();
 
-/* ═════════════════════ Ćwiczenie 4: Binarne krok po kroku ═════════════════════ */
+/* ═════════════════════ Ćwiczenie: Binarne krok po kroku ═════════════════════ */
 const Binarne = (() => {
   const SLAJD = [3, 8, 12, 17, 21, 25, 30, 34, 41, 47, 52, 58, 63, 70, 77];
   const KOD = {
@@ -1871,7 +1871,7 @@ const Grupa = {
   },
 };
 
-/* ═════════════════════ Ćwiczenie 5: Słownik w głowie ═════════════════════ */
+/* ═════════════════════ Ćwiczenie: Słownik w głowie ═════════════════════ */
 const Slownik = (() => {
   const APLIKACJA = 'slownik';
   const N = 1000, MAXV = 100000;
