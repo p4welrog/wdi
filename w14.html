@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rozdział 14 · mapa pojęć</title>
-<meta name="description" content="Mapa pojęć do rozdziału 14 „Program wśród ludzi”, dla chętnych (Wprowadzenie do informatyki, SWPS).">
+<title>Rozdział 14 · ćwiczenia</title>
+<meta name="description" content="Ćwiczenia i mapa pojęć do rozdziału 14 „Program wśród ludzi”, dla chętnych (Wprowadzenie do informatyki, SWPS).">
 <style>
 
 
@@ -406,6 +406,13 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 .ostab th, .ostab td { padding: 6px 8px; border-bottom: 1px solid var(--border); text-align: center; }
 .ostab th:first-child, .ostab td:first-child { text-align: left; width: 70%; }
 .ostab tr.odw td:first-child { color: var(--accent); }
+/* ───────── Ćwiczenia z przewidywaniem: wspólne ───────── */
+.seg button:disabled { cursor: not-allowed; opacity: .6; }
+.seg button[aria-pressed="true"]:disabled { opacity: 1; }
+.kom { margin: 6px 0 4px; }
+.kom:empty { display: none; }
+.etap { font-weight: 700; margin: 14px 0 4px; }
+@media (max-width: 640px) { .seg { border-radius: 20px; } }
 </style>
 <script src="licznik.js" defer></script>
 </head>
@@ -415,9 +422,12 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
   <div class="wrap bar">
     <div class="lft"><a class="home" href="index.html">← Wszystkie wykłady</a><a class="brand" href="#start">Wprowadzenie do informatyki · Rozdział 14</a></div>
   </div>
-  <nav class="wrap tabs" aria-label="Części strony">
+  <nav class="wrap tabs" aria-label="Ćwiczenia">
     <a href="#start">Start</a>
     <a href="#mapa">Mapa pojęć</a>
+    <a href="#sekundy">1. Osiem sekund</a>
+    <a href="#aplikacja">2. Czy ta aplikacja pomaga?</a>
+    <a href="#ab">3. Kto wygrał: A czy B?</a>
   </nav>
 </header>
 
@@ -429,11 +439,16 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 
 <!-- ═══════════════════ START ═══════════════════ -->
 <section id="v-start">
-  <h1>Program wśród ludzi: mapa pojęć</h1>
-  <div class="ax-powitanie"><div class="ax-postac"><svg class="akson" viewBox="-150 -185 300 340" data-stan="spoczynek" aria-hidden="true" focusable="false"><ellipse class="cien" cx="20" cy="140" rx="70" ry="7"/><g class="cialo"><g class="ogon"><path class="g" d="M50.0 60.0 C95.0 70.0 75.0 115.0 105.0 120.0" stroke-width="9.38"/><path class="impuls" pathLength="1" d="M50.0 60.0 C95.0 70.0 75.0 115.0 105.0 120.0" stroke-width="13.64"/><rect class="mielina" x="70.0" y="72.0" width="26" height="12" rx="5" transform="rotate(60 83.0 78.0)" stroke-width="4.26"/><rect class="mielina" x="79.0" y="100.0" width="26" height="12" rx="5" transform="rotate(85 92.0 106.0)" stroke-width="4.26"/><path class="g" d="M105.0 120.0 L93.0 132.0" stroke-width="6.82"/><circle class="gf" cx="93.0" cy="132.0" r="4.5"/><path class="g" d="M105.0 120.0 L110.0 132.0" stroke-width="6.82"/><circle class="gf" cx="110.0" cy="132.0" r="4.5"/><path class="g" d="M105.0 120.0 L125.0 132.0" stroke-width="6.82"/><circle class="gf" cx="125.0" cy="132.0" r="4.5"/></g><g class="m m-neutralna"><path class="g" d="M-52.0 -60.0 Q-74.0 -80.0 -62.0 -102.0" stroke-width="6.82"/><path class="g" d="M-62.0 -102.0 L-48.6 -108.7" stroke-width="5.12"/><path class="g" d="M-62.0 -102.0 L-63.7 -116.9" stroke-width="5.12"/><path class="g" d="M50.0 -62.0 Q66.0 -78.0 50.0 -94.0" stroke-width="6.82"/><path class="g" d="M50.0 -94.0 L47.4 -108.8" stroke-width="5.12"/><path class="g" d="M50.0 -94.0 L35.2 -96.6" stroke-width="5.12"/><path class="g" d="M-62.0 50.0 Q-76.0 66.0 -90.0 82.0" stroke-width="6.82"/><path class="g" d="M-90.0 82.0 L-104.6 85.6" stroke-width="5.12"/><path class="g" d="M-90.0 82.0 L-91.6 96.9" stroke-width="5.12"/></g><g class="m m-zadowolona"><path class="g" d="M-50.0 -62.0 Q-62.0 -86.0 -44.0 -106.0" stroke-width="6.82"/><path class="g" d="M-44.0 -106.0 L-29.4 -109.4" stroke-width="5.12"/><path class="g" d="M-44.0 -106.0 L-42.2 -120.9" stroke-width="5.12"/><path class="g" d="M48.0 -64.0 Q60.0 -90.0 52.0 -112.0" stroke-width="6.82"/><path class="g" d="M52.0 -112.0 L55.9 -126.5" stroke-width="5.12"/><path class="g" d="M52.0 -112.0 L39.7 -120.6" stroke-width="5.12"/><path class="g" d="M-66.0 45.0 Q-86.0 50.0 -98.0 66.0" stroke-width="6.82"/><path class="g" d="M-98.0 66.0 L-112.3 70.7" stroke-width="5.12"/><path class="g" d="M-98.0 66.0 L-98.5 81.0" stroke-width="5.12"/></g><g class="m m-zdziwiona"><path class="g" d="M-42.0 -68.0 Q-46.0 -92.0 -40.0 -116.0" stroke-width="6.82"/><path class="g" d="M-40.0 -116.0 L-28.7 -125.8" stroke-width="5.12"/><path class="g" d="M-40.0 -116.0 L-45.4 -130.0" stroke-width="5.12"/><path class="g" d="M44.0 -66.0 Q50.0 -88.0 48.0 -112.0" stroke-width="6.82"/><path class="g" d="M48.0 -112.0 L55.6 -125.0" stroke-width="5.12"/><path class="g" d="M48.0 -112.0 L38.4 -123.5" stroke-width="5.12"/><path class="g" d="M-68.0 42.0 Q-90.0 44.0 -102.0 50.0" stroke-width="6.82"/><path class="g" d="M-102.0 50.0 L-116.8 47.8" stroke-width="5.12"/><path class="g" d="M-102.0 50.0 L-109.1 63.2" stroke-width="5.12"/></g><g class="m m-ostrzegajaca"><path class="g" d="M-54.0 -58.0 Q-78.0 -70.0 -86.0 -90.0" stroke-width="6.82"/><path class="g" d="M-86.0 -90.0 L-82.6 -104.6" stroke-width="5.12"/><path class="g" d="M-86.0 -90.0 L-98.6 -98.2" stroke-width="5.12"/><path class="g" d="M46.0 -64.0 Q56.0 -80.0 42.0 -92.0" stroke-width="6.82"/><path class="g" d="M42.0 -92.0 L38.3 -106.5" stroke-width="5.12"/><path class="g" d="M42.0 -92.0 L27.1 -93.5" stroke-width="5.12"/><path class="g" d="M-60.0 52.0 Q-70.0 72.0 -76.0 92.0" stroke-width="6.82"/><path class="g" d="M-76.0 92.0 L-87.8 101.3" stroke-width="5.12"/><path class="g" d="M-76.0 92.0 L-71.3 106.2" stroke-width="5.12"/></g><g class="antena"><path class="g" d="M0.0 -76.0 C-8.0 -105.0 25.0 -112.0 18.0 -132.0" stroke-width="8.53"/><path class="g" d="M5.0 -100.0 L-16.0 -118.0" stroke-width="6.39"/><circle class="kolbka" cx="18.0" cy="-136.0" r="12.0" stroke-width="4.26"/><g class="promienie"><path class="c" d="M34.5 -145.5 L43.1 -150.5" stroke-width="5.12"/><path class="c" d="M18.0 -155.0 L18.0 -165.0" stroke-width="5.12"/><path class="c" d="M1.5 -145.5 L-7.1 -150.5" stroke-width="5.12"/></g></g><g class="m m-neutralna"><g class="ra-l"><path class="g" d="M-72.0 10.0 C-100.0 25.0 -100.0 25.0 -110.0 50.0" stroke-width="8.53"/><path class="g" d="M-110.0 50.0 L-122.6 58.2" stroke-width="5.97"/><path class="g" d="M-110.0 50.0 L-106.6 64.6" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 10.0 C100.0 20.0 100.0 20.0 112.0 45.0" stroke-width="8.53"/><path class="g" d="M112.0 45.0 L109.6 59.8" stroke-width="5.97"/><path class="g" d="M112.0 45.0 L125.1 52.4" stroke-width="5.97"/></g></g><g class="m m-zadowolona"><g class="ra-l"><path class="g" d="M-72.0 5.0 C-100.0 -10.0 -100.0 -10.0 -105.0 -45.0" stroke-width="8.53"/><path class="g" d="M-105.0 -45.0 L-98.2 -58.4" stroke-width="5.97"/><path class="g" d="M-105.0 -45.0 L-115.3 -55.9" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 5.0 C100.0 -5.0 100.0 -5.0 110.0 -35.0" stroke-width="8.53"/><path class="g" d="M110.0 -35.0 L122.0 -43.9" stroke-width="5.97"/><path class="g" d="M110.0 -35.0 L105.7 -49.4" stroke-width="5.97"/></g></g><g class="m m-zdziwiona"><g class="ra-l"><path class="g" d="M-72.0 -5.0 C-100.0 -50.0 -100.0 -50.0 -95.0 -85.0" stroke-width="8.53"/><path class="g" d="M-95.0 -85.0 L-84.7 -95.9" stroke-width="5.97"/><path class="g" d="M-95.0 -85.0 L-101.8 -98.4" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 -5.0 C100.0 -50.0 100.0 -50.0 95.0 -85.0" stroke-width="8.53"/><path class="g" d="M95.0 -85.0 L101.8 -98.4" stroke-width="5.97"/><path class="g" d="M95.0 -85.0 L84.7 -95.9" stroke-width="5.97"/></g></g><g class="m m-ostrzegajaca"><g class="ra-l"><path class="g" d="M-72.0 10.0 C-100.0 30.0 -100.0 30.0 -110.0 55.0" stroke-width="8.53"/><path class="g" d="M-110.0 55.0 L-122.6 63.2" stroke-width="5.97"/><path class="g" d="M-110.0 55.0 L-106.6 69.6" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 -5.0 C105.0 -20.0 100.0 -60.0 100.0 -95.0" stroke-width="8.53"/><g class="palec"><path class="g" d="M100.0 -95.0 L100.0 -122.0" stroke-width="7.67"/><path class="g" d="M100.0 -95.0 L114.0 -107.0" stroke-width="6.39"/></g></g></g><ellipse class="soma" cx="0" cy="0" rx="80" ry="78" stroke-width="6.39"/><g class="m m-neutralna twarz"><g class="oczy"><g class="zr"><circle class="tf" cx="-32.0" cy="-10.0" r="10.0"/><circle class="bf" cx="-28.5" cy="-14.0" r="3.0"/><circle class="tf" cx="32.0" cy="-10.0" r="10.0"/><circle class="bf" cx="35.5" cy="-14.0" r="3.0"/></g></g><path class="t" d="M-20.0 22.0 C-8.0 32.0 8.0 32.0 20.0 22.0" stroke-width="6.82"/></g><g class="m m-zadowolona twarz"><path class="t" d="M-45.0 -10.0 A13.0 13.0 0 0 1 -19.0 -10.0" stroke-width="7.67"/><path class="t" d="M19.0 -10.0 A13.0 13.0 0 0 1 45.0 -10.0" stroke-width="7.67"/><path class="t" d="M-28.0 20.0 C-12.0 45.0 12.0 45.0 28.0 20.0" stroke-width="7.67"/></g><g class="m m-zdziwiona twarz"><g class="oczy"><circle class="bialko" cx="-32.0" cy="-10.0" r="15.0" stroke-width="5.12"/><g class="zr"><circle class="tf" cx="-32.0" cy="-10.0" r="7.0"/></g><circle class="bialko" cx="32.0" cy="-10.0" r="15.0" stroke-width="5.12"/><g class="zr"><circle class="tf" cx="32.0" cy="-10.0" r="7.0"/></g></g><g class="brew"><path class="t" d="M-47.0 -37.0 A16.0 16.0 0 0 1 -16.9 -37.0" stroke-width="5.97"/></g><g class="brew"><path class="t" d="M17.0 -37.0 A16.0 16.0 0 0 1 47.1 -37.0" stroke-width="5.97"/></g><ellipse class="tf usta-o" cx="0" cy="28" rx="9" ry="12"/></g><g class="m m-ostrzegajaca twarz"><g class="oczy"><circle class="tf" cx="-32.0" cy="-10.0" r="9.0"/><circle class="tf" cx="32.0" cy="-10.0" r="9.0"/></g><path class="t" d="M-49.0 -35.0 L-18.0 -25.0" stroke-width="7.67"/><path class="t" d="M49.0 -35.0 L18.0 -25.0" stroke-width="7.67"/><path class="t" d="M-20.0 28.0 L20.0 28.0" stroke-width="7.67"/></g></g></svg></div><p class="lead">Mapa pojęć do rozdziału 14, który jest w całości dla chętnych. Nie ma go na wykładzie ani na sprawdzianie. Działa w przeglądarce, także bez internetu. Twoje odpowiedzi w niej zostają.</p></div>
+  <h1>Program wśród ludzi: ćwiczenia</h1>
+  <div class="ax-powitanie"><div class="ax-postac"><svg class="akson" viewBox="-150 -185 300 340" data-stan="spoczynek" aria-hidden="true" focusable="false"><ellipse class="cien" cx="20" cy="140" rx="70" ry="7"/><g class="cialo"><g class="ogon"><path class="g" d="M50.0 60.0 C95.0 70.0 75.0 115.0 105.0 120.0" stroke-width="9.38"/><path class="impuls" pathLength="1" d="M50.0 60.0 C95.0 70.0 75.0 115.0 105.0 120.0" stroke-width="13.64"/><rect class="mielina" x="70.0" y="72.0" width="26" height="12" rx="5" transform="rotate(60 83.0 78.0)" stroke-width="4.26"/><rect class="mielina" x="79.0" y="100.0" width="26" height="12" rx="5" transform="rotate(85 92.0 106.0)" stroke-width="4.26"/><path class="g" d="M105.0 120.0 L93.0 132.0" stroke-width="6.82"/><circle class="gf" cx="93.0" cy="132.0" r="4.5"/><path class="g" d="M105.0 120.0 L110.0 132.0" stroke-width="6.82"/><circle class="gf" cx="110.0" cy="132.0" r="4.5"/><path class="g" d="M105.0 120.0 L125.0 132.0" stroke-width="6.82"/><circle class="gf" cx="125.0" cy="132.0" r="4.5"/></g><g class="m m-neutralna"><path class="g" d="M-52.0 -60.0 Q-74.0 -80.0 -62.0 -102.0" stroke-width="6.82"/><path class="g" d="M-62.0 -102.0 L-48.6 -108.7" stroke-width="5.12"/><path class="g" d="M-62.0 -102.0 L-63.7 -116.9" stroke-width="5.12"/><path class="g" d="M50.0 -62.0 Q66.0 -78.0 50.0 -94.0" stroke-width="6.82"/><path class="g" d="M50.0 -94.0 L47.4 -108.8" stroke-width="5.12"/><path class="g" d="M50.0 -94.0 L35.2 -96.6" stroke-width="5.12"/><path class="g" d="M-62.0 50.0 Q-76.0 66.0 -90.0 82.0" stroke-width="6.82"/><path class="g" d="M-90.0 82.0 L-104.6 85.6" stroke-width="5.12"/><path class="g" d="M-90.0 82.0 L-91.6 96.9" stroke-width="5.12"/></g><g class="m m-zadowolona"><path class="g" d="M-50.0 -62.0 Q-62.0 -86.0 -44.0 -106.0" stroke-width="6.82"/><path class="g" d="M-44.0 -106.0 L-29.4 -109.4" stroke-width="5.12"/><path class="g" d="M-44.0 -106.0 L-42.2 -120.9" stroke-width="5.12"/><path class="g" d="M48.0 -64.0 Q60.0 -90.0 52.0 -112.0" stroke-width="6.82"/><path class="g" d="M52.0 -112.0 L55.9 -126.5" stroke-width="5.12"/><path class="g" d="M52.0 -112.0 L39.7 -120.6" stroke-width="5.12"/><path class="g" d="M-66.0 45.0 Q-86.0 50.0 -98.0 66.0" stroke-width="6.82"/><path class="g" d="M-98.0 66.0 L-112.3 70.7" stroke-width="5.12"/><path class="g" d="M-98.0 66.0 L-98.5 81.0" stroke-width="5.12"/></g><g class="m m-zdziwiona"><path class="g" d="M-42.0 -68.0 Q-46.0 -92.0 -40.0 -116.0" stroke-width="6.82"/><path class="g" d="M-40.0 -116.0 L-28.7 -125.8" stroke-width="5.12"/><path class="g" d="M-40.0 -116.0 L-45.4 -130.0" stroke-width="5.12"/><path class="g" d="M44.0 -66.0 Q50.0 -88.0 48.0 -112.0" stroke-width="6.82"/><path class="g" d="M48.0 -112.0 L55.6 -125.0" stroke-width="5.12"/><path class="g" d="M48.0 -112.0 L38.4 -123.5" stroke-width="5.12"/><path class="g" d="M-68.0 42.0 Q-90.0 44.0 -102.0 50.0" stroke-width="6.82"/><path class="g" d="M-102.0 50.0 L-116.8 47.8" stroke-width="5.12"/><path class="g" d="M-102.0 50.0 L-109.1 63.2" stroke-width="5.12"/></g><g class="m m-ostrzegajaca"><path class="g" d="M-54.0 -58.0 Q-78.0 -70.0 -86.0 -90.0" stroke-width="6.82"/><path class="g" d="M-86.0 -90.0 L-82.6 -104.6" stroke-width="5.12"/><path class="g" d="M-86.0 -90.0 L-98.6 -98.2" stroke-width="5.12"/><path class="g" d="M46.0 -64.0 Q56.0 -80.0 42.0 -92.0" stroke-width="6.82"/><path class="g" d="M42.0 -92.0 L38.3 -106.5" stroke-width="5.12"/><path class="g" d="M42.0 -92.0 L27.1 -93.5" stroke-width="5.12"/><path class="g" d="M-60.0 52.0 Q-70.0 72.0 -76.0 92.0" stroke-width="6.82"/><path class="g" d="M-76.0 92.0 L-87.8 101.3" stroke-width="5.12"/><path class="g" d="M-76.0 92.0 L-71.3 106.2" stroke-width="5.12"/></g><g class="antena"><path class="g" d="M0.0 -76.0 C-8.0 -105.0 25.0 -112.0 18.0 -132.0" stroke-width="8.53"/><path class="g" d="M5.0 -100.0 L-16.0 -118.0" stroke-width="6.39"/><circle class="kolbka" cx="18.0" cy="-136.0" r="12.0" stroke-width="4.26"/><g class="promienie"><path class="c" d="M34.5 -145.5 L43.1 -150.5" stroke-width="5.12"/><path class="c" d="M18.0 -155.0 L18.0 -165.0" stroke-width="5.12"/><path class="c" d="M1.5 -145.5 L-7.1 -150.5" stroke-width="5.12"/></g></g><g class="m m-neutralna"><g class="ra-l"><path class="g" d="M-72.0 10.0 C-100.0 25.0 -100.0 25.0 -110.0 50.0" stroke-width="8.53"/><path class="g" d="M-110.0 50.0 L-122.6 58.2" stroke-width="5.97"/><path class="g" d="M-110.0 50.0 L-106.6 64.6" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 10.0 C100.0 20.0 100.0 20.0 112.0 45.0" stroke-width="8.53"/><path class="g" d="M112.0 45.0 L109.6 59.8" stroke-width="5.97"/><path class="g" d="M112.0 45.0 L125.1 52.4" stroke-width="5.97"/></g></g><g class="m m-zadowolona"><g class="ra-l"><path class="g" d="M-72.0 5.0 C-100.0 -10.0 -100.0 -10.0 -105.0 -45.0" stroke-width="8.53"/><path class="g" d="M-105.0 -45.0 L-98.2 -58.4" stroke-width="5.97"/><path class="g" d="M-105.0 -45.0 L-115.3 -55.9" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 5.0 C100.0 -5.0 100.0 -5.0 110.0 -35.0" stroke-width="8.53"/><path class="g" d="M110.0 -35.0 L122.0 -43.9" stroke-width="5.97"/><path class="g" d="M110.0 -35.0 L105.7 -49.4" stroke-width="5.97"/></g></g><g class="m m-zdziwiona"><g class="ra-l"><path class="g" d="M-72.0 -5.0 C-100.0 -50.0 -100.0 -50.0 -95.0 -85.0" stroke-width="8.53"/><path class="g" d="M-95.0 -85.0 L-84.7 -95.9" stroke-width="5.97"/><path class="g" d="M-95.0 -85.0 L-101.8 -98.4" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 -5.0 C100.0 -50.0 100.0 -50.0 95.0 -85.0" stroke-width="8.53"/><path class="g" d="M95.0 -85.0 L101.8 -98.4" stroke-width="5.97"/><path class="g" d="M95.0 -85.0 L84.7 -95.9" stroke-width="5.97"/></g></g><g class="m m-ostrzegajaca"><g class="ra-l"><path class="g" d="M-72.0 10.0 C-100.0 30.0 -100.0 30.0 -110.0 55.0" stroke-width="8.53"/><path class="g" d="M-110.0 55.0 L-122.6 63.2" stroke-width="5.97"/><path class="g" d="M-110.0 55.0 L-106.6 69.6" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 -5.0 C105.0 -20.0 100.0 -60.0 100.0 -95.0" stroke-width="8.53"/><g class="palec"><path class="g" d="M100.0 -95.0 L100.0 -122.0" stroke-width="7.67"/><path class="g" d="M100.0 -95.0 L114.0 -107.0" stroke-width="6.39"/></g></g></g><ellipse class="soma" cx="0" cy="0" rx="80" ry="78" stroke-width="6.39"/><g class="m m-neutralna twarz"><g class="oczy"><g class="zr"><circle class="tf" cx="-32.0" cy="-10.0" r="10.0"/><circle class="bf" cx="-28.5" cy="-14.0" r="3.0"/><circle class="tf" cx="32.0" cy="-10.0" r="10.0"/><circle class="bf" cx="35.5" cy="-14.0" r="3.0"/></g></g><path class="t" d="M-20.0 22.0 C-8.0 32.0 8.0 32.0 20.0 22.0" stroke-width="6.82"/></g><g class="m m-zadowolona twarz"><path class="t" d="M-45.0 -10.0 A13.0 13.0 0 0 1 -19.0 -10.0" stroke-width="7.67"/><path class="t" d="M19.0 -10.0 A13.0 13.0 0 0 1 45.0 -10.0" stroke-width="7.67"/><path class="t" d="M-28.0 20.0 C-12.0 45.0 12.0 45.0 28.0 20.0" stroke-width="7.67"/></g><g class="m m-zdziwiona twarz"><g class="oczy"><circle class="bialko" cx="-32.0" cy="-10.0" r="15.0" stroke-width="5.12"/><g class="zr"><circle class="tf" cx="-32.0" cy="-10.0" r="7.0"/></g><circle class="bialko" cx="32.0" cy="-10.0" r="15.0" stroke-width="5.12"/><g class="zr"><circle class="tf" cx="32.0" cy="-10.0" r="7.0"/></g></g><g class="brew"><path class="t" d="M-47.0 -37.0 A16.0 16.0 0 0 1 -16.9 -37.0" stroke-width="5.97"/></g><g class="brew"><path class="t" d="M17.0 -37.0 A16.0 16.0 0 0 1 47.1 -37.0" stroke-width="5.97"/></g><ellipse class="tf usta-o" cx="0" cy="28" rx="9" ry="12"/></g><g class="m m-ostrzegajaca twarz"><g class="oczy"><circle class="tf" cx="-32.0" cy="-10.0" r="9.0"/><circle class="tf" cx="32.0" cy="-10.0" r="9.0"/></g><path class="t" d="M-49.0 -35.0 L-18.0 -25.0" stroke-width="7.67"/><path class="t" d="M49.0 -35.0 L18.0 -25.0" stroke-width="7.67"/><path class="t" d="M-20.0 28.0 L20.0 28.0" stroke-width="7.67"/></g></g></svg></div><p class="lead">Ćwiczenia i mapa pojęć do rozdziału 14, który jest w całości dla chętnych. Nie ma go na wykładzie ani na sprawdzianie. Działają w przeglądarce, także bez internetu. Twoje odpowiedzi w niej zostają.</p></div>
   <div class="material">
     <a href="#mapa"><svg aria-hidden="true"><use href="#i-mapa"/></svg><span><b>Mapa pojęć</b> <small>Co z czym się łączy, z wersją do uzupełnienia</small></span></a>
     <a href="skrypt/w14.html"><svg aria-hidden="true"><use href="#i-ksiazka"/></svg><span><b>Podręcznik, rozdział 14</b> <small>Tekst do czytania, zadania z odpowiedziami</small></span></a>
+  </div>
+  <div class="grid2">
+    <a class="tile" href="#sekundy" data-lista=": znajdź usterkę, której producent nie umiał powtórzyć"><span class="num">1</span><h3>Osiem sekund</h3><p>Sterownik maszyny czasem ustawia co innego, niż pokazuje ekran. Ustal, kiedy to się dzieje, i wybierz zabezpieczenie.</p><div class="meta">ok. 7 min · podręcznik: „Dlaczego nikt tego nie zatrzymał”</div></a>
+    <a class="tile" href="#aplikacja" data-lista=": zaplanuj badanie i wydaj werdykt"><span class="num">2</span><h3>Czy ta aplikacja pomaga?</h3><p>Po miesiącu z aplikacją ludzie czują się lepiej. Zaplanuj badanie, które pokaże, czy to jej zasługa.</p><div class="meta">ok. 8 min · podręcznik: „Kto zniknął z tabeli”</div></a>
+    <a class="tile" href="#ab" data-lista=" Kiedy skończyć test i komu uwierzyć"><span class="num">3</span><h3>Kto wygrał: A czy B?</h3><p>Wyniki dwóch wersji strony spływają codziennie. Zdecyduj, kiedy skończyć test i kogo ogłosić zwycięzcą.</p><div class="meta">ok. 7 min · podręcznik: „Test A/B: tysiące osób i jedno pytanie”</div></a>
   </div>
 </section>
 
@@ -479,6 +494,252 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
   <p class="src">Mapa pojęć (concept map) według J. D. Novaka: pojęcia połączone podpisanymi relacjami. Metaanaliza J. C. Nesbit, O. O. Adesope, <em>Learning With Concept and Knowledge Maps</em>, Review of Educational Research 76(3), 2006, s. 413–448: uczenie się z map pojęć, gotowych i budowanych samodzielnie, dawało średnio lepsze zapamiętywanie niż czytanie tekstu, list czy konspektów.</p>
 </section>
 
+<!-- ═══════════════════ OSIEM SEKUND ═══════════════════ -->
+<section id="v-sekundy" hidden>
+  <h2>Osiem sekund (dla chętnych)</h2>
+  <p class="lead">Sterownik maszyny czasem ustawia co innego, niż pokazuje ekran. Producent nie umie tego powtórzyć. Znajdź warunki, w których to się dzieje, a potem wybierz zabezpieczenie.</p>
+  <div class="todo">
+    <h3>Co zrobić</h3>
+    <ol>
+      <li>Zaplanuj próbę: wpisz literę, ewentualnie ją popraw i wybierz, po ilu sekundach. Przewidź wynik i uruchom.</li>
+      <li>W ośmiu próbach ustal, kiedy maszyna nie zauważa poprawki.</li>
+      <li>Wypróbuj trzy zabezpieczenia i zobacz, co każde z nich przepuści.</li>
+    </ol>
+  </div>
+  <div class="card">
+    <h3>1. Powtórz usterkę</h3>
+    <p class="small">X oznacza promieniowanie X, a E elektrony. Od zatwierdzenia danych maszyna przez pewien czas ustawia magnesy. W prawdziwym Theracu-25 trwało to ok. 8 sekund. Tutaj czas jest wylosowany i musisz go znaleźć.</p>
+    <div class="ctrl"><span class="small muted" id="osPopLab">Wpis i poprawka:</span>
+      <div class="seg" id="osPop" role="group" aria-labelledby="osPopLab">
+        <button type="button" data-w="XE" aria-pressed="true">X, potem poprawka na E</button>
+        <button type="button" data-w="EX" aria-pressed="false">E, potem poprawka na X</button>
+        <button type="button" data-w="E" aria-pressed="false">od razu E, bez poprawki</button>
+      </div></div>
+    <div class="ctrl" id="osKiedyW"><label for="osKiedy" class="small muted">Poprawka po zatwierdzeniu: <b id="osKiedyv"></b></label><input type="range" id="osKiedy" min="1" max="20" step="1" value="20" style="width: min(100%, 280px); min-height: 28px"></div>
+    <div class="ctrl"><span class="small muted" id="osTypLab">Ustawienie maszyny i ekran będą:</span>
+      <div class="seg" id="osTyp" role="group" aria-labelledby="osTypLab">
+        <button type="button" data-w="1" aria-pressed="false">zgodne</button>
+        <button type="button" data-w="0" aria-pressed="false">niezgodne</button>
+        <button type="button" data-w="n" aria-pressed="false">nie wiem</button>
+      </div>
+      <button type="button" class="btn" id="osStart" disabled>Uruchom próbę</button></div>
+    <p class="fbline" id="osFb" role="status"></p>
+    <p class="kom" id="osKom"></p>
+    <div class="scroll-x"><table class="t" id="osTabW" hidden><thead><tr><th>próba</th><th>wpis</th><th>poprawka</th><th>ekran</th><th>maszyna</th><th>wynik</th></tr></thead><tbody id="osTab"></tbody></table></div>
+    <div id="osOdpW" hidden>
+      <p class="etap">Twoja odpowiedź</p>
+      <div class="ctrl"><span class="small muted" id="osKtoraLab">Maszyna nie zauważa poprawki, gdy:</span>
+        <div class="seg" id="osKtora" role="group" aria-labelledby="osKtoraLab">
+          <button type="button" data-w="litera" aria-pressed="false">poprawia się X na E</button>
+          <button type="button" data-w="szybko" aria-pressed="false">przychodzi za szybko</button>
+          <button type="button" data-w="pozno" aria-pressed="false">przychodzi za późno</button>
+          <button type="button" data-w="zawsze" aria-pressed="false">jest jakakolwiek</button>
+        </div></div>
+      <div class="ctrl"><label for="osT" class="small muted">Pierwsza sekunda, w której poprawka już działa:</label> <input class="liczba" id="osT" inputmode="numeric" autocomplete="off" maxlength="4" style="width: 5em">
+        <button type="button" class="btn" id="osSpr">Sprawdź</button> <button type="button" class="btn ghost" id="osNowy">Nowy sterownik</button></div>
+      <p class="fbline" id="osOFb" role="status"></p>
+      <p class="kom" id="osOKom"></p>
+    </div>
+  </div>
+  <div class="card" id="osZab" hidden>
+    <h3>2. Wybierz zabezpieczenie</h3>
+    <p>Każde zabezpieczenie przejdzie dwa testy po 1000 uruchomień. W obu maszyna jest za każdym razem źle ustawiona. W pierwszym powodem jest szybka poprawka, którą już znasz. W drugim ustawienie jest złe z innej przyczyny.</p>
+    <div class="ctrl"><span class="small muted" id="osZLab">Zabezpieczenie:</span>
+      <div class="seg" id="osZ" role="group" aria-labelledby="osZLab">
+        <button type="button" data-w="A" aria-pressed="false">blokada klawisza kursora</button>
+        <button type="button" data-w="B" aria-pressed="false">kontrola w programie</button>
+        <button type="button" data-w="C" aria-pressed="false">osobny układ elektryczny</button>
+      </div></div>
+    <p class="small" id="osZOp"></p>
+    <div id="osZTypW" hidden>
+      <div class="ctrl"><span class="small muted" id="osZTypLab">Ile razy na 2000 wiązka ruszy mimo złego ustawienia?</span>
+        <div class="seg" id="osZTyp" role="group" aria-labelledby="osZTypLab">
+          <button type="button" data-w="0" aria-pressed="false">ani razu</button>
+          <button type="button" data-w="1" aria-pressed="false">kilka razy</button>
+          <button type="button" data-w="2" aria-pressed="false">setki razy</button>
+          <button type="button" data-w="n" aria-pressed="false">nie wiem</button>
+        </div>
+        <button type="button" class="btn" id="osZStart" disabled>Sprawdź 2000 razy</button></div>
+    </div>
+    <p class="fbline" id="osZFb" role="status"></p>
+    <p class="kom" id="osZKom"></p>
+    <div class="scroll-x"><table class="t"><thead><tr><th>zabezpieczenie</th><th>test 1: szybka poprawka</th><th>test 2: inna przyczyna</th></tr></thead><tbody id="osZTab"></tbody></table></div>
+    <p class="fbline" id="osKon" role="status"></p>
+    <p class="kom" id="osKonO"></p>
+  </div>
+  <div class="think">
+    <h3>Do przemyślenia</h3>
+    <ol>
+      <li>Producent Theraca-25 początkowo nie umiał odtworzyć usterki. Dlaczego zwykłe testy mogły jej nie pokazać?
+        <details class="odp"><summary>Odpowiedź</summary><div>Kto sprawdza powoli i uważnie, poprawia dane już po ustawieniu magnesów, a wtedy wszystko działa. Usterka zależała od tempa pracy. Znaleźli ją dopiero ludzie, którzy ćwiczyli wpisywanie tak szybko, jak robiła to doświadczona operatorka.</div></details></li>
+      <li>Szukanie granicznej sekundy przypomina algorytm, który znasz. Który, i ile prób wystarczy, żeby znaleźć granicę wśród 20 sekund?
+        <details class="odp"><summary>Odpowiedź</summary><div>Wyszukiwanie binarne (<a href="w07.html">rozdz. 7</a>). Każda próba w połowie przedziału odrzuca połowę możliwości, więc przy 20 wystarcza najwyżej pięć prób, bo 2⁵ = 32.</div></details></li>
+      <li>Osobny układ elektryczny też może się zepsuć. Dlaczego mimo to warto go mieć?
+        <details class="odp"><summary>Odpowiedź</summary><div>Do wypadku potrzebne są wtedy dwie awarie naraz. Jeśli jedna nie pociąga za sobą drugiej, zdarza się to dużo rzadziej. Kontrola napisana w tym samym programie takiej niezależności nie ma: jeden błąd może wyłączyć i działanie, i kontrolę.</div></details></li>
+    </ol>
+  </div>
+  <p class="src">N. G. Leveson, C. S. Turner, <em>An investigation of the Therac-25 accidents</em>, Computer 26(7), 1993, s. 18–41. Sterownik w ćwiczeniu jest mocno uproszczony, a oba błędy oddają tylko zasadę: poprawkę nieuwzględnioną w czasie ustawiania i licznik w jednym bajcie.</p>
+</section>
+
+<!-- ═══════════════════ CZY TA APLIKACJA POMAGA? ═══════════════════ -->
+<section id="v-aplikacja" hidden>
+  <h2>Czy ta aplikacja pomaga? (dla chętnych)</h2>
+  <p class="lead">Producent pokazuje, że po miesiącu z aplikacją ludzie czują się lepiej. Zaplanuj badanie, które sprawdzi, czy to jej zasługa, i wydaj werdykt.</p>
+  <div class="todo">
+    <h3>Co zrobić</h3>
+    <ol>
+      <li>Obejrzyj wynik od producenta i wytypuj, co robi aplikacja.</li>
+      <li>Zaplanuj badanie. Możesz zrobić ich kilka i porównać wyniki.</li>
+      <li>Wydaj werdykt. Dopiero potem zobaczysz prawdę.</li>
+    </ol>
+  </div>
+  <div class="card">
+    <h3>Aplikacja <span id="apNr">1</span>: dane od producenta</h3>
+    <p class="small">Ankieta nastroju ma od 0 do 30 punktów. Więcej punktów oznacza gorszy nastrój. Aplikację dostały osoby, które miały co najmniej 15.</p>
+    <div class="stats">
+      <div class="stat"><div class="k">przed</div><div class="v" id="apPrzed"></div></div>
+      <div class="stat"><div class="k">po miesiącu</div><div class="v" id="apPo"></div></div>
+      <div class="stat"><div class="k">osób z aplikacją</div><div class="v">200</div></div>
+    </div>
+    <div class="ctrl"><span id="apTypLab">Co robi ta aplikacja?</span>
+      <div class="seg" id="apTyp" role="group" aria-labelledby="apTypLab">
+        <button type="button" data-w="2" aria-pressed="false">pomaga</button>
+        <button type="button" data-w="0" aria-pressed="false">nic</button>
+        <button type="button" data-w="-2" aria-pressed="false">szkodzi</button>
+        <button type="button" data-w="n" aria-pressed="false">z tych danych nie wiadomo</button>
+      </div></div>
+    <p class="kom" id="apTypO" role="status"></p>
+  </div>
+  <div class="card" id="apBad" hidden>
+    <h3>Twoje badanie</h3>
+    <div class="ctrl"><span class="small muted" id="apGrLab">Kto dostaje aplikację:</span>
+      <div class="seg" id="apGr" role="group" aria-labelledby="apGrLab">
+        <button type="button" data-w="jedna" aria-pressed="false">wszyscy badani</button>
+        <button type="button" data-w="wybor" aria-pressed="false">kto chce, reszta jest grupą porównawczą</button>
+        <button type="button" data-w="los" aria-pressed="false">połowa, którą wskaże los</button>
+      </div></div>
+    <div class="ctrl"><span class="small muted" id="apNLab">Osób w grupie:</span>
+      <div class="seg" id="apN" role="group" aria-labelledby="apNLab">
+        <button type="button" data-w="20" aria-pressed="false">20</button>
+        <button type="button" data-w="100" aria-pressed="false">100</button>
+        <button type="button" data-w="400" aria-pressed="false">400</button>
+      </div></div>
+    <div class="ctrl"><span class="small muted" id="apKLab">Kogo liczysz na końcu:</span>
+      <div class="seg" id="apK" role="group" aria-labelledby="apKLab">
+        <button type="button" data-w="konczy" aria-pressed="false">kto wypełnił ankietę w aplikacji lub mailu</button>
+        <button type="button" data-w="wszyscy" aria-pressed="false">wszystkich, do reszty dzwoni asystent</button>
+      </div></div>
+    <div class="ctrl"><button type="button" class="btn" id="apStart" disabled>Przeprowadź badanie</button> <span class="small muted" id="apNajp">Wybierz po jednej odpowiedzi w każdym wierszu.</span></div>
+    <div class="scroll-x"><table class="t" id="apTabW" hidden><thead><tr><th>badanie</th><th>poprawa z aplikacją</th><th>poprawa bez niej</th><th>różnica</th><th>sam los daje zwykle</th></tr></thead><tbody id="apTab"></tbody></table></div>
+    <p class="small muted" id="apLeg" hidden>Poprawa to spadek średniej liczby punktów. Ostatnia kolumna mówi, jak dużą różnicę w jedną lub drugą stronę może dać przypadek, gdy aplikacja nic nie robi (w 95 badaniach na 100).</p>
+    <div id="apWerW" hidden>
+      <div class="ctrl"><span id="apWerLab"><strong>Twój werdykt:</strong> ta aplikacja</span>
+        <div class="seg" id="apWer" role="group" aria-labelledby="apWerLab">
+          <button type="button" data-w="2" aria-pressed="false">pomaga</button>
+          <button type="button" data-w="0" aria-pressed="false">nic nie daje</button>
+          <button type="button" data-w="-2" aria-pressed="false">szkodzi</button>
+          <button type="button" data-w="n" aria-pressed="false">jeszcze nie wiem</button>
+        </div></div>
+    </div>
+    <p class="fbline" id="apFb" role="status"></p>
+    <p class="kom" id="apKom"></p>
+    <p class="kom small" id="apBil"></p>
+    <button type="button" class="btn" id="apDalej" hidden>Następna aplikacja</button>
+  </div>
+  <div class="think">
+    <h3>Do przemyślenia</h3>
+    <ol>
+      <li>Czy aplikacja, która szkodzi, może mieć lepszy wynik „po” niż „przed”?
+        <details class="odp"><summary>Odpowiedź</summary><div>Może. Do badania trafiały osoby w gorszym dniu, więc po miesiącu większość i tak czułaby się lepiej. Aplikacja zabrała część tej poprawy, ale nie całą. Widać to dopiero obok grupy, która jej nie miała.</div></details></li>
+      <li>Czemu nie wystarczy policzyć tych, którzy dotrwali do końca? Przecież tylko oni naprawdę korzystali z aplikacji.
+        <details class="odp"><summary>Odpowiedź</summary><div>Bo rezygnują nie ci sami ludzie w obu grupach. Jeśli z aplikacji odchodzą głównie osoby, którym nie pomogła, zostają zadowolone i średnia rośnie. Los wyrównał grupy na początku, a odpływ znowu je rozjechał.</div></details></li>
+      <li>Badanie na 20 osobach w grupie nie pokazało wyraźnej różnicy. Czy można napisać: „aplikacja nie działa”?
+        <details class="odp"><summary>Odpowiedź</summary><div>Nie. Przy tak małych grupach sam los daje różnice większe niż skutek aplikacji. Można napisać tylko: „to badanie było za małe, żeby to rozstrzygnąć”.</div></details></li>
+    </ol>
+  </div>
+  <p class="src">Dane są wylosowane według programu z podręcznika. Aplikacja pomaga o 2 punkty, szkodzi o 2 punkty albo nic nie zmienia. Dodaliśmy dwa założenia: osoby zmotywowane częściej wybierają aplikację i same szybciej zdrowieją, a osoby, którym z aplikacją nie jest lepiej, częściej przestają odpowiadać. Rezygnacja uczestników: G. Eysenbach, <em>The law of attrition</em>, Journal of Medical Internet Research 7(1), 2005, e11.</p>
+</section>
+
+<!-- ═══════════════════ KTO WYGRAŁ: A CZY B? ═══════════════════ -->
+<section id="v-ab" hidden>
+  <h2>Kto wygrał: A czy B? (dla chętnych)</h2>
+  <p class="lead">Dwie wersje przycisku, prawdziwa strona, codziennie nowe wyniki. Zdecyduj, kiedy skończyć test i kogo ogłosić zwycięzcą.</p>
+  <div class="todo">
+    <h3>Co zrobić</h3>
+    <ol>
+      <li>Przeprowadź sześć testów. W części z nich obie wersje są identyczne, ale nie wiesz, w których.</li>
+      <li>Zobacz, ilu zwycięzców było prawdziwych.</li>
+      <li>Zagraj drugi raz według innej zasady i porównaj.</li>
+    </ol>
+  </div>
+  <div class="card">
+    <h3>Seria 1: patrzysz codziennie</h3>
+    <p class="small">Każdego dnia każdą wersję ogląda 100 osób. Możesz skończyć, kiedy chcesz, najpóźniej po 20 dniach.</p>
+    <div class="ctrl"><span id="abTypLab">Zanim zaczniesz: ile razy w sześciu testach ogłosisz zwycięzcę, którego nie ma?</span>
+      <div class="seg" id="abTyp" role="group" aria-labelledby="abTypLab">
+        <button type="button" data-w="0" aria-pressed="false">ani razu</button>
+        <button type="button" data-w="1" aria-pressed="false">raz</button>
+        <button type="button" data-w="2" aria-pressed="false">dwa lub więcej</button>
+        <button type="button" data-w="n" aria-pressed="false">nie wiem</button>
+      </div></div>
+    <div id="abGra1" hidden>
+      <p class="etap" id="abTest1"></p>
+      <div class="hbars" id="abSl1" role="status"></div>
+      <div class="ctrl"><button type="button" class="btn" id="abDzien">Następny dzień</button></div>
+      <div class="ctrl"><button type="button" class="btn ghost" data-v="A">Wygrywa A</button><button type="button" class="btn ghost" data-v="B">Wygrywa B</button><button type="button" class="btn ghost" data-v="0">Nie widzę różnicy</button></div>
+    </div>
+    <p class="fbline" id="abFb1" role="status"></p>
+    <p class="kom" id="abKom1"></p>
+    <div class="scroll-x" id="abTab1"></div>
+  </div>
+  <div class="card" id="abSym" hidden>
+    <h3>To samo tysiąc razy</h3>
+    <p>Teraz testuje program. Ma 1000 par, a <strong>w każdej obie wersje są identyczne</strong>. Ogłasza zwycięzcę, gdy różnica przekroczy próg ustawiony tak, żeby przy jednym spojrzeniu mylić się w ok. 5 testach na 100. Program zagląda jednak do wyników codziennie przez 20 dni i kończy, gdy tylko zobaczy zwycięzcę.</p>
+    <div class="ctrl"><span id="abSTypLab">W ilu z 1000 par ogłosi zwycięzcę, którego nie ma?</span>
+      <div class="seg" id="abSTyp" role="group" aria-labelledby="abSTypLab">
+        <button type="button" data-w="10" aria-pressed="false">ok. 10</button>
+        <button type="button" data-w="50" aria-pressed="false">ok. 50</button>
+        <button type="button" data-w="250" aria-pressed="false">ok. 250</button>
+        <button type="button" data-w="n" aria-pressed="false">nie wiem</button>
+      </div>
+      <button type="button" class="btn" id="abSStart" disabled>Uruchom</button></div>
+    <div class="hbars" id="abSSl"></div>
+    <p class="fbline" id="abSFb" role="status"></p>
+    <p class="kom" id="abSKom"></p>
+  </div>
+  <div class="card" id="abSer2" hidden>
+    <h3>Seria 2: liczbę dni ustalasz z góry</h3>
+    <p class="small">Sześć nowych testów, znowu część z identycznymi wersjami. Wybierz, ile dni potrwa każdy z nich. Wynik zobaczysz dopiero na końcu, razem z tym, jaką różnicę zwykle daje sam los.</p>
+    <div class="ctrl"><span class="small muted" id="abDniLab">Dni na jeden test:</span>
+      <div class="seg" id="abDni" role="group" aria-labelledby="abDniLab">
+        <button type="button" data-w="5" aria-pressed="false">5</button>
+        <button type="button" data-w="10" aria-pressed="false">10</button>
+        <button type="button" data-w="20" aria-pressed="false">20</button>
+      </div></div>
+    <div id="abGra2" hidden>
+      <p class="etap" id="abTest2"></p>
+      <div class="hbars" id="abSl2" role="status"></div>
+      <p class="kom" id="abLos2"></p>
+      <div class="ctrl"><button type="button" class="btn ghost" data-v="A">Wygrywa A</button><button type="button" class="btn ghost" data-v="B">Wygrywa B</button><button type="button" class="btn ghost" data-v="0">Nie widzę różnicy</button></div>
+    </div>
+    <div class="scroll-x" id="abTab2"></div>
+    <p class="fbline" id="abKon" role="status"></p>
+    <p class="kom" id="abKonO"></p>
+    <button type="button" class="btn ghost" id="abOd" hidden>Od nowa</button>
+  </div>
+  <div class="think">
+    <h3>Do przemyślenia</h3>
+    <ol>
+      <li>Ktoś zbiera dane do pracy dyplomowej. Po 20 osobach wynik „prawie wyszedł”, więc dobiera jeszcze 10, a potem jeszcze 10, aż wyjdzie. Co to ma wspólnego z tym ćwiczeniem?
+        <details class="odp"><summary>Odpowiedź</summary><div>To samo zaglądanie. Każde sprawdzenie daje przypadkowi następną szansę, a badanie kończy się akurat wtedy, gdy los sprzyja. Dlatego liczbę osób ustala się przed badaniem i zapisuje w prerejestracji (<a href="skrypt/w15.html#pb6">rozdz. 15</a>).</div></details></li>
+      <li>Czy to znaczy, że nie wolno patrzeć na wyniki w trakcie testu?
+        <details class="odp"><summary>Odpowiedź</summary><div>Patrzeć wolno, np. żeby zatrzymać test, gdy strona się zepsuła. Nie wolno ogłaszać zwycięzcy według progu policzonego dla jednego spojrzenia. Istnieją metody, które pozwalają zaglądać wiele razy, ale wymagają wyższego progu.</div></details></li>
+      <li>Wersja B naprawdę jest lepsza, ale tylko odrobinę. Co najpewniej pokaże krótki test?
+        <details class="odp"><summary>Odpowiedź</summary><div>Najpewniej brak wyraźnej różnicy. Małą różnicę widać dopiero przy wielu osobach, bo w małej próbie ginie w przypadkowych wahaniach. Krótki test lepiej opisać słowami „nie wiadomo” niż „nie ma różnicy”.</div></details></li>
+    </ol>
+  </div>
+  <p class="src">Wyniki są losowane w Twojej przeglądarce. Zwykła wersja zachęca 10% osób, a lepsza, jeśli jest, 13%. W każdej serii cztery pary na sześć są identyczne. O zaglądaniu do wyników: R. Johari i in., <em>Peeking at A/B tests</em>, KDD 2017.</p>
+</section>
 
 </main>
 
@@ -555,7 +816,7 @@ document.addEventListener('DOMContentLoaded', () => {
 </script>
 <script>
 'use strict';
-const KONF = {"widoki": {"mapa": "Mapa pojęć · rozdział 14", "start": "Rozdział 14 · mapa pojęć"}};
+const KONF = {"widoki": {"mapa": "Mapa pojęć · rozdział 14", "start": "Rozdział 14 · ćwiczenia", "sekundy": "Osiem sekund · rozdział 14", "aplikacja": "Czy ta aplikacja pomaga? · rozdział 14", "ab": "Kto wygrał: A czy B? · rozdział 14"}};
 /* ═════════════════════ Narzędzia ═════════════════════ */
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -601,7 +862,264 @@ function slupki(host, dane) {
 }
 
 
-const MODULY = {};
+/* ═════════════════════ Osiem sekund ═════════════════════ */
+const Sekundy = (() => {
+  /* Rdzeń: poprawka przed sekundą T przepada */
+  const MAX = 8, maszyna = (pop, t, T) => pop.length === 1 ? pop : t < T ? pop[0] : pop[1];
+  const zakres = (proby) => { const p = proby.filter((x) => x.pop.length > 1); return [Math.max(0, ...p.filter((x) => !x.ok).map((x) => x.t)) + 1, Math.min(21, ...p.filter((x) => x.ok).map((x) => x.t))]; };
+  /* Kontrola w programie: licznik w jednym bajcie, zero wyłącza sprawdzanie */
+  const licznik = (n) => { let l = 0, zle = []; for (let i = 1; i <= n; i++) { l = (l + 1) % 256; if (l === 0) zle.push(i); } return zle; };
+  const ZAB = {
+    A: ['blokada klawisza kursora', 'Po zatwierdzeniu nie da się cofnąć do pola i go poprawić. Pomyłka oznacza wpisywanie wszystkiego od początku.', [0, 1000], 'Blokada usuwa jedną drogę do złego ustawienia. Gdy przyczyna jest inna, niczego nie sprawdza. Tak było naprawdę: po wypadkach w Tyler kazano zablokować ten klawisz, a dziewięć miesięcy później w Yakima zawinił inny błąd.'],
+    B: ['kontrola w programie', 'Ten sam program przed włączeniem wiązki sprawdza, czy ustawienie zgadza się z ekranem. O tym, czy sprawdzać, mówi licznik w jednym bajcie: zero znaczy „nie trzeba”, każda inna liczba „trzeba”. Przed każdym uruchomieniem program dodaje do licznika 1.', [3, 3], `Kontrola działała prawie zawsze. W każdym teście przepuściła uruchomienia nr ${licznik(1000).join(', ')}. Bajt po 255 wraca do zera, a zero znaczy „nie trzeba sprawdzać”. Zabezpieczenie miało własny błąd, bo jest częścią tego samego programu.`],
+    C: ['osobny układ elektryczny', 'Czujnik i bezpiecznik poza programem. Gdy ustawienie nie pasuje do wiązki, odcinają prąd, cokolwiek mówi program.', [0, 0], 'Układ nie pyta, skąd wzięło się złe ustawienie, więc zatrzymuje także błędy, których nikt jeszcze nie zna. Podobny układ miał starszy Therac-20. Ten sam błąd w programie kończył się tam na przepalonym bezpieczniku.'],
+  };
+  let T, proby, pop = 'XE', typ = null, ktora = null, zab = null, zTyp = null, zrob = {};
+  function usun(h) { for (const b of $$(h + ' button')) { b.setAttribute('aria-pressed', 'false'); b.disabled = false; } }
+  function ustaw() {
+    typ = null; usun('#osTyp'); $('#osStart').disabled = true;
+    const t = +$('#osKiedy').value; $('#osKiedyv').textContent = `${t} s`; $('#osKiedyW').hidden = pop.length === 1;
+  }
+  function uruchom() {
+    const t = +$('#osKiedy').value, ekran = pop[pop.length - 1], m = maszyna(pop, t, T), ok = m === ekran, f = $('#osFb');
+    const byla = proby.some((p) => p.pop === pop && (pop.length === 1 || p.t === t));
+    proby.push({ pop, t, ok });
+    f.className = 'fbline ' + (typ === 'n' ? '' : (typ === '1') === ok ? 'dobrze' : 'zle');
+    f.textContent = (typ === 'n' ? '' : (typ === '1') === ok ? 'Trafny typ. ' : 'Inaczej, niż zakładał Twój typ. ') + (ok ? 'Ustawienie zgodne z ekranem.' : `Niezgodne: ekran pokazuje ${ekran}, a maszyna ma ${m}.`);
+    const zost = MAX - proby.length;
+    $('#osKom').textContent = (byla ? 'Taka próba już była i dała ten sam wynik, więc nic nowego nie wiadomo. ' : pop.length === 1 ? 'Bez poprawki nie ma czego przeoczyć. To próba kontrolna: pokazuje, że sam wpis E działa. ' : '') + (zost ? `Zostało prób: ${zost}.` : 'To była ostatnia próba. Odpowiedz na podstawie tabeli.');
+    $('#osTabW').hidden = false;
+    $('#osTab').append(el('tr', {}, ...[proby.length, pop[0], pop.length === 1 ? 'brak' : `na ${pop[1]} po ${t} s`, ekran, m].map((x) => el('td', { text: x })), el('td', { class: ok ? 'ok' : 'err', text: ok ? 'zgodne' : 'niezgodne' })));
+    $('#osOdpW').hidden = false; czyscOdp();
+    ustaw(); if (!zost) for (const b of $$('#osTyp button')) b.disabled = true;
+  }
+  function czyscOdp() { if ($('#osZab').hidden) { $('#osOFb').className = 'fbline'; $('#osOFb').textContent = ''; $('#osOKom').textContent = ''; } }
+  function odp(kl, t, o) { $('#osOFb').className = 'fbline ' + kl; $('#osOFb').textContent = t; $('#osOKom').textContent = o; }
+  const nr = (w) => proby.findIndex(w) + 1;
+  function sprawdz() {
+    if (!ktora) return odp('zle', 'Najpierw wybierz, kiedy poprawka przepada.', '');
+    const sa = (w) => proby.some(w), P = (p) => p.pop.length > 1, koniec = proby.length >= MAX;
+    const dalej = koniec ? ' Próby się skończyły, więc weź nowy sterownik.' : '';
+    if (!sa((p) => P(p) && !p.ok)) return odp('zle', 'Nie masz jeszcze ani jednej niezgodności.', 'Najpierw ją wywołaj. Zmieniaj za każdym razem tylko jedną rzecz, np. czas poprawki.' + dalej);
+    if (ktora === 'litera') {
+      const n = nr((p) => p.pop === 'XE' && p.ok) || nr((p) => p.pop === 'EX' && !p.ok);
+      return odp('zle', n ? `Przeczy temu próba ${n}.` : 'Twoje próby tego nie rozstrzygają.', (n ? 'Ta sama litera raz przechodzi, a raz nie, albo inna też przepada. Poszukaj różnicy gdzie indziej.' : 'Sprawdź ten sam czas z poprawką w drugą stronę albo tę samą poprawkę później.') + dalej);
+    }
+    if (ktora === 'zawsze') {
+      const n = nr((p) => P(p) && p.ok);
+      return odp('zle', n ? `Przeczy temu próba ${n}: poprawka zadziałała.` : 'Na razie każda Twoja poprawka przepadła, ale to jeszcze nie znaczy, że każda przepada.', (n ? 'Porównaj czasy w tabeli.' : 'Wypróbuj zupełnie inny czas.') + dalej);
+    }
+    const [a, b] = zakres(proby);
+    if (ktora === 'pozno') {
+      const n = nr((p) => P(p) && p.ok);
+      return odp('zle', n ? `Przeczy temu próba ${nr((p) => P(p) && !p.ok)}.` : 'Nie wiadomo, bo brakuje próby z innym czasem.', (n ? 'Porównaj w tabeli czasy prób zgodnych i niezgodnych.' : 'Sprawdź jeszcze dużo późniejszą poprawkę.') + dalej);
+    }
+    const s = $('#osT').value.trim().replace(/\s*s$/, '');
+    if (!/^\d+$/.test(s) || +s < 1 || +s > 20) return odp('zle', 'Wpisz pełną sekundę od 1 do 20.', '');
+    const x = +s;
+    if (x < a) return odp('zle', `Przeczy temu próba ${nr((p) => P(p) && !p.ok && p.t >= x)}.`, `Poprawka po ${a - 1} s jeszcze przepadła.` + dalej);
+    if (x > b) return odp('zle', `Przeczy temu próba ${nr((p) => P(p) && p.ok && p.t < x)}.`, `Poprawka po ${b} s już zadziałała, więc granica leży najdalej tam.` + dalej);
+    if (a < b) return odp('', 'To możliwe, ale próby jeszcze tego nie rozstrzygają.', `Pasuje do nich każda sekunda od ${a} do ${Math.min(b, 20)}. Następną próbę zrób mniej więcej w połowie tego przedziału.` + dalej);
+    odp('dobrze', `Tak. Poprawka przed ${x}. sekundą przepada.`, `Próby to potwierdzają: po ${x - 1} s jeszcze nie działa, po ${x} s już tak. Maszyna ustawia wtedy magnesy i nie patrzy, czy ktoś zmienił dane. Dwie czynności się przeplatają, a wynik zależy od tego, która skończy wcześniej. Liczba prób: ${proby.length}.`);
+    $('#osZab').hidden = false; $('#osSpr').disabled = true;
+    for (const b2 of [...$$('#osKtora button'), ...$$('#osTyp button')]) b2.disabled = true;
+    $('#osZ button').focus({ preventScroll: true });
+  }
+  function nowy() {
+    T = losuj(4, 16); proby = []; ktora = null; zrob = {}; zab = null;
+    $('#osTab').replaceChildren(); $('#osTabW').hidden = $('#osOdpW').hidden = $('#osZab').hidden = true; $('#osSpr').disabled = false; $('#osT').value = '';
+    usun('#osKtora'); usun('#osZ'); $('#osFb').className = 'fbline'; for (const i of ['#osFb', '#osKom', '#osOFb', '#osOKom', '#osZOp', '#osKon', '#osKonO']) $(i).textContent = '';
+    wybZab(null); tabZ(); ustaw();
+  }
+  function wybZab(w) { zab = w; zTyp = null; usun('#osZTyp'); $('#osZStart').disabled = true; $('#osZTypW').hidden = !w || !!zrob[w]; $('#osZOp').textContent = w ? ZAB[w][1] : ''; $('#osZFb').className = 'fbline'; $('#osZFb').textContent = ''; $('#osZKom').textContent = w && zrob[w] ? ZAB[w][3] : ''; }
+  function tabZ() { $('#osZTab').replaceChildren(...Object.entries(ZAB).map(([k, z]) => el('tr', {}, el('td', { text: z[0] }), ...z[2].map((n) => el('td', { text: zrob[k] ? (n ? `przepuszcza ${n} na 1000` : 'zatrzymuje wszystkie') : '?' }))))); }
+  function testuj() {
+    const z = ZAB[zab], s = z[2][0] + z[2][1], kl = s === 0 ? '0' : s < 100 ? '1' : '2', f = $('#osZFb');
+    zrob[zab] = true; tabZ(); $('#osZTypW').hidden = true;
+    f.className = 'fbline ' + (zTyp === 'n' ? '' : zTyp === kl ? 'dobrze' : 'zle');
+    f.textContent = (zTyp === 'n' ? '' : zTyp === kl ? 'Trafny typ. ' : 'Inaczej, niż zakładał Twój typ. ') + (s === 0 ? 'Wiązka nie ruszyła ani razu.' : `Wiązka ruszyła mimo złego ustawienia ${s} razy.`);
+    $('#osZKom').textContent = z[3];
+    const dalej = $$('#osZ button').find((b) => !zrob[b.dataset.w]);
+    if (dalej) return dalej.focus({ preventScroll: true });
+    $('#osKon').textContent = 'Masz pełną tabelę. Porównaj kolumny.';
+    $('#osKonO').textContent = 'Naprawa jednego błędu chroni przed tym jednym błędem. Kontrola w programie chroni, dopóki sama działa. Niezależne zabezpieczenie zatrzymuje skutek bez względu na przyczynę.';
+    $('#osZ button').focus({ preventScroll: true });
+  }
+  function init() {
+    seg($('#osPop'), (w) => { pop = w; ustaw(); if (proby.length >= MAX || !$('#osZab').hidden) for (const b of $$('#osTyp button')) b.disabled = true; });
+    $('#osKiedy').addEventListener('input', () => { ustaw(); if (proby.length >= MAX || !$('#osZab').hidden) for (const b of $$('#osTyp button')) b.disabled = true; });
+    seg($('#osTyp'), (w) => { typ = w; $('#osStart').disabled = false; }); $('#osStart').addEventListener('click', () => { uruchom(); $('#osTyp button:enabled, #osKtora button')?.focus({ preventScroll: true }); });
+    seg($('#osKtora'), (w) => { ktora = w; czyscOdp(); }); $('#osT').addEventListener('input', czyscOdp); $('#osT').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('#osSpr').click(); });
+    $('#osSpr').addEventListener('click', sprawdz); $('#osNowy').addEventListener('click', () => { nowy(); $('#osPop button').focus({ preventScroll: true }); });
+    seg($('#osZ'), wybZab); seg($('#osZTyp'), (w) => { zTyp = w; $('#osZStart').disabled = false; }); $('#osZStart').addEventListener('click', testuj);
+    nowy();
+  }
+  return { init, _t: { maszyna, licznik, zakres, get T() { return T; } } };
+})();
+
+/* ═════════════════════ Czy ta aplikacja pomaga? ═════════════════════ */
+const Aplikacja = (() => {
+  /* Rdzeń: osoby jak w programie z podręcznika */
+  const gauss = (m, s) => m + s * Math.sqrt(-2 * Math.log(1 - Math.random())) * Math.cos(2 * Math.PI * Math.random());
+  const skala = (x) => Math.max(0, Math.min(30, x));
+  function osoba() { let z, d; do { z = gauss(10, 3); d = z + gauss(0, 3); } while (d < 15); const mot = Math.random() < 0.5; return { przed: skala(d), po: z + gauss(0, 3) + (mot ? -1.5 : 1.5), mot }; }
+  function grupa(n, kto, apka, efekt, licz) {
+    const w = [];
+    while (w.length < n) { const o = osoba(); if (kto === 'wybor' && (Math.random() < (o.mot ? 0.8 : 0.2)) !== apka) continue; w.push({ przed: o.przed, po: skala(o.po - (apka ? efekt : 0)) }); }
+    return licz === 'wszyscy' ? w : w.filter((o) => Math.random() > (apka ? (o.po > 13 ? 0.75 : 0.1) : 0.15));
+  }
+  const sr = (t) => t.reduce((a, b) => a + b, 0) / t.length;
+  const opis = (g) => { const r = g.map((o) => o.przed - o.po), m = sr(r); return { n: r.length, m, v: r.reduce((a, b) => a + (b - m) ** 2, 0) / Math.max(1, r.length - 1) / r.length }; };
+  function badanie(p, efekt) {
+    const A = opis(grupa(p.n, p.gr, true, efekt, p.k)), B = p.gr === 'jedna' ? null : opis(grupa(p.n, p.gr, false, efekt, p.k));
+    return { ...p, A, B, r: B ? A.m - B.m : null, los: B ? 1.96 * Math.sqrt(A.v + B.v) : null };
+  }
+  const SLOW = { 2: 'pomaga', 0: 'nic nie daje', '-2': 'szkodzi' }, PRAWDA = { 2: 'Ta aplikacja pomaga: obniża wynik średnio o 2 punkty.', 0: 'Ta aplikacja nic nie daje.', '-2': 'Ta aplikacja szkodzi: podnosi wynik średnio o 2 punkty.' };
+  const p1 = (x) => x.toLocaleString('pl-PL', { minimumFractionDigits: 1, maximumFractionDigits: 1 }).replace('-', '−');
+
+  let nr = 0, efekt, typ, plan, bad, bil = { traf: 0, pewne: 0, ile: 0 };
+  const czysc = (h, wyl = false) => { for (const b of $$(h + ' button')) { b.setAttribute('aria-pressed', 'false'); b.disabled = wyl; } };
+  function nowa() {
+    nr++; efekt = nr === 1 ? wybierz([0, -2]) : wybierz([2, 0, -2]); typ = null; plan = {}; bad = [];
+    const g = grupa(200, 'jedna', true, efekt, 'wszyscy'); $('#apNr').textContent = nr;
+    $('#apPrzed').textContent = p1(sr(g.map((o) => o.przed))); $('#apPo').textContent = p1(sr(g.map((o) => o.po)));
+    for (const h of ['#apTyp', '#apGr', '#apN', '#apK', '#apWer']) czysc(h);
+    for (const i of ['#apBad', '#apTabW', '#apLeg', '#apWerW', '#apDalej']) $(i).hidden = true;
+    $('#apTab').replaceChildren(); $('#apFb').className = 'fbline'; for (const i of ['#apFb', '#apKom', '#apTypO']) $(i).textContent = ''; $('#apStart').disabled = true; $('#apNajp').hidden = false;
+  }
+  const sprawdzPlan = () => { const ok = plan.gr && plan.n && plan.k; $('#apStart').disabled = !ok; $('#apNajp').hidden = !!ok; $('#apFb').className = 'fbline'; $('#apFb').textContent = ''; $('#apKom').textContent = ''; };
+  const nazwa = (b) => `${{ jedna: 'wszyscy z aplikacją', wybor: 'kto chce', los: 'los' }[b.gr]}, po ${b.n}, ${b.k === 'wszyscy' ? 'liczeni wszyscy' : 'liczeni ci, którzy odpowiedzieli'}`;
+  function zrob() {
+    const b = badanie({ ...plan }, efekt); bad.push(b);
+    const kom = (x, o) => el('td', { text: `${p1(x)}${b.k === 'konczy' ? ` (${o.n} z ${b.n} osób)` : ''}` });
+    $('#apTab').append(el('tr', {}, el('td', { text: `${bad.length}. ${nazwa(b)}` }), kom(b.A.m, b.A), b.B ? kom(b.B.m, b.B) : el('td', { text: 'nie wiadomo' }), el('td', { text: b.B ? (b.r > 0 ? '+' : '') + p1(b.r) : 'nie wiadomo' }), el('td', { text: b.B ? `do ±${p1(b.los)}` : '' })));
+    for (const i of ['#apTabW', '#apLeg', '#apWerW']) $(i).hidden = false;
+    czysc('#apWer'); sprawdzPlan();
+    for (const x of $$('#apTyp button')) x.disabled = true;
+  }
+  /* Które badanie jest najmocniejsze: najpierw los i liczenie wszystkich, potem liczebność */
+  const waga = (b) => (b.gr === 'los' ? 2e6 : b.gr === 'wybor' ? 1e6 : 0) + (b.k === 'wszyscy' ? 5e5 : 0) + b.n;
+  const dobre = (b) => b.gr === 'los' && b.k === 'wszyscy', mowi = (b) => b.r > b.los ? 2 : b.r < -b.los ? -2 : 0;
+  function rada(b) {
+    if (b.gr === 'jedna') return 'Nie ma z czym porównać. Osoby zapisane w gorszym dniu po miesiącu zwykle czują się lepiej także bez aplikacji.';
+    if (b.gr === 'wybor') return 'Aplikację częściej wybierały osoby zmotywowane, a one zdrowieją szybciej także bez niej. Różnica miesza skutek aplikacji ze skutkiem motywacji.';
+    if (b.k === 'konczy') return 'Z aplikacji częściej znikały osoby, którym nie było lepiej. Zostali zadowoleni, więc grupa z aplikacją wygląda lepiej, niż powinna.';
+    return `Przy ${b.n} osobach w grupie sam los daje różnice do ${p1(b.los)} punktu.`;
+  }
+  function werdykt(w) {
+    const b = bad.reduce((x, y) => waga(y) >= waga(x) ? y : x), f = $('#apFb');
+    f.className = 'fbline';
+    if (w === 'n') {
+      f.textContent = dobre(b) && b.n === 400 ? 'To badanie już wystarczy, żeby zdecydować.' : 'Rozsądnie. Zaplanuj następne badanie.';
+      $('#apKom').textContent = dobre(b) && b.n === 400 ? `Los podzielił badanych, policzono wszystkich, a grupy są duże. Porównaj różnicę ${p1(b.r)} z tym, co zwykle daje sam los (do ±${p1(b.los)}).` : `Najmocniejsze dotąd jest badanie ${bad.indexOf(b) + 1}. ${rada(b)}`;
+      return;
+    }
+    const ok = +w === efekt, pewne = dobre(b) && b.n >= 100, zgodny = b.B && mowi(b) === +w;
+    bil.ile++; if (ok) bil.traf++; if (ok && pewne && zgodny) bil.pewne++;
+    let t;
+    if (ok && pewne && zgodny) { f.className += ' dobrze'; t = efekt ? `Masz na to dowód: w badaniu ${bad.indexOf(b) + 1} los podzielił badanych, policzono wszystkich, a różnica ${p1(b.r)} jest większa niż to, co zwykle daje przypadek.` : `W badaniu ${bad.indexOf(b) + 1} różnica ${p1(b.r)} mieści się w tym, co daje sam los. Skutku równego 2 punkty to badanie ${b.n === 400 ? 'praktycznie by nie przeoczyło' : 'raczej by nie przeoczyło'}. Mniejszego, np. 0,3 punktu, mogłoby nie zauważyć.`; }
+    else if (ok) t = `Werdykt się zgadza, ale Twoje badanie jeszcze tego nie dowodzi. ${pewne ? 'Jego wynik wskazywał na co innego.' : rada(b)}`;
+    else {
+      f.className += ' zle';
+      t = b.B && !zgodny && pewne ? `Badanie ${bad.indexOf(b) + 1} mówiło co innego: różnica ${p1(b.r)}, a sam los daje zwykle do ±${p1(b.los)}.`
+        : pewne ? 'Badanie było dobrze zaplanowane, a mimo to los zrobił swoje. Przy takiej granicy zdarza się to w kilku badaniach na sto. Dlatego ważne wyniki się powtarza.'
+        : dobre(b) && +w === 0 ? `${rada(b)} Brak wyraźnej różnicy w małym badaniu nie dowodzi, że jej nie ma.` : rada(b);
+    }
+    f.textContent = PRAWDA[efekt];
+    $('#apKom').textContent = t + (typ === 'n' ? ' Pierwsza odpowiedź, że z danych producenta tego nie wiadomo, była słuszna.' : +typ !== efekt ? ` Pierwszy typ, oparty na danych producenta, brzmiał: ${SLOW[typ]}.` : '');
+    $('#apBil').textContent = `Twój bilans: ${bil.ile} ${odm(bil.ile, 'aplikacja', 'aplikacje', 'aplikacji')}, trafnych werdyktów ${bil.traf}, w tym popartych badaniem ${bil.pewne}.`;
+    for (const h of ['#apWer', '#apGr', '#apN', '#apK']) for (const x of $$(h + ' button')) x.disabled = true;
+    $('#apStart').disabled = true; $('#apDalej').hidden = false; $('#apDalej').focus({ preventScroll: true });
+  }
+  function init() {
+    seg($('#apTyp'), (w) => { typ = w; $('#apBad').hidden = false; $('#apTypO').textContent = w === 'n' ? 'Zapisane. Zaplanuj badanie, z którego będzie wiadomo.' : 'Zapisane. Teraz sprawdź to badaniem.'; });
+    seg($('#apGr'), (w) => { plan.gr = w; sprawdzPlan(); }); seg($('#apN'), (w) => { plan.n = +w; sprawdzPlan(); }); seg($('#apK'), (w) => { plan.k = w; sprawdzPlan(); });
+    $('#apStart').addEventListener('click', zrob); seg($('#apWer'), werdykt);
+    $('#apDalej').addEventListener('click', () => { nowa(); $('#apTyp button').focus(); window.scrollTo(0, 0); });
+    nowa();
+  }
+  return { init, _t: { badanie, grupa, mowi, sr } };
+})();
+
+/* ═════════════════════ Kto wygrał: A czy B? ═════════════════════ */
+const TestAB = (() => {
+  const DNI = 20, OS = 100, P0 = 0.1, P1 = 0.13;
+  const dzien = (p, n = OS) => { let k = 0; for (let i = 0; i < n; i++) if (Math.random() < p) k++; return k; };
+  /* Próg: 1,96 błędu standardowego różnicy, więc jedno spojrzenie myli się w ok. 5% */
+  const prog = (a, b, n) => { const p = (a + b) / 2 / n; return 1.96 * Math.sqrt(2 * p * (1 - p) / n); };
+  const wynik = (a, b, n) => Math.abs(a - b) / n > prog(a, b, n);
+  function symulacja(ile) {
+    let zaglad = 0, raz = 0;
+    for (let i = 0; i < ile; i++) { let a = 0, b = 0, byl = false; for (let d = 1; d <= DNI; d++) { a += dzien(P0); b += dzien(P0); if (!byl && wynik(a, b, d * OS)) byl = true; } if (byl) zaglad++; if (wynik(a, b, DNI * OS)) raz++; }
+    return [zaglad, raz];
+  }
+  const seria = () => tasuj(['0', '0', '0', '0', 'A', 'B']).map((lep) => ({ lep, a: 0, b: 0, d: 0, w: null }));
+  const dodaj = (t, dni) => { for (let i = 0; i < dni; i++) { t.a += dzien(t.lep === 'A' ? P1 : P0); t.b += dzien(t.lep === 'B' ? P1 : P0); t.d++; } };
+  const p1 = (x) => x.toLocaleString('pl-PL', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  let typ, sTyp, dni, S1, S2, i1, i2;
+
+  function slup(host, t) { const n = t.d * OS; slupki(host, [['A', t.a], ['B', t.b]].map(([l, k]) => ({ lab: `Wersja ${l}`, pc: n ? Math.min(100, 400 * k / n) : 0, tekst: n ? `${p1(100 * k / n)}% (${k} z ${liczba(n)})` : 'jeszcze nikt' }))); }
+  const blad = (t) => t.w !== '0' && t.w !== t.lep, falsz = (t) => t.w !== '0' && t.lep === '0', przeocz = (t) => t.w === '0' && t.lep !== '0';
+  const prawda = (t) => t.lep === '0' ? 'identyczne' : `lepsza ${t.lep}`;
+  const ocena = (t) => falsz(t) ? 'zwycięzca, którego nie ma' : t.w !== '0' && blad(t) ? 'ogłoszona gorsza wersja' : przeocz(t) ? 'przeoczona różnica' : 'zgodnie z prawdą';
+  function tabela(host, S) { host.replaceChildren(el('table', { class: 't' }, el('thead', {}, el('tr', {}, ...['test', 'dni', 'Twoja decyzja', 'prawda', ''].map((x) => el('th', { text: x })))), el('tbody', {}, ...S.map((t, i) => el('tr', {}, ...[i + 1, t.d, t.w === '0' ? 'bez różnicy' : 'wygrywa ' + t.w, prawda(t)].map((x) => el('td', { text: x })), el('td', { class: t.w === t.lep ? 'ok' : 'err', text: ocena(t) })))))); }
+  function rys1() {
+    const t = S1[i1]; $('#abTest1').textContent = `Test ${i1 + 1} z 6, ${t.d ? `dzień ${t.d}` : 'jeszcze przed startem'}`; slup($('#abSl1'), t);
+    $('#abDzien').disabled = t.d >= DNI; $('#abDzien').textContent = t.d ? 'Następny dzień' : 'Zacznij test'; for (const b of $$('#abGra1 [data-v]')) b.disabled = !t.d;
+  }
+  function decyzja1(v) {
+    S1[i1].w = v; if (++i1 < 6) { rys1(); $('#abDzien').focus({ preventScroll: true }); return; }
+    $('#abGra1').hidden = true; tabela($('#abTab1'), S1);
+    const f = S1.filter(falsz).length, m = S1.filter(przeocz).length, z = S1.filter((t) => t.w !== '0' && t.lep !== '0' && blad(t)).length, kl = Math.min(2, f);
+    const og = S1.filter((t) => t.w !== '0'), sr = og.length ? og.reduce((a, t) => a + t.d, 0) / og.length : 0;
+    $('#abFb1').textContent = f ? `${f} ${odm(f, 'zwycięzca', 'zwycięzców', 'zwycięzców')} z przypadku.` : 'Ani jednego zwycięzcy z przypadku.';
+    $('#abKom1').textContent = (typ === 'n' ? '' : +typ === kl ? 'Twój typ się sprawdził. ' : +typ < kl ? 'To więcej, niż zakładał Twój typ. ' : 'To mniej, niż zakładał Twój typ. ')
+      + 'W czterech testach na sześć obie wersje były takie same. '
+      + (f ? `Ogłoszenie zwycięzcy zapadało średnio po ${ulamek(sr)} ${Number.isInteger(+sr.toFixed(1)) ? odm(Math.round(sr), 'dniu', 'dniach', 'dniach') : 'dnia'}. Wyniki codziennie się wahają, a test kończy się zwykle wtedy, gdy różnica akurat wygląda dobrze.` : !og.length ? 'Ostrożność ma jednak cenę: dwie prawdziwe różnice też przepadły.' : m + z ? 'Za to nie każda prawdziwa różnica została znaleziona.' : 'Sześć testów to mało, żeby wiedzieć, czy to zasada, czy szczęście.')
+      + ' Zobacz, co wyjdzie przy tysiącu testów.';
+    $('#abSym').hidden = false; $('#abSTyp button').focus({ preventScroll: true });
+  }
+  function uruchom() {
+    const [z, r] = symulacja(1000), f = $('#abSFb'), ok = sTyp === '250';
+    slupki($('#abSSl'), [['zagląda codziennie', z], ['patrzy raz, po 20 dniach', r]].map(([lab, x]) => ({ lab, pc: x / 5, tekst: `${x} na 1000` })));
+    f.className = 'fbline ' + (sTyp === 'n' ? '' : ok ? 'dobrze' : 'zle'); f.textContent = (sTyp === 'n' ? '' : ok ? 'Trafny typ. ' : 'Dużo więcej. ') + `Fałszywych zwycięzców: ${z}.`;
+    $('#abSKom').textContent = `${sTyp === '50' ? 'Tyle byłoby przy jednym spojrzeniu. ' : ''}Każde spojrzenie to następna szansa, żeby przypadek przekroczył próg, a program kończy przy pierwszej takiej okazji. Gdy patrzy tylko raz, po 20 dniach, myli się ${r} razy na 1000.`;
+    for (const b of $$('#abSTyp button')) b.disabled = true; $('#abSStart').disabled = true;
+    $('#abSer2').hidden = false; $('#abDni button').focus({ preventScroll: true });
+  }
+  function rys2() {
+    const t = S2[i2]; if (!t.d) dodaj(t, dni); const n = t.d * OS;
+    $('#abTest2').textContent = `Test ${i2 + 1} z 6, wynik po ${t.d} dniach`; slup($('#abSl2'), t);
+    $('#abLos2').textContent = `Różnica: ${p1(100 * Math.abs(t.a - t.b) / n)} punktu procentowego. Przy tylu osobach sam los daje zwykle do ${p1(100 * prog(t.a, t.b, n))}.`;
+  }
+  function decyzja2(v) {
+    S2[i2].w = v; if (++i2 < 6) return rys2();
+    $('#abGra2').hidden = true; tabela($('#abTab2'), S2);
+    const f1 = S1.filter(falsz).length, f2 = S2.filter(falsz).length, m1 = S1.filter((t) => t.lep !== '0' && t.w !== t.lep).length, m2 = S2.filter((t) => t.lep !== '0' && t.w !== t.lep).length, zle = S2.filter((t) => t.w !== '0' && !wynik(t.a, t.b, t.d * OS)).length;
+    $('#abKon').textContent = `Zwycięzcy z przypadku: ${f1} w serii 1, ${f2} w serii 2.`;
+    $('#abKonO').textContent = `Prawdziwe różnice, których nie udało się wskazać: ${m1} z 2 w serii 1 i ${m2} z 2 w serii 2. `
+      + (zle ? `Zwycięzcy ogłoszeni mimo różnicy mniejszej, niż daje sam los: ${zle}. To zgadywanie. ` : '')
+      + `Sześć testów to mało, więc Twoje liczby mogą wyjść różnie. Zasadę pokazuje tysiąc testów powyżej. Liczbę dni ustalaj przed startem.${dni < 20 ? ` Przy ${dni} dniach łatwo przeoczyć prawdziwą różnicę 3 punktów procentowych, więc opłaca się testować dłużej.` : ''}`;
+    $('#abOd').hidden = false; $('#abOd').focus({ preventScroll: true });
+  }
+  function start() {
+    typ = sTyp = dni = null; S1 = seria(); S2 = seria(); i1 = i2 = 0;
+    for (const h of ['#abTyp', '#abSTyp', '#abDni']) for (const b of $$(h + ' button')) { b.disabled = false; b.setAttribute('aria-pressed', 'false'); }
+    for (const i of ['#abGra1', '#abGra2', '#abSym', '#abSer2', '#abOd']) $(i).hidden = true;
+    for (const i of ['#abFb1', '#abKom1', '#abTab1', '#abSSl', '#abSFb', '#abSKom', '#abTab2', '#abKon', '#abKonO']) $(i).textContent = ''; $('#abSStart').disabled = true; $('#abSFb').className = 'fbline'; rys1();
+  }
+  function init() {
+    seg($('#abTyp'), (w) => { typ = w; $('#abGra1').hidden = false; });
+    $('#abDzien').addEventListener('click', () => { for (const b of $$('#abTyp button')) b.disabled = true; dodaj(S1[i1], 1); rys1(); if (S1[i1].d >= DNI) $('#abGra1 [data-v]').focus({ preventScroll: true }); });
+    for (const b of $$('#abGra1 [data-v]')) b.addEventListener('click', () => decyzja1(b.dataset.v)); for (const b of $$('#abGra2 [data-v]')) b.addEventListener('click', () => decyzja2(b.dataset.v));
+    seg($('#abSTyp'), (w) => { sTyp = w; $('#abSStart').disabled = false; }); $('#abSStart').addEventListener('click', uruchom);
+    seg($('#abDni'), (w) => { dni = +w; for (const b of $$('#abDni button')) b.disabled = true; $('#abGra2').hidden = false; rys2(); $('#abGra2 [data-v]').focus({ preventScroll: true }); });
+    $('#abOd').addEventListener('click', () => { start(); $('#abTyp button').focus(); });
+    start();
+  }
+  return { init, _t: { symulacja, prog, wynik } };
+})();
+const MODULY = { sekundy: Sekundy, aplikacja: Aplikacja, ab: TestAB };
 
 /* ═════════════════════ Nawigacja ═════════════════════ */
 let biezacy = null;
@@ -902,7 +1420,7 @@ nawiguj();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(rysuj);
   }
   init();
-})({"pdf": null, "slajdy": {}, "mod": {}, "korzen": "prog", "puste": ["superb", "test", "wyscig", "zabez", "ciemny", "syst"], "W": {"prog": {"x": 430, "y": 45, "l": ["Program"], "r": ["program"], "rw": [], "slajdy": [], "mod": [], "def": "Wykonuje dokładnie to, co napisano. Nie wie, co autor miał na myśli, i nigdy nie działa sam: ktoś go napisał, ktoś obsługuje, ktoś z niego korzysta.", "ks": ["pb2", "pb12"]}, "ai": {"x": 760, "y": 45, "l": ["Asystent AI"], "r": ["asystent ai"], "rw": ["ai", "asystent", "model jezykowy"], "slajdy": [], "mod": [], "def": "Pisze kod na prośbę człowieka. Zgaduje, o co chodzi, i zwykle nie mówi, że zgadywał. Kod, który powstanie, i tak zostanie wykonany dosłownie.", "ks": ["pb8", "pb2"]}, "superb": {"x": 130, "y": 165, "l": ["Superbłąd"], "r": ["superblad", "superbled"], "rw": ["superbug", "super blad"], "slajdy": [], "mod": [], "def": "Przekonanie, że w języku programowania kryje się umysł, który rozumie i interpretuje. Pea wyprowadzał z niego trzy odmiany błędów początkujących.", "ks": ["pb2"]}, "blad": {"x": 385, "y": 165, "l": ["Błąd w programie"], "r": ["blad w program", "blad program"], "rw": ["blad"], "nie": ["super"], "slajdy": [], "mod": [], "def": "Różnica między tym, co miało być, a tym, co napisano. Zwykle trudniej go znaleźć niż poprawić.", "ks": ["pb2", "pb3"]}, "interf": {"x": 640, "y": 165, "l": ["Interfejs"], "r": ["interfejs"], "rw": [], "slajdy": [], "mod": [], "def": "To, przez co program i człowiek się porozumiewają: ekran, przyciski, komunikaty. Może pomagać, mylić albo popychać.", "ks": ["pb5", "pb11"]}, "umiej": {"x": 890, "y": 165, "l": ["Umiejętność"], "r": ["umiejetnosc"], "rw": ["wiedza"], "slajdy": [], "mod": [], "def": "To, co zostaje w głowie po skończonym zadaniu. W badaniu Shen i Tamkina grupa z dostępem do AI wypadła w teście wiedzy słabiej.", "ks": ["pb8"]}, "hipo": {"x": 130, "y": 300, "l": ["Hipoteza"], "r": ["hipotez"], "rw": [], "slajdy": [], "mod": [], "def": "Przypuszczenie, skąd wziął się zły wynik. Przydaje się wtedy, gdy przewiduje coś, co da się sprawdzić.", "ks": ["pb3"]}, "wyscig": {"x": 385, "y": 300, "l": ["Wyścig"], "r": ["wyscig"], "rw": ["race"], "slajdy": [], "mod": [], "def": "Błąd, w którym wynik zależy od kolejności, w jakiej przeplotą się kroki dwóch równoczesnych czynności. Pojawia się rzadko, więc trudno go odtworzyć.", "ks": ["pb4"]}, "alarm": {"x": 640, "y": 300, "l": ["Częste niegroźne", "alarmy"], "r": ["niegrozn alarm", "falszyw alarm", "czest alarm"], "rw": ["alarm"], "slajdy": [], "mod": [], "def": "Komunikaty, z których zwykle nic nie wynika. Uczą, że wystarczy nacisnąć „kontynuuj”, także wtedy, gdy ostrzeżenie jest prawdziwe.", "ks": ["pb5"]}, "ciemny": {"x": 885, "y": 300, "l": ["Ciemny wzorzec"], "r": ["ciemny wzorzec", "ciemne wzorce", "ciemnym wzorc"], "rw": ["dark pattern", "wzorzec"], "slajdy": [], "mod": [], "def": "Interfejs, który naciskiem, utrudnieniem albo wprowadzeniem w błąd skłania Cię do decyzji korzystnej dla kogoś innego. Program działa bez zarzutu.", "ks": ["pb11"]}, "test": {"x": 130, "y": 435, "l": ["Test, który", "rozróżnia"], "r": ["test rozrozn", "test ktor rozrozn"], "rw": ["test"], "slajdy": [], "mod": [], "def": "Dane, dla których różne hipotezy przewidują różne wyniki. Powtarzanie próby, która pasuje do wszystkich hipotez, niczego nie rozstrzyga.", "ks": ["pb3"]}, "zabez": {"x": 385, "y": 435, "l": ["Niezależne", "zabezpieczenie"], "blisko": ["bezpieczni", "Blisko: bezpiecznik to jeden z przykładów. Jak nazwiesz ogólnie część, która zatrzymuje skutki błędu?"], "r": ["zabezpieczen"], "rw": [], "slajdy": [], "mod": [], "def": "Osobna część, która zatrzyma skutki błędu, nawet gdy zawiedzie program. Therac-20 je miał, a w Therac-25 z części z nich zrezygnowano.", "ks": ["pb5"]}, "domys": {"x": 885, "y": 435, "l": ["Ustawienie", "domyślne"], "r": ["ustawien domysln"], "rw": ["domysln"], "slajdy": [], "mod": [], "def": "Wybór, który obowiązuje, gdy nic nie zrobisz. Mało kto go zmienia, więc liczy się, komu służy.", "ks": ["pb11"]}, "bezp": {"x": 510, "y": 570, "l": ["Bezpieczeństwo"], "r": ["bezpieczenstw"], "rw": ["bezpiecz"], "nie": ["bezpiecznik"], "slajdy": [], "mod": [], "def": "Nie to samo co niezawodność. Program może działać poprawnie tysiące razy i zawieść w sytuacji, której nikt nie sprawdził.", "ks": ["pb5"]}, "syst": {"x": 130, "y": 570, "l": ["Cały system"], "r": ["system"], "rw": ["uklad", "caly uklad"], "nie": ["operacyjn"], "slajdy": [], "mod": [], "def": "Program razem ze sprzętem, obsługą, instrukcją, producentem i obiegiem informacji między nimi.", "ks": ["pb5", "pb12"]}, "interw": {"x": 290, "y": 700, "l": ["Interwencja", "internetowa"], "r": ["interwencj internetow"], "rw": ["interwencj"], "ks": ["pb6"], "slajdy": [], "mod": [], "def": "Program, który ma coś zmienić w zachowaniu albo samopoczuciu, np. uczy rozpoznawać czarne myśli albo pomaga rzucić palenie. Może działać bez błędów i nikomu nie pomagać."}, "rct": {"x": 740, "y": 570, "l": ["Próba z losowym", "przydziałem"], "r": ["prob losow przydzial", "prob z losow przydzial"], "rw": ["losow"], "ks": ["pb6"], "slajdy": [], "mod": [], "def": "O tym, kto dostaje program, a kto nie, rozstrzyga los. Grupy są wtedy podobne, więc różnica między nimi na końcu mówi o skutku programu, a nie o czasie czy motywacji."}, "regr": {"x": 880, "y": 700, "l": ["Regresja", "do średniej"], "r": ["regresj do sredn"], "rw": ["regresj"], "ks": ["pb6"], "slajdy": [], "mod": [], "def": "Kto został wybrany, bo miał skrajny wynik, następnym razem wypadnie zwykle bliżej swojego zwykłego poziomu. Dlatego poprawa „przed i po” może się pojawić, choć nikt nikomu nie pomógł."}, "odplyw": {"x": 570, "y": 700, "l": ["Odpływ", "uczestników"], "r": ["prawem odplyw", "odplyw uczestn"], "rw": ["odplyw"], "ks": ["pb7"], "slajdy": [], "mod": [], "def": "Część osób rezygnuje przed końcem. Kto liczy tylko tych, którzy wytrwali, może uznać gorszy program za lepszy. Trzeba podać, ile osób ubyło, i pokazać wynik dla wszystkich przydzielonych."}, "uzyt": {"x": 892, "y": 570, "l": ["Test", "użyteczności"], "r": ["test uzyteczn"], "rw": ["uzyteczn"], "ks": ["pb9"], "slajdy": [], "mod": [], "def": "Prosisz kogoś o wykonanie konkretnego zadania i o mówienie na głos, co myśli, a potem patrzysz i milczysz. Pokazuje, co przeszkadza i dlaczego, ale nie mówi, jak częsty jest problem."}, "ab": {"x": 740, "y": 435, "l": ["Test A/B"], "r": ["test a b", "tesc a b"], "ks": ["pb10"], "slajdy": [], "mod": [], "def": "Program losowo pokazuje części osób wersję A, a reszcie wersję B, i liczy jeden wynik. Mówi, która wersja wypadła lepiej i o ile, ale nie dlaczego. Zwykle potrzebuje tysięcy osób."}}, "K": [["prog", "blad", "może mieć"], ["prog", "interf", "pokazuje się\nprzez"], ["ai", "prog", "pisze"], ["ai", "umiej", "może\nosłabić"], ["superb", "blad", "rodzi"], ["hipo", "blad", "wskazuje\nmożliwy"], ["hipo", "test", "wymaga"], ["wyscig", "blad", "to rodzaj"], ["interf", "alarm", "może\npokazywać"], ["interf", "ciemny", "może\nzawierać"], ["ciemny", "domys", "może\nwykorzystywać"], ["zabez", "wyscig", "chroni, gdy\nzdarzy się"], ["zabez", "bezp", "zwiększa"], ["alarm", "bezp", "obniżają"], ["bezp", "syst", "zależy od"], ["ab", "rct", "to też"], ["uzyt", "ab", "podsuwa\npomysł na", {"t": 0.55}], ["ab", "ciemny", "może\nnagrodzić", {"t": 0.42}], ["rct", "regr", "oddziela\nskutek od"], ["odplyw", "rct", "psuje"], ["interw", "odplyw", "traci ludzi przez"]], "ksiazka": "skrypt/w14.html", "ksT": {"pb2": "Program robi to, co napisano", "pb3": "Szukanie błędu to małe badanie", "pb4": "Therac-25: osiem sekund", "pb5": "Dlaczego nikt tego nie zatrzymał", "pb8": "Szybciej czy mądrzej?", "pb11": "Ciemne wzorce", "pb12": "Pięć pytań do każdego programu", "pb6": "Lepiej po miesiącu, ale dlaczego?", "pb7": "Kto zniknął z tabeli", "pb9": "Patrzysz, jak ktoś klika", "pb10": "Test A/B: tysiące osób i jedno pytanie"}});
+})({"pdf": null, "slajdy": {}, "mod": {"sekundy": "Osiem sekund", "aplikacja": "Czy ta aplikacja pomaga?", "ab": "Kto wygrał: A czy B?"}, "korzen": "prog", "puste": ["superb", "test", "wyscig", "zabez", "ciemny", "syst"], "W": {"prog": {"x": 430, "y": 45, "l": ["Program"], "r": ["program"], "rw": [], "slajdy": [], "mod": [], "def": "Wykonuje dokładnie to, co napisano. Nie wie, co autor miał na myśli, i nigdy nie działa sam: ktoś go napisał, ktoś obsługuje, ktoś z niego korzysta.", "ks": ["pb2", "pb12"]}, "ai": {"x": 760, "y": 45, "l": ["Asystent AI"], "r": ["asystent ai"], "rw": ["ai", "asystent", "model jezykowy"], "slajdy": [], "mod": [], "def": "Pisze kod na prośbę człowieka. Zgaduje, o co chodzi, i zwykle nie mówi, że zgadywał. Kod, który powstanie, i tak zostanie wykonany dosłownie.", "ks": ["pb8", "pb2"]}, "superb": {"x": 130, "y": 165, "l": ["Superbłąd"], "r": ["superblad", "superbled"], "rw": ["superbug", "super blad"], "slajdy": [], "mod": [], "def": "Przekonanie, że w języku programowania kryje się umysł, który rozumie i interpretuje. Pea wyprowadzał z niego trzy odmiany błędów początkujących.", "ks": ["pb2"]}, "blad": {"x": 385, "y": 165, "l": ["Błąd w programie"], "r": ["blad w program", "blad program"], "rw": ["blad"], "nie": ["super"], "slajdy": [], "mod": [], "def": "Różnica między tym, co miało być, a tym, co napisano. Zwykle trudniej go znaleźć niż poprawić.", "ks": ["pb2", "pb3"]}, "interf": {"x": 640, "y": 165, "l": ["Interfejs"], "r": ["interfejs"], "rw": [], "slajdy": [], "mod": [], "def": "To, przez co program i człowiek się porozumiewają: ekran, przyciski, komunikaty. Może pomagać, mylić albo popychać.", "ks": ["pb5", "pb11"]}, "umiej": {"x": 890, "y": 165, "l": ["Umiejętność"], "r": ["umiejetnosc"], "rw": ["wiedza"], "slajdy": [], "mod": [], "def": "To, co zostaje w głowie po skończonym zadaniu. W badaniu Shen i Tamkina grupa z dostępem do AI wypadła w teście wiedzy słabiej.", "ks": ["pb8"]}, "hipo": {"x": 130, "y": 300, "l": ["Hipoteza"], "r": ["hipotez"], "rw": [], "slajdy": [], "mod": [], "def": "Przypuszczenie, skąd wziął się zły wynik. Przydaje się wtedy, gdy przewiduje coś, co da się sprawdzić.", "ks": ["pb3"]}, "wyscig": {"x": 385, "y": 300, "l": ["Wyścig"], "r": ["wyscig"], "rw": ["race"], "slajdy": [], "mod": ["sekundy"], "def": "Błąd, w którym wynik zależy od kolejności, w jakiej przeplotą się kroki dwóch równoczesnych czynności. Pojawia się rzadko, więc trudno go odtworzyć.", "ks": ["pb4"]}, "alarm": {"x": 640, "y": 300, "l": ["Częste niegroźne", "alarmy"], "r": ["niegrozn alarm", "falszyw alarm", "czest alarm"], "rw": ["alarm"], "slajdy": [], "mod": [], "def": "Komunikaty, z których zwykle nic nie wynika. Uczą, że wystarczy nacisnąć „kontynuuj”, także wtedy, gdy ostrzeżenie jest prawdziwe.", "ks": ["pb5"]}, "ciemny": {"x": 885, "y": 300, "l": ["Ciemny wzorzec"], "r": ["ciemny wzorzec", "ciemne wzorce", "ciemnym wzorc"], "rw": ["dark pattern", "wzorzec"], "slajdy": [], "mod": [], "def": "Interfejs, który naciskiem, utrudnieniem albo wprowadzeniem w błąd skłania Cię do decyzji korzystnej dla kogoś innego. Program działa bez zarzutu.", "ks": ["pb11"]}, "test": {"x": 130, "y": 435, "l": ["Test, który", "rozróżnia"], "r": ["test rozrozn", "test ktor rozrozn"], "rw": ["test"], "slajdy": [], "mod": [], "def": "Dane, dla których różne hipotezy przewidują różne wyniki. Powtarzanie próby, która pasuje do wszystkich hipotez, niczego nie rozstrzyga.", "ks": ["pb3"]}, "zabez": {"x": 385, "y": 435, "l": ["Niezależne", "zabezpieczenie"], "blisko": ["bezpieczni", "Blisko: bezpiecznik to jeden z przykładów. Jak nazwiesz ogólnie część, która zatrzymuje skutki błędu?"], "r": ["zabezpieczen"], "rw": [], "slajdy": [], "mod": ["sekundy"], "def": "Osobna część, która zatrzyma skutki błędu, nawet gdy zawiedzie program. Therac-20 je miał, a w Therac-25 z części z nich zrezygnowano.", "ks": ["pb5"]}, "domys": {"x": 885, "y": 435, "l": ["Ustawienie", "domyślne"], "r": ["ustawien domysln"], "rw": ["domysln"], "slajdy": [], "mod": [], "def": "Wybór, który obowiązuje, gdy nic nie zrobisz. Mało kto go zmienia, więc liczy się, komu służy.", "ks": ["pb11"]}, "bezp": {"x": 510, "y": 570, "l": ["Bezpieczeństwo"], "r": ["bezpieczenstw"], "rw": ["bezpiecz"], "nie": ["bezpiecznik"], "slajdy": [], "mod": [], "def": "Nie to samo co niezawodność. Program może działać poprawnie tysiące razy i zawieść w sytuacji, której nikt nie sprawdził.", "ks": ["pb5"]}, "syst": {"x": 130, "y": 570, "l": ["Cały system"], "r": ["system"], "rw": ["uklad", "caly uklad"], "nie": ["operacyjn"], "slajdy": [], "mod": [], "def": "Program razem ze sprzętem, obsługą, instrukcją, producentem i obiegiem informacji między nimi.", "ks": ["pb5", "pb12"]}, "interw": {"x": 290, "y": 700, "l": ["Interwencja", "internetowa"], "r": ["interwencj internetow"], "rw": ["interwencj"], "ks": ["pb6"], "slajdy": [], "mod": [], "def": "Program, który ma coś zmienić w zachowaniu albo samopoczuciu, np. uczy rozpoznawać czarne myśli albo pomaga rzucić palenie. Może działać bez błędów i nikomu nie pomagać."}, "rct": {"x": 740, "y": 570, "l": ["Próba z losowym", "przydziałem"], "r": ["prob losow przydzial", "prob z losow przydzial"], "rw": ["losow"], "ks": ["pb6"], "slajdy": [], "mod": ["aplikacja"], "def": "O tym, kto dostaje program, a kto nie, rozstrzyga los. Grupy są wtedy podobne, więc różnica między nimi na końcu mówi o skutku programu, a nie o czasie czy motywacji."}, "regr": {"x": 880, "y": 700, "l": ["Regresja", "do średniej"], "r": ["regresj do sredn"], "rw": ["regresj"], "ks": ["pb6"], "slajdy": [], "mod": ["aplikacja"], "def": "Kto został wybrany, bo miał skrajny wynik, następnym razem wypadnie zwykle bliżej swojego zwykłego poziomu. Dlatego poprawa „przed i po” może się pojawić, choć nikt nikomu nie pomógł."}, "odplyw": {"x": 570, "y": 700, "l": ["Odpływ", "uczestników"], "r": ["prawem odplyw", "odplyw uczestn"], "rw": ["odplyw"], "ks": ["pb7"], "slajdy": [], "mod": ["aplikacja"], "def": "Część osób rezygnuje przed końcem. Kto liczy tylko tych, którzy wytrwali, może uznać gorszy program za lepszy. Trzeba podać, ile osób ubyło, i pokazać wynik dla wszystkich przydzielonych."}, "uzyt": {"x": 892, "y": 570, "l": ["Test", "użyteczności"], "r": ["test uzyteczn"], "rw": ["uzyteczn"], "ks": ["pb9"], "slajdy": [], "mod": [], "def": "Prosisz kogoś o wykonanie konkretnego zadania i o mówienie na głos, co myśli, a potem patrzysz i milczysz. Pokazuje, co przeszkadza i dlaczego, ale nie mówi, jak częsty jest problem."}, "ab": {"x": 740, "y": 435, "l": ["Test A/B"], "r": ["test a b", "tesc a b"], "ks": ["pb10"], "slajdy": [], "mod": ["ab"], "def": "Program losowo pokazuje części osób wersję A, a reszcie wersję B, i liczy jeden wynik. Mówi, która wersja wypadła lepiej i o ile, ale nie dlaczego. Zwykle potrzebuje tysięcy osób."}}, "K": [["prog", "blad", "może mieć"], ["prog", "interf", "pokazuje się\nprzez"], ["ai", "prog", "pisze"], ["ai", "umiej", "może\nosłabić"], ["superb", "blad", "rodzi"], ["hipo", "blad", "wskazuje\nmożliwy"], ["hipo", "test", "wymaga"], ["wyscig", "blad", "to rodzaj"], ["interf", "alarm", "może\npokazywać"], ["interf", "ciemny", "może\nzawierać"], ["ciemny", "domys", "może\nwykorzystywać"], ["zabez", "wyscig", "chroni, gdy\nzdarzy się"], ["zabez", "bezp", "zwiększa"], ["alarm", "bezp", "obniżają"], ["bezp", "syst", "zależy od"], ["ab", "rct", "to też"], ["uzyt", "ab", "podsuwa\npomysł na", {"t": 0.55}], ["ab", "ciemny", "może\nnagrodzić", {"t": 0.42}], ["rct", "regr", "oddziela\nskutek od"], ["odplyw", "rct", "psuje"], ["interw", "odplyw", "traci ludzi przez"]], "ksiazka": "skrypt/w14.html", "ksT": {"pb2": "Program robi to, co napisano", "pb3": "Szukanie błędu to małe badanie", "pb4": "Therac-25: osiem sekund", "pb5": "Dlaczego nikt tego nie zatrzymał", "pb8": "Szybciej czy mądrzej?", "pb11": "Ciemne wzorce", "pb12": "Pięć pytań do każdego programu", "pb6": "Lepiej po miesiącu, ale dlaczego?", "pb7": "Kto zniknął z tabeli", "pb9": "Patrzysz, jak ktoś klika", "pb10": "Test A/B: tysiące osób i jedno pytanie"}});
 </script>
 </body>
 </html>

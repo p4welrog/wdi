@@ -416,6 +416,24 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 .ostab th, .ostab td { padding: 6px 8px; border-bottom: 1px solid var(--border); text-align: center; }
 .ostab th:first-child, .ostab td:first-child { text-align: left; width: 70%; }
 .ostab tr.odw td:first-child { color: var(--accent); }
+/* ───────── Ćwiczenia z przewidywaniem: wspólne ───────── */
+.seg button:disabled { cursor: not-allowed; opacity: .6; }
+.seg button[aria-pressed="true"]:disabled { opacity: 1; }
+.kom { margin: 6px 0 4px; }
+.kom:empty { display: none; }
+.etap { font-weight: 700; margin: 14px 0 4px; }
+@media (max-width: 640px) { .seg { border-radius: 20px; } }
+/* ───────── W13: prysznic ───────── */
+.pywyk { display: block; width: 100%; max-width: 640px; height: auto; margin: 10px 0 2px; }
+.pywyk .pas { fill: var(--good-soft); }
+.pywyk .os { stroke: var(--border); stroke-width: 1; }
+.pywyk .cel { stroke: var(--good); stroke-width: 1.5; }
+.pywyk .woda { fill: none; stroke: var(--s1); stroke-width: 2.6; stroke-linejoin: round; }
+.pywyk .kran { fill: none; stroke: var(--s2); stroke-width: 1.8; stroke-dasharray: 5 4; }
+.pywyk .pkt { fill: var(--s1); }
+.pywyk text { fill: var(--text-2); font: 12px var(--font); }
+.pytemp { font-size: 1.5rem; font-weight: 700; margin: 8px 0 0; }
+.pyb { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
 </style>
 <script src="licznik.js" defer></script>
 </head>
@@ -428,10 +446,11 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
   <nav class="wrap tabs" aria-label="Ćwiczenia">
     <a href="#start">Start</a>
     <a href="#mapa">Mapa pojęć</a>
-    <a href="#zycie">1. Gra w życie</a>
-    <a href="#rada">2. Rada agentów</a>
-    <a href="#osobowosc">3. Osobowość modelu</a>
-    <a href="#skala">4. Wybierz skalę</a>
+    <a href="#prysznic">1. Prysznic</a>
+    <a href="#zycie">2. Gra w życie</a>
+    <a href="#rada">3. Rada agentów</a>
+    <a href="#osobowosc">4. Osobowość modelu</a>
+    <a href="#skala">5. Wybierz skalę</a>
   </nav>
 </header>
 
@@ -450,10 +469,11 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
     <a href="skrypt/w13.html"><svg aria-hidden="true"><use href="#i-ksiazka"/></svg><span><b>Podręcznik, rozdział 13</b> <small>Tekst do czytania, zadania z odpowiedziami</small></span></a>
   </div>
   <div class="grid2">
-    <a class="tile" href="#zycie" data-lista=": przewidź los układu i sprawdź, kiedy nie da się go przewidzieć"><span class="num">1</span><h3>Gra w życie</h3><p>Narysuj układ, wytypuj jego los i sprawdź. Czy program zawsze zna odpowiedź?</p><div class="meta">ok. 7 min · podręcznik: „Komputer z komórek i powrót problemu stopu”</div></a>
-    <a class="tile" href="#rada" data-lista=": kiedy większość jest mądrzejsza od jednego"><span class="num">2</span><h3>Rada agentów</h3><p>Ustaw liczbę agentów, ich trafność i to, jak często powtarzają tę samą opinię. Kiedy dziesięciu nowych nic nie daje?</p><div class="meta">ok. 6 min · podręcznik: „Zespoły agentów: kiedy dziesięciu to nie więcej niż jeden”</div></a>
-    <a class="tile" href="#osobowosc" data-lista=": cecha czy nawyk potakiwania"><span class="num">3</span><h3>Zbadaj osobowość modelu</h3><p>Troje respondentów wypełniło kwestionariusz, a jeden z nich nie czyta pytań. Znajdź go.</p><div class="meta">ok. 6 min · podręcznik: „Kwestionariusz, który zgadza się sam ze sobą”</div></a>
-    <a class="tile" href="#skala" data-lista=": kiedy z daleka widać porządek, a kiedy opis gubi coś ważnego"><span class="num">4</span><h3>Wybierz skalę</h3><p>Połącz komórki w bloki i sprawdź, czy bloki mają własną regułę. Kiedy z daleka widać porządek, a kiedy opis gubi coś ważnego?</p><div class="meta">ok. 7 min · podręcznik: „Wybór skali: co widać, gdy zmrużysz oczy”</div></a>
+    <a class="tile" href="#prysznic" data-lista=": jak opóźnienie rozhuśtuje sterowanie"><span class="num">1</span><h3>Prysznic</h3><p>Ustaw temperaturę w dwóch domach, a potem oddaj kran automatowi. Jak mocno może poprawiać, żeby woda się uspokoiła?</p><div class="meta">ok. 6 min · podręcznik: „Prysznic w starym domu”</div></a>
+    <a class="tile" href="#zycie" data-lista=": przewidź los układu i sprawdź, kiedy nie da się go przewidzieć"><span class="num">2</span><h3>Gra w życie</h3><p>Narysuj układ, wytypuj jego los i sprawdź. Czy program zawsze zna odpowiedź?</p><div class="meta">ok. 7 min · podręcznik: „Komputer z komórek i powrót problemu stopu”</div></a>
+    <a class="tile" href="#rada" data-lista=": kiedy większość jest mądrzejsza od jednego"><span class="num">3</span><h3>Rada agentów</h3><p>Ustaw liczbę agentów, ich trafność i to, jak często powtarzają tę samą opinię. Kiedy dziesięciu nowych nic nie daje?</p><div class="meta">ok. 6 min · podręcznik: „Zespoły agentów: kiedy dziesięciu to nie więcej niż jeden”</div></a>
+    <a class="tile" href="#osobowosc" data-lista=": cecha czy nawyk potakiwania"><span class="num">4</span><h3>Zbadaj osobowość modelu</h3><p>Troje respondentów wypełniło kwestionariusz, a jeden z nich nie czyta pytań. Znajdź go.</p><div class="meta">ok. 6 min · podręcznik: „Kwestionariusz, który zgadza się sam ze sobą”</div></a>
+    <a class="tile" href="#skala" data-lista=": kiedy z daleka widać porządek, a kiedy opis gubi coś ważnego"><span class="num">5</span><h3>Wybierz skalę</h3><p>Połącz komórki w bloki i sprawdź, czy bloki mają własną regułę. Kiedy z daleka widać porządek, a kiedy opis gubi coś ważnego?</p><div class="meta">ok. 7 min · podręcznik: „Wybór skali: co widać, gdy zmrużysz oczy”</div></a>
   </div>
 </section>
 
@@ -717,6 +737,91 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
   </div>
   <p class="src">N. Israeli, N. Goldenfeld, <em>Computational irreducibility and the predictability of complex physical systems</em>, Physical Review Letters 92, 2004, 074105.</p>
 </section>
+
+<!-- ═══════════════════ PRYSZNIC ═══════════════════ -->
+<section id="v-prysznic" hidden>
+  <h2>Prysznic (dla chętnych)</h2>
+  <p class="lead">Ustaw przyjemną temperaturę w dwóch domach. Kran i Twoja ręka są te same, różnią się tylko rury. Potem oddaj kran automatowi i sprawdź, jak mocno może poprawiać.</p>
+  <div class="todo">
+    <h3>Co zrobić</h3>
+    <ol>
+      <li>W domu A ustaw wodę tak, żeby jak najdłużej miała od 36 do 40°C.</li>
+      <li>Przewidź, jak pójdzie Ci w domu B, i spróbuj.</li>
+      <li>Znajdź najmocniejszą poprawkę, przy której automat jeszcze uspokaja wodę.</li>
+    </ol>
+  </div>
+  <div class="card">
+    <h3>Twoja ręka na kranie</h3>
+    <div class="ctrl"><span class="small muted" id="pyDomLab">Dom:</span>
+      <div class="seg" id="pyDom" role="group" aria-labelledby="pyDomLab">
+        <button type="button" data-w="A" aria-pressed="true">A: krótka rura</button>
+        <button type="button" data-w="B" aria-pressed="false" disabled>B: długa rura</button>
+      </div></div>
+    <div id="pyTypW" hidden>
+      <div class="ctrl"><span id="pyTypLab">W domu B skutek ruchu poczujesz dopiero po chwili. W ilu z 20 kroków woda będzie przyjemna?</span>
+        <div class="seg" id="pyTyp" role="group" aria-labelledby="pyTypLab">
+          <button type="button" data-w="2" aria-pressed="false">18–20</button>
+          <button type="button" data-w="1" aria-pressed="false">11–17</button>
+          <button type="button" data-w="0" aria-pressed="false">0–10</button>
+          <button type="button" data-w="n" aria-pressed="false">nie wiem</button>
+        </div></div>
+    </div>
+    <p class="pytemp" id="pyT" role="status"></p>
+    <div class="pyb" id="pyRuch" role="group" aria-label="Ruch kranem w tym kroku">
+      <button type="button" class="btn ghost" data-d="-5">mocno chłodniej</button>
+      <button type="button" class="btn ghost" data-d="-2">trochę chłodniej</button>
+      <button type="button" class="btn ghost" data-d="0">czekaj</button>
+      <button type="button" class="btn ghost" data-d="2">trochę cieplej</button>
+      <button type="button" class="btn ghost" data-d="5">mocno cieplej</button>
+    </div>
+    <svg class="pywyk" id="pyW1" viewBox="0 0 420 200" role="img" aria-label="Wykres temperatury wody w kolejnych krokach"></svg>
+    <p class="small muted" id="pyLeg">Zielony pas: od 36 do 40°C.</p>
+    <p class="fbline" id="pyFb" role="status"></p>
+    <p class="kom" id="pyKom"></p>
+    <div class="ctrl"><button type="button" class="btn" id="pyDalej" hidden>Przejdź do domu B</button> <button type="button" class="btn ghost" id="pyOd" hidden>Spróbuj jeszcze raz</button></div>
+    <div class="stats" id="pyPor" hidden></div>
+  </div>
+  <div class="card">
+    <h3>Teraz kręci automat</h3>
+    <p>W każdym kroku automat mierzy, o ile woda odbiega od 38°C, i poprawia kran o część tej różnicy. Siła 30% znaczy: brakuje 10 stopni, więc dodaj 3. Mierzy jednak wodę, która wypłynęła z kranu kilka kroków wcześniej.</p>
+    <div class="ctrl"><span class="small muted" id="pyOpLab">Opóźnienie w krokach:</span>
+      <div class="seg" id="pyOp" role="group" aria-labelledby="pyOpLab">
+        <button type="button" data-w="0" aria-pressed="false">0</button>
+        <button type="button" data-w="2" aria-pressed="true">2</button>
+        <button type="button" data-w="4" aria-pressed="false">4</button>
+        <button type="button" data-w="8" aria-pressed="false">8</button>
+      </div></div>
+    <div class="ctrl"><label for="pySila" class="small muted">Siła poprawki: <b id="pySilav"></b></label><input type="range" id="pySila" min="5" max="95" step="5" value="50" style="width: min(100%, 280px); min-height: 28px"></div>
+    <div class="ctrl"><span id="pyATypLab" class="small muted">Co zrobi woda?</span>
+      <div class="seg" id="pyATyp" role="group" aria-labelledby="pyATypLab">
+        <button type="button" data-w="0" aria-pressed="false">dojdzie spokojnie</button>
+        <button type="button" data-w="1" aria-pressed="false">wahania zgasną</button>
+        <button type="button" data-w="2" aria-pressed="false">wahania urosną</button>
+        <button type="button" data-w="n" aria-pressed="false">nie wiem</button>
+      </div></div>
+    <div class="ctrl"><button type="button" class="btn" id="pyStart" disabled>Włącz automat</button> <span class="small muted" id="pyNajp">Najpierw wybierz swój typ.</span></div>
+    <svg class="pywyk" id="pyW2" viewBox="0 0 420 200" role="img" aria-label="Wykres temperatury wody, którą steruje automat"></svg>
+    <p class="fbline" id="pyAFb" role="status"></p>
+    <p class="kom" id="pyAKom"></p>
+    <h4>Gdzie leży granica?</h4>
+    <p class="small">Dla opóźnienia 2, 4 i 8 znajdź dwie sąsiednie siły: jedną, przy której woda się jeszcze uspokaja, i następną, przy której już nie.</p>
+    <table class="t"><thead><tr><th>opóźnienie</th><th>najmocniejsza, która uspokaja</th><th>najsłabsza, która rozhuśtuje</th></tr></thead><tbody id="pyTab"></tbody></table>
+    <p class="fbline dobrze" id="pyKon" role="status"></p>
+  </div>
+  <div class="think">
+    <h3>Do przemyślenia</h3>
+    <ol>
+      <li>Znajoma osoba uczy się nowego nawyku i codziennie zmienia plan, bo „nie widać efektów”. Co ma wspólnego z kimś pod prysznicem w domu B?
+        <details class="odp"><summary>Odpowiedź</summary><div>Skutek przychodzi z opóźnieniem, a decyzje zapadają, zanim go widać. Każda zmiana planu jest odpowiedzią na to, co było dawno. Pomaga to samo co pod prysznicem: poczekać na skutek albo zmieniać mniej naraz.</div></details></li>
+      <li>Nie możesz skrócić rury. Co jeszcze możesz zmienić, żeby woda się nie rozhuśtała?
+        <details class="odp"><summary>Odpowiedź</summary><div>Siłę poprawki. Delikatny automat dochodzi do celu wolniej, ale dochodzi. Można też pamiętać poprawki, które już są w drodze, i nie robić ich drugi raz. Tak działa osoba, która wie, że ciepła woda dopiero płynie.</div></details></li>
+      <li>Bez opóźnienia nawet siła 95% jest bezpieczna. Dlaczego?
+        <details class="odp"><summary>Odpowiedź</summary><div>Automat widzi wtedy stan po swojej ostatniej poprawce. Usuwa 95% tego, czego brakuje, więc w następnym kroku zostaje 5%, potem 5% z tego i tak dalej. Nigdy nie poprawia drugi raz tego samego.</div></details></li>
+    </ol>
+  </div>
+  <p class="src">Model automatu jest taki sam jak w programie z podręcznika. Prawdziwy kran ma granice, więc wahania urosłyby tylko do pewnej wielkości. O tym, jak źle ludzie wyczuwają opóźnienia: J. D. Sterman, <em>Modeling managerial behavior</em>, Management Science 35(3), 1989.</p>
+</section>
+
 </main>
 
 <footer>
@@ -792,7 +897,7 @@ document.addEventListener('DOMContentLoaded', () => {
 </script>
 <script>
 'use strict';
-const KONF = {"widoki": {"mapa": "Mapa pojęć · rozdział 13", "start": "Rozdział 13 · ćwiczenia", "zycie": "Gra w życie · rozdział 13", "rada": "Rada agentów · rozdział 13", "osobowosc": "Zbadaj osobowość modelu · rozdział 13", "skala": "Wybierz skalę · rozdział 13"}};
+const KONF = {"widoki": {"mapa": "Mapa pojęć · rozdział 13", "start": "Rozdział 13 · ćwiczenia", "zycie": "Gra w życie · rozdział 13", "rada": "Rada agentów · rozdział 13", "osobowosc": "Zbadaj osobowość modelu · rozdział 13", "skala": "Wybierz skalę · rozdział 13", "prysznic": "Prysznic · rozdział 13"}};
 /* ═════════════════════ Narzędzia ═════════════════════ */
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -1065,7 +1170,111 @@ const Skala = (() => {
   }
   return { init, wyjscie: rysuj, _t: { sprawdz, OPISY, REG } };
 })();
-const MODULY = { zycie: Zycie, rada: Rada, osobowosc: Osobowosc, skala: Skala };
+/* ═════════════════════ Prysznic ═════════════════════ */
+const Prysznic = (() => {
+  const CEL = 38, START = 28, N = 20, DOM = { A: 0, B: 4 }, NAJ = { A: 19, B: 15 };
+  const mily = (t) => t >= 36 && t <= 40;
+  /* Rdzeń: woda w kroku i ma temperaturę ustawioną d kroków wcześniej */
+  const woda = (kran, d) => kran.map((_, i) => i - d < 0 ? START : kran[i - d]);
+  const ocen = (kran, d) => { const t = woda(kran, d).slice(1); return { ile: t.filter(mily).length, max: Math.max(...t), t }; };
+  const granica = (d) => 2 * Math.sin(Math.PI / (2 * (2 * d + 1)));   // siła, przy której wahania ani nie gasną, ani nie rosną
+  function automat(d, k, n = 100) { const x = Array(d + 1).fill(-10); for (let i = 0; i < n; i++) x.push(x[x.length - 1] - k * x[x.length - 1 - d]); return x.slice(d); }
+  const klasa = (d, k) => k > granica(d) ? 2 : Math.max(...automat(d, k)) > 1 ? 1 : 0;
+
+  let dom = 'A', kran = [START], typ = null, wyn = {}, aTyp = null, op = 2, zbad = { 2: {}, 4: {}, 8: {} };
+  function wykres(host, t, kr, n, cel) {
+    const L = 34, R = 412, G = 8, D = 178, MI = 8, MA = 68;
+    const x = (i) => L + (R - L) * i / n, y = (v) => D - (D - G) * (Math.max(MI, Math.min(MA, v)) - MI) / (MA - MI);
+    const linia = (v, c) => sv('polyline', { class: c, points: v.map((w, i) => `${x(i).toFixed(1)},${y(w).toFixed(1)}`).join(' ') });
+    const g = [sv('rect', { class: 'pas', x: L, width: R - L, y: y(40), height: y(36) - y(40) })];
+    for (const v of [10, 20, 30, 40, 50, 60]) g.push(sv('line', { class: 'os', x1: L, x2: R, y1: y(v), y2: y(v) }), sv('text', { x: 28, y: y(v) + 4, 'text-anchor': 'end' }, v + '°'));
+    if (cel) g.push(sv('line', { class: 'cel', x1: L, x2: R, y1: y(CEL), y2: y(CEL) }));
+    for (let i = 0; i <= n; i += n / 5) g.push(sv('text', { x: x(i), y: 195, 'text-anchor': i === n ? 'end' : 'middle' }, i === n ? `krok ${i}` : i));
+    if (kr) g.push(linia(kr, 'kran'));
+    g.push(linia(t, 'woda'));
+    if (t.length <= N + 1 && t.length) g.push(sv('circle', { class: 'pkt', r: 4, cx: x(t.length - 1), cy: y(t[t.length - 1]) }));
+    host.replaceChildren(...g);
+  }
+  const odczucie = (t) => t < 30 ? 'zimna' : t < 36 ? 'letnia' : t <= 40 ? 'przyjemna' : t <= 44 ? 'za gorąca' : 'parzy';
+  function rysuj() {
+    const d = DOM[dom], t = woda(kran, d), k = kran.length - 1, kon = k >= N, czeka = dom === 'B' && typ === null;
+    $('#pyT').textContent = kon ? '' : `Krok ${k} z ${N}. Woda ma ${t[k]}°C: ${odczucie(t[k])}.`;
+    for (const b of $$('#pyRuch button')) b.disabled = kon || czeka;
+    wykres($('#pyW1'), t, kon && d ? kran : null, N, false);
+    $('#pyLeg').textContent = 'Zielony pas: od 36 do 40°C.' + (kon && d ? ' Linia przerywana: temperatura wody, która właśnie wypływała z kranu.' : '');
+    $('#pyTypW').hidden = dom !== 'B';
+  }
+  function koniec() {
+    const d = DOM[dom], o = ocen(kran, d), f = $('#pyFb'), ruch = kran.some((v) => v !== START), K4 = kran[4];
+    f.className = 'fbline';
+    f.textContent = `Przyjemna woda: ${o.ile} z ${N} kroków.`;
+    let s;
+    if (!ruch) s = 'Kran nie drgnął ani razu, więc woda została zimna.';
+    else if (dom === 'A') s = o.ile >= 17 ? 'Każdy ruch od razu było czuć, więc łatwo trafić. Zobacz, co się stanie, gdy skutek przyjdzie później.' : `Skutek każdego ruchu było czuć od razu. Dało się mieć przyjemną wodę przez ${NAJ.A} kroków: dwa mocne ruchy i koniec kręcenia.`;
+    else if (o.ile >= 13) s = `${o.ile >= NAJ.B ? 'Więcej się nie da.' : `To prawie tyle, ile się da (najwięcej ${NAJ.B}).`} Kran poszedł w górę mniej więcej o tyle, ile trzeba, a potem przyszedł czas na czekanie.`;
+    else if (o.max > 40) s = `Przez pierwsze cztery kroki woda była zimna bez względu na to, co robisz. ${K4 > 40 ? `W tym czasie kran doszedł już do ${K4}°C.` : 'Kran szedł w górę dalej, choć ciepła woda była już w drodze.'} Potem popłynęło to, co było ustawione, i woda doszła do ${o.max}°C.${o.t.some((v, i) => v < 36 && o.t.slice(0, i).some((w) => w > 40)) ? ' Cofanie też przyszło z opóźnieniem, więc znowu zrobiło się za zimno.' : ''} Ruchy były rozsądne, tylko odpowiadały na starą wodę.`;
+    else s = `Bez przegrzania, ale dużo czasu w zimnej wodzie. Dało się osiągnąć ${NAJ.B} kroków: dwa mocne ruchy na początku i czekanie.`;
+    if (dom === 'B' && !wyn.B) {
+      const kl = o.ile >= 18 ? 2 : o.ile >= 11 ? 1 : 0;
+      s = (typ === 'n' ? '' : +typ === kl ? 'Twój typ się sprawdził. ' : +typ > kl ? 'Wyszło gorzej, niż zakładał Twój typ. ' : 'Wyszło lepiej, niż zakładał Twój typ. ') + s;
+    }
+    $('#pyKom').textContent = s;
+    if (dom === 'B') { wyn.B1 ??= o; }
+    wyn[dom] = o;
+    $('#pyOd').hidden = false; $('#pyDalej').hidden = dom === 'B';
+    $('#pyDom [data-w="B"]').disabled = false;
+    const st = [['dom A', wyn.A]]; if (wyn.B1) st.push(['dom B, pierwsza próba', wyn.B1]); if (wyn.B && wyn.B !== wyn.B1) st.push(['dom B, ostatnia próba', wyn.B]);
+    $('#pyPor').hidden = !wyn.B;
+    $('#pyPor').replaceChildren(...st.filter((x) => x[1]).map(([k, v]) => el('div', { class: 'stat' }, el('div', { class: 'k', text: k }), el('div', { class: 'v', text: `${v.ile} z ${N}` }), el('div', { class: 'k', text: `najcieplej ${v.max}°C` }))));
+    $(dom === 'B' ? '#pyOd' : '#pyDalej').focus({ preventScroll: true });
+  }
+  function nowa() {
+    kran = [START]; $('#pyFb').textContent = ''; $('#pyKom').textContent = ''; $('#pyOd').hidden = true; $('#pyDalej').hidden = true;
+    for (const b of $$('#pyDom button')) b.setAttribute('aria-pressed', b.dataset.w === dom ? 'true' : 'false');
+    rysuj();
+  }
+  /* Automat */
+  const sila = () => +$('#pySila').value;
+  function ustaw() {
+    aTyp = null; for (const b of $$('#pyATyp button')) { b.setAttribute('aria-pressed', 'false'); b.disabled = false; }
+    $('#pySilav').textContent = sila() + '%'; $('#pyStart').disabled = true; $('#pyNajp').hidden = false;
+    $('#pyAFb').className = 'fbline'; $('#pyAFb').textContent = ''; $('#pyAKom').textContent = '';
+    wykres($('#pyW2'), [], null, 100, true);
+  }
+  function tabela() {
+    $('#pyTab').replaceChildren(...[2, 4, 8].map((d) => el('tr', {}, el('td', { text: `${d} ${odm(d, 'krok', 'kroki', 'kroków')}` }), el('td', { text: zbad[d].g ? zbad[d].g + '%' : 'jeszcze nie wiadomo' }), el('td', { text: zbad[d].r ? zbad[d].r + '%' : 'jeszcze nie wiadomo' }))));
+    if ([2, 4, 8].every((d) => zbad[d].g && zbad[d].r - zbad[d].g === 5)) $('#pyKon').textContent = `Masz wszystkie trzy granice: ${[2, 4, 8].map((d) => zbad[d].g + '%').join(', ')}. Im dłużej wraca wiadomość, tym delikatniej trzeba poprawiać.`;
+  }
+  function wlacz() {
+    const k = sila() / 100, kl = klasa(op, k), x = automat(op, k), mx = Math.max(...x), f = $('#pyAFb');
+    wykres($('#pyW2'), x.map((v) => CEL + v), null, 100, true);
+    const ledwo = Math.abs(k / granica(op) - 1) < 0.04;
+    const co = ['Woda spokojnie doszła do celu.', 'Wahania gasną.', 'Wahania rosną.'][kl];
+    f.className = 'fbline ' + (aTyp === 'n' ? '' : +aTyp === kl ? 'dobrze' : 'zle');
+    f.textContent = (aTyp === 'n' ? '' : +aTyp === kl ? 'Trafny typ. ' : 'Inaczej. ') + co;
+    $('#pyAKom').textContent = kl === 2 ? `Automat poprawia wodę sprzed ${op} ${op === 1 ? 'kroku' : 'kroków'}. Przy sile ${sila()}% dodaje kilka razy to samo, zanim poczuje pierwszy skutek.${ledwo ? ' To tuż za granicą, więc wahania rosną bardzo powoli.' : ''}${mx > 30 ? ' Dalej temperatura wychodzi poza wykres.' : ''}`
+      : kl === 1 ? `Najwyżej było o ${ulamek(mx)}° za ciepło, a każde następne wahanie jest mniejsze.${ledwo ? ' To już blisko granicy, więc uspokajanie trwa bardzo długo.' : ''}`
+      : op === 0 ? 'Bez opóźnienia automat widzi skutek od razu i nie poprawia dwa razy tego samego.' : 'Poprawka jest na tyle delikatna, że opóźnienie prawie nie przeszkadza.';
+    if (op) { const z = zbad[op]; if (kl === 2) z.r = Math.min(z.r ?? 999, sila()); else z.g = Math.max(z.g ?? 0, sila()); tabela(); }
+    for (const b of $$('#pyATyp button')) b.disabled = true;
+    $('#pyStart').disabled = true; $('#pyNajp').hidden = false; $('#pyNajp').textContent = 'Zmień siłę albo opóźnienie, żeby spróbować dalej.';
+  }
+  function init() {
+    for (const b of $$('#pyRuch button')) b.addEventListener('click', () => {
+      if (dom === 'B') for (const c of $$('#pyTyp button')) c.disabled = true;
+      kran.push(Math.max(10, Math.min(60, kran[kran.length - 1] + +b.dataset.d))); rysuj(); if (kran.length > N) koniec();
+    });
+    seg($('#pyDom'), (w) => { dom = w; nowa(); }); seg($('#pyTyp'), (w) => { typ = w; rysuj(); });
+    $('#pyDalej').addEventListener('click', () => { dom = 'B'; nowa(); $('#pyTyp button').focus({ preventScroll: true }); });
+    $('#pyOd').addEventListener('click', () => { nowa(); $('#pyRuch [data-d="0"]').focus({ preventScroll: true }); });
+    seg($('#pyOp'), (w) => { op = +w; ustaw(); }); $('#pySila').addEventListener('input', ustaw);
+    seg($('#pyATyp'), (w) => { aTyp = w; $('#pyStart').disabled = false; $('#pyNajp').textContent = 'Najpierw wybierz swój typ.'; $('#pyNajp').hidden = true; });
+    $('#pyStart').addEventListener('click', wlacz);
+    nowa(); ustaw(); tabela();
+  }
+  return { init, _t: { woda, ocen, granica, automat, klasa } };
+})();
+const MODULY = { zycie: Zycie, rada: Rada, osobowosc: Osobowosc, skala: Skala, prysznic: Prysznic };
 
 /* ═════════════════════ Nawigacja ═════════════════════ */
 let biezacy = null;
@@ -1357,7 +1566,7 @@ nawiguj();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(rysuj);
   }
   init();
-})({"pdf": null, "slajdy": {}, "mod": {"zycie": "Gra w życie", "rada": "Rada agentów", "osobowosc": "Zbadaj osobowość modelu", "skala": "Wybierz skalę"}, "korzen": "sprz", "puste": ["homeo", "emerg", "agent", "swiad", "komork", "opoz"], "W": {"sprz": {"x": 500, "y": 45, "l": ["Sprzężenie zwrotne"], "r": ["sprzezen zwrotn"], "rw": ["sprzezenie zwrotne", "sprzezenie", "petla zwrotna"], "slajdy": [], "mod": [], "def": "Wynik działania wraca i wpływa na następne działanie. O zachowaniu pętli decydują jej znak, siła i opóźnienie.", "ks": ["pb2"]}, "ujem": {"x": 210, "y": 155, "l": ["Sprzężenie ujemne"], "r": ["ujemn"], "rw": [], "slajdy": [], "mod": [], "def": "Działa przeciw odchyleniu: za zimno, więc grzej. Zwykle stabilizuje, ale przy zbyt dużym opóźnieniu albo zbyt silnej poprawce rozhuśtuje układ.", "ks": ["pb2"]}, "opoz": {"x": 500, "y": 155, "l": ["Opóźnienie"], "r": ["opoznien"], "rw": ["opoznieni"], "slajdy": [], "mod": [], "def": "Czas między działaniem a jego skutkiem. W przykładzie z prysznicem jeden krok opóźnienia więcej zmienia gasnące wahania w rosnące.", "ks": ["pb2"]}, "dod": {"x": 790, "y": 155, "l": ["Sprzężenie dodatnie"], "r": ["dodatn"], "rw": [], "slajdy": [], "mod": [], "def": "Działa zgodnie z odchyleniem: im więcej, tym jeszcze więcej. Jest zbieżne, gdy z każdego obiegu wraca mniej, niż weszło, a rozbieżne, gdy wraca tyle samo albo więcej.", "ks": ["pb3"]}, "homeo": {"x": 130, "y": 290, "l": ["Homeostat"], "r": ["homeostat"], "rw": [], "slajdy": [], "mod": [], "def": "U Mazura organ, który wpływa na korelator i akumulator tak, żeby układ zachował równowagę. Pilnuje samego układu, a nie temperatury pokoju.", "ks": ["pb4", "pb5", "pb7"]}, "autonom": {"x": 355, "y": 290, "l": ["Układ samodzielny", "(autonom)"], "r": ["autonom", "uklad samodzieln"], "rw": ["samodzieln"], "slajdy": [], "mod": [], "def": "Układ, który jest swoim własnym organizatorem i steruje się we własnym interesie. Takie są organizmy. Maszynę tego rodzaju Mazur nazwał autonomem.", "ks": ["pb4", "pb7"]}, "automat": {"x": 665, "y": 290, "l": ["Układ samosterowny", "(automat)"], "r": ["automat", "samosterown"], "rw": [], "slajdy": [], "mod": [], "def": "Ma własne zasilanie (akumulator) i własne przetwarzanie informacji (korelator), ale cel wyznacza mu ktoś z zewnątrz. Mazur nazwał takie układy techniczne automatami.", "ks": ["pb4", "pb6"]}, "roj": {"x": 890, "y": 290, "l": ["Rój, stado"], "r": ["stad", "mrowk"], "rw": ["roj"], "slajdy": [], "mod": [], "def": "Wiele jednostek, z których każda zważa tylko na najbliższe otoczenie. Porządek całości powstaje bez przywódcy, np. w stadzie szpaków albo na ścieżce mrówek.", "ks": ["pb14"]}, "interes": {"x": 130, "y": 420, "l": ["Własny interes"], "r": ["wlasn interes"], "rw": ["interes"], "slajdy": [], "mod": [], "def": "U Mazura utrzymywanie własnej struktury blisko równowagi funkcjonalnej. Nie oznacza chęci, uczuć ani egoizmu.", "ks": ["pb5", "pb25"]}, "agent": {"x": 640, "y": 420, "l": ["Agent AI"], "r": ["agent ai"], "rw": ["agent"], "slajdy": [], "mod": [], "def": "Program zbudowany wokół modelu językowego. Dostaje zadanie i sam wybiera kolejne kroki. Swobodnie wybiera środki, ale nie cel.", "ks": ["pb6", "pb7"]}, "emerg": {"x": 890, "y": 420, "l": ["Emergencja"], "r": ["emergentn", "emergencj"], "rw": ["emergen"], "slajdy": [], "mod": ["zycie"], "def": "Własności całości, których nie ma żadna część i których nie widać w regule, np. lot szybowca w Grze w życie.", "ks": ["pb8", "pb13", "pb11"]}, "swiad": {"x": 130, "y": 555, "l": ["Świadomość"], "r": ["swiadomosc"], "rw": ["swiadom"], "slajdy": [], "mod": [], "def": "To, że jakoś to jest być danym układem: ktoś widzi czerwień albo czuje ból. Nie ma zgody co do teorii, która mówiłaby, jak ją rozpoznać u maszyny.", "ks": ["pb22", "pb24", "pb23"]}, "intel": {"x": 385, "y": 555, "l": ["Inteligencja"], "r": ["inteligencj"], "rw": ["inteligen"], "slajdy": [], "mod": [], "def": "To, co układ potrafi: czy umie osiągać złożone cele w różnych sytuacjach. Można ją badać z zewnątrz, zadaniami.", "ks": ["pb22", "pb26"]}, "zespol": {"x": 640, "y": 555, "l": ["Zespół agentów"], "r": ["zespol agent"], "rw": ["zespol"], "slajdy": [], "mod": ["rada"], "def": "Kilku agentów, którzy dzielą się pracą albo głosują. Pomaga w zadaniach, które da się podzielić. Przy krokach zależnych od siebie bywa gorszy od jednego agenta.", "ks": ["pb15"]}, "komork": {"x": 890, "y": 555, "l": ["Automat", "komórkowy"], "r": ["automat komorkow"], "rw": ["komorkow"], "slajdy": [], "mod": ["zycie"], "def": "Siatka komórek, skończona liczba stanów i jedna lokalna reguła dla wszystkich. Przykłady: Gra w życie i reguła 110.", "ks": ["pb8", "pb9"]}, "styl": {"x": 130, "y": 690, "l": ["Styl odpowiadania"], "r": ["styl odpowiadan"], "rw": ["styl"], "slajdy": [], "mod": ["osobowosc"], "def": "Skłonność do odpowiadania w określony sposób bez względu na treść, np. potakiwanie. U modeli językowych potrafi udawać cechę osobowości.", "ks": ["pb19"]}, "kontrol": {"x": 385, "y": 690, "l": ["Zadanie kontrolne"], "r": ["zadan kontroln"], "rw": ["kontroln"], "slajdy": [], "mod": ["osobowosc"], "def": "Wygląda prawie tak samo jak zadanie z testu, ale wymaga innej odpowiedzi. W kwestionariuszu podobną rolę mają pozycje odwrócone.", "ks": ["pb18", "pb19"]}, "niezal": {"x": 640, "y": 690, "l": ["Niezależne błędy"], "r": ["niezalezn"], "rw": [], "slajdy": [], "mod": ["rada"], "def": "Członkowie grupy mylą się w różnych miejscach, więc większość poprawia jednostkę. Gdy wszyscy powtarzają jedną opinię, zysk znika.", "ks": ["pb15"]}, "stop": {"x": 890, "y": 690, "l": ["Problem stopu"], "r": ["problem stop"], "rw": ["stopu"], "slajdy": [], "mod": ["zycie"], "def": "Nie ma metody, która dla każdego układu w Grze w życie odpowie, czy jego komórki kiedyś wymrą. To ten sam kłopot, który dotyczy programów (rozdział 4).", "ks": ["pb9"]}, "skala": {"x": 890, "y": 820, "l": ["Skala opisu"], "r": ["skal"], "rw": ["opis", "blok"], "slajdy": [], "mod": ["skala"], "def": "Wielkość części, na które dzielisz układ: komórki, bloki albo cały szybowiec. Dobra skala pomija dużo, a mimo to pozwala przewidywać.", "ks": ["pb10", "pb11"]}, "samopow": {"x": 560, "y": 820, "l": ["Samopowielanie"], "r": ["samopowiel"], "rw": ["kopi"], "slajdy": [], "mod": [], "def": "Maszyna buduje własną kopię, gdy używa swojego opisu dwa razy: raz wykonuje go jak program, raz kopiuje jak dane. Komórka robi to samo z DNA.", "ks": ["pb12"]}, "wiezien": {"x": 165, "y": 45, "l": ["Dylemat więźnia"], "r": ["dylemat wiezn"], "rw": ["wiezn"], "ks": ["pb16"], "slajdy": [], "mod": [], "def": "Zdrada opłaca się każdemu z osobna, a gdy zdradzą obie osoby, obie mają gorzej, niż gdyby współpracowały. W grze powtarzanej wiele razy Twój ruch wraca do Ciebie, więc współpraca może się opłacić."}, "introsp": {"x": 370, "y": 820, "l": ["Wgląd modelu", "w siebie"], "r": ["wglad model"], "rw": ["wglad", "introspek"], "ks": ["pb20"], "slajdy": [], "mod": [], "def": "Zdolność do opisania tego, co naprawdę dzieje się we własnych stanach ukrytych. Rozsądnie brzmiące uzasadnienie jej nie dowodzi. W badaniach okazała się bardzo zawodna. Te badania nie dotyczą świadomości."}}, "K": [["sprz", "ujem", "gdy działa przeciw\nodchyleniu"], ["sprz", "dod", "gdy działa zgodnie\nz odchyleniem"], ["opoz", "ujem", "rozhuśtuje"], ["homeo", "ujem", "jest pętlą"], ["autonom", "homeo", "ma organ"], ["homeo", "interes", "pilnuje"], ["automat", "autonom", "z homeostatem\nto już"], ["agent", "automat", "według Mazura\nto"], ["dod", "roj", "wybiera drogę\nmrówek"], ["roj", "emerg", "pokazuje"], ["komork", "emerg", "pokazuje"], ["komork", "stop", "jeśli jest\nuniwersalny, ma"], ["agent", "zespol", "z innymi tworzy"], ["zespol", "niezal", "zyskuje,\ngdy ma"], ["agent", "intel", "w wielu\nzadaniach ma"], ["intel", "swiad", "to nie"], ["interes", "swiad", "wg części badaczy\nwarunkuje"], ["kontrol", "intel", "pomaga uczciwie\nmierzyć"], ["kontrol", "styl", "ujawnia"], ["skala", "stop", "daje łatwiejsze\npytanie niż"], ["samopow", "stop", "używa opisu jako danych,\ntak jak dowód dla", {"t": 0.4}], ["wiezien", "sprz", "powtarzany\ntworzy"], ["kontrol", "introsp", "pomaga sprawdzić"]], "ksiazka": "skrypt/w13.html", "ksT": {"pb2": "Prysznic w starym domu", "pb3": "Dodatnie nie znaczy „bez końca”", "pb4": "Cztery szczeble", "pb5": "Co to jest „własny interes”", "pb6": "Na którym szczeblu stoi agent AI?", "pb7": "Autonom i agent na jednym schemacie", "pb8": "Gra w życie: znamy wszystkie reguły i co z tego", "pb9": "Komputer z komórek i powrót problemu stopu", "pb10": "Wybór skali: co widać, gdy zmrużysz oczy", "pb11": "Na którym poziomie leży przyczyna?", "pb12": "Maszyna, która buduje siebie", "pb13": "Co wyłania się w sieci neuronowej", "pb14": "Stado bez przywódcy", "pb15": "Zespoły agentów: kiedy dziesięciu to nie więcej niż jeden", "pb18": "Torebka z popcornem, czyli test na cudze przekonania", "pb19": "Kwestionariusz, który zgadza się sam ze sobą", "pb22": "Dwa pytania, które brzmią podobnie", "pb23": "Zachowanie to za mało, w obie strony", "pb24": "Co mówi nauka, a co jest stanowiskiem", "pb25": "Powrót do Mazura: własny interes", "pb26": "Trzy pytania o cztery układy", "pb16": "Dylemat więźnia: gdy każdy ma rację, a wszyscy tracą", "pb20": "Czy model wie, co się w nim dzieje?"}});
+})({"pdf": null, "slajdy": {}, "mod": {"zycie": "Gra w życie", "rada": "Rada agentów", "osobowosc": "Zbadaj osobowość modelu", "skala": "Wybierz skalę", "prysznic": "Prysznic"}, "korzen": "sprz", "puste": ["homeo", "emerg", "agent", "swiad", "komork", "opoz"], "W": {"sprz": {"x": 500, "y": 45, "l": ["Sprzężenie zwrotne"], "r": ["sprzezen zwrotn"], "rw": ["sprzezenie zwrotne", "sprzezenie", "petla zwrotna"], "slajdy": [], "mod": [], "def": "Wynik działania wraca i wpływa na następne działanie. O zachowaniu pętli decydują jej znak, siła i opóźnienie.", "ks": ["pb2"]}, "ujem": {"x": 210, "y": 155, "l": ["Sprzężenie ujemne"], "r": ["ujemn"], "rw": [], "slajdy": [], "mod": ["prysznic"], "def": "Działa przeciw odchyleniu: za zimno, więc grzej. Zwykle stabilizuje, ale przy zbyt dużym opóźnieniu albo zbyt silnej poprawce rozhuśtuje układ.", "ks": ["pb2"]}, "opoz": {"x": 500, "y": 155, "l": ["Opóźnienie"], "r": ["opoznien"], "rw": ["opoznieni"], "slajdy": [], "mod": ["prysznic"], "def": "Czas między działaniem a jego skutkiem. W przykładzie z prysznicem jeden krok opóźnienia więcej zmienia gasnące wahania w rosnące.", "ks": ["pb2"]}, "dod": {"x": 790, "y": 155, "l": ["Sprzężenie dodatnie"], "r": ["dodatn"], "rw": [], "slajdy": [], "mod": [], "def": "Działa zgodnie z odchyleniem: im więcej, tym jeszcze więcej. Jest zbieżne, gdy z każdego obiegu wraca mniej, niż weszło, a rozbieżne, gdy wraca tyle samo albo więcej.", "ks": ["pb3"]}, "homeo": {"x": 130, "y": 290, "l": ["Homeostat"], "r": ["homeostat"], "rw": [], "slajdy": [], "mod": [], "def": "U Mazura organ, który wpływa na korelator i akumulator tak, żeby układ zachował równowagę. Pilnuje samego układu, a nie temperatury pokoju.", "ks": ["pb4", "pb5", "pb7"]}, "autonom": {"x": 355, "y": 290, "l": ["Układ samodzielny", "(autonom)"], "r": ["autonom", "uklad samodzieln"], "rw": ["samodzieln"], "slajdy": [], "mod": [], "def": "Układ, który jest swoim własnym organizatorem i steruje się we własnym interesie. Takie są organizmy. Maszynę tego rodzaju Mazur nazwał autonomem.", "ks": ["pb4", "pb7"]}, "automat": {"x": 665, "y": 290, "l": ["Układ samosterowny", "(automat)"], "r": ["automat", "samosterown"], "rw": [], "slajdy": [], "mod": [], "def": "Ma własne zasilanie (akumulator) i własne przetwarzanie informacji (korelator), ale cel wyznacza mu ktoś z zewnątrz. Mazur nazwał takie układy techniczne automatami.", "ks": ["pb4", "pb6"]}, "roj": {"x": 890, "y": 290, "l": ["Rój, stado"], "r": ["stad", "mrowk"], "rw": ["roj"], "slajdy": [], "mod": [], "def": "Wiele jednostek, z których każda zważa tylko na najbliższe otoczenie. Porządek całości powstaje bez przywódcy, np. w stadzie szpaków albo na ścieżce mrówek.", "ks": ["pb14"]}, "interes": {"x": 130, "y": 420, "l": ["Własny interes"], "r": ["wlasn interes"], "rw": ["interes"], "slajdy": [], "mod": [], "def": "U Mazura utrzymywanie własnej struktury blisko równowagi funkcjonalnej. Nie oznacza chęci, uczuć ani egoizmu.", "ks": ["pb5", "pb25"]}, "agent": {"x": 640, "y": 420, "l": ["Agent AI"], "r": ["agent ai"], "rw": ["agent"], "slajdy": [], "mod": [], "def": "Program zbudowany wokół modelu językowego. Dostaje zadanie i sam wybiera kolejne kroki. Swobodnie wybiera środki, ale nie cel.", "ks": ["pb6", "pb7"]}, "emerg": {"x": 890, "y": 420, "l": ["Emergencja"], "r": ["emergentn", "emergencj"], "rw": ["emergen"], "slajdy": [], "mod": ["zycie"], "def": "Własności całości, których nie ma żadna część i których nie widać w regule, np. lot szybowca w Grze w życie.", "ks": ["pb8", "pb13", "pb11"]}, "swiad": {"x": 130, "y": 555, "l": ["Świadomość"], "r": ["swiadomosc"], "rw": ["swiadom"], "slajdy": [], "mod": [], "def": "To, że jakoś to jest być danym układem: ktoś widzi czerwień albo czuje ból. Nie ma zgody co do teorii, która mówiłaby, jak ją rozpoznać u maszyny.", "ks": ["pb22", "pb24", "pb23"]}, "intel": {"x": 385, "y": 555, "l": ["Inteligencja"], "r": ["inteligencj"], "rw": ["inteligen"], "slajdy": [], "mod": [], "def": "To, co układ potrafi: czy umie osiągać złożone cele w różnych sytuacjach. Można ją badać z zewnątrz, zadaniami.", "ks": ["pb22", "pb26"]}, "zespol": {"x": 640, "y": 555, "l": ["Zespół agentów"], "r": ["zespol agent"], "rw": ["zespol"], "slajdy": [], "mod": ["rada"], "def": "Kilku agentów, którzy dzielą się pracą albo głosują. Pomaga w zadaniach, które da się podzielić. Przy krokach zależnych od siebie bywa gorszy od jednego agenta.", "ks": ["pb15"]}, "komork": {"x": 890, "y": 555, "l": ["Automat", "komórkowy"], "r": ["automat komorkow"], "rw": ["komorkow"], "slajdy": [], "mod": ["zycie"], "def": "Siatka komórek, skończona liczba stanów i jedna lokalna reguła dla wszystkich. Przykłady: Gra w życie i reguła 110.", "ks": ["pb8", "pb9"]}, "styl": {"x": 130, "y": 690, "l": ["Styl odpowiadania"], "r": ["styl odpowiadan"], "rw": ["styl"], "slajdy": [], "mod": ["osobowosc"], "def": "Skłonność do odpowiadania w określony sposób bez względu na treść, np. potakiwanie. U modeli językowych potrafi udawać cechę osobowości.", "ks": ["pb19"]}, "kontrol": {"x": 385, "y": 690, "l": ["Zadanie kontrolne"], "r": ["zadan kontroln"], "rw": ["kontroln"], "slajdy": [], "mod": ["osobowosc"], "def": "Wygląda prawie tak samo jak zadanie z testu, ale wymaga innej odpowiedzi. W kwestionariuszu podobną rolę mają pozycje odwrócone.", "ks": ["pb18", "pb19"]}, "niezal": {"x": 640, "y": 690, "l": ["Niezależne błędy"], "r": ["niezalezn"], "rw": [], "slajdy": [], "mod": ["rada"], "def": "Członkowie grupy mylą się w różnych miejscach, więc większość poprawia jednostkę. Gdy wszyscy powtarzają jedną opinię, zysk znika.", "ks": ["pb15"]}, "stop": {"x": 890, "y": 690, "l": ["Problem stopu"], "r": ["problem stop"], "rw": ["stopu"], "slajdy": [], "mod": ["zycie"], "def": "Nie ma metody, która dla każdego układu w Grze w życie odpowie, czy jego komórki kiedyś wymrą. To ten sam kłopot, który dotyczy programów (rozdział 4).", "ks": ["pb9"]}, "skala": {"x": 890, "y": 820, "l": ["Skala opisu"], "r": ["skal"], "rw": ["opis", "blok"], "slajdy": [], "mod": ["skala"], "def": "Wielkość części, na które dzielisz układ: komórki, bloki albo cały szybowiec. Dobra skala pomija dużo, a mimo to pozwala przewidywać.", "ks": ["pb10", "pb11"]}, "samopow": {"x": 560, "y": 820, "l": ["Samopowielanie"], "r": ["samopowiel"], "rw": ["kopi"], "slajdy": [], "mod": [], "def": "Maszyna buduje własną kopię, gdy używa swojego opisu dwa razy: raz wykonuje go jak program, raz kopiuje jak dane. Komórka robi to samo z DNA.", "ks": ["pb12"]}, "wiezien": {"x": 165, "y": 45, "l": ["Dylemat więźnia"], "r": ["dylemat wiezn"], "rw": ["wiezn"], "ks": ["pb16"], "slajdy": [], "mod": [], "def": "Zdrada opłaca się każdemu z osobna, a gdy zdradzą obie osoby, obie mają gorzej, niż gdyby współpracowały. W grze powtarzanej wiele razy Twój ruch wraca do Ciebie, więc współpraca może się opłacić."}, "introsp": {"x": 370, "y": 820, "l": ["Wgląd modelu", "w siebie"], "r": ["wglad model"], "rw": ["wglad", "introspek"], "ks": ["pb20"], "slajdy": [], "mod": [], "def": "Zdolność do opisania tego, co naprawdę dzieje się we własnych stanach ukrytych. Rozsądnie brzmiące uzasadnienie jej nie dowodzi. W badaniach okazała się bardzo zawodna. Te badania nie dotyczą świadomości."}}, "K": [["sprz", "ujem", "gdy działa przeciw\nodchyleniu"], ["sprz", "dod", "gdy działa zgodnie\nz odchyleniem"], ["opoz", "ujem", "rozhuśtuje"], ["homeo", "ujem", "jest pętlą"], ["autonom", "homeo", "ma organ"], ["homeo", "interes", "pilnuje"], ["automat", "autonom", "z homeostatem\nto już"], ["agent", "automat", "według Mazura\nto"], ["dod", "roj", "wybiera drogę\nmrówek"], ["roj", "emerg", "pokazuje"], ["komork", "emerg", "pokazuje"], ["komork", "stop", "jeśli jest\nuniwersalny, ma"], ["agent", "zespol", "z innymi tworzy"], ["zespol", "niezal", "zyskuje,\ngdy ma"], ["agent", "intel", "w wielu\nzadaniach ma"], ["intel", "swiad", "to nie"], ["interes", "swiad", "wg części badaczy\nwarunkuje"], ["kontrol", "intel", "pomaga uczciwie\nmierzyć"], ["kontrol", "styl", "ujawnia"], ["skala", "stop", "daje łatwiejsze\npytanie niż"], ["samopow", "stop", "używa opisu jako danych,\ntak jak dowód dla", {"t": 0.4}], ["wiezien", "sprz", "powtarzany\ntworzy"], ["kontrol", "introsp", "pomaga sprawdzić"]], "ksiazka": "skrypt/w13.html", "ksT": {"pb2": "Prysznic w starym domu", "pb3": "Dodatnie nie znaczy „bez końca”", "pb4": "Cztery szczeble", "pb5": "Co to jest „własny interes”", "pb6": "Na którym szczeblu stoi agent AI?", "pb7": "Autonom i agent na jednym schemacie", "pb8": "Gra w życie: znamy wszystkie reguły i co z tego", "pb9": "Komputer z komórek i powrót problemu stopu", "pb10": "Wybór skali: co widać, gdy zmrużysz oczy", "pb11": "Na którym poziomie leży przyczyna?", "pb12": "Maszyna, która buduje siebie", "pb13": "Co wyłania się w sieci neuronowej", "pb14": "Stado bez przywódcy", "pb15": "Zespoły agentów: kiedy dziesięciu to nie więcej niż jeden", "pb18": "Torebka z popcornem, czyli test na cudze przekonania", "pb19": "Kwestionariusz, który zgadza się sam ze sobą", "pb22": "Dwa pytania, które brzmią podobnie", "pb23": "Zachowanie to za mało, w obie strony", "pb24": "Co mówi nauka, a co jest stanowiskiem", "pb25": "Powrót do Mazura: własny interes", "pb26": "Trzy pytania o cztery układy", "pb16": "Dylemat więźnia: gdy każdy ma rację, a wszyscy tracą", "pb20": "Czy model wie, co się w nim dzieje?"}});
 </script>
 </body>
 </html>

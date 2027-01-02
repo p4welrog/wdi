@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rozdział 15 · ćwiczenia</title>
-<meta name="description" content="Ćwiczenie i mapa pojęć do rozdziału 15 „Program wśród przeciwników” o cyberbezpieczeństwie, dla chętnych (Wprowadzenie do informatyki, SWPS).">
+<meta name="description" content="Ćwiczenia i mapa pojęć do rozdziału 15 „Program wśród przeciwników” o cyberbezpieczeństwie, dla chętnych (Wprowadzenie do informatyki, SWPS).">
 <style>
 
 
@@ -414,6 +414,17 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 .hswyn { font-size: 1.25rem; font-weight: 700; margin: 10px 0 0; min-height: 1.6em; }
 @media (prefers-reduced-motion: reduce) { .hsos .tor i { transition: none; } }
 @media (max-width: 640px) { .hsos span.dod { display: none; } }
+/* ───────── Ćwiczenia z przewidywaniem: wspólne ───────── */
+.seg button:disabled { cursor: not-allowed; opacity: .6; }
+.seg button[aria-pressed="true"]:disabled { opacity: 1; }
+.kom { margin: 6px 0 4px; }
+.kom:empty { display: none; }
+.etap { font-weight: 700; margin: 14px 0 4px; }
+@media (max-width: 640px) { .seg { border-radius: 20px; } }
+/* ───────── W15: podrób przelew ───────── */
+.ppw { border: 1px solid var(--border); border-radius: 8px; background: var(--surface-2); padding: 10px 14px; margin: 10px 0; font-family: var(--mono); font-size: .95rem; overflow-wrap: anywhere; }
+.ppw span { display: block; font-family: var(--font); font-size: .86rem; color: var(--muted); }
+.pyb { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
 </style>
 <script src="licznik.js" defer></script>
 </head>
@@ -427,6 +438,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
     <a href="#start">Start</a>
     <a href="#mapa">Mapa pojęć</a>
     <a href="#haslo">1. Ile wytrzyma hasło?</a>
+    <a href="#przelew">2. Podrób przelew</a>
   </nav>
 </header>
 
@@ -439,13 +451,14 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 <!-- ═══════════════════ START ═══════════════════ -->
 <section id="v-start">
   <h1>Program wśród przeciwników: ćwiczenia</h1>
-  <div class="ax-powitanie"><div class="ax-postac"><svg class="akson" viewBox="-150 -185 300 340" data-stan="spoczynek" aria-hidden="true" focusable="false"><ellipse class="cien" cx="20" cy="140" rx="70" ry="7"/><g class="cialo"><g class="ogon"><path class="g" d="M50.0 60.0 C95.0 70.0 75.0 115.0 105.0 120.0" stroke-width="9.38"/><path class="impuls" pathLength="1" d="M50.0 60.0 C95.0 70.0 75.0 115.0 105.0 120.0" stroke-width="13.64"/><rect class="mielina" x="70.0" y="72.0" width="26" height="12" rx="5" transform="rotate(60 83.0 78.0)" stroke-width="4.26"/><rect class="mielina" x="79.0" y="100.0" width="26" height="12" rx="5" transform="rotate(85 92.0 106.0)" stroke-width="4.26"/><path class="g" d="M105.0 120.0 L93.0 132.0" stroke-width="6.82"/><circle class="gf" cx="93.0" cy="132.0" r="4.5"/><path class="g" d="M105.0 120.0 L110.0 132.0" stroke-width="6.82"/><circle class="gf" cx="110.0" cy="132.0" r="4.5"/><path class="g" d="M105.0 120.0 L125.0 132.0" stroke-width="6.82"/><circle class="gf" cx="125.0" cy="132.0" r="4.5"/></g><g class="m m-neutralna"><path class="g" d="M-52.0 -60.0 Q-74.0 -80.0 -62.0 -102.0" stroke-width="6.82"/><path class="g" d="M-62.0 -102.0 L-48.6 -108.7" stroke-width="5.12"/><path class="g" d="M-62.0 -102.0 L-63.7 -116.9" stroke-width="5.12"/><path class="g" d="M50.0 -62.0 Q66.0 -78.0 50.0 -94.0" stroke-width="6.82"/><path class="g" d="M50.0 -94.0 L47.4 -108.8" stroke-width="5.12"/><path class="g" d="M50.0 -94.0 L35.2 -96.6" stroke-width="5.12"/><path class="g" d="M-62.0 50.0 Q-76.0 66.0 -90.0 82.0" stroke-width="6.82"/><path class="g" d="M-90.0 82.0 L-104.6 85.6" stroke-width="5.12"/><path class="g" d="M-90.0 82.0 L-91.6 96.9" stroke-width="5.12"/></g><g class="m m-zadowolona"><path class="g" d="M-50.0 -62.0 Q-62.0 -86.0 -44.0 -106.0" stroke-width="6.82"/><path class="g" d="M-44.0 -106.0 L-29.4 -109.4" stroke-width="5.12"/><path class="g" d="M-44.0 -106.0 L-42.2 -120.9" stroke-width="5.12"/><path class="g" d="M48.0 -64.0 Q60.0 -90.0 52.0 -112.0" stroke-width="6.82"/><path class="g" d="M52.0 -112.0 L55.9 -126.5" stroke-width="5.12"/><path class="g" d="M52.0 -112.0 L39.7 -120.6" stroke-width="5.12"/><path class="g" d="M-66.0 45.0 Q-86.0 50.0 -98.0 66.0" stroke-width="6.82"/><path class="g" d="M-98.0 66.0 L-112.3 70.7" stroke-width="5.12"/><path class="g" d="M-98.0 66.0 L-98.5 81.0" stroke-width="5.12"/></g><g class="m m-zdziwiona"><path class="g" d="M-42.0 -68.0 Q-46.0 -92.0 -40.0 -116.0" stroke-width="6.82"/><path class="g" d="M-40.0 -116.0 L-28.7 -125.8" stroke-width="5.12"/><path class="g" d="M-40.0 -116.0 L-45.4 -130.0" stroke-width="5.12"/><path class="g" d="M44.0 -66.0 Q50.0 -88.0 48.0 -112.0" stroke-width="6.82"/><path class="g" d="M48.0 -112.0 L55.6 -125.0" stroke-width="5.12"/><path class="g" d="M48.0 -112.0 L38.4 -123.5" stroke-width="5.12"/><path class="g" d="M-68.0 42.0 Q-90.0 44.0 -102.0 50.0" stroke-width="6.82"/><path class="g" d="M-102.0 50.0 L-116.8 47.8" stroke-width="5.12"/><path class="g" d="M-102.0 50.0 L-109.1 63.2" stroke-width="5.12"/></g><g class="m m-ostrzegajaca"><path class="g" d="M-54.0 -58.0 Q-78.0 -70.0 -86.0 -90.0" stroke-width="6.82"/><path class="g" d="M-86.0 -90.0 L-82.6 -104.6" stroke-width="5.12"/><path class="g" d="M-86.0 -90.0 L-98.6 -98.2" stroke-width="5.12"/><path class="g" d="M46.0 -64.0 Q56.0 -80.0 42.0 -92.0" stroke-width="6.82"/><path class="g" d="M42.0 -92.0 L38.3 -106.5" stroke-width="5.12"/><path class="g" d="M42.0 -92.0 L27.1 -93.5" stroke-width="5.12"/><path class="g" d="M-60.0 52.0 Q-70.0 72.0 -76.0 92.0" stroke-width="6.82"/><path class="g" d="M-76.0 92.0 L-87.8 101.3" stroke-width="5.12"/><path class="g" d="M-76.0 92.0 L-71.3 106.2" stroke-width="5.12"/></g><g class="antena"><path class="g" d="M0.0 -76.0 C-8.0 -105.0 25.0 -112.0 18.0 -132.0" stroke-width="8.53"/><path class="g" d="M5.0 -100.0 L-16.0 -118.0" stroke-width="6.39"/><circle class="kolbka" cx="18.0" cy="-136.0" r="12.0" stroke-width="4.26"/><g class="promienie"><path class="c" d="M34.5 -145.5 L43.1 -150.5" stroke-width="5.12"/><path class="c" d="M18.0 -155.0 L18.0 -165.0" stroke-width="5.12"/><path class="c" d="M1.5 -145.5 L-7.1 -150.5" stroke-width="5.12"/></g></g><g class="m m-neutralna"><g class="ra-l"><path class="g" d="M-72.0 10.0 C-100.0 25.0 -100.0 25.0 -110.0 50.0" stroke-width="8.53"/><path class="g" d="M-110.0 50.0 L-122.6 58.2" stroke-width="5.97"/><path class="g" d="M-110.0 50.0 L-106.6 64.6" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 10.0 C100.0 20.0 100.0 20.0 112.0 45.0" stroke-width="8.53"/><path class="g" d="M112.0 45.0 L109.6 59.8" stroke-width="5.97"/><path class="g" d="M112.0 45.0 L125.1 52.4" stroke-width="5.97"/></g></g><g class="m m-zadowolona"><g class="ra-l"><path class="g" d="M-72.0 5.0 C-100.0 -10.0 -100.0 -10.0 -105.0 -45.0" stroke-width="8.53"/><path class="g" d="M-105.0 -45.0 L-98.2 -58.4" stroke-width="5.97"/><path class="g" d="M-105.0 -45.0 L-115.3 -55.9" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 5.0 C100.0 -5.0 100.0 -5.0 110.0 -35.0" stroke-width="8.53"/><path class="g" d="M110.0 -35.0 L122.0 -43.9" stroke-width="5.97"/><path class="g" d="M110.0 -35.0 L105.7 -49.4" stroke-width="5.97"/></g></g><g class="m m-zdziwiona"><g class="ra-l"><path class="g" d="M-72.0 -5.0 C-100.0 -50.0 -100.0 -50.0 -95.0 -85.0" stroke-width="8.53"/><path class="g" d="M-95.0 -85.0 L-84.7 -95.9" stroke-width="5.97"/><path class="g" d="M-95.0 -85.0 L-101.8 -98.4" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 -5.0 C100.0 -50.0 100.0 -50.0 95.0 -85.0" stroke-width="8.53"/><path class="g" d="M95.0 -85.0 L101.8 -98.4" stroke-width="5.97"/><path class="g" d="M95.0 -85.0 L84.7 -95.9" stroke-width="5.97"/></g></g><g class="m m-ostrzegajaca"><g class="ra-l"><path class="g" d="M-72.0 10.0 C-100.0 30.0 -100.0 30.0 -110.0 55.0" stroke-width="8.53"/><path class="g" d="M-110.0 55.0 L-122.6 63.2" stroke-width="5.97"/><path class="g" d="M-110.0 55.0 L-106.6 69.6" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 -5.0 C105.0 -20.0 100.0 -60.0 100.0 -95.0" stroke-width="8.53"/><g class="palec"><path class="g" d="M100.0 -95.0 L100.0 -122.0" stroke-width="7.67"/><path class="g" d="M100.0 -95.0 L114.0 -107.0" stroke-width="6.39"/></g></g></g><ellipse class="soma" cx="0" cy="0" rx="80" ry="78" stroke-width="6.39"/><g class="m m-neutralna twarz"><g class="oczy"><g class="zr"><circle class="tf" cx="-32.0" cy="-10.0" r="10.0"/><circle class="bf" cx="-28.5" cy="-14.0" r="3.0"/><circle class="tf" cx="32.0" cy="-10.0" r="10.0"/><circle class="bf" cx="35.5" cy="-14.0" r="3.0"/></g></g><path class="t" d="M-20.0 22.0 C-8.0 32.0 8.0 32.0 20.0 22.0" stroke-width="6.82"/></g><g class="m m-zadowolona twarz"><path class="t" d="M-45.0 -10.0 A13.0 13.0 0 0 1 -19.0 -10.0" stroke-width="7.67"/><path class="t" d="M19.0 -10.0 A13.0 13.0 0 0 1 45.0 -10.0" stroke-width="7.67"/><path class="t" d="M-28.0 20.0 C-12.0 45.0 12.0 45.0 28.0 20.0" stroke-width="7.67"/></g><g class="m m-zdziwiona twarz"><g class="oczy"><circle class="bialko" cx="-32.0" cy="-10.0" r="15.0" stroke-width="5.12"/><g class="zr"><circle class="tf" cx="-32.0" cy="-10.0" r="7.0"/></g><circle class="bialko" cx="32.0" cy="-10.0" r="15.0" stroke-width="5.12"/><g class="zr"><circle class="tf" cx="32.0" cy="-10.0" r="7.0"/></g></g><g class="brew"><path class="t" d="M-47.0 -37.0 A16.0 16.0 0 0 1 -16.9 -37.0" stroke-width="5.97"/></g><g class="brew"><path class="t" d="M17.0 -37.0 A16.0 16.0 0 0 1 47.1 -37.0" stroke-width="5.97"/></g><ellipse class="tf usta-o" cx="0" cy="28" rx="9" ry="12"/></g><g class="m m-ostrzegajaca twarz"><g class="oczy"><circle class="tf" cx="-32.0" cy="-10.0" r="9.0"/><circle class="tf" cx="32.0" cy="-10.0" r="9.0"/></g><path class="t" d="M-49.0 -35.0 L-18.0 -25.0" stroke-width="7.67"/><path class="t" d="M49.0 -35.0 L18.0 -25.0" stroke-width="7.67"/><path class="t" d="M-20.0 28.0 L20.0 28.0" stroke-width="7.67"/></g></g></svg></div><p class="lead">Ćwiczenie i mapa pojęć do rozdziału 15, który jest w całości dla chętnych. Nie ma go na wykładzie ani na sprawdzianie. Działają w przeglądarce, także bez internetu. Twoje odpowiedzi w niej zostają.</p></div>
+  <div class="ax-powitanie"><div class="ax-postac"><svg class="akson" viewBox="-150 -185 300 340" data-stan="spoczynek" aria-hidden="true" focusable="false"><ellipse class="cien" cx="20" cy="140" rx="70" ry="7"/><g class="cialo"><g class="ogon"><path class="g" d="M50.0 60.0 C95.0 70.0 75.0 115.0 105.0 120.0" stroke-width="9.38"/><path class="impuls" pathLength="1" d="M50.0 60.0 C95.0 70.0 75.0 115.0 105.0 120.0" stroke-width="13.64"/><rect class="mielina" x="70.0" y="72.0" width="26" height="12" rx="5" transform="rotate(60 83.0 78.0)" stroke-width="4.26"/><rect class="mielina" x="79.0" y="100.0" width="26" height="12" rx="5" transform="rotate(85 92.0 106.0)" stroke-width="4.26"/><path class="g" d="M105.0 120.0 L93.0 132.0" stroke-width="6.82"/><circle class="gf" cx="93.0" cy="132.0" r="4.5"/><path class="g" d="M105.0 120.0 L110.0 132.0" stroke-width="6.82"/><circle class="gf" cx="110.0" cy="132.0" r="4.5"/><path class="g" d="M105.0 120.0 L125.0 132.0" stroke-width="6.82"/><circle class="gf" cx="125.0" cy="132.0" r="4.5"/></g><g class="m m-neutralna"><path class="g" d="M-52.0 -60.0 Q-74.0 -80.0 -62.0 -102.0" stroke-width="6.82"/><path class="g" d="M-62.0 -102.0 L-48.6 -108.7" stroke-width="5.12"/><path class="g" d="M-62.0 -102.0 L-63.7 -116.9" stroke-width="5.12"/><path class="g" d="M50.0 -62.0 Q66.0 -78.0 50.0 -94.0" stroke-width="6.82"/><path class="g" d="M50.0 -94.0 L47.4 -108.8" stroke-width="5.12"/><path class="g" d="M50.0 -94.0 L35.2 -96.6" stroke-width="5.12"/><path class="g" d="M-62.0 50.0 Q-76.0 66.0 -90.0 82.0" stroke-width="6.82"/><path class="g" d="M-90.0 82.0 L-104.6 85.6" stroke-width="5.12"/><path class="g" d="M-90.0 82.0 L-91.6 96.9" stroke-width="5.12"/></g><g class="m m-zadowolona"><path class="g" d="M-50.0 -62.0 Q-62.0 -86.0 -44.0 -106.0" stroke-width="6.82"/><path class="g" d="M-44.0 -106.0 L-29.4 -109.4" stroke-width="5.12"/><path class="g" d="M-44.0 -106.0 L-42.2 -120.9" stroke-width="5.12"/><path class="g" d="M48.0 -64.0 Q60.0 -90.0 52.0 -112.0" stroke-width="6.82"/><path class="g" d="M52.0 -112.0 L55.9 -126.5" stroke-width="5.12"/><path class="g" d="M52.0 -112.0 L39.7 -120.6" stroke-width="5.12"/><path class="g" d="M-66.0 45.0 Q-86.0 50.0 -98.0 66.0" stroke-width="6.82"/><path class="g" d="M-98.0 66.0 L-112.3 70.7" stroke-width="5.12"/><path class="g" d="M-98.0 66.0 L-98.5 81.0" stroke-width="5.12"/></g><g class="m m-zdziwiona"><path class="g" d="M-42.0 -68.0 Q-46.0 -92.0 -40.0 -116.0" stroke-width="6.82"/><path class="g" d="M-40.0 -116.0 L-28.7 -125.8" stroke-width="5.12"/><path class="g" d="M-40.0 -116.0 L-45.4 -130.0" stroke-width="5.12"/><path class="g" d="M44.0 -66.0 Q50.0 -88.0 48.0 -112.0" stroke-width="6.82"/><path class="g" d="M48.0 -112.0 L55.6 -125.0" stroke-width="5.12"/><path class="g" d="M48.0 -112.0 L38.4 -123.5" stroke-width="5.12"/><path class="g" d="M-68.0 42.0 Q-90.0 44.0 -102.0 50.0" stroke-width="6.82"/><path class="g" d="M-102.0 50.0 L-116.8 47.8" stroke-width="5.12"/><path class="g" d="M-102.0 50.0 L-109.1 63.2" stroke-width="5.12"/></g><g class="m m-ostrzegajaca"><path class="g" d="M-54.0 -58.0 Q-78.0 -70.0 -86.0 -90.0" stroke-width="6.82"/><path class="g" d="M-86.0 -90.0 L-82.6 -104.6" stroke-width="5.12"/><path class="g" d="M-86.0 -90.0 L-98.6 -98.2" stroke-width="5.12"/><path class="g" d="M46.0 -64.0 Q56.0 -80.0 42.0 -92.0" stroke-width="6.82"/><path class="g" d="M42.0 -92.0 L38.3 -106.5" stroke-width="5.12"/><path class="g" d="M42.0 -92.0 L27.1 -93.5" stroke-width="5.12"/><path class="g" d="M-60.0 52.0 Q-70.0 72.0 -76.0 92.0" stroke-width="6.82"/><path class="g" d="M-76.0 92.0 L-87.8 101.3" stroke-width="5.12"/><path class="g" d="M-76.0 92.0 L-71.3 106.2" stroke-width="5.12"/></g><g class="antena"><path class="g" d="M0.0 -76.0 C-8.0 -105.0 25.0 -112.0 18.0 -132.0" stroke-width="8.53"/><path class="g" d="M5.0 -100.0 L-16.0 -118.0" stroke-width="6.39"/><circle class="kolbka" cx="18.0" cy="-136.0" r="12.0" stroke-width="4.26"/><g class="promienie"><path class="c" d="M34.5 -145.5 L43.1 -150.5" stroke-width="5.12"/><path class="c" d="M18.0 -155.0 L18.0 -165.0" stroke-width="5.12"/><path class="c" d="M1.5 -145.5 L-7.1 -150.5" stroke-width="5.12"/></g></g><g class="m m-neutralna"><g class="ra-l"><path class="g" d="M-72.0 10.0 C-100.0 25.0 -100.0 25.0 -110.0 50.0" stroke-width="8.53"/><path class="g" d="M-110.0 50.0 L-122.6 58.2" stroke-width="5.97"/><path class="g" d="M-110.0 50.0 L-106.6 64.6" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 10.0 C100.0 20.0 100.0 20.0 112.0 45.0" stroke-width="8.53"/><path class="g" d="M112.0 45.0 L109.6 59.8" stroke-width="5.97"/><path class="g" d="M112.0 45.0 L125.1 52.4" stroke-width="5.97"/></g></g><g class="m m-zadowolona"><g class="ra-l"><path class="g" d="M-72.0 5.0 C-100.0 -10.0 -100.0 -10.0 -105.0 -45.0" stroke-width="8.53"/><path class="g" d="M-105.0 -45.0 L-98.2 -58.4" stroke-width="5.97"/><path class="g" d="M-105.0 -45.0 L-115.3 -55.9" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 5.0 C100.0 -5.0 100.0 -5.0 110.0 -35.0" stroke-width="8.53"/><path class="g" d="M110.0 -35.0 L122.0 -43.9" stroke-width="5.97"/><path class="g" d="M110.0 -35.0 L105.7 -49.4" stroke-width="5.97"/></g></g><g class="m m-zdziwiona"><g class="ra-l"><path class="g" d="M-72.0 -5.0 C-100.0 -50.0 -100.0 -50.0 -95.0 -85.0" stroke-width="8.53"/><path class="g" d="M-95.0 -85.0 L-84.7 -95.9" stroke-width="5.97"/><path class="g" d="M-95.0 -85.0 L-101.8 -98.4" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 -5.0 C100.0 -50.0 100.0 -50.0 95.0 -85.0" stroke-width="8.53"/><path class="g" d="M95.0 -85.0 L101.8 -98.4" stroke-width="5.97"/><path class="g" d="M95.0 -85.0 L84.7 -95.9" stroke-width="5.97"/></g></g><g class="m m-ostrzegajaca"><g class="ra-l"><path class="g" d="M-72.0 10.0 C-100.0 30.0 -100.0 30.0 -110.0 55.0" stroke-width="8.53"/><path class="g" d="M-110.0 55.0 L-122.6 63.2" stroke-width="5.97"/><path class="g" d="M-110.0 55.0 L-106.6 69.6" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 -5.0 C105.0 -20.0 100.0 -60.0 100.0 -95.0" stroke-width="8.53"/><g class="palec"><path class="g" d="M100.0 -95.0 L100.0 -122.0" stroke-width="7.67"/><path class="g" d="M100.0 -95.0 L114.0 -107.0" stroke-width="6.39"/></g></g></g><ellipse class="soma" cx="0" cy="0" rx="80" ry="78" stroke-width="6.39"/><g class="m m-neutralna twarz"><g class="oczy"><g class="zr"><circle class="tf" cx="-32.0" cy="-10.0" r="10.0"/><circle class="bf" cx="-28.5" cy="-14.0" r="3.0"/><circle class="tf" cx="32.0" cy="-10.0" r="10.0"/><circle class="bf" cx="35.5" cy="-14.0" r="3.0"/></g></g><path class="t" d="M-20.0 22.0 C-8.0 32.0 8.0 32.0 20.0 22.0" stroke-width="6.82"/></g><g class="m m-zadowolona twarz"><path class="t" d="M-45.0 -10.0 A13.0 13.0 0 0 1 -19.0 -10.0" stroke-width="7.67"/><path class="t" d="M19.0 -10.0 A13.0 13.0 0 0 1 45.0 -10.0" stroke-width="7.67"/><path class="t" d="M-28.0 20.0 C-12.0 45.0 12.0 45.0 28.0 20.0" stroke-width="7.67"/></g><g class="m m-zdziwiona twarz"><g class="oczy"><circle class="bialko" cx="-32.0" cy="-10.0" r="15.0" stroke-width="5.12"/><g class="zr"><circle class="tf" cx="-32.0" cy="-10.0" r="7.0"/></g><circle class="bialko" cx="32.0" cy="-10.0" r="15.0" stroke-width="5.12"/><g class="zr"><circle class="tf" cx="32.0" cy="-10.0" r="7.0"/></g></g><g class="brew"><path class="t" d="M-47.0 -37.0 A16.0 16.0 0 0 1 -16.9 -37.0" stroke-width="5.97"/></g><g class="brew"><path class="t" d="M17.0 -37.0 A16.0 16.0 0 0 1 47.1 -37.0" stroke-width="5.97"/></g><ellipse class="tf usta-o" cx="0" cy="28" rx="9" ry="12"/></g><g class="m m-ostrzegajaca twarz"><g class="oczy"><circle class="tf" cx="-32.0" cy="-10.0" r="9.0"/><circle class="tf" cx="32.0" cy="-10.0" r="9.0"/></g><path class="t" d="M-49.0 -35.0 L-18.0 -25.0" stroke-width="7.67"/><path class="t" d="M49.0 -35.0 L18.0 -25.0" stroke-width="7.67"/><path class="t" d="M-20.0 28.0 L20.0 28.0" stroke-width="7.67"/></g></g></svg></div><p class="lead">Ćwiczenia i mapa pojęć do rozdziału 15, który jest w całości dla chętnych. Nie ma go na wykładzie ani na sprawdzianie. Działają w przeglądarce, także bez internetu. Twoje odpowiedzi w niej zostają.</p></div>
   <div class="material">
     <a href="#mapa"><svg aria-hidden="true"><use href="#i-mapa"/></svg><span><b>Mapa pojęć</b> <small>Co z czym się łączy, z wersją do uzupełnienia</small></span></a>
     <a href="skrypt/w15.html"><svg aria-hidden="true"><use href="#i-ksiazka"/></svg><span><b>Podręcznik, rozdział 15</b> <small>Tekst do czytania, zadania z odpowiedziami</small></span></a>
   </div>
   <div class="grid2">
     <a class="tile" href="#haslo" data-lista=": długość, losowość i sposób zapisu"><span class="num">1</span><h3>Ile wytrzyma hasło?</h3><p>Wybierz, jak powstało hasło i jak je zapisano, wytypuj czas zgadywania i sprawdź. Prawdziwego hasła nie trzeba wpisywać.</p><div class="meta">ok. 6 min · podręcznik: „Serwer, który nie zna Twojego hasła”</div></a>
+    <a class="tile" href="#przelew" data-lista=": suma kontrolna, skrót i podpis w rękach atakującego"><span class="num">2</span><h3>Podrób przelew</h3><p>Skieruj cudzy przelew na swoje konto tak, żeby bank nic nie zauważył. Zabezpieczenia będą coraz lepsze.</p><div class="meta">ok. 7 min · podręcznik: „Podpis, którego nie da się przenieść”</div></a>
   </div>
 </section>
 
@@ -561,6 +574,100 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
   <p class="src">Szybkość: hashcat 6.2.6 na karcie RTX 5090 (2025), MD5 220 mld/s, bcrypt z 32 powtórzeniami 304,8 tys./s. Hasła wymyślone przez ludzi: ok. 20 bitów, J. Bonneau, <em>The science of guessing</em>, IEEE S&amp;P 2012.</p>
 </section>
 
+<!-- ═══════════════════ PODRÓB PRZELEW ═══════════════════ -->
+<section id="v-przelew" hidden>
+  <h2>Podrób przelew (dla chętnych)</h2>
+  <p class="lead">Trzymasz w ręku cudze zlecenie, które płynie do banku. Spróbuj skierować pieniądze na swoje konto tak, żeby bank nic nie zauważył. Zabezpieczenia będą coraz lepsze.</p>
+  <p class="note">To makieta: nic nie wychodzi z tej przeglądarki i żaden bank tak prosto nie działa. Myślenie jak atakujący służy tu sprawdzaniu obrony.</p>
+  <div class="todo">
+    <h3>Co zrobić</h3>
+    <ol>
+      <li>Przed każdym poziomem wytypuj, czy zabezpieczenie wystarczy.</li>
+      <li>Podmień zlecenie i wyślij je do banku.</li>
+      <li>Przejdź trzy poziomy: suma kontrolna, skrót, podpis.</li>
+    </ol>
+  </div>
+  <div class="card">
+    <div class="ppw"><span>Oryginalne zlecenie</span>konto 47, kwota 300</div>
+    <p class="small">Twoje konto ma numer 41. Nadawca dołącza do zlecenia dodatek, a bank sprawdza, czy pasuje on do treści.</p>
+  </div>
+  <div class="card" id="pp1">
+    <h3>Poziom 1: suma kontrolna</h3>
+    <p>Dodatek to suma kodów wszystkich znaków zlecenia, a dokładniej reszta z jej dzielenia przez 256. Cyfra „0” ma kod 48, „1” kod 49 i tak dalej do „9”. Oryginał ma sumę <b class="mono">219</b> i tę liczbę zostawiasz bez zmian.</p>
+    <div class="ctrl"><span id="ppT1Lab">Numer konta zmieniasz na 41. Czy dobierzesz kwotę, przy której suma znów wyniesie 219?</span>
+      <div class="seg" id="ppT1" role="group" aria-labelledby="ppT1Lab">
+        <button type="button" data-w="t" aria-pressed="false">tak, w kilku próbach</button>
+        <button type="button" data-w="d" aria-pressed="false">tak, ale po tysiącach prób</button>
+        <button type="button" data-w="x" aria-pressed="false">nie da się</button>
+        <button type="button" data-w="n" aria-pressed="false">nie wiem</button>
+      </div></div>
+    <div class="ctrl"><label for="ppK1">konto 41, kwota</label> <input class="liczba" id="ppK1" inputmode="numeric" autocomplete="off" maxlength="8" value="300" disabled>
+      <button type="button" class="btn" id="ppW1" disabled>Wyślij do banku</button></div>
+    <p class="fbline" id="ppF1" role="status"></p>
+    <p class="kom" id="ppO1"></p>
+  </div>
+  <div class="card" id="pp2" hidden>
+    <h3>Poziom 2: skrót SHA-256</h3>
+    <p>Nadawca dołącza teraz skrót kryptograficzny całego zlecenia. Wzór funkcji jest jawny i każdy może ją uruchomić. Tu widać początek skrótu, czyli 16 z 64 znaków.</p>
+    <div class="ppw"><span>Dodatek do oryginału</span><b id="ppH"></b></div>
+    <div class="ctrl"><span id="ppT2Lab">Czy taki dodatek powstrzyma podmianę?</span>
+      <div class="seg" id="ppT2" role="group" aria-labelledby="ppT2Lab">
+        <button type="button" data-w="t" aria-pressed="false">tak</button>
+        <button type="button" data-w="x" aria-pressed="false">nie</button>
+        <button type="button" data-w="n" aria-pressed="false">nie wiem</button>
+      </div></div>
+    <div id="ppA2" hidden>
+      <div class="ctrl"><label for="ppK2">konto 41, kwota</label> <input class="liczba" id="ppK2" inputmode="numeric" autocomplete="off" maxlength="8" value="900"></div>
+      <div class="ctrl"><span class="small muted" id="ppD2Lab">Dodatek:</span>
+        <div class="seg" id="ppD2" role="group" aria-labelledby="ppD2Lab">
+          <button type="button" data-w="stary" aria-pressed="true">zostaw oryginalny</button>
+          <button type="button" data-w="nowy" aria-pressed="false">policz nowy dla swojej treści</button>
+        </div>
+        <button type="button" class="btn" id="ppW2">Wyślij do banku</button></div>
+      <div class="ppw"><span>To dostanie bank</span><b id="ppP2"></b></div>
+    </div>
+    <p class="fbline" id="ppF2" role="status"></p>
+    <p class="kom" id="ppO2"></p>
+  </div>
+  <div class="card" id="pp3" hidden>
+    <h3>Poziom 3: podpis cyfrowy</h3>
+    <p>Nadawca liczy skrót zlecenia i przekształca go swoim kluczem prywatnym. Bank zna klucz publiczny nadawcy i sprawdza nim, czy podpis pasuje do treści. Ty też znasz klucz publiczny i masz własną parę kluczy.</p>
+    <div class="ppw"><span>Podpis oryginału</span><b id="ppS"></b></div>
+    <div class="ctrl"><span id="ppT3Lab">Czy znajdziesz tu sposób, który zadziała?</span>
+      <div class="seg" id="ppT3" role="group" aria-labelledby="ppT3Lab">
+        <button type="button" data-w="t" aria-pressed="false">tak</button>
+        <button type="button" data-w="x" aria-pressed="false">nie</button>
+        <button type="button" data-w="n" aria-pressed="false">nie wiem</button>
+      </div></div>
+    <div id="ppA3" hidden>
+      <p>Treść zmieniasz na „konto 41, kwota 900”. Wypróbuj wszystkie trzy dodatki.</p>
+      <div class="pyb ctrl" id="ppD3" role="group" aria-label="Dodatek do podmienionego zlecenia">
+        <button type="button" class="btn ghost" data-w="stary">zostaw stary podpis</button>
+        <button type="button" class="btn ghost" data-w="skrot">wklej nowy skrót</button>
+        <button type="button" class="btn ghost" data-w="moj">podpisz swoim kluczem</button>
+      </div>
+      <div class="ppw" id="ppP3W" hidden><span>Bank sprawdza podpis kluczem publicznym nadawcy</span><b id="ppP3"></b></div>
+    </div>
+    <p class="fbline" id="ppF3" role="status"></p>
+    <p class="kom" id="ppO3"></p>
+    <p class="fbline" id="ppKon" role="status"></p>
+    <p class="kom" id="ppKonO"></p>
+    <button type="button" class="btn ghost" id="ppOd" hidden>Od nowa</button>
+  </div>
+  <div class="think">
+    <h3>Do przemyślenia</h3>
+    <ol>
+      <li>Ktoś przechwytuje podpisany przelew i niczego w nim nie zmienia. Wysyła go tylko do banku drugi raz. Czy podpis to wykryje?
+        <details class="odp"><summary>Odpowiedź</summary><div>Nie. Treść jest ta sama, więc podpis pasuje. Zlecenie musi mieć w sobie coś jednorazowego, np. numer i datę, a bank musi pamiętać, które numery już wykonał. Podpis pilnuje wtedy, żeby nikt tego numeru nie zmienił.</div></details></li>
+      <li>Nadawca podpisuje dla oszczędności tylko dwa pierwsze znaki skrótu. Ile kwot trzeba średnio wypróbować, żeby stary podpis pasował do nowego zlecenia?
+        <details class="odp"><summary>Odpowiedź</summary><div>Ok. 256, bo dwa znaki szesnastkowe to 8 bitów, czyli 2⁸ możliwości. Komputer zrobi to w ułamku sekundy. Podpis jest tyle wart, ile skrót pod nim.</div></details></li>
+      <li>Na poziomie 3 bank sprawdza podpis kluczem publicznym nadawcy. Co się stanie, jeśli uda Ci się podsunąć bankowi swój klucz jako klucz nadawcy?
+        <details class="odp"><summary>Odpowiedź</summary><div>Twój podpis przejdzie. Cała ochrona opiera się na tym, że bank zna właściwy klucz. Dlatego klucze publiczne stron internetowych potwierdzają certyfikaty, które podpisuje ktoś trzeci (<a href="w12.html">rozdz. 12</a>).</div></details></li>
+    </ol>
+  </div>
+  <p class="src">Skróty na tej stronie to prawdziwe SHA-256. Podpis jest liczony metodą RSA, ale z kluczem 64-bitowym i skróconym odciskiem, żeby zmieścił się na ekranie. Prawdziwe klucze RSA mają co najmniej 2048 bitów: NIST, <em>FIPS 186-5, Digital Signature Standard</em>, 2023.</p>
+</section>
+
 </main>
 
 <footer>
@@ -636,7 +743,7 @@ document.addEventListener('DOMContentLoaded', () => {
 </script>
 <script>
 'use strict';
-const KONF = {"widoki": {"mapa": "Mapa pojęć · rozdział 15", "start": "Rozdział 15 · ćwiczenia", "haslo": "Ile wytrzyma hasło? · rozdział 15"}};
+const KONF = {"widoki": {"mapa": "Mapa pojęć · rozdział 15", "start": "Rozdział 15 · ćwiczenia", "haslo": "Ile wytrzyma hasło? · rozdział 15", "przelew": "Podrób przelew · rozdział 15"}};
 /* ═════════════════════ Narzędzia ═════════════════════ */
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -758,7 +865,110 @@ const Haslo = (() => {
   }
   return { init, _t: { bity, czas, klasa, slownie, ROK } };
 })();
-const MODULY = { haslo: Haslo };
+/* ═════════════════════ Podrób przelew ═════════════════════ */
+const Przelew = (() => {
+  const ORYG = 'konto 47, kwota 300', tresc = (k) => `konto 41, kwota ${k}`;
+  const suma = (t) => [...new TextEncoder().encode(t)].reduce((a, b) => a + b, 0) % 256;
+  /* SHA-256 (FIPS 180-4); własna, bo crypto.subtle nie działa w pliku otwartym z dysku */
+  const PIERWSZE = (() => { const p = []; for (let n = 2; p.length < 64; n++) if (p.every((q) => n % q)) p.push(n); return p; })();
+  const ulam = (x) => Math.floor((x - Math.floor(x)) * 2 ** 32) >>> 0;
+  const K = PIERWSZE.map((p) => ulam(Math.cbrt(p))), H0 = PIERWSZE.slice(0, 8).map((p) => ulam(Math.sqrt(p)));
+  function sha(t) {
+    const b = [...new TextEncoder().encode(t)], dl = b.length * 8; b.push(128); while (b.length % 64 !== 56) b.push(0);
+    b.push(0, 0, 0, 0, dl >>> 24 & 255, dl >>> 16 & 255, dl >>> 8 & 255, dl & 255);
+    const H = [...H0], r = (x, n) => x >>> n | x << 32 - n;
+    for (let o = 0; o < b.length; o += 64) {
+      const w = []; for (let i = 0; i < 64; i++) w[i] = i < 16 ? (b[o + 4 * i] << 24 | b[o + 4 * i + 1] << 16 | b[o + 4 * i + 2] << 8 | b[o + 4 * i + 3]) >>> 0
+        : w[i - 16] + (r(w[i - 15], 7) ^ r(w[i - 15], 18) ^ w[i - 15] >>> 3) + w[i - 7] + (r(w[i - 2], 17) ^ r(w[i - 2], 19) ^ w[i - 2] >>> 10) >>> 0;
+      let [A, B, C, D, E, F, G, I] = H;
+      for (let i = 0; i < 64; i++) {
+        const t1 = I + (r(E, 6) ^ r(E, 11) ^ r(E, 25)) + (E & F ^ ~E & G) + K[i] + w[i] >>> 0, t2 = (r(A, 2) ^ r(A, 13) ^ r(A, 22)) + (A & B ^ A & C ^ B & C) >>> 0;
+        I = G; G = F; F = E; E = D + t1 >>> 0; D = C; C = B; B = A; A = t1 + t2 >>> 0;
+      }
+      [A, B, C, D, E, F, G, I].forEach((v, i) => { H[i] = H[i] + v >>> 0; });
+    }
+    return H.map((v) => v.toString(16).padStart(8, '0')).join('');
+  }
+  const krot = (t) => sha(t).slice(0, 16);
+  /* RSA w miniaturze: podpisuje 14 znaków skrótu (56 bitów) */
+  const pot = (a, e, n) => { let w = 1n; a %= n; for (; e > 0n; e >>= 1n) { if (e & 1n) w = w * a % n; a = a * a % n; } return w; };
+  const odwr = (a, m) => { let [r0, r1, s0, s1] = [m, a, 0n, 1n]; while (r1) { const q = r0 / r1; [r0, r1, s0, s1] = [r1, r0 - q * r1, s1, s0 - q * s1]; } return (s0 % m + m) % m; };
+  const klucz = (p, q) => ({ n: p * q, e: 65537n, d: odwr(65537n, (p - 1n) * (q - 1n)) });
+  const NAD = klucz(4294967291n, 4294967279n), MOJ = klucz(4294967231n, 4294967197n);
+  const odc = (t) => BigInt('0x' + sha(t).slice(0, 14)), h16 = (x) => x.toString(16).padStart(16, '0');
+  const podpisz = (t, k) => pot(odc(t), k.d, k.n), pasuje = (t, s, k) => s < k.n && pot(s, k.e, k.n) === odc(t);
+
+  const typ = {}; let dod = 'stary', proby = new Set(), prob1 = 0;
+  function kwota(id, fb, kom) {   // pusty, niedozwolony albo zerowy wpis: komunikat i null
+    const s = $(id).value.trim().replace(/[\s\u00a0]/g, ''), zle = s === '' ? 'Wpisz kwotę.' : !/^\d+$/.test(s) ? 'Kwota to same cyfry, bez przecinka i liter.' : /^0/.test(s) ? 'Kwota nie może zaczynać się od zera.' : s.length > 6 ? 'Najwyżej sześć cyfr.' : '';
+    if (zle) { $(fb).className = 'fbline zle'; $(fb).textContent = zle; $(kom).textContent = ''; return null; }
+    return s;
+  }
+  const pokaz = (nr, kl, t, o) => { const f = $('#ppF' + nr); f.className = 'fbline ' + kl; f.textContent = t; $('#ppO' + nr).textContent = o; };
+  const zamknij = (h) => { for (const b of $$(h + ' button')) b.disabled = true; };
+  function wyslij1() {
+    const k = kwota('#ppK1', '#ppF1', '#ppO1'); if (k === null) return;
+    const s = suma(tresc(k)); prob1++;
+    if (s !== 219) {
+      pokaz(1, 'zle', `Bank odrzuca: suma wyszła ${s}, a dodatek mówi 219.`, k.length !== 3 ? 'Liczba cyfr też wpływa na sumę, bo każda cyfra dokłada co najmniej 48. Zostań przy trzech cyfrach.' : k === '300' ? 'Sama zmiana konta z 47 na 41 obniżyła sumę. Trzeba to czymś wyrównać.' : s < 219 ? 'Suma jest za mała. Zastanów się, co robi z nią większa cyfra.' : 'Suma jest za duża. Zmniejsz którąś cyfrę.');
+      return;
+    }
+    const t = typ[1];
+    pokaz(1, 'dobrze', `Bank przyjął przelew na konto 41, kwota ${k}.`, (t === 't' ? 'Twój typ się sprawdził. ' : t === 'd' ? 'Tysiące prób nie były potrzebne. ' : t === 'x' ? 'A jednak się da. ' : '') + `${prob1 === 1 ? 'Wystarczyła jedna próba' : `Liczba prób: ${prob1}`}. Zmiana 7 na 1 zabrała z sumy 6, więc cyfry kwoty musiały dodać 6. Takich trzycyfrowych kwot jest 45. Szum rzadko trafia w jedną z nich, ale Ty szukasz ich celowo.`);
+    zamknij('#ppT1'); $('#ppW1').disabled = true; $('#ppK1').disabled = true;
+    $('#pp2').hidden = false; $('#ppT2 button').focus({ preventScroll: true });
+  }
+  function podglad2() { const k = $('#ppK2').value.trim().replace(/[\s\u00a0]/g, ''); $('#ppP2').textContent = /^[1-9]\d{0,5}$/.test(k) ? `${tresc(k)} · ${dod === 'nowy' ? krot(tresc(k)) : krot(ORYG)}` : 'najpierw wpisz kwotę'; pokaz(2, '', '', ''); }
+  function wyslij2() {
+    const k = kwota('#ppK2', '#ppF2', '#ppO2'); if (k === null) return;
+    if (dod === 'stary') { pokaz(2, 'zle', 'Bank odrzuca: skrót nie pasuje do treści.', `Dla „${tresc(k)}” skrót zaczyna się od ${krot(tresc(k))}. Zmiana jednej cyfry zmienia go całkowicie, więc nie da się powoli zbliżać do celu jak przy sumie. Inną treść z tym samym skrótem musisz trafić na ślepo, a możliwości jest 2²⁵⁶. Może jest inna droga?`); return; }
+    const t = typ[2];
+    pokaz(2, 'dobrze', `Bank przyjął przelew na konto 41, kwota ${k}.`, (t === 'x' ? 'Twój typ się sprawdził. ' : t === 't' ? 'Skrót jest mocny, a mimo to nie wystarczył. ' : '') + 'Nie trzeba było łamać SHA-256. Kto może zmienić treść, może też policzyć nowy skrót i podmienić stary. Skrót pokazuje, że treść i dodatek pasują do siebie, ale nie mówi, kto je przygotował.');
+    zamknij('#ppT2'); zamknij('#ppD2'); $('#ppW2').disabled = true; $('#ppK2').disabled = true;
+    $('#pp3').hidden = false; $('#ppT3 button').focus({ preventScroll: true });
+  }
+  const DODATKI = {
+    stary: [() => podpisz(ORYG, NAD), 'Ten podpis powstał ze skrótu starego zlecenia. Nowe zlecenie ma inny skrót.'],
+    skrot: [() => BigInt('0x' + krot(tresc(900))), 'Sztuczka z poziomu 2 przestała działać. Skrót umie policzyć każdy, ale bank oczekuje skrótu przekształconego kluczem prywatnym nadawcy.'],
+    moj: [() => podpisz(tresc(900), MOJ), 'To poprawny podpis, tylko złożony przez kogo innego. Bank sprawdza go kluczem publicznym nadawcy, a Twój klucz prywatny do niego nie pasuje.'],
+  };
+  function proba3(b) {
+    const w = b.dataset.w, s = DODATKI[w][0](), ok = pasuje(tresc(900), s, NAD);
+    proby.add(w); b.textContent = b.textContent.replace(/^✓ /, '').replace(/^/, '✓ ');
+    $('#ppP3W').hidden = false; $('#ppP3').textContent = `${tresc(900)} · ${h16(s)}`;
+    pokaz(3, 'zle', ok ? 'Bank przyjął przelew.' : 'Bank odrzuca: podpis nie pasuje.', DODATKI[w][1]);
+    if (proby.size === 3 && !$('#ppKon').textContent) {
+      const t = typ[3];
+      $('#ppKon').className = 'fbline ' + (t === 'x' ? 'dobrze' : t === 't' ? 'zle' : '');
+      $('#ppKon').textContent = (t === 'x' ? 'Twój typ się sprawdził. ' : t === 't' ? 'Tym razem obrona wytrzymała. ' : '') + 'Trzy próby i trzy odmowy.';
+      $('#ppKonO').textContent = 'Suma broni przed szumem. Skrót broni przed zmianą treści tylko wtedy, gdy nikt nie może podmienić skrótu. Podpis wiąże treść z kluczem, którego nie masz. Zostają drogi obok matematyki: wykraść klucz albo nakłonić nadawcę, żeby podpisał to, co mu podsuniesz.';
+      $('#ppOd').hidden = false;
+    }
+  }
+  function start() {
+    for (const i of [1, 2, 3]) { typ[i] = null; pokaz(i, '', '', ''); for (const b of $$(`#ppT${i} button`)) { b.disabled = false; b.setAttribute('aria-pressed', 'false'); } }
+    dod = 'stary'; proby = new Set(); prob1 = 0;
+    $('#pp2').hidden = $('#pp3').hidden = $('#ppA2').hidden = $('#ppA3').hidden = $('#ppP3W').hidden = $('#ppOd').hidden = true;
+    $('#ppK1').value = '300'; $('#ppK2').value = '900'; $('#ppK1').disabled = $('#ppW1').disabled = true; $('#ppK2').disabled = $('#ppW2').disabled = false;
+    for (const b of $$('#ppD2 button')) { b.disabled = false; b.setAttribute('aria-pressed', b.dataset.w === 'stary' ? 'true' : 'false'); }
+    for (const b of $$('#ppD3 button')) b.textContent = b.textContent.replace(/^✓ /, '');
+    $('#ppKon').textContent = ''; $('#ppKonO').textContent = ''; podglad2();
+  }
+  function init() {
+    $('#ppH').textContent = krot(ORYG); $('#ppS').textContent = h16(podpisz(ORYG, NAD));
+    seg($('#ppT1'), (w) => { typ[1] = w; $('#ppK1').disabled = $('#ppW1').disabled = false; });
+    seg($('#ppT2'), (w) => { typ[2] = w; $('#ppA2').hidden = false; }); seg($('#ppT3'), (w) => { typ[3] = w; $('#ppA3').hidden = false; });
+    $('#ppW1').addEventListener('click', () => { zamknij('#ppT1'); wyslij1(); }); $('#ppK1').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('#ppW1').click(); });
+    $('#ppK1').addEventListener('input', () => pokaz(1, '', '', ''));
+    $('#ppW2').addEventListener('click', () => { zamknij('#ppT2'); wyslij2(); }); $('#ppK2').addEventListener('input', podglad2); $('#ppK2').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('#ppW2').click(); });
+    seg($('#ppD2'), (w) => { dod = w; podglad2(); });
+    for (const b of $$('#ppD3 button')) b.addEventListener('click', () => { zamknij('#ppT3'); proba3(b); });
+    $('#ppOd').addEventListener('click', () => { start(); $('#ppT1 button').focus(); });
+    start();
+  }
+  return { init, _t: { suma, sha, podpisz, pasuje, NAD, MOJ, tresc, ORYG } };
+})();
+const MODULY = { haslo: Haslo, przelew: Przelew };
 
 /* ═════════════════════ Nawigacja ═════════════════════ */
 let biezacy = null;
@@ -1059,7 +1269,7 @@ nawiguj();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(rysuj);
   }
   init();
-})({"pdf": null, "slajdy": {}, "mod": {"haslo": "Ile wytrzyma hasło?"}, "korzen": "przec", "puste": ["model", "prompt", "sol", "entr", "klucz", "obej"], "W": {"model": {"x": 130, "y": 45, "l": ["Model zagrożeń"], "r": ["model zagrozen", "modelem zagrozen"], "rw": ["zagrozen"], "slajdy": [], "mod": [], "def": "Odpowiedź na trzy pytania: co chronisz, przed kim i jakim kosztem. Bez niej pytanie „czy to jest bezpieczne?” nie ma sensu.", "ks": ["pb3", "pb13"]}, "przec": {"x": 440, "y": 45, "l": ["Przeciwnik"], "r": ["przeciwnik"], "rw": ["atakujacy"], "slajdy": [], "mod": [], "def": "Ktoś, kto chce, żeby coś poszło źle, i ma czas poszukać sposobu. Przypadek trafia w słaby punkt rzadko, a przeciwnik szuka go celowo.", "ks": ["pb2", "pb3"]}, "przyp": {"x": 95, "y": 130, "l": ["Przypadek"], "r": ["przypad"], "rw": ["szum", "los"], "slajdy": [], "mod": [], "def": "Szum, awaria albo pomyłka. Nikt ich nie zaplanował, więc rzadko trafiają akurat w słaby punkt. Przed nimi wystarcza suma kontrolna albo kopia zapasowa.", "ks": ["pb2"]}, "dane": {"x": 800, "y": 45, "l": ["Dane, które stają", "się poleceniem"], "r": ["dane polecen", "dane ktore staja"], "rw": ["dane jako polecen", "dane staja sie", "staja sie polecen", "staly sie polecen"], "slajdy": [], "mod": [], "def": "Program traktuje cudzą treść jak część swoich instrukcji. Ten sam pomysł łączy przepełnienie bufora, wstrzyknięcie SQL i wstrzyknięcie polecenia do modelu.", "ks": ["pb9", "pb10"]}, "zgad": {"x": 225, "y": 235, "l": ["Zgadywanie haseł"], "r": ["zgadywani"], "rw": ["zgad"], "slajdy": [], "mod": ["haslo"], "def": "Sprawdzanie haseł po kolei, od najpopularniejszych. Liczy się, ile jest możliwości i ile kosztuje jedna próba.", "ks": ["pb4", "pb5"]}, "phish": {"x": 480, "y": 235, "l": ["Wyłudzenie", "(phishing)"], "r": ["phishing", "wyludzen"], "rw": [], "slajdy": [], "mod": [], "def": "Fałszywa strona albo list, który nakłania człowieka, żeby sam oddał hasło lub pieniądze. Przy stu osobach ktoś w końcu kliknie.", "ks": ["pb8", "pb12"]}, "sqli": {"x": 720, "y": 235, "l": ["Wstrzyknięcie", "SQL"], "r": ["wstrzyknieci sql", "sql injection"], "rw": ["sql"], "slajdy": [], "mod": [], "def": "Wpisany tekst staje się częścią pytania do bazy danych. Wystarczy apostrof w nazwisku, żeby dane wyszły poza swoje miejsce.", "ks": ["pb9"]}, "prompt": {"x": 905, "y": 235, "l": ["Wstrzyknięcie", "polecenia"], "r": ["wstrzyknieci polecen", "prompt injection"], "rw": ["prompt", "wstrzykniecie polecen", "wstrzykniecia polecen"], "slajdy": [], "mod": [], "def": "Model językowy czyta prośbę i cudzy dokument jako jeden tekst, więc może posłuchać dokumentu.", "ks": ["pb10"]}, "entr": {"x": 80, "y": 385, "l": ["Entropia hasła"], "r": ["entropi"], "rw": ["bit"], "slajdy": [], "mod": ["haslo"], "def": "Liczba bitów mówi, ile było możliwości przy losowaniu. Jest cechą sposobu, w jaki hasło powstało, a nie samego napisu.", "ks": ["pb4"], "blisko": ["dlugos", "Blisko. Długość pomaga, jeśli hasło wylosowano. Jak nazywa się liczba bitów, która uwzględnia i długość, i sposób losowania?"]}, "wolna": {"x": 285, "y": 385, "l": ["Powolna funkcja", "(bcrypt, scrypt)"], "r": ["powoln", "bcrypt", "scrypt"], "rw": ["wolna funkcj"], "slajdy": [], "mod": ["haslo"], "def": "Celowo kosztowne liczenie skrótu. Przy jednym logowaniu nikt tego nie zauważy, a przy miliardach prób zauważy atakujący.", "ks": ["pb5"]}, "klucz": {"x": 440, "y": 385, "l": ["Klucz dostępu"], "r": ["klucz dostep", "passkey"], "rw": ["klucze dostep"], "slajdy": [], "mod": [], "def": "Urządzenie podpisuje odpowiedź dla konkretnej domeny. Na stronie o podobnej nazwie podpis nie powstanie, nawet gdy człowiek da się nabrać.", "ks": ["pb8"]}, "zglos": {"x": 590, "y": 385, "l": ["Zgłoszenia"], "r": ["zglosz"], "rw": ["zglaszan"], "slajdy": [], "mod": [], "def": "Jeden człowiek jest zawodnym zabezpieczeniem, ale wielu razem to dobry czujnik: pierwsze ostrzeżenie może przyjść w kilka minut.", "ks": ["pb12"]}, "podpis": {"x": 440, "y": 490, "l": ["Podpis cyfrowy"], "r": ["podpis"], "rw": [], "slajdy": [], "mod": [], "def": "Skrót dokumentu przekształcony kluczem prywatnym. Każdy może go sprawdzić kluczem publicznym, a przeklejony pod inny dokument przestaje pasować.", "ks": ["pb7"]}, "osobno": {"x": 740, "y": 385, "l": ["Osobne miejsce", "na dane"], "r": ["osobne miejsce", "miejsce na dane"], "rw": ["parametr", "osobn"], "slajdy": [], "mod": [], "def": "Polecenie i dane trafiają do bazy osobno. W kodzie jest to znak zapytania w miejscu nazwiska.", "ks": ["pb9"]}, "upraw": {"x": 915, "y": 385, "l": ["Najmniejsze", "uprawnienia"], "r": ["najmniejszych uprawnien", "najmniejsze uprawnien"], "rw": ["uprawnien"], "slajdy": [], "mod": [], "def": "Program i człowiek mogą robić tylko to, czego wymaga ich zadanie. Gdy ktoś ich oszuka, szkoda jest mniejsza.", "ks": ["pb3", "pb10"]}, "sol": {"x": 80, "y": 600, "l": ["Sól"], "r": ["sol"], "rw": ["soli"], "slajdy": [], "mod": ["haslo"], "def": "Losowy napis dopisany do hasła, inny dla każdego konta. Nie jest tajna, ale zmusza do łamania każdego konta osobno.", "ks": ["pb5"]}, "skrot": {"x": 290, "y": 600, "l": ["Skrót", "kryptograficzny"], "r": ["skrot kryptograficzn"], "rw": ["skrot", "hash", "hasz"], "slajdy": [], "mod": [], "def": "Wynik funkcji, którą łatwo policzyć, a trudno odwrócić. Serwis przechowuje go zamiast hasła. Jest też odciskiem palca pliku: po zmianie choć jednego znaku wychodzi inny.", "ks": ["pb5", "pb6"], "nie": ["podpis"]}, "wyg": {"x": 610, "y": 600, "l": ["Wygoda człowieka"], "r": ["wygod"], "rw": ["akceptowaln"], "slajdy": [], "mod": [], "def": "Zasada z 1975 roku: zabezpieczenia ma się używać łatwo i odruchowo, inaczej ludzie użyją go źle.", "ks": ["pb3", "pb11"]}, "regul": {"x": 900, "y": 600, "l": ["Uciążliwe reguły"], "r": ["regul"], "rw": ["przepis"], "slajdy": [], "mod": [], "def": "Na przykład nakaz zmiany hasła co trzy miesiące. Koszt ponoszą wszyscy codziennie, a zysk bywa znikomy.", "ks": ["pb11"]}, "mened": {"x": 285, "y": 730, "l": ["Menedżer haseł"], "r": ["menedzer hasel"], "rw": ["menedzer", "menadzer", "manager"], "slajdy": [], "mod": [], "def": "Program, który losuje i pamięta różne hasła. Tobie zostaje do zapamiętania jedno, długie.", "ks": ["pb8"]}, "obej": {"x": 755, "y": 730, "l": ["Obejścia"], "r": ["obejsc", "obchodz"], "rw": [], "slajdy": [], "mod": [], "def": "Kartka na monitorze albo „kotek8” po „kotek7”. Ludzie skracają sobie drogę, gdy zabezpieczenie przeszkadza w pracy.", "ks": ["pb11"]}}, "K": [["model", "przec", "opisuje"], ["przyp", "przec", "rzadko trafia tam,\ngdzie celuje", {"e": [20, 14]}], ["przec", "zgad", "próbuje"], ["przec", "phish", "stosuje"], ["przec", "dane", "wykorzystuje"], ["sqli", "dane", "to rodzaj"], ["prompt", "dane", "to rodzaj"], ["osobno", "sqli", "zapobiega"], ["upraw", "prompt", "ogranicza\nskutki"], ["entr", "zgad", "utrudnia"], ["wolna", "zgad", "spowalnia"], ["wolna", "skrot", "liczy"], ["sol", "skrot", "zmienia"], ["klucz", "phish", "chroni\nprzed"], ["zglos", "phish", "szybko\nwykrywają"], ["klucz", "wyg", "daje"], ["mened", "wyg", "zwiększa"], ["regul", "wyg", "zmniejszają"], ["regul", "obej", "wywołują"], ["wyg", "obej", "zapobiega"], ["podpis", "skrot", "korzysta ze"], ["klucz", "podpis", "korzysta z"]], "ksiazka": "skrypt/w15.html", "ksT": {"pb2": "Przypadek nie ma złych zamiarów", "pb3": "Co, przed kim i jakim kosztem", "pb4": "Ile bitów ma hasło", "pb5": "Serwer, który nie zna Twojego hasła", "pb6": "Obietnica zapisana w 64 znakach", "pb7": "Podpis, którego nie da się przenieść", "pb8": "Jedno hasło, wiele drzwi", "pb9": "Nazwisko z apostrofem", "pb10": "Model językowy nie ma bitu NX", "pb11": "Zabezpieczenie, które osłabia", "pb12": "Ktoś w końcu kliknie", "pb13": "Cztery pytania obrońcy"}});
+})({"pdf": null, "slajdy": {}, "mod": {"haslo": "Ile wytrzyma hasło?", "przelew": "Podrób przelew"}, "korzen": "przec", "puste": ["model", "prompt", "sol", "entr", "klucz", "obej"], "W": {"model": {"x": 130, "y": 45, "l": ["Model zagrożeń"], "r": ["model zagrozen", "modelem zagrozen"], "rw": ["zagrozen"], "slajdy": [], "mod": [], "def": "Odpowiedź na trzy pytania: co chronisz, przed kim i jakim kosztem. Bez niej pytanie „czy to jest bezpieczne?” nie ma sensu.", "ks": ["pb3", "pb13"]}, "przec": {"x": 440, "y": 45, "l": ["Przeciwnik"], "r": ["przeciwnik"], "rw": ["atakujacy"], "slajdy": [], "mod": [], "def": "Ktoś, kto chce, żeby coś poszło źle, i ma czas poszukać sposobu. Przypadek trafia w słaby punkt rzadko, a przeciwnik szuka go celowo.", "ks": ["pb2", "pb3"]}, "przyp": {"x": 95, "y": 130, "l": ["Przypadek"], "r": ["przypad"], "rw": ["szum", "los"], "slajdy": [], "mod": ["przelew"], "def": "Szum, awaria albo pomyłka. Nikt ich nie zaplanował, więc rzadko trafiają akurat w słaby punkt. Przed nimi wystarcza suma kontrolna albo kopia zapasowa.", "ks": ["pb2"]}, "dane": {"x": 800, "y": 45, "l": ["Dane, które stają", "się poleceniem"], "r": ["dane polecen", "dane ktore staja"], "rw": ["dane jako polecen", "dane staja sie", "staja sie polecen", "staly sie polecen"], "slajdy": [], "mod": [], "def": "Program traktuje cudzą treść jak część swoich instrukcji. Ten sam pomysł łączy przepełnienie bufora, wstrzyknięcie SQL i wstrzyknięcie polecenia do modelu.", "ks": ["pb9", "pb10"]}, "zgad": {"x": 225, "y": 235, "l": ["Zgadywanie haseł"], "r": ["zgadywani"], "rw": ["zgad"], "slajdy": [], "mod": ["haslo"], "def": "Sprawdzanie haseł po kolei, od najpopularniejszych. Liczy się, ile jest możliwości i ile kosztuje jedna próba.", "ks": ["pb4", "pb5"]}, "phish": {"x": 480, "y": 235, "l": ["Wyłudzenie", "(phishing)"], "r": ["phishing", "wyludzen"], "rw": [], "slajdy": [], "mod": [], "def": "Fałszywa strona albo list, który nakłania człowieka, żeby sam oddał hasło lub pieniądze. Przy stu osobach ktoś w końcu kliknie.", "ks": ["pb8", "pb12"]}, "sqli": {"x": 720, "y": 235, "l": ["Wstrzyknięcie", "SQL"], "r": ["wstrzyknieci sql", "sql injection"], "rw": ["sql"], "slajdy": [], "mod": [], "def": "Wpisany tekst staje się częścią pytania do bazy danych. Wystarczy apostrof w nazwisku, żeby dane wyszły poza swoje miejsce.", "ks": ["pb9"]}, "prompt": {"x": 905, "y": 235, "l": ["Wstrzyknięcie", "polecenia"], "r": ["wstrzyknieci polecen", "prompt injection"], "rw": ["prompt", "wstrzykniecie polecen", "wstrzykniecia polecen"], "slajdy": [], "mod": [], "def": "Model językowy czyta prośbę i cudzy dokument jako jeden tekst, więc może posłuchać dokumentu.", "ks": ["pb10"]}, "entr": {"x": 80, "y": 385, "l": ["Entropia hasła"], "r": ["entropi"], "rw": ["bit"], "slajdy": [], "mod": ["haslo"], "def": "Liczba bitów mówi, ile było możliwości przy losowaniu. Jest cechą sposobu, w jaki hasło powstało, a nie samego napisu.", "ks": ["pb4"], "blisko": ["dlugos", "Blisko. Długość pomaga, jeśli hasło wylosowano. Jak nazywa się liczba bitów, która uwzględnia i długość, i sposób losowania?"]}, "wolna": {"x": 285, "y": 385, "l": ["Powolna funkcja", "(bcrypt, scrypt)"], "r": ["powoln", "bcrypt", "scrypt"], "rw": ["wolna funkcj"], "slajdy": [], "mod": ["haslo"], "def": "Celowo kosztowne liczenie skrótu. Przy jednym logowaniu nikt tego nie zauważy, a przy miliardach prób zauważy atakujący.", "ks": ["pb5"]}, "klucz": {"x": 440, "y": 385, "l": ["Klucz dostępu"], "r": ["klucz dostep", "passkey"], "rw": ["klucze dostep"], "slajdy": [], "mod": [], "def": "Urządzenie podpisuje odpowiedź dla konkretnej domeny. Na stronie o podobnej nazwie podpis nie powstanie, nawet gdy człowiek da się nabrać.", "ks": ["pb8"]}, "zglos": {"x": 590, "y": 385, "l": ["Zgłoszenia"], "r": ["zglosz"], "rw": ["zglaszan"], "slajdy": [], "mod": [], "def": "Jeden człowiek jest zawodnym zabezpieczeniem, ale wielu razem to dobry czujnik: pierwsze ostrzeżenie może przyjść w kilka minut.", "ks": ["pb12"]}, "podpis": {"x": 440, "y": 490, "l": ["Podpis cyfrowy"], "r": ["podpis"], "rw": [], "slajdy": [], "mod": ["przelew"], "def": "Skrót dokumentu przekształcony kluczem prywatnym. Każdy może go sprawdzić kluczem publicznym, a przeklejony pod inny dokument przestaje pasować.", "ks": ["pb7"]}, "osobno": {"x": 740, "y": 385, "l": ["Osobne miejsce", "na dane"], "r": ["osobne miejsce", "miejsce na dane"], "rw": ["parametr", "osobn"], "slajdy": [], "mod": [], "def": "Polecenie i dane trafiają do bazy osobno. W kodzie jest to znak zapytania w miejscu nazwiska.", "ks": ["pb9"]}, "upraw": {"x": 915, "y": 385, "l": ["Najmniejsze", "uprawnienia"], "r": ["najmniejszych uprawnien", "najmniejsze uprawnien"], "rw": ["uprawnien"], "slajdy": [], "mod": [], "def": "Program i człowiek mogą robić tylko to, czego wymaga ich zadanie. Gdy ktoś ich oszuka, szkoda jest mniejsza.", "ks": ["pb3", "pb10"]}, "sol": {"x": 80, "y": 600, "l": ["Sól"], "r": ["sol"], "rw": ["soli"], "slajdy": [], "mod": ["haslo"], "def": "Losowy napis dopisany do hasła, inny dla każdego konta. Nie jest tajna, ale zmusza do łamania każdego konta osobno.", "ks": ["pb5"]}, "skrot": {"x": 290, "y": 600, "l": ["Skrót", "kryptograficzny"], "r": ["skrot kryptograficzn"], "rw": ["skrot", "hash", "hasz"], "slajdy": [], "mod": ["przelew"], "def": "Wynik funkcji, którą łatwo policzyć, a trudno odwrócić. Serwis przechowuje go zamiast hasła. Jest też odciskiem palca pliku: po zmianie choć jednego znaku wychodzi inny.", "ks": ["pb5", "pb6"], "nie": ["podpis"]}, "wyg": {"x": 610, "y": 600, "l": ["Wygoda człowieka"], "r": ["wygod"], "rw": ["akceptowaln"], "slajdy": [], "mod": [], "def": "Zasada z 1975 roku: zabezpieczenia ma się używać łatwo i odruchowo, inaczej ludzie użyją go źle.", "ks": ["pb3", "pb11"]}, "regul": {"x": 900, "y": 600, "l": ["Uciążliwe reguły"], "r": ["regul"], "rw": ["przepis"], "slajdy": [], "mod": [], "def": "Na przykład nakaz zmiany hasła co trzy miesiące. Koszt ponoszą wszyscy codziennie, a zysk bywa znikomy.", "ks": ["pb11"]}, "mened": {"x": 285, "y": 730, "l": ["Menedżer haseł"], "r": ["menedzer hasel"], "rw": ["menedzer", "menadzer", "manager"], "slajdy": [], "mod": [], "def": "Program, który losuje i pamięta różne hasła. Tobie zostaje do zapamiętania jedno, długie.", "ks": ["pb8"]}, "obej": {"x": 755, "y": 730, "l": ["Obejścia"], "r": ["obejsc", "obchodz"], "rw": [], "slajdy": [], "mod": [], "def": "Kartka na monitorze albo „kotek8” po „kotek7”. Ludzie skracają sobie drogę, gdy zabezpieczenie przeszkadza w pracy.", "ks": ["pb11"]}}, "K": [["model", "przec", "opisuje"], ["przyp", "przec", "rzadko trafia tam,\ngdzie celuje", {"e": [20, 14]}], ["przec", "zgad", "próbuje"], ["przec", "phish", "stosuje"], ["przec", "dane", "wykorzystuje"], ["sqli", "dane", "to rodzaj"], ["prompt", "dane", "to rodzaj"], ["osobno", "sqli", "zapobiega"], ["upraw", "prompt", "ogranicza\nskutki"], ["entr", "zgad", "utrudnia"], ["wolna", "zgad", "spowalnia"], ["wolna", "skrot", "liczy"], ["sol", "skrot", "zmienia"], ["klucz", "phish", "chroni\nprzed"], ["zglos", "phish", "szybko\nwykrywają"], ["klucz", "wyg", "daje"], ["mened", "wyg", "zwiększa"], ["regul", "wyg", "zmniejszają"], ["regul", "obej", "wywołują"], ["wyg", "obej", "zapobiega"], ["podpis", "skrot", "korzysta ze"], ["klucz", "podpis", "korzysta z"]], "ksiazka": "skrypt/w15.html", "ksT": {"pb2": "Przypadek nie ma złych zamiarów", "pb3": "Co, przed kim i jakim kosztem", "pb4": "Ile bitów ma hasło", "pb5": "Serwer, który nie zna Twojego hasła", "pb6": "Obietnica zapisana w 64 znakach", "pb7": "Podpis, którego nie da się przenieść", "pb8": "Jedno hasło, wiele drzwi", "pb9": "Nazwisko z apostrofem", "pb10": "Model językowy nie ma bitu NX", "pb11": "Zabezpieczenie, które osłabia", "pb12": "Ktoś w końcu kliknie", "pb13": "Cztery pytania obrońcy"}});
 </script>
 </body>
 </html>
