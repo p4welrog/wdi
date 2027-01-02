@@ -5,8 +5,8 @@
   // Adres wdrożonego skryptu Google (…/exec). Bez adresu strona działa tak, jakby tego pliku nie było.
   const ADRES = window.UWAGI_ADRES ?? 'https://script.google.com/macros/s/AKfycbxaf4KQZUt1geEft4KSWlSkwj6Q8vNh-ykDjJqhQl0_4XUEtSK8BA0I46vxKj1WBVbMeQ/exec';
   if (!ADRES && !window.UWAGI_POKAZ) return;   // UWAGI_POKAZ: próbka, w której nic nie jest wysyłane
-  // Ankieta pod ćwiczeniem: włączyć dopiero wtedy, gdy wdrożony skrypt Google zna formularz „cwiczenie”.
-  const ANKIETA_CWICZEN = window.UWAGI_ANKIETA_CWICZEN ?? false;
+  // Ankieta pod ćwiczeniem; wymaga formularza „cwiczenie” we wdrożonym skrypcie Google (jest od 2.01.2027).
+  const ANKIETA_CWICZEN = window.UWAGI_ANKIETA_CWICZEN ?? true;
   const KSIAZKA = !!document.querySelector('.stopka') || /\/skrypt\//.test(location.pathname);
   const PLIK = location.pathname.match(/(\w+)\.html$/)?.[1] || 'index';
   const NR_CWICZEN = !KSIAZKA && document.querySelector('section[id^="v-"]') ? String(+(PLIK.match(/^w(\d\d)/)?.[1] || window.UWAGI_NR || 0)) : '';
