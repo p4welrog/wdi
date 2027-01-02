@@ -672,18 +672,18 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
   <nav class="wrap tabs" aria-label="Ćwiczenia">
     <a href="#start">Start</a>
     <a href="#mapa">Mapa pojęć</a>
-    <a href="#entropia">1. Entropia</a>
-    <a href="#hick">2. Hick–Hyman</a>
+    <a href="#kody">1. Huffman i Shannon–Fano</a>
+    <a href="#entropia">2. Entropia</a>
     <a href="#pracownia">3. Pracownia kodów</a>
     <a href="#litera">4. Następna litera</a>
     <a href="#szum">5. Szum</a>
     <a href="#dna">6. Kod genetyczny</a>
-    <a href="#kody">7. Huffman i Shannon–Fano</a>
-    <a href="#glos">8. Bity głosu</a>
-    <a href="#stratne">9. Kodowanie stratne</a>
-    <a href="#wiadomosc">10. Wiadomość dźwiękiem</a>
-    <a href="#model">11. Mały model językowy</a>
-    <a href="#fitts">12. Prawo Fittsa</a>
+    <a href="#hick">7. Hick–Hyman</a>
+    <a href="#model">8. Mały model językowy</a>
+    <a href="#glos">9. Bity głosu</a>
+    <a href="#stratne">10. Kodowanie stratne</a>
+    <a href="#fitts">11. Prawo Fittsa</a>
+    <a href="#wiadomosc">12. Wiadomość dźwiękiem</a>
   </nav>
 </header>
 
@@ -696,24 +696,24 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 <!-- ═══════════════════ START ═══════════════════ -->
 <section id="v-start">
   <h1>Teoria informacji i kodowanie: ćwiczenia</h1>
-  <div class="ax-powitanie"><div class="ax-postac"><svg class="akson" viewBox="-150 -185 300 340" data-stan="spoczynek" aria-hidden="true" focusable="false"><ellipse class="cien" cx="20" cy="140" rx="70" ry="7"/><g class="cialo"><g class="ogon"><path class="g" d="M50.0 60.0 C95.0 70.0 75.0 115.0 105.0 120.0" stroke-width="9.38"/><path class="impuls" pathLength="1" d="M50.0 60.0 C95.0 70.0 75.0 115.0 105.0 120.0" stroke-width="13.64"/><rect class="mielina" x="70.0" y="72.0" width="26" height="12" rx="5" transform="rotate(60 83.0 78.0)" stroke-width="4.26"/><rect class="mielina" x="79.0" y="100.0" width="26" height="12" rx="5" transform="rotate(85 92.0 106.0)" stroke-width="4.26"/><path class="g" d="M105.0 120.0 L93.0 132.0" stroke-width="6.82"/><circle class="gf" cx="93.0" cy="132.0" r="4.5"/><path class="g" d="M105.0 120.0 L110.0 132.0" stroke-width="6.82"/><circle class="gf" cx="110.0" cy="132.0" r="4.5"/><path class="g" d="M105.0 120.0 L125.0 132.0" stroke-width="6.82"/><circle class="gf" cx="125.0" cy="132.0" r="4.5"/></g><g class="m m-neutralna"><path class="g" d="M-52.0 -60.0 Q-74.0 -80.0 -62.0 -102.0" stroke-width="6.82"/><path class="g" d="M-62.0 -102.0 L-48.6 -108.7" stroke-width="5.12"/><path class="g" d="M-62.0 -102.0 L-63.7 -116.9" stroke-width="5.12"/><path class="g" d="M50.0 -62.0 Q66.0 -78.0 50.0 -94.0" stroke-width="6.82"/><path class="g" d="M50.0 -94.0 L47.4 -108.8" stroke-width="5.12"/><path class="g" d="M50.0 -94.0 L35.2 -96.6" stroke-width="5.12"/><path class="g" d="M-62.0 50.0 Q-76.0 66.0 -90.0 82.0" stroke-width="6.82"/><path class="g" d="M-90.0 82.0 L-104.6 85.6" stroke-width="5.12"/><path class="g" d="M-90.0 82.0 L-91.6 96.9" stroke-width="5.12"/></g><g class="m m-zadowolona"><path class="g" d="M-50.0 -62.0 Q-62.0 -86.0 -44.0 -106.0" stroke-width="6.82"/><path class="g" d="M-44.0 -106.0 L-29.4 -109.4" stroke-width="5.12"/><path class="g" d="M-44.0 -106.0 L-42.2 -120.9" stroke-width="5.12"/><path class="g" d="M48.0 -64.0 Q60.0 -90.0 52.0 -112.0" stroke-width="6.82"/><path class="g" d="M52.0 -112.0 L55.9 -126.5" stroke-width="5.12"/><path class="g" d="M52.0 -112.0 L39.7 -120.6" stroke-width="5.12"/><path class="g" d="M-66.0 45.0 Q-86.0 50.0 -98.0 66.0" stroke-width="6.82"/><path class="g" d="M-98.0 66.0 L-112.3 70.7" stroke-width="5.12"/><path class="g" d="M-98.0 66.0 L-98.5 81.0" stroke-width="5.12"/></g><g class="m m-zdziwiona"><path class="g" d="M-42.0 -68.0 Q-46.0 -92.0 -40.0 -116.0" stroke-width="6.82"/><path class="g" d="M-40.0 -116.0 L-28.7 -125.8" stroke-width="5.12"/><path class="g" d="M-40.0 -116.0 L-45.4 -130.0" stroke-width="5.12"/><path class="g" d="M44.0 -66.0 Q50.0 -88.0 48.0 -112.0" stroke-width="6.82"/><path class="g" d="M48.0 -112.0 L55.6 -125.0" stroke-width="5.12"/><path class="g" d="M48.0 -112.0 L38.4 -123.5" stroke-width="5.12"/><path class="g" d="M-68.0 42.0 Q-90.0 44.0 -102.0 50.0" stroke-width="6.82"/><path class="g" d="M-102.0 50.0 L-116.8 47.8" stroke-width="5.12"/><path class="g" d="M-102.0 50.0 L-109.1 63.2" stroke-width="5.12"/></g><g class="m m-ostrzegajaca"><path class="g" d="M-54.0 -58.0 Q-78.0 -70.0 -86.0 -90.0" stroke-width="6.82"/><path class="g" d="M-86.0 -90.0 L-82.6 -104.6" stroke-width="5.12"/><path class="g" d="M-86.0 -90.0 L-98.6 -98.2" stroke-width="5.12"/><path class="g" d="M46.0 -64.0 Q56.0 -80.0 42.0 -92.0" stroke-width="6.82"/><path class="g" d="M42.0 -92.0 L38.3 -106.5" stroke-width="5.12"/><path class="g" d="M42.0 -92.0 L27.1 -93.5" stroke-width="5.12"/><path class="g" d="M-60.0 52.0 Q-70.0 72.0 -76.0 92.0" stroke-width="6.82"/><path class="g" d="M-76.0 92.0 L-87.8 101.3" stroke-width="5.12"/><path class="g" d="M-76.0 92.0 L-71.3 106.2" stroke-width="5.12"/></g><g class="antena"><path class="g" d="M0.0 -76.0 C-8.0 -105.0 25.0 -112.0 18.0 -132.0" stroke-width="8.53"/><path class="g" d="M5.0 -100.0 L-16.0 -118.0" stroke-width="6.39"/><circle class="kolbka" cx="18.0" cy="-136.0" r="12.0" stroke-width="4.26"/><g class="promienie"><path class="c" d="M34.5 -145.5 L43.1 -150.5" stroke-width="5.12"/><path class="c" d="M18.0 -155.0 L18.0 -165.0" stroke-width="5.12"/><path class="c" d="M1.5 -145.5 L-7.1 -150.5" stroke-width="5.12"/></g></g><g class="m m-neutralna"><g class="ra-l"><path class="g" d="M-72.0 10.0 C-100.0 25.0 -100.0 25.0 -110.0 50.0" stroke-width="8.53"/><path class="g" d="M-110.0 50.0 L-122.6 58.2" stroke-width="5.97"/><path class="g" d="M-110.0 50.0 L-106.6 64.6" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 10.0 C100.0 20.0 100.0 20.0 112.0 45.0" stroke-width="8.53"/><path class="g" d="M112.0 45.0 L109.6 59.8" stroke-width="5.97"/><path class="g" d="M112.0 45.0 L125.1 52.4" stroke-width="5.97"/></g></g><g class="m m-zadowolona"><g class="ra-l"><path class="g" d="M-72.0 5.0 C-100.0 -10.0 -100.0 -10.0 -105.0 -45.0" stroke-width="8.53"/><path class="g" d="M-105.0 -45.0 L-98.2 -58.4" stroke-width="5.97"/><path class="g" d="M-105.0 -45.0 L-115.3 -55.9" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 5.0 C100.0 -5.0 100.0 -5.0 110.0 -35.0" stroke-width="8.53"/><path class="g" d="M110.0 -35.0 L122.0 -43.9" stroke-width="5.97"/><path class="g" d="M110.0 -35.0 L105.7 -49.4" stroke-width="5.97"/></g></g><g class="m m-zdziwiona"><g class="ra-l"><path class="g" d="M-72.0 -5.0 C-100.0 -50.0 -100.0 -50.0 -95.0 -85.0" stroke-width="8.53"/><path class="g" d="M-95.0 -85.0 L-84.7 -95.9" stroke-width="5.97"/><path class="g" d="M-95.0 -85.0 L-101.8 -98.4" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 -5.0 C100.0 -50.0 100.0 -50.0 95.0 -85.0" stroke-width="8.53"/><path class="g" d="M95.0 -85.0 L101.8 -98.4" stroke-width="5.97"/><path class="g" d="M95.0 -85.0 L84.7 -95.9" stroke-width="5.97"/></g></g><g class="m m-ostrzegajaca"><g class="ra-l"><path class="g" d="M-72.0 10.0 C-100.0 30.0 -100.0 30.0 -110.0 55.0" stroke-width="8.53"/><path class="g" d="M-110.0 55.0 L-122.6 63.2" stroke-width="5.97"/><path class="g" d="M-110.0 55.0 L-106.6 69.6" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 -5.0 C105.0 -20.0 100.0 -60.0 100.0 -95.0" stroke-width="8.53"/><g class="palec"><path class="g" d="M100.0 -95.0 L100.0 -122.0" stroke-width="7.67"/><path class="g" d="M100.0 -95.0 L114.0 -107.0" stroke-width="6.39"/></g></g></g><ellipse class="soma" cx="0" cy="0" rx="80" ry="78" stroke-width="6.39"/><g class="m m-neutralna twarz"><g class="oczy"><g class="zr"><circle class="tf" cx="-32.0" cy="-10.0" r="10.0"/><circle class="bf" cx="-28.5" cy="-14.0" r="3.0"/><circle class="tf" cx="32.0" cy="-10.0" r="10.0"/><circle class="bf" cx="35.5" cy="-14.0" r="3.0"/></g></g><path class="t" d="M-20.0 22.0 C-8.0 32.0 8.0 32.0 20.0 22.0" stroke-width="6.82"/></g><g class="m m-zadowolona twarz"><path class="t" d="M-45.0 -10.0 A13.0 13.0 0 0 1 -19.0 -10.0" stroke-width="7.67"/><path class="t" d="M19.0 -10.0 A13.0 13.0 0 0 1 45.0 -10.0" stroke-width="7.67"/><path class="t" d="M-28.0 20.0 C-12.0 45.0 12.0 45.0 28.0 20.0" stroke-width="7.67"/></g><g class="m m-zdziwiona twarz"><g class="oczy"><circle class="bialko" cx="-32.0" cy="-10.0" r="15.0" stroke-width="5.12"/><g class="zr"><circle class="tf" cx="-32.0" cy="-10.0" r="7.0"/></g><circle class="bialko" cx="32.0" cy="-10.0" r="15.0" stroke-width="5.12"/><g class="zr"><circle class="tf" cx="32.0" cy="-10.0" r="7.0"/></g></g><g class="brew"><path class="t" d="M-47.0 -37.0 A16.0 16.0 0 0 1 -16.9 -37.0" stroke-width="5.97"/></g><g class="brew"><path class="t" d="M17.0 -37.0 A16.0 16.0 0 0 1 47.1 -37.0" stroke-width="5.97"/></g><ellipse class="tf usta-o" cx="0" cy="28" rx="9" ry="12"/></g><g class="m m-ostrzegajaca twarz"><g class="oczy"><circle class="tf" cx="-32.0" cy="-10.0" r="9.0"/><circle class="tf" cx="32.0" cy="-10.0" r="9.0"/></g><path class="t" d="M-49.0 -35.0 L-18.0 -25.0" stroke-width="7.67"/><path class="t" d="M49.0 -35.0 L18.0 -25.0" stroke-width="7.67"/><path class="t" d="M-20.0 28.0 L20.0 28.0" stroke-width="7.67"/></g></g></svg></div><p class="lead">Ćwiczenia pomagają zrozumieć wykład 2. Nie są obowiązkowe. Dopisek „poza wykładem” oznacza, że ćwiczenie wykracza poza materiał z wykładu. Działają w przeglądarce, także bez internetu. Twoje odpowiedzi w niej zostają, chyba że prowadzący włączy tryb grupowy.</p></div>
+  <div class="ax-powitanie"><div class="ax-postac"><svg class="akson" viewBox="-150 -185 300 340" data-stan="spoczynek" aria-hidden="true" focusable="false"><ellipse class="cien" cx="20" cy="140" rx="70" ry="7"/><g class="cialo"><g class="ogon"><path class="g" d="M50.0 60.0 C95.0 70.0 75.0 115.0 105.0 120.0" stroke-width="9.38"/><path class="impuls" pathLength="1" d="M50.0 60.0 C95.0 70.0 75.0 115.0 105.0 120.0" stroke-width="13.64"/><rect class="mielina" x="70.0" y="72.0" width="26" height="12" rx="5" transform="rotate(60 83.0 78.0)" stroke-width="4.26"/><rect class="mielina" x="79.0" y="100.0" width="26" height="12" rx="5" transform="rotate(85 92.0 106.0)" stroke-width="4.26"/><path class="g" d="M105.0 120.0 L93.0 132.0" stroke-width="6.82"/><circle class="gf" cx="93.0" cy="132.0" r="4.5"/><path class="g" d="M105.0 120.0 L110.0 132.0" stroke-width="6.82"/><circle class="gf" cx="110.0" cy="132.0" r="4.5"/><path class="g" d="M105.0 120.0 L125.0 132.0" stroke-width="6.82"/><circle class="gf" cx="125.0" cy="132.0" r="4.5"/></g><g class="m m-neutralna"><path class="g" d="M-52.0 -60.0 Q-74.0 -80.0 -62.0 -102.0" stroke-width="6.82"/><path class="g" d="M-62.0 -102.0 L-48.6 -108.7" stroke-width="5.12"/><path class="g" d="M-62.0 -102.0 L-63.7 -116.9" stroke-width="5.12"/><path class="g" d="M50.0 -62.0 Q66.0 -78.0 50.0 -94.0" stroke-width="6.82"/><path class="g" d="M50.0 -94.0 L47.4 -108.8" stroke-width="5.12"/><path class="g" d="M50.0 -94.0 L35.2 -96.6" stroke-width="5.12"/><path class="g" d="M-62.0 50.0 Q-76.0 66.0 -90.0 82.0" stroke-width="6.82"/><path class="g" d="M-90.0 82.0 L-104.6 85.6" stroke-width="5.12"/><path class="g" d="M-90.0 82.0 L-91.6 96.9" stroke-width="5.12"/></g><g class="m m-zadowolona"><path class="g" d="M-50.0 -62.0 Q-62.0 -86.0 -44.0 -106.0" stroke-width="6.82"/><path class="g" d="M-44.0 -106.0 L-29.4 -109.4" stroke-width="5.12"/><path class="g" d="M-44.0 -106.0 L-42.2 -120.9" stroke-width="5.12"/><path class="g" d="M48.0 -64.0 Q60.0 -90.0 52.0 -112.0" stroke-width="6.82"/><path class="g" d="M52.0 -112.0 L55.9 -126.5" stroke-width="5.12"/><path class="g" d="M52.0 -112.0 L39.7 -120.6" stroke-width="5.12"/><path class="g" d="M-66.0 45.0 Q-86.0 50.0 -98.0 66.0" stroke-width="6.82"/><path class="g" d="M-98.0 66.0 L-112.3 70.7" stroke-width="5.12"/><path class="g" d="M-98.0 66.0 L-98.5 81.0" stroke-width="5.12"/></g><g class="m m-zdziwiona"><path class="g" d="M-42.0 -68.0 Q-46.0 -92.0 -40.0 -116.0" stroke-width="6.82"/><path class="g" d="M-40.0 -116.0 L-28.7 -125.8" stroke-width="5.12"/><path class="g" d="M-40.0 -116.0 L-45.4 -130.0" stroke-width="5.12"/><path class="g" d="M44.0 -66.0 Q50.0 -88.0 48.0 -112.0" stroke-width="6.82"/><path class="g" d="M48.0 -112.0 L55.6 -125.0" stroke-width="5.12"/><path class="g" d="M48.0 -112.0 L38.4 -123.5" stroke-width="5.12"/><path class="g" d="M-68.0 42.0 Q-90.0 44.0 -102.0 50.0" stroke-width="6.82"/><path class="g" d="M-102.0 50.0 L-116.8 47.8" stroke-width="5.12"/><path class="g" d="M-102.0 50.0 L-109.1 63.2" stroke-width="5.12"/></g><g class="m m-ostrzegajaca"><path class="g" d="M-54.0 -58.0 Q-78.0 -70.0 -86.0 -90.0" stroke-width="6.82"/><path class="g" d="M-86.0 -90.0 L-82.6 -104.6" stroke-width="5.12"/><path class="g" d="M-86.0 -90.0 L-98.6 -98.2" stroke-width="5.12"/><path class="g" d="M46.0 -64.0 Q56.0 -80.0 42.0 -92.0" stroke-width="6.82"/><path class="g" d="M42.0 -92.0 L38.3 -106.5" stroke-width="5.12"/><path class="g" d="M42.0 -92.0 L27.1 -93.5" stroke-width="5.12"/><path class="g" d="M-60.0 52.0 Q-70.0 72.0 -76.0 92.0" stroke-width="6.82"/><path class="g" d="M-76.0 92.0 L-87.8 101.3" stroke-width="5.12"/><path class="g" d="M-76.0 92.0 L-71.3 106.2" stroke-width="5.12"/></g><g class="antena"><path class="g" d="M0.0 -76.0 C-8.0 -105.0 25.0 -112.0 18.0 -132.0" stroke-width="8.53"/><path class="g" d="M5.0 -100.0 L-16.0 -118.0" stroke-width="6.39"/><circle class="kolbka" cx="18.0" cy="-136.0" r="12.0" stroke-width="4.26"/><g class="promienie"><path class="c" d="M34.5 -145.5 L43.1 -150.5" stroke-width="5.12"/><path class="c" d="M18.0 -155.0 L18.0 -165.0" stroke-width="5.12"/><path class="c" d="M1.5 -145.5 L-7.1 -150.5" stroke-width="5.12"/></g></g><g class="m m-neutralna"><g class="ra-l"><path class="g" d="M-72.0 10.0 C-100.0 25.0 -100.0 25.0 -110.0 50.0" stroke-width="8.53"/><path class="g" d="M-110.0 50.0 L-122.6 58.2" stroke-width="5.97"/><path class="g" d="M-110.0 50.0 L-106.6 64.6" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 10.0 C100.0 20.0 100.0 20.0 112.0 45.0" stroke-width="8.53"/><path class="g" d="M112.0 45.0 L109.6 59.8" stroke-width="5.97"/><path class="g" d="M112.0 45.0 L125.1 52.4" stroke-width="5.97"/></g></g><g class="m m-zadowolona"><g class="ra-l"><path class="g" d="M-72.0 5.0 C-100.0 -10.0 -100.0 -10.0 -105.0 -45.0" stroke-width="8.53"/><path class="g" d="M-105.0 -45.0 L-98.2 -58.4" stroke-width="5.97"/><path class="g" d="M-105.0 -45.0 L-115.3 -55.9" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 5.0 C100.0 -5.0 100.0 -5.0 110.0 -35.0" stroke-width="8.53"/><path class="g" d="M110.0 -35.0 L122.0 -43.9" stroke-width="5.97"/><path class="g" d="M110.0 -35.0 L105.7 -49.4" stroke-width="5.97"/></g></g><g class="m m-zdziwiona"><g class="ra-l"><path class="g" d="M-72.0 -5.0 C-100.0 -50.0 -100.0 -50.0 -95.0 -85.0" stroke-width="8.53"/><path class="g" d="M-95.0 -85.0 L-84.7 -95.9" stroke-width="5.97"/><path class="g" d="M-95.0 -85.0 L-101.8 -98.4" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 -5.0 C100.0 -50.0 100.0 -50.0 95.0 -85.0" stroke-width="8.53"/><path class="g" d="M95.0 -85.0 L101.8 -98.4" stroke-width="5.97"/><path class="g" d="M95.0 -85.0 L84.7 -95.9" stroke-width="5.97"/></g></g><g class="m m-ostrzegajaca"><g class="ra-l"><path class="g" d="M-72.0 10.0 C-100.0 30.0 -100.0 30.0 -110.0 55.0" stroke-width="8.53"/><path class="g" d="M-110.0 55.0 L-122.6 63.2" stroke-width="5.97"/><path class="g" d="M-110.0 55.0 L-106.6 69.6" stroke-width="5.97"/></g><g class="ra-p"><path class="g" d="M72.0 -5.0 C105.0 -20.0 100.0 -60.0 100.0 -95.0" stroke-width="8.53"/><g class="palec"><path class="g" d="M100.0 -95.0 L100.0 -122.0" stroke-width="7.67"/><path class="g" d="M100.0 -95.0 L114.0 -107.0" stroke-width="6.39"/></g></g></g><ellipse class="soma" cx="0" cy="0" rx="80" ry="78" stroke-width="6.39"/><g class="m m-neutralna twarz"><g class="oczy"><g class="zr"><circle class="tf" cx="-32.0" cy="-10.0" r="10.0"/><circle class="bf" cx="-28.5" cy="-14.0" r="3.0"/><circle class="tf" cx="32.0" cy="-10.0" r="10.0"/><circle class="bf" cx="35.5" cy="-14.0" r="3.0"/></g></g><path class="t" d="M-20.0 22.0 C-8.0 32.0 8.0 32.0 20.0 22.0" stroke-width="6.82"/></g><g class="m m-zadowolona twarz"><path class="t" d="M-45.0 -10.0 A13.0 13.0 0 0 1 -19.0 -10.0" stroke-width="7.67"/><path class="t" d="M19.0 -10.0 A13.0 13.0 0 0 1 45.0 -10.0" stroke-width="7.67"/><path class="t" d="M-28.0 20.0 C-12.0 45.0 12.0 45.0 28.0 20.0" stroke-width="7.67"/></g><g class="m m-zdziwiona twarz"><g class="oczy"><circle class="bialko" cx="-32.0" cy="-10.0" r="15.0" stroke-width="5.12"/><g class="zr"><circle class="tf" cx="-32.0" cy="-10.0" r="7.0"/></g><circle class="bialko" cx="32.0" cy="-10.0" r="15.0" stroke-width="5.12"/><g class="zr"><circle class="tf" cx="32.0" cy="-10.0" r="7.0"/></g></g><g class="brew"><path class="t" d="M-47.0 -37.0 A16.0 16.0 0 0 1 -16.9 -37.0" stroke-width="5.97"/></g><g class="brew"><path class="t" d="M17.0 -37.0 A16.0 16.0 0 0 1 47.1 -37.0" stroke-width="5.97"/></g><ellipse class="tf usta-o" cx="0" cy="28" rx="9" ry="12"/></g><g class="m m-ostrzegajaca twarz"><g class="oczy"><circle class="tf" cx="-32.0" cy="-10.0" r="9.0"/><circle class="tf" cx="32.0" cy="-10.0" r="9.0"/></g><path class="t" d="M-49.0 -35.0 L-18.0 -25.0" stroke-width="7.67"/><path class="t" d="M49.0 -35.0 L18.0 -25.0" stroke-width="7.67"/><path class="t" d="M-20.0 28.0 L20.0 28.0" stroke-width="7.67"/></g></g></svg></div><p class="lead">Ćwiczenia pomagają zrozumieć wykład 2. Nie są obowiązkowe. Na początku są te, które dotyczą najważniejszych tematów. Dopisek „poza wykładem” oznacza, że ćwiczenie wykracza poza materiał z wykładu. Działają w przeglądarce, także bez internetu. Twoje odpowiedzi w niej zostają, chyba że prowadzący włączy tryb grupowy.</p></div>
   <div class="material">
     <a href="#mapa"><svg aria-hidden="true"><use href="#i-mapa"/></svg><span><b>Mapa pojęć</b> <small>Co z czym się łączy, z wersją do uzupełnienia</small></span></a>
     <a href="skrypt/w02.html"><svg aria-hidden="true"><use href="#i-ksiazka"/></svg><span><b>Podręcznik, rozdział 2</b> <small>Tekst do czytania, zadania z odpowiedziami</small></span></a>
   </div>
   <div class="grid2">
-    <a class="tile" href="#entropia"><span class="num">1</span><h3>Piaskownica entropii</h3><p>Zmieniaj prawdopodobieństwa i patrz, jak zmienia się informacja własna komunikatów i entropia źródła.</p><div class="meta">ok. 5 min · slajdy „Informacja własna” do „Moneta niesymetryczna”</div></a>
-    <a class="tile" href="#hick" data-lista=": zmierz swój czas reakcji"><span class="num">2</span><h3>Prawo Hicka–Hymana</h3><p>Zmierz własny czas reakcji przy 1, 2, 4 i 8 bodźcach i sprawdź, czy rośnie liniowo z entropią.</p><div class="meta">ok. 5 min · najlepiej na komputerze z klawiaturą · slajd „Entropia w głowie”</div></a>
+    <a class="tile jedno" href="#kody"><span class="num">1</span><span class="jt">Jeśli zrobisz tylko jedno, zrób to</span><h3>Huffman i Shannon–Fano krok po kroku</h3><p>Zbuduj kod samodzielnie: łącz najlżejsze drzewa albo tnij posortowaną listę. Porównaj wyniki z entropią.</p><div class="meta">ok. 10 min · slajdy od „Metody Shannona–Fano” do „ABRAKADABRA”</div></a>
+    <a class="tile" href="#entropia"><span class="num">2</span><h3>Piaskownica entropii</h3><p>Zmieniaj prawdopodobieństwa i patrz, jak zmienia się informacja własna komunikatów i entropia źródła.</p><div class="meta">ok. 5 min · slajdy „Informacja własna” do „Moneta niesymetryczna”</div></a>
     <a class="tile" href="#pracownia"><span class="num">3</span><h3>Pracownia kodów</h3><p>Wymyśl własny kod. Strona sprawdzi, czy jest prefiksowy i jednoznaczny, policzy sumę Krafta, L i redundancję i pokaże wszystkie odczytania ciągu.</p><div class="meta">ok. 6 min · slajdy od „Kodu i średniej długości” do „Kontrprzykładu”</div></a>
     <a class="tile" href="#litera" data-lista=" (gra Shannona)"><span class="num">4</span><h3>Zgadnij następną literę</h3><p>Gra Shannona: zgaduj kolejne znaki ukrytego zdania. Z liczby prób oszacujesz, ile bitów niesie jedna litera polskiego tekstu, i porównasz się z maszyną.</p><div class="meta">ok. 7 min · slajdy „Entropia źródła” i „Redundancja”</div></a>
     <a class="tile" href="#szum"><span class="num">5</span><h3>Szum i pożądana redundancja</h3><p>Wyślij wiadomość przez zaszumiony kanał. Porównaj: bez zabezpieczeń, bit parzystości, potrójne powtórzenie i kod Hamminga.</p><div class="meta">ok. 6 min · slajd „Redundancja”</div></a>
     <a class="tile" href="#dna"><span class="num">6</span><h3>Kod genetyczny: DNA → białko</h3><p>Kod blokowy z natury: 64 kodony na 21 znaczeń. Zamieniaj, wstawiaj i usuwaj litery i zobacz, kiedy redundancja chroni białko, a kiedy przesunięcie ramki niszczy wszystko.</p><div class="meta">ok. 6 min · slajd „Przykład z biologii: kod genetyczny”</div></a>
-    <a class="tile jedno" href="#kody"><span class="num">7</span><span class="jt">Jeśli zrobisz tylko jedno, zrób to</span><h3>Huffman i Shannon–Fano krok po kroku</h3><p>Zbuduj kod samodzielnie: łącz najlżejsze drzewa albo tnij posortowaną listę. Porównaj wyniki z entropią.</p><div class="meta">ok. 10 min · slajdy od „Metody Shannona–Fano” do „ABRAKADABRA”</div></a>
-    <a class="tile" href="#glos" data-lista=" Entropia dźwięku i zapis bez strat"><span class="num">8</span><h3>Ile bitów ma Twój głos?</h3><p>Nagraj głos albo użyj gotowej melodii i szumu. Zmierz entropię próbek i różnic między nimi i sprawdź, dlaczego nagranie da się skrócić bez strat.</p><div class="meta">ok. 7 min · poza wykładem · działa też bez mikrofonu · podręcznik: „Droga piosenki: ile bitów ma piosenka?”</div></a>
-    <a class="tile" href="#stratne" data-lista=": maskowanie i mały koder jak w MP3"><span class="num">9</span><h3>Kodowanie stratne</h3><p>Poza wykładem. Głośny dźwięk zasłania cichy, a MP3 na tym oszczędza. Zmierz maskowanie na sobie i porównaj zapis, który zna Twoje ucho, z takim, który go nie zna.</p><div class="meta">ok. 8 min · działa też bez mikrofonu · podręcznik: „Kompresja w praktyce: bezstratna i stratna”</div></a>
-    <a class="tile" href="#wiadomosc" data-lista=": bity jako tony, trzask i kod Hamminga"><span class="num">10</span><h3>Wiadomość dźwiękiem</h3><p>Poza wykładem. Wyślij tekst z telefonu na telefon samymi tonami. Szum, pogłos i trzask psują bity, a kod Hamminga je naprawia.</p><div class="meta">ok. 8 min · działa też bez mikrofonu, najciekawiej na dwóch urządzeniach</div></a>
-    <a class="tile" href="#model" data-lista=": przewidywanie w bitach i nauka na pamięć"><span class="num">11</span><h3>Mały model językowy</h3><p>Poza wykładem. Przewiduj litery i mów, na ile masz pewność, a potem porównaj się w bitach z modelem. Zobacz, co model pisze i kiedy uczy się na pamięć.</p><div class="meta">ok. 10 min · podręcznik: „Model językowy, czyli zgadywanie dalszego ciągu”</div></a>
-    <a class="tile" href="#fitts" data-lista=": zmierz swoją rękę i popraw ekran"><span class="num">12</span><h3>Prawo Fittsa</h3><p>Poza wykładem. Zmierz, ile czasu kosztuje Cię jeden bit ruchu, a potem popraw źle zaprojektowany ekran i sprawdź, ile zyskasz.</p><div class="meta">ok. 8 min · podręcznik: „Prawo Fittsa, czyli ile bitów ma trafienie w przycisk”</div></a>
+    <a class="tile" href="#hick" data-lista=": zmierz swój czas reakcji"><span class="num">7</span><h3>Prawo Hicka–Hymana</h3><p>Zmierz własny czas reakcji przy 1, 2, 4 i 8 bodźcach i sprawdź, czy rośnie liniowo z entropią.</p><div class="meta">ok. 5 min · najlepiej na komputerze z klawiaturą · slajd „Entropia w głowie”</div></a>
+    <a class="tile" href="#model" data-lista=": przewidywanie w bitach i nauka na pamięć"><span class="num">8</span><h3>Mały model językowy</h3><p>Poza wykładem. Przewiduj litery i mów, na ile masz pewność, a potem porównaj się w bitach z modelem. Zobacz, co model pisze i kiedy uczy się na pamięć.</p><div class="meta">ok. 10 min · podręcznik: „Model językowy, czyli zgadywanie dalszego ciągu”</div></a>
+    <a class="tile" href="#glos" data-lista=" Entropia dźwięku i zapis bez strat"><span class="num">9</span><h3>Ile bitów ma Twój głos?</h3><p>Nagraj głos albo użyj gotowej melodii i szumu. Zmierz entropię próbek i różnic między nimi i sprawdź, dlaczego nagranie da się skrócić bez strat.</p><div class="meta">ok. 7 min · poza wykładem · działa też bez mikrofonu · podręcznik: „Droga piosenki: ile bitów ma piosenka?”</div></a>
+    <a class="tile" href="#stratne" data-lista=": maskowanie i mały koder jak w MP3"><span class="num">10</span><h3>Kodowanie stratne</h3><p>Poza wykładem. Głośny dźwięk zasłania cichy, a MP3 na tym oszczędza. Zmierz maskowanie na sobie i porównaj zapis, który zna Twoje ucho, z takim, który go nie zna.</p><div class="meta">ok. 8 min · działa też bez mikrofonu · podręcznik: „Kompresja w praktyce: bezstratna i stratna”</div></a>
+    <a class="tile" href="#fitts" data-lista=": zmierz swoją rękę i popraw ekran"><span class="num">11</span><h3>Prawo Fittsa</h3><p>Poza wykładem. Zmierz, ile czasu kosztuje Cię jeden bit ruchu, a potem popraw źle zaprojektowany ekran i sprawdź, ile zyskasz.</p><div class="meta">ok. 8 min · podręcznik: „Prawo Fittsa, czyli ile bitów ma trafienie w przycisk”</div></a>
+    <a class="tile" href="#wiadomosc" data-lista=": bity jako tony, trzask i kod Hamminga"><span class="num">12</span><h3>Wiadomość dźwiękiem</h3><p>Poza wykładem. Wyślij tekst z telefonu na telefon samymi tonami. Szum, pogłos i trzask psują bity, a kod Hamminga je naprawia.</p><div class="meta">ok. 8 min · działa też bez mikrofonu, najciekawiej na dwóch urządzeniach</div></a>
   </div>
 </section>
 
@@ -761,9 +761,9 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 </section>
 
 
-<!-- ═══════════════════ 1. ENTROPIA ═══════════════════ -->
+<!-- ═══════════════════ ENTROPIA ═══════════════════ -->
 <section id="v-entropia" hidden>
-  <h2>1. Piaskownica entropii</h2>
+  <h2>2. Piaskownica entropii</h2>
   <p class="lead">Źródło nadaje komunikaty A, B, C… z różnymi prawdopodobieństwami. Przesuwaj suwaki (strona sama dba, żeby prawdopodobieństwa sumowały się do 1) i obserwuj informację własną <span class="mono">I(p) = log₂ 1/p</span> każdego komunikatu oraz entropię <span class="mono">H = Σ p·I(p)</span>.</p>
   <aside class="pulapka" aria-label="Pułapka"><div><p class="pul-tyt">Pułapka! <span>czego entropia nie mierzy</span></p><p>Większa entropia nie oznacza bardziej wiarygodnego źródła. Entropia mierzy nieprzewidywalność, a nie prawdziwość.</p><p class="pul-zr">Wykład 2, slajd 15</p></div></aside>
   <div class="todo">
@@ -842,9 +842,9 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
   <p class="src">C. E. Shannon, <em>A Mathematical Theory of Communication</em>, Bell Syst. Tech. J. 27 (1948), §6.</p>
 </section>
 
-<!-- ═══════════════════ 2. KODY ═══════════════════ -->
+<!-- ═══════════════════ KODY ═══════════════════ -->
 <section id="v-kody" hidden>
-  <h2>7. Huffman i Shannon–Fano krok po kroku</h2>
+  <h2>1. Huffman i Shannon–Fano krok po kroku</h2>
   <p class="lead">Zbuduj kod prefiksowy dwiema metodami. Huffman łączy od dołu dwa najlżejsze drzewa. Shannon–Fano dzieli od góry posortowaną listę na dwie części o możliwie równych sumach.</p>
   <aside class="pulapka" aria-label="Pułapka"><div><p class="pul-tyt">Pułapka! <span>Huffman to „najlepsza kompresja”</span></p><p>Huffman jest optymalny tylko w swojej klasie: kod prefiksowy, każdy symbol osobno, znane prawdopodobieństwa.</p><p class="pul-zr">Wykład 2, slajd 33</p></div></aside>
   <div class="todo">
@@ -913,7 +913,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
   <p class="src">D. A. Huffman, <em>A Method for the Construction of Minimum-Redundancy Codes</em>, Proc. IRE 40(9), 1952, s. 1098–1101; metoda Fano za: C. E. Shannon 1948, §9.</p>
 </section>
 
-<!-- ═══════════════════ 3. PRACOWNIA KODÓW ═══════════════════ -->
+<!-- ═══════════════════ PRACOWNIA KODÓW ═══════════════════ -->
 <section id="v-pracownia" hidden>
   <h2>3. Pracownia kodów</h2>
   <p class="lead">Wpisz słowa kodowe (z zer i jedynek) dla każdego symbolu. Strona na bieżąco sprawdza, czy kod jest prefiksowy (warunek Fano) i czy da się go jednoznacznie odczytać, liczy sumę Krafta, średnią długość L i redundancję R.</p>
@@ -988,7 +988,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
   <p class="src">Test jednoznaczności: algorytm Sardinasa–Pattersona (1953), bez dowodu. Nierówność Krafta–McMillana: Kraft 1949, McMillan 1956; zob. też C. E. Shannon 1948, §9.</p>
 </section>
 
-<!-- ═══════════════════ 4. SZUM I REDUNDANCJA ═══════════════════ -->
+<!-- ═══════════════════ SZUM I REDUNDANCJA ═══════════════════ -->
 <section id="v-szum" hidden>
   <h2>5. Szum i pożądana redundancja</h2>
   <p class="lead">Kompresja usuwa redundancję. Tutaj dodajemy ją celowo: wysyłamy dodatkowe bity, żeby odbiorca mógł wykryć albo nawet poprawić przekłamania. Kliknij dowolny bit w kanale, żeby go przekłamać.</p>
@@ -1047,9 +1047,9 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
   <p class="src">R. W. Hamming, <em>Error Detecting and Error Correcting Codes</em>, Bell System Technical Journal 29(2), 1950, s. 147–160.</p>
 </section>
 
-<!-- ═══════════════════ 3. HICK–HYMAN ═══════════════════ -->
+<!-- ═══════════════════ HICK–HYMAN ═══════════════════ -->
 <section id="v-hick" hidden>
-  <h2>2. Prawo Hicka–Hymana</h2>
+  <h2>7. Prawo Hicka–Hymana</h2>
   <p class="lead">Czas reakcji z wyborem rośnie wraz z entropią zbioru bodźców. Zmierz to na sobie: gdy zapali się światło, naciśnij odpowiadający mu klawisz tak szybko, jak potrafisz, starając się nie pomylić.</p>
   <p class="note" id="hDevice" hidden>Na telefonie pomiar jest mniej dokładny: ekran dotykowy dodaje własne opóźnienia. Jeśli możesz, użyj komputera z klawiaturą.</p>
 
@@ -1111,7 +1111,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
   <p class="src">W. E. Hick, <em>On the Rate of Gain of Information</em>, Q. J. Exp. Psychol. 4(1), 1952, s. 11–26; R. Hyman, <em>Stimulus Information as a Determinant of Reaction Time</em>, J. Exp. Psychol. 45(3), 1953, s. 188–196.</p>
 </section>
 
-<!-- ═══════════════════ 4. NASTĘPNA LITERA ═══════════════════ -->
+<!-- ═══════════════════ NASTĘPNA LITERA ═══════════════════ -->
 <section id="v-litera" hidden>
   <h2>4. Zgadnij następną literę</h2>
   <p class="lead">Ile informacji niesie jedna litera polskiego tekstu? Claude Shannon zmierzył to w 1951 r. grą: ktoś zgaduje kolejne znaki ukrytego tekstu, a ktoś inny zapisuje, za którym razem padła trafna odpowiedź. Zagraj. Tekst ma tylko małe litery i spacje, bez interpunkcji, czyli 33 możliwe znaki.</p>
@@ -1191,7 +1191,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
   <p class="src">C. E. Shannon, <em>Prediction and Entropy of Printed English</em>, Bell System Technical Journal 30(1), 1951, s. 50–64. Maszyna uczy się na ok. 10 tys. znaków tekstów napisanych na potrzeby tej strony. Teksty do zgadywania nie należą do tego zbioru.</p>
 </section>
 
-<!-- ═══════════════════ 6. KOD GENETYCZNY ═══════════════════ -->
+<!-- ═══════════════════ KOD GENETYCZNY ═══════════════════ -->
 <section id="v-dna" hidden>
   <h2>6. Kod genetyczny: DNA → białko</h2>
   <p class="lead">Kod genetyczny to kod blokowy: każde słowo (kodon) ma 3 litery z alfabetu A, C, G, T. Daje to 64 słowa na 21 znaczeń: 20 aminokwasów i sygnał „stop”. Wybierz sekwencję, a potem ją uszkodź: kliknij literę, żeby ją zamienić, wstawić przed nią nową albo ją usunąć.</p>
@@ -1271,9 +1271,9 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
   <p class="src">F. H. C. Crick, J. S. Griffith, L. E. Orgel, <em>Codes Without Commas</em>, PNAS 43(5), 1957, s. 416–421; M. W. Nirenberg, J. H. Matthaei, PNAS 47(10), 1961, s. 1588–1602; F. H. C. Crick, L. Barnett, S. Brenner, R. J. Watts-Tobin, <em>General Nature of the Genetic Code for Proteins</em>, Nature 192, 1961, s. 1227–1232. Sekwencje przykładowe są wymyślone.</p>
 </section>
 
-<!-- ═══════════════════ 8. ILE BITÓW MA TWÓJ GŁOS ═══════════════════ -->
+<!-- ═══════════════════ ILE BITÓW MA TWÓJ GŁOS ═══════════════════ -->
 <section id="v-glos" hidden>
-  <h2>8. Ile bitów ma Twój głos? <span class="small muted">(poza wykładem)</span></h2>
+  <h2>9. Ile bitów ma Twój głos? <span class="small muted">(poza wykładem)</span></h2>
   <p class="lead">Każda próbka dźwięku zajmuje 16 bitów. Czy tyle naprawdę potrzeba? Zmierz entropię melodii, szumu albo własnego głosu i zobacz, jak nagranie skrócić bez utraty choćby jednego bitu.</p>
   <div class="todo">
     <h3>Co zrobić</h3>
@@ -1340,7 +1340,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 </section>
 
 <section id="v-stratne" hidden>
-  <h2>9. Kodowanie stratne: czego ucho nie usłyszy <span class="small muted">(poza wykładem)</span></h2>
+  <h2>10. Kodowanie stratne: czego ucho nie usłyszy <span class="small muted">(poza wykładem)</span></h2>
   <p class="lead">Zapis bez strat skraca nagranie najwyżej kilka razy. MP3 i podobne formaty potrafią dziesięć razy, bo wyrzucają część dźwięku. Sztuka polega na tym, żeby wyrzucić to, czego i tak nie słychać.</p>
   <div class="todo">
     <h3>Co zrobić</h3>
@@ -1366,7 +1366,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
   <div class="card">
     <h3>B. Mały koder</h3>
     <div class="row"><div class="seg" id="stZr" role="group" aria-label="Nagranie"><button type="button" data-z="melodia" aria-pressed="true">Melodia z perkusją</button><button type="button" data-z="glos" aria-pressed="false">Twój głos</button></div></div>
-    <p class="small" id="stBrak" hidden>Najpierw nagraj głos w ćwiczeniu <a href="#glos">8. Bity głosu</a> i wróć tutaj.</p>
+    <p class="small" id="stBrak" hidden>Najpierw nagraj głos w ćwiczeniu <a href="#glos">„Ile bitów ma Twój głos?”</a> i wróć tutaj.</p>
     <div class="row"><span class="small muted" id="stKL">Kilobitów na sekundę</span><div class="seg" id="stK" role="group" aria-labelledby="stKL"><button type="button" data-k="24" aria-pressed="false">24</button><button type="button" data-k="40" aria-pressed="false">40</button><button type="button" data-k="64" aria-pressed="true">64</button><button type="button" data-k="128" aria-pressed="false">128</button></div></div>
     <div class="row"><div class="seg" id="stM" role="group" aria-label="Sposób zaokrąglania"><button type="button" data-m="1" aria-pressed="true">Z modelem słuchu</button><button type="button" data-m="0" aria-pressed="false">Bez modelu</button></div></div>
     <p class="small" id="stMO"></p>
@@ -1406,7 +1406,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 </section>
 
 <section id="v-wiadomosc" hidden>
-  <h2>10. Wiadomość dźwiękiem <span class="small muted">(poza wykładem)</span></h2>
+  <h2>12. Wiadomość dźwiękiem <span class="small muted">(poza wykładem)</span></h2>
   <p class="lead">Telefon może przekazać wiadomość samym głośnikiem: każdy bit to krótki ton, niższy dla zera i wyższy dla jedynki. Drugi telefon słucha i odczytuje bity. Po drodze czekają szum, pogłos i trzaśnięcie drzwiami, a pomaga kod Hamminga.</p>
   <div class="todo">
     <h3>Co zrobić</h3>
@@ -1478,14 +1478,14 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
       </li>
     </ol>
   </div>
-  <p class="src">R. W. Hamming, Error Detecting and Error Correcting Codes, Bell System Technical Journal 29(2), 1950, s. 147–160; R. M. Warren, Perceptual Restoration of Missing Speech Sounds, Science 167(3917), 1970, s. 392–393; C. Coupé i in., Different languages, similar encoding efficiency, Science Advances 5(9), 2019, eaaw2594. Zob. też ćwiczenie <a href="#szum">5. Szum i pożądana redundancja</a>.</p>
+  <p class="src">R. W. Hamming, Error Detecting and Error Correcting Codes, Bell System Technical Journal 29(2), 1950, s. 147–160; R. M. Warren, Perceptual Restoration of Missing Speech Sounds, Science 167(3917), 1970, s. 392–393; C. Coupé i in., Different languages, similar encoding efficiency, Science Advances 5(9), 2019, eaaw2594. Zob. też ćwiczenie <a href="#szum">„Szum i pożądana redundancja”</a>.</p>
 </section>
 
 
 
 <!-- ═══════════════════ MAŁY MODEL JĘZYKOWY ═══════════════════ -->
 <section id="v-model" hidden>
-  <h2>11. Mały model językowy (poza wykładem)</h2>
+  <h2>8. Mały model językowy (poza wykładem)</h2>
   <p class="lead">Model językowy rozdziela szanse między możliwe dalsze ciągi, a płaci w bitach za zaskoczenie. Zagraj według tych samych zasad, a potem zajrzyj modelowi do środka: niech coś napisze i niech nauczy się czegoś na pamięć.</p>
 
   <div class="todo">
@@ -1562,7 +1562,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 
 <!-- ═══════════════════ PRAWO FITTSA ═══════════════════ -->
 <section id="v-fitts" hidden>
-  <h2>12. Prawo Fittsa (poza wykładem)</h2>
+  <h2>11. Prawo Fittsa (poza wykładem)</h2>
   <p class="lead">Ile czasu zajmuje trafienie w przycisk? Zmierz to na sobie, narysuj swoją prostą, a potem popraw źle zaprojektowany ekran i sprawdź, ile zyskasz.</p>
 
   <div class="todo">
@@ -1637,7 +1637,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
 <!-- ═══════════════════ USTAWIENIA PROWADZĄCEGO ═══════════════════ -->
 <section id="v-ustawienia" hidden>
   <h2>Dla prowadzącego: wspólne wyniki grupy</h2>
-  <p class="lead">Ćwiczenia 2 (prawo Hicka–Hymana) i 4 (następna litera) mogą wysyłać anonimowe wyniki do Formularza Google i rysować wykres całej sali. Możesz użyć tego samego formularza i arkusza co w wykładzie 1; zmień tylko nazwę sesji. Bez tej konfiguracji strona działa samodzielnie i nie wysyła wyników.</p>
+  <p class="lead">Ćwiczenia „Prawo Hicka–Hymana” i „Zgadnij następną literę” mogą wysyłać anonimowe wyniki do Formularza Google i rysować wykres całej sali. Możesz użyć tego samego formularza i arkusza co w wykładzie 1; zmień tylko nazwę sesji. Bez tej konfiguracji strona działa samodzielnie i nie wysyła wyników.</p>
 
   <div class="card">
     <h3>Jednorazowe przygotowanie (ok. 10 min)</h3>
