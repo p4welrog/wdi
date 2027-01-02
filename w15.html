@@ -459,7 +459,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
       <span class="seg" id="mpTryb" role="group" aria-label="Tryb mapy"><button type="button" data-w="poznaj" aria-pressed="true">Poznaj</button><button type="button" data-w="uzupelnij" aria-pressed="false">Uzupełnij</button></span>
     </div>
     <div class="mpleg"><span class="muted">Na telefonie przesuń mapę w bok.</span></div>
-    <div class="scroll-x" data-srodek><svg class="mp" id="mpSvg" viewBox="0 0 1000 670" role="group" aria-label="Mapa pojęć rozdziału 15 podręcznika. Pojęcia są przyciskami; ta sama treść jest też poniżej jako lista zdań."></svg></div>
+    <div class="scroll-x" data-srodek><svg class="mp" id="mpSvg" viewBox="0 0 1000 790" role="group" aria-label="Mapa pojęć rozdziału 15 podręcznika. Pojęcia są przyciskami; ta sama treść jest też poniżej jako lista zdań."></svg></div>
     <div id="mpUzup" hidden>
       <p class="small">W 6 pustych polach brakuje pojęć. Odczytaj je z podpisanych strzałek i wpisz poniżej. Pisownia i polskie znaki nie muszą być idealne.</p>
       <div class="mppola" id="mpPola"></div>
@@ -484,7 +484,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
     <h3>Do przemyślenia</h3>
     <ol>
       <li>Które zabezpieczenia z mapy działają także wtedy, gdy człowiek się pomyli, a które wymagają jego czujności?</li>
-      <li>Dwa pojęcia mają najwięcej połączeń. Które? Co to mówi o tym rozdziale?</li>
+      <li>Które pojęcie ma najwięcej połączeń, a które jest drugie? Co to mówi o tym rozdziale?</li>
       <li>Zrób własną mapę na kartce z pamięci, a dopiero potem porównaj ją z tą. Czego zabrakło, a co masz ponad nią?</li>
     </ol>
   </div>
@@ -500,9 +500,9 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
   <div class="todo">
     <h3>Co zrobić</h3>
     <ol>
-      <li>Zacznij od ośmiu losowych małych liter i szybkiej funkcji. Wytypuj czas i naciśnij „Sprawdź”. Potem zmień tylko funkcję.</li>
-      <li>Znajdź najkrótsze hasło z małych liter, które wytrzyma ponad 1000 lat przy szybkiej funkcji i jednej karcie.</li>
-      <li>Wybierz hasło wymyślone przez człowieka. Czy powolna funkcja je uratuje?</li>
+      <li>Ustaw dziesięć wylosowanych małych liter i szybką funkcję. W tabeli 15.4 jest wynik dla ośmiu. Oszacuj, ile zmienią dwie litery, wytypuj czas i naciśnij „Sprawdź”. Potem zmień tylko funkcję.</li>
+      <li>Znajdź najkrótsze hasło z małych liter, które wytrzyma średnio ponad rok przy szybkiej funkcji i jednej karcie.</li>
+      <li>Wybierz hasło wymyślone przez człowieka. Czy przy którymkolwiek ustawieniu wytrzyma minutę?</li>
     </ol>
   </div>
   <div class="card">
@@ -523,11 +523,20 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
     <p class="hswyn" id="hsWyn"></p>
     <div class="hsos" id="hsOs" aria-hidden="true"><div class="tor"><i></i></div></div>
     <p class="small muted">Na tej osi równe odległości oznaczają równe mnożenie. Dlatego każda kolejna litera przesuwa pasek o tyle samo. Przy czasach krótszych niż milionowa część sekundy pasek stoi na początku.</p>
+    <p class="small" id="hsRach"></p>
     <p class="small" id="hsOpis"></p>
   </div>
   <div class="card">
     <h3>Cała baza naraz: po co sól?</h3>
     <p>Atakujący sprawdza 1000 najpopularniejszych haseł na wszystkich kontach. Funkcja jest powolna, karta jedna. Prawdziwy bcrypt zawsze dodaje sól. Tu możesz ją wyłączyć, żeby zobaczyć, co daje.</p>
+    <div class="ctrl"><span id="hsPrzLab">Najpierw przewidź. W bazie jest milion kont. Ile razy więcej pracy będzie miał atakujący, gdy każde konto dostanie własną sól?</span>
+      <div class="seg" id="hsPrzew" role="group" aria-labelledby="hsPrzLab">
+        <button type="button" data-w="1" aria-pressed="false">tyle samo</button>
+        <button type="button" data-w="1000" aria-pressed="false">1000 razy</button>
+        <button type="button" data-w="1000000" aria-pressed="false">milion razy</button>
+      </div></div>
+    <p class="fbline" id="hsPrzFb" role="status"></p>
+    <div id="hsSolBox" hidden>
     <div class="ctrl"><label for="hsKont" class="small muted">Kont w bazie: <b id="hsKontv"></b></label><input type="range" id="hsKont" min="0" max="7" step="1" value="6"></div>
     <div class="ctrl"><span class="small muted" id="hsSolLab">Sól:</span>
       <div class="seg" id="hsSol" role="group" aria-labelledby="hsSolLab">
@@ -536,6 +545,7 @@ svg.mp .et.akt { fill: var(--accent); font-weight: 600; }
       </div></div>
     <p class="hswyn" id="hsSolW" role="status"></p>
     <p class="small" id="hsSolO"></p>
+    </div>
   </div>
   <div class="think">
     <h3>Do przemyślenia</h3>
@@ -698,18 +708,29 @@ const Haslo = (() => {
   let typ = null, sol = 'nie';
   const stan = () => ({ j: $('#hsJak').value, n: +$('#hsDl').value, z: ZAP.find((x) => x[0] === $('#hsZap').value), k: +$('#hsKart').value });
   function czysc() { typ = null; for (const b of $$('#hsTyp button')) b.setAttribute('aria-pressed', 'false'); czyscWynik(); }
-  function czyscWynik() { $('#hsFb').className = 'fbline'; for (const i of ['#hsFb', '#hsWyn', '#hsOpis']) $(i).textContent = ''; $('#hsOs i').style.width = 0; }
+  function czyscWynik() { $('#hsFb').className = 'fbline'; for (const i of ['#hsFb', '#hsWyn', '#hsRach', '#hsOpis']) $(i).textContent = ''; $('#hsOs i').style.width = 0; }
   function opisz() {
     const { j, n } = stan(), J = JAK.find((x) => x[0] === j), cz = j === 'czlowiek';
     $('#hsDlW').hidden = cz; $('#hsDlv').textContent = j === 'slowa' ? `${n} ${odm(n, 'słowo', 'słowa', 'słów')}` : `${n} ${odm(n, 'znak', 'znaki', 'znaków')}`;
     $('#hsPrz').textContent = cz ? 'Długości nie wybierasz, bo tu nie ona decyduje. Zakładamy ok. 20 bitów, tyle wyszło w badaniu haseł z Yahoo.'
       : `Możliwości: ${J[2].toLocaleString('pl-PL')}${String(n).replace(/\d/g, (d) => '⁰¹²³⁴⁵⁶⁷⁸⁹'[d])}, czyli ${bity(j, n).toLocaleString('pl-PL', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} bitu.`;
   }
+  /* Skąd wynik: ile możliwości i jak szybko karta je sprawdza */
+  const WYK = (n) => String(n).replace(/\d/g, (d) => '⁰¹²³⁴⁵⁶⁷⁸⁹'[d]);
+  function duza(x) {
+    for (const [m, a, b, c] of [[1e18, 'trylion', 'tryliony', 'trylionów'], [1e15, 'biliard', 'biliardy', 'biliardów'], [1e12, 'bilion', 'biliony', 'bilionów'], [1e9, 'miliard', 'miliardy', 'miliardów'], [1e6, 'milion', 'miliony', 'milionów'], [1e3, 'tysiąc', 'tysiące', 'tysięcy']]) if (x >= m && x < 1e21) {
+      const y = +(x / m).toPrecision(3); return `${y.toLocaleString('pl-PL')} ${Number.isInteger(y) ? odm(y, a, b, c) : a === 'tysiąc' ? 'tysiąca' : a + 'a'}`;
+    }
+    const e = Math.floor(Math.log10(x)); return x < 1000 ? L(x) : `${(x / 10 ** e).toLocaleString('pl-PL', { maximumFractionDigits: 1 })} · 10${WYK(e)}`;
+  }
+  const rachunek = (j, n, v, k) => `Skąd to wiadomo: ${j === 'czlowiek' ? '20 bitów to 2²⁰' : JAK.find((x) => x[0] === j)[2].toLocaleString('pl-PL') + WYK(n)}, czyli ${j === 'slowa' && n === 1 ? '7776' : 'ok. ' + duza(2 ** bity(j, n))} możliwości. ${j === 'czlowiek' ? 'Liczymy, że trzeba sprawdzić połowę z nich' : 'Średnio trzeba sprawdzić połowę z nich'}, a ${k === 1 ? 'karta sprawdza' : k === 1000 ? 'tysiąc kart sprawdza razem' : 'milion kart sprawdza razem'} ok. ${duza(v * k)} haseł na sekundę.`;
   function pokaz() {
     const { j, n, z, k } = stan(), b = bity(j, n), s = czas(b, z[2], k), kl = klasa(s), f = $('#hsFb');
-    f.className = 'fbline ' + (typ === null ? '' : +typ === kl ? 'dobrze' : 'zle');
-    f.textContent = typ === null ? '' : +typ === kl ? 'Dobry typ!' : +typ < kl ? 'Wytrzyma dłużej, niż przypuszczasz.' : 'Padnie szybciej, niż przypuszczasz.';
+    if (typ === null) { czyscWynik(); f.textContent = 'Najpierw wytypuj czas, potem sprawdź.'; return; }
+    f.className = 'fbline ' + (+typ === kl ? 'dobrze' : 'zle');
+    f.textContent = +typ === kl ? 'Dobry typ!' : +typ < kl ? 'Wytrzyma dłużej, niż przypuszczasz.' : 'Padnie szybciej, niż przypuszczasz.';
     $('#hsWyn').textContent = z[2] === Infinity ? 'Nie trzeba zgadywać' : j === 'czlowiek' ? `Mniej więcej połowa takich haseł: ${slownie(s)}` : `Średnio ${slownie(s)}`; $('#hsOs i').style.width = poz(s) + '%';
+    $('#hsRach').textContent = z[2] === Infinity ? '' : rachunek(j, n, z[2], k);
     $('#hsOpis').textContent = z[2] === Infinity ? 'Hasło leży w bazie i można je przeczytać. Długość i losowość nie mają tu znaczenia.'
       : j === 'czlowiek' ? 'Atakujący zaczyna od najpopularniejszych haseł. Powolna funkcja kupuje sekundy, a nie lata.'
       : kl === 3 ? 'To średnia. Połowa haseł tego rodzaju padnie wcześniej, ale przy takiej liczbie nie ma to praktycznego znaczenia.'
@@ -726,6 +747,12 @@ const Haslo = (() => {
     $('#hsJak').addEventListener('input', () => { const J = JAK.find((x) => x[0] === $('#hsJak').value); if (J[2]) { const d = $('#hsDl'); d.min = J[3]; d.max = J[4]; d.value = J[5]; } });
     for (const i of ['#hsJak', '#hsDl', '#hsZap', '#hsKart']) $(i).addEventListener('input', () => { czysc(); opisz(); });
     seg($('#hsTyp'), (w) => { typ = w; czyscWynik(); }); $('#hsSpr').addEventListener('click', pokaz);
+    seg($('#hsPrzew'), (w) => {
+      const f = $('#hsPrzFb'), ok = w === '1000000';
+      f.className = 'fbline ' + (ok ? 'dobrze' : 'zle');
+      f.textContent = (ok ? 'Tak. ' : w === '1' ? 'Więcej. ' : 'Dużo więcej, bo liczy się liczba kont. ') + 'Bez soli wystarczy policzyć 1000 skrótów raz dla całej bazy. Z solą trzeba policzyć 1000 skrótów osobno dla każdego z miliona kont. Sprawdź to poniżej.';
+      $('#hsSolBox').hidden = false;
+    });
     seg($('#hsSol'), (w) => { sol = w; baza(); }); $('#hsKont').addEventListener('input', baza);
     opisz(); baza();
   }
@@ -938,7 +965,9 @@ nawiguj();
   function trafione(id, txt) {
     const t = norm(txt);
     if (!t) return false;
-    return [...W[id].r, ...(W[id].rw || [])].some((r) => r.length <= 3 ? t.split(' ').includes(r) : t.includes(r));
+    // rdzeń ma stać na początku słowa („superbłąd” to nie „błąd”), a „brak zabezpieczenia” to nie „zabezpieczenie”
+    if (t.split(' ').some((x) => ['nie', 'bez', 'brak'].includes(x)) || (W[id].nie || []).some((r) => t.includes(r))) return false;
+    return [...W[id].r, ...(W[id].rw || [])].some((r) => new RegExp('\\b' + r + (r.split(' ').pop().length <= 3 ? '\\b' : '')).test(t));
   }
   // podpowiedź: zdanie z mapy do uzupełnienia, potem miejsce w podręczniku i na slajdach
   function podp(id) {
@@ -953,13 +982,20 @@ nawiguj();
   }
   function sprawdz() {
     let ok = 0;
+    if (puste.every((id) => !q('#mpIn-' + id).value.trim() && sprawdzone[id] !== 'pokazane')) {
+      const w = q('#mpWynik');
+      w.textContent = 'Wpisz choć jedno pojęcie.'; w.className = 'fbline';
+      puste.forEach((id) => { sprawdzone[id] = undefined; q('#mpPod-' + id).textContent = ''; q('#mpIn-' + id).classList.remove('dobrze', 'zle'); });
+      aksonStan(document.querySelector('#mpAkson svg'), 'mysli');
+      return odswiez();
+    }
     for (const id of puste) {
       const inp = q('#mpIn-' + id), pod = q('#mpPod-' + id);
       if (sprawdzone[id] === 'pokazane') continue;
       const dobrze = trafione(id, inp.value);
       sprawdzone[id] = inp.value.trim() ? (dobrze ? 'dobrze' : 'zle') : undefined;
       inp.classList.toggle('dobrze', dobrze); inp.classList.toggle('zle', !dobrze && !!inp.value.trim());
-      pod.replaceChildren(...(dobrze ? [`Dobrze: ${pelna(id)}.`] : inp.value.trim() ? podp(id) : []));
+      pod.replaceChildren(...(dobrze ? [`Dobrze: ${pelna(id)}.`] : inp.value.trim() ? (W[id].blisko && norm(inp.value).startsWith(W[id].blisko[0]) ? [W[id].blisko[1]] : podp(id)) : []));
       if (dobrze) ok++;
     }
     const w = q('#mpWynik');
@@ -1023,7 +1059,7 @@ nawiguj();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(rysuj);
   }
   init();
-})({"pdf": null, "slajdy": {}, "mod": {"haslo": "Ile wytrzyma hasło?"}, "korzen": "przec", "puste": ["model", "prompt", "sol", "entr", "klucz", "obej"], "W": {"model": {"x": 130, "y": 45, "l": ["Model zagrożeń"], "r": ["model zagrozen", "modelem zagrozen"], "rw": ["zagrozen"], "slajdy": [], "mod": [], "def": "Odpowiedź na trzy pytania: co chronisz, przed kim i jakim kosztem. Bez niej pytanie „czy to jest bezpieczne?” nie ma sensu.", "ks": ["pb3", "pb13"]}, "przec": {"x": 440, "y": 45, "l": ["Przeciwnik"], "r": ["przeciwnik"], "rw": ["atakujacy"], "slajdy": [], "mod": [], "def": "Ktoś, kto chce, żeby coś poszło źle, i ma czas poszukać sposobu. Przypadek trafia w słaby punkt rzadko, a przeciwnik szuka go celowo.", "ks": ["pb2", "pb3"]}, "dane": {"x": 800, "y": 45, "l": ["Dane, które stają", "się poleceniem"], "r": ["dane polecen", "dane ktore staja"], "rw": ["dane jako polecen", "dane staja sie", "staja sie polecen", "staly sie polecen"], "slajdy": [], "mod": [], "def": "Program traktuje cudzą treść jak część swoich instrukcji. Ten sam pomysł łączy przepełnienie bufora, wstrzyknięcie SQL i wstrzyknięcie polecenia do modelu.", "ks": ["pb9", "pb10"]}, "zgad": {"x": 225, "y": 190, "l": ["Zgadywanie haseł"], "r": ["zgadywani"], "rw": ["zgad"], "slajdy": [], "mod": ["haslo"], "def": "Sprawdzanie haseł po kolei, od najpopularniejszych. Liczy się, ile jest możliwości i ile kosztuje jedna próba.", "ks": ["pb4", "pb5"]}, "phish": {"x": 480, "y": 190, "l": ["Wyłudzenie", "(phishing)"], "r": ["phishing", "wyludzen"], "rw": [], "slajdy": [], "mod": [], "def": "Fałszywa strona albo list, który nakłania człowieka, żeby sam oddał hasło lub pieniądze. Przy stu osobach ktoś w końcu kliknie.", "ks": ["pb6", "pb12"]}, "sqli": {"x": 720, "y": 190, "l": ["Wstrzyknięcie", "SQL"], "r": ["wstrzyknieci sql", "sql injection"], "rw": ["sql"], "slajdy": [], "mod": [], "def": "Wpisany tekst staje się częścią pytania do bazy danych. Wystarczy apostrof w nazwisku, żeby dane wyszły poza swoje miejsce.", "ks": ["pb9"]}, "prompt": {"x": 905, "y": 190, "l": ["Wstrzyknięcie", "polecenia"], "r": ["wstrzyknieci polecen", "prompt injection"], "rw": ["prompt", "wstrzykniecie polecen", "wstrzykniecia polecen"], "slajdy": [], "mod": [], "def": "Model językowy czyta prośbę i cudzy dokument jako jeden tekst, więc może posłuchać dokumentu.", "ks": ["pb10"]}, "entr": {"x": 80, "y": 340, "l": ["Entropia hasła"], "r": ["entropi"], "rw": ["bit"], "slajdy": [], "mod": ["haslo"], "def": "Liczba bitów mówi, ile było możliwości przy losowaniu. Jest cechą sposobu, w jaki hasło powstało, a nie samego napisu.", "ks": ["pb4"]}, "wolna": {"x": 285, "y": 340, "l": ["Powolna funkcja", "(bcrypt, scrypt)"], "r": ["powoln", "bcrypt", "scrypt"], "rw": ["wolna funkcj"], "slajdy": [], "mod": ["haslo"], "def": "Celowo kosztowne liczenie skrótu. Przy jednym logowaniu nikt tego nie zauważy, a przy miliardach prób zauważy atakujący.", "ks": ["pb5"]}, "klucz": {"x": 440, "y": 340, "l": ["Klucz dostępu"], "r": ["klucz dostep", "passkey"], "rw": ["klucze dostep"], "slajdy": [], "mod": [], "def": "Urządzenie podpisuje odpowiedź dla konkretnej domeny. Na stronie o podobnej nazwie podpis nie powstanie, nawet gdy człowiek da się nabrać.", "ks": ["pb6"]}, "zglos": {"x": 590, "y": 340, "l": ["Zgłoszenia"], "r": ["zglosz"], "rw": ["zglaszan"], "slajdy": [], "mod": [], "def": "Jeden człowiek jest zawodnym zabezpieczeniem, ale wielu razem to dobry czujnik: pierwsze ostrzeżenie może przyjść w kilka minut.", "ks": ["pb12"]}, "osobno": {"x": 740, "y": 340, "l": ["Osobne miejsce", "na dane"], "r": ["osobne miejsce", "miejsce na dane"], "rw": ["parametr", "osobn"], "slajdy": [], "mod": [], "def": "Polecenie i dane trafiają do bazy osobno. W kodzie jest to znak zapytania w miejscu nazwiska.", "ks": ["pb9"]}, "upraw": {"x": 915, "y": 340, "l": ["Najmniejsze", "uprawnienia"], "r": ["najmniejszych uprawnien", "najmniejsze uprawnien"], "rw": ["uprawnien"], "slajdy": [], "mod": [], "def": "Program i człowiek mogą robić tylko to, czego wymaga ich zadanie. Gdy ktoś ich oszuka, szkoda jest mniejsza.", "ks": ["pb3", "pb10"]}, "sol": {"x": 80, "y": 480, "l": ["Sól"], "r": ["sol"], "rw": ["soli"], "slajdy": [], "mod": ["haslo"], "def": "Losowy napis dopisany do hasła, inny dla każdego konta. Nie jest tajna, ale zmusza do łamania każdego konta osobno.", "ks": ["pb5"]}, "skrot": {"x": 290, "y": 480, "l": ["Skrót", "kryptograficzny"], "r": ["skrot kryptograficzn"], "rw": ["skrot", "hash", "hasz"], "slajdy": [], "mod": [], "def": "Wynik funkcji, którą łatwo policzyć, a trudno odwrócić. Serwis przechowuje go zamiast hasła.", "ks": ["pb5"]}, "wyg": {"x": 470, "y": 480, "l": ["Wygoda człowieka"], "r": ["wygod"], "rw": ["akceptowaln"], "slajdy": [], "mod": [], "def": "Zasada z 1975 roku: zabezpieczenia ma się używać łatwo i odruchowo, inaczej ludzie użyją go źle.", "ks": ["pb3", "pb11"]}, "regul": {"x": 740, "y": 480, "l": ["Uciążliwe reguły"], "r": ["regul"], "rw": ["przepis"], "slajdy": [], "mod": [], "def": "Na przykład nakaz zmiany hasła co trzy miesiące. Koszt ponoszą wszyscy codziennie, a zysk bywa znikomy.", "ks": ["pb11"]}, "mened": {"x": 285, "y": 610, "l": ["Menedżer haseł"], "r": ["menedzer hasel"], "rw": ["menedzer", "menadzer", "manager"], "slajdy": [], "mod": [], "def": "Program, który losuje i pamięta różne hasła. Tobie zostaje do zapamiętania jedno, długie.", "ks": ["pb6"]}, "obej": {"x": 620, "y": 610, "l": ["Obejścia"], "r": ["obejsc", "obchodz"], "rw": [], "slajdy": [], "mod": [], "def": "Kartka na monitorze albo „kotek8” po „kotek7”. Ludzie skracają sobie drogę, gdy zabezpieczenie przeszkadza w pracy.", "ks": ["pb11"]}}, "K": [["model", "przec", "opisuje"], ["przec", "zgad", "próbuje"], ["przec", "phish", "stosuje"], ["przec", "dane", "wykorzystuje"], ["sqli", "dane", "to rodzaj"], ["prompt", "dane", "to rodzaj"], ["osobno", "sqli", "zapobiega"], ["upraw", "prompt", "ogranicza\nskutki"], ["entr", "zgad", "utrudnia"], ["wolna", "zgad", "spowalnia"], ["wolna", "skrot", "liczy"], ["sol", "skrot", "zmienia"], ["klucz", "phish", "chroni\nprzed"], ["zglos", "phish", "szybko\nwykrywają"], ["klucz", "wyg", "daje"], ["mened", "wyg", "zwiększa"], ["regul", "wyg", "zmniejszają"], ["regul", "obej", "wywołują"], ["wyg", "obej", "zapobiega"]], "ksiazka": "skrypt/w15.html", "ksT": {"pb2": "Przypadek nie ma złych zamiarów", "pb3": "Co, przed kim i jakim kosztem", "pb4": "Ile bitów ma hasło", "pb5": "Serwer, który nie zna Twojego hasła", "pb6": "Jedno hasło, wiele drzwi", "pb9": "Nazwisko z apostrofem", "pb10": "Model językowy nie ma bitu NX", "pb11": "Zabezpieczenie, które osłabia", "pb12": "Ktoś w końcu kliknie", "pb13": "Cztery pytania obrońcy"}});
+})({"pdf": null, "slajdy": {}, "mod": {"haslo": "Ile wytrzyma hasło?"}, "korzen": "przec", "puste": ["model", "prompt", "sol", "entr", "klucz", "obej"], "W": {"model": {"x": 130, "y": 45, "l": ["Model zagrożeń"], "r": ["model zagrozen", "modelem zagrozen"], "rw": ["zagrozen"], "slajdy": [], "mod": [], "def": "Odpowiedź na trzy pytania: co chronisz, przed kim i jakim kosztem. Bez niej pytanie „czy to jest bezpieczne?” nie ma sensu.", "ks": ["pb3", "pb13"]}, "przec": {"x": 440, "y": 45, "l": ["Przeciwnik"], "r": ["przeciwnik"], "rw": ["atakujacy"], "slajdy": [], "mod": [], "def": "Ktoś, kto chce, żeby coś poszło źle, i ma czas poszukać sposobu. Przypadek trafia w słaby punkt rzadko, a przeciwnik szuka go celowo.", "ks": ["pb2", "pb3"]}, "przyp": {"x": 95, "y": 130, "l": ["Przypadek"], "r": ["przypad"], "rw": ["szum", "los"], "slajdy": [], "mod": [], "def": "Szum, awaria albo pomyłka. Nikt ich nie zaplanował, więc rzadko trafiają akurat w słaby punkt. Przed nimi wystarcza suma kontrolna albo kopia zapasowa.", "ks": ["pb2"]}, "dane": {"x": 800, "y": 45, "l": ["Dane, które stają", "się poleceniem"], "r": ["dane polecen", "dane ktore staja"], "rw": ["dane jako polecen", "dane staja sie", "staja sie polecen", "staly sie polecen"], "slajdy": [], "mod": [], "def": "Program traktuje cudzą treść jak część swoich instrukcji. Ten sam pomysł łączy przepełnienie bufora, wstrzyknięcie SQL i wstrzyknięcie polecenia do modelu.", "ks": ["pb9", "pb10"]}, "zgad": {"x": 225, "y": 235, "l": ["Zgadywanie haseł"], "r": ["zgadywani"], "rw": ["zgad"], "slajdy": [], "mod": ["haslo"], "def": "Sprawdzanie haseł po kolei, od najpopularniejszych. Liczy się, ile jest możliwości i ile kosztuje jedna próba.", "ks": ["pb4", "pb5"]}, "phish": {"x": 480, "y": 235, "l": ["Wyłudzenie", "(phishing)"], "r": ["phishing", "wyludzen"], "rw": [], "slajdy": [], "mod": [], "def": "Fałszywa strona albo list, który nakłania człowieka, żeby sam oddał hasło lub pieniądze. Przy stu osobach ktoś w końcu kliknie.", "ks": ["pb8", "pb12"]}, "sqli": {"x": 720, "y": 235, "l": ["Wstrzyknięcie", "SQL"], "r": ["wstrzyknieci sql", "sql injection"], "rw": ["sql"], "slajdy": [], "mod": [], "def": "Wpisany tekst staje się częścią pytania do bazy danych. Wystarczy apostrof w nazwisku, żeby dane wyszły poza swoje miejsce.", "ks": ["pb9"]}, "prompt": {"x": 905, "y": 235, "l": ["Wstrzyknięcie", "polecenia"], "r": ["wstrzyknieci polecen", "prompt injection"], "rw": ["prompt", "wstrzykniecie polecen", "wstrzykniecia polecen"], "slajdy": [], "mod": [], "def": "Model językowy czyta prośbę i cudzy dokument jako jeden tekst, więc może posłuchać dokumentu.", "ks": ["pb10"]}, "entr": {"x": 80, "y": 385, "l": ["Entropia hasła"], "r": ["entropi"], "rw": ["bit"], "slajdy": [], "mod": ["haslo"], "def": "Liczba bitów mówi, ile było możliwości przy losowaniu. Jest cechą sposobu, w jaki hasło powstało, a nie samego napisu.", "ks": ["pb4"], "blisko": ["dlugos", "Blisko. Długość pomaga, jeśli hasło wylosowano. Jak nazywa się liczba bitów, która uwzględnia i długość, i sposób losowania?"]}, "wolna": {"x": 285, "y": 385, "l": ["Powolna funkcja", "(bcrypt, scrypt)"], "r": ["powoln", "bcrypt", "scrypt"], "rw": ["wolna funkcj"], "slajdy": [], "mod": ["haslo"], "def": "Celowo kosztowne liczenie skrótu. Przy jednym logowaniu nikt tego nie zauważy, a przy miliardach prób zauważy atakujący.", "ks": ["pb5"]}, "klucz": {"x": 440, "y": 385, "l": ["Klucz dostępu"], "r": ["klucz dostep", "passkey"], "rw": ["klucze dostep"], "slajdy": [], "mod": [], "def": "Urządzenie podpisuje odpowiedź dla konkretnej domeny. Na stronie o podobnej nazwie podpis nie powstanie, nawet gdy człowiek da się nabrać.", "ks": ["pb8"]}, "zglos": {"x": 590, "y": 385, "l": ["Zgłoszenia"], "r": ["zglosz"], "rw": ["zglaszan"], "slajdy": [], "mod": [], "def": "Jeden człowiek jest zawodnym zabezpieczeniem, ale wielu razem to dobry czujnik: pierwsze ostrzeżenie może przyjść w kilka minut.", "ks": ["pb12"]}, "podpis": {"x": 440, "y": 490, "l": ["Podpis cyfrowy"], "r": ["podpis"], "rw": [], "slajdy": [], "mod": [], "def": "Skrót dokumentu przekształcony kluczem prywatnym. Każdy może go sprawdzić kluczem publicznym, a przeklejony pod inny dokument przestaje pasować.", "ks": ["pb7"]}, "osobno": {"x": 740, "y": 385, "l": ["Osobne miejsce", "na dane"], "r": ["osobne miejsce", "miejsce na dane"], "rw": ["parametr", "osobn"], "slajdy": [], "mod": [], "def": "Polecenie i dane trafiają do bazy osobno. W kodzie jest to znak zapytania w miejscu nazwiska.", "ks": ["pb9"]}, "upraw": {"x": 915, "y": 385, "l": ["Najmniejsze", "uprawnienia"], "r": ["najmniejszych uprawnien", "najmniejsze uprawnien"], "rw": ["uprawnien"], "slajdy": [], "mod": [], "def": "Program i człowiek mogą robić tylko to, czego wymaga ich zadanie. Gdy ktoś ich oszuka, szkoda jest mniejsza.", "ks": ["pb3", "pb10"]}, "sol": {"x": 80, "y": 600, "l": ["Sól"], "r": ["sol"], "rw": ["soli"], "slajdy": [], "mod": ["haslo"], "def": "Losowy napis dopisany do hasła, inny dla każdego konta. Nie jest tajna, ale zmusza do łamania każdego konta osobno.", "ks": ["pb5"]}, "skrot": {"x": 290, "y": 600, "l": ["Skrót", "kryptograficzny"], "r": ["skrot kryptograficzn"], "rw": ["skrot", "hash", "hasz"], "slajdy": [], "mod": [], "def": "Wynik funkcji, którą łatwo policzyć, a trudno odwrócić. Serwis przechowuje go zamiast hasła. Jest też odciskiem palca pliku: po zmianie choć jednego znaku wychodzi inny.", "ks": ["pb5", "pb6"], "nie": ["podpis"]}, "wyg": {"x": 610, "y": 600, "l": ["Wygoda człowieka"], "r": ["wygod"], "rw": ["akceptowaln"], "slajdy": [], "mod": [], "def": "Zasada z 1975 roku: zabezpieczenia ma się używać łatwo i odruchowo, inaczej ludzie użyją go źle.", "ks": ["pb3", "pb11"]}, "regul": {"x": 900, "y": 600, "l": ["Uciążliwe reguły"], "r": ["regul"], "rw": ["przepis"], "slajdy": [], "mod": [], "def": "Na przykład nakaz zmiany hasła co trzy miesiące. Koszt ponoszą wszyscy codziennie, a zysk bywa znikomy.", "ks": ["pb11"]}, "mened": {"x": 285, "y": 730, "l": ["Menedżer haseł"], "r": ["menedzer hasel"], "rw": ["menedzer", "menadzer", "manager"], "slajdy": [], "mod": [], "def": "Program, który losuje i pamięta różne hasła. Tobie zostaje do zapamiętania jedno, długie.", "ks": ["pb8"]}, "obej": {"x": 755, "y": 730, "l": ["Obejścia"], "r": ["obejsc", "obchodz"], "rw": [], "slajdy": [], "mod": [], "def": "Kartka na monitorze albo „kotek8” po „kotek7”. Ludzie skracają sobie drogę, gdy zabezpieczenie przeszkadza w pracy.", "ks": ["pb11"]}}, "K": [["model", "przec", "opisuje"], ["przyp", "przec", "rzadko trafia tam,\ngdzie celuje", {"e": [20, 14]}], ["przec", "zgad", "próbuje"], ["przec", "phish", "stosuje"], ["przec", "dane", "wykorzystuje"], ["sqli", "dane", "to rodzaj"], ["prompt", "dane", "to rodzaj"], ["osobno", "sqli", "zapobiega"], ["upraw", "prompt", "ogranicza\nskutki"], ["entr", "zgad", "utrudnia"], ["wolna", "zgad", "spowalnia"], ["wolna", "skrot", "liczy"], ["sol", "skrot", "zmienia"], ["klucz", "phish", "chroni\nprzed"], ["zglos", "phish", "szybko\nwykrywają"], ["klucz", "wyg", "daje"], ["mened", "wyg", "zwiększa"], ["regul", "wyg", "zmniejszają"], ["regul", "obej", "wywołują"], ["wyg", "obej", "zapobiega"], ["podpis", "skrot", "korzysta ze"], ["klucz", "podpis", "korzysta z"]], "ksiazka": "skrypt/w15.html", "ksT": {"pb2": "Przypadek nie ma złych zamiarów", "pb3": "Co, przed kim i jakim kosztem", "pb4": "Ile bitów ma hasło", "pb5": "Serwer, który nie zna Twojego hasła", "pb6": "Obietnica zapisana w 64 znakach", "pb7": "Podpis, którego nie da się przenieść", "pb8": "Jedno hasło, wiele drzwi", "pb9": "Nazwisko z apostrofem", "pb10": "Model językowy nie ma bitu NX", "pb11": "Zabezpieczenie, które osłabia", "pb12": "Ktoś w końcu kliknie", "pb13": "Cztery pytania obrońcy"}});
 </script>
 </body>
 </html>
