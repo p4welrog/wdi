@@ -95,6 +95,7 @@
     '09/kolejnosc': null, '09/urodziny': null, '09/hasz': null, '09/melodia': null,
     '10/przeszukiwanie': ['#bfStatus', /Koniec\. Kolejność/], '10/labirynt': null, '10/topo': ['#tpStatus, #tpKStatus', /^(Gotowe|Kolejka pusta)/], '10/dijkstra': ['#djStatus', /Kopiec pusty/],
     '10/stopnie': '#stFb', '10/schelling': '#shFb', '10/mozg': '#zmFb',
+    '11/anonim': '#anKon',
     '12/pakiety': null, '12/korek': null, '12/diagnoza': ['.dgkrok', /^Gotowe/], '12/strumien': OCENA,
     '13/zycie': '#gzFb', '13/rada': OCENA, '13/skala': '#skFb', '13/prysznic': '#pyKon',
     '14/sekundy': '#osKon', '14/aplikacja': '#apBil', '14/ab': '#abKon',
